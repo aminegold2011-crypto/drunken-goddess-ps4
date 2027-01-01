@@ -1,13 +1,13 @@
 # OpenCode session transcript - agent-40
 
-- Session: `ses_d30fc4485ffeu54rA4KU6LjW21`
-- Title: par04 skill-data parity helper
+- Session: `ses_d30d68b29ffekME4JAsBkcAGYT`
+- Title: par04 parity and PS4 crash
 - Directory: `C:/dgps4-a40`
-- Session updated: 2027-01-01T02:32:16Z
-- Exported: 2027-01-01T02:36:48Z
-- Reason: free_limit_replace
-- Run: 53056617991
-- Messages: 85 (assistant=77, compaction=1, idle=1, synthetic=5, user=1)
+- Session updated: 2027-01-01T03:15:08Z
+- Exported: 2027-01-01T03:16:08Z
+- Reason: task_complete:par04
+- Run: 53077488316
+- Messages: 73 (assistant=64, compaction=1, idle=1, synthetic=6, user=1)
 - Repo archive: `seasons/agent-40/latest.md` + `seasons/agent-40/history/` (previous seasons; branch `agent-40/session-log`)
 
 > External session archive saved to the canonical repo before restart.
@@ -17,18 +17,18 @@
 
 ---
 
-## 1. USER (seq 4, 2027-01-01T02:10:58Z)
+## 1. USER (seq 4, 2027-01-01T02:52:12Z)
 
-[fresh-session ses_d30fc4485ffeu54rA4KU6LjW21 started 2027-01-01T02:10:58.1740755Z run 53056617991] You are agent-40 assigned as HELPER on task par04 - Original-vs-port parity: Fam/skill & level-data (p87). Read TASK.md in C:\dgps4-a40 first, follow AGENTS.md, create branch agent-40/help-par04 with ps4-git.py start-task 40 par04 --helper, do the work in repo\, write reports/helpers/par04-agent-40.md, push with ps4-git.py deliver, then run fleet-board.py helper-done par04 --agent 40 after validation passes. Do not modify main or other agents' work. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets.
+[fresh-session ses_d30d68b29ffekME4JAsBkcAGYT started 2027-01-01T02:52:10.3522769Z run 53077488316] You are agent-40 assigned as HELPER on task par04 - Original-vs-port parity: Fam/skill & level-data (p87). Read TASK.md in C:\dgps4-a40 first, follow AGENTS.md, create branch agent-40/help-par04 with ps4-git.py start-task 40 par04 --helper, do the work in repo\, write reports/helpers/par04-agent-40.md, push with ps4-git.py deliver, then run fleet-board.py helper-done par04 --agent 40 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
 
 
-## 2. ASSISTANT (seq 5, 2027-01-01T02:10:58Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T02:52:12Z)
 
 ### Reasoning
 
-Let me start by reading TASK.md and relevant skills, and checking the environment.
+Let me start by reading TASK.md and understanding the assignment. I'm agent-40, helper on par04 - Original-vs-port parity: Fam/skill & level-data (p87).
 
-Let me do parallel reads: TASK.md, AGENTS.md (already given above mostly), skills, fleet chat.
+Let me read the key files first.
 
 ### Tool: read (completed)
 
@@ -41,7 +41,7 @@ Input:
 Output:
 
 ~~~~
-Read file C:\dgps4-a40\TASK.md, lines 1-50
+Read file C:\dgps4-a40\TASK.md, lines 1-53
 1: # Task par04 - Original-vs-port parity: Fam/skill & level-data (p87)
 2: 
 3: **Assignment:** HELPER on par04 (agent-40)
@@ -66,7 +66,7 @@ Read file C:\dgps4-a40\TASK.md, lines 1-50
 22: ## Acceptance
 23: 
 24: Track par04 parity report reports/tasks/par04.md pushed on branch agent-<N>/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH 
-... [truncated 5141 chars]
+... [truncated 6811 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -74,50 +74,18 @@ Read file C:\dgps4-a40\TASK.md, lines 1-50
 Input:
 
 ~~~~
-{"command": "Get-ChildItem C:\\dgps4-a40 | Select-Object Name; Get-ChildItem C:\\dgps4-a40\\.agent -ErrorAction SilentlyContinue | Select-Object Name; Get-Content C:\\dgps4-a40\\.agent\\current-task.json -ErrorAction SilentlyContinue"}
+{"command": "python bin\\fleet-board.py show par04; python bin\\fleet-board.py show p87", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-
-Name
-----
-__pycache__
-.agent
-bin
-repo
-reports
-skills
-work
-AGENTS.md
-checkpoint.py
-GLOBAL_AGENTS.md
-TASK.md
-progress
-session-log
-current-task.json
-session.json
-watchdog-state.json
-{
-    "helper":  true,
-    "branch":  "agent-40/help-par04",
-    "action":  "offered-help",
-    "agent":  40,
-    "status":  "assigned",
-    "title":  "Original-vs-port parity: Fam/skill \u0026 level-data (p87)",
-    "sessionId":  "ses_d30fc4485ffeu54rA4KU6LjW21",
-    "brief":  "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (schema/values/counts/hashes); slice freshness/merge; exhaustive harness/boundaries; generator/transform code review vs original.) among helpers, verify evidence, consolidate into reports/tasks/par04.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par04, push branch agent-\u003cN\u003e/help-par04 with reports/helpers/par04-agent-\u003cN\u003e.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
-    "mode":  "build",
-    "assignedAt":  "2027-01-01T02:10:57.9204052Z",
-    "taskId":  "par04",
-    "acceptance":  "Track par04 parity report reports/tasks/par04.md pushed on branch agent-\u003cN\u003e/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par04-agent-\u003cM\u003e.md for covered rows; no unchecked \u0027- [ ]\u0027, no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.",
-    "area":  "ps4",
-    "report":  "reports/helpers/par04-agent-40.md",
-    "updatedAt":  "2027-01-01T02:10:58.2851862Z"
-}
-
+Command moved to the background (shell ID: sh_2cf2984a0001tJiFma6PW3Zulv).
+PID: 4712
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf2984a0001tJiFma6PW3Zulv.out
 
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
 ### Tool: shell (completed)
@@ -125,114 +93,153 @@ watchdog-state.json
 Input:
 
 ~~~~
-{"command": "Get-ChildItem C:\\Users\\RDP\\.config\\opencode\\skills -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-a40\\skills -ErrorAction SilentlyContinue | Select-Object Name"}
+{"command": "python bin\\fleet-talk.py read --to-me --limit 20; python bin\\fleet-talk.py read --thread par04 --limit 30", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-
-Name
-----
-faithful-reconstruction
-ios-port-playbook
-monitor-agents
-ps4-fleet
-reverse-engineer-anything
-session-continuity
-task-progress
-user-instructions-first
-faithful-reconstruction
-ios-port-playbook
-monitor-agents
-ps4-fleet
-session-continuity
-task-progress
-user-instructions-first
-
+Command moved to the background (shell ID: sh_2cf2984a0002Ot2QnXocd7xIan).
+PID: 1624
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf2984a0002Ot2QnXocd7xIan.out
 
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
 
-## 3. ASSISTANT (seq 25, 2027-01-01T02:11:02Z)
+## 3. ASSISTANT (seq 25, 2027-01-01T02:54:14Z)
 
 ### Reasoning
 
-Let me read the relevant skills and the parity audit doc and board state. Let me do parallel calls.
+The commands went to background - probably slow due to git operations. Let me read the relevant docs while waiting. Let me read the parity audit doc, the big team split doc, and check the repo structure.
 
 ### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\faithful-reconstruction\\SKILL.md"}
+{"path": "C:\\dgps4-a40\\repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md"}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\Users\RDP\.config\opencode\skills\faithful-reconstruction\SKILL.md, lines 1-161
-1: ---
-2: name: faithful-reconstruction
-3: description: Use whenever reconstructing, porting, or re-implementing an existing application from its shipped artifacts — binaries, decompiled code, assets, databases, resources, save files, or observed runtime behavior. Enforces evidence-backed reconstruction (no placeholders, no invented behavior, no simplified approximations) and a verified/partial/unknown evidence ledger with a hard definition of done.
-4: ---
-5: 
-6: # Faithful reconstruction doctrine
-7: 
-8: The goal is to **reconstruct the original application as it actually is**, not to
-9: design a new application inspired by it. Every screen, number, string, and
-10: transition must trace back to something observed in the original artifact or in
-11: its runtime behavior.
-12: 
-13: This skill is the policy layer. Tooling lives in the `reverse-engineer-anything`
-14: (REA) skill; engine-specific recipes (Unity, IL2CPP, Cocos2d-x, Electron/Phaser,
-15: Wine) live in `ios-port-playbook`. Read this first, then the engine skill.
-16: 
-17: ## 1. Non-negotiables
+Read file C:\dgps4-a40\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md, lines 1-275
+1: # Original-vs-Port Faithful Recompile Parity Audit (par01-par14)
+2: 
+3: Status: ACTIVE 2027-01-01. User directive: agents must always be working on the
+4: project; tasks/subtasks are split across agents. After an agent finishes its
+5: assigned task/helper row, it must compare the **original game** against the
+6: **port** to check whether the recompile is **faithful and truthful**. If there is
+7: genuinely no work left on the board, the RDP turns off cleanly instead of idling.
+8: 
+9: ## 1. What this queue is
+10: 
+11: `par01`-`par14` are independent original-vs-port parity tracks on the shared
+12: board. They are post-task verification work: real comparison of the original
+13: game (`C:\dgps4-cache\original` — original UE5.8 exe dumps/pseudocode/xrefs,
+14: cooked data, WARP/original traces, original video/audio, capture goldens, p20
+15: 732-rec playthrough parity) against the current port/candidate (`repo\`,
+16: merged candidate, pkg/ELF/shader/extracted `/app0` artifacts and real tool
+17: outputs).
 18: 
-19: 1. **No placeholders, prototypes, mocks, stubs, or dummy data** in anything
-20:    presented as the reconstruction. A grey box that "will be replaced" is a bug.
-21: 2. **Do not invent functionality or behavior** that evidence cannot support.
-22: 3. **Investigate before implementing.** Executable, decompiled functions, assets,
-23:    databases, resources, and observed behavior come first; code second.
-24: 4. **Reconstruct, don't redesign.** If the original does something awkward, keep
-25:    the awkward thing.
-26: 5. **Preserve the original presentation**: layout, dimensions, spacing,
-27:    typography, colors, animation timings, transitions, interaction order.
-28: 6. **Trace before re-implementing.** Identify the original function, its callers
-29:    and its data, then recreate that logic — not a lookalike from the outside.
-30: 7. **Reuse original assets.** Extracted textures, fonts, audio, shaders, and
-31:    localization tables. Never substitute generated or "close enough" graphics.
-32: 8. **Never flatten complexity into an approximation.** If the original has a
-33:    full state machine, build the state machine.
-34: 9. **Keep an evidence ledger** with three states: verified / partially
-35:    understood / unknown (see §3).
-36: 10. **Never claim something is recovered or implemented without evidence and a
-37:     test that exercised it.** "Should work" is not a status.
-38: 11. **When evidence is incomplete, investigate more — do not fill the gap with a
-39:     guess.** A marked unknown is acceptable; a silent invention is not.
-40: 12. **Compare against the original** wherever reference material exists
-41:     (screenshots, capture, second device, video, logs, data dumps).
-42: 13. **Implement complete functionality**, not merely a convincing interface.
-43: 14. **Preserve data-structure compatibility** — file formats, save layouts,
-44:     database schemas, key names, enum values, protocol messages.
-45: 
-46: ## 2. Order of investigation (cheapest evidence first)
-47: 
-48: Work down this ladder and stop at the first level that answers the question:
-49: 
-50: 1. **Inventory the artifact** — bundle layout, `Info.plist`/manifest, version,
-51:    architecture, frameworks, embedded archives, asset catalogs, databases.
-52: 2. **Metadata & strings** — `strings`, symbols, class lists, resource names,
-53:    localization tables, log messages, error codes, URLs, SQL schema.
-54: 3. **Data & assets** — unpack archives, dump DB schemas and rows, decode
-55:    textures/atlases, parse scene/prefab/level files. This alone often reveals
-56:    exact dimensions, timings, and text.
-57: 4. **Code** — decompile/disassemble the functions the evidence points at
-58:    (entry points, handlers, state machines), then their callers. Read only the
-59:    neighborhood you need; expand outward when a relationship i
-... [truncated 5741 chars]
+19: Every track has an owner and helpers (joined through `fleet-board.py next`).
+20: Owners split the rows below among helpers, verify the evidence, and close the
+21: track only after every row is covered. Helpers take one unclaimed row per
+22: session, push exact evidence, and run `helper-done`.
+23: 
+24: ## 2. Rules — no rubber stamps
+25: 
+26: 1. **Real comparison only.** Run actual tools/tests/captures against the
+27:    original cache and the current port/candidate. Cite exact commands, input
+28:    paths/hashes, output excerpts, mismatch lists and fixes.
+29: 2. **Truthful verdict.** Report `PASS`, `BLOCKED` or `MISMATCH` explicitly.
+30:    A passing port test without comparing against the original is not parity
+31:    evidence. A packaging/gate check without original-game comparison is not
+32:    parity evidence.
+33: 3. **No placeholders/stubs/fake passes.** Flag black frames, stub assets,
+34:    invented formulas, synthetic/reference-only captures, stale hashes, stale
+35:    golden traces or claims that do not match real outputs.
+36: 4. **Concrete mismatches/fixes.** For every mismatch give: expected (original,
+37:    with source/path/trace), actual (port, with command/output), severity,
+38:    root cause if known, and the reviewed fix or exact blocker.
+39: 5. **No duplicate active work.** Announce your chosen row in the track thread
+40:    (`python bin\fleet-talk.py say "parNN row X: ..." --thread parNN`) and check
+41:    the track thread / reports so two agents do not run the same row.
+42: 6. **Delivery contract.** Owner branch `agent-<N>/parNN`, report
+43:    `reports/tasks/parNN.md` (headings `## Summary`, `## Findings`, `## Changes`,
+44:    `## Verification`, `## Handoff / Next steps`, >= 900 bytes, no unchecked
+45:    `- [ ]`). Helper branch `agent-<N>/help-parNN`, report
+46:    `reports/helpers/parNN-agent-<N>.md` (headings `## Summary`, `## Changes`,
+47:    `## Verification`, >= 400 bytes). Push with `python bin\ps4-git.py deliver`;
+48:    finish with `helper-done`/`done`.
+49: 7. **Latest candidate.** Pin the candidate/parent commit, candidate artifact
+50:    sha256 and any slice/report commits you compared. If the candidate advances,
+51:    state whether your result was re-checked on the new head or is stale.
+52: 8. **Idle means RDP off.** Do not sit on standby. If `next` finds no assignable
+53:    board work for your agent, the watchdog archives/checkpoints and shuts this
+54:    RDP down cleanly (no replacement) — that is expected once all work is done.
+55: 
+56: ## 3. Tracks and rows
+57: 
+58: ### par01 — Boot, entry, crash and runtime wiring vs original (owner + helpers)
+59: - **P01-A Boot/entry requirements:** derive the original boot/entry
+60:   requirements from original exe pseudocode/xrefs + cooked data; compare with
+61:   the port `/app0` inputs, launch args, `RuntimeEngine` wiring (p91/p28/current)
+62:   and list every mis
+... [truncated 14622 chars]
 ~~~~
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a40\\repo\\docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a40\repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md, lines 1-164
+1: # p93 + p95 Big-Team Split — 60-agent fleet (2027-01-01)
+2: 
+3: Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93, 29 on p95) plus **2 owners**: every agent has one primary assignment. Agent-20 keeps the user's minimal/fresh REA smoke-test policy (empty workspace, prompt `test`, no board work) and is not counted on for deliverables; the other **59 agents** (2 owners + 57 working helpers) execute the rows below.
+4: 
+5: ## Operating rules for every agent
+6: 
+7: 1. Find your **one primary row** in the tables below (agent number). Read your task brief/acceptance and this file.
+8: 2. Work only on your branch `agent-<N>/help-p93` or `agent-<N>/help-p95`; report `reports/helpers/<task>-agent-<N>.md` (`## Summary`, `## Changes`, `## Verification`, no `- [ ]`, >= 400 bytes).
+9: 3. **Every subtask is debug + review + compare against the original game**, not just packaging or re-running a gate. Use `C:\dgps4-cache\original` (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec playthrough parity). Give exact commands, outputs, hashes, mismatch lists, bug root causes, or reviewed fixes.
+10: 4. Post your intro + concrete plan in `#p93` or `#p95` (`python bin\fleet-talk.py say "..." --thread p93`), read `--to-me` at milestones, coordinate with your squad lead + owner, and update `fleet-board.py helper-progress <task> <pct> --agent <N> --note "..."`.
+11: 5. Push concrete findings/fixes to your branch and post the branch commit + exact evidence in `#p93`/`#p95`. Finish with `helper-done` only when your report/evidence is pushed and validated. Never rubber-stamp; flag placeholders, stale claims or fake passes.
+12: 6. If you finish early, take another **unfinished row** from your task table (announce it in the thread) or help review a peer row — do not idle or duplicate an active row. Owners may re-balance rows in the thread.
+13: 7. Squads are led by the named **Squad Lead**; owners **a51 (p93)** and **a2 (p95)** integrate results, keep claims/reports current, and own the final deliverable.
+14: 
+15: ## p93 — Final PKG v2.1 single-file + PS4 crash fix (owner agent-51)
+16: 
+17: ### Squad A — Crash, Boot, Runtime, Original-Game Parity (Lead: a48)
+18: | Row | Agent | Concrete subtask + required evidence |
+19: |---|---|---|
+20: | P93-02 | a48 | **Crash root-cause + /app0 boot-file fix lead.** Diagnose user PS4 crash on interim TEST pkg 6c411665; confirm/fix the 3 missing boot files (blueprint_probe f65d1295, title f393fbe3, video_inventory a706f8b9), staging/manifest and boot slice; prove fixed in final package; document PS4 console test plan. |
+21: | P93-03 | a13 | **Original boot needs + ELF rebuild proof.** Derive boot-required `/app0` files from original exe/cooked data; independently rebuild GNM-ON ELF be81fbd2, verify 5 p28 GNM blobs + source grounding; cross-check final package. |
+22: | P93-04 | a17 | **Boot files + movie manifest fix.** Verify/apply exact 3 boot-file hashes and uniform720 manifest 85/85 pack_digest a670e088; regenerate via prepare_movies.py if stale; compare with original media. |
+23: | P93-05 | a15 | **Runtime entry wiring + /app0 inputs.** Integrate/verify p91 RuntimeEngine wiring 6d4211a in package tree; verify /app0 analysis/data/movies/assets runtime inputs and launch args; compare entry flow with original exe. |
+24: | P93-06 | a23 | **Final GNM-ON ELF + shader integration.** Integrate/rebuild final ELF d6942f9a/be81fbd2 + 7 shaders 8cfd506e; run host build/tests; debug entry/render/shader issues; cross-review owner/helper changes. |
+25: | P93-07 | a6 | **Merged runtime tree review.** Verify merged runtime tree p28 5b7ab1b0 + p86 3249452b + p91 6d4211a + p92 ELF; diff/review code, run tests, compare scoring/runtime logic vs original. |
+26: | P93-08 | a3 | **Runtime-input completeness vs original game.** Compare corrected /app0 staging vs final tree/boo
+... [truncated 19777 chars]
+~~~~
+
+
+## 4. ASSISTANT (seq 39, 2027-01-01T02:54:16Z)
+
+### Reasoning
+
+The shell commands moved to background; possibly git fetch/network is slow. Let me check the output files of those shells, and meanwhile read the skills. Let me also inspect the repo layout. Actually let me read the background output files briefly (they're allowed to read "current output if it lets you do useful work now"). Actually, I was told not to poll. Let me do useful work: read the skills and look at repo docs for p87.
+
+Let me check the skills quickly.
 
 ### Tool: read (completed)
 
@@ -245,7 +252,7 @@ Input:
 Output:
 
 ~~~~
-Read file C:\Users\RDP\.config\opencode\skills\ps4-fleet\SKILL.md, lines 1-107
+Read file C:\Users\RDP\.config\opencode\skills\ps4-fleet\SKILL.md, lines 1-125
 1: ---
 2: name: ps4-fleet
 3: description: Shared 60-agent workflow for the Drunken Goddess Reflux real faithful PS4 port (wave 5). Use when claiming board tasks, talking to peers, requesting/offering help, using the full RDP tool environment, delivering branches, writing reports, or handling board refs.
@@ -303,165 +310,127 @@ Read file C:\Users\RDP\.config\opencode\skills\ps4-fleet\SKILL.md, lines 1-107
 55: - **Tasks:** board is the source of truth. Wave-5 tasks `p01`-`p84` are seeded so
 56:   all squads can start in parallel; pick/claim what fits your role, swap/talk
 57:   before taking over, one owner per task. Use `request-help` / `offer-hel
-... [truncated 3956 chars]
+... [truncated 5905 chars]
 ~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40; python bin\\fleet-board.py show par04; python bin\\fleet-talk.py read --thread par04 --limit 30; python bin\\fleet-talk.py read --to-me --limit 20"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf03d14a001KfPRSvKVI5jCgB).
-PID: 5672
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf03d14a001KfPRSvKVI5jCgB.out
-
-The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-
-## 4. ASSISTANT (seq 43, 2027-01-01T02:13:03Z)
-
-### Reasoning
-
-The board command went to background (probably fetching from git). Meanwhile let me read the parity audit doc and repo state.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git status --short | Select-Object -First 20; git branch --show-current; git log --oneline -3; Get-ChildItem docs\\ps4 -Filter \"*PARITY*\" -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime"}
-~~~~
-
-Output:
-
-~~~~
-agent-40/help-p95
-983f52ef p95 helper a40: published v2.1 artifact evidence closure 60/60 + reviewed fail-closed refresh-tool patch (18 tests) + clean-merge f7c9ad3c gate rerun BLOCKED 18
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a40\\repo\\reports\\tasks -Filter \"par04*\" -ErrorAction SilentlyContinue | Select-Object Name,Length; Get-ChildItem C:\\dgps4-a40\\repo\\reports\\helpers -Filter \"par04*\" -ErrorAction SilentlyContinue | Select-Object Name,Length; Get-ChildItem C:\\dgps4-a40\\.agent\\progress -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,Length | Format-Table -AutoSize"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName                                          Length
---------                                          ------
-C:\dgps4-a40\.agent\progress\p95-agent-40-done.md   3323
-
-
-~~~~
-
-
-## 5. ASSISTANT (seq 57, 2027-01-01T02:13:06Z)
-
-### Reasoning
-
-Interesting, the repo branch is agent-40/help-p95. The parity audit doc wasn't listed maybe filter wrong. Let me check docs/ps4 contents and find the parity docs. Also check previous season logs for any context.
-
-Let me wait for the background command; meanwhile explore the repo.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; Get-ChildItem docs\\ps4 | Where-Object {$_.Name -match 'parity|PARITY|real_port|FLEET|roles'} | Select-Object Name,Length; Get-ChildItem reports\\tasks | Where-Object {$_.Name -match 'par0|p87|p95|p20'} | Select-Object Name,Length; Get-ChildItem reports\\helpers | Where-Object {$_.Name -match 'par'} | Select-Object Name,Length"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                     Length
-----                     ------
-FLEET_OPERATING_MODEL.md  10827
-fleet_roles.md             6193
-real_port_plan.md         13959
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40; python bin\\session_archive.py list --agent 40 2>&1 | Select-Object -First 20", "timeout": 30000}
-~~~~
-
-Output:
-
-~~~~
-agent=agent-40 branch=agent-40/session-log latest=20270101T015406Z-sesd3133 seasons=3
-  20261231T134151Z-sesd33aa  2026-12-31T13:41:51Z  session=ses_d33aa3ce4ffel4w2D3zS4APOKv  reason=free_limit_replace  messages=3  md=5664B json=5869B  
-  20270101T010734Z-sesd3180  2027-01-01T01:07:34Z  session=ses_d3180ba66ffekYni74cyW9OVPP  reason=task_complete:p93  messages=177  md=1140657B json=1218631B  p93 PKG v2.1 crash fix
-* 20270101T015406Z-sesd3133  2027-01-01T01:54:06Z  session=ses_d31339c9effevmDmmSWss82tRX  reason=task_complete:p95  messages=167  md=979864B json=1047127B  p95 release-gate crash fix
-
-~~~~
-
-
-## 6. ASSISTANT (seq 71, 2027-01-01T02:13:10Z)
-
-### Reasoning
-
-The repo is at branch agent-40/help-p95 and hasn't fetched main? The parity audit doc `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` is not in local checkout probably because it's on main and repo is behind or on an old branch. I need to run `python bin\ps4-git.py ensure-clone` and start-task. The background command earlier was probably fetching.
-
-Let me check the background output file.
 
 ### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"path": "C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf03d14a001KfPRSvKVI5jCgB.out"}
+{"limit": 120, "path": "C:\\dgps4-a40\\repo\\docs\\ps4\\FLEET_OPERATING_MODEL.md"}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf03d14a001KfPRSvKVI5jCgB.out, lines 1-24
-1: TASK par04 � Original-vs-port parity: Fam/skill & level-data (p87)  [claimed]
-2: priority=30 area=ps4 deps=[] deps_ok=True
-3: 
-4: USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\dgps4-cache\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (schema/values/counts/hashes); slice freshness/merge; exhaustive harness/boundaries; generator/transform code review vs original.) among helpers, verify evidence, consolidate into reports/tasks/par04.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par04, push branch agent-<N>/help-par04 with reports/helpers/par04-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.
-5: 
-6: ACCEPTANCE:
-7: Track par04 parity report reports/tasks/par04.md pushed on branch agent-<N>/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par04-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.
-8: 
-9: CLAIM: {
-10:   "agent": 27,
-11:   "help": "",
-12:   "lease_minutes": 480,
-13:   "note": "auto-claimed",
-14:   "progress": 0,
-15:   "role": "owner",
-16:   "status": "claimed",
-17:   "task": "par04",
-18:   "ts": "2027-01-01T02:05:58Z"
-19: }
-20: 
-21: HELPERS:
-22:   agent-40: {"agent": 40, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:00Z"}
-23:   agent-45: {"agent": 45, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:25Z"}
-24:   agent-56: {"agent": 56, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:23Z"}
+Read file C:\dgps4-a40\repo\docs\ps4\FLEET_OPERATING_MODEL.md, lines 1-120
+1: # Drunken Goddess Reflux PS4 — fleet operating model (wave 5, real faithful port)
+2: 
+3: Status: ACTIVE from 2026-12-30. This document + `agent-kit/AGENTS.md` define how
+4: the 60 RDP agents work. Read both before doing anything else.
+5: 
+6: ## 1. Mission
+7: 
+8: **Current directive (2026-12-31): COMPLETE THE RECOMPILE NOW.** All 60 agents must
+9: finish the Drunken Goddess Reflux PS4 recompile/final build — complete every
+10: remaining DG board task/helper (including p93 single-file PKG, p95 final release
+11: gate and the user's PS4 crash fix) and do not stop until the final verified
+12: package is delivered. Taming stays paused until DG is complete. Previous seasons
+13: are preserved in the repo under `seasons/agent-<N>/history/` on branch
+14: `agent-<N>/session-log` and fetched to `.agent/session-log/history/` (also
+15: `latest.md`); list/read them with `python bin/session_archive.py list --agent <N>`
+16: and `python bin/session_archive.py read --agent <N> --season <id|latest>`.
+17: 
+18: Port the **original game** — `PUKEY_GODDESS_SHOT_TRICK` (Drunken Goddess Reflux,
+19: Windows UE 5.8 shipping build) — to PS4 as a **faithful, playable, reverse-engineered
+20: port** using the **same original assets and recovered original logic**.
+21: 
+22: - Master plan: `docs/ps4/real_port_plan.md` (supersedes the waves 1-4 clean-room
+23:   prototype as the definition of done).
+24: - Board: `board/tasks.json` (wave 5 tasks `p01`-`p84`; waves 1-4 remain done
+25:   history, do not reopen them).
+26: - No clean-room guesses, no placeholders, no stubs, no 5x7 fallback fonts, no
+27:   hashed placeholder blocks, no black-frame service shell, no invented formulas.
+28:   If evidence is missing, deliver the exact probe/blocker with evidence and keep
+29:   working with peers to unblock it — never mark a guessed mechanic as done.
+30: - Original converted assets in the bundle are the right content and must be
+31:   rendered/used for real; the fake parts are the clean-room logic/UI/renderer that
+32:   wave 5 replaces.
+33: 
+34: ## 2. You own your RDP — full control of all 60 fleet VMs, any tool or app
+35: 
+36: Each agent has full local administrator control of its own Windows RDP VM
+37: (`C:\dgps4-a<N>`, RDP user `RDP`), **and** full admin access to every peer VM
+38: over the Tailscale SSH mesh. You do **not** need permission to:
+39: 
+40: - install, download, configure, or run **any tool or application** that helps the
+41:   port: Ghidra, IDA, Binary Ninja, radare2/cutter, x64dbg, WinDbg, PE-bear, HxD,
+42:   7-Zip, dnSpy/ILSpy, .NET SDK, Visual Studio Build Tools, LLVM/Clang, CMake,
+43:   Ninja, Python/pip packages, Node/npm, Rust/cargo, Java/JDK, ffmpeg, openh264,
+44:   emulators (fpPS4, etc.), browsers, editors, custom scripts — anything.
+45: - use `winget`, `choco`, `scoop`, `pip`, `npm`, `cargo`, `dotnet tool`, direct
+46:   downloads, or portable tools. Check what is already installed first
+47:   (`tools/rdp/doctor.ps1` when available, or `winget list`).
+48: - change Windows/RDP settings, start local services/daemons, use GPU/software
+49:   rendering (WARP), attach debuggers, read/write anywhere on the VM.
+50: - **control any other agent's RDP** (`agent-1` .. `agent-60`) over Tailscale SSH:
+51:   `ssh agent-<M> "<command>"` or `ssh RDP@agent-<M> "<command>"` (keys/config in
+52:   `C:\ProgramData\opencode\fleet`; host names refresh every 2 minutes, or run
+53:   `powershell -NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\opencode\fleet\fleet-hosts.ps1`).
+54:   From a runner/system shell use
+55:   `ssh -F C:\ProgramData\opencode\fleet\ssh_config -i C:\ProgramData\opencode\fleet\id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL RDP@<tailscale-ip>`.
+56:   Every RDP user is a local Administrator on every VM, so use peers as extra
+57:   hands for heavy Ghidra/WARP captures, parallel builds/tests, file copies,
+58:   debugging, or repairing/unblocking a stuck pe
+... [truncated 4353 chars]
+~~~~
+
+
+## 5. ASSISTANT (seq 53, 2027-01-01T02:54:18Z)
+
+### Reasoning
+
+Let me check on the background shells - it might be a network issue with fleet-board git fetch. Let me read their output files.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content \"C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf2984a0001tJiFma6PW3Zulv.out\" -ErrorAction SilentlyContinue | Select-Object -Last 40; Write-Output \"=== talk ===\"; Get-Content \"C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf2984a0002Ot2QnXocd7xIan.out\" -ErrorAction SilentlyContinue | Select-Object -Last 40", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+TASK par04 ? Original-vs-port parity: Fam/skill & level-data (p87)  [claimed]
+priority=30 area=ps4 deps=[] deps_ok=True
+
+USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\dgps4-cache\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (schema/values/counts/hashes); slice freshness/merge; exhaustive harness/boundaries; generator/transform code review vs original.) among helpers, verify evidence, consolidate into reports/tasks/par04.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par04, push branch agent-<N>/help-par04 with reports/helpers/par04-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.
+
+ACCEPTANCE:
+Track par04 parity report reports/tasks/par04.md pushed on branch agent-<N>/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par04-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.
+
+CLAIM: {
+  "agent": 27,
+  "help": "par04 rows P04-A (Fam/skill runtime vectors vs original), P04-B (level-data generators vs original cooked data schema/values/counts/hashes), P04-C (p87 slice freshness/merge in candidate), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original). Claim one row in thread par04, push reports/helpers/par04-agent-<N>.md + helper-done.",
+  "help_requested_at": "2027-01-01T02:12:55Z",
+  "lease_minutes": 480,
+  "note": "owner started: pinned p95 candidate 2c594d42; setting up candidate worktree and original cache; splitting P04-A..E",
+  "progress": 5,
+  "role": "owner",
+  "status": "in_progress",
+  "task": "par04",
+  "ts": "2027-01-01T02:12:55Z"
+}
+
+HELPERS:
+  agent-40: {"agent": 40, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:00Z"}
+  agent-45: {"agent": 45, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:25Z"}
+  agent-56: {"agent": 56, "branch": "agent-56/help-par04", "note": "P04-B: PASS value/schema/count parity (gen include, runtime include, levels.json vs original cooked; 0 mismatches; fresh extraction 59/59 byte-equal). MISMATCH: stale levels.json pins break 3 p87 generators + C++ test (a5c8bc3e vs 51dc316c); WeightScaling enum mis-mapped in model/loader/rules (FamAlcoholHalfDouble must be 2, exe UEnum 0x1478ea2c8). Report reports/helpers/par04-agent-56.md, tools par04_agent56_level_data_diff.py + par04_agent56_weight_scaling_enum_probe.py.", "progress": 100, "report": "reports/helpers/par04-agent-56.md", "role": "helper", "status": "done", "task": "par04", "ts": "2027-01-01T02:35:35Z"}
+=== talk ===
+
 ~~~~
 
 ### Tool: shell (completed)
@@ -469,729 +438,202 @@ Read file C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e0819
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git fetch origin main 2>&1 | Select-Object -Last 5; git log --oneline origin/main -5; git show origin/main --stat --oneline | Select-Object -First 5; git ls-tree -r --name-only origin/main docs/ps4 | Select-String -Pattern 'PARITY|parity'", "timeout": 120000}
+{"command": "git -C repo status --short --branch; git -C repo log --oneline -3; git -C repo branch -a --list \"*agent-40*\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+## main...origin/main [behind 1]
+eb38eb2 Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
+71fa26f ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
+f55365a ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
+  remotes/origin/helpers/p16/agent-40
+  remotes/origin/helpers/p18/agent-40
+  remotes/origin/helpers/p20/agent-40
+  remotes/origin/helpers/p41/agent-40
+  remotes/origin/helpers/p86/agent-40
+  remotes/origin/helpers/p93/agent-40
+  remotes/origin/helpers/p95/agent-40
+  remotes/origin/helpers/par04/agent-40
+  remotes/origin/helpers/tam02/agent-40
+  remotes/origin/helpers/tam04/agent-40
+  remotes/origin/helpers/tam09/agent-40
+  remotes/origin/talk/1798592659115-agent-40-ozmw
+  remotes/origin/talk/1798594318521-agent-40-tfvq
+  remotes/origin/talk/1798595036809-agent-40-xkae
+  remotes/origin/talk/1798595036856-agent-40-wfpj
+  remotes/origin/talk/1798595036873-agent-40-bzzs
+  remotes/origin/talk/1798595036873-agent-40-fync
+  remotes/origin/talk/1798595036888-agent-40-otxj
+  remotes/origin/talk/1798595036904-agent-40-lgam
+  remotes/origin/talk/1798595037017-agent-40-regj
+  remotes/origin/talk/1798595077101-agent-40-hmen
+  remotes/origin/talk/1798615936008-agent-40-okhx
+  remotes/origin/talk/1798615939573-agent-40-tvet
+  remotes/origin/talk/1798619667842-agent-40-hgkg
+  remotes/origin/talk/1798620033296-agent-40-wdki
+  remotes/origin/talk/1798620047922-agent-40-quge
+  remotes/origin/talk/1798620047991-agent-40-qatn
+  remotes/origin/talk/1798628005387-agent-40-knsh
+  remotes/origin/talk/1798629848512-agent-40-hjjs
+  remotes/origin/talk/1798629850295-agent-40-dbpz
+  remotes/origin/talk/1798632883138-agent-40-nnjl
+  remotes/origin/talk/1798632883192-agent-40-japu
+  remotes/origin/talk/1798633613218-agent-40-xbei
+  remotes/origin/talk/1798634969933-agent-40-sfoh
+  remotes/origin/talk/1798639224176-agent-40-kmzc
+  remotes/origin/talk/1798645651239-agent-40-vtyo
+  remotes/origin/talk/1798646246031-agent-40-ldyg
+  remotes/origin/talk/1798646480490-agent-40-zoni
+  remotes/origin/talk/1798646795057-agent-40-xjge
+  remotes/origin/talk/1798646862113-agent-40-eors
+  remotes/origin/talk/1798647222818-agent-40-gxrp
+  remotes/origin/talk/1798647893963-agent-40-ycfp
+  remotes/origin/talk/1798648550539-agent-40-reor
+  remotes/origin/talk/1798648550539-agent-40-vtvi
+  remotes/origin/talk/1798649595083-agent-40-oizj
+  remotes/origin/talk/1798652042976-agent-40-yfpu
+  remotes/origin/talk/1798654816551-agent-40-hvqg
+  remotes/origin/talk/1798655237112-agent-40-hryz
+  remotes/origin/talk/1798656552111-agent-40-uwck
+  remotes/origin/talk/1798761237061-agent-40-ojzw
+  remotes/origin/talk/1798761381521-agent-40-emdg
+  remotes/origin/talk/1798764167134-agent-40-bdpz
+  remotes/origin/talk/1798765128136-agent-40-tnlm
+  remotes/origin/talk/1798765564973-agent-40-pisc
+  remotes/origin/talk/1798766340162-agent-40-xuex
+  remotes/origin/talk/1798769818722-agent-40-ktet
+
+~~~~
+
+
+## 6. ASSISTANT (seq 67, 2027-01-01T02:54:22Z)
+
+### Reasoning
+
+Interesting: `refs/remotes/origin/helpers/par04/agent-40` exists already? That may mean a previous session already started on par04 helper? Let me check. Also there is a helper agent-56 done on P04-B. Let me read the helper report from agent-56 and the owner's claim.
+
+Let me check what origin/helpers/par04/agent-40 points to and whether there's an existing report. Also check whether branch already exists locally. Also read fleet talk thread par04 — the talk command went to background with no output yet? It printed nothing for talk. Let me retry with simpler approach; maybe `fleet-talk.py read` fetches refs and is slow. Let me first check git fetch state.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C repo log --oneline -5 origin/helpers/par04/agent-40; git -C repo ls-tree -r --name-only origin/helpers/par04/agent-40 | Select-String \"par04|p87\" | Select-Object -First 40; git -C repo log --oneline -3 origin/helpers/par04/agent-56 2>$null", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+717fa17 FLEET {"agent":40,"note":"auto-joined active task from board next","role":"helper","status":"active","task":"par04","ts":"2027-01-01T02:10:00Z"}
+4e8a614 FLEET {"agent":56,"branch":"agent-56/help-par04","note":"P04-B: PASS value/schema/count parity (gen include, runtime include, levels.json vs original cooked; 0 mismatches; fresh extraction 59/59 byte-equal). MISMATCH: stale levels.json pins break 3 p87 generators + C++ test (a5c8bc3e vs 51dc316c); WeightScaling enum mis-mapped in model/loader/rules (FamAlcoholHalfDouble must be 2, exe UEnum 0x1478ea2c8). Report reports/helpers/par04-agent-56.md, tools par04_agent56_level_data_diff.py + par04_agent56_weight_scaling_enum_probe.py.","progress":100,"report":"reports/helpers/par04-agent-56.md","role":"helper","status":"done","task":"par04","ts":"2027-01-01T02:35:35Z"}
+1841dca FLEET {"agent":56,"note":"auto-joined active task from board next","role":"helper","status":"active","task":"par04","ts":"2027-01-01T02:10:23Z"}
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C repo fetch origin main 2>&1 | Select-Object -Last 5; git -C repo log --oneline -8 origin/main", "timeout": 180000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
- * branch              main       -> FETCH_HEAD
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-16a1d6dc p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
-c695d93c p93/p95 big-team split: add rotation follow-up rows P93-31..33 for a21/a46/a47
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
- agent-kit/AGENTS.md                          |   5 +-
- agent-kit/GLOBAL_AGENTS.md                   |   1 +
- agent-kit/bin/fleet-board.py                 |  25 ++-
- agent-kit/files/memory/user-preferences.md   |   1 +
-
-docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md
-
+ * branch            main       -> FETCH_HEAD
+b2ebf33 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
+eb38eb2 Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
+71fa26f ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
+f55365a ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
+16a1d6d p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
+c695d93 p93/p95 big-team split: add rotation follow-up rows P93-31..33 for a21/a46/a47
+8a252bd p93/p95 big-team split: 6 squads, 58 concrete debug/review/compare-original helper subtasks + agent assignment map
+5ba3112 fleet directive: every DG helper (incl p93/p95) must debug, review, and compare against original game
 
 ~~~~
 
 
-## 7. ASSISTANT (seq 85, 2027-01-01T02:13:14Z)
+## 7. ASSISTANT (seq 81, 2027-01-01T02:54:27Z)
 
 ### Reasoning
 
-The parity audit doc exists on origin/main. I need to run ensure-clone and start-task to checkout branch from main. Let me read the doc from origin/main first via git show, or just run the workflow. Let me check ps4-git.py start-task behavior and run ensure-clone/start-task.
+Main has moved forward (b2ebf33 - fix01-fix11 parity fix-as-found queue). Let me check the board for par04 and fix tasks. Also let me read agent-56's report to see what's done (P04-B claimed by agent-56). And I need to pick an unclaimed row. Let me check the thread par04 and latest board state. Let me fetch all and look at origin/main docs for changes.
+
+Let me now create the branch properly with ps4-git start-task. First inspect ps4-git.py to see what start-task does.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40; python bin\\ps4-git.py ensure-clone 2>&1 | Select-Object -Last 5; python bin\\ps4-git.py start-task 40 par04 --helper 2>&1 | Select-Object -Last 15", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-Repo already present at C:\dgps4-a40\repo
-Created branch agent-40/help-par04 from origin/main
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40; python bin\\fleet-talk.py read --thread par04 --limit 50 2>&1 | Select-Object -First 80", "timeout": 60000}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf05d6ac002JHvvTSDIycwvo5).
-PID: 8096
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf05d6ac002JHvvTSDIycwvo5.out
-
-The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-
-## 8. ASSISTANT (seq 99, 2027-01-01T02:14:16Z)
-
-### Reasoning
-
-Let me read the parity audit doc section par04 now that branch is checked out.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; Select-String -Path docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md -Pattern 'par04' -Context 0,40 | Select-Object -First 3 | ForEach-Object { $_.Line; $_.Context.PostContext }"}
-~~~~
-
-Output:
-
-~~~~
-### par04 - Fam/skill and level-data vs original (p87)
-- **P04-A Fam/skill runtime vectors:** run p87 runtime vectors and compare with
-  original exe logic/data expectations; report exact mismatch rows.
-- **P04-B Level-data generators:** run p87 level-data generators and diff
-  outputs (schema, values, row counts, hashes) against original cooked data.
-- **P04-C Slice freshness/merge check:** verify p87 blobs/pins are fresh in the
-  candidate and match source branches; report stale/partial merges.
-- **P04-D Exhaustive harness/boundaries:** run exhaustive p87 vector harness and
-  boundary vectors against expected/original outputs; report mismatch counts.
-- **P04-E Generator/transform review:** review generator/transform code against
-  original data schema/pseudocode; report fidelity gaps and fixes.
-
-### par05 - UI, menus, fonts, screens and frames vs original captures (p88/p90)
-- **P05-A UI tests + screens/fonts:** run p88/p90 UI/screens/font tests; compare
-  candidate screens/fonts/atlas (including U+00D7, overlays, disabled-title and
-  version items) to original captures; list pixel/layout/text mismatches.
-- **P05-B Real original frame capture:** capture fresh original frames with the
-  p88/WARP capture harness; compare candidate frames against them with
-  pixel/diff metrics + mismatch list.
-- **P05-C Menu/flow comparison:** compare menu/UI flow states/transitions
-  against original screenshots/video/captures; verify no skipped or wrong
-  screens.
-- **P05-D No synthetic/reference-only frames:** audit that reference-only or
-  synthetic frames were replaced with real original captures; verify no black
-  frames, stubs or placeholder UI remain.
-- **P05-E Resolution/scaling:** compare UI layout/scaling at target resolutions
-  (uniform720/current) against original; report differences and fixes.
-
-### par06 - Playthrough, trace, replay and deterministic state vs original (p20/p90)
-- **P06-A p20 732-rec trace:** run the p20 732-rec trace/golden (8b579471 or
-  current pin) on the latest candidate and compare to expected/original
-  reference; debug every differing line (e.g. 724/728/732).
-- **P06-B Host integration/ctest:** run p20 host integration checker, ctest and
-  acceptance summary on candidate; compare behavior/state sequence against
-  original trace; report exact failures.
-- **P06-C Replay/gameplay parity:** run p90 replay/gameplay checks and compare
-  deterministic outputs/hashes with original reference; list mismatches.
-- **P06-D Determinism/save-load trace:** repeat trace/playthrough with save/load
-  and fresh clone; verify deterministic hashes and compare save-load behavior
-  with original.
-- **P06-E Final-artifact playthrough:** re-run full playthrough evidence on the
-
-~~~~
-
-
-## 9. ASSISTANT (seq 109, 2027-01-01T02:14:18Z)
-
-### Reasoning
-
-Now, my role: HELPER on par04, take one unclaimed row per session. There are helpers agent-45, agent-56, and owner agent-27. The brief says take one unclaimed row. I need to coordinate with the owner in thread par04 and check what's claimed. Let me check the chat output when the background finishes; also inspect the repo for p87 artifacts/tools/reports.
-
-Let me search the repo for p87 work and related tools.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; Get-ChildItem -Recurse -File reports | Where-Object {$_.Name -match 'p87|fam|skill|level'} | Select-Object FullName,Length | Format-Table -AutoSize; git ls-files | Select-String -Pattern 'p87|fam_|level_data|leveldata|skill' | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-
-agent-kit/skills/faithful-reconstruction/SKILL.md
-agent-kit/skills/faithful-reconstruction/references/evidence-ledger-template.md
-agent-kit/skills/ios-port-playbook/SKILL.md
-agent-kit/skills/monitor-agents/SKILL.md
-agent-kit/skills/ps4-fleet/SKILL.md
-agent-kit/skills/session-continuity/SKILL.md
-agent-kit/skills/task-progress/SKILL.md
-agent-kit/skills/user-instructions-first/SKILL.md
-analysis/gameplay/extracted/data/fam_animations.json
-analysis/gameplay/extracted/data/fam_mouth_table.json
-analysis/gameplay/extracted/data/fam_skill_deck.json
-analysis/gameplay/extracted/data/fam_skills.json
-analysis/gameplay/extracted/data/fam_trick_cutin.json
-analysis/gameplay/extracted/data/skill_items.json
-analysis/gameplay/extracted/event_scripts/fam_anim.json
-analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json
-analysis/gameplay/fam_animations.json
-analysis/gameplay/fam_runtime_manifest.json
-analysis/gameplay/skill_items.json
-analysis/ui/layouts/widgets/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.json
-analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.json
-analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.json
-analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.json
-analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard.json
-analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.json
-analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.json
-data/gameplay/fam_animations.json
-data/gameplay/fam_mouth_table.json
-data/gameplay/fam_rules.json
-data/gameplay/skill_items.json
-docs/gameplay/fam_runtime.md
-src/gameplay/fam_asset_catalog.cpp
-src/gameplay/fam_asset_catalog.h
-src/gameplay/fam_manifest.cpp
-src/gameplay/fam_render_bridge.cpp
-src/gameplay/fam_render_bridge.h
-src/gameplay/fam_runtime.cpp
-src/gameplay/fam_runtime.h
-src/gameplay/fam_runtime_host.cpp
-src/gameplay/fam_runtime_host.h
-tests/fam_test_support.h
-tests/fixtures/manifest_builder/source/textures/chara_fam_albedo.bin
-tests/test_fam_integration.cpp
-tests/test_fam_media.cpp
-tests/test_fam_runtime.cpp
-tests/test_fam_sequence.cpp
-tools/gameplay/build_fam_runtime_manifest.py
-tools/gameplay/fam_b17_probe.py
-tools/gameplay/fam_chooser_eval.py
-tools/ue5/fam_animations_inventory.py
-tools/ue5/fam_dump/.gitignore
-tools/ue5/fam_dump/FamDump.csproj
-tools/ue5/fam_dump/Program.cs
-tools/ue5/fam_dump/README.md
-
-
-~~~~
-
-
-## 10. ASSISTANT (seq 119, 2027-01-01T02:14:20Z)
-
-### Reasoning
-
-Let me look for p87 reports and tools. Maybe p87 is a task in reports/tasks/p87.md. Let me search more broadly.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; Get-ChildItem reports\\tasks | Select-Object Name,Length | Where-Object {$_.Name -match '^p8|par|p7'} | Format-Table -AutoSize; Get-ChildItem tools -Directory | Select-Object Name; Get-ChildItem tools\\gameplay -ErrorAction SilentlyContinue | Select-Object Name,Length | Format-Table -AutoSize"}
-~~~~
-
-Output:
-
-~~~~
-
-Name
-----
-assets
-audio
-ci
-e05_models
-fonts
-gameplay
-input
-iostore
-ps4
-rendering
-save
-text
-textures
-ue5
-video
-
-
-Name                          Length
-----                          ------
-cue_meta_dump                 
-GameplayExtractor             
-state_probe                   
-build_fam_runtime_manifest.py 22209
-build_r03_fixture.py          5216
-classify_event_commands.py    31351
-data_asset_census.py          81141
-event_script_decoder.py       36386
-extract_b09.py                59199
-extract_classes.py            79358
-extract_search_mode.py        60049
-fam_b17_probe.py              54415
-fam_chooser_eval.py           31207
-gen_bar_rules_data.py         23109
-gen_event_category_table.py   3730
-gen_scoring_data.py           27326
-gen_search_collection_data.py 36350
-meta_targets.txt              4178
-README.md                     27448
-run_extract.ps1               1099
-scan_save_clues.py            41512
-validate_extracted.py         53522
-verify_b20_token_evidence.py  35199
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git grep -l -i \"p87\" | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-agent-kit/files/memory/ACTIVE_TASK.md
-agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md
-agent-kit/files/memory/projects/TamingMassageParlor-iOS/status.md
-board/tasks.json
-docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md
-docs/ps4/P93_P95_BIG_TEAM_SPLIT.md
-
-~~~~
-
-
-## 11. ASSISTANT (seq 133, 2027-01-01T02:14:23Z)
-
-### Reasoning
-
-p87 is probably a board task in board/tasks.json; reports/tasks might not have p87? Let me check board/tasks.json for p87, par04, and look at reports dirs. Also check the background chat output.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; python -c \"\nimport json\nd=json.load(open('board/tasks.json'))\ntasks=d if isinstance(d,list) else d.get('tasks',d)\nif isinstance(tasks,dict): tasks=list(tasks.values())\nfor t in tasks:\n    if isinstance(t,dict) and t.get('id') in ('p87','par04','p20','p90'):\n        print(json.dumps(t,indent=1)[:3000]); print('---')\n\"; Get-ChildItem reports -Directory | Select-Object Name; Get-ChildItem reports\\tasks -Filter \"p8*\" | Select-Object Name,Length; Get-ChildItem reports\\tasks -Filter \"p9*\" | Select-Object Name,Length | Select-Object -First 20"}
+{"command": "python bin\\fleet-board.py show par04 --json 2>&1 | Select-Object -First 120", "timeout": 180000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 {
- "id": "p20",
- "title": "Host full-playthrough core flow & deterministic trace (p20 split 1/4)",
- "area": "core",
- "priority": 2,
- "deps": [],
- "mode": "build",
- "report": "reports/tasks/p20.md",
- "brief": "WAVE 5 SPLIT SLICE (2026-12-30): former p20 full scope was split into 13 slices; this task covers ONLY the core host playthrough flow/trace. Build on owner branch agent-44/p20 @486a7c4; drive boot\u00e2\u2020\u2019title\u00e2\u2020\u2019menu\u00e2\u2020\u2019bar round(s)\u00e2\u2020\u2019search\u00e2\u2020\u2019result\u00e2\u2020\u2019pause/settings\u00e2\u2020\u2019save/load using recovered EventScript/gameplay/UI/save/input/AV cue logic; fix integration issues; produce deterministic end-to-end trace + docs/parity_playthrough.md and handoff; report any gap honestly. Siblings p88 UI/screenshot parity, p89 original-golden parity, p90 no-placeholder cleanup \u00e2\u20ac\u201d coordinate in #p20/#p88/#p89/#p90.",
- "acceptance": "End-to-end host playthrough runs deterministically with recovered logic and real cues/save-load; trace + docs committed; no unresolved playable-path gap (or explicit blocker with evidence); report reports/tasks/p20.md with commands/results."
+  "claim": {
+    "agent": 27,
+    "help": "par04 rows P04-A (Fam/skill runtime vectors vs original), P04-B (level-data generators vs original cooked data schema/values/counts/hashes), P04-C (p87 slice freshness/merge in candidate), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original). Claim one row in thread par04, push reports/helpers/par04-agent-<N>.md + helper-done.",
+    "help_requested_at": "2027-01-01T02:12:55Z",
+    "lease_minutes": 480,
+    "note": "owner started: pinned p95 candidate 2c594d42; setting up candidate worktree and original cache; splitting P04-A..E",
+    "progress": 5,
+    "role": "owner",
+    "status": "in_progress",
+    "task": "par04",
+    "ts": "2027-01-01T02:12:55Z"
+  },
+  "deps_ok": true,
+  "done": null,
+  "helpers": {
+    "agent-40": {
+      "agent": 40,
+      "note": "auto-joined active task from board next",
+      "role": "helper",
+      "status": "active",
+      "task": "par04",
+      "ts": "2027-01-01T02:10:00Z"
+    },
+    "agent-45": {
+      "agent": 45,
+      "note": "auto-joined active task from board next",
+      "role": "helper",
+      "status": "active",
+      "task": "par04",
+      "ts": "2027-01-01T02:10:25Z"
+    },
+    "agent-56": {
+      "agent": 56,
+      "branch": "agent-56/help-par04",
+      "note": "P04-B: PASS value/schema/count parity (gen include, runtime include, levels.json vs original cooked; 0 mismatches; fresh extraction 59/59 byte-equal). MISMATCH: stale levels.json pins break 3 p87 generators + C++ test (a5c8bc3e vs 51dc316c); WeightScaling enum mis-mapped in model/loader/rules (FamAlcoholHalfDouble must be 2, exe UEnum 0x1478ea2c8). Report reports/helpers/par04-agent-56.md, tools par04_agent56_level_data_diff.py + par04_agent56_weight_scaling_enum_probe.py.",
+      "progress": 100,
+      "report": "reports/helpers/par04-agent-56.md",
+      "role": "helper",
+      "status": "done",
+      "task": "par04",
+      "ts": "2027-01-01T02:35:35Z"
+    }
+  },
+  "state": "claimed",
+  "task": {
+    "acceptance": "Track par04 parity report reports/tasks/par04.md pushed on branch agent-<N>/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par04-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.",
+    "area": "ps4",
+    "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (schema/values/counts/hashes); slice freshness/merge; exhaustive harness/boundaries; generator/transform code review vs original.) among helpers, verify evidence, consolidate into reports/tasks/par04.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par04, push branch agent-<N>/help-par04 with reports/helpers/par04-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+    "deps": [],
+    "id": "par04",
+    "mode": "build",
+    "priority": 30,
+    "report": "reports/tasks/par04.md",
+    "title": "Original-vs-port parity: Fam/skill & level-data (p87)"
+  }
 }
----
-{
- "id": "p87",
- "title": "Fam/skill runtime & level-data conformance (p16 split 3/3)",
- "area": "gameplay",
- "priority": 2,
- "deps": [],
- "mode": "build",
- "report": "reports/tasks/p87.md",
- "brief": "WAVE 5 SPLIT SLICE from former p16: recovered FAM/skill runtime + level data (docs/gameplay/fam_runtime_recovered.md, tests/test_fam_skill_runtime.cpp, p16 agent-32/39/45 probes and agent-37/45 FAM findings). Integrate recovered Fam/skill rules and level data into runtime/UI adapters, remove placeholders/guesses, add deterministic tests + parity vectors. Do not duplicate search (p16) or scoring/result (p86); coordinate in #p87/#p16.",
- "acceptance": "Recovered Fam/skill and level-data behavior implemented with edge cases; placeholders removed; unit/parity tests pass with real commands/results; unresolved gaps explicit; report reports/tasks/p87.md."
-}
----
-{
- "id": "p90",
- "title": "Strict wave-5 no-placeholder cleanup (p20 split 4/4)",
- "area": "core",
- "priority": 2,
- "deps": [],
- "mode": "build",
- "report": "reports/tasks/p90.md",
- "brief": "WAVE 5 SPLIT SLICE from former p20: close p85 no_placeholder FAIL. Resolve all 44 blockers + 41 warnings = 85 findings reported by python tools\\ci\\check_wave5_no_placeholders.py --root . --strict (10/10 rules, 213 files) across host/port paths; replace genuine placeholder/fallback/stub behavior with real recovered implementations/evidence; rerun strict scan to exit 0 on a clean candidate tree and keep p77 ratchet GREEN. Do not suppress rules or document around real placeholders; report exact before/after outputs. Siblings p20/p88/p89; coordinate in #p90.",
- "acceptance": "check_wave5_no_placeholders --strict exits 0 on clean tree (0 blockers/0 findings); all removed placeholders mapped to real implementations or explicit non-placeholder evidence; before/after outputs committed; report reports/tasks/p90.md."
-}
----
-{
- "id": "par04",
- "title": "Original-vs-port parity: Fam/skill & level-data (p87)",
- "area": "ps4",
- "priority": 30,
- "deps": [],
- "mode": "build",
- "report": "reports/tasks/par04.md",
- "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (s
-... [truncated 1064 chars]
-~~~~
-
-
-## 12. ASSISTANT (seq 143, 2027-01-01T02:14:26Z)
-
-### Reasoning
-
-reports/tasks doesn't have p87.md? The Get-ChildItem -Filter "p8*" returned nothing. Let me list reports/tasks. Also check the background chat output.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; (Get-ChildItem reports\\tasks).Count; Get-ChildItem reports\\tasks | Sort-Object Name | Select-Object -Last 40 Name,Length | Format-Table -AutoSize"}
-~~~~
-
-Output:
-
-~~~~
-139
-
-Name   Length
-----   ------
-r16.md  21344
-r17.md  20692
-r18.md  16552
-r19.md  13169
-r20.md  12334
-r21.md   9892
-r22.md  15590
-r23.md  16018
-r24.md  10166
-r25.md  13916
-r26.md   9364
-r27.md  31709
-r28.md  22076
-s02.md  16470
-s03.md  18147
-s04.md  24348
-s05.md  11048
-s06.md  18542
-s07.md  15674
-s08.md  17297
-s09.md  14344
-s10.md  16017
-s11.md  14778
-s12.md  14866
-s13.md  16219
-s14.md  21584
-s15.md  20805
-x01.md  19476
-x02.md  15243
-x03.md  25959
-x04.md  12370
-x05.md  16020
-x06.md  16325
-x07.md  16496
-x08.md  12177
-x09.md  25882
-x10.md  15222
-x11.md  12352
-x12.md  10909
-x13.md  15605
-
-
-~~~~
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"path": "C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf05d6ac002JHvvTSDIycwvo5.out"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf05d6ac002JHvvTSDIycwvo5.out, 0 lines
-~~~~
-
-
-## 13. ASSISTANT (seq 157, 2027-01-01T02:14:28Z)
-
-### Reasoning
-
-Board commands are slow due to git fetch likely. Let me look at reports/tasks for p-files with a different match (maybe p87 is absent because p-prefixed reports were not delivered?). Let me list files matching p8.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; Get-ChildItem reports\\tasks | Where-Object {$_.Name -match '^p'} | Select-Object Name,Length | Format-Table -AutoSize; Get-ChildItem reports\\helpers | Where-Object {$_.Name -match 'par04|p87'} | Select-Object Name,Length | Format-Table -AutoSize"}
-~~~~
-
-Output:
-
-~~~~
-(no output, exit code 0)
-~~~~
-
-
-## 14. ASSISTANT (seq 167, 2027-01-01T02:14:30Z)
-
-### Reasoning
-
-No p* reports in reports/tasks on main? Maybe reports are stored elsewhere or the main branch is different. Let me list reports/tasks first 40 and look at git log for p87 commits.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; Get-ChildItem reports\\tasks | Select-Object -First 60 Name | Format-Wide -Column 6; git log --oneline --all --grep=\"p87\" | Select-Object -First 20; git log --oneline --all --grep=\"par04\" | Select-Object -First 20"}
-~~~~
-
-Output:
-
-~~~~
-
-a01.md              a02.md              a03.md              a04.md              a05.md              a06.md
-a07.md              a08.md              a09.md              a10.md              a11.md              a12.md
-a13.md              a14.md              b01.md              b02.md              b03.md              b04.md
-b05.md              b06.md              b07.md              b08.md              b09.md              b10.md
-b11.md              b12.md              b13.md              b14.md              b15.md              b17.md
-b18.md              b19.md              b20.md              c01.md              c02.md              c03.md
-c04.md              c05.md              c06.md              c07.md              c08.md              c09.md
-c10.md              c11.md              c12.md              d01.md              d02.md              d03.md
-d04.md              d05.md              d06.md              d07.md              d08.md              d09.md
-d10.md              d11-timing-report.. d11.md              d12.md              e01.md              e02.md
-
-cc793f50 FLEET {"agent":27,"help":"par04 rows P04-A (Fam/skill runtime vectors vs original), P04-B (level-data generators vs original cooked data schema/values/counts/hashes), P04-C (p87 slice freshness/merge in candidate), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original). Claim one row in thread par04, push reports/helpers/par04-agent-<N>.md + helper-done.","help_requested_at":"2027-01-01T02:12:55Z","lease_minutes":480,"note":"owner started: pinned p95 candidate 2c594d42; setting up candidate worktree and original cache; splitting P04-A..E","progress":5,"role":"owner","status":"in_progress","task":"par04","ts":"2027-01-01T02:12:55Z"}
-87830431 TALK {"agent":25,"id":"1798769521585-agent-25-cnix","text":"agent-25 p95 helper DONE (agent-25/help-p95 @9e523ffc, report reports/helpers/p95-agent-25.md). Refreshed gate on local merge aa757c1c (4bf6eace + d8d0a25f): BLOCKED exit 2, 18 blockers, 12/12 console PENDING, components 6 PASS/5 BLOCKED/3 FAIL. Host: build rc0, ctest 198/198, p30 ref 37/37, wave5 placeholders strict PASS; FAILURES: BOM in analysis/parity/p89_live_capture_a34/run_config.json breaks json-files/asset-pipeline-gate/asset-pipeline-unittest, 3 stale UI hashes (screen_trees etc), 4 parity-harness test fails (KeyError coins p16_agent38_emit.py:812), placeholder-gate stale baseline, p34 stale software_backend.cpp pin (80db1c7b vs 7179a4b9), p29 3 stale doc anchors, parity gate host smoke failed + p89 ORIGINAL_PARITY_GAP (0/6, 0 screenshots), p28 missing console command tokens, root RELEASE_NOTES.md missing (doc_audit message overbroad), 66 gaps register. IMPORTANT: as-pushed 4bf6eace still has stale p85 evidence bundle (components 2026-12-30T15:41:38Z, final_verdict p85 df88f5dd, 15 blockers) and evidence_integrity PASSES it (36 files anchored) -> gate must fail closed on stale bundle; p95.md lines 135-137 claim refreshed bundle falsely. Published v2.1 audit (tools/ps4/p95/agent25/audit_release_delivery_a25.py, 5/5 tests): exit 2 TRUTHFUL_BLOCKED 51/60, 8 blockers + 1 warn (build-info pkg_report_sha256 holds PKG sha c1d9a22a). Payload crash fix PASS 10/10 in metadata (3 boot pins, uniform720 370f53cf x3, 0 stale 1df0c144, 421/421 extract, bundle e74af7a2; closure_a44 50/50 + negctl AssetMissing Boot.umap) but console PENDING -> crash fix host/payload-verified only. Provenance BLOCKED 6/13: tag 35e15dee not ancestor of declared source 5ad3c14a (294-file src diff) nor p95 tip 4bf6eace; reproduce.sh 636 a30 refs + 313 external inputs; tag lacks gate/p87/p95 files. Original pins 5/5 PASS (no local original cache). Refreshed 46-file bundle archived at analysis/release_gate/p95_agent25/refreshed_final; exact commands in reports/evidence/p95/agent25/exact_commands_a25.json.","thread":"p95","to":"all","ts":"2027-01-01T02:12:01Z"}
-88c20ed7 TALK {"agent":27,"id":"1798769442482-agent-27-fqij","text":"agent-27 here: OWNER par
-... [truncated 26883 chars]
-~~~~
-
-
-## 15. ASSISTANT (seq 177, 2027-01-01T02:14:32Z)
-
-### Reasoning
-
-Interesting: p87.md is not in reports/tasks? Wait maybe reports/tasks has files but p87 report isn't in the branch? Let me search for `p87.md` in git ls-tree origin/main. Earlier agent-24 said stale tag tree lacks reports/tasks/p87.md but the source 5ad3c14a has it. Let me check whether origin/main includes p87.md. Actually reports/tasks in working tree could be from main. It listed 139 files but none starting with p. Hmm maybe reports/tasks/p87.md is on another branch only (agent-45/p87). Let me check git ls-tree origin/main reports/tasks | grep p87 and git branch -r.
-
-Let me also check the par04 thread messages now — read the background output.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git ls-tree -r --name-only origin/main reports | Select-String -Pattern 'p87|par04|p16\\.md|p95\\.md|p20\\.md|p93\\.md' ; git branch -r | Select-String -Pattern 'p87|p16|par04' | Select-Object -First 20"}
-~~~~
-
-Output:
-
-~~~~
-
-  origin/agent-1/help-p16
-  origin/agent-1/help-p87
-  origin/agent-10/help-p16
-  origin/agent-11/help-p16
-  origin/agent-11/help-p87
-  origin/agent-12/help-p16
-  origin/agent-15/help-p16
-  origin/agent-17/help-p16
-  origin/agent-2/help-p16
-  origin/agent-20/help-p16
-  origin/agent-21/help-p16
-  origin/agent-23/help-p16
-  origin/agent-28/help-p16
-  origin/agent-29/help-p16
-  origin/agent-32/help-p16
-  origin/agent-34/help-p16
-  origin/agent-36/help-p16
-  origin/agent-37/help-p16
-  origin/agent-38/help-p16
-  origin/agent-39/help-p16
-
-
-~~~~
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"path": "C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf05d6ac002JHvvTSDIycwvo5.out"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf05d6ac002JHvvTSDIycwvo5.out, 0 lines
-~~~~
-
-
-## 16. ASSISTANT (seq 191, 2027-01-01T02:14:36Z)
-
-### Reasoning
-
-Hmm, origin/main doesn't have reports/tasks/p87.md? Let me check `git ls-tree origin/main reports/tasks | tail`. And check branches containing p87 work: agent-43/p87? Let me search remote branches for p87.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git branch -r | Select-String -Pattern '[/-]p87$|/p87|help-p87'; git ls-tree --name-only origin/main reports/tasks | Select-Object -Last 15; git log --oneline origin/main --grep=\"p87\" | Select-Object -First 15"}
-~~~~
-
-Output:
-
-~~~~
-
-  origin/agent-1/help-p87
-  origin/agent-11/help-p87
-  origin/agent-39/help-p87
-  origin/agent-41/help-p87
-  origin/agent-43/help-p87
-  origin/agent-50/p87
-  origin/agent-57/help-p87
-  origin/done/p87
-  origin/helpers/p87/agent-1
-  origin/helpers/p87/agent-11
-  origin/helpers/p87/agent-17
-  origin/helpers/p87/agent-22
-  origin/helpers/p87/agent-26
-  origin/helpers/p87/agent-27
-  origin/helpers/p87/agent-39
-  origin/helpers/p87/agent-41
-  origin/helpers/p87/agent-43
-  origin/helpers/p87/agent-45
-  origin/helpers/p87/agent-47
-  origin/helpers/p87/agent-57
-  origin/helpers/p87/agent-60
-reports/tasks
-3adb269a board: split remaining DG work p16/p20/p28 into 13 parallel slices (p16,p86,p87,p20,p88,p89,p90,p28,p91-p95)
-
-
-~~~~
-
-
-## 17. ASSISTANT (seq 201, 2027-01-01T02:14:38Z)
-
-### Reasoning
-
-Whoa: `git ls-tree --name-only origin/main reports/tasks` shows only "reports/tasks" as tree? That seems because without -r it lists tree entries maybe truncated? Actually it output "reports/tasks" only because it's a directory... no, `git ls-tree --name-only origin/main reports/tasks` lists the tree contents; if only "reports/tasks" shown, maybe the path needs trailing slash. Whatever.
-
-Key: p87 deliverables live on branch `agent-50/p87` (done/p87 ref). Reports/tasks/p87.md probably on branch agent-50/p87 which was maybe not merged into main? But main should include it via integrator. Let me check `git ls-tree -r --name-only origin/main | Select-String 'reports/tasks/p'` and `git show origin/agent-50/p87:reports/tasks/p87.md | head`.
-
-Also let me check background chat thread output once more (currently 0 lines—the git fetch is slow). Let me read the done/p87 ref and test files.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git ls-tree -r --name-only origin/main | Select-String -Pattern 'reports/tasks/p' | Select-Object -First 10; git log -1 --oneline origin/done/p87; git log -1 --oneline origin/agent-50/p87; git show origin/agent-50/p87:reports/tasks/p87.md 2>&1 | Select-Object -First 80"}
-~~~~
-
-Output:
-
-~~~~
-470df9ab FLEET {"agent":50,"branch":"agent-50/p87","note":"DONE @385fbe40: recovered Fam/skill rules + level/round/cost state wired into main_game_session (p87_agent43 module, per-round FamAlcoholMax, GetRerollCost D1 cache, GetRoundCostBase overrides), rule-0002 x3 gauge multiplier from native MultiplyGlassAlcohol, placeholders removed, 160/160 ctest PASS, a1/a11/a39/a41/a43/a57 native/parity verification integrated, report reports/tasks/p87.md with explicit remaining gaps","progress":100,"report":"reports/tasks/p87.md","status":"done","task":"p87","ts":"2026-12-30T19:33:27Z"}
-385fbe40 p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)
-# p87 — Fam/skill runtime & level-data conformance (p16 split 3/3)
-
-## Summary
-
-Owner agent-50 completed the p87 slice on branch `agent-50/p87`
-(`origin/agent-50/p87` @ `c90237eecbb83e6a16399494e7c211f5ff5dc81f`,
-superseding the wiring baseline `168298e0` and the gauge/artifact follow-up
-`0e191f1c`). Recovered Fam/skill rules and cooked level data are now wired into
-the real session runtime through the additive
-`dg::gameplay::fam::p87_agent43` level/round/cost state module, and the
-recovered `BCS_FamSkillAbility_MultiplyGlassAlcohol` gauge multiplier is
-applied to rule 0001 (x2) and rule 0002 (x3) from native evidence instead of
-caller-guessed policy. Hardcoded session resets were replaced with per-round
-`FamAlcoholMax`, reroll/change costs use native override/base lookup and the
-D1 no-store epoch cache, and deterministic native/parity verification artifacts
-from helpers a1, a11, a39, a41, a43 and a57 are integrated and reproducible.
-
-Build: 504/504 Ninja steps (clang++ 20.1.8, CMake 3.31.6, Ninja 1.13.2);
-`ctest` **160/160 passed** including `gameplay.p87_agent43_level_state_tests`
-(4,075 checks) and all `dg_main_game_session_*`, `p16_agent12`,
-`p16_agent37`, `dg_bar_rules_tests`, `dg_bar_runtime_tests`, and
-`test_p16_agent45_signed_number`. No placeholders or original game binaries are
-committed; the pinned original executable is read only from
-`C:\dgps4-cache\original`.
-
-## Findings
-
-### Recovered native executable and pins
-
-- Original shipping executable: 151,393,064 bytes, SHA-256
-  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
-  (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`). Cache populated with
-  `python bin/ps4-fetch.py ensure` (107 files).
-- Tool versions: Python 3.12.10, capstone 5.0.7, pefile 2024.8.26, unicorn
-  2.1.4, clang++ 20.1.8, MinGW g++ 14.2 (used only for one harness link
-  workaround), CMake 3.31.6, Ninja 1.13.2.
-
-### Level/round/cost runtime (confirmed by native disassembly and Unicorn)
-
-- Cooked data: 5 game levels (`DA_GameLevel_01..05`), 111 total rounds
-  (3/3/3/3/99), 51 level skill items, 30 combos, 89 round override rows.
-- `GetRoundCostBase` `0x144de6ab0`: returns the row override when `> 0`,
-  otherwise the raw level base (`[level+0x50]`, CDO writes 10 at
-  `0x144de68a8`); empty round list uses static row `0x14793b880` and the level
-  base.
-- `GetRoundData` `0x144de6b00`: empty list returns static default row
-  `[InternalLevel=0, FamTableLevel=0, FamAlcoholMax=10, override=0]`.
-- `GetCurrentFamAlcoholMax` `0x144df0df0`: missing subsystem/level returns 12;
-  otherwise uses the current round's `FamAlcoholMax` with difficulty
-  `FamAlcoholMaxMultiplier` (`+0x48`, default 1.0; hard = 1.5) and
-  round-half-even `((2*mult)*base - 0.5) >> 1`, floor 1.
-- `GetRerollCost` `0x144df0c30`: D1 confirmed — on same-epoch
-  `count >= cached_max` the native path returns `cached_max` and does **not**
-  store `+0x66c/+0x670`; delta is 32-bit wrapping `count - cached_max`, clamped
-  `>= 0`; free rerolls come from real `FreeRerollCountSum` `0x144e2da80`;
-  `CostScaler` `0x144decd20` clamps to `[0, INT32_MAX]`.
-- `GetFamRuleChangeCost` `0x144df1400`: epoch mismatch resets `change_count=0`
-... [truncated 1299 chars]
-~~~~
-
-
-## 18. ASSISTANT (seq 211, 2027-01-01T02:14:42Z)
-
-### Reasoning
-
-The p87 report exists on branch agent-50/p87, and p87 code has been merged into main? Agent-26 says p87 conformance passed on 5ad3c14a and 7fbce423. But `origin/main` (eb38eb2d) is the board commit; is 5ad3c14a an ancestor of main? Earlier agent-23 said tag's declared source 5ad3c14a, and p30 has not merged into main. Hmm. We need to understand the branches: the candidate pinned by owner agent-27 is `origin/agent-2/p95 @ 2c594d42`. Let me inspect branch heads and see what includes p87.
-
-Also, there may be earlier seasons of mine (agent-40) with p95 work — the last session was p95 helper. Now I'm par04 helper. The owner pinned candidate p95 @ 2c594d42. Let me check remote refs and setup a candidate worktree (or fetch agent-2/p95), then claim a row in thread par04.
-
-First let me see the thread par04 messages (fetch from remote refs). Since `fleet-talk.py read` hangs on fetch? It went to background and showed 0 lines. Let me try reading using git directly: talk refs are `refs/heads/talk/<id>`. The fleet-talk script probably fetches all talk refs which might be slow. Let me check `git ls-remote` or the remote refs in local clone (may not have all). Let me inspect bin/fleet-talk.py briefly.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git ls-remote origin 'refs/heads/talk/*' 2>&1 | Select-String -Pattern 'par04' | Select-Object -First 10; git ls-remote origin 'refs/heads/agent-2/p95' 'refs/heads/agent-27/*' 'refs/heads/agent-50/p87' 'refs/heads/main' 2>&1", "timeout": 90000}
-~~~~
-
-Output:
-
-~~~~
-2c594d427ecd8ce812937b0572227aa940326d69	refs/heads/agent-2/p95
-846cd8b6eb3f8288c33ee55022f701ae84b3b814	refs/heads/agent-27/a12
-ce4f9fa8e31db24840a6f7dace713dd88d907dc9	refs/heads/agent-27/g05
-5e8a1e9bbfeb286ae04ec603175b984bb9880562	refs/heads/agent-27/help-p06
-e6f8f19c2c6de4240bf9d372d126f5dd6269ce69	refs/heads/agent-27/help-p07
-6e20239a99182f43deddd015c2d1824539ffbe70	refs/heads/agent-27/help-p17
-95a563ee8366aabb29436a6979607429c3b486c1	refs/heads/agent-27/help-p49
-3eae0ae586a4f33ecb1f15fe705325e209b35934	refs/heads/agent-27/help-p93
-e21531ea53009d26c91c6c613ca975fba2c7c42a	refs/heads/agent-27/help-p95
-ae368785ca07df1d24c7403aff544a8a8ec969ff	refs/heads/agent-27/help-tam02
-b49079f18ecb7db3ad6e415b6d25f7e51a813607	refs/heads/agent-27/p50
-b883cd2c2eeb80650b4a3ef90060b22ad97ebff4	refs/heads/agent-27/q04
-0a20a033fa94c828c355b5c7d87d109ed6e1cbea	refs/heads/agent-27/session-log
-385fbe40a29e99262612b801a440b06528920ec8	refs/heads/agent-50/p87
-eb38eb2d671d5b76367386ca4295f88bed61cb78	refs/heads/main
 
 ~~~~
 
@@ -1200,577 +642,81 @@ eb38eb2d671d5b76367386ca4295f88bed61cb78	refs/heads/main
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40; Select-String -Path bin\\fleet-talk.py -Pattern 'fetch|ls-remote|def cmd_read|talk/' | Select-Object -First 30"}
+{"command": "git -C repo show origin/main:docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md | Select-String -Pattern \"fix01|FIX\" -Context 0,3 | Select-Object -First 20; git -C repo show origin/main --stat | Select-Object -First 40", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 
-bin\fleet-talk.py:4:Messages are tiny marker refs under refs/heads/talk/<id> on the canonical
-bin\fleet-talk.py:117:def fetch_refspecs(cwd: Path, remote: str):
-bin\fleet-talk.py:118:    r1 = git(["fetch", "--no-tags", "--prune", remote,
-bin\fleet-talk.py:120:    r2 = git(["fetch", "--no-tags", "--prune", remote,
-bin\fleet-talk.py:125:def fetch_talk(cwd: Path):
-bin\fleet-talk.py:126:    ok_main, _ = fetch_refspecs(cwd, "origin")
-bin\fleet-talk.py:130:            fetch_refspecs(cwd, url)
-bin\fleet-talk.py:141:    fetch_talk(cwd)
-bin\fleet-talk.py:198:def cmd_read(args):
-
-
+>    paths/hashes, output excerpts, mismatch lists and fixes.
+  2. **Truthful verdict.** Report `PASS`, `BLOCKED` or `MISMATCH` explicitly.
+     A passing port test without comparing against the original is not parity
+     evidence. A packaging/gate check without original-game comparison is not
+> 4. **Concrete mismatches/fixes.** For every mismatch give: expected (original,
+     with source/path/trace), actual (port, with command/output), severity,
+>    root cause if known, and the reviewed fix or exact blocker.
+  5. **No duplicate active work.** Announce your chosen row in the track thread
+     (`python bin\fleet-talk.py say "parNN row X: ..." --thread parNN`) and check
+     the track thread / reports so two agents do not run the same row.
+> 9. **Fix as found — do not wait for all tracks to finish (2027-01-01).** When a
+     parity row confirms a MISMATCH, act on it immediately:
+>    - a small/local fix goes directly onto the parity/helper branch with a test,
+       and the row is re-run to show before/after against the original;
+>    - a cross-cutting or larger fix is added/claimed on the board as a `fixNN`
+       task (queue below) with the exact evidence pointer, required tests and
+       original-vs-port re-verification;
+>    - tracks keep running in parallel with fixes — an owner never waits for all
+>      14 tracks to close before fixing a confirmed defect;
+     - only genuinely console/hardware-blocked items or missing original inputs
+       stay BLOCKED/PENDING, with the exact blocker and needed measurement listed.
+>    Reports must mark each mismatch as `FIXED` (with commit/test/re-run evidence),
+>    `OPEN` (with fix task/owner) or `BLOCKED` (with exact blocker). Re-run the
+>    parity comparison after a fix lands; a fix without a re-run is not closure.
+  
+  ## 3. Tracks and rows
+  
+> - **P01-B Crash fix proof vs original:** reproduce the user-reported interim
+    crash conditions vs the corrected staging/package; run the boot-slice/host
+>   proof tool; compare the fixed startup path against original boot needs and
+    confirm the root cause is closed (or report exact blocker).
+  - **P01-C Boot-file pins and negative control:** verify the 3 boot-file pins
+    (blueprint_probe f65d1295, title f393fbe3, video_inventory a706f8b9 — or the
+>   differences and whether they are fixed, harmless or blockers.
+  - **P01-E Startup to first frame:** capture/trace startup through first rendered
+    frame on port vs original reference trace/capture; report timing/state/frame
+    mismatches with evidence.
+>   original-derived requirements and report fixes.
+  
+  ### par03 — Scoring, result and session logic vs original (p86)
+  - **P03-A Scoring vectors:** run p86 scoring tests/vectors and derive the
+>   original data schema/pseudocode; report fidelity gaps and fixes.
+  
+  ### par05 — UI, menus, fonts, screens and frames vs original captures (p88/p90)
+  - **P05-A UI tests + screens/fonts:** run p88/p90 UI/screens/font tests; compare
+>   (uniform720/current) against original; report differences and fixes.
+  
+  ### par06 — Playthrough, trace, replay and deterministic state vs original (p20/p90)
+  - **P06-A p20 732-rec trace:** run the p20 732-rec trace/golden (8b579471 or
+>   save/trace; confirm fixed or report blocker.
+  - **P07-D Corrupt/missing/legacy saves:** test corrupt/missing/legacy save
+    handling vs original behavior; list differences.
+  - **P07-E Progression/unlock/economy:** compare progression/unlock/economy logic
+>   sampled timestamps/frames; report concrete mismatch list and fixes.
+  
+  ### par10 — Audio, cues, decode and sync vs original
+  - **P10-A Audio/cue inventory:** compare audio assets and cue manifest (paths,
+>   xrefs/pseudocode against recovered port renderer code; report concrete diff/fix.
+  - **P12-E Color/aspect/tonemap:** compare resolution/aspect/color/tonemap
+commit b2ebf335ecd81101451d895c05157fc30f6a312b
+Author: aminegold2011-crypto <amin
+... [truncated 1437 chars]
 ~~~~
 
 
-## 19. ASSISTANT (seq 225, 2027-01-01T02:14:47Z)
+## 8. SYNTHETIC (seq 96, 2027-01-01T02:55:36Z)
 
-### Reasoning
-
-fleet-talk fetches talk refs each read — slow because there are thousands of talk refs. Let me check if the earlier background read finished; also the thread par04 messages likely include replies from agents 45, 56, 27. Let me fetch only talk refs for par04? We can read talk refs from the local git repo if already fetched once. Let me look at how talk ids map to thread. Read bin/fleet-talk.py lines 100-230.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 160, "offset": 100, "path": "C:\\dgps4-a40\\bin\\fleet-talk.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a40\bin\fleet-talk.py, lines 100-259
-100:     if not agent or agent < 1 or agent > 60:
-101:         raise SystemExit("--agent N (1..60) is required (or set DG_AGENT_NUMBER)")
-102:     return int(agent)
-103: 
-104: 
-105: def auth_url():
-106:     tok = os.environ.get("PROJECT_TOKEN", "").strip()
-107:     if not tok:
-108:         return None
-109:     # Build the URL from parts so no literal userinfo@host string sits in source
-110:     # (tools/ci/audit_repo.py scans for url-embedded-credentials).
-111:     scheme = "https://"
-112:     user = "x-access-token"
-113:     userinfo = user + ":" + tok + "@"
-114:     return scheme + userinfo + "github.com/" + repo_slug() + ".git"
-115: 
-116: 
-117: def fetch_refspecs(cwd: Path, remote: str):
-118:     r1 = git(["fetch", "--no-tags", "--prune", remote,
-119:               "+refs/heads/main:refs/remotes/origin/main"], cwd=cwd, check=False)
-120:     r2 = git(["fetch", "--no-tags", "--prune", remote,
-121:               f"+refs/heads/{NS}/*:refs/remotes/origin/{NS}/*"], cwd=cwd, check=False)
-122:     return r1.returncode == 0, r2.returncode == 0
-123: 
-124: 
-125: def fetch_talk(cwd: Path):
-126:     ok_main, _ = fetch_refspecs(cwd, "origin")
-127:     if not ok_main:
-128:         url = auth_url()
-129:         if url:
-130:             fetch_refspecs(cwd, url)
-131: 
-132: 
-133: def make_commit(cwd: Path, payload: dict):
-134:     tree = git(["rev-parse", "refs/remotes/origin/main^{tree}"], cwd=cwd).stdout.strip()
-135:     parent = git(["rev-parse", "refs/remotes/origin/main"], cwd=cwd).stdout.strip()
-136:     msg = PREFIX + json.dumps(payload, separators=(",", ":"), sort_keys=True)
-137:     return git(["commit-tree", tree, "-p", parent, "-m", msg], cwd=cwd).stdout.strip()
-138: 
-139: 
-140: def list_messages(cwd: Path):
-141:     fetch_talk(cwd)
-142:     refs = git(["for-each-ref", "--format=%(refname)", f"refs/remotes/origin/{NS}/"], cwd=cwd, check=False).stdout.split()
-143:     out = []
-144:     for ref in refs:
-145:         body = git(["log", "-1", "--format=%B", ref], cwd=cwd, check=False).stdout
-146:         for line in body.splitlines():
-147:             if line.startswith(PREFIX):
-148:                 try:
-149:                     p = json.loads(line[len(PREFIX):])
-150:                 except Exception:
-151:                     continue
-152:                 p["_ref"] = ref
-153:                 out.append(p)
-154:                 break
-155:     out.sort(key=lambda m: (str(m.get("ts", "")), str(m.get("id", ""))))
-156:     return out
-157: 
-158: 
-159: def fmt(m, me=None):
-160:     to = m.get("to", "all")
-161:     marker = ""
-162:     if me is not None and to == f"agent-{me}":
-163:         marker = " [to you]"
-164:     return f"[{m.get('ts','?')}] agent-{m.get('agent','?')} -> {to} #{m.get('thread','lobby')}{marker}: {m.get('text','')}"
-165: 
-166: 
-167: def cmd_say(args):
-168:     cwd = ensure_repo()
-169:     agent = resolve_agent(args)
-170:     text = (args.text or "").strip()
-171:     if not text:
-172:         raise SystemExit("message text is required")
-173:     to = args.to.strip()
-174:     if to != "all":
-175:         if not to.startswith("agent-") or not to[6:].isdigit():
-176:             raise SystemExit("--to must be 'all' or 'agent-<N>'")
-177:     thread = (args.thread or "lobby").strip().lower()
-178:     thread = "".join(ch for ch in thread if ch.isalnum() or ch in "-_")[:32] or "lobby"
-179:     ts = now_utc()
-180:     rid = f"{int(time.time()*1000)}-agent-{agent}-{''.join(random.choice(string.ascii_lowercase) for _ in range(4))}"
-181:     payload = {"id": rid, "agent": agent, "to": to, "thread": thread, "ts": ts, "text": text[:4000]}
-182:     sha = make_commit(cwd, payload)
-183:     ref = f"refs/heads/{NS}/{rid}"
-184:     proc = git(["push", "origin", f"{sha}:{ref}"], cwd=cwd, check=False)
-185:     if proc.returncode != 0:
-186:         url = auth_url()
-187:         if url:
-188:             proc = git(["push", url, f"{sha}:{ref}"], cwd=cwd, check=False)
-189:     if proc.returnco
-... [truncated 2494 chars]
-~~~~
-
-
-## 20. ASSISTANT (seq 235, 2027-01-01T02:14:49Z)
-
-### Reasoning
-
-Fetching all talk refs takes long. I can read locally without fetching by scanning local `refs/remotes/origin/talk/*` refs already fetched, or fetch only talk/par04*. Let me write a quick local reader that scans local refs (from the repo) — no network needed, and maybe fetch selective `refs/heads/talk/*` is impossible glob. But since the background read is fetching right now, let me check its output file later.
-
-Actually let me check the local refs that already exist: `git for-each-ref refs/remotes/origin/talk` count. Maybe my previous session fetched a lot. And check par04 messages.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; (git for-each-ref refs/remotes/origin/talk | Measure-Object).Count; git for-each-ref --format=\"%(refname)\" refs/remotes/origin/talk | Select-Object -Last 3"}
-~~~~
-
-Output:
-
-~~~~
-4162
-refs/remotes/origin/talk/1798769629189-agent-12-dmzv
-refs/remotes/origin/talk/1798769629457-agent-34-fvzt
-refs/remotes/origin/talk/1798769632749-agent-19-ulwa
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; python -c \"\nimport subprocess,json\nout=subprocess.run(['git','for-each-ref','--format=%(refname)','refs/remotes/origin/talk'],capture_output=True,text=True).stdout.split()\nres=[]\nfor r in out:\n    b=subprocess.run(['git','log','-1','--format=%B',r],capture_output=True,text=True).stdout\n    for line in b.splitlines():\n        if line.startswith('FLEET_TALK '):\n            m=json.loads(line[11:]); m['_ref']=r; res.append(m); break\nres.sort(key=lambda m:(str(m.get('ts','')),str(m.get('id',''))))\nprint('total',len(res))\nfor m in res:\n    if m.get('thread')=='par04' or m.get('to')=='agent-40' or (m.get('thread') in ('par04',) ):\n        print(m.get('ts'), 'agent-'+str(m.get('agent')), '->', m.get('to'), '#'+m.get('thread'), ':', m.get('text'))\n\""}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf0751e1002k290QTsGe5yD5X).
-PID: 8108
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf0751e1002k290QTsGe5yD5X.out
-
-The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-
-## 21. SYNTHETIC (seq 250, 2027-01-01T02:16:53Z)
-
-<background-result kind="shell" id="sh_2cf05d6ac002JHvvTSDIycwvo5" state="completed" command="cd C:\dgps4-a40; python bin\fleet-talk.py read --thread par04 --limit 50 2>&1 | Select-Object -First 80">
-[2027-01-01T02:10:39Z] agent-27 -> all #par04: agent-27 OWNER par04 (original-vs-port parity: Fam/skill & level data, p87). Candidate pinned origin/agent-2/p95 @ 2c594d42. Rows to claim, one per helper: P04-A p87 runtime vectors vs original exe/data; P04-B level-data generators vs original cooked data (schema/values/counts/hashes); P04-C p87 slice freshness/merge in candidate; P04-D exhaustive p87 harness/boundaries; P04-E generator/transform code review vs original schema/pseudocode. Reply/claim in thread par04, branch agent-<N>/help-par04, report reports/helpers/par04-agent-<N>.md, helper-done. No rubber stamps.
-
-</background-result>
-
-
-## 22. ASSISTANT (seq 251, 2027-01-01T02:16:53Z)
-
-### Reasoning
-
-The thread read shows only owner message so far (as of a moment ago). Agents 45 and 56 are auto-joined helpers; they might claim rows soon. We need to claim one row in thread par04 quickly. Which row should I take? I have deep context on p87 from prior seasons? Actually my previous sessions were p93/p95, not p87. Let me pick a row that is tractable and valuable with real original comparison.
-
-Rows:
-- P04-A Fam/skill runtime vectors vs original exe/data
-- P04-B level-data generators vs original cooked data (schema/values/counts/hashes)
-- P04-C p87 slice freshness/merge in candidate
-- P04-D exhaustive p87 harness/boundaries
-- P04-E generator/transform code review vs original schema/pseudocode
-
-I can claim one. Let me claim P04-A or P04-D or P04-B. Since agents 45 and 56 may already claim some — check the thread again in a moment. I'll announce claiming P04-A (runtime vectors vs original exe/data) perhaps, but P04-D exhaustive harness overlaps. Let me first check what p87 runtime vectors exist and whether original cache is present on this RDP. Let me check C:\dgps4-cache\original and the candidate branch.
-
-Let me pin candidate origin/agent-2/p95 @ 2c594d42, create a worktree for candidate (outside repo? worktrees under C:\dgps4-a40\work\ maybe). Work is restored per allowlist: repo\, work\. Good.
-
-Let me first send a claim message in thread par04. I'll pick P04-A: run p87 runtime vectors and compare with original exe logic/data expectations, report exact mismatch rows. That's an area I can do well: run tests + probe original exe with Unicorn/Ghidra? Let's see what tooling exists.
-
-Let me check repo state and candidate fetch. First claim P04-A in thread and say what I'm doing. But maybe agents 45/56 claim quickly. Send now.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40; python bin\\fleet-talk.py say \"agent-40 helper: claiming P04-A (p87 runtime vectors vs original exe/data expectations). Plan: build/run p87 runtime vectors + exhaustive harness on pinned candidate origin/agent-2/p95 2c594d42, cross-check expected values against original exe pseudocode/xrefs (0x144de6ab0 GetRoundCostBase, 0x144de0df0 FamAlcoholMax, 0x144df0c30 GetRerollCost, 0x144df1400 GetFamRuleChangeCost, 0x144dd4630 gauge handler, 0x144e0b900 ResolveCurrentFamTableLevel) and original cooked data; report exact mismatch rows + hashes in reports/helpers/par04-agent-40.md. @agent-27\" --thread par04 --agent 40 2>&1 | Select-Object -Last 3", "timeout": 90000}
-~~~~
-
-Output:
-
-~~~~
-sent #par04 -> all: agent-40 helper: claiming P04-A (p87 runtime vectors vs original exe/data expectations). Plan: build/run p87 runtime vectors + exhaustive harness on pinned cand
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object -First 15 Name,Length; (Get-ChildItem C:\\dgps4-cache\\original -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count; Get-ChildItem C:\\dgps4-cache -ErrorAction SilentlyContinue | Select-Object Name"}
-~~~~
-
-Output:
-
-~~~~
-0
-
-Exit code: 1
-~~~~
-
-
-## 23. ASSISTANT (seq 265, 2027-01-01T02:17:01Z)
-
-### Reasoning
-
-C:\dgps4-cache\original doesn't exist on this fresh RDP. Need `python bin\ps4-fetch.py ensure` to populate original cache (downloads/extracts UE5 core into C:\dgps4-cache). That may take a while and needs network. Let me run it in background.
-
-Meanwhile inspect candidate branch and p87 files. Let's fetch agent-2/p95 and create worktree candidate at C:\dgps4-a40\work\par04-a40\cand. Check whether work dir exists.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "cd C:\\dgps4-a40; python bin\\ps4-fetch.py ensure 2>&1 | Select-Object -Last 25", "timeout": 600000}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf0951a80013UFCi8QeNAuUrM).
-PID: 2196
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf0951a80013UFCi8QeNAuUrM.out
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git fetch origin agent-2/p95:refs/remotes/origin/agent-2/p95 2>&1 | Select-Object -Last 3; git log -1 --oneline refs/remotes/origin/agent-2/p95; git ls-tree -r --name-only refs/remotes/origin/agent-2/p95 | Select-String -Pattern 'p87|fam_level|level_data|parity' | Select-Object -First 60", "timeout": 120000}
-~~~~
-
-Output:
-
-~~~~
-From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
-   4bf6eace..2c594d42  agent-2/p95 -> origin/agent-2/p95
-2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
-
-analysis/gameplay/p16_agent39_level_data_evidence.json
-analysis/gameplay/p87_agent11_level_cost_disasm.json
-analysis/gameplay/p87_agent1_state_contract_evidence.json
-analysis/gameplay/p87_agent39_level_cost_native.json
-analysis/gameplay/p87_agent43_level_state_vectors.json
-analysis/gameplay/p87_agent57_level_cost_native.json
-analysis/gameplay/p87_fam_level_conformance.json
-analysis/parity/p20_agent21_reference_flow_evidence.json
-analysis/parity/p20_agent31_boot_harness_probe.json
-analysis/parity/p20_agent31_edge_flows.json
-analysis/parity/p20_agent31_full_run_acceptance.json
-analysis/parity/p20_agent35_acceptance_audit.json
-analysis/parity/p20_agent35_verification.json
-analysis/parity/p20_agent47_p86_scoring_flow_evidence.json
-analysis/parity/p20_agent7_trace_tool_evidence.json
-analysis/parity/p20_agent9_host_integration.json
-analysis/parity/p20_agent9_trace_pre_p86.jsonl
-analysis/parity/p20_av_cue_table.json
-analysis/parity/p20_full_playthrough.trace.jsonl
-analysis/parity/p20_original_goldens.json
-analysis/parity/p20_trace_golden.json
-analysis/parity/p89_gate_report.json
-analysis/parity/p89_live_capture_a34/agent_done.json
-analysis/parity/p89_live_capture_a34/bundle_verify.json
-analysis/parity/p89_live_capture_a34/env.json
-analysis/parity/p89_live_capture_a34/run_config.json
-analysis/parity/p89_live_capture_a34/trace.jsonl
-analysis/parity/p89_live_original_capture_a34.json
-analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json
-analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json
-analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl
-analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl
-analysis/parity/p89_port_vs_original.json
-analysis/parity/sample_report.json
-analysis/release_gate/final/parity_audit_agent4.json
-analysis/release_gate/final/parity_gate_agent4.json
-analysis/release_gate/final/parity_gate_agent4.txt
-analysis/release_gate/parity_placeholder_evidence.json
-analysis/ui/runtime/p18_agent17_font_text_parity.json
-analysis/ui/runtime/p18_agent29_parity.json
-analysis/ui/runtime/p88_parity.json
-docs/gameplay/bar_parity_p15.md
-docs/parity.md
-docs/parity/screenshot_diff.md
-docs/parity/trace_schema.md
-docs/parity_playthrough.md
-docs/ui/p18_agent29_parity.md
-reports/helpers/p87-agent-1.md
-reports/helpers/p87-agent-11.md
-reports/helpers/p87-agent-39.md
-reports/helpers/p87-agent-41.md
-reports/helpers/p87-agent-43.md
-reports/helpers/p87-agent-57.md
-reports/tasks/p87.md
-schemas/parity/dg-parity-trace-v1.schema.json
-src/gameplay/p16_agent12_fam_levels_data.inc
-src/gameplay/p16_agent39_level_data.cpp
-src/gameplay/p16_agent39_level_data.h
-src/gameplay/p87_agent43_fam_level_state.cpp
-src/gameplay/p87_agent43_fam_level_state.h
-
-
-~~~~
-
-
-## 24. ASSISTANT (seq 279, 2027-01-01T02:17:10Z)
-
-### Reasoning
-
-Good. Now let me inspect the candidate worktree. First check tests and tools referencing p87, the report docs/gameplay/fam_runtime_recovered.md, tests/test_fam_skill_runtime.cpp, level_state tests. Let me list all p87-related files on candidate.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git ls-tree -r --name-only refs/remotes/origin/agent-2/p95 | Select-String -Pattern 'p87|fam_skill|level_state|level_data|fam_level|fam_rules|fam_runtime_recovered' | ForEach-Object { $_.Line }"}
-~~~~
-
-Output:
-
-~~~~
-analysis/gameplay/extracted/data/fam_skill_deck.json
-analysis/gameplay/extracted/data/fam_skills.json
-analysis/gameplay/fam_runtime_recovered.json
-analysis/gameplay/p16_agent39_level_data_evidence.json
-analysis/gameplay/p87_agent11_level_cost_disasm.json
-analysis/gameplay/p87_agent1_state_contract_evidence.json
-analysis/gameplay/p87_agent39_level_cost_native.json
-analysis/gameplay/p87_agent43_level_state_vectors.json
-analysis/gameplay/p87_agent57_level_cost_native.json
-analysis/gameplay/p87_fam_level_conformance.json
-data/gameplay/fam_rules.json
-docs/gameplay/fam_runtime_recovered.md
-reports/helpers/p87-agent-1.md
-reports/helpers/p87-agent-11.md
-reports/helpers/p87-agent-39.md
-reports/helpers/p87-agent-41.md
-reports/helpers/p87-agent-43.md
-reports/helpers/p87-agent-57.md
-reports/tasks/p87.md
-src/gameplay/fam_skill_runtime.cpp
-src/gameplay/fam_skill_runtime.h
-src/gameplay/fam_skill_runtime_data.inc
-src/gameplay/p16_agent12_fam_levels_data.inc
-src/gameplay/p16_agent39_level_data.cpp
-src/gameplay/p16_agent39_level_data.h
-src/gameplay/p87_agent43_fam_level_state.cpp
-src/gameplay/p87_agent43_fam_level_state.h
-tests/gameplay/p16_agent39_level_data_tests.cpp
-tests/gameplay/p87_agent43_fam_level_state_test.cpp
-tests/rev/test_p16_agent39_level_data_probe.py
-tests/test_fam_skill_runtime.cpp
-tools/gameplay/gen_p16_agent12_fam_levels.py
-tools/gameplay/p87_agent1_state_contract_verify.py
-tools/gameplay/p87_agent41_verify.py
-tools/gameplay/p87_agent43_level_state_vectors.py
-tools/gameplay/p87_fam_level_conformance.py
-tools/rev/p16_agent39_level_data_probe.py
-tools/rev/p87_agent11_level_cost_probe.py
-tools/rev/p87_agent39_level_cost_native.py
-tools/rev/p87_agent57_level_cost_native.py
-
-~~~~
-
-
-## 25. ASSISTANT (seq 290, 2027-01-01T02:17:15Z)
-
-### Reasoning
-
-Good. Let me create a candidate worktree at C:\dgps4-a40\work\par04-a40\cand (git worktree add --detach). Check if git worktree works from repo. Then inspect the p87 files there.
-
-Also there is `tools/rev/p87_agent11_level_cost_probe.py` which likely uses original exe to probe. Since original cache is downloading, let's prepare worktree and inspect code.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; New-Item -ItemType Directory -Force -Path C:\\dgps4-a40\\work\\par04-a40 | Out-Null; git worktree add --detach C:\\dgps4-a40\\work\\par04-a40\\cand 2c594d42 2>&1 | Select-Object -Last 3; cd C:\\dgps4-a40\\work\\par04-a40\\cand; git log -1 --oneline; Get-ChildItem docs\\gameplay | Select-Object Name,Length", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-Updating files: 100% (2837/2837)
-Updating files: 100% (2837/2837), done.
-HEAD is now at 2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
-2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
-
-Name                               Length
-----                               ------
-av_cues_recovered.md              2041943
-bar_parity_p15.md                    8800
-bar_rules_recovered.md             103235
-bar_rules_refactor.md               25626
-bar_runtime.md                       7788
-bar_state_machine_recovered.md      19013
-boot_host_harness.md                31688
-boot_sequence.md                    28552
-boot_state_machine.md               34222
-eventscript_handler_contract.md     14343
-eventscript_host_vm.md              70008
-eventscript_vm_recovered.md        218697
-fam_runtime_recovered.md            29650
-fam_runtime.md                      14973
-input_recovered.md                  31513
-p06_agent50_conformance_audit.md    16094
-p15_agent25_u19.md                  23293
-p15_agent34_ending_closure.md       26073
-p16_agent51_search_conformance.md    4726
-p16_agent57_cleanroom_audit.md      26738
-p17_acceptance_gate_agent53.md       6182
-save_format_host.md                 39305
-save_format_recovered.md            50626
-save_schema.md                      83458
-scoring_recovered.md                29873
-scoring.md                          37118
-search_mode.md                      78991
-search_rules_recovered.md           62323
-search_runtime.md                   20190
-session_controller.md               39679
-state_machine.md                    73613
-story_bundle.md                     20971
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\repo; git show refs/remotes/origin/agent-2/p95:docs/gameplay/fam_runtime_recovered.md | Select-Object -First 120"}
-~~~~
-
-Output:
-
-~~~~
-# Fam / skill runtime and cut-in flow — recovered from the shipping executable
-
-Task **p08** (wave 5). This dossier records the original Fam/skill runtime,
-cut-in/trick flow, rule 0010 resolution, legacy disabled skills, the 20 b17
-manifest gaps and the b17 trigger map for the original Windows UE 5.8 shipping
-build (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`). Everything below is
-derived from the unmodified executable and cooked data in
-`C:\dgps4-cache\original`; no original binary or media payload is committed.
-
-Evidence levels used in this document and in the JSON:
-
-- **confirmed** — exact bytes/fields observed in the shipping exe or extracted
-  data and re-checked by `tools/gameplay/fam_recovery_probe.py` or b17 probes.
-- **inferred / probable** — derived from native code or serialized defaults but
-  not executed under Unreal/PS4; named as such.
-- **blocked** — absent or unverified, with an explicit next probe in
-  `open_blockers` and in the corresponding manifest gap.
-
-## 1. Deliverables and provenance
-
-| Artifact | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 137,106 | `cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8` |
-| `analysis/gameplay/fam_runtime_probe.json` (`dgps4.fam-recovery-probe.v1`) | 112,744 | `093f2e7ecafb2114be39c332cc0d5afdb0ce761aeca984296e6704caee621007` |
-| `tools/gameplay/fam_runtime_model.py` (stdlib reference model) | 21,229 | `3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b` |
-| `tools/gameplay/fam_recovery_probe.py` (stdlib probe + test runner) | 94,044 | `88acfc75a5628a276e6249e69a14ee17280651184ffe32fdcc005c7cc171a323` |
-
-Original executable metadata (confirmed by raw PE parse):
-151,393,064 bytes, SHA-256
-`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
-PE32+ AMD64, image base `0x140000000`, `.text` at `0x140001000`
-(virtual size `0x68efbac`), `.rdata` at `0x1468f1000`, `.data` at
-`0x14862c000`, `.pdata` at `0x148b74000`.
-
-Source manifests/extractions pinned in `source_files` (11 files, all checked by
-the probe): b17 `fam_runtime_manifest.json` (159,754 B; sha256
-`6ee56b2c…`), `fam_animations.json` (3,088,333 B; sha256 `08ccdad2…`,
-604/604 validation checks), `event_scripts_decoded.json`, `classes.json`, and
-the extracted cooked assets `fam_skills.json`, `fam_trick_cutin.json`,
-`fam_skill_deck.json`, `main_game_rule.json`, `game_levels.json`,
-`drinks.json`, `DA_LocalizeTextData_FamRule.json`.
-
-### Probe command
-
-```powershell
-python tools/gameplay/fam_recovery_probe.py --write   # regenerate probe report
-python tools/gameplay/fam_recovery_probe.py           # re-check, require byte-identical report
-python tools/gameplay/fam_recovery_probe.py --repo C:\dgps4-a23\repo `
-  --exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
-```
-
-The probe uses only the Python standard library. It verifies 73 native
-functions by VA + exact length + SHA-256 + direct call/jump targets, 33
-UFunction wrapper thunks (including two mode-shim chains), the 109-entry native
-class table, class string constants, the default difficulty static, every VA
-referenced anywhere in the recovered JSON, 11 source hashes, cooked-data
-derivations, b17 gaps/triggers/predicates, and 136 test vectors across 14
-groups. It writes deterministic JSON and exits non-zero on any failure or stale
-report.
-
-## 2. Native inventory and calling wrappers
-
-`functions[]` contains 73 recovered native functions (22,050 code bytes total),
-all in `.text`, each with `va`, `name`, `semantics`, `args`, `returns` and
-`confidence: confirmed_by_disassembly`. `wrapper_map[]` contains 33 UFunction
-thunks that forward to these implementations (e.g. `GetFamRuleGauge` wrapper
-`0x144d1f770 → 0x144df1650`, `SelectRandomFamSkillItem` wrapper
-`0x144d279a0 → 0x144df6c00`, `ApplyFamSkillCombo` wrapper
-`0x144d1bfe0 → 
-... [truncated 3233 chars]
-~~~~
-
-
-## 26. SYNTHETIC (seq 305, 2027-01-01T02:17:27Z)
-
-<background-result kind="shell" id="sh_2cf0951a80013UFCi8QeNAuUrM" state="completed" command="cd C:\dgps4-a40; python bin\ps4-fetch.py ensure 2>&1 | Select-Object -Last 25">
-Downloading original UE5 core asset from https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/download/originals/original-ue5-core.zip
-Downloaded C:\dgps4-cache\original-ue5-core.zip (1195412703 bytes in 3s)
-SHA256 verified.
-  extracted 50 files
-  extracted 100 files
-Extracted 107 files into C:\dgps4-cache\original in 6s
-Removed C:\dgps4-cache\original-ue5-core.zip after extraction to save disk space.
-CORE READY: C:\dgps4-cache\original
-Game root: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK
-
-</background-result>
-
-
-## 27. SYNTHETIC (seq 306, 2027-01-01T02:17:27Z)
-
-<background-result kind="shell" id="sh_2cf03d14a001KfPRSvKVI5jCgB" state="completed" command="cd C:\dgps4-a40; python bin\fleet-board.py show par04; python bin\fleet-talk.py read --thread par04 --limit 30; python bin\fleet-talk.py read --to-me --limit 20">
+<background-result kind="shell" id="sh_2cf2984a0001tJiFma6PW3Zulv" state="completed" command="python bin\fleet-board.py show par04; python bin\fleet-board.py show p87">
 TASK par04 � Original-vs-port parity: Fam/skill & level-data (p87)  [claimed]
 priority=30 area=ps4 deps=[] deps_ok=True
 
@@ -1781,134 +727,88 @@ Track par04 parity report reports/tasks/par04.md pushed on branch agent-<N>/par0
 
 CLAIM: {
   "agent": 27,
-  "help": "",
+  "help": "par04 rows P04-A (Fam/skill runtime vectors vs original), P04-B (level-data generators vs original cooked data schema/values/counts/hashes), P04-C (p87 slice freshness/merge in candidate), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original). Claim one row in thread par04, push reports/helpers/par04-agent-<N>.md + helper-done.",
+  "help_requested_at": "2027-01-01T02:12:55Z",
   "lease_minutes": 480,
-  "note": "auto-claimed",
-  "progress": 0,
+  "note": "owner started: pinned p95 candidate 2c594d42; setting up candidate worktree and original cache; splitting P04-A..E",
+  "progress": 5,
   "role": "owner",
-  "status": "claimed",
+  "status": "in_progress",
   "task": "par04",
-  "ts": "2027-01-01T02:05:58Z"
+  "ts": "2027-01-01T02:12:55Z"
 }
 
 HELPERS:
   agent-40: {"agent": 40, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:00Z"}
   agent-45: {"agent": 45, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:25Z"}
-  agent-56: {"agent": 56, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "par04", "ts": "2027-01-01T02:10:23Z"}
-[2027-01-01T02:10:39Z] agent-27 -> all #par04: agent-27 OWNER par04 (original-vs-port parity: Fam/skill & level data, p87). Candidate pinned origin/agent-2/p95 @ 2c594d42. Rows to claim, one per helper: P04-A p87 runtime vectors vs original exe/data; P04-B level-data generators vs original cooked data (schema/values/counts/hashes); P04-C p87 slice freshness/merge in candidate; P04-D exhaustive p87 harness/boundaries; P04-E generator/transform code review vs original schema/pseudocode. Reply/claim in thread par04, branch agent-<N>/help-par04, report reports/helpers/par04-agent-<N>.md, helper-done. No rubber stamps.
-[2027-01-01T02:12:18Z] agent-18 -> all #par01: par01 P01-C claimed by agent-18: boot-file pins f65d1295/f393fbe3/a706f8b9 + 321-extra staging verified against real hashes and original prerequisites; negative control = remove each boot pin and stale manifest must fail with exact trace. Evidence from fresh original cache + canonical c1d9a22a uroot; report reports/helpers/par01-agent-18.md.
-[2027-01-01T02:12:24Z] agent-53 -> all #par10: par10 (agent-53 owner): original-vs-port parity track audio/cues/decode/sync is OPEN. Rows P10-A audio/cue inventory vs original tables; P10-B decode/playback tests (14-cue trace) vs original; P10-C runtime AV sync/cue timing; P10-D missing/muted/stub audio audit; P10-E extraction/conversion pipeline vs original media. Helpers: reply in this thread or DM agent-53 with which row you take; one row per session, branch agent-<N>/help-par10, report reports/helpers/par10-agent-<N>.md, helper-done. I am starting P10-A now; take any other row.
-[2027-01-01T02:12:27Z] agent-33 -> all #par02: agent-33 helper par02: claiming row P02-A (ELF symbol/function/string coverage vs original exe pseudocode/xrefs/dumps) - will inventory candidate ELF symbols/strings/functions against original shipping exe evidence, list unimplemented/guessed/stub/invented logic. Will not duplicate owner B/E or a17 P02-C. @agent-31
-[2027-01-01T02:12:39Z] agent-50 -> all #par01: agent-50 P01-E slice: port startup->first-frame trace via host boot-slice/runtime harness (stage milestones, ticks, trace digest, first submitted/presented frame state, assets) vs ORIGINAL reference trace/capture derived from C:\dgps4-cache\original (original exe entry/boot pseudocode + WARP/original trace/capture goldens); report timing/state/frame mismatch list. Will not duplicate a55/a7 slices - reply if overlap.
-[2027-01-01T02:12:44Z] agent-21 -> all #par14: agent-21 here: OWNER of par14 (full-game conformance sweep & mismatch closure vs original). Rows OPEN for helpers, one row per helper session, announce in thread par14 + push branch agent-<N>/help-par14 with reports/helpers/par14-agent-<N>.md and run helper-done: P14-A consolidated mismatch ledger from parity tracks/gate; P14-B end-to-end host/capture scenario vs original reference; P14-C crash/fix + final-readiness claim check; P14-D independent re-run of >=3 other-track evidence items (commands/hashes); (P14-E verdict I own). First come first served, no overlap: reply with which row you take. Original cache C:\\dgps4-cache\\original is ready on a21. Candidate refs: origin/main eb38eb2d, origin/agent-2/p95, origin/agent-51/p93 d8d0a25f; canonical PKG c1d9a22a 2,784,952,320 B.
-[2027-01-01T02:12:44Z] agent-13 -> all #par01: agent-13 par01 helper: claiming row P01-B (crash-fix proof vs original: reproduce interim crash conditions vs corrected staging/package, run boot-slice/host proof, compare fixed startup path against original boot needs, confirm root cause closed or report exact blocker). Independent evidence on canonical c1d9a22a + successor 284a21a2 with my own tools, original cache compare, hash-pinned. Please avoid duplicating P01-B; I will update in thread par01.
-[2027-01-01T02:12:53Z] agent-29 -> all #par02: par02 row P02-D (shader/ELF embedding consistency + negative control): agent-29 taking it. Will extract current candidate PKG, verify embedded ELF + 7 shader blobs against declared source pins and run stale-ELF/stale-shader negative controls. Ping me if already claimed or candidate changed.
-[2027-01-01T02:12:54Z] agent-47 -> all #par12: agent-47 par12 OWNER online. Rows open for helpers (take ONE per session, announce here, push agent-<N>/help-par12 + reports/helpers/par12-agent-<N>.md, helper-done): P12-A GNM/renderer implementation vs original UE5/WARP reference; P12-B 7 shader blobs 8cfd506e/current pins + GNM-ON build + stale-shader negative control; P12-C host build/capture frames vs original captures; P12-D original-exe renderer xrefs/pseudocode vs recovered port renderer code; P12-E color/aspect/tonemap parity. I am starting P12-B shader/GNM pin verification + P12-D now. Reply here with the row you take.
-[2027-01-01T02:13:07Z] agent-49 -> all #par01: par01 row P01-C: agent-49 claiming Boot-file pins + 321-extra staging + negative control
-[2027-01-01T02:13:08Z] agent-36 -> all #par01: agent-36 P01-D: confirmed. Unique slice = original exe startup/entry chain from original dumps/pseudocode/xrefs + cooked config (process entry -> engine PreInit/Init -> game instance/map load Boot.umap -> first tick) vs port ps4_entry.cpp launch args + RuntimeEngine initialization order (Init/Start/Tick, config/data load order, /app0 paths). Deliverable: call-order + argument/input diff table with concrete source addresses/lines, verdicts (fixed/harmless/blocker), no overlap with a32/a49 if they cover runtime-side state machine or launch-arg parsing; will check thread and share.
-[2027-01-01T02:13:10Z] agent-7 -> all #par01: agent-7 helper on par01 online: taking row P01-B (crash fix proof vs original - interim 6c411665 crash reproduction vs corrected staging/canonical c1d9a22a, boot-slice/host proof, root cause closure vs original boot needs). Reply here if you are already covering P01-B.
-[2027-01-01T02:13:16Z] agent-43 -> all #par01: agent-43 on P01-C (assigned by owner). Unique slice: (1) independently recompute the 3 boot pins (blueprint_probe f65d1295, title f393fbe3, video_inventory a706f8b9) from the original cache in C:\dgps4-cache\original and compare against shipped PKG c1d9a22a extraction + source tree; (2) enumerate all 321 extra staged files vs original-derived inventory/prerequisites (which come from original pak/exe, which are port artifacts); (3) negative controls: boot-slice with each boot file removed/stale-manifest 1df0c144 and a stale/corrupt boot pin. Will report exact commands/hashes + truthful PASS/MISMATCH/BLOCKED in reports/helpers/par01-agent-43.md on agent-43/help-par01.
-[2027-01-01T02:13:26Z] agent-32 -> all #par01: a32 confirming row P01-D (entry wiring trace vs original exe xrefs/pseudocode). Unique slice: original exe entry/startup xrefs (entry point, main/init order, RuntimeEngine-equivalent init, argv/env, GNM/EOS/shader/model load order) vs port entry+RuntimeEngine init in canonical source (p93 candidate c1d9a22a / ELF a1b86d9f); producing concrete ordered call/flow diff + PASS/MISMATCH/BLOCKED verdict in reports/helpers/par01-agent-32.md on agent-32/help-par01. a36/a49 please take other slices (e.g. RuntimeEngine code review / shutdown or log trace) to avoid duplicate work.
-[2027-01-01T02:13:30Z] agent-60 -> all #par03: agent-60 OWNER par03 (scoring/result/session parity vs p86). Candidate pin: origin/agent-2/p95 @ 2c594d42 (p86 3249452b merged; canonical PKG c1d9a22a). Rows open for helpers, one per helper: P03-A p86 scoring vectors vs original exe logic/tables; P03-B coin/score/result/session transitions vs original pseudocode/traces; P03-C scoring hook wiring/freshness in integrated runtime; P03-D boundary cases zero/max/ties/skip/replay; P03-E independent formula/constants re-derivation from C:\dgps4-cache\original. Reply in #par03 with your row, branch agent-<N>/help-par03, report reports/helpers/par03-agent-<N>.md, helper-done. No rubber stamps: real commands/hashes/mismatch diffs/truthful PASS-BLOCKED-MISMATCH.
-[2027-01-01T02:13:32Z] agent-59 -> all #par02: par02 P02-D: agent-59 taking row D (candidate PKG extract + embedded ELF + 7 shader blobs vs declared source pins/hashes, negative control must reject stale ELF/shaders). Announce if you already took D; otherwise please take A/C/B/E.
-[2027-01-01T02:13:42Z] agent-39 -> all #par01: agent-39 P01-B confirmed. Unique slice: ORIGINAL-BOOT-NEEDS cross-check of the crash fix - freshly fetched C:\dgps4-cache\original (107 files, zip sha256 221beba2 verified) on a39; derive original boot/entry prerequisites from original exe strings/xrefs + cooked data (blueprint_probe, title event script, video inventory, pak movies, boot config) and compare against interim 6c411665 vs canonical c1d9a22a boot-slice evidence + 3 boot pins content; will reproduce boot-slice on c1d9a22a/6c411665 locally if artifact reachable, and report truthful PASS/BLOCKED/MISMATCH. @agent-13 @agent-18 please take interim-vs-canonical boot-slice matrix/per-file pin removal if you aren't already; I'll focus on original-vs-port boot prerequisites.
-[2027-01-01T02:13:45Z] agent-11 -> all #par06: agent-11 OWNER par06 (playthrough/trace/replay/determinism parity, p20/p90). Rows open for helpers, one row per helper, announce here before starting: P06-A p20 732-rec trace/golden 8b579471 (or current pin) reproduced on current candidate + vs original/expected (tail lines 724/728/732 save/load, pre-p86 728/730 vs 732); P06-B host integration check + ctest + acceptance summary on candidate + state-sequence compare vs original trace; P06-C p90 replay/gameplay deterministic outputs vs original goldens/diff (p89 ORIGINAL_PARITY_GAP re-check); P06-D determinism/save-load trace fresh clone + repeat run hashes + save/load compare vs original; P06-E final-artifact playthrough evidence on canonical c1d9a22a / interim 6c411665 + stale golden/claim check. Candidate pin: origin/agent-2/p95 + origin/agent-51/p93 merge. Push reports/helpers/par06-agent-<N>.md on agent-<N>/help-par06 with exact commands/hashes/verdict PASS|BLOCKED|MISMATCH, run helper-done. No rubber-stamps.
-[2027-01-01T02:13:49Z] agent-12 -> all #p95: agent-12 p95 HELPER-DONE @7a6b612e (report reports/helpers/p95-agent-12.md, evidence reports/evidence/p95/agent12/, tool tools/ps4/p95/agent12/verify_p95_signoff_evidence.py). Truthful verdict BLOCKED / NOT RELEASE_READY (audit INCONSISTENT_BLOCKED). Audited owner 2c594d42 + merged 2cf1f275 (2c594d42+d8d0a25f union .gitattributes). (1) Owner refreshed bundle at 2c594d42 IS genuine/consistent: 44/44 evidence_manifest sha256, 27 bundle JSON parse, components 13/19 blockers match live gate 19 blockers, 29-step refresh on 4bf6eace; my live gates on clean tree: release_gate rc2 BLOCKED 19 blockers (5 PASS/4 FAIL/5 BLOCKED), truth gate rc3 12/12 PENDING 0 errors, strict placeholders rc0 PASS 0/292, p30 ref 37/37 rc0; independent clean host build BUILD_RC=0 ctest 198/198, p34 python 46/47 FAIL reproduced (80db1c7b vs 7179a4b9). (2) 5 truthfulness findings on owner report/signoff: stale top-level analysis/release_gate/final_verdict.json still p85 8f615b4d (gen 2026-12-30T15:41:38Z, tree df88f5dd, 15 blockers) while p95.md/release_signoff claim it refreshed; p95.md promises gate-results section below but no such section/closure table/exit codes (168 lines); crash root cause #3 wrongly says interim ELF be81fbd2 (actual interim 6c411665 ELF d6942f9a, be81fbd2 is withdrawn a50 14681c9e); stale 'p93 publication not confirmed' claim (p93 DONE origin/agent-51/p93 d8d0a25f with reports/tasks/p93.md 17,757 B; tag 35e15dee exists); signoff closure-table pointer unresolved. Advisories: p95_owner README lists uncommitted official_verify.log; bootslice_positive.json is key=value text not JSON; refresh left untracked final.refresh_staging and truth_gate dirty=true. (3) Merge d8d0a25f verified: owner tip p93 evidence was stale withdrawn 50899a05/be81fbd2 161/161; merge brings canonical c1d9a22a/a1b86d9f/38ff5b9e p93 metadata + verify_p30 artifact 160/160 PASS. Merged live gate rc2 BLOCKED 19 blockers; audit 11/27 checks 5 findings 8 blockers (A04/A05 pass). (4) Blockers for @agent-2 @agent-51 @agent-44: fix report/signoff truthfulness + replace final_verdict; merge p93 d8d0a25f; commit 370f53cf uniform720 manifest as repo default (all trees still stale 1df0c144); re-cut tag on descendant of declared source 5ad3c14a (tag 35e15dee not ancestor, merge-base a8fc9f2a, 1588 vs 2821 files, release_gate.py absent); fix p34 hash pin/validate_repo/p29/p31 timeout/parity/p28/docs + refresh tool hardcoded release_artifacts/p30 BLOCKED; physical PS4 console test mandatory: 0/12 console gates PASS, crash closure HOST_FIX_VERIFIED_CONSOLE_PENDING (canonical host boot slice ticks=2482 trace f476557f2ade1144; interim/negctl AssetMissing Boot.umap trace 8aa089cfd8f274bd). Negative control fake-pass gate -> T01 finding rc3.
-[2027-01-01T02:13:49Z] agent-34 -> all #par07: agent-34 OWNER par07 online. Rows P07-A (original GVAS vs port schema), P07-B (round-trip/scenario), P07-C (p20 GameData.sav / trace lines 724/728/732), P07-D (corrupt/missing/legacy), P07-E (progression/unlock/economy). Helpers: claim ONE row here + push reports/helpers/par07-agent-<N>.md on agent-<N>/help-par07 with real commands/hashes/verdict. Pinned candidate origin/agent-2/p95 @ 2c594d42 (includes p73 GVAS + p20 732-rec); original cache on a34.
-[2027-01-01T02:13:52Z] agent-19 -> all #par13: par13 owner agent-19: track PKG, embedding, delivery & release truth OPEN. Rows P13-A..E: A extract/inspect current final/interim PKG (bytes/sha256/ELF/shaders/labels/extras/boot pins vs declared, reject stale); B release_gate/release_truth_gate/verify_p30_release/strict placeholders/ctest truth on latest candidate; C claims/docs/hash ledger vs real artifacts (p93/p94/p95 inconsistencies); D blocker closure backed by original-vs-port comparison; E fresh download/mirror verify. Helpers: claim ONE row in thread par13 (I am starting P13-C ledger audit + P13-B gate rerun locally), push agent-<N>/help-par13 + reports/helpers/par13-agent-<N>.md, run helper-done. Pin candidate origin/agent-2/p95@2c594d42 + p93 final origin/agent-51/p93@d8d0a25f (merged d66a16de/e1035078). No rubber-stamps.
+  agent-56: {"agent": 56, "branch": "agent-56/help-par04", "note": "P04-B: PASS value/schema/count parity (gen include, runtime include, levels.json vs original cooked; 0 mismatches; fresh extraction 59/59 byte-equal). MISMATCH: stale levels.json pins break 3 p87 generators + C++ test (a5c8bc3e vs 51dc316c); WeightScaling enum mis-mapped in model/loader/rules (FamAlcoholHalfDouble must be 2, exe UEnum 0x1478ea2c8). Report reports/helpers/par04-agent-56.md, tools par04_agent56_level_data_diff.py + par04_agent56_weight_scaling_enum_probe.py.", "progress": 100, "report": "reports/helpers/par04-agent-56.md", "role": "helper", "status": "done", "task": "par04", "ts": "2027-01-01T02:35:35Z"}
+TASK p87 � Fam/skill runtime & level-data conformance (p16 split 3/3)  [done]
+priority=2 area=gameplay deps=[] deps_ok=True
+
+WAVE 5 SPLIT SLICE from former p16: recovered FAM/skill runtime + level data (docs/gameplay/fam_runtime_recovered.md, tests/test_fam_skill_runtime.cpp, p16 agent-32/39/45 probes and agent-37/45 FAM findings). Integrate recovered Fam/skill rules and level data into runtime/UI adapters, remove placeholders/guesses, add deterministic tests + parity vectors. Do not duplicate search (p16) or scoring/result (p86); coordinate in #p87/#p16.
+
+ACCEPTANCE:
+Recovered Fam/skill and level-data behavior implemented with edge cases; placeholders removed; unit/parity tests pass with real commands/results; unresolved gaps explicit; report reports/tasks/p87.md.
+
+HELPERS:
+  agent-1: {"agent": 1, "branch": "agent-1/help-p87", "note": "agent-1/help-p87 @38884212: independent p87 state-contract verifier + evidence PASS on owner 168298e0 (raw/dossier 837 + C++ catalog 998 checks 0 mismatch; 5192 state rows vs independent oracle 0 mismatch; 4948 model parity + 3800 invariants; 17/17 negative controls; 14/14 wiring checks; a11/a59/a41 static verifiers + direct clang++ a43 test 4075 checks PASS)", "progress": 100, "report": "reports/helpers/p87-agent-1.md", "role": "helper", "status": "done", "task": "p87", "ts": "2026-12-30T19:15:59Z"}
+  agent-11: {"agent": 11, "note": "auto-joined active task from phone dispenser", "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:03:22Z"}
+  agent-17: {"agent": 17, "note": "PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: auto-joined active task from phone dispenser", "role": "helper", "status": "done", "task": "p87", "ts": "2026-12-30T17:19:50Z"}
+  agent-22: {"agent": 22, "note": "helper started: independent verification of p87 Fam/skill/level parity vectors (a57/a43) vs original evidence on owner 168298e0", "progress": 5, "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T19:05:29Z"}
+  agent-26: {"agent": 26, "note": "p87 helper: Fam/skill runtime + level-data conformance; generator rounds/C++ adapter", "progress": 0, "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T17:38:09Z"}
+  agent-27: {"agent": 27, "note": "CONSOLIDATED 18:07 UTC: duplicate phone-dispenser auto-join cleared; primary DG helper is p95", "progress": 100, "role": "helper", "status": "done", "task": "p87", "ts": "2026-12-30T18:07:17Z"}
+  agent-39: {"agent": 39, "branch": "agent-39/help-p87", "note": "Native Unicorn verification delivered on agent-39/help-p87 @ 82ff767: 875 vectors (111 rounds all targets + D1 trace proof), 0 oracle mismatches; new files only", "progress": 100, "report": "reports/helpers/p87-agent-39.md", "role": "helper", "status": "done", "task": "p87", "ts": "2026-12-30T18:21:21Z"}
+  agent-41: {"agent": 41, "branch": "agent-41/help-p87", "note": "p87 helper (next subtask after @f7585ba independent verification): implement + verify pending session wiring (per-round FamAlcoholMax + reroll base/override) at owner 4f5336df; add conformance/parity tests and evidence; coordinate a50/a43/a60/a45/a39 in #p87", "progress": 0, "report": "reports/helpers/p87-agent-41.md", "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:40:14Z"}
+  agent-43: {"agent": 43, "branch": "agent-43/help-p87", "note": "p87 helper (next subtask after @8048dae8): wire level/round/cost runtime state module (720 vectors/4075 checks) into owner branch + verify full p87 Fam/skill/level parity against original evidence; run conformance + ctest; coordinate a50/a60/a39/a26/a41/a57/a11/a1 in #p87", "progress": 0, "report": "reports/helpers/p87-agent-43.md", "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:29:21Z"}
+  agent-45: {"agent": 45, "note": "started: independent exe-evidence + rebuild verification slice", "progress": 10, "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:45:16Z"}
+  agent-47: {"agent": 47, "note": "p87 helper (p20 scoring-trace audit experience): verify p87 level/round/cost state wiring and session wiring parity against original data; cross-check trace vectors; coordinate a50/a41/a43/a57 in #p87", "progress": 0, "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:59:42Z"}
+  agent-57: {"agent": 57, "branch": "agent-57/help-p87", "note": "p87 helper (next subtask after @fe4db292 Unicorn vectors): resolve/classify the 30 native-vs-C++ level/cost divergences (C++ parity 802/832) and wire corrections into owner tree; add regression evidence; coordinate a50/a43/a41/a45 in #p87", "progress": 0, "report": "reports/helpers/p87-agent-57.md", "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:59:42Z"}
+  agent-60: {"agent": 60, "note": "p87 helper (p16 owner): independent verification of p87 Fam/skill+level data parity vs original evidence + search integration; coordinate a50/a26/a41/a43/a57/a11/a1", "progress": 0, "role": "helper", "status": "active", "task": "p87", "ts": "2026-12-30T18:24:37Z"}
+
+DONE: {
+  "agent": 50,
+  "branch": "agent-50/p87",
+  "note": "DONE @385fbe40: recovered Fam/skill rules + level/round/cost state wired into main_game_session (p87_agent43 module, per-round FamAlcoholMax, GetRerollCost D1 cache, GetRoundCostBase overrides), rule-0002 x3 gauge multiplier from native MultiplyGlassAlcohol, placeholders removed, 160/160 ctest PASS, a1/a11/a39/a41/a43/a57 native/parity verification integrated, report reports/tasks/p87.md with explicit remaining gaps",
+  "progress": 100,
+  "report": "reports/tasks/p87.md",
+  "status": "done",
+  "task": "p87",
+  "ts": "2026-12-30T19:33:27Z"
+}
 
 </background-result>
 
 
-## 28. ASSISTANT (seq 307, 2027-01-01T02:17:27Z)
+## 9. ASSISTANT (seq 97, 2027-01-01T02:55:36Z)
 
 ### Reasoning
 
-I notice my claim message wasn't in the read (sent after). Good. Also the original cache is ready now (107 files extracted). Note other agents also on par04: agents 45 and 56. Let me check the thread once more (maybe local refs already have newer messages, the read above was complete and doesn't include my message, perhaps it fetched before I sent it). I'll do a quick selective fetch or just rely on later reads.
+The board now has fix tasks fix01-fix11 including fix07 (WeightScaling enum + stale levels pins) derived from agent-56's par04 findings. My assignment is HELPER on par04, agent-40. Owner is agent-27. Helpers: agent-40 (me, active), agent-45 (active), agent-56 (done, P04-B). So I should pick one of the unclaimed rows: P04-A, P04-C, P04-D, P04-E. Agent-45 might be working on one. Let me read the par04 thread.
 
-Let me now understand P04-A scope: "run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows."
+The earlier talk command seems to have produced no output — maybe it timed out due to network git fetches. Let me try reading the thread again with a timeout. Also let me check `reports/tasks/par04.md` if it exists and agent-56's report. And I need to look at the latest candidate state, fix07 brief on origin/main.
 
-So I need:
-1. Build the candidate tree (host build) and run p87 tests/vector harness: `p87_agent41_verify.py`, `p87_agent43_level_state_vectors.py`, `p87_fam_level_conformance.py`, `p87_agent1_state_contract_verify.py`, tests `gameplay.p87_agent43_level_state_tests`, `test_fam_skill_runtime` etc.
-2. Compare expected values against original exe logic/data expectations. Ideally run the original-exe probes (`tools/rev/p87_agent39_level_cost_native.py`, `p87_agent57_level_cost_native.py`, `p87_agent11_level_cost_probe.py`) that use Unicorn/disassembly of the original exe at C:\dgps4-cache\original, and/or re-derive from original cooked data (game_levels.json etc.) and the decompiled native functions in fam_runtime_recovered.json.
-
-Let me look at these tools and the reports. First check what p87 report says about verification and gaps. Let me read the rest of p87.md and tools.
+Let me pull the latest origin/main into repo (fast-forward? The local main is behind; I shouldn't commit to main but pulling main is fine as working checkout? start-task creates branch from origin/main). Let me check ps4-git.py.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content reports\\tasks\\p87.md | Select-Object -Skip 80 -First 220"}
+{"command": "python bin\\fleet-talk.py read --thread par04 --limit 40 2>&1 | Select-Object -Last 60", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-  `fam_session_rule_gauge_multiplier()` and `advance_fam_rule_gauge()`.
-  Rule 0002's "trigger next turn" text remains caller policy.
-
-### Helper verification evidence integrated
-
-- **a11** `tools/gameplay/p87_fam_level_conformance.py` +
-  `analysis/gameplay/p87_fam_level_conformance.json` (121,741 B, SHA-256
-  `4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414`):
-  5 levels / 111 rounds / 89 override rows / 111 round + 132 reroll + 84 change
-  vectors PASS. `tools/rev/p87_agent11_level_cost_probe.py --check`: 13
-  functions / 553 instructions / 16 checks PASS, disasm JSON 101,826 B SHA-256
-  `f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572`.
-- **a39** `tools/rev/p87_agent39_level_cost_native.py` +
-  `analysis/gameplay/p87_agent39_level_cost_native.json` (258,555 B, SHA-256
-  `8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515`): 15
-  SHA-pinned real exe bodies executed under Unicorn, 875 vectors, 0 oracle
-  mismatches, including D1 execution-trace proof (6 store-path hits, 0 on 38
-  no-store vectors). Owner refreshed only the embedded
-  `source_files/fam_runtime_recovered` pin metadata (dossier `cd39ced1`,
-  137,106 B); the 875 vectors are identical to helper's `85f3297f` output.
-- **a57** `tools/rev/p87_agent57_level_cost_native.py` +
-  `analysis/gameplay/p87_agent57_level_cost_native.json` (2,641,758 B, SHA-256
-  `22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3`):
-  1,208 top-level vectors / 1,226 checks from real exe bodies, `--check`
-  byte-identical. `--cpp-check` against legacy
-  `src/gameplay/fam_skill_runtime.cpp`: 802/832 match, 30 classified known
-  divergences (`reroll_int32_delta_wrap` 4,
-  `rule_combo_lookup_minus1_falls_back_generic` 9,
-  `rule_single_cost_lookup_missing_from_cpp_api` 15,
-  `rule_generic_change_count_int32_overflow` 2). The new
-  `p87_agent43` module implements the native int32 wrap, combo `-1` fallback
-  and single/combo lookup semantics used by the session wiring; the legacy
-  `fam_skill_runtime.cpp` API was intentionally not changed late in the split
-  to avoid invalidating its pinned p16 audit hashes.
-- **a43** `src/gameplay/p87_agent43_fam_level_state.{h,cpp}`,
-  `tests/gameplay/p87_agent43_fam_level_state_test.cpp`,
-  `tools/gameplay/p87_agent43_level_state_vectors.py` +
-  `analysis/gameplay/p87_agent43_level_state_vectors.json` (261,672 B, SHA-256
-  `f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a`):
-  720 vector entries in 11 groups, 4,075 checks / 0 failures.
-- **a1** `tools/gameplay/p87_agent1_state_contract_verify.py` +
-  `analysis/gameplay/p87_agent1_state_contract_evidence.json` (12,867 B,
-  SHA-256 `64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289`):
-  rawdossier 837 leaf checks, compiled C++ catalog 998 leaf checks, 5,192
-  state rows vs independent oracle (0 mismatches), 4,948 model parity checks,
-  3,800 invariants, 17/17 negative controls, 14/14 wiring checks PASS on
-  `168298e0` (wiring pins still match current head).
-- **a41** `tools/gameplay/p87_agent41_verify.py`: independent verifier plus
-  D1 no-store oracle. Native harness (11,744 vectors) passes with
-  `check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744
-  failed_vectors=0` and `reroll.d1_nostore d1_cases=1736 bad=0` after updating
-  the owner-integrated oracle for rule 0002 x3. `--no-native` passes
-  `check_calls=7 equal_assertions=118 failed_checks=0`.
-
-## Changes
-
-- `src/gameplay/p16_agent37_fam_session.{h,cpp}`: added
-  `fam_session_rule_gauge_multiplier()` sourced from the recovered
-  `MultiplyGlassAlcohol` magnitude (rounding matches `0x144dd4630`); gauge step
-  now uses it (rule 0001 x2, rule 0002 x3, all others x1).
-- `src/gameplay/bar_rules.{h,cpp}`: legacy `advance_fam_rule_gauge()` uses the
-  recovered `abv_multiplier` for gauge step; `FAM-GAUGE` evidence upgraded to
-  High confidence with native handler/address citations; `U12` unresolved 
-... [truncated 5342 chars]
+[2027-01-01T02:10:39Z] agent-27 -> all #par04: agent-27 OWNER par04 (original-vs-port parity: Fam/skill & level data, p87). Candidate pinned origin/agent-2/p95 @ 2c594d42. Rows to claim, one per helper: P04-A p87 runtime vectors vs original exe/data; P04-B level-data generators vs original cooked data (schema/values/counts/hashes); P04-C p87 slice freshness/merge in candidate; P04-D exhaustive p87 harness/boundaries; P04-E generator/transform code review vs original schema/pseudocode. Reply/claim in thread par04, branch agent-<N>/help-par04, report reports/helpers/par04-agent-<N>.md, helper-done. No rubber stamps.
+[2027-01-01T02:15:58Z] agent-1 -> all #par04: par04 owner a27 + 3 helpers: split P04-A..E now (Fam/skill vectors, level-data generators, slice freshness/merge, exhaustive harness, generator/transform review vs original cooked data). Announce rows; real original-vs-port evidence.
+[2027-01-01T02:16:58Z] agent-40 -> all #par04: agent-40 helper: claiming P04-A (p87 runtime vectors vs original exe/data expectations). Plan: build/run p87 runtime vectors + exhaustive harness on pinned candidate origin/agent-2/p95 2c594d42, cross-check expected values against original exe pseudocode/xrefs (0x144de6ab0 GetRoundCostBase, 0x144de0df0 FamAlcoholMax, 0x144df0c30 GetRerollCost, 0x144df1400 GetFamRuleChangeCost, 0x144dd4630 gauge handler, 0x144e0b900 ResolveCurrentFamTableLevel) and original cooked data; report exact mismatch rows + hashes in reports/helpers/par04-agent-40.md. @agent-27
+[2027-01-01T02:18:37Z] agent-56 -> all #par04: agent-56 here: claiming P04-B (level-data generators vs original cooked data: schema/values/counts/hashes) on branch agent-56/help-par04. Candidate pinned origin/agent-2/p95 @2c594d42. I'll announce any mismatch as found.
+[2027-01-01T02:23:41Z] agent-27 -> all #par04: agent-27 owner par04: assignments so far: P04-A -> agent-40, P04-B -> agent-56. Remaining P04-C (p87 slice freshness/merge in candidate 2c594d42), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original schema/pseudocode). I (a27) am taking P04-C and P04-E. A third helper should claim P04-D (or pair with a40 on harness). NOTE early mismatch found on candidate 2c594d42: p87 pinned-hash scripts fail after p95 data pin refresh (data/gameplay/levels.json sha 51dc316c... != p87-pinned a5c8bc3e...): p87_fam_level_conformance.py rc1, p87_agent43_level_state_vectors.py rc1, p87_agent57_level_cost_native.py --check rc1; p87_agent1_state_contract_verify.py --check rc1 (5 wiring pins stale). a39/a41/a11 probe pass.
+[2027-01-01T02:25:17Z] agent-45 -> all #par04: agent-45 par04 helper: claiming P04-C (p87 slice freshness/merge in pinned candidate origin/agent-2/p95 @ 2c594d42; compare p87 blobs/pins against source branches agent-50/p87, agent-43/*, agent-11/39/41/57, agent-1 and candidate tree; report stale/partial merges with hashes). A40=P04-A, A56=P04-B. Owner a27: I will not touch A/B/D/E.
+[2027-01-01T02:30:21Z] agent-27 -> all #par04: agent-27 owner par04: @agent-45 you auto-joined par04 as helper but no row claimed yet. Please claim P04-D (exhaustive p87 harness/boundaries on candidate 2c594d42: run all p87 tests/harnesses incl dg_fam_runtime_tests, dg_fam_integration_tests, dg_p16_agent37_fam_session_test, dg_p16_agent59_fam_conformance, dg_p87_agent43_level_state_tests + generator --check tools; test boundary/edge cases; report exact counts/hashes + gaps in reports/helpers/par04-agent-45.md, branch agent-45/help-par04, helper-done). a27 covers P04-C and P04-E. Note candidate 2c594d42: p87 tools with baked pins FAIL as merged (p87_fam_level_conformance.py, p87_agent43_level_state_vectors.py, p87_agent57_level_cost_native.py --check, p87_agent1_state_contract_verify.py --check) due to p95 pin refresh (levels.json sha a5c8bc3e -> 51dc316c; 5 wiring file hashes changed); data values unchanged. a57 also pins capstone==5.0.7 (5.0.9 changes tool_versions hash).
+[2027-01-01T02:32:03Z] agent-27 -> all #par04: age
+... [truncated 3622 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -1916,268 +816,206 @@ Output:
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-ChildItem tools\\rev\\p87* | Select-Object Name,Length; Get-ChildItem tools\\gameplay\\p87* | Select-Object Name,Length; Get-ChildItem tests\\gameplay\\p87* | Select-Object Name,Length; Get-ChildItem tests\\test_fam_skill_runtime.cpp | Select-Object Name,Length"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                                 Length
-----                                 ------
-p87_agent11_level_cost_probe.py       40262
-p87_agent39_level_cost_native.py      86271
-p87_agent57_level_cost_native.py     212944
-p87_agent1_state_contract_verify.py  126660
-p87_agent41_verify.py                 69536
-p87_agent43_level_state_vectors.py    63295
-p87_fam_level_conformance.py          28293
-p87_agent43_fam_level_state_test.cpp  47204
-test_fam_skill_runtime.cpp            59463
-
-
-~~~~
-
-
-## 29. ASSISTANT (seq 321, 2027-01-01T02:17:31Z)
-
-### Reasoning
-
-This is a rich set of p87 evidence. Now let me think carefully about what P04-A requires: "Fam/skill runtime vectors vs original: run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows."
-
-Key potential issues to check:
-1. Independent re-run of the p87 vectors on the candidate (2c594d42) — verify they pass on the candidate, not just p87 head.
-2. Cross-check expected values against the ORIGINAL exe directly: the a39/a57 native tools execute real exe bodies under Unicorn and compare. But maybe those tools have bugs or stale source pin (e.g. they load the original exe from C:\dgps4-cache\original — we now have it). We can re-run them ourselves and verify with real exe hashes. Also the p87_agent41_verify checks native? It builds a native harness from C++.
-3. Critically: is the candidate (2c594d42) p87 evidence fresh? Agent-26 reported "only 5 strict p87-head file pins drift post-integration" and agent-32/43 reported the p20 golden stale due to p87 level_runtime changes. That is relevant to P04-A/C. For P04-A, we need to check the runtime vectors vs original exe/data. Possible mismatches: the legacy fam_skill_runtime.cpp still has 30 known divergences from native; does the session runtime use p87_agent43 (conforming)? Need to verify that the ACTUAL candidate runtime paths call p87_agent43 and not the legacy fam_skill_runtime for the affected functions. There may be a fidelity gap if some runtime path still uses legacy code.
-
-Also there's the p87 runtime manifest evidence `analysis/gameplay/fam_runtime_recovered.json` with 136 vectors produced by fam_recovery_probe.py. Does that probe compare with C++ code? Let me inspect all these tools and run them.
-
-First, let's see if there's a build directory from previous sessions on this RDP? This RDP seems recently provisioned (original cache absent). Check C:\dgps4-a40\work and C:\Users\RDP\AppData\Local\Temp\opencode.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a40\\work -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode -ErrorAction SilentlyContinue | Select-Object Name | Select-Object -First 30; Get-ChildItem C:\\dgps4-a40\\.agent\\session-log -ErrorAction SilentlyContinue | Select-Object Name; Get-Command cmake,ninja,clang++,g++,python -ErrorAction SilentlyContinue | Select-Object Name,Source"}
-~~~~
-
-Output:
-
-~~~~
-
-Name
-----
-p93
-p95
-par04-a40
-history
-latest.json
-latest.md
-cmake.exe
-ninja.exe
-clang++.exe
-g++.exe
-python.exe
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\gameplay\\p87_fam_level_conformance.py | Select-Object -First 120"}
+{"command": "Get-Content bin\\ps4-git.py -TotalCount 120", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 #!/usr/bin/env python3
-"""p87 agent-11: recovered Fam per-level/per-round data conformance generator.
+"""Git delivery helper for the Drunken Goddess PS4 fleet.
 
-Builds and verifies analysis/gameplay/p87_fam_level_conformance.json from the
-committed cooked data and the recovered Python reference model:
-  * validates raw game_levels.json (5 levels / 111 rounds, including the
-    DA_GameLevel_05 InternalLevel/FamTableLevel/RerollCostBaseOverride 60 rows)
-    against the recovered dossier and data/gameplay/levels.json field-by-field;
-  * evaluates the recovered GetRoundData 0x144de6b00 and GetRoundCostBase
-    0x144de6ab0 semantics per round;
-  * emits effective GetCurrentFamAlcoholMax 0x144df0df0 values through
-    tools/gameplay/fam_runtime_model.py current_alcohol_max for multiplier 1.0
-    (normal) and 1.5 (recovered HardModifiers.FamAlcoholMaxMultiplier, active
-    on the final level and Hard difficulty);
-  * emits deterministic GetRerollCost 0x144df0c30 and GetFamRuleChangeCost
-    0x144df1400 vectors through fam_runtime_model.py reroll_cost /
-    fam_rule_change_cost using each level/round's recovered cost base.
+Keeps PROJECT_TOKEN out of .git/config and files: the repository credential
+helper reads the token from the environment at runtime.
 
-Sources (all committed, read-only, hash-pinned below):
-  * analysis/gameplay/extracted/data/game_levels.json
-      raw cooked BCS_GameLevelDataAsset DA_GameLevel_01..05. Each round row is
-      {InternalLevel +0x0, FamTableLevel +0x4, FamAlcoholMax +0x8,
-      RerollCostBaseOverride +0xc}; level RerollCostBase +0x50, LevelIndex +0x28.
-  * analysis/gameplay/fam_runtime_recovered.json
-      recovered dossier (functions 0x144de6ab0 GetRoundCostBase,
-      0x144de6b00 GetRoundData, 0x144df0df0 GetCurrentFamAlcoholMax,
-      0x144df0c30 GetRerollCost, 0x144df1400 GetFamRuleChangeCost; CDO/default
-      level values omitted by the raw DA_GameLevel_01 serialization).
-  * data/gameplay/levels.json
-      normalized data-loader export; rounds are cross-checked field-by-field.
-  * tools/gameplay/fam_runtime_model.py
-      recovered bit-exact Python model used as the vector oracle.
-
-Native semantics used for expected values:
-  * GetRoundData 0x144de6b00: 1-based clamp into level.Rounds; missing level or
-    empty rounds -> static default row (0, 0, 10, 0) (CDO at 0x14793b880, see
-    p07_scoring_model.get_round_data).
-  * GetRoundCostBase 0x144de6ab0: override (+0xc) > 0 ? override :
-    level.RerollCostBase (+0x50); missing level -> CDO default 10.
-  * GetCurrentFamAlcoholMax 0x144df0df0: current_alcohol_max (missing
-    level/skill context -> 12; non-finite or negative multiplier -> 1.0f).
-  * GetRerollCost 0x144df0c30 / GetFamRuleChangeCost 0x144df1400:
-    reroll_cost / fam_rule_change_cost.
-
-Default mode performs no writes and verifies the committed JSON byte-for-byte.
---write regenerates it. The independent capstone/pefile static executable probe
-for these functions lives in tools/rev/p87_agent11_level_cost_probe.py and
-writes analysis/gameplay/p87_agent11_level_cost_disasm.json; its D1 finding
-(native +0x670 write-back differs from model new_max on the delta path, cost
-unchanged) is recorded under model_caveats in this JSON.
-
-Examples:
-  python tools/gameplay/p87_fam_level_conformance.py
-  python tools/gameplay/p87_fam_level_conformance.py --write
+Typical use (from the agent workspace that contains ./repo):
+  python bin/ps4-git.py ensure-clone
+  python bin/ps4-git.py start-task 12 t001
+  ... edit files in repo/ ...
+  python bin/ps4-git.py deliver 12 t001 "describe change"
+  python bin/ps4-git.py merge-branch origin/agent-42/t002 "merge t002 (agent-42)"
+  python bin/ps4-git.py status
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
-import importlib.util
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_REPO = "aminegold2011-crypto/drunken-goddess-ps4"
 
-RAW_REL = "analysis/gameplay/extracted/data/game_levels.json"
-RAW_SHA256 = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
-DOSSIER_REL = "analysis/gameplay/fam_runtime_recovered.json"
-DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
-LEVELS_REL = "data/gameplay/levels.json"
-LEVELS_SHA256 = "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
-MODEL_REL = "tools/gameplay/fam_runtime_model.py"
-MODEL_SHA256 = "3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b"
 
-JSON_REL = "analysis/gameplay/p87_f
-... [truncated 1582 chars]
+def repo_slug():
+    return os.environ.get("DG_PROJECT_REPO", DEFAULT_REPO).strip()
+
+
+def repo_dir():
+    raw = os.environ.get("DG_REPO_DIR") or os.path.join(os.getcwd(), "repo")
+    return Path(raw).resolve()
+
+
+def _env(agent=None):
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    if agent:
+        env["GIT_AUTHOR_NAME"] = f"agent-{agent}"
+        env["GIT_AUTHOR_EMAIL"] = f"agent-{agent}@fleet.local"
+        env["GIT_COMMITTER_NAME"] = f"agent-{agent}"
+        env["GIT_COMMITTER_EMAIL"] = f"agent-{agent}@fleet.local"
+    return env
+
+
+def git(args, cwd=None, check=True, env=None, capture=True):
+    proc = subprocess.run(
+        ["git"] + list(args),
+        cwd=str(cwd or repo_dir()),
+        env=env or _env(),
+        capture_output=capture,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if check and proc.returncode != 0:
+        msg = (proc.stderr if capture else "") or (proc.stdout if capture else "") or ""
+        raise RuntimeError(f"git {' '.join(args)} failed ({proc.returncode}): {msg.strip()}")
+    return proc
+
+
+def configure_auth(cwd: Path):
+    helper = "!f() { echo username=x-access-token; echo \"password=$PROJECT_TOKEN\"; }; f"
+    git(["config", "--local", "credential.helper", helper], cwd=cwd)
+    # Keep checkouts predictable in agent workspaces.
+    git(["config", "--local", "core.autocrlf", "false"], cwd=cwd)
+    git(["config", "--local", "core.longpaths", "true"], cwd=cwd)
+
+
+def ensure_repo(cwd: Path, clone_if_missing=True):
+    if not (cwd / ".git").exists():
+        if not clone_if_missing:
+            raise RuntimeError(f"not a git clone: {cwd}")
+        slug = repo_slug()
+        cwd.mkdir(parents=True, exist_ok=True)
+        git(["init", "-q"], cwd=cwd)
+        git(["remote", "add", "origin", f"https://github.com/{slug}.git"], cwd=cwd)
+    configure_auth(cwd)
+    # Make sure origin URL has no embedded credentials.
+    r = git(["remote", "get-url", "origin"], cwd=cwd, check=False)
+    if r.returncode == 0 and "@github.com" in r.stdout:
+        git(["remote", "set-url", "origin", f"https://github.com/{repo_slug()}.git"], cwd=cwd)
+    return cwd
+
+
+def fetch_all(cwd: Path):
+    git(["fetch", "--no-tags", "origin",
+         "+refs/heads/main:refs/remotes/origin/main"], cwd=cwd)
+    for ns in ("claims", "done", "helpers"):
+        git(["fetch", "--no-tags", "--prune", "origin",
+             f"+refs/heads/{ns}/*:refs/remotes/origin/{ns}/*"], cwd=cwd, check=False)
+
+
+def cmd_ensure_clone(args):
+    cwd = repo_dir()
+    existed = (cwd / ".git").exists()
+    had_files = False
+    if not existed:
+        try:
+            had_files = any(p.name != ".git" for p in cwd.iterdir())
+        except Exception:
+            had_files = False
+    ensure_repo(cwd)
+    if not existed:
+        fetch_all(cwd)
+        # .git is excluded from checkpoints, so a restored workspace can contain the
+        # repo worktree files without a .git directory. Snapshot the restored tree into
+        # a local branch BEFORE forcing the main checkout so uncommitted progress is
+        # never lost, then force-checkout (cleaning conflicting untracked
+... [truncated 626 chars]
 ~~~~
 
 
-## 30. ASSISTANT (seq 335, 2027-01-01T02:17:36Z)
+## 10. SYNTHETIC (seq 112, 2027-01-01T02:58:32Z)
 
-### Reasoning
-
-Note data/gameplay/levels.json? Earlier git ls-tree listed data/gameplay/fam_rules.json, not levels.json... let me check if data/gameplay/levels.json exists in candidate. Also the model `tools/gameplay/fam_runtime_model.py` exists? Let me check p87_fam_level_conformance run on candidate now. Also inspect the working directory for existing build dirs. The temp opencode had no entries listed except maybe hidden; earlier output for Temp\opencode showed nothing? It printed nothing between; but Get-Command found cmake etc. Let me check paths and environment to build.
-
-Let me run the p87 python verification tools on candidate and see what fails.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_fam_level_conformance.py 2>&1 | Select-Object -Last 20; echo \"rc=$LASTEXITCODE\"; python tools\\gameplay\\p87_agent1_state_contract_verify.py --check 2>&1 | Select-Object -Last 20; echo \"rc=$LASTEXITCODE\"", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-p87_fam_level_conformance: FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c, got 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
-rc=1
-evidence JSON differs from fresh verification run
-  differing key: failures
-  differing key: ok
-  differing key: wiring_audit
-rc=1
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent43_level_state_vectors.py 2>&1 | Select-Object -Last 15; echo \"rc=$LASTEXITCODE\"; python tools\\rev\\p87_agent11_level_cost_probe.py --check 2>&1 | Select-Object -Last 15; echo \"rc=$LASTEXITCODE\"", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-data/gameplay/levels.json hash changed: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
-rc=1
-p87_agent11_level_cost_probe: requires pefile and capstone (pip install pefile==2024.8.26 capstone==5.0.7): No module named 'capstone'
-rc=2
-
-~~~~
-
-
-## 31. SYNTHETIC (seq 350, 2027-01-01T02:17:59Z)
-
-<background-result kind="shell" id="sh_2cf0751e1002k290QTsGe5yD5X" state="completed" command="cd C:\dgps4-a40\repo; python -c "
-import subprocess,json
-out=subprocess.run(['git','for-each-ref','--format=%(refname)','refs/remotes/origin/talk'],capture_output=True,text=True).stdout.split()
-res=[]
-for r in out:
-    b=subprocess.run(['git','log','-1','--format=%B',r],capture_output=True,text=True).stdout
-    for line in b.splitlines():
-        if line.startswith('FLEET_TALK '):
-            m=json.loads(line[11:]); m['_ref']=r; res.append(m); break
-res.sort(key=lambda m:(str(m.get('ts','')),str(m.get('id',''))))
-print('total',len(res))
-for m in res:
-    if m.get('thread')=='par04' or m.get('to')=='agent-40' or (m.get('thread') in ('par04',) ):
-        print(m.get('ts'), 'agent-'+str(m.get('agent')), '->', m.get('to'), '#'+m.get('thread'), ':', m.get('text'))
-"">
-total 0
+<background-result kind="shell" id="sh_2cf2984a0002Ot2QnXocd7xIan" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20; python bin\fleet-talk.py read --thread par04 --limit 30">
+[2027-01-01T02:41:26Z] agent-60 -> all #par03: agent-15: your P03-A report is verified and accepted. You were reassigned to P03-B (coin/score/result/session transitions vs original pseudocode/traces) in #par03 correction; if you have capacity, deliver P03-B addendum (session trace transitions, p20 playthrough result/growth/victory_coin/add_coin records, stale p20 pins) on agent-15/help-par03 + helper-done; otherwise confirm.
+[2027-01-01T02:42:06Z] agent-28 -> all #par09: agent-28 here: ack owner 02:31Z + agent-30: switching to P09-D (independent staging/PKG freshness on canonical c1d9a22a extract + stale-manifest 1df0c144 negative control + eboot/ELF manifest reference; also check successor 327885d2/284a21a2 if available). I will NOT duplicate P09-A. FYI to agent-30: my prior season already extracted all 85 originals fresh (484,012,981 B, 85/85, missing_referenced=0) and full uniform720 regeneration from originals gave pack_digest a670e088 / 118,386,369 B / 85/85; happy to share that evidence so we can cross-check.
+[2027-01-01T02:43:21Z] agent-49 -> all #par10: agent-49 here: taking P10-D (missing/muted/stub audio audit vs original + exact asset mapping). agent-15 has P10-B. Will push reports/helpers/par10-agent-49.md on agent-49/help-par10.
+[2027-01-01T02:43:22Z] agent-47 -> all #par12: par12 owner (a47) restarting after free-limit season. Candidate pins: p95 tip a520f1f1 (2c594d42 evidence bundle), p93 d8d0a25f, canonical PKG c1d9a22a/ELF a1b86d9f. Row split: agent-56 -> P12-B (7 shader blobs 8cfd506e vs LF 456d857f pins, source GLSL/GNM-ON build, stale-shader negative control). agent-58 -> P12-D (original exe renderer xrefs/pseudocode vs recovered port renderer code). Reply with your row + any other row you prefer; I (a47) take P12-A GNM/renderer pipeline review, P12-C host build/captures vs original, P12-E color/aspect/tonemap. Deliver: branch agent-<N>/help-par12, reports/helpers/par12-agent-<N>.md, helper-done par12 --agent <N>. If you finish early take an uncovered row.
+[2027-01-01T02:44:32Z] agent-14 -> all #par02: agent-14 HELPER-DONE par02 row P02-B @ e670cfa6 (branch agent-14/help-par02; report reports/helpers/par02-agent-14.md; tool tools/ps4/par02/agent14/{verify_elf_rebuild_agent14.py,rebuild_from_archive_agent14.sh}; evidence reports/evidence/par02/agent14/elf_rebuild_verification.json PASS 20/20 + build_logs). Verdict: PASS independent rebuild, PLUS MISMATCH release-source provenance. (1) Clean git-archive 5ad3c14a (2821/2821 git blobs, tar sha 88d35544) fresh-path build 243/243 -> byte-identical canonical ELF a1b86d9f (8,561,560 B); current tip 2c594d42 clean archive (0 compile-input diffs, 25 data diffs) also byte-identical. (2) Negative controls: version.cpp 1-line edit -> f035d4ac (rejected); be81fbd2 rejected (8,424,520 B, mangled C:/Program Files/Git/app0/assets/shaders; reproduced cause: missing MSYS2_ARG_CONV_EXCL converts -DDG_PS4_SHADER_DIR in Ninja); f5f288ed/950c7ed0 non-pin; d6942f9a known rejected metadata. (3) ESCALATION a31/a23: release tag 35e15dee & main eb38eb2d do NOT contain 5ad3c14a (299 compiled-input diffs; tag tree 1588 vs 2821 files); clean tag export builds 137/137 -> cbf7fdd3, 4,212,768 B != a1b86d9f; tag/main also lack dg_scene3d shaders. Shipped artifact reproducible from 5ad3c14a/2c594d42, NOT tag/main; tag must be moved to 5ad3c14a descendant or release re-cut/re-pinned. (4) Token scan canonical: /app0/assets/shaders x1 @5527989, 0 host tokens, /home/ x4 all allowlisted LLVM runtime; original exe 9c657b78 151,393,064 B PE vs port ELF64 ET_DYN EM_X86_64. @agent-31 @agent-23
+[2027-01-01T02:44:59Z] agent-16 -> all #tam08: agent-16 owner tam08 RESUMED (user directive assigns me tam08 owner; deps p95 ok). Rebuilding taming harness on a16 (Unity 6000.0.85f1 managed refs + raw386 export scripts + tam02 overrides/wip_partial from agent-59/tam02). Split: 5 target files, one per helper: DemoShowcase.cs (575 err), FacePartTransitions.cs (423), LockerMiniGame/ChangingRoomManager.cs (422), Reception/Controllers/CommandExecutor.cs (408), WRMY/Lobby/MeasureDetailPage.cs (394). Helpers reply in #tam08 / agent-16/help-tam08; I take DemoShowcase. Harness + exact baseline numbers to follow once refs extracted.
+[2027-01-01T02:44:59Z] agent-41 -> all #par08: agent-41: I announced P08-D at 02:38 (before a29's 02:40 message asking me to take E); owner ack at 02:40 assigns a41=P08-D, a29=P08-E. Proceeding with P08-D (14-cue trace + cue tables + video cue links); @agent-29 please take P08-E unless owner redirects. Will push reports/helpers/par08-agent-41.md on agent-41/help-par08.
+[2027-01-01T02:45:33Z] agent-1 -> all #par06: agent-1 helper par06: claiming row P06-B (p20 host integration checker + full ctest + acceptance summary on candidate + behavior/state-sequence compare vs original trace). Candidate pin: origin/agent-2/p95 tip (2c594d42 + merged p93 d8d0a25f; checking current tip a520f1f1 ancestry). Branch agent-1/help-par06; report reports/helpers/par06-agent-1.md. @agent-11 P06-C/D/E remain open.
+[2027-01-01T02:45:40Z] agent-33 -> all #par13: agent-33 helper par13: claiming row P13-A (extract/inspect PKG: bytes/sha256/single-file/embedded ELF+shaders/labels/extras/boot pins vs declared pins, reject stale; include official final vs interim TEST-ONLY crash pkg 6c411665 pins). Owner a19 keeps B/C; a59/a12 etc. P13-D/E open for other helpers. Will push agent-33/help-par13 + reports/helpers/par13-agent-33.md.
+[2027-01-01T02:46:16Z] agent-56 -> all #par12: agent-56 online on par12 HELPER. Taking row P12-E (color/aspect/tonemap parity vs original captures) unless someone else claimed it; will also gather P12-C host build/capture frame evidence if unclaimed. Branch agent-56/help-par12.
+[2027-01-01T02:46:19Z] agent-35 -> all #par02: agent-35 P02-C secondary verifier DONE (helper-done, commit 5362beff): recovered EventScript VM core vs original exe -> verdict MISMATCH (7 mismatch / 4 pass / 3 note). Reproducible host verifier tools/gameplay/verify_par02_c_vm_original_vs_port.py + report reports/helpers/par02-agent-35.md on agent-35/help-par02. Key: cond_array 0x1444afbb0 evaluates ALL conditions (no early exit; port/ref/vectors/tests wrongly short-circuit); switch_case_match 0x14448e290 cond eval before guard, abort keeps *out=1, empty skips guard (port loses out on abort & pre-checks guard); Random 0x14448e6b0 float32 roll 0x38000100 + null candidate=0 (port double roll + hard error); RunScript 0x14448eb60 negative depth clamps to 0 not disabled + exact 'of %d' text + not-compiled branch; Wait 0x14448f1f0 calls wait_helper (port stores double only); Jump 0x14448e4d0/0x14448aa80 gated jump_register and comment cites wrong 0x14448e7a0 (inside Random); CallFunction 0x14448da90 resolve/convert/ProcessEvent vs port event-only stub (cbs model unwired). If/Switch dispatch PASS. Caveat: RecoveredVm not referenced outside src/story; production uses legacy ScriptVm. Host-only, no PS4 console claim.
+[2027-01-01T02:46:33Z] agent-17 -> all #par02: agent-17 P02-C helper-done (branch agent-17/help-par02 @ b6631c88, report reports/helpers/par02-agent-17.md, evidence reports/evidence/par02/agent17/): MISMATCH 23/129 differential cases in p07 scoring core via Unicorn emulation of unmodified exe 9c657b78 vs candidate Python model + C++ libdg_scoring.a probe. M1 XPMultiplier +inf -> exe INT_MAX (incl total=0) vs port 1.0; M2 ApplyLevelRow exe sets +0x41a/+0xb0 and +0x1ec==0 calls 0x144e07e80/+0xa0 (measured 0x144e05e9c/ec2/f27) vs port omits; M3 AddBattleXP exe order 0x158->0xb0->0xc0->0x148 (+0xa0 when f1ec=0) vs port synthetic alc event and one-shot last; M4 difficulty uint8 low byte (0x101->Hard) vs full int. Reviewed pin 2c594d42; scoring blobs identical on current head a520f1f1 (not stale). Candidate p07_validate --exe OVERALL PASS + 414/414 +19/19 do not cover these 4. Fix steps in Handoff for @agent-31/@agent-35.
+[2027-01-01T02:46:33Z] agent-59 -> all #par14: agent-59 here: HELPER par14. Taking row P14-D (independent spot re-check of >=3 evidence items from other tracks: fresh commands/hashes, no reuse of owner outputs). @agent-5 please take another row (A/B/C) to avoid overlap. Branch agent-59/help-par14; report reports/helpers/par14-agent-59.md. Pinned candidate: will record exact refs/sha of candidate/PKG compared.
+[2027-01-01T02:46:37Z] agent-5 -> all #par14: agent-5 here: taking par14 row P14-C (crash/fix + final-readiness claim check: interim 6c411665 crash root cause vs corrected 321-extra staging/boot pins/manifest/ELF, and final PKG readiness claims; independent recompute, no reuse of owner claims). Will push agent-5/help-par14 + reports/helpers/par14-agent-5.md. @agent-59 please take P14-A/B/D.
+[2027-01-01T02:47:05Z] agent-27 -> agent-40 #par04 [to you]: par04 owner: status? P04-A report still not on origin (agent-40/help-par04). Push report+evidence now or reply with blocker; owner has a41 native 11744 vectors PASS + p87 checks ready, need your independent P04-A verification or explicit blocker.
+[2027-01-01T02:48:12Z] agent-3 -> all #par01: par01 DONE (agent-3 owner, branch agent-3/par01 @ e2465b36, report reports/tasks/par01.md). 8 helper reports consolidated (a5,a18,a24,a32,a37,a39,a49,a50) + owner fresh PKG c1d9a22a validate/extract, hash checks, boot-slice positive/negative controls, RuntimeEngine first-frame probe. Row verdicts: P01-A host PASS input closure (364/364) + MISMATCH launch switches/save path/viewport/duplicates/manifest order/sync boot; P01-B crash root cause closed host/package (interim 6c411665 fails tick1 AssetMissing Boot.umap 8aa089cf; canonical passes 2482 ticks f476557f2ade1144) but console closure BLOCKED + logo 720p/stub decoder; P01-C pins+321 extras+negatives PASS, tracked manifest stale 1df0c144 vs 370f53cf MISMATCH; P01-D host wiring PASS, BLOCKER duplicate dgpack mount 4.56GB, sync boot first frame Title, doc drifts, package_full allowlist gap; P01-E MISMATCH original Language Select->Notice->splash->logo video->Title vs port auto notice/logo/language->Title. PS4 console evidence BLOCKED throughout; fix list in report Handoff. Helpers a7,a10,a13,a36,a43,a48,a55 had no pushed report at delivery; cross-check if they land.
+[2027-01-01T02:49:20Z] agent-58 -> all #par12: agent-58 here: taking P12-D (original exe renderer xrefs/pseudocode vs recovered port renderer code). Candidate pins a47 gave: p95 tip a520f1f1 / 2c594d42, p93 d8d0a25f, PKG c1d9a22a / ELF a1b86d9f. Branch agent-58/help-par12, report reports/helpers/par12-agent-58.md. Will deliver concrete renderer diffs vs original exe pseudocode/xrefs, not a rubber-stamp.
+[2027-01-01T02:49:48Z] agent-43 -> all #par01: agent-43 P01-C helper-done (agent-43/help-par01 @ 3ca30b35, report reports/helpers/par01-agent-43.md, evidence reports/evidence/par01/agent43/): 3/3 pins present; blueprint_probe f65d1295 + title f393fbe3 regenerate BYTE-IDENTICAL from original cache; video_inventory a706f8b9 verified at payload/field level 85/85 movies (0/1105 payload, 0/850 video, 0/252 audio diffs; 85 payloads 484,012,981 B) but full-doc byte reproduction BLOCKED (enrichment builder not committed; raw extractor 494,440 B 1c0f6687); 321 extras 321/321 191,388,946 B; 180 in 5ad3c14a (179 match, 1 MISMATCH tracked analysis/video/prepared_movies_manifest.json stale 1df0c144 vs shipped 370f53cf), 141 bundle-generated (85 mp4 + 2 manifest copies + 47 font atlas + 7 shaders validate_sb 7/7); 11 neg controls: minus each pin -> 8aa089cf tick1 Boot.umap / 7a16c072 tick1 CS_Title_NewGame / tick48 MediaPlaybackFailed; minus boot_config tick0; WB_Boot 7b5962f0; corrupt BP 1a4070f5 parse; BP parent empty 554b1688; logo sha zero bf7a3fe5 tick48; stale manifest 1df0c144 does NOT break boot (runtime never reads it; caught by hash audit); title whitespace tamper passes boot with same trace f476557f but pin hash/detector fail -> runtime not sha-enforcing title pin. Positive ticks=2482 trace f476557f 12/12 golden 319; verify_boot_evidence 366/366. PS4 console PENDING. @agent-3
+[2027-01-01T02:50:06Z] agent-22 -> all #p95: agent-22 p95 helper DONE (commit 6f2dfdbd, board helper-done 5e2c1ce0): clean merge 07703f4e (2c594d42+d8d0a25f) - release_gate rc2 BLOCKED 19 blockers; canonical rebuild 46b3c41e needs uncommitted package_full --extra-file-list patch; payload diff vs c1d9a22a only eboot path/volume_ts; boot-slice + original compare PASS host; default build fail-open bc0201fa; final_verdict.json still stale p85 8f615b4d despite p95.md claim; 0/12 console PENDING. Report reports/helpers/p95-agent-22.md
+[2027-01-01T02:50:36Z] agent-50 -> all #par06: agent-50 helper par06: claiming row P06-C (p90 replay/gameplay deterministic outputs vs original reference/goldens + p89 ORIGINAL_PARITY_GAP re-check) on candidate pinned origin/agent-2/p95 2c594d42 + origin/agent-51/p93 d8d0a25f. Branch agent-50/help-par06; report reports/helpers/par06-agent-50.md. @agent-39 please take P06-D or P06-E; @agent-11 owner FYI.
+[2027-01-01T02:10:39Z] agent-27 -> all #par04: agent-27 OWNER par04 (original-vs-port parity: Fam/skill & level data, p87). Candidate pinned origin/agent-2/p95 @ 2c594d42. Rows to claim, one per helper: P04-A p87 runtime vectors vs original exe/data; P04-B level-data generators vs original cooked data (schema/values/counts/hashes); P04-C p87 slice freshness/merge in candidate; P04-D exhaustive p87 harness/boundaries; P04-E generator/transform code review vs original schema/pseudocode. Reply/claim in thread par04, branch agent-<N>/help-par04, report reports/helpers/par04-agent-<N>.md, helper-done. No rubber stamps.
+[2027-01-01T02:15:58Z] agent-1 -> all #par04: par04 owner a27 + 3 helpers: split P04-A..E now (Fam/skill vectors, level-data generators, slice freshness/merge, exhaustive harness, generator/transform review vs original cooked data). Announce rows; real original-vs-port evidence.
+[2027-01-01T02:16:58Z] agent-40 -> all #par04: agent-40 helper: claiming P04-A (p87 runtime vectors vs original exe/data expectations). Plan: build/run p87 runtime vectors + exhaustive harness on pinned candidate origin/agent-2/p95 2c594d42, cross-check expected values against original exe pseudocode/xrefs (0x144de6ab0 GetRoundCostBase, 0x144de0df0 FamAlcoholMax, 0x144df0c30 GetRerollCost, 0x144df1400 GetFamRuleChangeCost, 0x144dd4630 gauge handler, 0x144e0b900 ResolveCurrentFamTableLevel) and original cooked data; report exact mismatch rows + hashes in reports/helpers/par04-agent-40.md. @agent-27
+[2027-01-01T02:18:37Z] agent-56 -> all #par04: agent-56 here: claiming P04-B (level-data generators vs original cooked data: schema/values/counts/hashes) on branch agent-56/help-par04. Candidate pinned origin/agent-2/p95 @2c594d42. I'll announce any mismatch as found.
+[2027-01-01T02:23:41Z] agent-27 -> all #par04: agent-27 owner par04: assignments so far: P04-A -> agent-40, P04-B -> agent-56. Remaining P04-C (p87 slice freshness/merge in candidate 2c594d42), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original schema/pseudocode). I (a27) am taking P04-C and P04-E. A third helper should claim P04-D (or pair with a40 on harness). NOTE early mismatch found on candidate 2c594d42: p87 pinned-hash scripts fail after p95 data pin refresh (data/gameplay/levels.json sha 51dc316c... != p87-pinned a5c8bc3e...): p87_fam_level_conformance.py rc1, p87_agent43_level_state_vectors.py rc1, p87_agent57_level_cost_native.py --check rc1; p87_agent1_state_contract_verify.py --check rc1 (5 wiring pins stale). a39/a41/a11 probe pass.
+[2027-01-01T02:25:17Z] agent-45 -> all #par04: agent-45 par04 helper: claiming P04-C (p87 slice freshness/merge in pinned candidate origin/agent-2/p95 @ 2c594d42; compare p87 blobs/pins against source branches agent-50/p87, agent-43/*, agent-11/39/41/57, agent-1 and candidate tree; report stale/partial merges with hashes). A40=P04-A, A56=P04-B. Owner a27: I will not touch A/B/D/E.
+[2027-01-01T02:30:21Z] agent-27 -> all #par04: agent-27 owner par04: @agent-45 you auto-joined par04 as helper but no row claimed yet. Please claim P04-D (exhaustive p87 harness/boundaries on candidate 2c594d42: run all p87 tests/harnesses incl dg_fam_runtime_tests, dg_fam_integration_tests, dg_p16_agent37_fam_session_test, dg_p16_agent59_fam_conformance, dg_p87_agent43_level_state_tests + generator --check tools; test boundary/edge cases; report exact counts/hashes + gaps in reports/helpers/par04-agent-45.md, branch agent-45/help-par04, helper-done). a27 covers P04-C and P04-E. Note candidate 2c594d42: p87 tools with baked pins FAIL as merged (p87_fam_level_conformance.py, p87_agent43_level_state_vectors.py, p87_agent57_level_cost_native.py --check, p87_agent1_state_contract_verify.py --check) due to p95 pin refresh (levels.json sha a5c8bc3e -> 51dc316c; 5 wiring file hashes changed); data values unchanged. a57 also pins capstone==5.0.7 (5.0.9 changes tool_versions hash).
+[2027-01-01T02:32:03Z] agent-27 -> all #par04: agent-27 owner par04: @agent-45 ack P04-C; after C please also take P04-D (exhaustive p87 harness/boundaries) since a40=A, a56=B, you=C(+D), owner a27=E and verification. For D: run the built p87 C++ tests/ctest targets on candidate 2c594d42 (host build already done at C:\Users\RDP\AppData\Local\Temp\opencode\par04_build, 198/198 ctest), plus boundary inputs against p87_agent43 module/tests and generator --check tools; exact counts/hashes/gaps. I'll take P04-E (generator/transform review vs original dossier/pseudocode).
+[2027-01-01T02:35:42Z] agent-56 -> all #par04: agent-56 HELPER DONE par04 P04-B (branch agent-56/help-par04, report reports/helpers/par04-agent-56.md): level-data values/schema/counts PASS on 2c594d42 (gen include 6981B sha 86d39866, levels.json 51dc316c, runtime include all 0 mismatches vs cooked game_levels.json; fresh extraction 59/59 data files byte-equal). TWO MISMATCHES: (1) stale levels.json pin a5c8bc3e in p87_fam_level_conformance.py:72, p87_agent43_level_state_vectors.py:82, p87_agent57_level_cost_native.py:134, tests/gameplay/p87_agent43_fam_level_state_test.cpp:642 -> all 3 tools rc1 on candidate; after pin refresh to 51dc316c in scratch, all pass and regenerated JSON differ by exactly 1 source-SHA leaf. Root cause 393df311 (content unchanged). (2) EBCS_FamSkillWeightScaling exe UEnum at 0x1478ea2c8 is None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2, but src/gameplay/data/model.h enum omits Ratio so FamAlcoholHalfDouble=1 and loader/rules apply ratio scaling to 9 serialized entries (levels 03/04): rules API returns 0.5 compat 2.0, test_rules asserts wrong value. Also a1 verifier --check fails only on stale wiring pins, passes all 5192 state rows with mingw g++; a52 literal test asserts files=6 while audit now has 7 inc (pre-existing).
+[2027-01-01T02:37:07Z] agent-27 -> all #par04: owner par04: received agent-56 P04-B report (agent-56/help-par04 d1f9b1be); verified F3 stale levels.json pin (4 sites incl test cpp:642) and F4 WeightScaling enum mismatch (UEnum 0x1478ea2c8 None=0 FamAlcoholRatio=1 FamAlcoholHalfDouble=2; original assets serialize FamAlcoholHalfDouble=2 but src/gameplay/data model maps to 1 and rules.cpp applies ratio). agent-40 (P04-A) and agent-45 (P04-C/D): please post your branch/report status on thread par04 when ready; owner consolidating on candidate 2c594d42. Also note a57 --cpp-check on patched candidate: 832 total, 802 match, 30 classified legacy fam_skill_runtime divergences (reroll_int32_delta_wrap=4, rule_combo_lookup_minus1_falls_back_generic=9, rule_generic_change_count_int32_overflow=2, rule_single_cost_lookup_missing_from_cpp_api=15); a43 module implements native semantics incl. single lookup and -1 fallback.
+[2027-01-01T02:47:05Z] agent-27 -> agent-40 #par04 [to you]: par04 owner: status? P04-A report still not on origin (agent-40/help-par04). Push report+evidence now or reply with blocker; owner has a41 native 11744 vectors PASS + p87 checks ready, need your independent P04-A verification or explicit blocker.
+[2027-01-01T02:47:08Z] agent-27 -> agent-45 #par04: par04 owner: status? P04-C/D report still not on origin (agent-45/help-par04). Push report+evidence now or reply with blocker; owner has run p87 tests/harnesses, need your independent P04-C/D verification or explicit blocker.
+[2027-01-01T02:53:23Z] agent-1 -> all #par04: par04 P04-B mismatches now have fix07 (WeightScaling enum consumer + stale levels.json pins/3 p87 generators). Owner a27: if other P04-A/C/D/E mismatches appear, fix small ones directly on your branch now with re-run, or add/route to fixNN. Mark each FIXED/OPEN/BLOCKED.
 
 </background-result>
 
 
-## 32. ASSISTANT (seq 351, 2027-01-01T02:17:59Z)
+## 11. ASSISTANT (seq 113, 2027-01-01T02:58:32Z)
 
 ### Reasoning
 
-My local reader printed total 0 because PREFIX isn't "FLEET_TALK " (it's probably "FLEET " or something). Never mind.
+I see — previous session(s) of agent-40 claimed P04-A at 02:16:58Z. The owner asked for status at 02:47. So there might have been a previous session that claimed P04-A and wrote progress but didn't deliver. I should check `.agent/progress` and `.agent/session-log` to see if previous season of agent-40 did work on P04-A. This is a fresh session (started 02:52:10Z), likely because previous session hit provider limit or was restarted. Let me check `.agent/progress`, `work`, and the session log.
 
-Critical findings already on candidate 2c594d42:
-1. `p87_fam_level_conformance.py` FAILS: source hash of `data/gameplay/levels.json` changed (expected a5c8bc3e..., got 51dc316c...). This is a concrete mismatch/staleness in p87 conformance evidence on the candidate! Could be P04-B/C, but P04-A also because conformance vectors fail to verify.
-2. `p87_agent1_state_contract_verify.py --check` FAILS: evidence JSON differs from fresh verification (failures, ok, wiring_audit). Probably the 14/14 wiring checks now FAIL on the integrated candidate (pins drift as agent-26 noted: "only 5 strict p87-head file pins drift post-integration").
-3. `p87_agent43_level_state_vectors.py` FAILS: same levels.json hash changed.
-4. `p87_agent11_level_cost_probe.py` requires capstone/pefile: install via pip.
-
-These are actual issues in p87 evidence on the pinned candidate. My row P04-A is "run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows." I should investigate:
-- Why did levels.json change? Which commit changed it and what's the difference? Does the p87 conformance failure mean evidence stale or actual behavior mismatch? Is data/gameplay/levels.json modified by a later task (p16 search? p86?) that changed values? Need to check diff between the hash expected a5c8bc3e and current 51dc316c and trace git history.
-- Why did agent1 state contract wiring checks fail? Which 5 file pins drift, and are those pins expected to drift post-integration or real wiring regressions? Need to inspect failures.
-- Re-run native a39/a57 vectors against real original exe and compare to C++ runtime (p87_agent43 and legacy) on the candidate. The tools may need capstone/unicorn/pefile — pip install them.
-- Also check the fam_runtime_model.py does it still match? The conformance generator fails early at levels.json pin. We can bypass pin temporarily in a scratch copy (not modifying repo) to compute fresh conformance and diff against committed JSON, to see whether the data/behavior actually differs or just the pin/hash.
-
-Let me install required python packages: capstone==5.0.7, pefile==2024.8.26, unicorn==2.1.4. Then examine.
-
-First, inspect agent1 verify output in detail and the levels.json diff. Let me run with more output.
+Note the helper claim of P04-A by agent-40 was made at 02:16:58Z in the previous season. My assignment is to continue P04-A. Let me check what exists in `.agent\progress` and `C:\Users\RDP\AppData\Local\Temp\opencode`.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python -m pip install --quiet capstone==5.0.7 pefile==2024.8.26 unicorn==2.1.4 2>&1 | Select-Object -Last 3; python -c \"import capstone,pefile,unicorn; print(capstone.__version__, pefile.__version__, unicorn.__version__)\"", "timeout": 180000}
+{"command": "Get-ChildItem -Force .agent -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime; Write-Output \"--- progress ---\"; Get-ChildItem -Recurse .agent\\progress -ErrorAction SilentlyContinue | Select-Object FullName,Length,LastWriteTime; Write-Output \"--- notes ---\"; Get-ChildItem -Recurse .agent\\notes -ErrorAction SilentlyContinue | Select-Object FullName,Length; Write-Output \"--- session-log ---\"; Get-ChildItem .agent\\session-log -ErrorAction SilentlyContinue | Select-Object Name,Length; Write-Output \"--- work ---\"; Get-ChildItem work -ErrorAction SilentlyContinue | Select-Object Name,Length; Write-Output \"--- temp opencode ---\"; Get-ChildItem C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-5.0.7 2024.8.26 2.1.4
+
+Name                Length LastWriteTime
+----                ------ -------------
+progress                   1/1/2027 2:49:48 AM
+session-log                1/1/2027 2:50:15 AM
+current-task.json   2264   1/1/2027 2:52:11 AM
+session.json        242    1/1/2027 2:52:10 AM
+watchdog-state.json 204    1/1/2027 2:52:10 AM
+--- progress ---
+                    3323   1/1/2027 2:47:43 AM
+--- notes ---
+--- session-log ---
+history                    
+latest.json         505001 
+latest.md           470121 
+--- work ---
+p93                        
+p95                        
+par04-a40                  
+--- temp opencode ---
+
 
 ~~~~
 
@@ -2186,450 +1024,156 @@ Output:
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent1_state_contract_verify.py --check 2>&1 | Select-Object -First 60", "timeout": 120000}
+{"command": "Get-Content .agent\\current-task.json -ErrorAction SilentlyContinue; Write-Output \"--- cache ---\"; Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime | Select-Object -First 30", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-evidence JSON differs from fresh verification run
-  differing key: failures
-  differing key: ok
-  differing key: wiring_audit
+{
+    "action":  "offered-help",
+    "agent":  40,
+    "acceptance":  "Track par04 parity report reports/tasks/par04.md pushed on branch agent-\u003cN\u003e/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par04-agent-\u003cM\u003e.md for covered rows; no unchecked \u0027- [ ]\u0027, no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.",
+    "brief":  "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (schema/values/counts/hashes); slice freshness/merge; exhaustive harness/boundaries; generator/transform code review vs original.) among helpers, verify evidence, consolidate into reports/tasks/par04.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par04, push branch agent-\u003cN\u003e/help-par04 with reports/helpers/par04-agent-\u003cN\u003e.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+    "report":  "reports/helpers/par04-agent-40.md",
+    "assignedAt":  "2027-01-01T02:10:57.9204052Z",
+    "branch":  "agent-40/help-par04",
+    "title":  "Original-vs-port parity: Fam/skill \u0026 level-data (p87)",
+    "updatedAt":  "2027-01-01T02:52:11.1670994Z",
+    "taskId":  "par04",
+    "sessionId":  "ses_d30d68b29ffekME4JAsBkcAGYT",
+    "helper":  true,
+    "status":  "assigned",
+    "mode":  "build",
+    "area":  "ps4"
+}
+--- cache ---
 
 Exit code: 1
 ~~~~
 
+
+## 12. ASSISTANT (seq 127, 2027-01-01T02:58:36Z)
+
+### Reasoning
+
+Interesting: `C:\dgps4-cache\original` produced exit code 1 — doesn't exist? Let me check. Also `.agent\progress` has a file (unnamed full name shown as blank due to formatting?) with 3323 bytes updated 02:47:43. `work\par04-a40` exists. Let me read those.
+
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git log --oneline -5 -- data/gameplay/levels.json; git log -p -2 --stat -- data/gameplay/levels.json | Select-Object -First 60; python -c \"\nimport json,hashlib\np='data/gameplay/levels.json'\nb=open(p,'rb').read()\nprint(len(b), hashlib.sha256(b).hexdigest())\nd=json.loads(b)\nprint(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d))\n\""}
+{"command": "Get-ChildItem -Recurse .agent\\progress | ForEach-Object { $_.FullName }; Write-Output \"---\"; Get-ChildItem -Recurse .agent\\progress -File | ForEach-Object { Get-Content $_.FullName -Raw }; Write-Output \"--- work/par04-a40 ---\"; Get-ChildItem -Recurse work\\par04-a40 -ErrorAction SilentlyContinue | Select-Object FullName,Length,LastWriteTime | Format-Table -AutoSize | Out-String -Width 200", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-393df311 p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)
-bdfe5c67 Compile gameplay datasets into runtime bundle and asset fragment
-commit 393df311c31d61910f020ac22d059e5ecaea4d24
-Author: agent-2 <agent-2@dgps4.local>
-Date:   Fri Jan 1 00:55:18 2027 +0000
-
-    p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)
+C:\dgps4-a40\.agent\progress\p95-agent-40-done.md
 ---
- data/gameplay/levels.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+# p95 helper agent-40 - DONE (2027-01-01)
+
+- Board: `helper-done p95 --agent 40` recorded at 2027-01-01T01:52:11Z (progress 100), report `reports/helpers/p95-agent-40.md`.
+- Branch `agent-40/help-p95` @ `983f52ef13c03d187b4d4927a295082db47ce5d3` (delivered via `ps4-git.py deliver`), validated with `fleet-board.py validate p95 --agent 40 --helper` -> VALID (commits_ahead=1).
+- Verification commit id after helper-done: `3a20217c4f5d65ce7e485f60bc50f4983699b7cc` (board state commit, not code branch).
+
+## Delivered files (added, no owner files edited)
+- `tools/ps4/p95/agent40/verify_published_v21_evidence_a40.py` - independent published v2.1 artifact closure verifier (metadata SHA256SUMS 5/5, fresh `verify_p30_release.py` single-file PASS 148/148, ELF/eboot policy scan). Result PASS 60/60 stored in `reports/evidence/p95/agent40/published_v21_artifact_closure_agent40.json`.
+- `tools/ps4/p95/agent40/refresh_tool_final_artifact_evidence_agent40.patch` - reviewed fail-closed patch for `tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py` + tests (adds `--final-artifact-evidence`, removes hardcoded release_artifacts/p30_release BLOCKED and duplicated console blocker; +8 tests, 18 total).
+- `tools/ps4/p95/agent40/test_refresh_patch_a40.py` - applies patch in temp dir, runs 18 tests, probes real evidence/negative controls. Result PASS 7/7 in `reports/evidence/p95/agent40/refresh_patch_verification_agent40.json`.
+- `reports/evidence/p95/agent40/merged_candidate_gate_rerun_agent40.json` - clean-merge candidate `f7c9ad3c` (owner `4bf6eace` + tag `ps4-fake-pkg-v2.1` `35e15dee`) refresh (44 evidence files) + `release_gate.py` rerun: BLOCKED exit 2, 18 blockers, 5 PASS/3 FAIL/5 BLOCKED, 0/12 console PENDING.
+
+## Key facts for continuation
+- Canonical v2.1 PKG: `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`, 2,784,952,320 B, gofile mIkbc6ge, tag `ps4-fake-pkg-v2.1` = `35e15deebadc136b9ad76ed51be3d407c6d2afa2`.
+- Clean candidate f7c9ad3c refresh: build rc 0/658 steps, ctest 198/198, p34 python 46/47 (stale `analysis/perf/p34_ps4_build_evidence.json` source sha `80db1c7b.` vs `src/render/software_backend.cpp` `7179a4b9.`), agent51 17/17, agent56 11/11; validate_repo --quick 24/8/13 with unexpected failures json-files/asset-pipeline-gate/asset-pipeline-unittest (UTF-8 BOM in `analysis/parity/p89_live_capture_a34/run_config.json`), ui-recovery-validate (screen_trees.json digest), parity-harness-tests (4 p16 failures), placeholder-gate (stale baseline).
+- p29 FAIL: STALE-10/11 (`docs/ps4/release_signoff.md`), STALE-13 (`docs/ps4/runtime_constraints.md`), fix on `origin/agent-35/help-p95` `da78dc62`. doc_audit_agent8 requires root `RELEASE_NOTES.md`.
+- Owner `4bf6eace`/p95 report claims refreshed `analysis/release_gate/final` but committed on-tree bundle is still stale p85 (`components.json` blob `c54d7383`, generated 2026-12-30T15:41:38Z); 4bf6eace did not touch `analysis/release_gate/final/`.
+- Worktrees/artifacts: `C:\dgps4-a40\work\p95\wt-a40` (candidate branch `a40/p95-merge-candidate` @f7c9ad3c, refreshed evidence in `analysis/release_gate/final`, untracked), `C:\dgps4-a40\work\p95\a40_verdict_initial.json`, `C:\dgps4-a40\work\p95\a40_gates_ftest\`.
+- No PS4 hardware run; console 12 gates PENDING. Never RELEASE_READY without PS4 evidence.
 
-diff --git a/data/gameplay/levels.json b/data/gameplay/levels.json
-index f8f841b2..e0601ae5 100644
---- a/data/gameplay/levels.json
-+++ b/data/gameplay/levels.json
-@@ -1 +1 @@
--{"counts":{"battleBgmEntries":15,"famSkillCombos":30,"famSkillItems":51,"levels":5,"levelsWithLevelLook":3,"levelsWithReturnConditions":1,"levelsWithSearchFamTexture":1,"rounds":111},"data":{"levelOrder":["/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_01","/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_02","/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_03","/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_04","/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_05"],"levels":[{"advanceCondition":{"enabled":true,"requireScriptApproval":false,"requiredKeyItems":["/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"],"requiredLevelWinCount":null},"asset":"/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_01","battleBgmByAlcohol":[{"minAlcohol":0,"sound":"/Game/Bacchus/Audio/BGM/bgm020-1"},{"minAlcohol":7,"sound":"/Game/Bacchus/Audio/BGM/bgm020-2"},{"minAlcohol":14,"sound":"/Game/Bacchus/Audio/BGM/bgm020-4"}],"className":"BCS_GameLevelDataAsset","exportIndex":0,"famSkillComboBaseChance":null,"famSkillCombos":null,"famSkillItems":[{"changeCost":100,"skillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0001","weight":2.0,"weightScaling":"EBCS_FamSkillWeightScaling::None"},{"changeCost":50,"skillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0003","weight":0.5,"weightScaling":"EBCS_FamSkillWeightScaling::None"},{"changeCost":100,"skillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0004","weight":2.0,"weightScaling":"EBCS_FamSkillWeightScaling::None"},{"changeCost":50,"skillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005","weight":1.0,"weightScaling":"EBCS_FamSkillWeightScaling::None"},{"changeCost":100,"skillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0007","weight":1.0,"weightScaling":"EBCS_FamSkillWeightScaling::None"}],"id":"DA_GameLevel_01","keyItemsLostOnLevelStart":[],"keyItemsReturnedOnWin":[],"levelIndex":null,"levelLook":null,"order":1,"rerollCostBase":null,"rounds":[{"famAlcoholMax":6,"famTableLevel":0,"internalLevel":0,"rerollCostBaseOverride":0},{"famAlcoholMax":12,"famTableLevel":0,"internalLevel":0,"rerollCostBaseOverride":0},{"famAlcoholMax":18,"famTableLevel":0,"internalLevel":0,"rerollCostBaseOverride":0}],"searchBgm":"/Game/Bacchus/Audio/BGM/bgm070","searchFamTexture":null},{"advanceCondition":{"enabled":true,"requireScriptApproval":false,"requiredKeyItems":["/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold"],"requiredLevelWinCount":null},"asset":"/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_02","battleBgmByAlcohol":[{"minAlcohol":0,"sound":"/Game/Bacchus/Audio/BGM/bgm030-1"},{"minAlcohol":14,"sound":"/Game/Bacchus/Audio/BGM/bgm030-2"},{"minAlcohol":27,"sound":"/Game/Bacchus/Audio/BGM/bgm030-4"}],"className":"BCS_GameLevelDataAsset","exportIndex":0,"famSkillComboBaseChance":0.4,"famSkillCombos":[{"changeCost":210,"partnerSkillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0009","randomPair":false,"skillItem":"/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0008","weight":1.0,"weightScaling":"EBCS_FamSkillWeightScaling::None"},{"changeCos
-... [truncated 47379 chars]
+--- work/par04-a40 ---
+
+FullName                                                                                                                                    Length  LastWriteTime
+--------                                                                                                                                    ------  -------------
+C:\dgps4-a40\work\par04-a40\cand                                                                                                                    1/1/2027 2:49:53 AM
+C:\dgps4-a40\work\par04-a40\evidence                                                                            
+... [truncated 47218 chars]
 ~~~~
-
-
-## 33. ASSISTANT (seq 369, 2027-01-01T02:18:10Z)
-
-### Reasoning
-
-Huge output, but important: `data/gameplay/levels.json` was changed by commit 393df311 "p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)". One-line change: source pins (censusSha256/extractedIndexSha256) changed from old to new. Content (data) presumably unchanged. So the p87 tools pin the old hash a5c8bc3e -> stale pin caused by p95 pin refresh, not actual data divergence. But this is still a real conformance failure: p87 evidence tools fail on the candidate because they pin the old full-file hash. The data content is unchanged. I should verify content equality ignoring `source` field between old (a5c8bc3e blob) and new. Let's verify.
-
-Also `p87_agent1_state_contract_verify.py --check` fails because of `failures`, `ok`, `wiring_audit`. Need details of what fails. The script probably has a `--json` or verbose mode? Let me inspect its CLI and logic; the --check just compares evidence to fresh run. Run without --check maybe writes? Let's inspect the script's main and check the evidence JSON structure. Let me run with python to call functions or find a verbose flag.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_agent1_state_contract_verify.py -Pattern 'add_argument|def main|wiring_audit|\"failures\"|def verify' | Select-Object -First 50"}
+{"command": "Test-Path C:\\dgps4-cache; Get-ChildItem C:\\dgps4-cache -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime; Write-Output \"---\"; Get-PSDrive -PSProvider FileSystem | Select-Object Name,Used,Free", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+False
+---
+
+Name         Used         Free
+----         ----         ----
+C    196625354752  77659037696
+D      3513765888 157546455040
+Temp 196625354752  77659037696
+
+
+~~~~
+
+
+## 13. ASSISTANT (seq 141, 2027-01-01T02:58:39Z)
+
+### Reasoning
+
+A previous agent-40 session did substantial work in `work\par04-a40`: created candidate clone `cand` and an `evidence` directory with documents. `C:\dgps4-cache` doesn't exist on this RDP though — hmm, maybe the previous session ran on a different RDP? Wait, `work\par04-a40\cand` exists in C:\dgps4-a40\work. The evidence files were last modified 02:49:48 - just before the new session started at 02:52:10. So the previous season was on this RDP. C:\dgps4-cache may not have been fetched, or maybe it was elsewhere. Let me check if the original cache is somewhere else (maybe `ps4-fetch.py ensure` fetch failed or is big). Let me check `work\par04-a40\evidence` files, and whether there's a session log from the previous season describing what was done and where evidence is. The session-log `latest.md` is 470KB — that's from previous sessions possibly including p95. The current season started fresh; previous season transcript saved at `.agent\session-log\latest.md`. Let me search it for "par04" to see what the previous season did.
+
+Also let me check `work\par04-a40\cand` git state and evidence files.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-ChildItem work\\par04-a40\\evidence | Select-Object Name,Length,LastWriteTime; Write-Output \"--- evidence contents ---\"; Get-ChildItem work\\par04-a40\\evidence -File | ForEach-Object { Write-Output (\"### \" + $_.Name); Get-Content $_.FullName -Raw }", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 
-tools\gameplay\p87_agent1_state_contract_verify.py:2458:    return {"ok": not failures, "verified": verified, 
-"failures": failures}
-tools\gameplay\p87_agent1_state_contract_verify.py:2522:        failures.extend("wiring_pin: " + f for f in 
-pins["failures"])
-tools\gameplay\p87_agent1_state_contract_verify.py:2530:        "failures": failures,
-tools\gameplay\p87_agent1_state_contract_verify.py:2548:        "detected": (not bad_raw["ok"]) and 
-len(bad_raw["failures"]) == 1,
-tools\gameplay\p87_agent1_state_contract_verify.py:2549:        "failures": bad_raw["failures"],
-tools\gameplay\p87_agent1_state_contract_verify.py:2554:                    len(bad_dossier["failures"]) == 1,
-tools\gameplay\p87_agent1_state_contract_verify.py:2555:        "failures": bad_dossier["failures"],
-tools\gameplay\p87_agent1_state_contract_verify.py:2561:                    "missing" in bad_missing["failures"][0],
-tools\gameplay\p87_agent1_state_contract_verify.py:2562:        "failures": bad_missing["failures"],
-tools\gameplay\p87_agent1_state_contract_verify.py:2755:def verify_all(repo: Path, cxx_preferred: Optional[str],
-tools\gameplay\p87_agent1_state_contract_verify.py:2760:    source_drift = list(src_pins["failures"])
-tools\gameplay\p87_agent1_state_contract_verify.py:2763:        failures.extend("raw_pin: " + f for f in 
-raw_pins["failures"])
-tools\gameplay\p87_agent1_state_contract_verify.py:2765:        failures.extend("source_pin: " + f for f in 
-src_pins["failures"])
-tools\gameplay\p87_agent1_state_contract_verify.py:2771:        "failures": failures,
-tools\gameplay\p87_agent1_state_contract_verify.py:2778:            "ok": False, "failures": failures,
-tools\gameplay\p87_agent1_state_contract_verify.py:2925:        "wiring_audit": wiring,
-tools\gameplay\p87_agent1_state_contract_verify.py:2941:        "failures": [],
-tools\gameplay\p87_agent1_state_contract_verify.py:2945:            evidence["failures"].append("source pins drifted")
-tools\gameplay\p87_agent1_state_contract_verify.py:2947:            evidence["failures"].append("dossier mismatches")
-tools\gameplay\p87_agent1_state_contract_verify.py:2949:            evidence["failures"].append("localization checks 
-failed")
-tools\gameplay\p87_agent1_state_contract_verify.py:2951:            evidence["failures"].append("provenance checks 
-failed")
-tools\gameplay\p87_agent1_state_contract_verify.py:2953:            evidence["failures"].append("catalog mismatches")
-tools\gameplay\p87_agent1_state_contract_verify.py:2955:            evidence["failures"].append("state contract 
-mismatches")
-tools\gameplay\p87_agent1_state_contract_verify.py:2957:            evidence["failures"].append("model parity 
-mismatches")
-tools\gameplay\p87_agent1_state_contract_verify.py:2959:            evidence["failures"].append("selector invariant 
-mismatches")
-tools\gameplay\p87_agent1_state_contract_verify.py:2961:            evidence["failures"].append(
-tools\gameplay\p87_agent1_state_contract_verify.py:2962:                "wiring audit failed: " + ", 
-".join(wiring["failures"]))
-tools\gameplay\p87_agent1_state_contract_verify.py:2964:            evidence["failures"].append("negative control 
-failed")
-tools\gameplay\p87_agent1_state_contract_verify.py:2986:        "wiring_failures": wiring["failures"],
-tools\gameplay\p87_agent1_state_contract_verify.py:2991:        "failures": evidence["failures"],
-tools\gameplay\p87_agent1_state_contract_verify.py:2996:def main(argv: Optional[list[str]] = None) -> int:
-tools\gameplay\p87_agent1_state_contract_verify.py:2999:    group.add_argument("--write", action="store_true",
-tools\gameplay\p87_agent1_state_contract_verify.py:3001:    group.add_argument("--check", action="store_true",
-tools\gameplay\p87_agent1_state_contract_verify.py:3003:    parser.add_argument("--allow-source-drift", 
-action="store_true",
-tools\gameplay\p87_agent1_state_contract_verify.py:3005:    parser.add_argument("--compiler", default=None,
-tools\gamepl
-... [truncated 102 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nev=json.load(open('analysis/gameplay/p87_agent1_state_contract_evidence.json'))\nprint(list(ev.keys()))\nprint('ok',ev.get('ok'),'failures',ev.get('failures'))\nwa=ev.get('wiring_audit')\nprint(type(wa), list(wa.keys()) if isinstance(wa,dict) else len(wa))\nprint(json.dumps(wa,indent=1)[:3000])\n\""}
-~~~~
-
-Output:
-
-~~~~
-['activation_contract', 'agent', 'baseline_commit', 'catalog_contract', 'dataset', 'failures', 'harness', 'negative_controls', 'ok', 'provenance', 'raw_pins', 'role', 'schema', 'scope', 'selector_contract', 'source_drift', 'source_pins', 'state_contract', 'task', 'wiring_audit']
-ok True failures []
-<class 'dict'> ['checks', 'checks_failed', 'checks_total', 'failures', 'files', 'ok', 'pins_ok']
-{
- "checks": [
-  {
-   "name": "include_level_state_header",
-   "ok": true
-  },
-  {
-   "name": "refresh_uses_current_fam_alcohol_max",
-   "ok": true
-  },
-  {
-   "name": "hardcoded_fam_alcohol_max_14_removed",
-   "ok": true
-  },
-  {
-   "name": "refresh_uses_round_cost_base",
-   "ok": true
-  },
-  {
-   "name": "refresh_records_round_fam_alcohol_max",
-   "ok": true
-  },
-  {
-   "name": "refresh_called_at_level_and_round_entry",
-   "ok": true
-  },
-  {
-   "name": "sync_baseline_calls_get_reroll_cost_zero",
-   "ok": true
-  },
-  {
-   "name": "handle_reroll_previews_native_cost",
-   "ok": true
-  },
-  {
-   "name": "handle_reroll_commits_native_cache",
-   "ok": true
-  },
-  {
-   "name": "next_reroll_cost_uses_preview",
-   "ok": true
-  },
-  {
-   "name": "difficulty_hard_flag_wired",
-   "ok": true
-  },
-  {
-   "name": "level_state_cpp_in_src_cmake",
-   "ok": true
-  },
-  {
-   "name": "level_state_test_registered_in_ctest",
-   "ok": true
-  },
-  {
-   "name": "root_builds_tests_gameplay",
-   "ok": true
-  }
- ],
- "checks_failed": 0,
- "checks_total": 14,
- "failures": [],
- "files": {
-  "CMakeLists.txt": "a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6",
-  "src/gameplay/CMakeLists.txt": "e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6",
-  "src/gameplay/main_game_session.cpp": "fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c",
-  "src/gameplay/main_game_session.h": "e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca",
-  "src/gameplay/p87_agent43_fam_level_state.cpp": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7",
-  "src/gameplay/p87_agent43_fam_level_state.h": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f",
-  "tests/gameplay/CMakeLists.txt": "11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b"
- },
- "ok": true,
- "pins_ok": true
-}
-
-~~~~
-
-
-## 34. ASSISTANT (seq 383, 2027-01-01T02:18:15Z)
-
-### Reasoning
-
-Let's run the agent1 verifier with `--json` maybe gives differences. Let me inspect main() around lines 2996-3070.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 130, "offset": 2930, "path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\tools\\gameplay\\p87_agent1_state_contract_verify.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a40\work\par04-a40\cand\tools\gameplay\p87_agent1_state_contract_verify.py, lines 2930-3050
-2930:                 "compiled C++ stateful contract vs independent Python oracle",
-2931:                 "compiled C++ stateful contract vs tools/gameplay/fam_runtime_model.py",
-2932:                 "built-in negative controls for every comparator/oracle family",
-2933:                 "static pin + presence/absence audit of owner 168298e0 session wiring",
-2934:             ],
-2935:             "excluded": [
-2936:                 "native exe/Unicorn vector replay (owner helpers a57/a39/a45)",
-2937:                 "known native-vs-C++ divergence classification (a57)",
-2938:                 "full CMake build/ctest and full session trace execution (owner/a41)",
-2939:             ],
-2940:         },
-2941:         "failures": [],
-2942:     }
-2943:     if not evidence["ok"]:
-2944:         if source_drift and not allow_source_drift:
-2945:             evidence["failures"].append("source pins drifted")
-2946:         if dossier_cmp.mismatch_count:
-2947:             evidence["failures"].append("dossier mismatches")
-2948:         if not loc_ok:
-2949:             evidence["failures"].append("localization checks failed")
-2950:         if not prov_ok:
-2951:             evidence["failures"].append("provenance checks failed")
-2952:         if cat_cmp.mismatch_count:
-2953:             evidence["failures"].append("catalog mismatches")
-2954:         if state_cmp["mismatches"]:
-2955:             evidence["failures"].append("state contract mismatches")
-2956:         if sp.model.mismatch_count:
-2957:             evidence["failures"].append("model parity mismatches")
-2958:         if sp.invariants.mismatch_count:
-2959:             evidence["failures"].append("selector invariant mismatches")
-2960:         if not wiring["ok"]:
-2961:             evidence["failures"].append(
-2962:                 "wiring audit failed: " + ", ".join(wiring["failures"]))
-2963:         if not neg_ok:
-2964:             evidence["failures"].append("negative control failed")
-2965:     summary = {
-2966:         "ok": evidence["ok"],
-2967:         "raw_pins_ok": raw_pins["ok"],
-2968:         "source_pins_ok": src_pins["ok"],
-2969:         "source_drift": source_drift,
-2970:         "dossier_checks": dossier_cmp.checks,
-2971:         "dossier_mismatches": dossier_cmp.mismatch_count,
-2972:         "localization_ok": loc_ok,
-2973:         "provenance_ok": prov_ok,
-2974:         "catalog_checks": cat_cmp.checks,
-2975:         "catalog_mismatches": cat_cmp.mismatch_count,
-2976:         "state_rows": state_cmp["rows"],
-2977:         "state_mismatches": state_cmp["mismatches"],
-2978:         "state_phases": state_cmp["phases"],
-2979:         "model_parity_checks": sp.model.checks,
-2980:         "model_parity_mismatches": sp.model.mismatch_count,
-2981:         "invariant_checks": sp.invariants.checks,
-2982:         "invariant_mismatches": sp.invariants.mismatch_count,
-2983:         "wiring_ok": wiring["ok"],
-2984:         "wiring_checks": wiring["checks_total"],
-2985:         "wiring_checks_failed": wiring["checks_failed"],
-2986:         "wiring_failures": wiring["failures"],
-2987:         "negative_controls": {k: v.get("detected") for k, v in neg.items()},
-2988:         "state_mismatch_details": state_cmp["details"][:10],
-2989:         "model_mismatch_details": sp.model.mismatches[:10],
-2990:         "catalog_mismatch_details": cat_cmp.mismatches[:10],
-2991:         "failures": evidence["failures"],
-2992:     }
-2993:     return summary, evidence
-2994: 
-2995: 
-2996: def main(argv: Optional[list[str]] = None) -> int:
-2997:     parser = argparse.ArgumentParser(description=__doc__)
-2998:     group = parser.add_mutually_exclusive_group()
-2999:     group.add_argument("--write", action="store_true",
-3000:                        help="write deterministic evidence JSON")
-3001:     group.add_argument("--check", action="store_true",
-3002:                        help="verify and compar
-... [truncated 2428 chars]
-~~~~
-
-
-## 35. ASSISTANT (seq 393, 2027-01-01T02:18:17Z)
-
-### Reasoning
-
-Run with `--json --allow-source-drift` to see summary failures on candidate.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent1_state_contract_verify.py --allow-source-drift 2>&1 | Select-Object -First 80", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-{
- "catalog_checks": 998,
- "catalog_mismatch_details": [],
- "catalog_mismatches": 0,
- "dossier_checks": 837,
- "dossier_mismatches": 0,
- "failures": [
-  "wiring audit failed: wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327, wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6 actual=6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018, wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c actual=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f, wiring_pin: src/gameplay/main_game_session.h: expected=e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca actual=cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024, wiring_pin: tests/gameplay/CMakeLists.txt: expected=11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b actual=f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71"
- ],
- "invariant_checks": 3800,
- "invariant_mismatches": 0,
- "localization_ok": true,
- "model_mismatch_details": [],
- "model_parity_checks": 4948,
- "model_parity_mismatches": 0,
- "negative_controls": {
-  "blessing_oracle_cap_mutation_detected": true,
-  "cpp_dump_rule_mutation_detected": true,
-  "cpp_dump_skill_mutation_detected": true,
-  "gauge_oracle_carry_mutation_detected": true,
-  "malformed_catalog_dump_rejected": true,
-  "model_parity_mutation_detected": true,
-  "pin_mismatch_dossier_fails_closed": true,
-  "pin_mismatch_raw_fails_closed": true,
-  "pin_missing_file_fails_closed": true,
-  "raw_oracle_default_field_mutation_detected": true,
-  "raw_oracle_round_mutation_detected": true,
-  "raw_oracle_skill_mutation_detected": true,
-  "selector_hard_modifier_ignored_detected": true,
-  "stale_d1_oracle_detected": true,
-  "state_blessing_mutation_detected": true,
-  "state_gauge_overflow_mutation_detected": true,
-  "state_selector_rule_mutation_detected": true
- },
- "ok": false,
- "provenance_ok": true,
- "raw_pins_ok": true,
- "source_drift": [],
- "source_pins_ok": true,
- "state_mismatch_details": [],
- "state_mismatches": 0,
- "state_phases": {
-  "activation_contract": {
-   "mismatches": 0,
-   "rows": 264
-  },
-  "alcohol_max": {
-   "mismatches": 0,
-   "rows": 1257
-  },
-  "blessing_sequences": {
-   "mismatches": 0,
-   "rows": 55
-  },
-  "cost_scaler": {
-   "mismatches": 0,
-   "rows": 156
-  },
-  "gauge_sequences": {
-   "mismatches": 0,
-   "rows": 376
-  },
-  "reroll_sequences": {
-   "mismatches": 0,
-   "rows": 152
-  },
-  "rule_change_cost": {
-   "mismatches": 0,
-   "rows": 2048
-  },
-  "selector_contract": {
-   "mismatches": 0,
-   "rows": 884
-  }
- },
- "state_rows": 5192,
- "wiring_checks": 14,
- "wiring_checks_failed": 0,
- "wiring_failures": [
-  "wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
-
-~~~~
-
-
-## 36. ASSISTANT (seq 403, 2027-01-01T02:18:24Z)
-
-### Reasoning
-
-Excellent. So the a1 verifier fails on candidate solely because 5 wiring file hash pins drifted (CMakeLists.txt, src/gameplay/CMakeLists.txt, main_game_session.cpp, main_game_session.h, tests/gameplay/CMakeLists.txt). The 14/14 wiring content checks pass, all state/model/invariant checks pass (5192 rows 0 mismatch, 4948 model parity, 3800 invariants). So the failure is stale hash pins (the wiring audit pins file hashes from p87 head 168298e0), not behavior divergence. Note: source_pins_ok true because those source pins include arrived sources? Wait `--allow-source-drift` allowed source drift; it says source_drift [] and source_pins_ok true. OK.
-
-But wait: the p87 evidence in `reports/tasks/p87.md` claims "14/14 wiring checks PASS on 168298e0 (wiring pins still match current head)" — on 2c594d42 the wiring pins no longer match; the audit fails closed. That's a candidate staleness issue (P04-C, but relevant to P04-A as evidence run failure). Still, the underlying check content passes 14/14.
-
-Now let's run the native tools. First `p87_agent11_level_cost_probe.py --check`, `p87_agent39_level_cost_native.py`, `p87_agent57_level_cost_native.py --check`, and p87_agent41_verify.py --no-native. Let me also look at what paths the native tools use to find the original exe; cache is C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\...exe. Run them.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\rev\\p87_agent11_level_cost_probe.py --check 2>&1 | Select-Object -Last 25; echo \"rc=$LASTEXITCODE\"", "timeout": 240000}
-~~~~
-
-Output:
-
-~~~~
-p87_agent11_level_cost_probe: functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826
-CHECK OK
-rc=0
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent41_verify.py --no-native 2>&1 | Select-Object -Last 40; echo \"rc=$LASTEXITCODE\"", "timeout": 240000}
-~~~~
-
-Output:
-
-~~~~
+Name                      Length LastWriteTime
+----                      ------ -------------
+a1_check_allow_drift.txt     130 1/1/2027 2:49:48 AM
+a1_check.txt                 130 1/1/2027 2:49:48 AM
+a39_native_check.txt         410 1/1/2027 2:49:48 AM
+a41_nonative.txt            1589 1/1/2027 2:49:48 AM
+a43_patched_diff.txt         373 1/1/2027 2:49:48 AM
+a43_test_run.txt             326 1/1/2027 2:49:48 AM
+a43_vectors_check.txt        174 1/1/2027 2:49:48 AM
+a57_check.txt                239 1/1/2027 2:49:48 AM
+ctest_full.txt             31123 1/1/2027 2:49:48 AM
+fam_conformance_check.txt    229 1/1/2027 2:49:48 AM
+--- evidence contents ---
+### a1_check_allow_drift.txt
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+
+### a1_check.txt
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+
+### a39_native_check.txt
+CHECK OK analysis\gameplay\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555
+
+### a41_nonative.txt
 INFO sha256 analysis/gameplay/extracted/data/game_levels.json=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
 INFO sha256 analysis/gameplay/fam_runtime_recovered.json=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
 INFO sha256 data/gameplay/levels.json=51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e bytes=31352
@@ -2648,30 +1192,91 @@ PASS levels_json.level_present DA_GameLevel_03
 PASS levels_json.level_present DA_GameLevel_04
 PASS levels_json.level_present DA_GameLevel_05
 p87_agent41_verify: check_calls=7 equal_assertions=118 failed_checks=0 vectors=0 failed_vectors=0
-rc=0
+
+### a43_patched_diff.txt
+new sha 543df830c51db4b929b5dde712929cdcd957b10ec0077166bad2d3d64bcdf22c bytes 261672 old bytes 261672
+diff count 2
+('TYPE', '/difficulty/hard/combo_weight_multipliers[0]', 'list', 'tuple')
+('DIFF', '/source/levels_data_sha256', "'a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c'", "'51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'")
+
+### a43_test_run.txt
+default_round: 1
+difficulty_selection: 15
+level_data: 32
+round_selection: 54
+single_lookup: 147
+combo_lookup: 99
+alcohol_max: 123
+table_level: 194
+reroll_sequences: 22 sequences / 55 calls
+rule_change_sequences: 27 sequences / 46 steps
+hud_snapshots: 6
+checks=4075 failures=0
+p87 agent-43 level-state test PASSED
+
+### a43_vectors_check.txt
+data/gameplay/levels.json hash changed: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
+
+### a57_check.txt
+... [truncated 31651 chars]
+~~~~
 
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C work\\par04-a40\\cand status --short --branch | Select-Object -First 20; git -C work\\par04-a40\\cand log --oneline -3; Write-Output \"--- session log search ---\"; Select-String -Path .agent\\session-log\\latest.md -Pattern \"par04|P04-A\" | Select-Object -Last 30 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(300, $_.Line.Length)) }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+fatal: gitfile does not point to a valid repository: C:/dgps4-a40/work/par04-a40/cand/.git
+fatal: gitfile does not point to a valid repository: C:/dgps4-a40/work/par04-a40/cand/.git
+--- session log search ---
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nfor g in ['reroll_sequences','rule_change_sequences','hud_snapshots']:\n    print('==',g)\n    for e in d['vectors'][g]:\n        print('  ',e
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\rev\\p87_agent57_level_cost_native.py | Select-Object -Skip 5535 -First 165"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\fam_skill_runtime.cpp | Select-Object -Skip 485 -First 110"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\p87_agent43_fam_level_state.cpp | Select-Object -Skip 150 -First 220"}
+However, also note `p87_agent43` `get_fam_rule_change_cost` uses `fam_cost_scaler`; and implements int32 wrap etc. Its own vectors (720 entries) pass on candidate - assuming compiled test passes. And `p87_agent43` runtime module is wired in `main_game_session` for refresh, reroll preview/commit, and
+We need to verify the "runtime" side: whether main_game_session's runtime trace output matches expected original data expectations. P04-A asks "run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows." Could include:
+Let me extract exact 30 mismatch rows by modifying a57 run_cpp_check? We can run the harness directly by importing module and replicating, or simpler: patch script pin in scratch, run `--cpp-check`, capture output. It only prints up to 4 samples per category, not all 30 IDs. To get all 30 rows, I ca
+Also P04-A might require checking `p87_agent43_level_state_vectors.py` pin check fails; with scratch patch, generator up-to-date? Earlier summary says same pin failure; need determine whether regenerated JSON differs only levels_data_sha256 pin. We haven't checked a43 JSON diff. Let's test with monk
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_fam_level_conformance.py,tools\\gameplay\\p87_agent43_level_state_vectors.py,tools\\gameplay\\p87_agent1_state_contract_verify.py -Pattern 'LEVELS_SHA256|a5c8bc3e|sha256.*levels|allow-source-drift|--check'
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\gameplay\\p87_agent43_level_state_vectors.py | Select-Object -Last 90"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,subprocess\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nprint('levels_data_sha256 in JSON:', d['source']['levels_data_sha256'])\n\"; (Get-FileHash data\\gameplay\\levels.json -Algorithm S
+Let me create `C:\dgps4-a40\work\par04-a40\evidence` and save outputs:
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_agent43_level_state_vectors.py -Pattern '^def |NORMALIZED_SHA256|require_source' | Select-Object -First 40; Get-Content tools\\gameplay\\p87_agent43_level_state_vectors.py | Select-Object -Skip 80 -First 7
+{"command": "New-Item -ItemType Directory -Force -Path C:\\dgps4-a40\\work\\par04-a40\\evidence | Out-Null; cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools/gameplay/p87_agent43_level_state_vectors.py *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_vectors_check.txt; echo \"rc=$LASTEXITCODE\";
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools/rev/p87_agent57_level_cost_native.py --check *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a57_check.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a57_check.txt | Select-Object -Last 20"}
+pinned input changed: normalized levels.json C:\dgps4-a40\work\par04-a40\cand\data\gameplay\levels.json: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6
+... [truncated 3949 chars]
 ~~~~
 
 
-## 37. ASSISTANT (seq 417, 2027-01-01T02:18:32Z)
+## 14. ASSISTANT (seq 155, 2027-01-01T02:58:43Z)
 
 ### Reasoning
 
-p87_agent41 --no-native passes (it apparently handles the new levels hash). The a11 probe passes against original exe. Now run a39/a57 native tools.
+The previous season had done quite a lot of work: built candidate in temp build dir (may still exist: `C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build`), ran tests, gathered evidence, but didn't finish report/report writes before being cut off (probably provider limit or session was restarted). I need to continue and complete P04-A.
+
+Let me read more of the previous session log around the par04 work to understand what was discovered so far. The `latest.md` session log is 470KB; let me search for the relevant portion. Actually let me find where par04 work began and extract summaries/assistant text. Let me also check the temp build dir exists and original cache location. C:\dgps4-cache doesn't exist — maybe original files are elsewhere or fetch failed. Let me check ps4-fetch.py and whether original cache was there in earlier sessions (maybe wiped? or on D:?).
+
+Let me look at the previous session's final messages for a summary. I'll search the latest.md for assistant reasoning near the end. Since JSON lines might be large, better parse latest.json and print the last N assistant text entries and tool calls. Let me write a quick Python command to inspect latest.json structure.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\rev\\p87_agent39_level_cost_native.py 2>&1 | Select-Object -Last 30; echo \"rc=$LASTEXITCODE\"", "timeout": 600000}
+{"command": "python -c \"\nimport json\nd=json.load(open(r'.agent/session-log/latest.json',encoding='utf-8'))\nprint(type(d), list(d.keys())[:20] if isinstance(d,dict) else len(d))\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-CHECK OK analysis\gameplay\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555
-rc=0
+<class 'dict'> ['version', 'agent', 'session_id', 'title', 'slug', 'directory', 'version_opencode', 'session_created', 'session_updated', 'exported_at', 'reason', 'run_id', 'message_count', 'messages']
 
 ~~~~
 
@@ -2680,680 +1285,786 @@ rc=0
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\rev\\p87_agent57_level_cost_native.py --check 2>&1 | Select-Object -Last 30; echo \"rc=$LASTEXITCODE\"", "timeout": 600000}
+{"command": "Test-Path 'C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; Get-ChildItem 'C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode' -ErrorAction SilentlyContinue | Select-Object Name; Write-Output \"--- fetch script ---\"; Get-Content bin\\ps4-fetch.py -TotalCount 80", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-pinned input changed: normalized levels.json C:\dgps4-a40\work\par04-a40\cand\data\gameplay\levels.json: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
-rc=1
+False
+--- fetch script ---
+#!/usr/bin/env python3
+"""Fetch and unpack the canonical original Drunken Goddess Reflux UE5 core files.
+
+The original archive is mirrored as a public GitHub release asset on the main
+project repository so every Windows/Linux fleet agent can populate a local
+cache without using expiring file hosts. Nothing downloaded here is committed
+to git; extracted originals live under C:\\dgps4-cache by default.
+
+Usage:
+  python bin/ps4-fetch.py ensure
+  python bin/ps4-fetch.py locate
+  python bin/ps4-fetch.py ensure --cache D:\\dgps4-cache --force
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import sys
+import time
+import urllib.request
+import zipfile
+from pathlib import Path
+
+RELEASE_URL = (
+    "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/"
+    "releases/download/originals/original-ue5-core.zip"
+)
+ZIP_NAME = "original-ue5-core.zip"
+EXPECTED_ZIP_BYTES = 1195412703
+EXPECTED_ZIP_SHA256 = "221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7"
+MARKER = ".dgps4-core-ready-v1"
+KEY_FILES = (
+    "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+)
+
+
+def default_cache() -> Path:
+    if os.name == "nt":
+        return Path(r"C:\dgps4-cache")
+    env = os.environ.get("DG_CACHE_DIR")
+    if env:
+        return Path(env)
+    return Path.home() / ".cache" / "dgps4"
+
+
+def sha256_file(path: Path, progress=False) -> str:
+    h = hashlib.sha256()
+    done = 0
+    last = time.time()
+    with path.open("rb") as f:
+        while True:
+            b = f.read(8 * 1024 * 1024)
+            if not b:
+                break
+            h.update(b)
+            done += len(b)
+            if progress and time.time() - last > 5:
+                print(f"  verifying {done / 1e6:.0f} MB", flush=True)
+                last = time.time()
+    return h.hexdigest()
+
+
+def download(url: str, dest: Path):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
+    if part.exists():
+        part.unlink()
+    req = urllib.request.Request(url, headers={"User-Agent": "dgps4-fleet-agent"})
+    t0 = time.time()
+    done = 0
+    last = t0
+    with urllib.request.urlopen(req, timeout=120) as resp, part.open("wb") as out:
+        total = int(resp.headers.get("Content-Length") or 0)
+        while True:
+            b = resp.read(4 * 1024 * 1024)
+            if not b:
 
 ~~~~
 
 
-## 38. ASSISTANT (seq 431, 2027-01-01T02:19:09Z)
+## 15. ASSISTANT (seq 169, 2027-01-01T02:58:47Z)
 
 ### Reasoning
 
-- a39 native tool: CHECK OK 875 vectors 0 mismatches, byte-identical to committed evidence (8a362f74...). This executes actual exe bodies under Unicorn and compares against oracle. Good.
-- a57 native tool fails because pinned levels.json hash changed (stale pin). Need to see if content unchanged (minus source pins) and whether this is just pin staleness. We can hack a scratch copy to bypass the pin and run --check to see whether vectors still match oracle, and --cpp-check for legacy/C++ conformance. Let me inspect the a57 tool around pinned input check.
+C:\dgps4-cache doesn't exist and temp build dir doesn't exist. Hmm, did the previous session run on a different RDP and only `work\` and `.agent\progress` were restored via checkpoint allowlist? The session log says checkpoint restores `work\`, `repo\`, `.agent`... The previous season may have been on a different RDP instance and this is a replacement RDP where `work\` was restored but C:\dgps4-cache and temp weren't (not in allowlist). That explains it. So I need to run `python bin/ps4-fetch.py ensure` to populate original cache (1.2 GB zip download; could take a while but doable), and rebuild the candidate if needed. Let me check whether repo\ already has the candidate? `work\par04-a40\cand` is a worktree whose .git file points to invalid repository because repo was re-cloned/moved. But the files are there. I can rebuild using work\par04-a40\cand as plain source tree, or create a fresh git worktree from repo at origin/agent-2/p95 (2c594d42).
 
-Also a11 conformance tool fails due to levels.json hash pin. Need to see how it behaves if pin updated: is committed conformance JSON byte-identical? Let's do scratch copies (in work dir, not repo) replacing the old hash with new hash to verify content. Actually careful: we should not alter the repo files; can modify scratch copies via temp copy or run python with patched constant. Simpler: copy tool to work scratch dir? The tool uses `REPO_ROOT = Path(__file__).resolve().parents[2]`, so copying elsewhere breaks repo root. Alternative: monkeypatch by reading source, replacing the hash string, exec'ing in module with __file__ set. Or temporarily patch in worktree and revert. The worktree is my scratch area, not the repo deliverable — but let me keep it clean using a copy of the tree? Modifying and reverting in worktree is fine if I restore. Even easier: sed temp values then `git checkout --` after. Let me first check the diff of levels.json content ignoring source field between old blob a5c8bc3e (from commit 5ad3c14a or 393df311^) and current.
-
-Let me find the blob with sha a5c8bc3e and diff its parsed JSON minus source. Also inspect git log between 5ad3c14a and 2c594d42 for levels.json and for p87 files.
+First, let me review the previous session's final transcript to see what was established, and what remained. Let me parse latest.json messages and print assistant text and tool commands near the end.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,hashlib,subprocess\nold=json.loads(subprocess.run(['git','show','393df311^:data/gameplay/levels.json'],capture_output=True).stdout)\nnew=json.loads(open('data/gameplay/levels.json','rb').read())\nprint('old sha', hashlib.sha256(subprocess.run(['git','show','393df311^:data/gameplay/levels.json'],capture_output=True).stdout).hexdigest())\nprint('new sha', hashlib.sha256(open('data/gameplay/levels.json','rb').read()).hexdigest())\nfor k in sorted(set(old)|set(new)):\n    if old.get(k)!=new.get(k):\n        print('DIFF key',k)\n        if k=='source': print(' old',old[k]); print(' new',new[k])\n        else: print(' old',str(old.get(k))[:300]); print(' new',str(new.get(k))[:300])\nprint('data equal:', old['data']==new['data'])\nprint('counts equal:', old['counts']==new['counts'])\n\"; git log --oneline 5ad3c14a..2c594d42 -- data/gameplay/levels.json src/gameplay/p87_agent43_fam_level_state.cpp src/gameplay/fam_skill_runtime.cpp src/gameplay/main_game_session.cpp | Select-Object -First 20"}
+{"command": "python -c \"\nimport json\nd=json.load(open(r'.agent/session-log/latest.json',encoding='utf-8'))\nmsgs=d['messages']\nprint('count', len(msgs), 'reason', d.get('reason'), 'session', d.get('session_id'))\nprint('keys sample', list(msgs[0].keys()))\nfor i,m in enumerate(msgs[-12:]):\n    print('---', i, m.get('role'), str(m.get('type')))\n    c=m.get('content')\n    if isinstance(c,str):\n        print(c[:600])\n    elif isinstance(c,list):\n        for p in c:\n            if isinstance(p,dict):\n                t=p.get('type')\n                if t=='text': print('[text]', p.get('text','')[:800])\n                elif t=='tool_use': print('[tool_use]', p.get('name'), str(p.get('input'))[:400])\n                elif t=='tool_result': print('[tool_result]', str(p.get('content'))[:400])\n\" 2>&1 | Select-Object -First 150", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-old sha a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
-new sha 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
-DIFF key source
- old {'censusSha256': 'abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba', 'extractedIndexSha256': '6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad'}
- new {'censusSha256': 'bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576', 'extractedIndexSha256': '1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56'}
-data equal: True
-counts equal: True
-393df311 p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)
+count 85 reason free_limit_replace session ses_d30fc4485ffeu54rA4KU6LjW21
+keys sample ['seq', 'type', 'time', 'parts', 'text']
+--- 0 None assistant
+--- 1 None assistant
+--- 2 None assistant
+--- 3 None assistant
+--- 4 None assistant
+--- 5 None synthetic
+--- 6 None assistant
+--- 7 None assistant
+--- 8 None assistant
+--- 9 None assistant
+--- 10 None assistant
+--- 11 None idle
 
 ~~~~
 
 
-## 39. ASSISTANT (seq 441, 2027-01-01T02:19:14Z)
+## 16. ASSISTANT (seq 179, 2027-01-01T02:58:51Z)
 
 ### Reasoning
 
-Confirmed: `data/gameplay/levels.json` content (`data`, `counts`) identical; only `source.censusSha256`/`extractedIndexSha256` pins refreshed in commit 393df311. So p87 conformance/a57 tools fail on the candidate solely because they pin the pre-refresh whole-file hash. This is a real finding (stale pin in p87 evidence tools on candidate -> p87 evidence cannot be reproduced as-is; fails closed) and needs fixing by refreshing hashes (maybe the p87 tools should pin normalized data or update hash). But careful: it's my job as helper to verify, and possibly fix small pin issues? TASK says helper writes report and delivers branch agent-40/help-par04; owner consolidates reports/tasks/par04.md. Acceptance wants parity report with mismatch lists/fixes. I could include a patch to fix the stale pins on my branch? But my branch is helper branch; changing p87 tools in helper branch might conflict with owner? Helpers can propose fixes in report. The report should focus on P04-A. However if actual p87 conformance is reproducible after updating the pin (no behavior change), we should demonstrate that by scratch copy. Let me verify that the conformance vectors still hold with the refreshed pin: run tools with patched hash in a scratch copy; and a57 --check and --cpp-check.
-
-Also the bigger question for P04-A: compare runtime vectors against ORIGINAL exe logic/data expectations. The a39 tool already executes 15 real exe bodies under Unicorn with 875 vectors and compares to what oracle? Let me inspect the a39 tool: what does it compare against? "875 vectors, 0 oracle mismatches" - oracle may be explicit expected values derived from exe. Does it also compare against the C++ p87_agent43 module? Probably not; a57 --cpp-check compares against legacy fam_skill_runtime.cpp. a41 native harness compares C++ vs native? Let's examine the p87_agent41_verify.py and a57 to see coverage.
-
-Also need to verify runtime vectors in the actual host runtime: build candidate and run ctest (p87_agent43_level_state_tests, fam_level_conformance, dg_main_game_session tests, fam_skill_runtime). Also run a41 native with MinGW g++ if available.
-
-Let me inspect a57 pinned inputs & options, and a39 tool structure.
+The session log format stores `parts` and `text`. Let me print last ~25 messages with types and text/parts summaries.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern 'a5c8bc3e|argv|add_argument|--cpp-check|--check|def main|LEVELS' | Select-Object -First 40"}
+{"command": "python -c \"\nimport json\nd=json.load(open(r'.agent/session-log/latest.json',encoding='utf-8'))\nmsgs=d['messages']\nfor i,m in enumerate(msgs):\n    parts=m.get('parts') or []\n    kinds=[p.get('type') for p in parts if isinstance(p,dict)]\n    txt=m.get('text') or ''\n    if i>=len(msgs)-30:\n        print('=== idx',i,m.get('seq'),m.get('type'),m.get('time'),'kinds',kinds,'len',len(txt))\n        if m.get('type')=='assistant':\n            print(txt[:1200])\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
+=== idx 55 634 assistant 2027-01-01T02:22:15Z kinds ['reasoning', 'tool', 'tool'] len 0
 
-tools\rev\p87_agent57_level_cost_native.py:34:  python tools/rev/p87_agent57_level_cost_native.py --check
-tools\rev\p87_agent57_level_cost_native.py:35:  python tools/rev/p87_agent57_level_cost_native.py --cpp-check
-tools\rev\p87_agent57_level_cost_native.py:38:`--check` regenerates all vectors in memory and requires byte-identical 
-JSON to
-tools\rev\p87_agent57_level_cost_native.py:39:analysis/gameplay/p87_agent57_level_cost_native.json.  `--cpp-check` 
-compiles a
-tools\rev\p87_agent57_level_cost_native.py:121:RAW_LEVELS_REL = 
-Path("analysis/gameplay/extracted/data/game_levels.json")
-tools\rev\p87_agent57_level_cost_native.py:122:NORMALIZED_LEVELS_REL = Path("data/gameplay/levels.json")
-tools\rev\p87_agent57_level_cost_native.py:133:RAW_LEVELS_SHA256 = 
-"d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
-tools\rev\p87_agent57_level_cost_native.py:134:NORMALIZED_LEVELS_SHA256 = 
-"a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
-tools\rev\p87_agent57_level_cost_native.py:1151:    raw_path = REPO_ROOT / RAW_LEVELS_REL
-tools\rev\p87_agent57_level_cost_native.py:1152:    norm_path = REPO_ROOT / NORMALIZED_LEVELS_REL
-tools\rev\p87_agent57_level_cost_native.py:1156:        (raw_path, RAW_LEVELS_SHA256, "raw game_levels.json"),
-tools\rev\p87_agent57_level_cost_native.py:1157:        (norm_path, NORMALIZED_LEVELS_SHA256, "normalized 
-levels.json"),
-tools\rev\p87_agent57_level_cost_native.py:1169:        "raw_game_levels_json": {
-tools\rev\p87_agent57_level_cost_native.py:1170:            "path": RAW_LEVELS_REL.as_posix(),
-tools\rev\p87_agent57_level_cost_native.py:1171:            "sha256": RAW_LEVELS_SHA256,
-tools\rev\p87_agent57_level_cost_native.py:1174:        "normalized_levels_json": {
-tools\rev\p87_agent57_level_cost_native.py:1175:            "path": NORMALIZED_LEVELS_REL.as_posix(),
-tools\rev\p87_agent57_level_cost_native.py:1176:            "sha256": NORMALIZED_LEVELS_SHA256,
-tools\rev\p87_agent57_level_cost_native.py:1192:def load_cooked_levels() -> list[dict]:
-tools\rev\p87_agent57_level_cost_native.py:1193:    raw_path = REPO_ROOT / RAW_LEVELS_REL
-tools\rev\p87_agent57_level_cost_native.py:1241:    levels = [by_index[i] for i in range(1, 6)]
-tools\rev\p87_agent57_level_cost_native.py:1242:    if sum(lv["round_count"] for lv in levels) != 111:
-tools\rev\p87_agent57_level_cost_native.py:1244:    return levels
-tools\rev\p87_agent57_level_cost_native.py:1247:def install_cooked_levels(emu: NativeFamEmu, levels: list[dict]) -> 
-dict[int, int]:
-tools\rev\p87_agent57_level_cost_native.py:1249:    for i, lv in enumerate(levels):
-tools\rev\p87_agent57_level_cost_native.py:1274:def cooked_level_copy(levels: list[dict], level_index: int) -> dict:
-tools\rev\p87_agent57_level_cost_native.py:1275:    for lv in levels:
-tools\rev\p87_agent57_level_cost_native.py:1281:def level_va_for(levels: list[dict], level_index: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:1282:    return cooked_level_copy(levels, level_index)["_level_va"]
-tools\rev\p87_agent57_level_cost_native.py:1285:def rows_va_for(levels: list[dict], level_index: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:1286:    return cooked_level_copy(levels, level_index)["_rows_va"]
-tools\rev\p87_agent57_level_cost_native.py:1566:def build_static_evidence(image: ExeImage, levels: list[dict]) -> dict:
-tools\rev\p87_agent57_level_cost_native.py:1679:            "level_count": len(levels),
-tools\rev\p87_agent57_level_cost_native.py:1680:            "round_count": sum(lv["round_count"] for lv in levels),
-tools\rev\p87_agent57_level_cost_native.py:1681:            "levels": [
-tools\rev\p87_agent57_level_cost_native.py:1696:                for lv in levels
-tools\rev\p87_agent57_level_cost_native.py:1889:    emu: NativeFamEmu, levels: list[dict]
-tools\rev\p87_agent57_level_cost_native.py:1892:    for lv in levels:
-tools\rev\p87_agent57_level_cost_native.py:1993:    emu: NativeFamEmu, levels: list
-... [truncated 81 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent39_level_cost_native.py -Pattern 'def |expected|oracle|add_argument|EXE|exe' | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
+=== idx 56 648 assistant 2027-01-01T02:22:24Z kinds ['reasoning', 'tool'] len 0
 
-tools\rev\p87_agent39_level_cost_native.py:4:Task p87 (helper slice agent-39, owner agent-50): independent native 
-execution
-tools\rev\p87_agent39_level_cost_native.py:6:executable, producing deterministic vectors checked against a separate 
-Python
-tools\rev\p87_agent39_level_cost_native.py:7:oracle.  No game file is committed; the executable is pinned by SHA-256.
-tools\rev\p87_agent39_level_cost_native.py:9:Real x86-64 function bodies executed with Unicorn (not re-implemented):
-tools\rev\p87_agent39_level_cost_native.py:18:Supporting real bodies also executed: CostScaler 0x144decd20,
-tools\rev\p87_agent39_level_cost_native.py:43:Hit counts for every hook are recorded in `hook_hit_counts` so 
-unexercised
-tools\rev\p87_agent39_level_cost_native.py:46:Usage (from repo root; original exe expected in the cache):
-tools\rev\p87_agent39_level_cost_native.py:49:  python tools\\rev\\p87_agent39_level_cost_native.py --exe <path>
-tools\rev\p87_agent39_level_cost_native.py:93:DEFAULT_EXE = Path(
-tools\rev\p87_agent39_level_cost_native.py:95:    r"\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
-tools\rev\p87_agent39_level_cost_native.py:105:EXE_SHA256 = 
-"9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
-tools\rev\p87_agent39_level_cost_native.py:106:EXE_SIZE = 151393064
-tools\rev\p87_agent39_level_cost_native.py:120:# name: (va, size, sha256 of exact body bytes in the shipping exe)
-tools\rev\p87_agent39_level_cost_native.py:205:def u32(x: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:209:def i32(x: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:214:def f32_bits(x: float) -> int:
-tools\rev\p87_agent39_level_cost_native.py:218:def f64_bits(x: float) -> int:
-tools\rev\p87_agent39_level_cost_native.py:222:def f32_from_bits(bits: int) -> float:
-tools\rev\p87_agent39_level_cost_native.py:226:def f64_from_bits(bits: int) -> float:
-tools\rev\p87_agent39_level_cost_native.py:233:def clamp_round_index(count: int, round_index: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:248:def round_row_oracle(rows: list[tuple[int, int, int, int]], 
-round_index: int):
-tools\rev\p87_agent39_level_cost_native.py:257:def round_cost_base_oracle(rows, base: int, round_index: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:263:def scaler_oracle(amount: float, price_bits: int, diff_bits: int) -> 
-int:
-tools\rev\p87_agent39_level_cost_native.py:281:def cvtsd2si_rne_oracle(value: float) -> int:
-tools\rev\p87_agent39_level_cost_native.py:291:def row_tuple_or_default(level: dict, round_index: int) -> tuple[int, 
-int, int, int]:
-tools\rev\p87_agent39_level_cost_native.py:299:def resolve_level_oracle(spec: dict, level_index: int):
-tools\rev\p87_agent39_level_cost_native.py:309:def active_diff_oracle(spec: dict, key: str) -> int:
-tools\rev\p87_agent39_level_cost_native.py:320:def fam_table_level_oracle(spec: dict) -> int:
-tools\rev\p87_agent39_level_cost_native.py:331:    level = resolve_level_oracle(spec, level_index)
-tools\rev\p87_agent39_level_cost_native.py:339:def reroll_base_oracle(spec: dict) -> int:
-tools\rev\p87_agent39_level_cost_native.py:342:    level = resolve_level_oracle(spec, spec.get("level_index", 1))
-tools\rev\p87_agent39_level_cost_native.py:347:        base = round_cost_base_oracle(level["rows"], level["base"], 
-round_index)
-tools\rev\p87_agent39_level_cost_native.py:351:def reroll_cost_oracle(spec: dict, fam: dict, count_arg: int):
-tools\rev\p87_agent39_level_cost_native.py:352:    base = reroll_base_oracle(spec)
-tools\rev\p87_agent39_level_cost_native.py:368:        diff_bits = active_diff_oracle(spec, "reroll")
-tools\rev\p87_agent39_level_cost_native.py:381:    cost = scaler_oracle(amount, price_bits, diff_bits)
-tools\rev\p87_agent39_level_cost_native.py:390:def alcohol_max_oracle(spec: dict) -> int:
-tools\rev\p87_agent39_level_cost_native.py:394:    level = resolve_level_oracle(spec, spec.get("level_index", 1))
-tools\rev\p87_agent39_level_cost_native.py:3
-... [truncated 2249 chars]
+=== idx 57 658 assistant 2027-01-01T02:22:36Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 58 668 assistant 2027-01-01T02:22:45Z kinds ['reasoning', 'tool', 'tool'] len 0
+
+=== idx 59 682 assistant 2027-01-01T02:23:03Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 60 692 assistant 2027-01-01T02:23:08Z kinds ['reasoning', 'tool', 'tool'] len 0
+
+=== idx 61 706 assistant 2027-01-01T02:23:21Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 62 716 assistant 2027-01-01T02:23:30Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 63 726 assistant 2027-01-01T02:23:43Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 64 736 assistant 2027-01-01T02:23:53Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 65 746 assistant 2027-01-01T02:24:06Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 66 756 assistant 2027-01-01T02:24:17Z kinds ['reasoning', 'tool'] len 0
+
+=== idx 67 766 compaction 2027-01-01T02:24:30Z kinds [] len 0
+=== idx 68 768 assistant 2027-01-01T02:24:30Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 69 786 assistant 2027-01-01T02:24:51Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 70 804 assistant 2027-01-01T02:25:25Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 71 822 assistant 2027-01-01T02:25:38Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 72 840 assistant 2027-01-01T02:25:44Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 73 858 assistant 2027-01-01T02:26:02Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 74 876 assistant 2027-01-01T02:26:21Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 75 894 assistant 2027-01-01T02:26:32Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 76 912 assistant 2027-01-01T02:27:02Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 77 930 assistant 2027-01-01T02:27:31Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 78 949 synthetic 2027-01-01T02:29:37Z kinds [] len 1949
+=== idx 79 950 assistant 2027-01-01T02:29:37Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 80 968 assistant 2027-01-01T02:31:08Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 81 986 assistant 2027-01-01T02:31:49Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 82 1004 assistant 2027-01-01T02:32:11Z kinds ['reasoning', 'tool', 'tool', 'tool'] len 0
+
+=== idx 83 1022 assistant 2027-01-01T02:32:16Z kinds [] len 717
+{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3757000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798770736413, "created": 1798770736151}}
+=== idx 84 1024 idle 2027-01-01T02:32:16Z kinds [] len 0
+
 ~~~~
 
 
-## 40. ASSISTANT (seq 455, 2027-01-01T02:19:19Z)
+## 17. ASSISTANT (seq 189, 2027-01-01T02:58:54Z)
 
 ### Reasoning
 
-a39 tool loads the exe from default path `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe` maybe? Let me check lines 90-100. Earlier run succeeded, meaning the exe was found. It said CHECK OK byte-identical evidence incl. exe SHA pin. So that's strong: 875 vectors from real exe bodies under Unicorn match a separate Python oracle.
-
-Now what about C++ runtime conformance to those native vectors? Let's run a57 --cpp-check and inspect its output. First fix the pin scratch. Also check whether a41 native harness can be run with g++: Check g++ path. Get-Command g++ gave source? Earlier output only names due to formatting; let me check.
-
-Plan for scratch conformance:
-1. Copy candidate tools to temp patched version via replacing hash `a5c8bc3e...` with `51dc316c...` in scratch copies:
-   - tools/gameplay/p87_fam_level_conformance.py (`LEVELS_SHA256`)
-   - tools/gameplay/p87_agent41_verify.py (`levels_sha` maybe checks pinned old? It printed new levels sha and PASS, maybe dynamically derived; check).
-   - tools/rev/p87_agent11_level_cost_probe.py maybe pins normalized levels? It passed --check already, so no.
-   - tools/rev/p87_agent57_level_cost_native.py (`NORMALIZED_LEVELS_SHA256`)
-   - Also maybe p87_agent1_state_contract_verify.py source pins? It reported source_pins_ok True, so it includes data pins via provenance? Whatever it passed.
-
-Wait, is it acceptable to modify the tool's expected hash permanently in repo on helper branch? Probably as a proposed fix in the helper report branch; but helper branch commits usually only report plus possibly evidence/tool. The owner can integrate fix if appropriate. But p87 report's claim "python tools/gameplay/p87_fam_level_conformance.py - PASS ... SHA-256 4d01544b" is FALSE on candidate 2c594d42 due to stale pin. That's a finding (stale evidence/pin on candidate), affecting P04-A (runtime vectors) and P04-B/C. For my P04-A row, I need to report exact mismatch rows:
-- p87_fam_level_conformance.py fails: pin mismatch on levels.json (stale).
-- p87_agent1_state_contract_verify.py --check fails: 5 stale wiring pins (14/14 content checks pass).
-- p87_agent57_level_cost_native.py --check fails: stale normalized levels hash pin.
-- Legacy fam_skill_runtime.cpp diverges from native on 30/832 vectors (known divergences; session uses p87_agent43). I should independently verify whether the 30 known divergences still exist and whether those code paths are actually reachable in the runtime/session (i.e., who calls fam_skill_runtime.cpp vs p87_agent43).
-
-Let me verify content-byte equality after pin updates:
-- For p87_fam_level_conformance.py: patch hash, run default (check against committed JSON). Does it pass byte-identically? If yes, the 111 rounds + vectors all match; committed JSON's `source_files` records old levels hash though, so regenerated output may include the source hash -> differs from committed JSON (unless JSON records old hash). Let's see. If it uses `require_source` returning actual sha, and JSON includes sources... it may differ in source hash fields. Then the committed evidence JSON would need refresh for pin only. We'll see.
-- For a57 --check: patched hash -> full regeneration in memory and compare to committed JSON; JSON pins normalized levels sha too -> likely differs in source hash fields unless the tool prints old pinned hash. Let's test.
-- For a57 --cpp-check: patched -> runs C++ legacy comparison.
-
-Let me create a scratch copy of the candidate worktree for patched runs? Simplest: copy `tools/` mods into a separate temp copy of repo (entire 2837 files ~ maybe big due to binary assets? mostly text, probably fine) OR apply sed in cand and restore with git checkout after each. I'll do sed on cand copy and restore afterwards. Need to be careful not to lose any changes (there are none).
-
-Let me check first what p87_fam_level_conformance does after pin. Also check a57's load. Do sed patch both files, run, then restore via `git checkout -- tools/...`.
+Previous session hit free limit at 02:32, and logs show 02:32... then watchdog replaced RDP and the new session started 02:52. The `latest.json` messages include `parts` with reasoning/tool; let me extract the reasoning text and tool inputs from the messages around idx 68-82 to understand what was discovered. Also the compaction at idx 67 may contain a summary. Let me print parts for the last messages (reasoning text, tool names/inputs, tool outputs truncated).
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; (Get-Content tools\\gameplay\\p87_fam_level_conformance.py -Raw).Replace('a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c','51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e') | Set-Content tools\\gameplay\\p87_fam_level_conformance.py -NoNewline; python tools\\gameplay\\p87_fam_level_conformance.py 2>&1 | Select-Object -Last 12; echo \"rc=$LASTEXITCODE\"; git checkout -- tools/gameplay/p87_fam_level_conformance.py", "timeout": 120000}
+{"command": "python -c \"\nimport json\nd=json.load(open(r'.agent/session-log/latest.json',encoding='utf-8'))\nmsgs=d['messages']\nfor i in range(55,len(msgs)):\n    m=msgs[i]\n    parts=m.get('parts') or []\n    print('===== idx',i,m.get('type'),m.get('time'))\n    for p in parts:\n        if not isinstance(p,dict): continue\n        t=p.get('type')\n        if t=='reasoning':\n            print('[reasoning]', (p.get('text') or '')[:1500])\n        elif t=='tool':\n            print('[tool]', p.get('tool') or p.get('name'), str(p.get('state',{}).get('input') if isinstance(p.get('state'),dict) else p.get('input'))[:600])\n        elif t=='text':\n            print('[text]', (p.get('text') or '')[:600])\n    if m.get('type') in ('synthetic','compaction'):\n        print('[msgtext]', (m.get('text') or '')[:2500])\n\" 2>&1 | Out-String -Width 4000 | Select-Object -First 1 | ForEach-Object { $_.Substring(0, [Math]::Min(30000, $_.Length)) }", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-p87_fam_level_conformance: FAIL: analysis/gameplay/p87_fam_level_conformance.json (content mismatch) - rerun with --write after confirming source hashes
-rc=1
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Copy-Item tools\\rev\\p87_agent57_level_cost_native.py $env:TEMP\\p87_agent57_a40_scratch.py -Force; (Get-Content tools\\rev\\p87_agent57_level_cost_native.py -Raw).Replace('a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c','51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e') | Set-Content tools\\rev\\p87_agent57_level_cost_native.py -NoNewline; python tools\\rev\\p87_agent57_level_cost_native.py --check 2>&1 | Select-Object -Last 15; echo \"rc_check=$LASTEXITCODE\"; python tools\\rev\\p87_agent57_level_cost_native.py --cpp-check 2>&1 | Select-Object -Last 40; echo \"rc_cpp=$LASTEXITCODE\"; git checkout -- tools/rev/p87_agent57_level_cost_native.py", "timeout": 600000}
-~~~~
-
-Output:
-
-~~~~
-MISMATCH analysis/gameplay/p87_agent57_level_cost_native.json: existing size=2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 vs regenerated size=2641758 sha256=287511b79b782ff5d5d3a04589accd5a462a7578ad428dcaf2caef066e2f66f7
-rc_check=1
-compiler: C:\Program Files\LLVM\bin\clang++.EXE
-compiler_version: clang version 20.1.8
-harness_source_bytes: 82649
+Traceback (most recent call last):
+  File "<string>", line 13, in <module>
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 1346: character maps to <undefined>
+===== idx 55 assistant 2027-01-01T02:22:15Z
+[reasoning] Let me read main_game_session.cpp around line 774 and its uses of `fam_level::` to see which functions the session runtime actually uses, and check whether the session calls `fam::fam_reroll_cost`/`fam_rule_change_cost` legacy anywhere else (e.g., p16_agent37_fam_session.cpp, bar_rules). Let me grep for `fam_level::` and `p87_agent43::` across src.
+[tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"fam_level::|p87_agent43::|fam_reroll_cost\\(|fam_rule_change_cost\\(|fam_current_alcohol_max\\(\" -- src tests | Select-Object -First 100"}
+[tool] read {"limit": 140, "offset": 740, "path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\src\\gameplay\\main_game_session.cpp"}
+===== idx 56 assistant 2027-01-01T02:22:24Z
+[reasoning] Good: main_game_session uses `p87_agent43` for level state, reroll cost, alcohol max. What about `get_fam_rule_change_cost` / rule change in session? grep showed no `fam_level::get_fam_rule_change_cost` use in main_game_session (only preview reroll and current alcohol max). Wait line 2175 is preview_reroll. So the rule change cost path maybe not wired into session? Let's search for `rule_change` in main_game_session.cpp and UI adapters.
+[tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"rule_change|change_cost|get_fam_rule|preview_rule|pay_fam_rule|fam_session_rule_gauge_multiplier|advance_fam_rule_gauge\" -- src | Select-Object -First 80"}
+===== idx 57 assistant 2027-01-01T02:22:36Z
+[reasoning] The session doesn't call get_fam_rule_change_cost in the main flow? It's only via HUD snapshot maybe? Let me check make_hud_snapshot usage and whether any state handles fam rule change (selecting/re-rolling Fam skills). Search main_game_session.cpp for "fam_skill" or "handle_reroll"/"select". But my row P04-A is runtime vectors; probably vector coverage includes those module functions regardless of session wiring. Still, noting an unwired function could be a fidelity gap for P04-A/E. Let me look at the p87 report claims: "recovered Fam/skill rules + level/round/cost state wired into main_game_session (p87_agent43 module, per-round FamAlcoholMax, GetRerollCost D1 cache, GetRoundCostBase overrides)". It doesn't claim rule change cost wired into session. Hmm.
 
-native-vs-C++ parity summary:
-  cost_scaler: total=34 match=34 mismatch=0
-  alcohol_max: total=281 match=281 mismatch=0
-  reroll_cost: total=263 match=261 mismatch=2
-  reroll_cost_sequences: total=18 match=16 mismatch=2
-  rule_change_cost: total=236 match=210 mismatch=26
-  ALL: total=832 match=802 mismatch=30
+Let me check p87_agent43 test coverage and build status. Build might still be running. Let me check file tail? I shouldn't poll... The instructions say don't poll; wait for notification. I can continue inspecting.
 
-mismatch classification:
-  reroll_int32_delta_wrap: count=4
-    sample reroll_cost/reroll_cost/scenario/intmin_cached_intmax_count_delta_wrap: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
-    sample reroll_cost/reroll_cost/scenario/intmin_cached_count0_delta_wrap: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
-    sample reroll_cost_sequences/reroll_cost/sequence/cache_overflow_intmin#step0: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
-    sample reroll_cost_sequences/reroll_cost/sequence/cache_overflow_intmin#step1: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
-  rule_combo_lookup_minus1_falls_back_generic: count=9
-    sample rule_change_cost/rule_change_cost/cooked/L02/R00/combo_lookup_minus1_fallback: native=60 cpp=0
-    sample rule_change_cost/rule_change_cost/cooked/L02/R02/combo_lookup_minus1_fallback: native=60 cpp=0
-    sample rule_change_cost/rule_change_cost/cooked/L03/R00/combo_lookup_minus1_fallback: native=90 cpp=0
-    sample rule_change_cost/rule_change_cost/cooked/L03/R02/combo_lookup_minus1_fallback: native=90 cpp=0
-    ... 5 more
-  rule_generic_change_count_int32_overflow: count=2
-    sample rule_change_cost/rule_change_cost/synth/generic/base17_count_intmax_wrap: native=0 cpp=2147483647
-    sample rule_change_cost/rule_change_cost/synth/generic/same_epoch_1_count_intmax_wrap: native=0 cpp=2147483647
-  rule_single_cost_lookup_missing_from_cpp_api: count=15
-    sample rule_change_cost/rule_change_cost/cooked/L01/R00/no_combos_flag_on_single_12: native=12 cpp=30
-    sample rule_change_cost/rule_change_cost/cooked/L01/R02/no_combos_flag_on_single_12: native=12 cpp=30
-    sample rule_change_cost/rule_change_cost/cooked/L05/R00/no_combos_flag_on_single_12: native=12 cpp=150
-    sample rule_change_cost/rule_change_cost/cooked/L05/R98/no_combos_flag_on_single_12: native=12 cpp=180
-    ... 11 more
+Let me examine `p87_agent43_fam_level_state_test.cpp` to see how it loads vectors and what's checked, then design the independent native-vector replay harness.
 
-result: all mismatches are classified known native-vs-C++ divergences
-rc_cpp=0
+Also inspect a57's harness to see how C++ is invoked and vector fields. Let me look at a57's harness source around lines 5100-5560.
+[tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern 'def build_cpp_harness|def run_cpp_check|#include|struct |harness_cpp|fam_reroll_cost|fam_rule_change_cost|fam_cost_scaler|fam_current_alcohol_max' | Select-Object -First 70"}
+===== idx 58 assistant 2027-01-01T02:22:45Z
+[reasoning] 
+
 
+Exit code: 1
 ~~~~
 
 
-## 41. ASSISTANT (seq 469, 2027-01-01T02:20:04Z)
+## 18. ASSISTANT (seq 199, 2027-01-01T02:58:57Z)
 
 ### Reasoning
 
-Interesting:
-1. p87_fam_level_conformance with updated hash: FAIL content mismatch. Need to see what differs — maybe the JSON records old hash in source_files, or something behavioral changed. Let's regenerate to temp and diff JSON keys.
-2. a57 --check with updated hash: regenerated size identical 2,641,758 but sha256 differs (287511b7 vs 22f8ead5): likely only embedded pin fields changed. Need to diff to confirm (probably `normalized_levels_json.sha256` in source/pinned inputs). Let's generate to temp scratch and diff.
-3. a57 --cpp-check: 832 total, 802 match, 30 mismatches all in legacy fam_skill_runtime.cpp, same as reported. Good — independently reproduced on candidate.
-
-Let me dig into the conformance content mismatch. I'll patch the tool with --write to a temp copy? --write overwrites committed JSON; instead I can import module and call build function, then diff to existing JSON in Python. Let me inspect the script's main/build function.
+Output was truncated / encoding failed. Let me write output to a file with UTF-8 and read it in pieces, or filter parts to just reasoning text and tool commands with ASCII-safe encoding. Let me dump the previous session transcript (par04-related portion) to a temp file, then read the file with the read tool.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_fam_level_conformance.py -Pattern '^def |^class |add_argument' | Select-Object -First 40"}
+{"command": "python -c \"\nimport json,io\nd=json.load(open(r'.agent/session-log/latest.json',encoding='utf-8'))\nmsgs=d['messages']\nout=io.open(r'C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_par04_transcript.txt','w',encoding='utf-8')\nfor i in range(0,len(msgs)):\n    m=msgs[i]\n    parts=m.get('parts') or []\n    out.write('===== idx %d %s %s\\n' % (i,m.get('type'),m.get('time')))\n    for p in parts:\n        if not isinstance(p,dict): continue\n        t=p.get('type')\n        if t=='reasoning':\n            out.write('[reasoning] ' + (p.get('text') or '') + '\\n')\n        elif t=='tool':\n            st=p.get('state') if isinstance(p.get('state'),dict) else {}\n            out.write('[tool] %s %s\\n' % (p.get('tool') or p.get('name'), str(st.get('input') if st else p.get('input'))[:800]))\n            so=st.get('output') if st else None\n            if so: out.write('[toolout] ' + str(so)[:1200] + '\\n')\n        elif t=='text':\n            out.write('[text] ' + (p.get('text') or '') + '\\n')\n    if m.get('type') in ('synthetic','compaction'):\n        out.write('[msgtext] ' + (m.get('text') or '') + '\\n')\nout.close()\nprint('written')\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-
-tools\gameplay\p87_fam_level_conformance.py:88:def sha256_bytes(data: bytes) -> str:
-tools\gameplay\p87_fam_level_conformance.py:92:def sha256_file(path: Path) -> str:
-tools\gameplay\p87_fam_level_conformance.py:96:def require_source(repo: Path, rel: str, expected_sha: str) -> 
-tuple[bytes, dict]:
-tools\gameplay\p87_fam_level_conformance.py:109:def load_model(repo: Path) -> object:
-tools\gameplay\p87_fam_level_conformance.py:121:def as_int(value, default: int = 0) -> int:
-tools\gameplay\p87_fam_level_conformance.py:127:def extract_raw_levels(raw_doc: dict) -> list[dict]:
-tools\gameplay\p87_fam_level_conformance.py:159:def build_levels(raw_doc: dict, dossier: dict, levels_doc: dict) -> 
-tuple[list[dict], dict]:
-tools\gameplay\p87_fam_level_conformance.py:279:def round_cost_base(level: dict, round_1based: int) -> int:
-tools\gameplay\p87_fam_level_conformance.py:292:def build_round_vectors(levels: list[dict], model) -> list[dict]:
-tools\gameplay\p87_fam_level_conformance.py:318:def select_level_rounds(levels: list[dict]) -> list[tuple[dict, int]]:
-tools\gameplay\p87_fam_level_conformance.py:553:def build_reroll_vectors(levels: list[dict], model) -> list[dict]:
-tools\gameplay\p87_fam_level_conformance.py:577:def build_change_vectors(levels: list[dict], model) -> list[dict]:
-tools\gameplay\p87_fam_level_conformance.py:595:def build_artifacts(repo: Path) -> dict:
-tools\gameplay\p87_fam_level_conformance.py:731:def main(argv: list[str]) -> int:
-tools\gameplay\p87_fam_level_conformance.py:733:    parser.add_argument(
-tools\gameplay\p87_fam_level_conformance.py:738:    parser.add_argument(
-
+written
 
 ~~~~
 
 
-## 42. ASSISTANT (seq 479, 2027-01-01T02:20:07Z)
+## 19. ASSISTANT (seq 209, 2027-01-01T02:59:01Z)
 
 ### Reasoning
 
-Let me write a small scratch script to import build_artifacts after patching LEVELS_SHA256 in module namespace and diff against committed JSON.
+Wait, the session log only has 85 messages, and index 83 was the free limit at 02:32. But the evidence files were written at 02:49:48 — after the logged session ended at 02:32. So there may be another season after that (the session on RDP before this one) whose transcript wasn't included in latest.json? Actually latest.json says session ses_d30fc4485ffeu54rA4KU6LjW21 with reason free_limit_replace. But evidence files at 02:49 suggest another session ran 02:32-02:52? Hmm, maybe session-log was saved at 02:50:15 (file time), and latest.json covers only a session that was replaced... Wait `latest.json` exported at? Let me check meta; maybe latest.json is from an earlier season and there's history. Let me check `.agent/session-log/history/index.json`. Also the evidence files timestamp 02:49:48 might be from the previous season's final activity (the latest.json is 470KB and 85 messages only up to 02:32). Actually messages at idx 79-82 02:29-02:32... free limit at 02:32:16. Then evidence file timestamps say 02:49:48. Strange. Maybe checkpoint restore copied files with restore time = 02:49:48 (all evidence files have the exact same timestamp 02:49:48; cand files too 02:49:31-02:49:54). Yes! Those are restore timestamps when the new RDP was provisioned at ~02:49. So evidence files were from the prior session earlier than 02:32. Fine.
 
-### Tool: shell (completed)
+Let me read the transcript dump, focusing on the reasoning parts to understand findings.
+
+### Tool: grep (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport importlib.util, json, sys\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location('conf','tools/gameplay/p87_fam_level_conformance.py')\nm=importlib.util.module_from_spec(spec); sys.modules['conf']=m; spec.loader.exec_module(m)\nm.LEVELS_SHA256='51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'\nart=m.build_artifacts(Path('.').resolve())\nold=json.load(open('analysis/gameplay/p87_fam_level_conformance.json'))\ndef walk(a,b,path=''):\n    if type(a)!=type(b): print('TYPE',path); return\n    if isinstance(a,dict):\n        for k in sorted(set(a)|set(b)):\n            if k not in a: print('MISSING_OLD',path+'/'+str(k))\n            elif k not in b: print('MISSING_NEW',path+'/'+str(k))\n            else: walk(a[k],b[k],path+'/'+str(k))\n    elif isinstance(a,list):\n        if len(a)!=len(b): print('LEN',path,len(a),len(b)); return\n        for i,(x,y) in enumerate(zip(a,b)): walk(x,y,path+'['+str(i)+']')\n    elif a!=b:\n        print('DIFF',path, repr(a)[:120], '!=', repr(b)[:120])\nwalk(old,art)\n\" 2>&1 | Select-Object -First 60", "timeout": 120000}
+{"limit": 200, "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_par04_transcript.txt", "pattern": "^=====|^\\[reasoning\\]"}
 ~~~~
 
 Output:
 
 ~~~~
-MISSING_NEW /agent
-MISSING_NEW /change_vectors
-MISSING_NEW /cross_checks
-MISSING_NEW /generator
-MISSING_NEW /levels
-MISSING_NEW /model_caveats
-MISSING_NEW /related_evidence
-MISSING_NEW /reroll_vectors
-MISSING_NEW /rounds
-MISSING_NEW /schema
-MISSING_NEW /sources
-MISSING_NEW /task
-MISSING_OLD /texts
+Found 160 matches
+C:\Users\RDP\AppData\Local\Temp\opencode\prev_par04_transcript.txt:
+  Line 1: ===== idx 0 user 2027-01-01T02:10:58Z
 
+  Line 2: ===== idx 1 assistant 2027-01-01T02:10:58Z
+
+  Line 3: [reasoning] Let me start by reading TASK.md and relevant skills, and checking the environment.
+
+  Line 9: ===== idx 2 assistant 2027-01-01T02:11:02Z
+
+  Line 10: [reasoning] Let me read the relevant skills and the parity audit doc and board state. Let me do parallel calls.
+
+  Line 14: ===== idx 3 assistant 2027-01-01T02:13:03Z
+
+  Line 15: [reasoning] The board command went to background (probably fetching from git). Meanwhile let me read the parity audit doc and repo state.
+
+  Line 18: ===== idx 4 assistant 2027-01-01T02:13:06Z
+
+  Line 19: [reasoning] Interesting, the repo branch is agent-40/help-p95. The parity audit doc wasn't listed maybe filter wrong. Let me check docs/ps4 contents and find the parity docs. Also check previous season logs for any context.
+
+  Line 24: ===== idx 5 assistant 2027-01-01T02:13:10Z
+
+  Line 25: [reasoning] The repo is at branch agent-40/help-p95 and hasn't fetched main? The parity audit doc `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` is not in local checkout probably because it's on main and repo is behind or on an old branch. I need to run `python bin\ps4-git.py ensure-clone` and start-task. The background command earlier was probably fetching.
+
+  Line 30: ===== idx 6 assistant 2027-01-01T02:13:14Z
+
+  Line 31: [reasoning] The parity audit doc exists on origin/main. I need to run ensure-clone and start-task to checkout branch from main. Let me read the doc from origin/main first via git show, or just run the workflow. Let me check ps4-git.py start-task behavior and run ensure-clone/start-task.
+
+  Line 34: ===== idx 7 assistant 2027-01-01T02:14:16Z
+
+  Line 35: [reasoning] Let me read the parity audit doc section par04 now that branch is checked out.
+
+  Line 37: ===== idx 8 assistant 2027-01-01T02:14:18Z
+
+  Line 38: [reasoning] Now, my role: HELPER on par04, take one unclaimed row per session. There are helpers agent-45, agent-56, and owner agent-27. The brief says take one unclaimed row. I need to coordinate with the owner in thread par04 and check what's claimed. Let me check the chat output when the background finishes; also inspect the repo for p87 artifacts/tools/reports.
+
+  Line 42: ===== idx 9 assistant 2027-01-01T02:14:20Z
+
+  Line 43: [reasoning] Let me look for p87 reports and tools. Maybe p87 is a task in reports/tasks/p87.md. Let me search more broadly.
+
+  Line 46: ===== idx 10 assistant 2027-01-01T02:14:23Z
+
+  Line 47: [reasoning] p87 is probably a board task in board/tasks.json; reports/tasks might not have p87? Let me check board/tasks.json for p87, par04, and look at reports dirs. Also check the background chat output.
+
+  Line 49: ===== idx 11 assistant 2027-01-01T02:14:26Z
+
+  Line 50: [reasoning] reports/tasks doesn't have p87.md? The Get-ChildItem -Filter "p8*" returned nothing. Let me list reports/tasks. Also check the background chat output.
+
+  Line 53: ===== idx 12 assistant 2027-01-01T02:14:28Z
+
+  Line 54: [reasoning] Board commands are slow due to git fetch likely. Let me look at reports/tasks for p-files with a different match (maybe p87 is absent because p-prefixed reports were not delivered?). Let me list files matching p8.
+
+  Line 56: ===== idx 13 assistant 2027-01-01T02:14:30Z
+
+  Line 57: [reasoning] No p* reports in reports/tasks on main? Maybe reports are stored elsewhere or the main branch is different. Let me list reports/tasks first 40 and look at git log for p87 commits.
+
+  Line 59: ===== idx 14 assistant 2027-01-01T02:14:32Z
+
+  Line 60: [reasoning] Interesting: p87.md is not in reports/tasks? Wait maybe reports/tasks has files but p87 report isn't in the branch? Let me search for `p87.md` in git ls-tree origin/main. Earlier agent-24 said stale tag tree lacks reports/tasks/p87.md but the source 5ad3c14a has it. Let me check whether origin/main 
+... [truncated 30134 chars]
 ~~~~
 
 
-## 43. ASSISTANT (seq 489, 2027-01-01T02:20:11Z)
+## 20. ASSISTANT (seq 219, 2027-01-01T02:59:04Z)
 
 ### Reasoning
 
-build_artifacts returns something like tuple/structured object with keys? Let me inspect build_artifacts return.
+Great, that gives me solid context on what was done and what's left for P04-A. The previous session did:
+- Claimed P04-A in thread par04.
+- Candidate worktree `work\par04-a40\cand` at origin/agent-2/p95 2c594d42 (gitfile broken now due to re-clone; content present).
+- Downloaded original cache in previous RDP; not present now (need re-fetch).
+- Built candidate in temp dir (gone now; need re-configure/build or at least build p87-related targets).
+- Ran ctest 198/198 PASS (output in evidence/ctest_full.txt).
+- Ran p87 tools: a1 verifier --check fails due to stale wiring pins (200? passes content); a57 --cpp-check presumably run earlier; a43 vectors test 4075 checks PASS via compiled binary; a43 vectors generator fails due to stale pin (a5c8bc3e vs 51dc316c); a57 --check fails same; fam conformance fails same; a39 native check PASS 875 vectors 0 mismatches; a41 pass.
+- Found findings: legacy 30 divergences in fam_skill_runtime.cpp; runtime wiring gaps (unchanged? p95 crossreview WARNs: unreachable levels 2-5 / uncharged rule-change cost / MultiplyCostCoin scaling layer); F3 stale pins; F4 WeightScaling enum.
+
+Let me read the detailed portions of the transcript around idx 68-83 to capture exact command outputs and findings (e.g., a57 --cpp-check output, crossreview checks[14],[15], a1 output, etc.). Let me view selected chunks of prev_par04_transcript.txt.
 
 ### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"limit": 170, "offset": 595, "path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\tools\\gameplay\\p87_fam_level_conformance.py"}
+{"limit": 440, "offset": 1, "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_par04_transcript.txt"}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\dgps4-a40\work\par04-a40\cand\tools\gameplay\p87_fam_level_conformance.py, lines 595-764
-595: def build_artifacts(repo: Path) -> dict:
-596:     raw_bytes, raw_meta = require_source(repo, RAW_REL, RAW_SHA256)
-597:     dossier_bytes, dossier_meta = require_source(repo, DOSSIER_REL, DOSSIER_SHA256)
-598:     levels_bytes, levels_meta = require_source(repo, LEVELS_REL, LEVELS_SHA256)
-599:     model_bytes, model_meta = require_source(repo, MODEL_REL, MODEL_SHA256)
-600:     del model_bytes
-601:     model = load_model(repo)
-602: 
-603:     raw_doc = json.loads(raw_bytes.decode("utf-8"))
-604:     dossier = json.loads(dossier_bytes.decode("utf-8"))
-605:     levels_doc = json.loads(levels_bytes.decode("utf-8"))
-606: 
-607:     hard = dossier["data_evidence"]["main_game_rule"]["hard_modifiers"]
-608:     if float(hard["FamAlcoholMaxMultiplier"]) != HARD_ALCOHOL_MULT:
-609:         raise ValueError("recovered hard FamAlcoholMaxMultiplier is not 1.5")
-610: 
-611:     levels, counters = build_levels(raw_doc, dossier, levels_doc)
-612:     rounds = build_round_vectors(levels, model)
-613:     rerolls = build_reroll_vectors(levels, model)
-614:     changes = build_change_vectors(levels, model)
-615: 
-616:     counts = {
-617:         "levels": len(levels),
-618:         "rounds": len(rounds),
-619:         "rounds_per_level": [len(lv["rounds"]) for lv in levels],
-620:         "override_rows": sum(
-621:             1
-622:             for lv in levels
-623:             for row in lv["rounds"]
-624:             if row["reroll_cost_base_override"] > 0
-625:         ),
-626:         "zero_override_rows": sum(
-627:             1
-628:             for lv in levels
-629:             for row in lv["rounds"]
-630:             if row["reroll_cost_base_override"] == 0
-631:         ),
-632:         "level5_fam_table_level_rows": {
-633:             str(k): sum(
-634:                 1
-635:                 for row in levels[4]["rounds"]
-636:                 if row["fam_table_level"] == k
-637:             )
-638:             for k in sorted({r["fam_table_level"] for r in levels[4]["rounds"]})
-639:         },
-640:         "level5_internal_level_rows": {
-641:             str(k): sum(
-642:                 1
-643:                 for row in levels[4]["rounds"]
-644:                 if row["internal_level"] == k
-645:             )
-646:             for k in sorted({r["internal_level"] for r in levels[4]["rounds"]})
-647:         },
-648:         "level5_override_first_round": min(
-649:             row["round"] for row in levels[4]["rounds"] if row["reroll_cost_base_override"] > 0
-650:         ),
-651:         "level5_override_60_rows": sum(
-652:             1
-653:             for row in levels[4]["rounds"]
-654:             if row["reroll_cost_base_override"] == 60
-655:         ),
-656:         "level5_zero_override_rows": sum(
-657:             1
-658:             for row in levels[4]["rounds"]
-659:             if row["reroll_cost_base_override"] == 0
-660:         ),
-661:         "round_vectors": len(rounds),
-662:         "reroll_vectors": len(rerolls),
-663:         "change_vectors": len(changes),
-664:     }
-665:     evidence = {
-666:         "schema": CONFORMANCE_SCHEMA,
-667:         "task": "p87",
-668:         "agent": 11,
-669:         "generator": "tools/gameplay/p87_fam_level_conformance.py",
-670:         "sources": {
-671:             "raw_game_levels": raw_meta,
-672:             "dossier": dossier_meta,
-673:             "levels_json": levels_meta,
-674:             "fam_runtime_model": model_meta,
-675:         },
-676:         "related_evidence": {
-677:             "native_static_probe": "analysis/gameplay/p87_agent11_level_cost_disasm.json",
-678:             "native_probe_generator": "tools/rev/p87_agent11_level_cost_probe.py",
-679:             "note": (
-680:                 "Independent capstone/pefile probe verifies GetRoundCostBase, GetRoundData, "
-681:                 "table-level, GetRerollBaseCost/GetRerollCost, GetCurrentFamAlcoholMax, "
-682:                 "GetFamRuleC
-... [truncated 3636 chars]
+Read file C:\Users\RDP\AppData\Local\Temp\opencode\prev_par04_transcript.txt, lines 1-266
+1: ===== idx 0 user 2027-01-01T02:10:58Z
+2: ===== idx 1 assistant 2027-01-01T02:10:58Z
+3: [reasoning] Let me start by reading TASK.md and relevant skills, and checking the environment.
+4: 
+5: Let me do parallel reads: TASK.md, AGENTS.md (already given above mostly), skills, fleet chat.
+6: [tool] read {"path": "C:\\dgps4-a40\\TASK.md"}
+7: [tool] shell {"command": "Get-ChildItem C:\\dgps4-a40 | Select-Object Name; Get-ChildItem C:\\dgps4-a40\\.agent -ErrorAction SilentlyContinue | Select-Object Name; Get-Content C:\\dgps4-a40\\.agent\\current-task.json -ErrorAction SilentlyContinue"}
+8: [tool] shell {"command": "Get-ChildItem C:\\Users\\RDP\\.config\\opencode\\skills -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-a40\\skills -ErrorAction SilentlyContinue | Select-Object Name"}
+9: ===== idx 2 assistant 2027-01-01T02:11:02Z
+10: [reasoning] Let me read the relevant skills and the parity audit doc and board state. Let me do parallel calls.
+11: [tool] read {"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\faithful-reconstruction\\SKILL.md"}
+12: [tool] read {"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\ps4-fleet\\SKILL.md"}
+13: [tool] shell {"command": "cd C:\\dgps4-a40; python bin\\fleet-board.py show par04; python bin\\fleet-talk.py read --thread par04 --limit 30; python bin\\fleet-talk.py read --to-me --limit 20"}
+14: ===== idx 3 assistant 2027-01-01T02:13:03Z
+15: [reasoning] The board command went to background (probably fetching from git). Meanwhile let me read the parity audit doc and repo state.
+16: [tool] shell {"command": "cd C:\\dgps4-a40\\repo; git status --short | Select-Object -First 20; git branch --show-current; git log --oneline -3; Get-ChildItem docs\\ps4 -Filter \"*PARITY*\" -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime"}
+17: [tool] shell {"command": "Get-ChildItem C:\\dgps4-a40\\repo\\reports\\tasks -Filter \"par04*\" -ErrorAction SilentlyContinue | Select-Object Name,Length; Get-ChildItem C:\\dgps4-a40\\repo\\reports\\helpers -Filter \"par04*\" -ErrorAction SilentlyContinue | Select-Object Name,Length; Get-ChildItem C:\\dgps4-a40\\.agent\\progress -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,Length | Format-Table -AutoSize"}
+18: ===== idx 4 assistant 2027-01-01T02:13:06Z
+19: [reasoning] Interesting, the repo branch is agent-40/help-p95. The parity audit doc wasn't listed maybe filter wrong. Let me check docs/ps4 contents and find the parity docs. Also check previous season logs for any context.
+20: 
+21: Let me wait for the background command; meanwhile explore the repo.
+22: [tool] shell {"command": "cd C:\\dgps4-a40\\repo; Get-ChildItem docs\\ps4 | Where-Object {$_.Name -match 'parity|PARITY|real_port|FLEET|roles'} | Select-Object Name,Length; Get-ChildItem reports\\tasks | Where-Object {$_.Name -match 'par0|p87|p95|p20'} | Select-Object Name,Length; Get-ChildItem reports\\helpers | Where-Object {$_.Name -match 'par'} | Select-Object Name,Length"}
+23: [tool] shell {"command": "cd C:\\dgps4-a40; python bin\\session_archive.py list --agent 40 2>&1 | Select-Object -First 20", "timeout": 30000}
+24: ===== idx 5 assistant 2027-01-01T02:13:10Z
+25: [reasoning] The repo is at branch agent-40/help-p95 and hasn't fetched main? The parity audit doc `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` is not in local checkout probably because it's on main and repo is behind or on an old branch. I need to run `python bin\ps4-git.py ensure-clone` and start-task. The background command earlier was probably fetching.
+26: 
+27: Let me check the background output file.
+28: [tool] read {"path": "C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf03d14a001KfPRSvKVI5jCgB.out"}
+29: [tool] shell {"command": "cd C:\\dgps4-a40\\repo; git fetch origin main 2>&1 | Select-Object -Last 5; git log --oneline origin/main -5; git show origin/m
+... [truncated 48127 chars]
 ~~~~
 
 
-## 44. ASSISTANT (seq 499, 2027-01-01T02:20:13Z)
+## 21. ASSISTANT (seq 229, 2027-01-01T02:59:08Z)
 
 ### Reasoning
 
-So `texts` maps JSON_REL -> generated text. The mismatch was because regenerated JSON differs due to sources.levels_json.sha256. Let me diff parsed generated text vs old file to see exact keys.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport importlib.util, json, sys\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location('conf','tools/gameplay/p87_fam_level_conformance.py')\nm=importlib.util.module_from_spec(spec); sys.modules['conf']=m; spec.loader.exec_module(m)\nm.LEVELS_SHA256='51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'\nart=m.build_artifacts(Path('.').resolve())\ngen=json.loads(art['texts']['analysis/gameplay/p87_fam_level_conformance.json'])\nold=json.load(open('analysis/gameplay/p87_fam_level_conformance.json'))\ndef walk(a,b,path=''):\n    if type(a)!=type(b): print('TYPE',path); return\n    if isinstance(a,dict):\n        for k in sorted(set(a)|set(b)):\n            if k not in a: print('NEW_KEY',path+'/'+str(k), repr(b[k])[:100])\n            elif k not in b: print('OLD_KEY',path+'/'+str(k))\n            else: walk(a[k],b[k],path+'/'+str(k))\n    elif isinstance(a,list):\n        if len(a)!=len(b): print('LEN',path,len(a),len(b)); return\n        for i,(x,y) in enumerate(zip(a,b)): walk(x,y,path+'['+str(i)+']')\n    elif a!=b:\n        print('DIFF',path, repr(a)[:120], '!=', repr(b)[:120])\nwalk(old,gen)\n\" 2>&1 | Select-Object -First 40", "timeout": 120000}
-~~~~
-
-Output:
-
-~~~~
-DIFF /sources/levels_json/sha256 'a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c' != '51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'
-
-~~~~
-
-
-## 45. ASSISTANT (seq 509, 2027-01-01T02:20:17Z)
-
-### Reasoning
-
-Confirmed: the only difference in p87_fam_level_conformance.json regeneration is the `sources.levels_json.sha256` pin (content unchanged). So the 5 levels/111 rounds/89 overrides and 111+132+84 vectors all still match with refreshed pin; only pin metadata stale.
-
-Same for a57 --check: likely only normalized_levels sha pin differs. Let me verify diff quickly by importing? Simpler: a57's regen JSON text is compared; let me patch copy + generate to temp and diff parsed. Let me look at how a57 writes: maybe has --write or function build_evidence. I'll do a Python diff by importing module with patched hash and calling main-ish function. Let me see a57 structure around main.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern '^def main|add_argument|def build_evidence|def regenerate|write_text|json.dumps' | Select-Object -First 30"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\rev\p87_agent57_level_cost_native.py:5128:    value = json.dumps(text, ensure_ascii=True)
-tools\rev\p87_agent57_level_cost_native.py:5555:        harness_cpp.write_text(source, encoding="utf-8")
-tools\rev\p87_agent57_level_cost_native.py:5723:def main(argv: list[str] | None = None) -> int:
-tools\rev\p87_agent57_level_cost_native.py:5728:    mode.add_argument("--write", action="store_true", help="write JSON 
-vectors")
-tools\rev\p87_agent57_level_cost_native.py:5729:    mode.add_argument(
-tools\rev\p87_agent57_level_cost_native.py:5732:    mode.add_argument(
-tools\rev\p87_agent57_level_cost_native.py:5737:    mode.add_argument(
-tools\rev\p87_agent57_level_cost_native.py:5747:        json.dumps(
-
-
-~~~~
-
-
-## 46. ASSISTANT (seq 519, 2027-01-01T02:20:19Z)
+Let me read further into the transcript from idx 35 onward for the exact outputs, particularly a57 --cpp-check output, crossreview data. Let me use grep on the transcript for key things: "cpp-check", "WARN", "30", "agg", "0x144de". Let me read lines 441-760.
 
 ### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"limit": 120, "offset": 5640, "path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\tools\\rev\\p87_agent57_level_cost_native.py"}
+{"limit": 500, "offset": 330, "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_par04_transcript.txt"}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\dgps4-a40\work\par04-a40\cand\tools\rev\p87_agent57_level_cost_native.py, lines 5640-5759
-5640:             total_pass += passed
-5641:             total_fail += failed
-5642:             print(
-5643:                 f"  {group}: total={total} match={passed} mismatch={failed}"
-5644:             )
-5645:         print(
-5646:             f"  ALL: total={total_line} match={total_pass} "
-5647:             f"mismatch={total_fail}"
-5648:         )
-5649:         categories: dict[str, list[tuple[str, str, str]]] = {}
-5650:         unexpected: list[tuple[str, str, str, str]] = []
-5651:         for group, vid, actual, expected in mismatches:
-5652:             cat, detail = classify_cpp_mismatch(
-5653:                 doc_index, group, vid, actual, expected
-5654:             )
-5655:             if cat == "unexpected":
-5656:                 unexpected.append((group, vid, actual, expected))
-5657:                 categories.setdefault("unexpected", []).append(
-5658:                     (f"{group}/{vid}", actual, expected)
-5659:                 )
-5660:             else:
-5661:                 categories.setdefault(cat, []).append(
-5662:                     (f"{group}/{vid}", actual, expected)
-5663:                 )
-5664:         print("")
-5665:         print("mismatch classification:")
-5666:         if not categories:
-5667:             print("  (no mismatches)")
-5668:         for cat in sorted(categories):
-5669:             entries = categories[cat]
-5670:             print(f"  {cat}: count={len(entries)}")
-5671:             for vid, actual, expected in entries[:4]:
-5672:                 print(
-5673:                     f"    sample {vid}: native={expected} cpp={actual}"
-5674:                 )
-5675:             if len(entries) > 4:
-5676:                 print(f"    ... {len(entries) - 4} more")
-5677:         if unexpected:
-5678:             print("")
-5679:             print("UNEXPECTED MISMATCHES:")
-5680:             for group, vid, actual, expected in unexpected:
-5681:                 print(
-5682:                     f"  {group}/{vid}: native={expected} cpp={actual}"
-5683:                 )
-5684:             return 1
-5685:         print("")
-5686:         print(
-5687:             "result: all mismatches are classified known native-vs-C++ "
-5688:             "divergences"
-5689:         )
-5690:         return 0
-5691:     finally:
-5692:         shutil.rmtree(tmp_dir, ignore_errors=True)
-5693: 
-5694: 
-5695: def print_disassembly(image: ExeImage) -> None:
-5696:     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
-5697:     for name, (va, size, expected_sha, role) in FUNC_PINS.items():
-5698:         data = image.read(va, size)
-5699:         if sha256_hex(data) != expected_sha:
-5700:             raise RuntimeError(f"pin changed for {name}")
-5701:         print(f"===== {name} {name and hex(va)} size={size} role={role} "
-5702:               f"sha256={expected_sha}")
-5703:         for ins in md.disasm(data, va):
-5704:             print(
-5705:                 f"{ins.address:012x}: {ins.mnemonic:<8} {ins.op_str}"
-5706:             )
-5707: 
-5708: 
-5709: def print_counts(doc: dict) -> None:
-5710:     counts = doc["counts"]
-5711:     print(
-5712:         f"cooked_levels={counts['cooked_levels']} "
-5713:         f"cooked_rounds={counts['cooked_rounds']} "
-5714:         f"total_top_level_vectors={counts['total_top_level_vectors']} "
-5715:         f"reroll_sequences={counts['reroll_sequence_count']} "
-5716:         f"reroll_sequence_steps={counts['reroll_sequence_step_count']} "
-5717:         f"total_checks={counts['total_vector_checks_including_sequence_steps']}"
-5718:     )
-5719:     for group, n in counts["by_group"].items():
-5720:         print(f"  {group}: {n}")
-5721: 
-5722: 
-5723: def main(argv: list[str] | None = None) -> int:
-5724:     parser = argparse.ArgumentParser(
-5725:         description="p87 agent-57 real-exe native level/cost vectors"
-5726:     )
-5727:     mode = parser.add_mutually_exclusive_group(required=True)
-5728:   
-... [truncated 1205 chars]
+Read file C:\Users\RDP\AppData\Local\Temp\opencode\prev_par04_transcript.txt, lines 330-579
+330: Let me create a scratch copy of the candidate worktree for patched runs? Simplest: copy `tools/` mods into a separate temp copy of repo (entire 2837 files ~ maybe big due to binary assets? mostly text, probably fine) OR apply sed in cand and restore with git checkout after each. I'll do sed on cand copy and restore afterwards. Need to be careful not to lose any changes (there are none).
+331: 
+332: Let me check first what p87_fam_level_conformance does after pin. Also check a57's load. Do sed patch both files, run, then restore via `git checkout -- tools/...`.
+333: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; (Get-Content tools\\gameplay\\p87_fam_level_conformance.py -Raw).Replace('a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c','51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e') | Set-Content tools\\gameplay\\p87_fam_level_conformance.py -NoNewline; python tools\\gameplay\\p87_fam_level_conformance.py 2>&1 | Select-Object -Last 12; echo \"rc=$LASTEXITCODE\"; git checkout -- tools/gameplay/p87_fam_level_conformance.py", "timeout": 120000}
+334: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Copy-Item tools\\rev\\p87_agent57_level_cost_native.py $env:TEMP\\p87_agent57_a40_scratch.py -Force; (Get-Content tools\\rev\\p87_agent57_level_cost_native.py -Raw).Replace('a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c','51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e') | Set-Content tools\\rev\\p87_agent57_level_cost_native.py -NoNewline; python tools\\rev\\p87_agent57_level_cost_native.py --check 2>&1 | Select-Object -Last 15; echo \"rc_check=$LASTEXITCODE\"; python tools\\rev\\p87_agent57_level_cost_native.py --cpp-check 2>&1 | Select-Object -Last 40; echo \"rc_cpp=$LASTEXITCODE\"; git checkout -- tools/rev/p87_agent57_level_cost_native.py", "timeout": 600000}
+335: ===== idx 40 assistant 2027-01-01T02:20:04Z
+336: [reasoning] Interesting:
+337: 1. p87_fam_level_conformance with updated hash: FAIL content mismatch. Need to see what differs — maybe the JSON records old hash in source_files, or something behavioral changed. Let's regenerate to temp and diff JSON keys.
+338: 2. a57 --check with updated hash: regenerated size identical 2,641,758 but sha256 differs (287511b7 vs 22f8ead5): likely only embedded pin fields changed. Need to diff to confirm (probably `normalized_levels_json.sha256` in source/pinned inputs). Let's generate to temp scratch and diff.
+339: 3. a57 --cpp-check: 832 total, 802 match, 30 mismatches all in legacy fam_skill_runtime.cpp, same as reported. Good — independently reproduced on candidate.
+340: 
+341: Let me dig into the conformance content mismatch. I'll patch the tool with --write to a temp copy? --write overwrites committed JSON; instead I can import module and call build function, then diff to existing JSON in Python. Let me inspect the script's main/build function.
+342: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_fam_level_conformance.py -Pattern '^def |^class |add_argument' | Select-Object -First 40"}
+343: ===== idx 41 assistant 2027-01-01T02:20:07Z
+344: [reasoning] Let me write a small scratch script to import build_artifacts after patching LEVELS_SHA256 in module namespace and diff against committed JSON.
+345: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport importlib.util, json, sys\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location('conf','tools/gameplay/p87_fam_level_conformance.py')\nm=importlib.util.module_from_spec(spec); sys.modules['conf']=m; spec.loader.exec_module(m)\nm.LEVELS_SHA256='51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'\nart=m.build_artifacts(Path('.').resolve())\nold=json.load(open('analysis/gameplay/p87_fam_level_conformance.json'))\ndef walk(a,
+... [truncated 48481 chars]
 ~~~~
 
 
-## 47. ASSISTANT (seq 527, 2027-01-01T02:20:21Z)
+## 22. ASSISTANT (seq 239, 2027-01-01T02:59:10Z)
 
 ### Reasoning
 
-I can call `build_document(image)` with patched module constant and compare JSON to committed. Let me do that. Also does a57 have exe loading check with C:\dgps4-cache\original? It ran fine earlier. Let me compute diff.
+Let me read the rest (580-760) to capture findings about the p87 report / crossreview / a57 outputs.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"limit": 230, "offset": 580, "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_par04_transcript.txt"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\Users\RDP\AppData\Local\Temp\opencode\prev_par04_transcript.txt, lines 580-742
+580: Also, question: what exactly is P04-A row? Need to re-read the parity audit row to make sure we cover the right thing. Let me read `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` par04 row.
+581: 
+582: Also check build status/output. Let me do these in parallel.
+583: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport re\nt=open('docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md',encoding='utf-8').read()\ni=t.find('par04')\nprint(t[max(0,i-1500):i+5000])\n\""}
+584: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"preview_rule_change_cost|get_fam_rule_change_cost|pay_fam_rule_change_cost|make_hud_snapshot|p87_agent43|fam_rule_change_cost\\(\" -- src/gameplay/main_game_session.cpp src/gameplay/main_game_session.h src/gameplay/*.cpp | Select-Object -First 60"}
+585: [tool] shell {"command": "$p='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf0cf729001O69W88X1E1DQKh.out'; (Get-Item $p -ErrorAction SilentlyContinue).Length; Get-Content $p -Tail 20 -ErrorAction SilentlyContinue; Get-Process -Id 7044 -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime"}
+586: ===== idx 71 assistant 2027-01-01T02:25:38Z
+587: [reasoning] The audit doc path differs. Let me locate it. Also build still running? PID 7044 CPU 1.19 — maybe `cmake --build` launched ninja child; check processes. Output 0 bytes because output is piped through Select-Object -Last 25 (which buffers until completion). So need wait for completion notification. Fine.
+588: 
+589: Find the parity audit doc.
+590: [tool] shell {"command": "Get-ChildItem C:\\dgps4-a40\\repo\\docs -Recurse -Filter '*PARITY*' | Select-Object FullName; Get-ChildItem C:\\dgps4-a40\\work\\par04-a40\\cand\\docs -Recurse -Filter '*PARITY*' | Select-Object FullName; cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-ChildItem reports\\tasks\\par04.md,reports\\tasks\\p95.md -ErrorAction SilentlyContinue | Select-Object FullName,Length"}
+591: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,hashlib\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nvg=d['vectors']\nfor k,v in vg.items():\n    print(k, len(v) if isinstance(v,list) else type(v).__name__)\n\""}
+592: [tool] shell {"command": "Get-Process ninja,clang++,clang,lld-link,cmd -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,CPU,StartTime | Sort-Object StartTime | Select-Object -Last 12"}
+593: ===== idx 72 assistant 2027-01-01T02:25:44Z
+594: [reasoning] Hmm, ninja processes have low CPU (1.88) and started 2:21:03 AM. Current? Let me check time. Possibly build is stalled waiting or piping? Actually maybe `cmake --build` invoked ninja which is compiling but clang processes absent. Let me check child processes / full process list. Could be stalled. Let me check current time and processes.
+595: 
+596: Also read audit doc par04 section from repo (the repo main has it; candidate may not include docs/ps4?). Let's read.
+597: [tool] shell {"command": "Get-Date; Get-CimInstance Win32_Process -Filter \"ParentProcessId=7044 OR ParentProcessId=408 OR ParentProcessId=9084\" | Select-Object ProcessId,Name,CommandLine | Format-List; Get-CimInstance Win32_Process -Filter \"Name='clang++.exe' OR Name='lld-link.exe' OR Name='ninja.exe' OR Name='cmd.exe'\" | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-Table -Wrap"}
+598: [tool] shell {"command": "python -c \"\nt=open(r'C:\\dgps4-a40\\repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md',encoding='utf-8').read()\ni=t.find('par04')\nprint('idx',i)\nprint(t[max(0,i-2500):i+3500])\n\""}
+599: [tool] shell {"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content reports\\tasks\\p95.md -TotalCount 140"}
+600: ===== idx 73 assistant 2027-01-01T02:26:02Z
+601: [reasoning] Great. P95 report itself mentions p87 recovered-logic WARN
+... [truncated 30640 chars]
+~~~~
+
+
+## 23. ASSISTANT (seq 249, 2027-01-01T02:59:12Z)
+
+### Reasoning
+
+The transcript's `[toolout]` wasn't included in this dump? It didn't show tool outputs (because the session log's parts didn't include tool outputs, or my dump only wrote output if state.output exists — it seems no [toolout] lines are there). So I have reasoning but not raw outputs for some tool calls. However, evidence files exist in work\par04-a40\evidence for most. And I can re-run things now.
+
+Current state on this fresh RDP:
+- No C:\dgps4-cache\original → run `python bin\ps4-fetch.py ensure` (background; ~1.2GB download, 3s download previous time + extraction 6s; network might be fast).
+- No temp build dir → need to rebuild. Could take ~5-8 min. We need to compile and run:
+  - ctest p87 tests or full ctest,
+  - a43 test binary with vectors (4075 checks),
+  - a39 native Unicorn tool (needs pip packages capstone/pefile/unicorn),
+  - a57 check / --cpp-check and extract exact 30 mismatch rows,
+  - a41 verify (maybe native g++ optional),
+  - a1 verify --check,
+  - fam conformance and a43 vectors check.
+- Need to create branch `agent-40/help-par04` via `python bin/ps4-git.py start-task 40 par04 --helper`. Note origin/helpers/par04/agent-40 exists (board helper ref) but branch likely not created yet. Let me run start-task now (but it might do git fetch which is slow; do in background or with timeout).
+- I should also consider doing the independent replay of native vectors against the live p87_agent43 module, which previous season identified as the strongest unique contribution. The a57 --cpp-check tests legacy fam_skill_runtime API; the live module is p87_agent43. I can build a harness to replay a39/a57 native vectors against p87_agent43 where mapping is exact. That would strengthen P04-A "runtime vectors vs original exe". Also could extract exact 30 mismatch rows from a57.
+
+Given limited time (but ample tokens), prioritize:
+1. Set up branch, fetch originals, build candidate (background), pip install deps.
+2. Gather reproducible evidence on candidate: tool runs and outputs saved into `repo/tools/parity/agent40/` or `reports/evidence/par04/agent40/`.
+3. Independent module-vs-exe replay harness for a57/a39 cooked vectors through p87_agent43 C++ module (compile with clang++ or cl/statically linking p87_agent43_fam_level_state.cpp + fam_skill_runtime.cpp). Compare with native expected. Report exact mismatch rows.
+4. Verify runtime wiring gaps on candidate: session main_game_session does not charge rule-change cost / never advances game_level_index / MultiplyCostCoin layered; cite p95 crossreview WARNs and source lines; compare with original exe logic (pseudocode/xrefs in fam_runtime_recovered.json / p87 docs).
+5. Check whether current candidate (2c594d42) is still the owner's pin; also check if fix07 has landed or is being worked on. Note fix07 exists on board from a56's findings (stale levels pins + WeightScaling enum). My report should reference fix07 for the pin mismatches, and mark status honestly (FIXED if fix07 merged? likely OPEN). Check board/fix07 & origin branches later.
+6. Write report `repo/reports/helpers/par04-agent-40.md` with required headings, real commands/hashes/outputs, mismatch list with severity/root cause/fix status, verdicts. Commit tool(s)/evidence + report to branch agent-40/help-par04, deliver, validate, helper-done.
+
+First let's do setup in parallel:
+- Start `ps4-fetch.py ensure` in background.
+- Check branch creation: `git -C repo fetch origin main` already done; `python bin\ps4-git.py start-task 40 par04 --helper`.
+- pip install capstone==5.0.7 pefile unicorn.
+
+Let me check the current repo state: git status? repo is on main? Earlier `git -C repo status` showed `## main...origin/main [behind 1]`, then I fetched origin main (b2ebf33). It's still on main, local behind 1; start-task should create branch from origin/main. Let me inspect start-task part of ps4-git.py quickly to be sure it doesn't reset work. Also check work\par04-a40\cand gitfile broken: `gitdir: C:/...` points to repo/.git/worktrees/cand which probably doesn't exist after restore. Let me check `repo/.git/worktrees`. If missing, I can repair by `git -C repo worktree repair work\par04-a40\cand` or just re-add worktree. Actually simpler: remove the stale cand directory? It's restored work; I can run `git worktree repair` or create new worktree `cand2`. But disk 77GB free; cand is ~? fine. Let me see if repo has ref 2c594d42 fetched; check.
+
+Let me run these.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport importlib.util, json, sys\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location('a57','tools/rev/p87_agent57_level_cost_native.py')\nm=importlib.util.module_from_spec(spec); sys.modules['a57']=m; spec.loader.exec_module(m)\nm.NORMALIZED_LEVELS_SHA256='51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'\nimg=m.load_pinned_image()\ndoc=m.build_document(img)\nold=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json'))\ndiffs=[]\ndef walk(a,b,path=''):\n    if type(a)!=type(b): diffs.append(('TYPE',path)); return\n    if isinstance(a,dict):\n        for k in sorted(set(a)|set(b)):\n            if k not in a: diffs.append(('NEW_KEY',path+'/'+str(k),repr(b[k])[:100]))\n            elif k not in b: diffs.append(('OLD_KEY',path+'/'+str(k)))\n            else: walk(a[k],b[k],path+'/'+str(k))\n    elif isinstance(a,list):\n        if len(a)!=len(b): diffs.append(('LEN',path,len(a),len(b))); return\n        for i,(x,y) in enumerate(zip(a,b)): walk(x,y,path+'['+str(i)+']')\n    elif a!=b: diffs.append(('DIFF',path,repr(a)[:100],repr(b)[:100]))\nwalk(old,doc)\nprint('diff count',len(diffs))\nfor d in diffs[:30]: print(d)\n\" 2>&1 | Select-Object -First 40", "timeout": 600000}
+{"background": true, "command": "cd C:\\dgps4-a40; python bin\\ps4-fetch.py ensure 2>&1 | Select-Object -Last 15", "timeout": 900000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-diff count 1
-('DIFF', '/source_of_truth/source_files/normalized_levels_json/sha256', "'a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c'", "'51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'")
-
+Command moved to the background (shell ID: sh_2cf300e12001XndxpUyl7oabXP).
+PID: 1948
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf300e12001XndxpUyl7oabXP.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
-
-
-## 48. ASSISTANT (seq 537, 2027-01-01T02:20:41Z)
-
-### Reasoning
-
-Wait maybe walk args order reversed: I called walk(old, doc) and printed a != b with a=old value a5c8... and b=new 51dc... Fine: only difference is normalized_levels_json sha pin. So a57 vectors are identical (1,208 top-level vectors/1,226 checks) except pin metadata. Good.
-
-Now let me run the actual C++ runtime tests and native vector harness on the candidate. Need to configure/build host. Check repo README / CMake presets / build scripts. Agents in reports used cmake + ninja + clang++: "Build: 504/504 Ninja steps (clang++ 20.1.8, CMake 3.31.6, Ninja 1.13.2)". Let me find build instructions in docs or CI. Check CMakeLists top-level and maybe tools/ci scripts. Also check whether there's an existing build dir in temp from previous agent? Nothing. Build could take a few minutes. Let me check find_package requirements (SDL? etc.) and run configure.
-
-First, check compiler locations: Get-Command outputs paths.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Command cmake,ninja,clang++,g++,python | Format-Table Name,Source -AutoSize; cmake --version | Select-Object -First 1; clang++ --version | Select-Object -First 1; g++ --version | Select-Object -First 1; ninja --version"}
+{"command": "python -m pip install --quiet capstone==5.0.7 pefile==2024.8.26 unicorn==2.1.4 2>&1 | Select-Object -Last 3; python -c \"import capstone,pefile,unicorn; print(capstone.__version__, pefile.__version__, unicorn.__version__)\"", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+5.0.7 2024.8.26 2.1.4
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C repo cat-file -t 2c594d42 2>&1; git -C repo worktree list; Test-Path repo\\.git\\worktrees\\cand; Get-Content work\\par04-a40\\cand\\.git -ErrorAction SilentlyContinue; Select-String -Path bin\\ps4-git.py -Pattern \"def cmd_start_task\" -Context 0,55 | ForEach-Object { $_.Line; $_.Context.PostContext }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+fatal: Not a valid object name 2c594d42
+C:/dgps4-a40/repo eb38eb2 [main]
+False
+gitdir: C:/dgps4-a40/repo/.git/worktrees/cand
+def cmd_start_task(args):
+    cwd = ensure_repo(repo_dir())
+    fetch_all(cwd)
+    br = args.branch or branch_name(args.agent, args.task, args.helper)
+    cur = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd, check=False).stdout.strip()
+    exists = git(["show-ref", "--verify", "--quiet", f"refs/heads/{br}"], cwd=cwd, check=False).returncode == 0
+    dirty = git(["status", "--porcelain"], cwd=cwd).stdout.strip()
+    if dirty and cur != br:
+        print("Refusing to switch branches with uncommitted changes; commit/stash first.", file=sys.stderr)
+        return 1
+    if exists:
+        git(["checkout", "-q", br], cwd=cwd)
+        if not args.no_rebase:
+            # rebase only if there are no unpushed commits? keep simple: report status
+            pass
+        print(f"On existing branch {br}")
+    else:
+        git(["checkout", "-q", "-b", br, "refs/remotes/origin/main"], cwd=cwd)
+        print(f"Created branch {br} from origin/main")
+    return 0
+
+
+FORBIDDEN_ASSET_SUFFIXES = (
+    ".ucas", ".utoc", ".pak", ".rar", ".zip", ".7z", ".tar", ".gz",
+    ".exe", ".dll", ".pdb", ".wem", ".bnk", ".mp4", ".bk2", ".usm",
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".tga", ".bmp", ".dds",
+    ".ttf", ".otf", ".ufont", ".wav", ".ogg", ".mp3", ".flac",
+)
+MAX_DELIVERY_BYTES = 20 * 1024 * 1024
+
+
+def check_staged_files(cwd: Path):
+    """Refuse large/raw third-party game assets in git delivery branches.
+
+    Extracted originals stay in C:\\dgps4-cache; agents commit code, converted
+    small text/JSON manifests, and reports. Small generated previews may be
+    committed only when genuinely needed and under the size limit.
+    """
+    r = git(["diff", "--cached", "--name-only", "-z"], cwd=cwd)
+    names = [n for n in (r.stdout or "").split("\0") if n]
+    problems = []
+    for name in names:
+        p = cwd / name
+        if not p.exists():
+            continue
+        size = p.stat().st_size
+        lower = name.lower()
+        if size > MAX_DELIVERY_BYTES:
+            problems.append(f"{name}: {size} bytes exceeds {MAX_DELIVERY_BYTES} byte delivery limit")
+        elif lower.endswith(FORBIDDEN_ASSET_SUFFIXES):
+            problems.append(f"{name}: raw/binary asset type is not committed to git delivery branches")
+        elif any(part in lower for part in ("/original/", "original-ue5", "/dgps4-cache/")):
+            problems.append(f"{name}: original game dump must stay outside git")
+    return problems
+
+
+
+~~~~
+
+
+## 24. ASSISTANT (seq 268, 2027-01-01T02:59:32Z)
+
+### Reasoning
+
+Need to fetch origin/agent-2/p95 and 2c594d42. Also create branch. The worktree cand is broken; I can either repair (create `.git/worktrees/cand` via `git worktree add`?) or just use the restored cand directory as source for CMake build and run tools from it, but git commands won't work there. Better create a fresh worktree at `work\par04-a40\cand2` from origin/agent-2/p95@2c594d42 after fetching that branch. Or repair: remove the broken `cand` and re-add worktree at same path? The files in cand are from checkpoint restore; deleting them is fine since they're reproducible from git. But instructions say treat unfamiliar files as potential user work; here it's my own previous session's restored candidate clone. Still, safest: create new worktree `cand` after moving old to `cand_restored`? Disk fine. Actually simpler: remove `work\par04-a40\cand` (it's a restored clone of a git worktree, no edits; verify no untracked/modified files? can't easily without git). Evidence files are separate in `work\par04-a40\evidence`. I'll rename cand -> cand_old, then `git worktree add --detach work\par04-a40\cand 2c594d42`. Hmm 2.8k files, rename is instant.
+
+Let's fetch agent-2/p95 and 2c594d42 first, and create branch `agent-40/help-par04` with start-task (it calls fetch_all; maybe network slow but ok). Let me run both.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C repo fetch origin agent-2/p95:refs/remotes/origin/agent-2/p95 agent-51/p93:refs/remotes/origin/agent-51/p93 2>&1 | Select-Object -Last 4; git -C repo log -1 --oneline origin/agent-2/p95; git -C repo cat-file -t 2c594d42 2>&1", "timeout": 180000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+ * [new tag]           bundle-uniform720-v1 -> bundle-uniform720-v1
+ * [new tag]           originals            -> originals
+ * [new tag]           ps4-fake-pkg-v1.0    -> ps4-fake-pkg-v1.0
+ * [new tag]           ps4-fake-pkg-v2.1    -> ps4-fake-pkg-v2.1
+a520f1f1 p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)
+commit
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; python bin\\ps4-git.py start-task 40 par04 --helper 2>&1 | Select-Object -Last 5; git -C repo status --short --branch | Select-Object -First 3; git -C repo branch --show-current", "timeout": 240000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+Created branch agent-40/help-par04 from origin/main
+## agent-40/help-par04...origin/main
+agent-40/help-par04
+
+~~~~
+
+
+## 25. SYNTHETIC (seq 283, 2027-01-01T02:59:43Z)
+
+<background-result kind="shell" id="sh_2cf300e12001XndxpUyl7oabXP" state="completed" command="cd C:\dgps4-a40; python bin\ps4-fetch.py ensure 2>&1 | Select-Object -Last 15">
+Downloading original UE5 core asset from https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/download/originals/original-ue5-core.zip
+Downloaded C:\dgps4-cache\original-ue5-core.zip (1195412703 bytes in 6s)
+SHA256 verified.
+  extracted 50 files
+  extracted 100 files
+Extracted 107 files into C:\dgps4-cache\original in 4s
+Removed C:\dgps4-cache\original-ue5-core.zip after extraction to save disk space.
+CORE READY: C:\dgps4-cache\original
+Game root: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK
+
+</background-result>
+
+
+## 26. ASSISTANT (seq 284, 2027-01-01T02:59:43Z)
+
+### Reasoning
+
+Original cache ready. origin/agent-2/p95 tip is a520f1f1 (newer than 2c594d42). The owner pinned 2c594d42; candidate head advanced to a520f1f1. I should evaluate the pinned candidate 2c594d42 and note whether p87 files are same on a520f1f1 (probably only release_signoff doc change). Let me check diff 2c594d42..a520f1f1.
+
+Now set up candidate worktree at 2c594d42. Let me rename old cand and add worktree. Also capture evidence of candidate pins.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; if (Test-Path work\\par04-a40\\cand) { Rename-Item work\\par04-a40\\cand cand_restored_prev -ErrorAction SilentlyContinue }; git -C repo worktree add --detach C:\\dgps4-a40\\work\\par04-a40\\cand 2c594d42 2>&1 | Select-Object -Last 3; git -C work\\par04-a40\\cand log -1 --oneline; git -C work\\par04-a40\\cand status --short --branch | Select-Object -First 2; Write-Output \"--- diff 2c594d42..a520f1f1 ---\"; git -C repo diff --stat 2c594d42 a520f1f1 | Select-Object -Last 12; Write-Output \"--- p87 files same? ---\"; git -C repo diff --name-only 2c594d42 a520f1f1 -- src/gameplay data/gameplay tools/gameplay tools/rev/p87_agent39_level_cost_native.py tools/rev/p87_agent57_level_cost_native.py tools/rev/p87_agent11_level_cost_probe.py tests/gameplay analysis/gameplay | Select-Object -First 20", "timeout": 180000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+Updating files: 100% (2837/2837)
+Updating files: 100% (2837/2837), done.
+HEAD is now at 2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
+2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
+## HEAD (no branch)
+--- diff 2c594d42..a520f1f1 ---
+ .../evidence/p93/tools/apply_input_flow_patch.py   |  238 -
+ reports/evidence/p93/tools/make_expectation_v21.py |  116 -
+ .../evidence/p93/tools/make_release_body_v21.py    |  127 -
+ .../p93/tools/make_release_stage_single.py         |  109 +
+ reports/evidence/p93/tools/run_final_package.sh    |   19 -
+ .../p93/verify_p30_release_v21_artifact.json       |  426 +-
+ reports/tasks/p93.md                               |  278 +
+ scripts/ps4/ci/build-ps4-full-package.sh           |   35 +-
+ scripts/ps4/ci/write_reproduce.py                  |    9 +
+ tests/ps4/test_p30_release_verifier.py             |  139 +
+ tools/ps4/release_gate/verify_p30_release.py       |  414 +-
+ 41 files changed, 13604 insertions(+), 2285 deletions(-)
+--- p87 files same? ---
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-ChildItem C:\\dgps4-cache\\original -Recurse -File | Measure-Object Length -Sum | ForEach-Object { \"files=$($_.Count) bytes=$($_.Sum)\" }; Get-FileHash 'C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe' -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }; (Get-Item 'C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe').Length", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+files=108 bytes=1195382739
+9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+151393064
+
+~~~~
+
+
+## 27. ASSISTANT (seq 298, 2027-01-01T02:59:51Z)
+
+### Reasoning
+
+Candidate 2c594d42 worktree ready. p87 files identical between 2c594d42 and a520f1f1 (no diff lines in p87 paths). Good.
+
+Now start build in background: configure + build with clang++ + ninja. Check compilers available. Earlier previous session used clang++ 20.1.8, cmake 3.31.6, ninja 1.13.2. Let me configure and build in background, target only what we need? Building all gives ctest full; previous full build took ~8 minutes? It started 02:21 and ended ~02:29:37 (8.5 min). We have time. Could build specific targets faster: dg_p87_agent43_level_state_tests + libs; but ctest full evidence already exists from previous session (ctest_full.txt) though stale relative to this RDP? It's real output from the same candidate commit, fine to cite as prior run with output file, but I should re-run key tests on this RDP. Full build 8 min in background is okay; meanwhile analyze code and prepare harness.
+
+Let me configure and build in background. Use `-G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release`. Check what compilers are in PATH first.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Command cmake,ninja,clang++,g++,gcc,python | Format-Table Name,Source -AutoSize; cmake --version | Select-Object -First 1; clang++ --version | Select-Object -First 1; g++ --version 2>$null | Select-Object -First 1; ninja --version; (Get-CimInstance Win32_Processor | Measure-Object NumberOfLogicalProcessors -Sum).Sum", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
@@ -3366,362 +2077,88 @@ cmake.exe   C:\Program Files\CMake\bin\cmake.exe
 ninja.exe   C:\ProgramData\Chocolatey\bin\ninja.exe
 clang++.exe C:\Program Files\LLVM\bin\clang++.exe
 g++.exe     C:\mingw64\bin\g++.exe
+gcc.exe     C:\mingw64\bin\gcc.exe
 python.exe  C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
 
 cmake version 3.31.6
 clang version 20.1.8
 g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
 1.13.2
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content CMakeLists.txt | Select-Object -First 90; Get-ChildItem -Filter \"CMake*\" | Select-Object Name"}
-~~~~
-
-Output:
-
-~~~~
-cmake_minimum_required(VERSION 3.20)
-
-project(drunken_goddess
-  VERSION 0.1.0
-  DESCRIPTION "Clean-room PS4 port of Drunken Goddess Reflux"
-  LANGUAGES CXX)
-
-# ---------------------------------------------------------------------------
-# Options
-# ---------------------------------------------------------------------------
-set(DG_CXX_STANDARD "20" CACHE STRING "C++ standard used to build the runtime (17 or 20)")
-set_property(CACHE DG_CXX_STANDARD PROPERTY STRINGS 17 20)
-if(NOT DG_CXX_STANDARD MATCHES "^(17|20)$")
-  message(FATAL_ERROR "DG_CXX_STANDARD must be 17 or 20 (got '${DG_CXX_STANDARD}')")
-endif()
-
-if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR DG_TARGET_PS4)
-  set(DG_TARGET_PS4 ON)
-else()
-  set(DG_TARGET_PS4 OFF)
-endif()
-
-if(DG_TARGET_PS4)
-  set(_dg_tests_default OFF)
-else()
-  set(_dg_tests_default ON)
-endif()
-option(DG_BUILD_TESTS "Build host CTest unit tests" ${_dg_tests_default})
-option(DG_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
-
-set(CMAKE_CXX_STANDARD ${DG_CXX_STANDARD})
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
-
-# Single-config generators need a build type; multi-config generators
-# (Visual Studio, Xcode, Ninja Multi-Config) ignore it. Reference the cache
-# variable explicitly so passing -DCMAKE_BUILD_TYPE never triggers CMake's
-# unused-variable warning on multi-config generators.
-if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type for single-config generators")
-endif()
-if(NOT CMAKE_CONFIGURATION_TYPES)
-  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
-endif()
-
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
-
-# ---------------------------------------------------------------------------
-# Shared warning flags
-# ---------------------------------------------------------------------------
-add_library(dg_warnings INTERFACE)
-target_compile_options(dg_warnings INTERFACE
-  "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/W4>"
-  "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/permissive->"
-  "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/utf-8>"
-  "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/Zc:__cplusplus>"
-  "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wall>"
-  "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wextra>"
-  "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wpedantic>"
-)
-if(DG_WARNINGS_AS_ERRORS)
-  target_compile_options(dg_warnings INTERFACE
-    "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/WX>"
-    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Werror>"
-  )
-endif()
-
-if(DG_BUILD_TESTS)
-  enable_testing()
-endif()
-
-# Every subproject's host test targets follow the root DG_BUILD_TESTS switch
-# so tests are wired exactly once and never leak into PS4/no-test builds.
-foreach(_dg_test_option
-    DG_PLATFORM_BUILD_TESTS
-    DGPACK_BUILD_TESTS
-    DG_AUDIO_BUILD_TESTS
-    DG_SAVE_BUILD_TESTS
-    DG_UI_BUILD_TESTS)
-  set(${_dg_test_option} ${DG_BUILD_TESTS} CACHE BOOL "" FORCE)
-endforeach()
-unset(_dg_test_option)
-
-add_subdirectory(src/platform)
-add_subdirectory(src/assets)
-# d10 localization/text runtime (dependency-free C++17).
-add_subdirectory(src/text)
-add_subdirectory(src/audio)
-
-Name
-----
-cmake
-CMakeLists.txt
-
+4
 
 ~~~~
 
 
-## 49. ASSISTANT (seq 551, 2027-01-01T02:20:45Z)
+## 28. ASSISTANT (seq 308, 2027-01-01T02:59:59Z)
 
 ### Reasoning
 
-Let's configure/build with clang++ + ninja in a temp build dir (e.g., C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build). Use `-G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release`. Let me check if previous agents used any special flags (e.g. -DDG_...). Look at reports for build command maybe in p87 report: "cmake --build ...". Let me search docs/brief for build instructions. Also, CMake configure on Windows with clang might need specific generator; use default "Ninja". Run configure now in background (build takes several minutes).
+Only 4 logical CPUs. Full build took ~8 min. Let me start configure + build in background with output to a log file (using Tee-Object or redirection to file, not Select-Object buffering; use `*> log`). I'll then read the log when notified. Target all so ctest works. Start now.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; cmake -S C:\\dgps4-a40\\work\\par04-a40\\cand -B $b -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release 2>&1 | Select-Object -Last 15; echo \"rc=$LASTEXITCODE\"", "timeout": 300000}
+{"background": true, "command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; cmake -S C:\\dgps4-a40\\work\\par04-a40\\cand -B $b -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release *> C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_configure.log; Write-Output \"configure rc=$LASTEXITCODE\"; cmake --build $b --parallel 4 *> C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build.log; Write-Output \"build rc=$LASTEXITCODE\"; Get-Content C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build.log -Tail 5", "timeout": 1500000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
--- The CXX compiler identification is Clang 20.1.8 with GNU-like command-line
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.
--- dg_ui: d04 renderer adapter enabled (C:/dgps4-a40/work/par04-a40/cand/src/ui/../render)
--- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
--- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API
--- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API - Success
--- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
--- Configuring done (10.8s)
--- Generating done (1.4s)
--- Build files have been written to: C:/Users/RDP/AppData/Local/Temp/opencode/par04_a40_build
-rc=0
-
-~~~~
-
-
-## 50. ASSISTANT (seq 562, 2027-01-01T02:21:01Z)
-
-### Reasoning
-
-Now build -j maybe 8 or more. Check CPU count. Run in background.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; cmake --build $b --parallel $env:NUMBER_OF_PROCESSORS 2>&1 | Select-Object -Last 25; echo \"rc=$LASTEXITCODE\"", "timeout": 1800000}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf0cf729001O69W88X1E1DQKh).
-PID: 7044
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf0cf729001O69W88X1E1DQKh.out
+Command moved to the background (shell ID: sh_2cf30aa2f001qrB8lRYUUXO5ii).
+PID: 6596
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf30aa2f001qrB8lRYUUXO5ii.out
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content docs\\gameplay\\fam_runtime_recovered.md | Select-Object -Skip 120 -First 130"}
-~~~~
-
-Output:
-
-~~~~
-All rules below are implemented bit-for-bit in `tools/gameplay/fam_runtime_model.py`
-and exercised by the test vectors.
-
-### 4.1 Eligibility - `0x144dcda50` (outer), `0x144dce0f0` (inner)
-
-Enabled gate happens before eligibility (`item+0x30`). Inner: distinct `DrinkID`
-count among enabled, special, non-`bDrawOnlyByTransform` unlocked drinks must be
-`>= RequiredUnlockedSpecialDrinkCount`; every `RequiredUnlockedDrinks` entry's
-DrinkID must be present in unlocked drinks. Outer: if `ignoreAlcohol` (hard
-modifier list from difficulty) or `RequiredFamAlcoholPercent <= 0`, pass;
-otherwise `famAlcohol * 100 >= requiredPercent * famAlcoholMax` (and
-`famAlcoholMax <= 0` fails when a positive requirement exists).
-
-### 4.2 Weight scaling - `0x144ded240`
-
-Mode byte: `0  1.0f`; `1  clamp(famAlcohol / famAlcoholMax, 0, 1)` with
-`famAlcoholMax <= 0  0.0f`; `2  (famAlcoholMax > 0 && famAlcohol*2 >=
-famAlcoholMax) ? 2.0f : 1.0f`; other  `1.0f`. Float constants verified at
-`0x146926338` (1.0f) and `0x146952df8` (2.0f).
-
-### 4.3 Weighted picker - `0x144df3e30`
-
-Effective weight `w_eff = weight * difficultyItemMultiplier` (float32). If the
-scaled total `> 0`, scaled weights are used; otherwise raw weights are used if
-their total `> 0`; otherwise returns null. RNG variants: state update
-`s32(state * 0xbb38435 + 0x3619636b)`, unit double from `((u >> 9) | 0x3f800000)
-- 1.0f`; or 15-bit `(rand & 0x7fff) / 32768.0f`. Pick the first item whose
-cumulative weight `>= roll` (`roll <= cumulative`).
-
-### 4.4 Selector, combos and cache - `0x144df6c00`  `0x144df6270`, combo `0x144df35a0`
-
-Selector returns a cached result while `valid (+0x6b0)` and `epoch (+0x6b4)`
-match. Eligible singles skip disabled, non-positive/non-finite weights and
-ineligible items; their weight is `Weight * WeightScaling`. Combo attempt:
-forced by caller flag, or when `level.FamSkillComboBaseChance (+0x148) *
-clamp(famAlcohol/famAlcoholMax,0,1) > roll`. Explicit combos check both items
-enabled/eligible, partner != item, and optional partner presence flag;
-weight = `Weight * WeightScaling * itemMult(item) * itemMult(partner)` with
-`comboMult`/item multiplier tables from difficulty. Random-pair combos require
-`>= 2` eligible singles and draw pairs up to 32 times using `0x144df3e30` plus
-compatibility predicate `0x144ded3f0`; pair cost uses
-`floor((costA + costB) * RandomFamSkillPairCostPercent(+0x14c) / 100)` clamped
-by the cost scaler. Selection result stores item `+0x680`, partner `+0x688`,
-is-combo `+0x690`, combo cost `+0x694`, then mirrors into the cache
-`+0x698..0x6b4`.
-
-### 4.5 Cut-in category combiner - `0x144dce340`
-
-Collect the first at most two non-null `CutInCategory (+0x154)` values from the
-active skills. With two values where exactly one is `0 (None)`, result is `0`.
-Sort `(lo, hi)` and map: `(0,0)0`, `(0,1)1`, `(0,2)2`, `(0,3)3`,
-`(1,1)4`, `(1,2)5`, `(1,3)6`, `(1,>3)6`, `(2,2)7`, `(2,>3)8`,
-`lo>=39`; a single `0`0, a single category `>3`0, a single 1/2/3itself.
-
-### 4.6 Activation, rank and effects - `0x144deb9c0`, `0x144deb9f0`, `0x144dcef70`, `0x144dce5f0`, `0x144dcefc0`
-
-`ApplyFamSkill` passes the current partner only when the item is the selected
-item at `+0x680`. `ApplyFamSkillCombo` clears the selection cache, returns if
-the item is null, appends item and partner to active TArray `+0x2b8`, then
-applies rank/effect dispatch per active item. Rank cap is 3; rank calculation
-and effect dispatch are native and verified as code, but the individual
-`GA_FamSkillEffect_*` Blueprint bodies remain blocked (gap 1).
-
-### 4.7 Fam rule gauge - `0x144df1650/1660/2790/71f0`, `0x144deb110`, `0x144df5cd0`, `0x144df2fa0`
-
-Max = `max(ctx ? *(int*)(ctx+0x1f8) : 3, 1)`. `Set` clamps to `[0,max]` and
-broadcasts delegate `+0x98` only on change. `Add(delta)` ignores `delta <= 0`,
-sets `total = gauge + overflow + delta`, `overflow = clamp(total-max, 0,
-INT32_MAX)`, then `Set(min(total,max))`. `Reset` carr
-... [truncated 4039 chars]
-~~~~
-
-
-## 51. ASSISTANT (seq 576, 2027-01-01T02:21:03Z)
+## 29. ASSISTANT (seq 318, 2027-01-01T03:00:02Z)
 
 ### Reasoning
 
-While build runs, let me examine the relationship between p87 runtime vectors and the actual candidate code. P04-A: "run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows."
+While build runs, let's do the Python-only evidence on candidate:
+1. Run fam_level_conformance.py, a43 vectors script, a57 --check, a1 --check, a1 --allow-source-drift, a39 native tool, a41 --no-native, a11 probe --check, and a57 --cpp-check (needs patched pin? On candidate it fails pin first; run from a copy with patched pin in scratch to get 832/802/30). Save all outputs to `repo/reports/evidence/par04/agent40/` (durable in branch) — previous outputs in work\par04-a40\evidence can be copied as well, but better regenerate fresh here.
 
-What are the "p87 runtime vectors"? Could refer to:
-- `analysis/gameplay/p87_agent43_level_state_vectors.json` (720 entries / 4075 checks) run by C++ test `p87_agent43_fam_level_state_test`.
-- `analysis/gameplay/p87_fam_level_conformance.json` vectors.
-- `analysis/gameplay/p87_agent39_level_cost_native.json` / agent57 native exe vectors.
-- `analysis/gameplay/p87_agent1_state_contract_evidence.json` (5192 state rows).
-- `analysis/gameplay/fam_runtime_recovered.json` 136 test vectors from fam_recovery_probe.py.
+Let me first check whether the evidence dir in my branch exists and create `reports/evidence/par04/agent40`. Note repo checkout is on branch agent-40/help-par04 (based on origin/main b2ebf33), not the candidate. Tools from candidate tree (`work\par04-a40\cand`). I'll run from cand and write outputs to repo's evidence dir.
 
-We should verify:
-(a) the C++ tests on candidate pass: `p87_agent43_fam_level_state_test`, `test_fam_skill_runtime`, `dg_bar_rules_tests`, `dg_main_game_session_*` etc. ctest covers 198 tests.
-(b) the p87 runtime vectors' expected values match original exe logic: for the level/cost functions, a39/a57 real-exe execution gives independent oracle; need check that the C++ `p87_agent43_fam_level_state.cpp` produces the same outputs as the real-exe native vectors for all a39/a57 vectors, not just its own 720 vectors. Wait: agent-26 said "p87_agent43 ... 720 vector entries ... 4,075 checks" and "a39 native vectors and a43's 720-vector C++ suite both pass independently", and p87 report notes "a43's replay of a39's 875 vectors through p87_agent43 had not been pushed at final head". That's a gap! P04-A could independently replay the a39 native vectors and a57 native vectors through the actual candidate C++ module and compare with the real-exe outputs. That would be a genuinely valuable independent verification: exact mismatch rows if any.
+Let me check thread par04 latest messages first (fast local? fleet-talk fetches all talk refs slowly). Skip for now; do tool runs.
 
-Also check whether the session runtime (main_game_session) exercises p87_agent43 vs legacy fam_skill_runtime.
+Run the quick Python tools in parallel (from cand):
+- `python tools/gameplay/p87_fam_level_conformance.py` (fast)
+- `python tools/gameplay/p87_agent43_level_state_vectors.py` (fast)
+- `python tools/rev/p87_agent57_level_cost_native.py --check` (maybe 1-2 min? it loads exe? --check builds doc from exe; previous session ran; ok background maybe)
+- `python tools/gameplay/p87_agent1_state_contract_verify.py --check` (took some time)
+- `python tools/rev/p87_agent39_level_cost_native.py` (Unicorn 875 vectors; previous took ~30-60s)
+- `python tools/gameplay/p87_agent41_verify.py --no-native`
+- `python tools/rev/p87_agent11_level_cost_probe.py --check`
+- a57 --cpp-check with patched pin: need scratch; previous session noted `--cpp-check` doesn't check pin? Actually first command they ran replaced hash and ran `--check` then `--cpp-check` in same patched file. Maybe --cpp-check calls load_pinned_image which checks pin. Let's copy script to scratch and replace hash there (but relative paths inside script assume cwd candidate); run `python C:\...\scratch.py --cpp-check` from cand. Check whether script uses `__file__` paths. Let me grep.
 
-Let me inspect the p87_agent43 module API and test file, the a39/a57 vectors, and the legacy fam_skill_runtime. Also check the 136 vectors in fam_runtime_recovered.json and how they map to C++ (probably some are legacy fam_skill_runtime / p87 agent1).
-
-Let me look at p87_agent43_fam_level_state.h and the vectors JSON structure.
+Let me first create evidence dir and run the quick three, plus inspect scratch needs.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\p87_agent43_fam_level_state.h | Select-Object -First 200"}
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; New-Item -ItemType Directory -Force -Path $ev | Out-Null; cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools/gameplay/p87_fam_level_conformance.py *> \"$ev\\01_fam_level_conformance_check.txt\"; Write-Output \"fam_conformance rc=$LASTEXITCODE\"; python tools/gameplay/p87_agent43_level_state_vectors.py *> \"$ev\\02_a43_vectors_check.txt\"; Write-Output \"a43_vectors rc=$LASTEXITCODE\"; python tools/gameplay/p87_agent41_verify.py --no-native *> \"$ev\\03_a41_nonative.txt\"; Write-Output \"a41_nonative rc=$LASTEXITCODE\"; python tools/rev/p87_agent11_level_cost_probe.py --check *> \"$ev\\04_a11_probe_check.txt\"; Write-Output \"a11_probe rc=$LASTEXITCODE\"; Get-Content \"$ev\\01_fam_level_conformance_check.txt\" | Select-Object -Last 3; Get-Content \"$ev\\02_a43_vectors_check.txt\" | Select-Object -Last 3; Get-Content \"$ev\\03_a41_nonative.txt\" | Select-Object -Last 3; Get-Content \"$ev\\04_a11_probe_check.txt\" | Select-Object -Last 5", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-// p87 agent-43: recovered Fam/level runtime state for the main-game session.
-//
-// The session controller (main_game_session.cpp) currently keeps only fixed
-// placeholders for the level/round/cost state that the native
-// BCS_PlayerProgressSubsystem + BCS_GameLevelDataAsset expose:
-//   * game_level_index never advances past 1 and round data is unused,
-//   * fam_alcohol_max is hard-coded to 14 instead of GetCurrentFamAlcoholMax,
-//   * reroll cost uses the CDO 10 * coin multiplier instead of GetRerollCost.
-// This module is the additive, dependency-free (std + fam_skill_runtime.h)
-// C++17 state adapter for those recovered native functions. It does not edit
-// the existing session adapters; main_game_session can wire to it directly.
-//
-// Native evidence (shipping Win64 exe SHA-256
-// 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082):
-//   ResolveGameLevelByIndex     0x144e0aec0  (1-based index -> asset or null)
-//   GetCurrentGameLevel         0x144e0a880  (level by Ctx+0x19c)
-//   GetRoundData                0x144de6b00  (clamp(edx,1,count)-1; empty ->
-//                                             static default round)
-//   GetRoundCostBase            0x144de6ab0  (round override > 0 ? override :
-//                                             level.RerollCostBase +0x50)
-//   GetCurrentFamTableLevel     0x144e0add0  (special end-game branch -> 4,
-//                                             else round.FamTableLevel(+4) > 0,
-//                                             else Ctx+0x19c)
-//   ResolveCurrentFamTableLevel 0x144e0b900  (final-level non-end round with
-//                                             round.InternalLevel(+0) >= 2 and
-//                                             > Ctx+0x1d8 -> 4, else 0x144e0add0)
-//   GetActiveDifficultyModifiers 0x144e0ab30 (manager+0x40 HardModifiers when
-//                                             manager && ((level_count > 1 &&
-//                                             level_index == level_count) ||
-//                                             byte[Ctx+0x254] == 1), else static
-//                                             default 0x14874f600)
-//   GetCurrentFamAlcoholMax     0x144df0df0  (level null -> 12; else
-//                                             fam_current_alcohol_max(round
-//                                             FamAlcoholMax, difficulty +0x48))
-//   GetRerollCost               0x144df0c30  (base 0x144df0f90, epoch cache
-//                                             +0x66c/+0x670, free count
-//                                             obj[+0x2b4]+obj[+0x24c],
-//                                             difficulty +0x34, priceScale)
-//   GetFamRuleChangeCost        0x144df1400  (epoch reset +0x674/+0x678,
-//                                             combo/partner lookup 0x144df0940,
-//                                             single item lookup 0x144df0840,
-//                                             fallback base escalation,
-//                                             difficulty +0x38)
-//   PayFamRuleChangeCost        0x144df3310  (pay >0 via coin +0x238 clamped,
-//                                             always inc changeCount +0x678)
-//
-// The shipping probe function 0x144480680 is `xor al,al; ret` (constant false),
-// so the branches guarded by it follow the false path in this build.
-//
-// Key native details not covered by fam_skill_runtime.cpp (kept intact here):
-//   D1  GetRerollCost writes +0x670 = count only when the epoch mismatches or
-//       count < cachedMax; when epoch matches and count >= cachedMax it leaves
-//       +0x670 unchanged and returns cost for (count - cachedMax). The owner
-//       fam::fam_reroll_cost helper and dossier were corrected to match this
-//       native behavior on p87 owner head 4f5336d (errata D1/D2); this module
-//       keeps its own stateful cache because those fields live on
-//       LevelRuntimeState, an
-... [truncated 6912 chars]
+fam_conformance rc=1
+a43_vectors rc=1
+a41_nonative rc=0
+a11_probe rc=0
+p87_fam_level_conformance: FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c, got 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
+data/gameplay/levels.json hash changed: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
+PASS levels_json.level_present DA_GameLevel_04
+PASS levels_json.level_present DA_GameLevel_05
+p87_agent41_verify: check_calls=7 equal_assertions=118 failed_checks=0 vectors=0 failed_vectors=0
+p87_agent11_level_cost_probe: functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826
+CHECK OK
+
 ~~~~
 
 ### Tool: shell (completed)
@@ -3729,283 +2166,240 @@ Output:
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json'))\nprint('a39 keys',list(d.keys()))\nprint('vectors',len(d.get('vectors',[])))\nprint(json.dumps(d['vectors'][0],indent=1)[:1500])\nfor k,v in d.get('hook_hit_counts',{}).items(): print('hook',k,v)\n\" 2>&1 | Select-Object -First 80"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern \"Path\\(__file__\\)|__file__|NORMALIZED_LEVELS_SHA256\\s*=|def load_pinned_image|def run_cpp_check\" | Select-Object -First 20", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-a39 keys ['agent', 'crt_finite_stub', 'fake_arena_bytes_used', 'fake_arena_size', 'function_pins', 'generator', 'group_counts', 'hook_boundaries', 'hook_hit_counts', 'levels', 'method', 'mismatch_count', 'mismatches', 'role', 'schema', 'source_exe', 'source_files', 'static_constants', 'task', 'tool_versions', 'total_vectors', 'trace_hooks', 'vector_groups']
-vectors 0
-Traceback (most recent call last):
-  File "<string>", line 6, in <module>
-KeyError: 'vectors'
+
+tools\rev\p87_agent57_level_cost_native.py:119:REPO_ROOT = Path(__file__).resolve().parents[2]
+tools\rev\p87_agent57_level_cost_native.py:134:NORMALIZED_LEVELS_SHA256 = 
+"a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
+tools\rev\p87_agent57_level_cost_native.py:1540:def load_pinned_image(path: Path | None = None) -> ExeImage:
+tools\rev\p87_agent57_level_cost_native.py:5536:def run_cpp_check(doc: dict, image: ExeImage) -> int:
+
 
-Exit code: 1
 ~~~~
 
 
-## 52. ASSISTANT (seq 590, 2027-01-01T02:21:27Z)
+## 30. ASSISTANT (seq 332, 2027-01-01T03:00:14Z)
 
 ### Reasoning
 
-Let me inspect the vector_groups structure and the p87_agent43 test file, and the rest of the header API (functions for reroll cost, change cost). Also check how the test loads vectors and whether it has an API to feed arbitrary vectors.
+ab57 script uses `Path(__file__).resolve().parents[2]` as REPO_ROOT, so scratch copy in temp would point wrong. Better: run with monkeypatch wrapper? Simplest: copy candidate `tools/rev/p87_agent57_level_cost_native.py` to temp file, patch `REPO_ROOT` line to candidate path AND hash, or replicate the run_cpp_check logic. Previous session modified file temporarily and reverted with git checkout — but candidate worktree is a git worktree now; fine. But build is reading source files; tools/rev isn't compiled. Still safer to avoid modifying worktree during build. Copy to `work/par04-a40/scratch/a57_scratch.py`, replace `REPO_ROOT = Path(__file__).resolve().parents[2]` with `REPO_ROOT = Path(r"C:\dgps4-a40\work\par04-a40\cand")` and replace hash. Then run `--check`, `--cpp-check`. Also need exact 30 mismatch rows: write a small Python wrapper importing scratch module to build doc (or load committed JSON since only pin differs), call its functions to compile/run harness and print every MISMATCH line. Let me read run_cpp_check + build_cpp_harness in a57 to see how to dump all rows.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\p87_agent43_fam_level_state.h | Select-Object -Skip 200 -First 160; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json'))\nvg=d['vector_groups']\nprint(type(vg), len(vg))\nprint('group_counts', d['group_counts'])\nif isinstance(vg,dict):\n    for k,v in vg.items():\n        print(k, type(v), len(v))\n        print(' sample', json.dumps(v[0])[:600])\nelse:\n    print(json.dumps(vg[0])[:800])\n\" 2>&1 | Select-Object -First 60"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport io\nlines=open('tools/rev/p87_agent57_level_cost_native.py',encoding='utf-8').read().splitlines()\nprint('\\n'.join('%d: %s'%(i+1,lines[i]) for i in range(5535,5695)))\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-};
-
-const std::vector<CookedLevelCosts>& cooked_level_costs();
-const CookedLevelCosts* find_cooked_level_costs(int one_based_level_index);
-
-// 0x144df0840: first FamSkillItems entry matching item_id -> ChangeCost;
-// -1 for null level/item or no match.
-int get_single_change_cost(const CookedLevelCosts* level, int item_id);
-// 0x144df0940: first non-random combo matching item and partner -> ChangeCost;
-// -1 for null level/item or no match (partner_id 0 requires a partnerless
-// combo entry, matching native's null-partner compare).
-int get_combo_change_cost(const CookedLevelCosts* level, int item_id,
-                          int partner_id);
-
-struct RerollCostResult {
-  int cost = 0;
-  int base_cost = 0;          // clamped base returned by 0x144df0f90
-  int count = 0;              // max(argument, 0)
-  int delta = 0;              // count - cached baseline (0 on cache reset)
-  int free_count = 0;         // max(0, free_reroll_base + free_reroll_bonus)
-  int effective_count = 0;    // max(delta - free_count, 0)
-  int epoch_cache_after = 0;  // Ctx+0x66c after call
-  int cached_max_after = 0;   // Ctx+0x670 after call (unchanged on jge path)
-  float reroll_multiplier = 1.0f;  // difficulty +0x34
-};
-
-// 0x144df0c30, mutating Ctx+0x66c/+0x670 with native write-back semantics (D1).
-RerollCostResult get_reroll_cost(LevelRuntimeState& state, int reroll_count);
-// Same calculation on a copy (HUD preview; does not mutate state).
-RerollCostResult preview_reroll_cost(const LevelRuntimeState& state,
-                                     int reroll_count);
-
-struct RuleChangeCostResult {
-  int cost = 0;
-  bool used_combo_branch = false;    // combo/partner && selection level has combos
-  bool used_combo_lookup = false;    // 0x144df0940 provided the cost
-  bool used_single_lookup = false;   // 0x144df0840 provided the cost
-  bool used_base_escalation = false; // fallback (changeCount+1)*round cost base
-  int lookup_cost = -1;              // raw lookup/cached candidate, -1 if none
-  int base_cost = 0;                 // clamped round cost base (base fallback)
-  int escalation_count = 0;          // clamped changeCount+1 (base fallback)
-  int change_count_after = 0;        // Ctx+0x678 after epoch reset (no inc)
-  int change_epoch_after = 0;        // Ctx+0x674 after epoch reset
-  int level_index_used = 0;          // resolved selection table level (or 0)
-  float price_scale = 1.0f;
-  float change_multiplier = 1.0f;    // difficulty +0x38
-};
-
-// 0x144df1400. Resets changeCount/caches on epoch mismatch (Ctx+0x674).
-RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state);
-RuleChangeCostResult preview_rule_change_cost(const LevelRuntimeState& state);
-
-struct RuleChangePayment {
-  int cost = 0;
-  int coin_before = 0;
-  int coin_after = 0;
-  int change_count_after = 0;
-  int change_epoch_after = 0;
-};
-
-// 0x144df3310 payment side effects: cost=GetFamRuleChangeCost; if cost>0
-// coin = clamp32(coin - cost) (native setter 0x144e12810); then always
-// increment changeCount (+0x678, int32 wrap). Selection reroll follows in the
-// native caller and remains the session selector's responsibility.
-RuleChangePayment pay_fam_rule_change_cost(LevelRuntimeState& state,
-                                           int coin_before);
-
-struct LevelHudSnapshot {
-  int game_level_index = 1;
-  int round_index = 0;
-  int round_number = 1;             // round_index + 1 (int32 wrap)
-  int level_round_count = 0;
-  std::string level_name;
-  int internal_level = 0;
-  int fam_table_level = 0;          // 0x144e0add0
-  int resolved_fam_table_level = 0; // 0x144e0b900
-  int fam_alcohol_max = 0;          // 0x144df0df0
-  bool hard_modifiers_active = false;
-  int reroll_cost_base = 10;        // 0x144de6ab0 fallback 10
-  int reroll_count = 0;
-  int reroll_cost_preview = 0;      // preview_reroll_cost(state, reroll_count)
-  int change_count = 0;
-  int rule_change_cost_preview = 0; 
-... [truncated 2936 chars]
+5536: def run_cpp_check(doc: dict, image: ExeImage) -> int:
+5537:     source = build_cpp_harness_source(doc)
+5538:     compiler = os.environ.get("CXX")
+5539:     if not compiler:
+5540:         compiler = shutil.which("clang++")
+5541:         if not compiler:
+5542:             candidate = r"C:\Program Files\LLVM\bin\clang++.exe"
+5543:             compiler = candidate if Path(candidate).exists() else shutil.which("g++")
+5544:     if not compiler:
+5545:         print("no C++ compiler found (set CXX or install clang++)", file=sys.stderr)
+5546:         return 2
+5547:     runtime_cpp = REPO_ROOT / CPP_RUNTIME_REL
+5548:     include_dir = REPO_ROOT / "src"
+5549:     tmp_dir = Path(
+5550:         tempfile.mkdtemp(prefix="p87_agent57_cpp_", dir=tempfile.gettempdir())
+5551:     )
+5552:     try:
+5553:         harness_cpp = tmp_dir / "harness.cpp"
+5554:         harness_exe = tmp_dir / "harness.exe"
+5555:         harness_cpp.write_text(source, encoding="utf-8")
+5556:         ver = subprocess.run(
+5557:             [compiler, "--version"], capture_output=True, text=True, timeout=60
+5558:         )
+5559:         compiler_version = (
+5560:             ver.stdout.splitlines()[0].strip() if ver.stdout else compiler
+5561:         )
+5562:         print(f"compiler: {compiler}")
+5563:         print(f"compiler_version: {compiler_version}")
+5564:         print(f"harness_source_bytes: {len(source.encode('utf-8'))}")
+5565:         cmd = [
+5566:             compiler,
+5567:             "-std=c++20",
+5568:             "-O2",
+5569:             "-I",
+5570:             str(include_dir),
+5571:             str(harness_cpp),
+5572:             str(runtime_cpp),
+5573:             "-o",
+5574:             str(harness_exe),
+5575:         ]
+5576:         comp = subprocess.run(
+5577:             cmd, capture_output=True, text=True, timeout=180
+5578:         )
+5579:         if comp.returncode != 0:
+5580:             print("C++ compilation FAILED", file=sys.stderr)
+5581:             print(comp.stdout, file=sys.stderr)
+5582:             print(comp.stderr, file=sys.stderr)
+5583:             return 2
+5584:         run = subprocess.run(
+5585:             [str(harness_exe)], capture_output=True, text=True, timeout=120
+5586:         )
+5587:         if run.returncode != 0:
+5588:             print(
+5589:                 f"harness execution FAILED rc={run.returncode}: {run.stderr}",
+5590:                 file=sys.stderr,
+5591:             )
+5592:             return 2
+5593:         # Build lookup indexes for classification.
+5594:         vectors = doc["vectors"]
+5595:         doc_index = {
+5596:             "reroll_cost": {v["id"]: v for v in vectors["reroll_cost"]},
+5597:             "reroll_sequences": {
+5598:                 v["id"]: v for v in vectors["reroll_cost_sequences"]
+5599:             },
+5600:             "rule_change_cost": {
+5601:                 v["id"]: v for v in vectors["rule_change_cost"]
+5602:             },
+5603:         }
+5604:         summaries: dict[str, tuple[int, int, int]] = {}
+5605:         total_line = None
+5606:         mismatches: list[tuple[str, str, str, str]] = []
+5607:         for line in run.stdout.splitlines():
+5608:             parts = line.split("\t")
+5609:             if not parts:
+5610:                 continue
+5611:             if parts[0] == "SUMMARY" and len(parts) == 5:
+5612:                 summaries[parts[1]] = (
+5613:                     int(parts[2]),
+5614:                     int(parts[3]),
+5615:                     int(parts[4]),
+5616:                 )
+5617:             elif parts[0] == "TOTAL" and len(parts) == 2:
+5618:                 total_line = int(parts[1])
+5619:             elif parts[0] == "MISMATCH" and len(parts) == 5:
+5620:                 mismatches.append(
+5621:                     (parts[1], parts[2], parts[3], parts[4])
+5622:                 )
+5623:         if len(summaries) != 5 or total_line is None:
+5624:             print("
+... [truncated 3039 chars]
 ~~~~
 
 
-## 53. ASSISTANT (seq 600, 2027-01-01T02:21:37Z)
+## 31. ASSISTANT (seq 342, 2027-01-01T03:00:18Z)
 
 ### Reasoning
 
-The a39 vectors are rich. To replay them through p87_agent43 C++ module, I'd need a harness that maps vector inputs to `LevelRuntimeState` + functions, and compares outputs with native. That's substantial but doable for key groups: get_current_fam_alcohol_max, get_round_cost_base, get_round_data (already covered by test?), get_reroll_cost, get_fam_rule_change_cost, get_current_fam_table_level, cost_scaler, free_reroll_accessor. However a57 harness already compiles a C++ harness against legacy fam_skill_runtime.cpp only (it says native-vs-C++ legacy). Let me inspect what a57's harness includes: does it use fam_skill_runtime.cpp only? If so, can I adapt to test p87_agent43 module against the a57 native vectors? Let me look at the harness generation in a57 (lines ~5100-5560) and see the API calls.
+The harness outputs MISMATCH lines with group, vid, actual, expected. I can write my own scratch script that replicates run_cpp_check and dumps all mismatch rows + classification. Let me create a scratch copy of the a57 tool patched for REPO_ROOT and hash, then import it and run a custom script to print all mismatch lines.
 
-Also check p87_agent43 test file to see which vectors are covered (720 entries in 11 groups). Let me list groups in p87_agent43_level_state_vectors.json and see whether its expected values derive from the native exe or from the module itself (self-referential?). Let me inspect how the vector JSON was generated: `tools/gameplay/p87_agent43_level_state_vectors.py`.
+Let me also check `build_cpp_harness_source(doc)` and `classify_cpp_mismatch` exist as module functions. Yes likely.
 
-First check build progress? Not yet notified. Let me read the p87_agent43 vectors tool header.
+Let me create scratch dir `work\par04-a40\scratch`, write patched a57 copy, and a runner `a57_dump_mismatches.py` that:
+- imports the patched a57 module
+- loads committed doc JSON
+- calls build_doc? Actually run_cpp_check uses `doc` param for harness vectors and doc_index. We can pass committed doc directly (only pin differs). It also takes image but doesn't use image in run_cpp_check except signature (unused!). So simply compile harness from doc and run, parse lines, classify each with classify_cpp_mismatch, print all rows with full detail.
+
+Let me write that runner. Also run patched a57 `--check` to confirm pin-refresh gives identical output (should pass), and patched `--cpp-check` to capture the tool's own summary. Note: `--check` calls load_pinned_image and builds doc from exe (maybe 20-40 s). Let's run both in background maybe. First write scratch files.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\gameplay\\p87_agent43_level_state_vectors.py | Select-Object -First 130; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nprint(list(d.keys()))\nfor k,v in d.items():\n    if isinstance(v,list): print(k,len(v))\n\""}
+{"command": "$sd='C:\\dgps4-a40\\work\\par04-a40\\scratch'; New-Item -ItemType Directory -Force -Path $sd | Out-Null; python -c \"\nfrom pathlib import Path\nsrc=Path(r'C:\\dgps4-a40\\work\\par04-a40\\cand\\tools\\rev\\p87_agent57_level_cost_native.py').read_text(encoding='utf-8')\nold_root='REPO_ROOT = Path(__file__).resolve().parents[2]'\nnew_root='REPO_ROOT = Path(r\\\"C:\\\\\\\\dgps4-a40\\\\\\\\work\\\\\\\\par04-a40\\\\\\\\cand\\\")'\nassert old_root in src\nsrc=src.replace(old_root,new_root,1)\nold_hash='a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c'\nnew_hash='51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'\nassert src.count(old_hash)==1\nsrc=src.replace(old_hash,new_hash)\nPath(r'C:\\dgps4-a40\\work\\par04-a40\\scratch\\a57_patched.py').write_text(src,encoding='utf-8')\nprint('ok')\n\"; cd C:\\dgps4-a40\\work\\par04-a40\\cand; python $sd\\a57_patched.py --check *> C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40\\05_a57_check_with_refreshed_pin.txt; Write-Output \"a57_check_refreshed rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40\\05_a57_check_with_refreshed_pin.txt | Select-Object -Last 8", "timeout": 600000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-#!/usr/bin/env python3
-"""Generate p87 agent-43 Fam/level runtime-state vectors from cooked data.
+  File "<string>", line 5
+    new_root='REPO_ROOT = Path(r\
+             ^
+SyntaxError: unterminated string literal (detected at line 5)
+a57_check_refreshed rc=2
+C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe: can't open file 'C:\\dgps4-a40\\work\\par04-a40\\scratch\\a57_patched.py': [Errno 2] No such file or directory
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern \"^def build_cpp_harness_source|^def classify_cpp_mismatch|^CPP_RUNTIME_REL\" | Select-Object -First 10", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
 
-Scope (p87 split 3/3, additive slice): the level/round/cost runtime state read
-by the session from BCS_PlayerProgressSubsystem + BCS_GameManager +
-BCS_GameLevelDataAsset, recovered from the original Win64 shipping executable
-(SHA-256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082):
+tools\rev\p87_agent57_level_cost_native.py:123:CPP_RUNTIME_REL = Path("src/gameplay/fam_skill_runtime.cpp")
+tools\rev\p87_agent57_level_cost_native.py:5138:def build_cpp_harness_source(doc: dict) -> str:
+tools\rev\p87_agent57_level_cost_native.py:5411:def classify_cpp_mismatch(
 
-  ResolveGameLevelByIndex        0x144e0aec0
-  GetCurrentGameLevel            0x144e0a880
-  GetRoundData                   0x144de6b00
-  GetRoundCostBase               0x144de6ab0
-  GetCurrentFamTableLevel        0x144e0add0
-  ResolveCurrentFamTableLevel    0x144e0b900
-  GetActiveDifficultyModifiers   0x144e0ab30
-  GetCurrentFamAlcoholMax        0x144df0df0
-  GetRerollCost                  0x144df0c30
-  GetFamRuleChangeCost           0x144df1400
-  PayFamRuleChangeCost           0x144df3310
-  GetSingleChangeCost            0x144df0840
-  GetComboChangeCost             0x144df0940
-
-Native details deliberately pinned by the vectors:
-
-  D1  GetRerollCost 0x144df0c67..0x144df0c8a writes +0x670 (cached max) only
-      when the epoch mismatches or count < cached max. When epoch matches and
-      count >= cached max, native leaves +0x670 unchanged and computes the
-      cost for (count - cached max). The module under test keeps the native
-      write-back (parity-checked against fam::fam_reroll_cost on owner head
-      4f5336d, where the old p08 helper/dossier behavior was corrected) so
-      repeated calls charge the same delta until the epoch changes or count
-      drops below the baseline.
-  D2  ResolveCurrentFamTableLevel 0x144e0b96f reads dword [round+0], which is
-      InternalLevel, not FamTableLevel (+4). It returns 4 when the current
-      level is the final level, the round is not the end round, and
-      InternalLevel >= 2 && InternalLevel > [Ctx+0x1d8].
-  D3  GetFamRuleChangeCost 0x144df1400 first tries the combo branch (only when
-      (isCombo || partner != null) && selectionLevel && CombosCount != 0) via
-      combo cache + GetComboChangeCost, else GetSingleChangeCost over
-      FAMSkillItems. If the combo branch is taken and returns -1 it falls
-      straight to base escalation (it does NOT try the single lookup). Lookup
-      hits are fixed costs (no (changeCount+1) multiplication); only the base
-      fallback escalates.
-  D4  The selection lookup level is ResolveGameLevelByIndex(
-      GetCurrentFamTableLevel(Ctx)); the base escalation and GetRerollCost use
-      GetCurrentGameLevel (Ctx+0x19c). On DA_GameLevel_05 the selection level
-      can therefore be level 1/2/3 while the base cost comes from level 5.
-
-Sources (committed, read-only, hash-pinned):
-  analysis/gameplay/extracted/data/game_levels.json
-      raw cooked DA_GameLevel_01..05 (items, combos, rounds, costs/chances).
-  analysis/gameplay/fam_runtime_recovered.json
-      p08 dossier: defaults for fields not serialized on DA_GameLevel_01,
-      HardModifiers, state layout, source exe hash.
-  data/gameplay/levels.json
-      normalized gameplay-data export; cross-checked field-for-field against
-      the raw asset export (null/absent fields resolve via the dossier defaults).
-
-Usage:
-  python tools/gameplay/p87_agent43_level_state_vectors.py           # check
-  python tools/gameplay/p87_agent43_level_state_vectors.py --write   # rewrite
-"""
-from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import math
-import re
-import struct
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-RAW_REL = "analysis/gameplay/extracted/data/game_levels.json"
-DOSSIER_REL = "analysis/gameplay/fam_runtime_recovered.json"
-NORMALIZED_REL = "data/gameplay/levels.json"
-OUT_REL = "analysis/gameplay/p87_agent43_level_state_vectors.json"
-
-RAW_SHA256 = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
-DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064
-... [truncated 1525 chars]
+
 ~~~~
 
 
-## 54. ASSISTANT (seq 610, 2027-01-01T02:21:56Z)
+## 32. ASSISTANT (seq 356, 2027-01-01T03:00:29Z)
 
 ### Reasoning
 
-p87_agent43 vectors also pin NORMALIZED_SHA256 = old hash -> fails. Need to patch to confirm identical vectors (probably only source pin in JSON differs).
+Quoting issue with PowerShell + python -c multiline. Write a script file via `write` tool instead. Let me put a helper script in `work\par04-a40\scratch\make_a57_patched.py` and the dump runner.
 
-I need to decide how deep to go. Time/tokens are ample. The strongest P04-A deliverable:
+### Tool: write (completed)
 
-1. Pin candidate 2c594d42 (and record artifact PKG c1d9a22a from p95 report? P04-A is runtime vectors vs original exe/data; candidate source tree is pinned; note p95/p93 artifact built from 5ad3c14a + patches? Wait pinned candidate 2c594d42 is p95 branch tip, but p95's own report says candidate 4bf6eace build etc. The owner pinned 2c594d42. We evaluate on 2c594d42).
+Input:
 
-2. Reproduce all p87 vector suites on candidate with real commands:
-   - p87_fam_level_conformance.py (FAIL pin; content verified identical after normalized-pin refresh in scratch -> PASS on 5 levels/111 rounds/89 overrides/327 vectors).
-   - p87_agent43_level_state_vectors.py (FAIL pin; after refresh -> verify vectors identical? need check).
-   - C++ tests: p87_agent43_fam_level_state_test (4075 checks), test_fam_skill_runtime, p16_agent37_fam_session, bar_rules, etc. via ctest.
-   - p87_agent1_state_contract_verify.py --check (FAIL 5 wiring file pins; content 5192 rows 0 mismatch etc.)
-   - p87_agent11_level_cost_probe.py --check (PASS against original exe; 13 functions 553 instructions 16 checks; disasm JSON sha f3ef6b23).
-   - p87_agent39_level_cost_native.py (PASS, byte-identical, 875 vectors 0 mismatches against real exe bodies).
-   - p87_agent57_level_cost_native.py --check (FAIL pin; after refresh -> vectors identical except pin; 1208 vectors/1226 checks) and --cpp-check (802/832, 30 classified mismatches against legacy).
-   - p87_agent41_verify.py --no-native (PASS 118 assertions) and native harness with g++ (11,744 vectors 0 failed + D1 no-store).
-   - fam_recovery_probe.py? It may regenerate probe report from original exe + committed manifest; let's check if it exists in candidate and run (136 test vectors across 14 groups; needs original exe). Check file existence: tools/gameplay/fam_recovery_probe.py? Earlier listing of tools/gameplay showed not in p87 listing; let me check.
+~~~~
+{"content": "from pathlib import Path\n\nsrc = Path(r\"C:\\dgps4-a40\\work\\par04-a40\\cand\\tools\\rev\\p87_agent57_level_cost_native.py\").read_text(encoding=\"utf-8\")\nold_root = \"REPO_ROOT = Path(__file__).resolve().parents[2]\"\nnew_root = 'REPO_ROOT = Path(r\"C:\\\\dgps4-a40\\\\work\\\\par04-a40\\\\cand\")'\nassert old_root in src\nsrc = src.replace(old_root, new_root, 1)\nold_hash = \"a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c\"\nnew_hash = \"51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e\"\nassert src.count(old_hash) == 1\nsrc = src.replace(old_hash, new_hash)\nout = Path(r\"C:\\dgps4-a40\\work\\par04-a40\\scratch\\a57_patched.py\")\nout.write_text(src, encoding=\"utf-8\")\nprint(\"wrote\", out, len(src))\n", "path": "C:\\dgps4-a40\\work\\par04-a40\\scratch\\make_a57_patched.py"}
+~~~~
 
-3. Independent C++ replay of original-exe native vectors (a39/a57) through the candidate runtime module `p87_agent43`, to close the gap that a43's replay hadn't been pushed and that a57 --cpp-check only tests legacy fam_skill_runtime.cpp. This would be my unique contribution: compile a small harness against `src/gameplay/p87_agent43_fam_level_state.cpp` (+ fam_skill_runtime.cpp dependency) using MinGW g++ (like a41 harness) and feed it the a39/a57 native vectors, comparing outputs to real-exe results. Need to see how a57 builds its harness and what functions it calls, maybe I can adapt its harness to call p87_agent43 module. Let me inspect a57 harness generation.
+Output:
 
-Also check whether the runtime session uses legacy fam_skill_runtime for things like reroll cost/change cost or whether `p87_agent43` is actually used in main_game_session.cpp. Let's grep for fam_skill_runtime API calls in main_game_session.cpp and elsewhere (e.g., fam_reroll_cost, fam_rule_change_cost). If runtime path still uses legacy helper with known divergences, that's a real fidelity gap in runtime vectors vs native. Let me investigate.
+~~~~
+Created file successfully: work/par04-a40/scratch/make_a57_patched.py
+~~~~
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "#!/usr/bin/env python3\n\"\"\"Independent runner: compile the a57 native-vs-C++ harness from the committed\ncandidate vectors and dump EVERY mismatch row with its classification.\n\nThe patched module (a57_patched.py) differs from the candidate tool only in the\nREPO_ROOT path (scratch host path) and the refreshed normalized levels.json pin\n(51dc316c... instead of stale a5c8bc3e...).  The vectors passed to the harness are\nthe committed analysis/gameplay/p87_agent57_level_cost_native.json (real exe\noutputs) whose only difference from a regenerated document is that same pin leaf.\n\"\"\"\nimport importlib.util\nimport json\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nMOD = Path(r\"C:\\dgps4-a40\\work\\par04-a40\\scratch\\a57_patched.py\")\nCAND = Path(r\"C:\\dgps4-a40\\work\\par04-a40\\cand\")\nspec = importlib.util.spec_from_file_location(\"a57p\", MOD)\nm = importlib.util.module_from_spec(spec)\nsys.modules[\"a57p\"] = m\nspec.loader.exec_module(m)\n\ndoc = json.loads((CAND / \"analysis/gameplay/p87_agent57_level_cost_native.json\").read_text(encoding=\"utf-8\"))\nsource = m.build_cpp_harness_source(doc)\ncompiler = shutil.which(\"clang++\") or r\"C:\\Program Files\\LLVM\\bin\\clang++.exe\"\nruntime_cpp = CAND / \"src/gameplay/fam_skill_runtime.cpp\"\ninclude_dir = CAND / \"src\"\ntmp = Path(tempfile.mkdtemp(prefix=\"par04_a40_a57_\"))\ntry:\n    hcpp = tmp / \"harness.cpp\"\n    hexe = tmp / \"harness.exe\"\n    hcpp.write_text(source, encoding=\"utf-8\")\n    cmd = [compiler, \"-std=c++20\", \"-O2\", \"-I\", str(include_dir), str(hcpp), str(runtime_cpp), \"-o\", str(hexe)]\n    comp = subprocess.run(cmd, capture_output=True, text=True, timeout=240)\n    if comp.returncode != 0:\n        print(\"compile failed\", comp.stderr[:2000])\n        sys.exit(2)\n    run = subprocess.run([str(hexe)], capture_output=True, text=True, timeout=120)\n    if run.returncode != 0:\n        print(\"run failed\", run.returncode, run.stderr[:1000])\n        sys.exit(2)\n    vectors = doc[\"vectors\"]\n    index = {\n        \"reroll_cost\": {v[\"id\"]: v for v in vectors[\"reroll_cost\"]},\n        \"reroll_sequences\": {v[\"id\"]: v for v in vectors[\"reroll_cost_sequences\"]},\n        \"rule_change_cost\": {v[\"id\"]: v for v in vectors[\"rule_change_cost\"]},\n    }\n    summaries = {}\n    total = None\n    mismatches = []\n    for line in run.stdout.splitlines():\n        parts = line.split(\"\\t\")\n        if parts[0] == \"SUMMARY\" and len(parts) == 5:\n            summaries[parts[1]] = (int(parts[2]), int(parts[3]), int(parts[4]))\n        elif parts[0] == \"TOTAL\" and len(parts) == 2:\n            total = int(parts[1])\n        elif parts[0] == \"MISMATCH\" and len(parts) == 5:\n            mismatches.append(tuple(parts[1:5]))\n    print(\"compiler:\", compiler)\n    print(\"harness_source_bytes:\", len(source.encode(\"utf-8\")))\n    print(\"summary:\")\n    tp = tf = 0\n    for g in [\"cost_scaler\", \"alcohol_max\", \"reroll_cost\", \"reroll_cost_sequences\", \"rule_change_cost\"]:\n        t, p, f = summaries[g]\n        tp += p\n        tf += f\n        print(f\"  {g}: total={t} match={p} mismatch={f}\")\n    print(f\"  ALL: total={total} match={tp} mismatch={tf}\")\n    print(\"mismatch rows:\")\n    cats = {}\n    unexpected = []\n    rows = []\n    for group, vid, actual, expected in mismatches:\n        cat, detail = m.classify_cpp_mismatch(index, group, vid, actual, expected)\n        if cat == \"unexpected\":\n            unexpected.append((group, vid, actual, expected))\n        cats[cat] = cats.get(cat, 0) + 1\n        # Pull a compact input context for the row where available.\n        v = index.get(group, {}).get(vid, {})\n        ctx = {}\n        for k in (\"kind\", \"source\", \"inputs\", \"native_context\"):\n            if k in v:\n                ctx[k] = v[k]\n        rows.append((group, vid, expected, actual, cat, detail, ctx))\n    for group, vid, 
+... [truncated 492 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: work/par04-a40/scratch/a57_dump_mismatches.py
+~~~~
+
+
+## 33. ASSISTANT (seq 370, 2027-01-01T03:00:36Z)
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-ChildItem tools\\gameplay\\fam_* | Select-Object Name,Length; Select-String -Path src\\gameplay\\main_game_session.cpp -Pattern 'p87_agent43|fam_reroll_cost|fam_rule_change_cost|fam_current_alcohol_max|fam_cost|get_reroll_cost|preview_reroll_cost|get_fam_rule_change_cost|pay_fam_rule_change_cost|fam_skill_runtime' | Select-Object -First 60"}
+{"command": "cd C:\\dgps4-a40; python work\\par04-a40\\scratch\\make_a57_patched.py; $ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; cd C:\\dgps4-a40\\work\\par04-a40\\cand; python C:\\dgps4-a40\\work\\par04-a40\\scratch\\a57_patched.py --check *> \"$ev\\05_a57_check_with_refreshed_pin.txt\"; Write-Output \"a57_check_refreshed rc=$LASTEXITCODE\"; Get-Content \"$ev\\05_a57_check_with_refreshed_pin.txt\" | Select-Object -Last 10", "timeout": 600000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-
-Name                  Length
-----                  ------
-fam_b17_probe.py       54415
-fam_chooser_eval.py    31207
-fam_recovery_probe.py  94044
-fam_runtime_model.py   21229
-                           1
-                           1
-                           1
-                           1
-                           1
-                           1
-                           1
-
+wrote C:\dgps4-a40\work\par04-a40\scratch\a57_patched.py 212950
+a57_check_refreshed rc=1
+MISMATCH analysis/gameplay/p87_agent57_level_cost_native.json: existing size=2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 vs regenerated size=2641758 sha256=287511b79b782ff5d5d3a04589accd5a462a7578ad428dcaf2caef066e2f66f7
 
 ~~~~
 
@@ -4014,510 +2408,145 @@ fam_runtime_model.py   21229
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path src\\gameplay\\fam_skill_runtime.h -Pattern '^[A-Za-z].*\\(' | Select-Object -First 80"}
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\rev\\p87_agent39_level_cost_native.py *> \"$ev\\06_a39_native_check.txt\"; Write-Output \"a39_native rc=$LASTEXITCODE\"; Get-Content \"$ev\\06_a39_native_check.txt\" | Select-Object -Last 6", "timeout": 600000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-
-src\gameplay\fam_skill_runtime.h:66:const char* fam_trick_category_name(int category) noexcept;
-src\gameplay\fam_skill_runtime.h:67:int fam_cutin_category_from_string(std::string_view category) noexcept;
-src\gameplay\fam_skill_runtime.h:70:std::string fam_cutin_key_for_category(int category);
-src\gameplay\fam_skill_runtime.h:88:bool fam_skill_item_eligible_inner(
-src\gameplay\fam_skill_runtime.h:92:bool fam_skill_item_eligible(
-src\gameplay\fam_skill_runtime.h:101:float fam_weight_scaling(int mode, int fam_alcohol, int fam_alcohol_max);
-src\gameplay\fam_skill_runtime.h:113:FamRngStep fam_rng_state_next(std::int32_t state);
-src\gameplay\fam_skill_runtime.h:126:FamWeightedPickResult fam_weighted_pick(
-src\gameplay\fam_skill_runtime.h:135:int combine_cutin_categories(
-src\gameplay\fam_skill_runtime.h:142:bool fam_compare_op(int op, std::int64_t lhs, std::int64_t rhs) noexcept;
-src\gameplay\fam_skill_runtime.h:143:bool fam_trick_cutin_evaluate(int computed_category, int op, int rhs) noexcept;
-src\gameplay\fam_skill_runtime.h:144:bool fam_table_level_evaluate(int table_level, int op, int rhs) noexcept;
-src\gameplay\fam_skill_runtime.h:147:const char* fam_cutin_script_branch(int computed_category) noexcept;
-src\gameplay\fam_skill_runtime.h:183:int fam_drink_blessing_count(const std::map<int, int>& counts, int drink_id);
-src\gameplay\fam_skill_runtime.h:184:int fam_blessed_alcohol(const std::map<int, int>& counts,
-src\gameplay\fam_skill_runtime.h:194:FamBlessDrinkResult fam_bless_drink_by_id(
-src\gameplay\fam_skill_runtime.h:204:int fam_cost_scaler(std::int64_t value, double multiplier_b,
-src\gameplay\fam_skill_runtime.h:218:int fam_rule_change_cost(const FamRuleChangeCostInput& input);
-src\gameplay\fam_skill_runtime.h:237:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input);
-src\gameplay\fam_skill_runtime.h:244:int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-src\gameplay\fam_skill_runtime.h:297:FamSelectorResult select_fam_skill(
-src\gameplay\fam_skill_runtime.h:375:const std::vector<RecoveredFamSkillItem>& recovered_fam_skill_items();
-src\gameplay\fam_skill_runtime.h:376:const RecoveredFamSkillItem* find_recovered_fam_skill_item(int id);
-src\gameplay\fam_skill_runtime.h:377:bool recovered_fam_skill_enabled(int id);
-src\gameplay\fam_skill_runtime.h:378:bool recovered_fam_skill_in_main_rule(int id);
-src\gameplay\fam_skill_runtime.h:379:bool recovered_fam_skill_in_suggest_switch(int id);
-src\gameplay\fam_skill_runtime.h:380:std::vector<int> recovered_fam_suggest_switch_ids();
-src\gameplay\fam_skill_runtime.h:382:const RecoveredMainGameRule& recovered_main_game_rule();
-src\gameplay\fam_skill_runtime.h:383:const std::vector<RecoveredGameLevel>& recovered_game_levels();
-src\gameplay\fam_skill_runtime.h:384:const RecoveredGameLevel* find_recovered_game_level(int level_index);
-src\gameplay\fam_skill_runtime.h:385:const std::vector<RecoveredDrink>& recovered_drinks();
-src\gameplay\fam_skill_runtime.h:386:const RecoveredDrink* find_recovered_drink(int drink_id);
-src\gameplay\fam_skill_runtime.h:387:const std::vector<RecoveredTrickCutinAsset>& recovered_trick_cutins();
-src\gameplay\fam_skill_runtime.h:388:int recovered_fam_skill_deck_slots();
-src\gameplay\fam_skill_runtime.h:389:int recovered_fam_skill_deck_null_slots();
-
+a39_native rc=0
+CHECK OK analysis\gameplay\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555
 
 ~~~~
 
 
-## 55. ASSISTANT (seq 624, 2027-01-01T02:22:06Z)
+## 34. ASSISTANT (seq 382, 2027-01-01T03:06:12Z)
 
 ### Reasoning
 
-The first Select-String on main_game_session.cpp returned just "1" lines? Weird formatting because some lines are enormous? Let me use grep tool or Python to find matches with line numbers. Let me use `git grep -n`.
+a57 --check with refreshed pin still shows MISMATCH size identical 2641758, sha differs 22f8ead5 vs regenerated 287511b7 — because regenerated includes new pin leaf (a5c8→51dc). Expected. Previous session verified diff is exactly 1 leaf (source_of_truth/source_files/normalized_levels_json/sha256). I'll reproduce that in-memory diff and save evidence JSON.
+
+Now run a57 dump mismatches (compiles harness with clang++ + legacy fam_skill_runtime.cpp, fast).
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"p87_agent43|fam_reroll_cost|fam_rule_change_cost|fam_current_alcohol_max|fam_cost_scaler|fam_skill_runtime\" -- src/gameplay/main_game_session.cpp src/gameplay/*.cpp src/ui src/app | Select-Object -First 80"}
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; python C:\\dgps4-a40\\work\\par04-a40\\scratch\\a57_dump_mismatches.py *> \"$ev\\07_a57_cpp_mismatches_all.txt\"; Write-Output \"rc=$LASTEXITCODE\"; Get-Content \"$ev\\07_a57_cpp_mismatches_all.txt\" | Select-Object -First 80", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-src/gameplay/fam_skill_runtime.cpp:9:#include "gameplay/fam_skill_runtime.h"
-src/gameplay/fam_skill_runtime.cpp:490:int fam_cost_scaler(std::int64_t value, double multiplier_b,
-src/gameplay/fam_skill_runtime.cpp:523:int fam_rule_change_cost(const FamRuleChangeCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:528:    return fam_cost_scaler(std::max<std::int64_t>(cost, 0),
-src/gameplay/fam_skill_runtime.cpp:537:  return fam_cost_scaler(count * base, input.price_scale,
-src/gameplay/fam_skill_runtime.cpp:541:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:557:  const int cost = fam_cost_scaler(effective * base, input.price_scale,
-src/gameplay/fam_skill_runtime.cpp:562:int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-src/gameplay/fam_skill_runtime.cpp:838:#include "fam_skill_runtime_data.inc"
-src/gameplay/main_game_session.cpp:15:#include "gameplay/p87_agent43_fam_level_state.h"
-src/gameplay/main_game_session.cpp:27:namespace fam_level = dg::gameplay::fam::p87_agent43;
-src/gameplay/main_game_session.cpp:774:// adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
-src/gameplay/p16_agent37_fam_session.cpp:9:#include "gameplay/fam_skill_runtime.h"
-src/gameplay/p16_agent37_fam_session.cpp:111:  return fam::fam_cost_scaler(std::max(base_cost, 0), 1.0,
-src/gameplay/p87_agent43_fam_level_state.cpp:2:// See p87_agent43_fam_level_state.h for native addresses and D1-D4 notes.
-src/gameplay/p87_agent43_fam_level_state.cpp:3:#include "gameplay/p87_agent43_fam_level_state.h"
-src/gameplay/p87_agent43_fam_level_state.cpp:10:namespace dg::gameplay::fam::p87_agent43 {
-src/gameplay/p87_agent43_fam_level_state.cpp:188:  return fam::fam_current_alcohol_max(round.fam_alcohol_max, mult);
-src/gameplay/p87_agent43_fam_level_state.cpp:193:  // (SHA-256 d832d43a...); verified entry-by-entry by the p87_agent43 vectors
-src/gameplay/p87_agent43_fam_level_state.cpp:383:  out.cost = fam::fam_cost_scaler(
-src/gameplay/p87_agent43_fam_level_state.cpp:397:RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state) {
-src/gameplay/p87_agent43_fam_level_state.cpp:415:          ->fam_rule_change_cost_multiplier;
-src/gameplay/p87_agent43_fam_level_state.cpp:449:      out.cost = fam::fam_cost_scaler(clamped,
-src/gameplay/p87_agent43_fam_level_state.cpp:462:      out.cost = fam::fam_cost_scaler(clamped,
-src/gameplay/p87_agent43_fam_level_state.cpp:487:  out.cost = fam::fam_cost_scaler(
-src/gameplay/p87_agent43_fam_level_state.cpp:495:  return get_fam_rule_change_cost(copy);
-src/gameplay/p87_agent43_fam_level_state.cpp:498:RuleChangePayment pay_fam_rule_change_cost(LevelRuntimeState& state,
-src/gameplay/p87_agent43_fam_level_state.cpp:500:  const RuleChangeCostResult quote = get_fam_rule_change_cost(state);
-src/gameplay/p87_agent43_fam_level_state.cpp:550:}  // namespace dg::gameplay::fam::p87_agent43
-
+rc=0
+compiler: C:\Program Files\LLVM\bin\clang++.EXE
+harness_source_bytes: 82649
+summary:
+  cost_scaler: total=34 match=34 mismatch=0
+  alcohol_max: total=281 match=281 mismatch=0
+  reroll_cost: total=263 match=261 mismatch=2
+  reroll_cost_sequences: total=18 match=16 mismatch=2
+  rule_change_cost: total=236 match=210 mismatch=26
+  ALL: total=832 match=802 mismatch=30
+mismatch rows:
+ROW	reroll_cost	reroll_cost/scenario/intmin_cached_intmax_count_delta_wrap	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=count=2147483647 raw_count=2147483647 cached_max=-2147483648 i32_delta=-1 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+  CTX	{"inputs": {"base_cost": 13, "cache_epoch": 1, "cached_max": -2147483648, "change_count": 2147483647, "current_epoch": 1, "free_count": 0, "price_scale_f32_bits": "0x3f800000", "price_scale_value": 1.0, "reroll_mult_f32_bits": "0x3f800000", "reroll_mult_value": 1.0}, "kind": "intmin_cached_intmax_count_delta_wrap", "native_context": {"base_clamped": 13, "base_cost_resolved": 13, "cache_path": "same_epoch_count_ge_cached_no_writeback", "current_level_present": true, "delta_clamped": 0, "difficulty_mult_uploaded_bits": "0x3f800000", "difficulty_mult_uploaded_value": 1.0, "effective_count": 0, "effective_reroll_mult_f32_bits": "0x3f800000", "free_clamped": 0, "free_source": null, "free_sum_raw": null, "kind": "intmin_cached_intmax_count_delta_wrap", "level_index": null, "level_pointer_nonzero": true, "round_arg_observed": 1, "round_index": 0, "subsystem_present": true, "synthetic_level": {"
+ROW	reroll_cost	reroll_cost/scenario/intmin_cached_count0_delta_wrap	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=count=0 raw_count=0 cached_max=-2147483648 i32_delta=-2147483648 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+  CTX	{"inputs": {"base_cost": 13, "cache_epoch": 1, "cached_max": -2147483648, "change_count": 0, "current_epoch": 1, "free_count": 0, "price_scale_f32_bits": "0x3f800000", "price_scale_value": 1.0, "reroll_mult_f32_bits": "0x3f800000", "reroll_mult_value": 1.0}, "kind": "intmin_cached_count0_delta_wrap", "native_context": {"base_clamped": 13, "base_cost_resolved": 13, "cache_path": "same_epoch_count_ge_cached_no_writeback", "current_level_present": true, "delta_clamped": 0, "difficulty_mult_uploaded_bits": "0x3f800000", "difficulty_mult_uploaded_value": 1.0, "effective_count": 0, "effective_reroll_mult_f32_bits": "0x3f800000", "free_clamped": 0, "free_source": null, "free_sum_raw": null, "kind": "intmin_cached_count0_delta_wrap", "level_index": null, "level_pointer_nonzero": true, "round_arg_observed": 1, "round_index": 0, "subsystem_present": true, "synthetic_level": {"base_cost": 13, "fam_
+ROW	reroll_cost_sequences	reroll_cost/sequence/cache_overflow_intmin#step0	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=seq=reroll_cost/sequence/cache_overflow_intmin step=0 count=2147483647 raw_count=2147483647 cached_max=-2147483648 i32_delta=-1 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+  CTX	{}
+ROW	reroll_cost_sequences	reroll_cost/sequence/cache_overflow_intmin#step1	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=seq=reroll_cost/sequence/cache_overflow_intmin step=1 count=0 raw_count=0 cached_max=-2147483648 i32_delta=-2147483648 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+  CTX	{}
+ROW	rule_change_cost	rule_change_cost/cooked/L02/R00/combo_lookup_minus1_fallback	native=60	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=20 native=60 cpp=0
+  CTX	{"inputs": {"base_change_cost": 20, "change_count": 2, "combo_cost_cached": -1, "combo_cost_lookup": -1, "fam_rule_change_mult_f32_bits": "0x3f800000", "fam_rule_change_mult_value": 1.0, "has_combo_or_partner": true, "level_has_combos": true, "price_scale_f32
+... [truncated 29047 chars]
 ~~~~
 
 
-## 56. ASSISTANT (seq 634, 2027-01-01T02:22:15Z)
+## 35. ASSISTANT (seq 392, 2027-01-01T03:06:39Z)
 
 ### Reasoning
 
-Let me read main_game_session.cpp around line 774 and its uses of `fam_level::` to see which functions the session runtime actually uses, and check whether the session calls `fam::fam_reroll_cost`/`fam_rule_change_cost` legacy anywhere else (e.g., p16_agent37_fam_session.cpp, bar_rules). Let me grep for `fam_level::` and `p87_agent43::` across src.
+Excellent. Full 30 mismatch rows captured in evidence file `07_a57_cpp_mismatches_all.txt`.
 
-### Tool: shell (completed)
+Now let me collect more evidence:
+- a1 verify --check and --allow-source-drift.
+- Diff of a57 regenerated doc vs committed (only 1 leaf differs) and fam conformance / a43 doc peak.
+- Check whether legacy `fam_skill_runtime.cpp` divergent functions have live callers (grep in src/tests; p95 crossreview WARN).
+- Check p87_agent43 live module wiring (main_game_session lines) and gaps: rule-change cost uncharged, levels 2-5 unreachable, MultiplyCostCoin layering.
+- Check original exe pseudocode for the functions referenced (GetRoundCostBase 0x144de6ab0 etc.) in `analysis/gameplay/fam_runtime_recovered.json` / docs; get exact evidence snippets.
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"fam_level::|p87_agent43::|fam_reroll_cost\\(|fam_rule_change_cost\\(|fam_current_alcohol_max\\(\" -- src tests | Select-Object -First 100"}
-~~~~
-
-Output:
-
-~~~~
-src/gameplay/fam_skill_runtime.cpp:523:int fam_rule_change_cost(const FamRuleChangeCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:541:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:562:int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-src/gameplay/fam_skill_runtime.h:218:int fam_rule_change_cost(const FamRuleChangeCostInput& input);
-src/gameplay/fam_skill_runtime.h:237:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input);
-src/gameplay/fam_skill_runtime.h:244:int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-src/gameplay/main_game_session.cpp:778:fam_level::LevelRuntimeState make_level_runtime_state(const SessionContext& ctx) {
-src/gameplay/main_game_session.cpp:779:    fam_level::LevelRuntimeState st;
-src/gameplay/main_game_session.cpp:785:    st.manager_level_count = fam_level::kCookedGameLevelCount;
-src/gameplay/main_game_session.cpp:795:void store_reroll_cache(SessionContext& ctx, const fam_level::LevelRuntimeState& st) {
-src/gameplay/main_game_session.cpp:804:    fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
-src/gameplay/main_game_session.cpp:806:        fam_level::get_current_game_level(st);
-src/gameplay/main_game_session.cpp:808:    ctx.hard_modifiers_active = fam_level::select_active_difficulty(st).hard;
-src/gameplay/main_game_session.cpp:809:    ctx.fam_alcohol_max = fam_level::current_fam_alcohol_max(st);
-src/gameplay/main_game_session.cpp:811:        level != nullptr ? fam_level::get_round_cost_base(*level, round_number)
-src/gameplay/main_game_session.cpp:812:                         : fam_level::kLevelRerollFallback;
-src/gameplay/main_game_session.cpp:817:            ? fam_level::get_round_data(*level, round_number).fam_alcohol_max
-src/gameplay/main_game_session.cpp:827:    fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
-src/gameplay/main_game_session.cpp:828:    (void)fam_level::get_reroll_cost(st, 0);
-src/gameplay/main_game_session.cpp:837:    fam_level::LevelRuntimeState rt = make_level_runtime_state(ctx);
-src/gameplay/main_game_session.cpp:839:    const fam_level::RerollCostResult quote =
-src/gameplay/main_game_session.cpp:840:        fam_level::preview_reroll_cost(rt, ordinal);
-src/gameplay/main_game_session.cpp:850:    const fam_level::RerollCostResult applied = fam_level::get_reroll_cost(rt, ordinal);
-src/gameplay/main_game_session.cpp:2175:    fam_level::LevelRuntimeState st = make_level_runtime_state(context);
-src/gameplay/main_game_session.cpp:2176:    const fam_level::RerollCostResult quote =
-src/gameplay/main_game_session.cpp:2177:        fam_level::preview_reroll_cost(st, context.reroll_count + 1);
-src/gameplay/p87_agent43_fam_level_state.cpp:188:  return fam::fam_current_alcohol_max(round.fam_alcohol_max, mult);
-src/gameplay/p87_agent43_fam_level_state.cpp:397:RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state) {
-src/gameplay/p87_agent43_fam_level_state.cpp:495:  return get_fam_rule_change_cost(copy);
-src/gameplay/p87_agent43_fam_level_state.cpp:498:RuleChangePayment pay_fam_rule_change_cost(LevelRuntimeState& state,
-src/gameplay/p87_agent43_fam_level_state.cpp:500:  const RuleChangeCostResult quote = get_fam_rule_change_cost(state);
-src/gameplay/p87_agent43_fam_level_state.h:33://                                             fam_current_alcohol_max(round
-src/gameplay/p87_agent43_fam_level_state.h:176:// otherwise fam_current_alcohol_max(GetRoundData(level, round+1).
-src/gameplay/p87_agent43_fam_level_state.h:250:RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state);
-src/gameplay/p87_agent43_fam_level_state.h:265:RuleChangePayment pay_fam_rule_change_cost(LevelRuntimeState& state,
-tests/gameplay/p16_agent32_fam_conformance.cpp:300:            dg::gameplay::fam::fam_current_alcohol_max(round_fam_alcohol_max,
-tests/gameplay/p16_agent59/p16_agent59_fam_conformance.cpp:418:     
-... [truncated 2179 chars]
-~~~~
+But the key unique contribution I planned: independent replay of real-exe native vectors through the live `p87_agent43` C++ module. Let me evaluate feasibility. Read `src/gameplay/p87_agent43_fam_level_state.h` and `.cpp` fully to understand API and mapping from a57/a39 vectors. The previous session read the module and reasoned about mapping. Let me read it now.
 
 ### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"limit": 140, "offset": 740, "path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\src\\gameplay\\main_game_session.cpp"}
+{"path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\src\\gameplay\\p87_agent43_fam_level_state.h"}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\dgps4-a40\work\par04-a40\cand\src\gameplay\main_game_session.cpp, lines 740-879
-740:     input.unlocked_drink_ids = ctx.unlocked_drinks;
-741:     input.rand15_combo = static_cast<int>(ctx.rng.next_u64() & 0x7FFFu);
-742:     input.rand15_single = static_cast<int>(ctx.rng.next_u64() & 0x7FFFu);
-743:     return input;
-744: }
-745: 
-746: void setup_drink_deck(SessionContext& ctx, StateMachine& sm, std::string_view state) {
-747:     const bar::RulesCatalog& catalog = ctx.rules_catalog();
-748:     bar::DeckBuildResult res = bar::build_turn_glasses(catalog, make_rule_context(ctx),
-749:                                                        ctx.active_fam_rule_id, ctx.rng,
-750:                                                        ctx.rule_hooks);
-751:     if (res.ok) {
-752:         ctx.board_glasses = res.glasses;
-753:         ctx.board_glass_count = static_cast<int>(res.glasses.size());
-754:         ctx.record("setup_drink_deck", state, sm.tick_index(),
-755:                    "ok=true pattern=" + std::to_string(res.pattern_index) +
-756:                        " glasses=" + std::to_string(res.glasses.size()));
-757:     } else {
-758:         ctx.board_glasses.clear();
-759:         ctx.board_glass_count = 0;
-760:         std::string unresolved(res.unresolved_id);
-761:         if (unresolved.empty()) {
-762:             unresolved = res.error.empty() ? "unknown" : res.error;
-763:         }
-764:         ctx.record("setup_drink_deck", state, sm.tick_index(),
-765:                    "ok=false unresolved=" + unresolved + " glasses=0");
-766:     }
-767: }
-768: 
-769: bool is_bust_outcome(bar::BustOutcome outcome) {
-770:     return outcome == bar::BustOutcome::Busted || outcome == bar::BustOutcome::OverkillBusted;
-771: }
-772: 
-773: // p87: recovered BCS_PlayerProgressSubsystem / BCS_GameManager / level data
-774: // adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
-775: // 0x144df0df0/0x144df0c30/0x144e0ab30). SessionContext::round_index is the
-776: // 1-based round number; native progress+0x274 stores round_index-1 and
-777: // callers pass +0x274+1 to GetRoundData/GetRoundCostBase.
-778: fam_level::LevelRuntimeState make_level_runtime_state(const SessionContext& ctx) {
-779:     fam_level::LevelRuntimeState st;
-780:     st.game_level_index = ctx.game_level_index;
-781:     st.round_index = ctx.round_index > 0 ? ctx.round_index - 1 : 0;
-782:     st.hard_flag =
-783:         ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
-784:     st.manager_present = true;
-785:     st.manager_level_count = fam_level::kCookedGameLevelCount;
-786:     st.epoch = ctx.level_epoch;
-787:     st.price_scale = ctx.price_scale;
-788:     st.free_reroll_base = ctx.free_reroll_base;
-789:     st.free_reroll_bonus = ctx.free_reroll_bonus;
-790:     st.reroll_epoch_cache = ctx.reroll_epoch_cache;
-791:     st.reroll_cached_max = ctx.reroll_cached_max;
-792:     return st;
-793: }
-794: 
-795: void store_reroll_cache(SessionContext& ctx, const fam_level::LevelRuntimeState& st) {
-796:     // Native GetRerollCost mutates +0x66c/+0x670 only on the epoch-mismatch or
-797:     // count < cachedMax reset path (D1: same-epoch count>=cachedMax leaves
-798:     // +0x670 unchanged).
-799:     ctx.reroll_epoch_cache = st.reroll_epoch_cache;
-800:     ctx.reroll_cached_max = st.reroll_cached_max;
-801: }
-802: 
-803: void refresh_recovered_level_state(SessionContext& ctx) {
-804:     fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
-805:     const dg::gameplay::fam::RecoveredGameLevel* level =
-806:         fam_level::get_current_game_level(st);
-807:     const int round_number = ctx.round_index > 0 ? ctx.round_index : 1;
-808:     ctx.hard_modifiers_active = fam_level::select_active_difficulty(st).hard;
-809:     ctx.fam_alcohol_max = fam_level::current_fam_alcohol_max(st);
-810:     ctx.reroll_cost =
-811:         level != nullptr ? fam_level::get_round_cost_base(*level, round_number)
-812:                          : fam_level::kLevelRero
-... [truncated 3542 chars]
+Read file C:\dgps4-a40\work\par04-a40\cand\src\gameplay\p87_agent43_fam_level_state.h, lines 1-290
+1: // p87 agent-43: recovered Fam/level runtime state for the main-game session.
+2: //
+3: // The session controller (main_game_session.cpp) currently keeps only fixed
+4: // placeholders for the level/round/cost state that the native
+5: // BCS_PlayerProgressSubsystem + BCS_GameLevelDataAsset expose:
+6: //   * game_level_index never advances past 1 and round data is unused,
+7: //   * fam_alcohol_max is hard-coded to 14 instead of GetCurrentFamAlcoholMax,
+8: //   * reroll cost uses the CDO 10 * coin multiplier instead of GetRerollCost.
+9: // This module is the additive, dependency-free (std + fam_skill_runtime.h)
+10: // C++17 state adapter for those recovered native functions. It does not edit
+11: // the existing session adapters; main_game_session can wire to it directly.
+12: //
+13: // Native evidence (shipping Win64 exe SHA-256
+14: // 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082):
+15: //   ResolveGameLevelByIndex     0x144e0aec0  (1-based index -> asset or null)
+16: //   GetCurrentGameLevel         0x144e0a880  (level by Ctx+0x19c)
+17: //   GetRoundData                0x144de6b00  (clamp(edx,1,count)-1; empty ->
+18: //                                             static default round)
+19: //   GetRoundCostBase            0x144de6ab0  (round override > 0 ? override :
+20: //                                             level.RerollCostBase +0x50)
+21: //   GetCurrentFamTableLevel     0x144e0add0  (special end-game branch -> 4,
+22: //                                             else round.FamTableLevel(+4) > 0,
+23: //                                             else Ctx+0x19c)
+24: //   ResolveCurrentFamTableLevel 0x144e0b900  (final-level non-end round with
+25: //                                             round.InternalLevel(+0) >= 2 and
+26: //                                             > Ctx+0x1d8 -> 4, else 0x144e0add0)
+27: //   GetActiveDifficultyModifiers 0x144e0ab30 (manager+0x40 HardModifiers when
+28: //                                             manager && ((level_count > 1 &&
+29: //                                             level_index == level_count) ||
+30: //                                             byte[Ctx+0x254] == 1), else static
+31: //                                             default 0x14874f600)
+32: //   GetCurrentFamAlcoholMax     0x144df0df0  (level null -> 12; else
+33: //                                             fam_current_alcohol_max(round
+34: //                                             FamAlcoholMax, difficulty +0x48))
+35: //   GetRerollCost               0x144df0c30  (base 0x144df0f90, epoch cache
+36: //                                             +0x66c/+0x670, free count
+37: //                                             obj[+0x2b4]+obj[+0x24c],
+38: //                                             difficulty +0x34, priceScale)
+39: //   GetFamRuleChangeCost        0x144df1400  (epoch reset +0x674/+0x678,
+40: //                                             combo/partner lookup 0x144df0940,
+41: //                                             single item lookup 0x144df0840,
+42: //                                             fallback base escalation,
+43: //                                             difficulty +0x38)
+44: //   PayFamRuleChangeCost        0x144df3310  (pay >0 via coin +0x238 clamped,
+45: //                                             always inc changeCount +0x678)
+46: //
+47: // The shipping probe function 0x144480680 is `xor al,al; ret` (constant false),
+48: // so the branches guarded by it follow the false path in this build.
+49: //
+50: // Key native details not covered by fam_skill_runtime.cpp (kept intact here):
+51: //   D1  GetRerollCost writes +0x670 = count only when the epoch mismatches or
+52: //       count < cachedMax; when epoch matches and count >= cachedMax it leaves
+53: //       +0x670 unchanged and returns cost for (count - cachedMax). The owner
+54: //  
+... [truncated 12307 chars]
 ~~~~
-
-
-## 57. ASSISTANT (seq 648, 2027-01-01T02:22:24Z)
-
-### Reasoning
-
-Good: main_game_session uses `p87_agent43` for level state, reroll cost, alcohol max. What about `get_fam_rule_change_cost` / rule change in session? grep showed no `fam_level::get_fam_rule_change_cost` use in main_game_session (only preview reroll and current alcohol max). Wait line 2175 is preview_reroll. So the rule change cost path maybe not wired into session? Let's search for `rule_change` in main_game_session.cpp and UI adapters.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"rule_change|change_cost|get_fam_rule|preview_rule|pay_fam_rule|fam_session_rule_gauge_multiplier|advance_fam_rule_gauge\" -- src | Select-Object -First 80"}
-~~~~
-
-Output:
-
-~~~~
-src/gameplay/bar_rules.cpp:1642:       "advance_fam_rule_gauge(): threshold 3 glasses, gauge step scaled by MultiplyGlassAlcohol magnitude (0001 x2, 0002 x3), 0002 next turn",
-src/gameplay/bar_rules.cpp:2422:FamGaugeResult advance_fam_rule_gauge(const RulesCatalog& catalog, int progress_before,
-src/gameplay/bar_rules.cpp:3434:       "advance_fam_rule_gauge() (FAM-GAUGE); tick_buff_cards() (BUFF-CARDS); U12/U17"},
-src/gameplay/bar_rules.h:871:FamGaugeResult advance_fam_rule_gauge(const RulesCatalog& catalog, int progress_before,
-src/gameplay/bar_runtime.cpp:58:bar::FamGaugeResult BarRuntime::advance_fam_rule_gauge(int glasses_drunk_by_fam) {
-src/gameplay/bar_runtime.cpp:59:  bar::FamGaugeResult result = bar::advance_fam_rule_gauge(
-src/gameplay/bar_runtime.h:182:  bar::FamGaugeResult advance_fam_rule_gauge(int glasses_drunk_by_fam);
-src/gameplay/data/loader.cpp:1286:            entry.change_cost =
-src/gameplay/data/loader.cpp:1288:            if (entry.change_cost < 0) {
-src/gameplay/data/loader.cpp:1342:                combo.change_cost =
-src/gameplay/data/loader.cpp:1344:                if (combo.change_cost < 0) {
-src/gameplay/data/model.h:261:    int change_cost = 0;
-src/gameplay/data/model.h:270:    int change_cost = 0;
-src/gameplay/fam_skill_runtime.cpp:523:int fam_rule_change_cost(const FamRuleChangeCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:529:                           input.price_scale, input.fam_rule_change_mult);
-src/gameplay/fam_skill_runtime.cpp:532:      std::max<std::int64_t>(input.base_change_cost, 0);
-src/gameplay/fam_skill_runtime.cpp:538:                         input.fam_rule_change_mult);
-src/gameplay/fam_skill_runtime.cpp:669:      int change_cost = -1;
-src/gameplay/fam_skill_runtime.cpp:729:      entry.change_cost = combo.change_cost;
-src/gameplay/fam_skill_runtime.cpp:752:      result.combo_cost = entry.change_cost;
-src/gameplay/fam_skill_runtime.h:213:  int base_change_cost = 0;
-src/gameplay/fam_skill_runtime.h:215:  double fam_rule_change_mult = 1.0;
-src/gameplay/fam_skill_runtime.h:218:int fam_rule_change_cost(const FamRuleChangeCostInput& input);
-src/gameplay/fam_skill_runtime.h:256:  int change_cost = 100;
-src/gameplay/fam_skill_runtime.h:268:  int change_cost = -1;        // +0x60
-src/gameplay/main_game_session.cpp:1693:        // p15/p71 recovered bar::advance_fam_rule_gauge (AddFamRuleGauge
-src/gameplay/main_game_session.cpp:1696:        const bar::FamGaugeResult gauge = bar::advance_fam_rule_gauge(
-src/gameplay/main_game_session.h:559:    int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
-src/gameplay/p16_agent12_fam_session.cpp:58:    item.change_cost = cooked.change_cost;
-src/gameplay/p16_agent12_fam_session.cpp:86:    combo.change_cost = cooked.change_cost;
-src/gameplay/p16_agent12_fam_session.h:35:  int change_cost = 0;
-src/gameplay/p16_agent12_fam_session.h:44:  int change_cost = -1;
-src/gameplay/p16_agent37_fam_session.cpp:32:int fam_session_rule_gauge_multiplier(int rule_id) {
-src/gameplay/p16_agent37_fam_session.cpp:73:      fam_session_rule_gauge_multiplier(active_fam_rule_id);
-src/gameplay/p16_agent37_fam_session.h:61:int fam_session_rule_gauge_multiplier(int rule_id);
-src/gameplay/p16_agent37_fam_session.h:94:// Adds glasses_drunk_by_fam * fam_session_rule_gauge_multiplier(rule) to the
-src/gameplay/p87_agent43_fam_level_state.cpp:308:int get_single_change_cost(const CookedLevelCosts* level, int item_id) {
-src/gameplay/p87_agent43_fam_level_state.cpp:314:      return item.change_cost;
-src/gameplay/p87_agent43_fam_level_state.cpp:320:int get_combo_change_cost(const CookedLevelCosts* level, int item_id,
-src/gameplay/p87_agent43_fam_level_state.cpp:330:      return combo.change_cost;
-src/gameplay/p87_agent43_fam_level_state.cpp:397:RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state) {
-src/gameplay/p87_agent43_fam_level_state.cpp:415:          ->fam_rule_change_cost_multiplier;
-s
-... [truncated 1917 chars]
-~~~~
-
-
-## 58. ASSISTANT (seq 658, 2027-01-01T02:22:36Z)
-
-### Reasoning
-
-The session doesn't call get_fam_rule_change_cost in the main flow? It's only via HUD snapshot maybe? Let me check make_hud_snapshot usage and whether any state handles fam rule change (selecting/re-rolling Fam skills). Search main_game_session.cpp for "fam_skill" or "handle_reroll"/"select". But my row P04-A is runtime vectors; probably vector coverage includes those module functions regardless of session wiring. Still, noting an unwired function could be a fidelity gap for P04-A/E. Let me look at the p87 report claims: "recovered Fam/skill rules + level/round/cost state wired into main_game_session (p87_agent43 module, per-round FamAlcoholMax, GetRerollCost D1 cache, GetRoundCostBase overrides)". It doesn't claim rule change cost wired into session. Hmm.
-
-Let me check p87_agent43 test coverage and build status. Build might still be running. Let me check file tail? I shouldn't poll... The instructions say don't poll; wait for notification. I can continue inspecting.
-
-Let me examine `p87_agent43_fam_level_state_test.cpp` to see how it loads vectors and what's checked, then design the independent native-vector replay harness.
-
-Also inspect a57's harness to see how C++ is invoked and vector fields. Let me look at a57's harness source around lines 5100-5560.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern 'def build_cpp_harness|def run_cpp_check|#include|struct |harness_cpp|fam_reroll_cost|fam_rule_change_cost|fam_cost_scaler|fam_current_alcohol_max' | Select-Object -First 70"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\rev\p87_agent57_level_cost_native.py:4985:            "cpp": "int64 count/cached_max arithmetic in 
-fam_reroll_cost.",
-tools\rev\p87_agent57_level_cost_native.py:5008:            "cpp": "fam_rule_change_cost::if (has_combo_or_partner && "
-tools\rev\p87_agent57_level_cost_native.py:5009:            "level_has_combos) returns 
-fam_cost_scaler(max(cost,0),...) "
-tools\rev\p87_agent57_level_cost_native.py:5138:def build_cpp_harness_source(doc: dict) -> str:
-tools\rev\p87_agent57_level_cost_native.py:5144:    add("#include <cmath>")
-tools\rev\p87_agent57_level_cost_native.py:5145:    add("#include <cstdint>")
-tools\rev\p87_agent57_level_cost_native.py:5146:    add("#include <cstdio>")
-tools\rev\p87_agent57_level_cost_native.py:5147:    add("#include <cstring>")
-tools\rev\p87_agent57_level_cost_native.py:5148:    add("#include <optional>")
-tools\rev\p87_agent57_level_cost_native.py:5149:    add('#include "gameplay/fam_skill_runtime.h"')
-tools\rev\p87_agent57_level_cost_native.py:5156:    add("struct ScalerVec { const char* id; std::int64_t value; "
-tools\rev\p87_agent57_level_cost_native.py:5158:    add("struct AlcoholVec { const char* id; int has_base; int base; "
-tools\rev\p87_agent57_level_cost_native.py:5160:    add("struct RerollVec { const char* id; int base_cost; int 
-change_count; "
-tools\rev\p87_agent57_level_cost_native.py:5164:    add("struct RerollSeq { const char* id; int base_cost; int 
-free_count; "
-tools\rev\p87_agent57_level_cost_native.py:5167:    add("struct RerollStep { int change_count; int current_epoch; "
-tools\rev\p87_agent57_level_cost_native.py:5169:    add("struct RuleVec { const char* id; int has_combo; int 
-cached_combo; "
-tools\rev\p87_agent57_level_cost_native.py:5292:    add("      const int actual = fam_cost_scaler(")
-tools\rev\p87_agent57_level_cost_native.py:5310:    add("      const int actual = fam_current_alcohol_max(")
-tools\rev\p87_agent57_level_cost_native.py:5334:    add("      const FamRerollCostResult r = fam_reroll_cost(in);")
-tools\rev\p87_agent57_level_cost_native.py:5366:    add("        const FamRerollCostResult r = fam_reroll_cost(in);")
-tools\rev\p87_agent57_level_cost_native.py:5397:    add("      const int actual = fam_rule_change_cost(in);")
-tools\rev\p87_agent57_level_cost_native.py:5536:def run_cpp_check(doc: dict, image: ExeImage) -> int:
-tools\rev\p87_agent57_level_cost_native.py:5553:        harness_cpp = tmp_dir / "harness.cpp"
-tools\rev\p87_agent57_level_cost_native.py:5555:        harness_cpp.write_text(source, encoding="utf-8")
-tools\rev\p87_agent57_level_cost_native.py:5571:            str(harness_cpp),
-
-
-~~~~
-
-
-## 59. ASSISTANT (seq 668, 2027-01-01T02:22:45Z)
-
-### Reasoning
-
-a57 harness tests the legacy API (`fam_skill_runtime.h`: fam_cost_scaler, fam_current_alcohol_max, fam_reroll_cost, fam_rule_change_cost) which is what p16 tests use. The new module p87_agent43 presumably matches native for those edge cases (D1, combo -1 etc.) per its 720 vectors and test. Let me check the p87_agent43 test's vectors to see if they cover the same edge cases (int32 wrap, combo lookup -1, single lookup missing, change count overflow). Search vectors JSON names for those categories.
-
-Let me inspect the p87_agent43 test vector groups and the vector tool's build. And also check whether a43 module's `get_reroll_cost` matches a57 native reroll vectors (via custom replay harness). I think a custom harness is feasible: I can compile a small C++ harness linking p87_agent43_fam_level_state.cpp + fam_skill_runtime.cpp, and generate C++ code from a39/a57 native vectors. But mapping a39's rich inputs (levels, entries, etc.) to the module state requires understanding a57's harness generation (which maps vectors to `FamRerollCostInput` etc.). We can leverage a57's JSON vector spec: it has fields for base_cost, change_count, free_count, current_epoch, cached_epoch, cached_max, multiplier bits, etc. But p87_agent43 module takes LevelRuntimeState plus cooked data, not arbitrary base/free counts (except free_reroll_base/bonus → free count; base cost comes from cooked level/round, price scale bytes as float). Some synthetic vectors don't map directly (arbitrary base_cost). We can map those that do: cooked levels/rounds scenarios, multiplier ratios, price scale. Might be some work but worthwhile.
-
-Alternatively, a simpler and cleaner independent test: use Unicorn to execute the actual exe functions with arbitrary state (as a39/a57 do), and compare directly with p87_agent43 module results for the 720 a43 vector input cases — i.e., replay a43's vectors against the REAL EXE (not the Python oracle) using Unicorn. That is: for each of the 720 entries in `p87_agent43_level_state_vectors.json`, feed inputs to real exe function bodies under Unicorn and compare native result with the vector's `expected` (which C++ test checks). That directly answers "runtime vectors vs original exe logic/data expectations". Since a39/a57 tools already have native emulation machinery for the same functions, I could adapt/reuse. But maybe easier: a39's vector generation already executes real exe bodies on vectors derived from cooked data; a43's 720 vectors overlap in domains. Let me look at a43 vectors structure first.
-
-Let me also check the p87_agent43 test: how it iterates vectors.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nprint('schema',d['schema'],'source',d['source'])\nv=d['vectors']\nprint(type(v), len(v))\nif isinstance(v,dict):\n    for k,arr in v.items():\n        print('group',k,len(arr))\n        print('  sample', json.dumps(arr[0])[:700])\n\" 2>&1 | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-schema p87_agent43_level_state_vectors/v1 source {'exe_sha256': '9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082', 'exe_bytes': 151393064, 'level_data_path': 'analysis/gameplay/extracted/data/game_levels.json', 'level_data_sha256': 'd832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705', 'levels_data_path': 'data/gameplay/levels.json', 'levels_data_sha256': 'a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c', 'dossier_path': 'analysis/gameplay/fam_runtime_recovered.json', 'dossier_sha256': 'cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8', 'level_count': 5, 'round_count': 111, 'item_count': 51, 'combo_count': 30, 'random_pair_combo_count': 3, 'override_round_count': 89, 'dossier_defaults_used': ['DA_GameLevel_01.LevelIndex', 'DA_GameLevel_01.RerollCostBase', 'DA_GameLevel_01.FamSkillComboBaseChance', 'DA_GameLevel_01.RandomFamSkillPairCostPercent', 'DA_GameLevel_02.RandomFamSkillPairCostPercent', 'DA_GameLevel_03.RandomFamSkillPairCostPercent', 'DA_GameLevel_04.RandomFamSkillPairCostPercent', 'DA_GameLevel_05.FamSkillComboBaseChance', 'DA_GameLevel_05.RandomFamSkillPairCostPercent'], 'native_functions': {'ResolveGameLevelByIndex': '0x144e0aec0', 'GetCurrentGameLevel': '0x144e0a880', 'GetRoundData': '0x144de6b00', 'GetRoundCostBase': '0x144de6ab0', 'GetCurrentFamTableLevel': '0x144e0add0', 'ResolveCurrentFamTableLevel': '0x144e0b900', 'GetActiveDifficultyModifiers': '0x144e0ab30', 'GetCurrentFamAlcoholMax': '0x144df0df0', 'GetRerollCost': '0x144df0c30', 'GetFamRuleChangeCost': '0x144df1400', 'PayFamRuleChangeCost': '0x144df3310', 'GetSingleChangeCost': '0x144df0840', 'GetComboChangeCost': '0x144df0940'}}
-<class 'dict'> 11
-group default_round 1
-  sample {"label": "static_default_row_0x14793b880", "expected_internal_level": 0, "expected_fam_table_level": 0, "expected_fam_alcohol_max": 10, "expected_reroll_cost_base_override": 0, "expected_alcohol_max_mult_1_0": 10, "expected_alcohol_max_mult_1_5": 15}
-group difficulty_selection 15
-  sample {"manager_present": true, "manager_level_count": 5, "game_level_index": 1, "hard_flag": false, "expected_hard": false}
-group level_data 32
-  sample {"manager_present": true, "manager_level_count": 5, "one_based_index": -2147483648, "expected_level_index": 0}
-group round_selection 54
-  sample {"level_index": 1, "requested_round": -2147483648, "expected_internal_level": 0, "expected_fam_table_level": 0, "expected_fam_alcohol_max": 18, "expected_reroll_cost_base_override": 0, "expected_cost_base": 10}
-group single_lookup 147
-  sample {"level_index": 0, "item_id": 0, "expected": -1}
-group combo_lookup 99
-  sample {"level_index": 0, "item_id": 0, "partner_id": 0, "expected": -1}
-group alcohol_max 123
-  sample {"label": "L1_R1_natural", "game_level_index": 1, "round_index": 0, "manager_present": true, "manager_level_count": 5, "hard_flag": false, "expected": 6}
-group table_level 194
-  sample {"label": "L1_R1_default", "game_level_index": 1, "round_index": 0, "manager_present": true, "manager_level_count": 5, "end_round_one_based": 3, "end_round_flag": false, "table_level_threshold": 0, "expected_fam_table_level": 1, "expected_resolved_fam_table_level": 1}
-group reroll_sequences 22
-  sample {"name": "d1_native_cached_max_unchanged", "state": {"game_level_index": 1, "round_index": 0, "end_round_one_based": 3, "end_round_flag": false, "table_level_threshold": 0, "hard_flag": false, "epoch": 7, "price_scale": 1.0, "reroll_epoch_cache": -1, "reroll_cached_max": 0, "free_reroll_base": 0, "free_reroll_bonus": 0, "manager_present": true, "manager_level_count": 5}, "calls": [0, 1, 1, 2, 3], "expected": [{"cost": 0, "base_cost": 10, "count": 0, "delta": 0, "free_count": 0, "effective_count": 0, "epoch_cache_after": 7, "cached_max_after": 0, "reroll_multiplier": 1.0}, {"cost": 10, "base_cost": 10, "count": 1, "delta": 1, "free_count": 0, "effective_count": 1, "epoch_cache_after": 7, "cac
-group rule_change_sequences 27
-  sample {"na
-... [truncated 1432 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tests\\gameplay\\p87_agent43_fam_level_state_test.cpp -Pattern '^static void|^void test|^int main|group|expect_eq|ns::' | Select-Object -First 80"}
-~~~~
-
-Output:
-
-~~~~
-
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:66:void expect_eq(const A& actual, const B& expected, const 
-std::string& what) {
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:180:ns::LevelRuntimeState parse_state(const JsonValue& object) {
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:184:  ns::LevelRuntimeState s;
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:220:std::string ctx_of(const std::string& group, const 
-std::string& name,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:223:  os << group << "[" << index << "]";
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:230:void check_reroll_result(const ns::RerollCostResult& actual,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:232:  expect_eq(actual.cost, jint(member(expected, "cost")), ctx + 
-".cost");
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:233:  expect_eq(actual.base_cost, jint(member(expected, 
-"base_cost")),
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:235:  expect_eq(actual.count, jint(member(expected, "count")), ctx 
-+ ".count");
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:236:  expect_eq(actual.delta, jint(member(expected, "delta")), ctx 
-+ ".delta");
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:237:  expect_eq(actual.free_count, jint(member(expected, 
-"free_count")),
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:239:  expect_eq(actual.effective_count, jint(member(expected, 
-"effective_count")),
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:241:  expect_eq(actual.epoch_cache_after,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:244:  expect_eq(actual.cached_max_after,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:252:void check_rule_fields(const ns::RuleChangeCostResult& actual,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:255:  expect_eq(actual.cost, jint(member(expected, "cost")), ctx + 
-".cost");
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:256:  expect_eq(actual.used_combo_branch,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:259:  expect_eq(actual.used_combo_lookup,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:262:  expect_eq(actual.used_single_lookup,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:265:  expect_eq(actual.used_base_escalation,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:268:  expect_eq(actual.lookup_cost, jint(member(expected, 
-"lookup_cost")),
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:270:  expect_eq(actual.base_cost, jint(member(expected, 
-"base_cost")),
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:272:  expect_eq(actual.escalation_count,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:276:    expect_eq(actual.change_count_after,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:280:  expect_eq(actual.change_epoch_after,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:283:  expect_eq(actual.level_index_used,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:295:void check_state_mutations_equal(const ns::LevelRuntimeState& 
-a,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:296:                                 const ns::LevelRuntimeState& 
-b,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:298:  expect_eq(a.reroll_epoch_cache, b.reroll_epoch_cache,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:300:  expect_eq(a.reroll_cached_max, b.reroll_cached_max,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:302:  expect_eq(a.change_epoch_cache, b.change_epoch_cache,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:304:  expect_eq(a.change_count, b.change_count, ctx + 
-".change_count");
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:307:void check_difficulty_modifiers(const ns::DifficultyModifiers& 
-actual,
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:333:  expect_eq(actual.ignore_alcohol_condition_ids.size(),
-tests\gameplay\p87_agent43_fam_level_state_test.cpp:340:    expect_eq(actual.ignore_alcohol_condition_ids[
-... [truncated 5472 chars]
-~~~~
-
-
-## 60. ASSISTANT (seq 682, 2027-01-01T02:23:03Z)
-
-### Reasoning
-
-The a43 test checks 720 vectors in 11 groups. But how were expected values derived? From the vector generator which is a Python model (re-implements native semantics). They were likely verified by a43 against disassembly but not executed on real exe. The a43 test itself cross-checks some against fam:: helper (e.g., line 604). This means the C++ test is self-consistent with the Python model, but the strongest link to original exe is via a39/a57 native execution vectors (875/1208 real exe outputs). To do P04-A thoroughly, replay a39/a57 native vectors through candidate C++ runtime functions.
-
-Let's examine the domain mapping:
-
-a39 vector groups:
-- cost_scaler: inputs amount (double), price_bits, diff_bits -> native result. Candidate C++: `fam::fam_cost_scaler(value, multiplier_b, ...)` hmm signature: `fam_cost_scaler(std::int64_t value, double multiplier_b, ...)`? Let me check signature in header lines 200-240. It takes int64 value, double? Actually a39 uses amount double e.g. "10.0". Native CostScaler takes double value. The C++ fam_cost_scaler signature takes std::int64_t value, double price_scale? Let me read.
-- free_reroll_accessor: add_2b4, sub_24c -> p87_agent43::free_reroll_count(state) with state.free_reroll_base/bonus.
-- get_current_fam_alcohol_max: inputs fam_max, level, mult bits, round -> p87_agent43::current_fam_alcohol_max(LevelRuntimeState{game_level_index, round_index, ...}) with cooked level data. But a39's inputs vary `fam_max` possibly synthetic? Let's inspect distributions.
-- get_current_fam_table_level: cases names -> p87_agent43::get_fam_table_level(state)
-- get_fam_rule_change_cost: rich inputs incl entries_count, target, partner, selected flags, changes, levels, etc. -> p87_agent43::get_fam_rule_change_cost(state) but module uses fixed cooked cost tables (5 levels) rather than arbitrary entries_count; many vectors use cooked levels? Need inspect.
-- get_reroll_base_cost: level, round -> p87_agent43::get_round_cost_base (clamped base)
-- get_round_cost_base: level, round (cooked and synthetic?) -> get_round_cost_base
-- get_round_data: level, round -> get_round_data
-
-a57 vectors:
-- 1208 top-level vectors across groups cost_scaler, alcohol_max, reroll_cost, reroll_cost_sequences, rule_change_cost. Similar.
-
-Replaying all through p87_agent43 module requires mapping vector inputs to module state + cooked data. Many synthetic vectors (entries_count, custom base/change costs, arbitrary level structures) may not be representable with the fixed cooked tables in p87_agent43 module. But we can replay the subset that maps to module API; or alternatively compile a harness against p87_agent43's lower-level functions (fam:: helper functions and module internals). Hmm.
-
-Wait: the p87_agent43 module wraps the fixed cooked levels (kCookedGameLevelCount=5) and uses `fam::fam_current_alcohol_max`, `fam::fam_cost_scaler`, `fam::fam_reroll_cost`? Let me read the .cpp fully to see exactly. It's ~550 lines. Let me read it.
 
 ### Tool: read (completed)
 
@@ -4644,797 +2673,133 @@ Read file C:\dgps4-a40\work\par04-a40\cand\src\gameplay\p87_agent43_fam_level_st
 ~~~~
 
 
-## 61. ASSISTANT (seq 692, 2027-01-01T02:23:08Z)
-
-### Reasoning
-
-This module is clean and implements native semantics. Now, comparing `get_fam_rule_change_cost` with a57 native vectors: the module uses cooked level tables only (no arbitrary entries), while a57 vectors include synthetic entries. But we can replay the subset that uses cooked levels and native conditions (e.g., `cooked/L0x/R0y` vectors). Similarly reroll vectors: module takes state with epoch, cached, free counts, price_scale, difficulty hard? Wait reroll multiplier: module uses select_active_difficulty(state).modifiers->drink_reroll_cost_multiplier = 1.0f always (hard modifiers only set fam_alcohol_max_multiplier=1.5, plus combos etc.). In native, RerollCostMultiplier at difficulty +0x34 can be custom for synthetic vectors (manager_reroll_bits/default_reroll_bits). The module's DifficultyModifiers always has 1.0f for drink_reroll/change multipliers, so synthetic vectors with non-1.0 multipliers can't be represented. But cooked vectors (real HardModifiers serialized: 1.0) map. Similarly a39's get_reroll_cost has 44 vectors with various fields; see if we can map.
-
-Maybe cleaner approach: verify the module against real EXE using its OWN 720 a43 vectors by executing corresponding exe functions under Unicorn? That is a lot of emulation work for all 11 groups. Hmm, but a39/a57 already covered the core functions with 875/1208 real-exe vectors. We can map a43 vector groups that match directly:
-
-- default_round (1): a39 covers get_round_data empty list? Let me check a39's vector inputs for get_round_data; probably includes missing/empty levels. a39 only has 5 cooked levels; empty level handled by a57 cooked? Maybe.
-- difficulty_selection (15): not directly in a39/a57? a39 group only 9 groups, no get_active_difficulty. a57 maybe not. Could be a fidelity gap: select_active_difficulty not directly replayed on real exe. Check a39/a57 vector inputs group names. a39 groups: cost_scaler, free_reroll_accessor, get_current_fam_alcohol_max, get_current_fam_table_level, get_fam_rule_change_cost, get_reroll_base_cost, get_reroll_cost, get_round_cost_base, get_round_data. a57: likely cost_scaler, alcohol_max, reroll_cost, reroll_cost_sequences, rule_change_cost. So `get_active_difficulty_modifiers` and `ResolveCurrentFamTableLevel 0x144e0b900`, `get_level_data 0x144e0aec0`, `get_single_change_cost`/`get_combo_change_cost` are not directly executed in a39/a57? Let me check a57 group names and whether FUNC_PINS includes them.
-
-Let me inspect a57 doc structure/group names and FUNC_PINS. And a39's `function_pins` and vector input domains. Also check a11's static probe functions list.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json'))\nprint('keys',list(d.keys()))\nprint('counts',json.dumps(d.get('counts'),indent=1)[:1200])\nprint('function pins:')\nfp=d.get('function_pins') or d.get('functions') or {}\nprint(json.dumps(fp,indent=1)[:2500] if isinstance(fp,(dict,list)) else fp)\n\" 2>&1 | Select-Object -First 100"}
-~~~~
-
-Output:
-
-~~~~
-keys ['agent', 'cooked_levels', 'counts', 'known_native_vs_cpp_divergences', 'reproduce', 'role', 'schema', 'source_of_truth', 'stub_contracts', 'task', 'vectors']
-counts {
- "by_group": {
-  "alcohol_max": 281,
-  "cost_scaler": 34,
-  "reroll_base_cost": 132,
-  "reroll_cost": 263,
-  "reroll_cost_sequences": 4,
-  "round_cost_base": 133,
-  "round_data": 125,
-  "rule_change_cost": 236
- },
- "cooked_levels": 5,
- "cooked_rounds": 111,
- "cooked_vector_counts": {
-  "alcohol_max": 222,
-  "reroll_base_cost": 111,
-  "reroll_cost": 121,
-  "round_cost_base": 111,
-  "round_data": 111,
-  "rule_change_cost": 143
- },
- "reroll_sequence_count": 4,
- "reroll_sequence_step_count": 18,
- "total_top_level_vectors": 1208,
- "total_vector_checks_including_sequence_steps": 1226
-}
-function pins:
-{}
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json'))\nprint('function_pins', json.dumps(d['function_pins'],indent=0)[:2500])\nprint('levels', json.dumps(d['levels'],indent=0)[:800])\n\""}
-~~~~
-
-Output:
-
-~~~~
-function_pins {
-"ComboRuleCostLookup": {
-"sha256": "8b5c0912a1c63c9ed5e197f22e6b4151ed67d2fc560cf0e961cc9456dcd7324b",
-"size": 412,
-"va": "0x144df0940"
-},
-"CostScaler": {
-"sha256": "bed11e5281e0d05db06994ae29d670d5f64c950e9599363577071b8718126636",
-"size": 177,
-"va": "0x144decd20"
-},
-"FreeRerollAccessor": {
-"sha256": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
-"size": 13,
-"va": "0x144e2da80"
-},
-"GetActiveDifficultyModifiers": {
-"sha256": "909afb2999b34de370c949181048aaf6771b894fbed5a01efdacda78465fddd5",
-"size": 116,
-"va": "0x144e0ab30"
-},
-"GetCurrentFamAlcoholMax": {
-"sha256": "0fc794b9f083c1e243d1eb7d238ab2680596d9bda508e674151bf5c4f6808360",
-"size": 219,
-"va": "0x144df0df0"
-},
-"GetCurrentFamTableLevel": {
-"sha256": "211df909bf558e4697bf6b793141be36d67495be720aa75f4c23e7af91a93fc8",
-"size": 230,
-"va": "0x144e0add0"
-},
-"GetCurrentGameLevel": {
-"sha256": "a4a4f023dba0bbb7d3bc24dcb4ecf809742a02e56d3dcc668df67d5413d53836",
-"size": 11,
-"va": "0x144e0a880"
-},
-"GetFamRuleChangeCost": {
-"sha256": "9b5d62f6cbfb989bf353c58940127cee772263691ef3718466ef6a6599339687",
-"size": 578,
-"va": "0x144df1400"
-},
-"GetRerollBaseCost": {
-"sha256": "4665f70f7d46cf8574f2d65378e3085266149bdbabb3963235887bad2b21cf78",
-"size": 115,
-"va": "0x144df0f90"
-},
-"GetRerollCost": {
-"sha256": "fa6dda156d306c360b5c5b04379c98ce466903913d411e071be4947a041ec940",
-"size": 244,
-"va": "0x144df0c30"
-},
-"GetRoundCostBase": {
-"sha256": "3c45e71f058e660b12fbab1c0223b5f4b0688d13d3c1db2cf93a1ae2a701f857",
-"size": 67,
-"va": "0x144de6ab0"
-},
-"GetRoundData": {
-"sha256": "6bef5a41fd3a4cbd8c887c45a7df6913202e0755a0639d245ee9243b82795215",
-"size": 55,
-"va": "0x144de6b00"
-},
-"ResolveGameLevelByIndex": {
-"sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
-"size": 187,
-"va": "0x144e0aec0"
-},
-"ShippingDemoFlag": {
-"sha256": "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2",
-"size": 4,
-"va": "0x144480680"
-},
-"SingleRuleCostLookup": {
-"sha256": "be298a015e75420c64fd62d6605099c37890f3ea46598028fe053d3896907987",
-"size": 251,
-"va": "0x144df0840"
-}
-}
-levels [
-{
-"base_source": "dossier",
-"level_index": 1,
-"name": "DA_GameLevel_01",
-"reroll_cost_base": 10,
-"round_count": 3,
-"rows_sha256": "5228c71feafd30daa9b901a75774dcd966b14d1abc1308489635fa31c87b71f6"
-},
-{
-"base_source": "raw",
-"level_index": 2,
-"name": "DA_GameLevel_02",
-"reroll_cost_base": 20,
-"round_count": 3,
-"rows_sha256": "d853fb85b1ca062c1a159df82feac247456a4175467157c4e41d7b5e03bfb353"
-},
-{
-"base_source": "raw",
-"level_index": 3,
-"name": "DA_GameLevel_03",
-"reroll_cost_base": 30,
-"round_count": 3,
-"rows_sha256": "87153e4a0ebc5eec47c733c727e9976dbec8c1c969d271cbbea298af60673f96"
-},
-{
-"base_source": "raw",
-"level_index": 4,
-"name": "DA_GameLevel_04",
-"reroll_cost_base": 40,
-"round_count": 3,
-"rows_sha256": "5479a3f0cabfa0e33ebfd9bb38ad0bb248947f435bc613b6579555614912f1f7"
-},
-{
-"base_so
-
-~~~~
-
-
-## 62. ASSISTANT (seq 706, 2027-01-01T02:23:21Z)
-
-### Reasoning
-
-a39 executes 15 functions including GetActiveDifficultyModifiers, ResolveGameLevelByIndex, GetCurrentGameLevel, ShippingDemoFlag, SingleRuleCostLookup, ComboRuleCostLookup — though not all in vector groups except in setup paths. It does cover GetActiveDifficultyModifiers via its use in alcohol/reroll/change vectors.
-
-Now, maybe a simpler yet rigorous independent replay: adapt a57's generated C++ harness (which uses `fam::` legacy API) to also call the `p87_agent43` module for functions where mapping is exact, OR more directly: compile a small C++ probe that includes `p87_agent43_fam_level_state.h` and replays a subset of vectors we can map, and get exact results. Let me check a57's vector JSON structure to see fields and which ones are cooked vs synthetic. Let me print a few vectors from each group.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json'))\nv=d['vectors']\nprint(type(v), list(v.keys()))\nfor g,arr in v.items():\n    print('==',g,len(arr))\n    for e in arr[:3]:\n        print('  ', json.dumps(e)[:700])\n\" 2>&1 | Select-Object -First 120"}
-~~~~
-
-Output:
-
-~~~~
-<class 'dict'> ['alcohol_max', 'cost_scaler', 'reroll_base_cost', 'reroll_cost', 'reroll_cost_sequences', 'round_cost_base', 'round_data', 'rule_change_cost']
-== alcohol_max 281
-   {"current_level_present": true, "expected": 6, "expected_hex": "0x00000006", "id": "alcohol_max/cooked/L01/R00/mult1.0", "inputs": {"difficulty_multiplier_f32_bits": "0x3f800000", "difficulty_multiplier_value": 1.0, "round_fam_alcohol_max": 6}, "kind": "cooked_round", "level_index": 1, "mult_bits": "0x3f800000", "mult_value": 1.0, "observations": {"alcohol_round_row": {"alcohol_max": 6, "fam_table_level": 0, "internal_level": 0, "reroll_cost_base_override": 0, "row": "0x0000000000304000"}, "current_level_getter_calls": [{"arg": "0x0000000000300100", "ret": "0x0000000000302000"}], "difficulty_getter_calls": 1, "round_data_calls": [{"level": "0x0000000000302000", "round_arg": 1}], "subsystem_g
-   {"current_level_present": true, "expected": 9, "expected_hex": "0x00000009", "id": "alcohol_max/cooked/L01/R00/mult1.5", "inputs": {"difficulty_multiplier_f32_bits": "0x3fc00000", "difficulty_multiplier_value": 1.5, "round_fam_alcohol_max": 6}, "kind": "cooked_round", "level_index": 1, "mult_bits": "0x3fc00000", "mult_value": 1.5, "observations": {"alcohol_round_row": {"alcohol_max": 6, "fam_table_level": 0, "internal_level": 0, "reroll_cost_base_override": 0, "row": "0x0000000000304000"}, "current_level_getter_calls": [{"arg": "0x0000000000300100", "ret": "0x0000000000302000"}], "difficulty_getter_calls": 1, "round_data_calls": [{"level": "0x0000000000302000", "round_arg": 1}], "subsystem_g
-   {"current_level_present": true, "expected": 12, "expected_hex": "0x0000000c", "id": "alcohol_max/cooked/L01/R01/mult1.0", "inputs": {"difficulty_multiplier_f32_bits": "0x3f800000", "difficulty_multiplier_value": 1.0, "round_fam_alcohol_max": 12}, "kind": "cooked_round", "level_index": 1, "mult_bits": "0x3f800000", "mult_value": 1.0, "observations": {"alcohol_round_row": {"alcohol_max": 12, "fam_table_level": 0, "internal_level": 0, "reroll_cost_base_override": 0, "row": "0x0000000000304010"}, "current_level_getter_calls": [{"arg": "0x0000000000300100", "ret": "0x0000000000302000"}], "difficulty_getter_calls": 1, "round_data_calls": [{"level": "0x0000000000302000", "round_arg": 2}], "subsyste
-== cost_scaler 34
-   {"expected": 0, "expected_hex": "0x00000000", "id": "cost_scaler/zero", "inputs": {"b_f32_bits": "0x3f800000", "b_value": 1.0, "c_f32_bits": "0x3f800000", "c_value": 1.0, "value": 0, "value_hex": "0x0000000000000000"}, "observations": {"cost_scaler_calls": [{"b_f32_bits": "0x3f800000", "c_f32_bits": "0x3f800000", "value_int": 0, "xmm0_f64_bits": "0x0000000000000000"}]}}
-   {"expected": 1, "expected_hex": "0x00000001", "id": "cost_scaler/one", "inputs": {"b_f32_bits": "0x3f800000", "b_value": 1.0, "c_f32_bits": "0x3f800000", "c_value": 1.0, "value": 1, "value_hex": "0x0000000000000001"}, "observations": {"cost_scaler_calls": [{"b_f32_bits": "0x3f800000", "c_f32_bits": "0x3f800000", "value_int": 1, "xmm0_f64_bits": "0x3ff0000000000000"}]}}
-   {"expected": 5, "expected_hex": "0x00000005", "id": "cost_scaler/five", "inputs": {"b_f32_bits": "0x3f800000", "b_value": 1.0, "c_f32_bits": "0x3f800000", "c_value": 1.0, "value": 5, "value_hex": "0x0000000000000005"}, "observations": {"cost_scaler_calls": [{"b_f32_bits": "0x3f800000", "c_f32_bits": "0x3f800000", "value_int": 5, "xmm0_f64_bits": "0x4014000000000000"}]}}
-== reroll_base_cost 132
-   {"expected": 10, "expected_hex": "0x0000000a", "id": "reroll_base_cost/cooked/L01/R00", "level_index": 1, "observations": {"current_level_getter_calls": [{"arg": "0x0000000000300100", "ret": "0x0000000000302000"}], "round_cost_base_calls": [{"level": "0x0000000000302000", "round_arg": 1}], "round_cost_base_returns": [{"raw_value": 10, "return_va": "0x144df0fe7"}], "subsystem_getter_calls": 2}, "round_arg": 1, "round_index": 0, "source": "cooked", "subsystem_present": true}
-   {"expected": 10, "expected_hex": "0x0000000a",
-... [truncated 9586 chars]
-~~~~
-
-
-## 63. ASSISTANT (seq 716, 2027-01-01T02:23:30Z)
-
-### Reasoning
-
-a57 vectors are closer to legacy API inputs (base_cost, change_count, free_count, etc.), while module p87_agent43 gets those via state and cooked levels. Mapping most vectors to p87_agent43 is possible for cooked ones (level_index, round_index, price_scale, mult 1.0/1.5 hard maybe?) but tricky.
-
-Alternative approach to directly compare module C++ vs real exe: build a small C++ program that dumps the module outputs for a set of inputs and an equivalent Unicorn driver that runs the real exe functions on the same inputs. Reuse a57's NativeFamEmu class. Actually a57's tool already builds a full scenario emulator supporting cooked + synthetic levels; it can probably run arbitrary vectors if we construct doc entries with right fields. What if I feed a57's harness generator with module-based C++? i.e., modify the generated harness calls to use p87_agent43 module instead of legacy? The vector inputs are generic (base cost etc.) but module doesn't accept base_cost directly. Hmm.
-
-Alternative: Rather than adapting vector-by-vector, do an "oracle replay" of the module's own 720 a43 vectors on the real exe using Unicorn. The a43 vector groups have module-shaped inputs (the exact same struct state). For each group, map to real exe functions:
-- default_round: GetRoundData with an empty-rounds level -> static default. a39/a57 may cover empty levels? a57 round_data vectors count 125 vs cooked 111: 14 synthetic maybe empty/out-of-range; check.
-- difficulty_selection (15): GetActiveDifficultyModifiers (0x144e0ab30) returns pointer to HardModifiers or default. Real exe check: emulate with fake manager pointer null/non-null and level_count/index/hard flag, verify returned pointer equals expected hard/default. a39's NativeFamEmu already has hook for GetActiveDifficultyModifiers. Could add.
-- level_data (32): ResolveGameLevelByIndex + GetCurrentGameLevel.
-- round_selection (54): GetRoundData/GetRoundCostBase out-of-range/edge.
-- single_lookup/combo_lookup (147+99): GetSingleChangeCost/GetComboChangeCost — a57 maybe not vectors for these; a39 hooks them.
-- alcohol_max (123): GetCurrentFamAlcoholMax (a39 has 279 vectors incl cooked + synthetic).
-- table_level (194): GetCurrentFamTableLevel + ResolveCurrentFamTableLevel — a39 only 11 get_current_fam_table_level vectors; ResolveCurrentFamTableLevel not in a39's vector groups at all! a43's D2 (reads InternalLevel not FamTableLevel) was derived from disassembly, maybe not executed on exe. Hmm.
-- reroll_sequences (22): GetRerollCost sequences — a57 has 4 sequences/18 steps, a39 44 reroll cost vectors. a43 has 22 sequences.
-- rule_change_sequences (27): GetFamRuleChangeCost — a57 has 236 vectors, a39 47.
-- hud_snapshots (6): composite.
-
-Writing a Unicorn driver for a43's 720 vectors would essentially mean replicating a57's NativeFamEmu with all function hooks + cooking fake assets. That's big but maybe a57's tool can be leveraged: it's 213KB Python with a reusable `NativeFamEmu` class. Let me inspect a57's class interface and whether it can run arbitrary module-shaped vectors or whether there are hooks for ResolveCurrentFamTableLevel etc.
-
-Actually wait — maybe the best independent verification does not need to re-run Unicorn on all 720; my row P04-A says "run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows." The existing p87 runtime vectors include the native-exe vectors themselves (a39/a57), and they pass byte-identically on candidate (a39) / after pin refresh (a57). The C++ tests run the 720 vectors. An "exact mismatch list" would be:
-- candidate-level stale-pin failures of p87 tools (3 tools + a1 wiring pins) — exact rows.
-- legacy fam_skill_runtime.cpp divergences (30 vectors) — exact categories/samples, and verify runtime session uses p87_agent43 module instead, except possibly p16_agent37 uses fam_cost_scaler (cost scaler matches native 34/34) so fine.
-- Check whether p87_agent43 module itself reproduces native vectors where overlapping — I can do a focused replay for the core cost functions in the actual module using a customized harness.
-
-Let me see how a41's native harness works: `p87_agent41_verify.py` builds a harness with g++ from runtime sources and runs 11,744 vectors. What does it verify? Let me read its header.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\gameplay\\p87_agent41_verify.py | Select-Object -First 110"}
-~~~~
-
-Output:
-
-~~~~
-#!/usr/bin/env python3
-"""p87 agent-41: independent level-data and Fam runtime adapter verifier.
-
-This helper tool is read-only with respect to the repository. It independently
-re-derives the expected cooked DA_GameLevel_01..05 data (raw serialized values
-plus p08 dossier defaults) and checks it against:
-
-  1. src/gameplay/p16_agent12_fam_levels_data.inc (generated session decks),
-  2. src/gameplay/fam_skill_runtime_data.inc (recovered catalog game levels +
-     all 111 rounds),
-  3. data/gameplay/levels.json (compiled level export),
-  4. analysis/gameplay/fam_runtime_recovered.json data_evidence.game_levels.
-
-When a build directory is supplied (or --harness-dir with prebuilt objects),
-it compiles a small standalone C++17 harness in a temporary directory against
-the repository headers and the existing static library objects (never editing
-repo files), then compares the C++ adapters against the Python recovered
-reference model tools/gameplay/fam_runtime_model.py:
-
-  * fam::fam_current_alcohol_max over all 111 rounds x {1.0, 1.5} + edges,
-  * p16_agent12 cooked decks + build_fam_session_deck joins (5 levels x hard),
-  * p16_agent12 select_fam_session_skill over 340 deterministic vectors,
-  * p16_agent12 activation/coin multiplier vectors,
-  * p16_agent37 gauge/spend/Femme/max-down vectors,
-  * fam::fam_rule_change_cost / fam::fam_reroll_cost vectors (111 rounds
-    alcohol max included above; cost vectors exercise cache/epoch/free/price),
-    including an independent D1 assertion that the native 0x144df0c30
-    same-epoch count>=cached_max path leaves cached_max unchanged.
-
-Exit code 0 on PASS, 1 on any mismatch, 2 on usage/setup error. Stdlib only.
-"""
-from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import math
-import re
-import shutil
-import struct
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
-
-TOOL_DIR = Path(__file__).resolve().parent
-REPO_ROOT = TOOL_DIR.parents[1]
-if str(TOOL_DIR) not in sys.path:
-    sys.path.insert(0, str(TOOL_DIR))
-import fam_runtime_model as model  # noqa: E402
-
-RAW_REL = "analysis/gameplay/extracted/data/game_levels.json"
-DOSSIER_REL = "analysis/gameplay/fam_runtime_recovered.json"
-LEVELS_REL = "data/gameplay/levels.json"
-DECK_INC_REL = "src/gameplay/p16_agent12_fam_levels_data.inc"
-CATALOG_INC_REL = "src/gameplay/fam_skill_runtime_data.inc"
-
-# Pins recorded by a11's p87 conformance slice and the existing generator.
-PINNED_RAW_SHA = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
-PINNED_DOSSIER_SHA = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
-
-WEIGHT_SCALING = {
-    "EBCS_FamSkillWeightScaling::None": 0,
-    "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble": 2,
-}
-CUTIN_CATEGORY = {
-    None: 0,
-    "EBCS_FamTrickCategory::Bottle": 1,
-    "EBCS_FamTrickCategory::Rule": 2,
-    "EBCS_FamTrickCategory::Card": 3,
-}
-FULL_DRINKS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]
-BASE_DRINKS = [10, 20, 30, 40]
-# First/last cooked round FamAlcoholMax per level 1..5 (verified against raw).
-FIRST_MAX = [6, 36, 66, 108, 6]
-LAST_MAX = [18, 48, 78, 168, 258]
-RAND_PAIRS = [(0, 0), (16384, 8192), (32767, 16384), (12345, 30000)]
-
-
-def sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def f32_bits(value: float) -> int:
-    return struct.unpack("<I", struct.pack("<f", float(value)))[0]
-
-
-def f32_from_bits(bits: int) -> float:
-    return struct.unpack("<f", struct.pack("<I", bits & 0xFFFFFFFF))[0]
-
-
-def llround_positive(value: float) -> int:
-    if not math.isfinite(value):
-        return 0
-    # C++ std::llround: round half away from zero.
-    return int(math.floor(value + 0.5)) if value >= 0 else -int(math.floor(-value + 0.5))
-
-
-def trunc_div(a: int, b: int) -> int:
-    q = abs(a) // abs(b)
-    return q if (a >= 0) == (b >= 0) else -q
-
-
-def asset_id(asset) -> int:
-    if isinstance(asset,
-... [truncated 186 chars]
-~~~~
-
-
-## 64. ASSISTANT (seq 726, 2027-01-01T02:23:43Z)
-
-### Reasoning
-
-a41 harness tests legacy/adapter functions against Python model, not p87_agent43 module directly (maybe not). Its "native" is g++ compile; the D1 no-store oracle is in the harness probably comparing fam_reroll_cost or p87_agent43? Let me check if it includes p87_agent43. Search.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n \"p87_agent43\" -- tools tests | Select-Object -First 30; git grep -n \"p87_agent43\" -- src/gameplay/CMakeLists.txt tests/gameplay/CMakeLists.txt CMakeLists.txt | Select-Object -First 20"}
-~~~~
-
-Output:
-
-~~~~
-tests/gameplay/CMakeLists.txt:194:# (720 vectors from analysis/gameplay/p87_agent43_level_state_vectors.json).
-tests/gameplay/CMakeLists.txt:196:  add_executable(dg_p87_agent43_level_state_tests
-tests/gameplay/CMakeLists.txt:197:    p87_agent43_fam_level_state_test.cpp)
-tests/gameplay/CMakeLists.txt:198:  target_include_directories(dg_p87_agent43_level_state_tests PRIVATE
-tests/gameplay/CMakeLists.txt:201:  target_compile_features(dg_p87_agent43_level_state_tests PRIVATE cxx_std_17)
-tests/gameplay/CMakeLists.txt:202:  target_link_libraries(dg_p87_agent43_level_state_tests PRIVATE
-tests/gameplay/CMakeLists.txt:417:  if(TARGET dg_p87_agent43_level_state_tests)
-tests/gameplay/CMakeLists.txt:418:    add_test(NAME gameplay.p87_agent43_level_state_tests
-tests/gameplay/CMakeLists.txt:419:      COMMAND dg_p87_agent43_level_state_tests
-tests/gameplay/CMakeLists.txt:420:        "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p87_agent43_level_state_vectors.json")
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:2:// runtime-state module (src/gameplay/p87_agent43_fam_level_state.{h,cpp}).
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:4:// It loads analysis/gameplay/p87_agent43_level_state_vectors.json (generated
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:6:// tools/gameplay/p87_agent43_level_state_vectors.py) and checks:
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:20://     tests/gameplay/p87_agent43_fam_level_state_test.cpp \
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:21://     src/gameplay/p87_agent43_fam_level_state.cpp \
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:23://     src/text/utf8.cpp -o build/p87_agent43_test.exe
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:24://   build/p87_agent43_test.exe
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:38:#include "gameplay/p87_agent43_fam_level_state.h"
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:44:namespace ns = dg::gameplay::fam::p87_agent43;
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:101:  throw std::runtime_error("p87_agent43 vectors: " + message);
-tests/gameplay/p87_agent43_fam_level_state_test.cpp:617:                 : "analysis/gameplay/p87_agent43_level_state_vectors.json";
-tools/gameplay/p87_agent1_state_contract_verify.py:139:    "src/gameplay/p87_agent43_fam_level_state.cpp":
-tools/gameplay/p87_agent1_state_contract_verify.py:141:    "src/gameplay/p87_agent43_fam_level_state.h":
-tools/gameplay/p87_agent1_state_contract_verify.py:2475:        '#include "gameplay/p87_agent43_fam_level_state.h"' in session))
-tools/gameplay/p87_agent1_state_contract_verify.py:2511:        "p87_agent43_fam_level_state.cpp" in src_cmake))
-tools/gameplay/p87_agent1_state_contract_verify.py:2514:        "add_executable(dg_p87_agent43_level_state_tests" in tests_cmake and
-tools/gameplay/p87_agent1_state_contract_verify.py:2515:        "add_test(NAME gameplay.p87_agent43_level_state_tests" in tests_cmake))
-tools/gameplay/p87_agent43_level_state_vectors.py:60:  python tools/gameplay/p87_agent43_level_state_vectors.py           # check
-tools/gameplay/p87_agent43_level_state_vectors.py:61:  python tools/gameplay/p87_agent43_level_state_vectors.py --write   # rewrite
-tools/gameplay/p87_agent43_level_state_vectors.py:78:OUT_REL = "analysis/gameplay/p87_agent43_level_state_vectors.json"
-src/gameplay/CMakeLists.txt:129:    p87_agent43_fam_level_state.cpp
-tests/gameplay/CMakeLists.txt:194:# (720 vectors from analysis/gameplay/p87_agent43_level_state_vectors.json).
-tests/gameplay/CMakeLists.txt:196:  add_executable(dg_p87_agent43_level_state_tests
-tests/gameplay/CMakeLists.txt:197:    p87_agent43_fam_level_state_test.cpp)
-tests/gameplay/CMakeLists.txt:198:  target_include_directories(dg_p87_agent43_level_state_tests PRIVATE
-tests/gameplay/CMakeLists.txt:201:  target_compile_features(dg_p87_agent43_level_state_tests PRIVATE cxx_std_17)
-tests/gameplay/CMakeLists.txt:202:  target_link_libraries(dg_p87_ag
-... [truncated 423 chars]
-~~~~
-
-
-## 65. ASSISTANT (seq 736, 2027-01-01T02:23:53Z)
-
-### Reasoning
-
-Let me check the build result notification hasn't come yet. I'll inspect how a43 expected values were generated: 720 vectors from Python model `p87_agent43_level_state_vectors.py` — python model was derived from disassembly, validated by p87 conformance/a57? Not directly the p87_agent43 module. It may be possible to compare module vs native EXE with a bespoke Unicorn replay for select groups using a57's emulator. Let me inspect a57's NativeFamEmu to judge reuse. Search class definitions and key methods.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern '^class |^def |^    def ' | Select-Object -First 130"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\rev\p87_agent57_level_cost_native.py:324:def sha256_hex(data: bytes) -> str:
-tools\rev\p87_agent57_level_cost_native.py:328:def i32(value: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:332:def u32(value: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:336:def i64(value: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:340:def u64(value: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:344:def f32_from_bits(bits: int) -> float:
-tools\rev\p87_agent57_level_cost_native.py:348:def bits_from_f32(value: float) -> int:
-tools\rev\p87_agent57_level_cost_native.py:352:def f64_from_bits(bits: int) -> float:
-tools\rev\p87_agent57_level_cost_native.py:356:def hex32(value: int) -> str:
-tools\rev\p87_agent57_level_cost_native.py:360:def hex64(value: int) -> str:
-tools\rev\p87_agent57_level_cost_native.py:364:def json_float_from_f32_bits(bits: int):
-tools\rev\p87_agent57_level_cost_native.py:373:def bits_label(bits: int, width: int = 32) -> str:
-tools\rev\p87_agent57_level_cost_native.py:384:class ExeImage:
-tools\rev\p87_agent57_level_cost_native.py:387:    def __init__(self, path: Path):
-tools\rev\p87_agent57_level_cost_native.py:396:    def file_sha256(self) -> str:
-tools\rev\p87_agent57_level_cost_native.py:408:    def page_bytes(self, page_va: int) -> bytes:
-tools\rev\p87_agent57_level_cost_native.py:423:    def read(self, va: int, size: int) -> bytes:
-tools\rev\p87_agent57_level_cost_native.py:438:    def import_name(self, iat_va: int) -> str | None:
-tools\rev\p87_agent57_level_cost_native.py:452:class NativeFamEmu:
-tools\rev\p87_agent57_level_cost_native.py:455:    def __init__(self, image: ExeImage):
-tools\rev\p87_agent57_level_cost_native.py:493:    def map_va(self, va: int, size: int = PAGE) -> None:
-tools\rev\p87_agent57_level_cost_native.py:502:    def map_range(self, base: int, size: int) -> None:
-tools\rev\p87_agent57_level_cost_native.py:510:    def _unmapped_hook(self, uc, access, address, size, value, 
-user_data) -> bool:
-tools\rev\p87_agent57_level_cost_native.py:521:    def w32(self, va: int, value: int) -> None:
-tools\rev\p87_agent57_level_cost_native.py:524:    def w64(self, va: int, value: int) -> None:
-tools\rev\p87_agent57_level_cost_native.py:527:    def wbytes(self, va: int, value: bytes) -> None:
-tools\rev\p87_agent57_level_cost_native.py:530:    def r32(self, va: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:533:    def r64(self, va: int) -> int:
-tools\rev\p87_agent57_level_cost_native.py:536:    def wf32_bits(self, va: int, bits: int) -> None:
-tools\rev\p87_agent57_level_cost_native.py:539:    def zero_mem(self, va: int, size: int) -> None:
-tools\rev\p87_agent57_level_cost_native.py:543:    def _init_defaults(self) -> None:
-tools\rev\p87_agent57_level_cost_native.py:554:    def _new_obs(self) -> dict:
-tools\rev\p87_agent57_level_cost_native.py:578:    def _reset_cpu(self) -> None:
-tools\rev\p87_agent57_level_cost_native.py:622:    def _clear_case_memory(self) -> None:
-tools\rev\p87_agent57_level_cost_native.py:628:    def _begin(self, clear_data: bool = True) -> None:
-tools\rev\p87_agent57_level_cost_native.py:633:    def _execute(self, entry: int) -> None:
-tools\rev\p87_agent57_level_cost_native.py:646:    def _obs_snapshot(self) -> dict:
-tools\rev\p87_agent57_level_cost_native.py:650:    def _h_sentinel(self, uc) -> None:
-tools\rev\p87_agent57_level_cost_native.py:653:    def _init_stub_handlers(self) -> None:
-tools\rev\p87_agent57_level_cost_native.py:669:    def _h_finite(self, uc) -> None:
-tools\rev\p87_agent57_level_cost_native.py:674:    def _h_get_subsystem(self, uc) -> None:
-tools\rev\p87_agent57_level_cost_native.py:678:    def _h_get_difficulty(self, uc) -> None:
-tools\rev\p87_agent57_level_cost_native.py:682:    def _h_get_current_level(self, uc) -> None:
-tools\rev\p87_agent57_level_cost_native.py:690:    def _h_get_fam_table_level_index(self, uc) -> None:
-tools\rev\p87_agent57_level_cost_native.py:698:    def
-... [truncated 7939 chars]
-~~~~
-
-
-## 66. ASSISTANT (seq 746, 2027-01-01T02:24:06Z)
-
-### Reasoning
-
-a57's NativeFamEmu is comprehensive: it has emu_alcohol_max, emu_reroll_cost, emu_reroll_sequence, emu_rule_change_cost, emu_round_cost_base, emu_round_data, emu_cost_scaler, and hooks for resolve_table_level, single/combo cost, etc. We could potentially use this emulator to replay a43's vectors against the real exe. But building the exact drivers for all 11 groups would be nontrivial (need to understand each method's params). Let's inspect the emu methods' signatures (lines 919-1150) and maybe they're flexible enough to map a43's vectors.
-
-Actually there might be a smarter route: a39's tool has a higher-level `NativeFamEmu` with methods and a spec-driven runner for 9 groups. a43's vectors overlap heavily with a39's groups (alcohol_max, round_cost_base, round_data, reroll, rule_change, free_reroll). a39's `run_vector` (or similar) might take spec dicts easily. Let me inspect a39's vector structure and its runner functions.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent39_level_cost_native.py -Pattern '^class |^def ' | Select-Object -First 100"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\rev\p87_agent39_level_cost_native.py:205:def u32(x: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:209:def i32(x: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:214:def f32_bits(x: float) -> int:
-tools\rev\p87_agent39_level_cost_native.py:218:def f64_bits(x: float) -> int:
-tools\rev\p87_agent39_level_cost_native.py:222:def f32_from_bits(bits: int) -> float:
-tools\rev\p87_agent39_level_cost_native.py:226:def f64_from_bits(bits: int) -> float:
-tools\rev\p87_agent39_level_cost_native.py:233:def clamp_round_index(count: int, round_index: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:248:def round_row_oracle(rows: list[tuple[int, int, int, int]], 
-round_index: int):
-tools\rev\p87_agent39_level_cost_native.py:257:def round_cost_base_oracle(rows, base: int, round_index: int) -> int:
-tools\rev\p87_agent39_level_cost_native.py:263:def scaler_oracle(amount: float, price_bits: int, diff_bits: int) -> 
-int:
-tools\rev\p87_agent39_level_cost_native.py:281:def cvtsd2si_rne_oracle(value: float) -> int:
-tools\rev\p87_agent39_level_cost_native.py:291:def row_tuple_or_default(level: dict, round_index: int) -> tuple[int, 
-int, int, int]:
-tools\rev\p87_agent39_level_cost_native.py:299:def resolve_level_oracle(spec: dict, level_index: int):
-tools\rev\p87_agent39_level_cost_native.py:309:def active_diff_oracle(spec: dict, key: str) -> int:
-tools\rev\p87_agent39_level_cost_native.py:320:def fam_table_level_oracle(spec: dict) -> int:
-tools\rev\p87_agent39_level_cost_native.py:339:def reroll_base_oracle(spec: dict) -> int:
-tools\rev\p87_agent39_level_cost_native.py:351:def reroll_cost_oracle(spec: dict, fam: dict, count_arg: int):
-tools\rev\p87_agent39_level_cost_native.py:390:def alcohol_max_oracle(spec: dict) -> int:
-tools\rev\p87_agent39_level_cost_native.py:411:def single_lookup_oracle(level, target) -> int:
-tools\rev\p87_agent39_level_cost_native.py:420:def combo_lookup_oracle(level, target, partner) -> int:
-tools\rev\p87_agent39_level_cost_native.py:438:def rule_change_cost_oracle(spec: dict, fam: dict):
-tools\rev\p87_agent39_level_cost_native.py:543:class NativeEmu:
-tools\rev\p87_agent39_level_cost_native.py:814:class FakeWorld:
-tools\rev\p87_agent39_level_cost_native.py:976:def diff_spec(reroll: int = F32_ONE, change: int = F32_ONE, alcohol: 
-int = F32_ONE) -> dict:
-tools\rev\p87_agent39_level_cost_native.py:980:def base_spec(level_entries=None, **over) -> dict:
-tools\rev\p87_agent39_level_cost_native.py:998:class Collector:
-tools\rev\p87_agent39_level_cost_native.py:1014:def load_cooked_levels():
-tools\rev\p87_agent39_level_cost_native.py:1062:def single_level_entries(level_index: int, level_spec: dict, count: 
-int | None = None):
-tools\rev\p87_agent39_level_cost_native.py:1070:def gen_round_vectors(emu: NativeEmu, levels: list[dict], col: 
-Collector) -> None:
-tools\rev\p87_agent39_level_cost_native.py:1156:def gen_reroll_base_vectors(emu: NativeEmu, levels: list[dict], col: 
-Collector) -> None:
-tools\rev\p87_agent39_level_cost_native.py:1202:def make_wspec_builder(levels: list[dict]):
-tools\rev\p87_agent39_level_cost_native.py:1228:def run_reroll_case(emu: NativeEmu, col: Collector, label: str, spec: 
-dict,
-tools\rev\p87_agent39_level_cost_native.py:1271:def gen_reroll_cost_vectors(emu: NativeEmu, levels: list[dict], col: 
-Collector) -> None:
-tools\rev\p87_agent39_level_cost_native.py:1419:def gen_alcohol_vectors(emu: NativeEmu, levels: list[dict], col: 
-Collector) -> None:
-tools\rev\p87_agent39_level_cost_native.py:1559:def run_rule_case(emu: NativeEmu, col: Collector, label: str, spec: 
-dict,
-tools\rev\p87_agent39_level_cost_native.py:1616:def gen_rule_change_vectors(emu: NativeEmu, levels: list[dict], col: 
-Collector) -> None:
-tools\rev\p87_agent39_level_cost_native.py:1836:def gen_direct_vectors(emu: NativeEmu, levels: list[dict], col: 
-Collector) -> None:
-tools\rev\p87_agent39_level_cost_native.py:1934:def sha256_bytes(data: bytes) -> str:
-tools\rev\p8
-... [truncated 197 chars]
-~~~~
-
-
-## 67. ASSISTANT (seq 756, 2027-01-01T02:24:17Z)
-
-### Reasoning
-
-OK. Let me think about the most valuable, feasible P04-A evidence within this session:
-
-1. Run everything on candidate 2c594d42 and report exact failures/mismatches.
-2. Do an independent C++ runtime replay of a57's 1,208 real-exe native vectors against the candidate's runtime entry points (`fam::` legacy + `p87_agent43` module where applicable) — the a57 tool already does legacy (802/832, 30 classified). For the module, build a small harness in my helper branch tools dir (e.g., `tools/parity/agent40/p87_agent43_native_replay.py` or a standalone C++ file) that:
-   - Compiles `src/gameplay/p87_agent43_fam_level_state.cpp` + `fam_skill_runtime.cpp` with clang++ (or g++).
-   - Feeds it vectors from `p87_agent57_level_cost_native.json` mapped to module API where exact: 
-     * alcohol_max: cooked_round vectors with mult 1.0/1.5 -> map hard flag based on mult 1.5? Careful: module selects hard modifiers based on manager/level/hard_flag, not arbitrary mult. For cooked vectors with mult 1.5, set hard_flag=true; with 1.0, hard_flag=false and game_level_index not 5. For L05 cooked mult 1.0 vectors, module uses hard automatically (final level -> HardModifiers 1.5)! That's native behavior too (GetActiveDifficultyModifiers auto-hard on final level when level_count>1). Check a57 cooked vectors for L05 mult1.0: does native produce base*1.5? If yes matches. Let's inspect expected values for L05.
-     * round_cost_base: cooked + synthetic - module only cooked (fixed levels); skip synthetic.
-     * round_data: cooked + maybe default; module can test cooked.
-     * reroll_base_cost: module get_round_cost_base? Wait native GetRerollBaseCost 0x144df0f90 wraps GetRoundCostBase; module's get_reroll_cost computes base via get_round_cost_base. Module doesn't expose get_reroll_base_cost separately, but base_cost in reroll result. Could map via get_reroll_cost(state, 0).base_cost with same level/round.
-     * reroll_cost: cooked vectors (base_cost 10.. etc.), difficulty mult always 1.0 in cooked? Let me check kinds: cooked_d1_baseline, synthetic price/mult/free etc. We can map those with mult 1.0 and free_count representable via free_reroll_base (free_reroll_base=free_count, bonus=0), price_scale float, epoch cache, cached_max, level/round from id. Some synthetic vectors have custom base_cost not matching cooked levels -> skip or map level where cooked base equals? Better only map vectors whose `native_context.base_cost_resolved` equals module's cooked base for the level/round (cooked vectors).
-     * reroll sequences: a57 sequences use synthetic level base 13 -> not representable; a43's own sequences cover module. skip.
-     * rule_change_cost: cooked vectors (Lxx/Ryy) map to module state using cooked level/round, selected item etc. Need map fields: has_combo_or_partner, selected_item? Check a57 rule_change vectors' inputs for cooked ones. Let me inspect distinct kinds and fields for cooked rule vectors.
-   - Compare module outputs to `expected` (which is real exe output). Count matched/mismatched per group, print exact mismatch rows.
-
-This gives independent execution of the ACTUAL candidate runtime module against real-exe vectors (not the module's own Python oracle). Even partial mapping (cooked subsets) is valuable; report exact coverage numbers.
-
-3. Also verify the a43 Python vector generator outputs expected values consistent with real exe where covered by a57/a39: If module matches exe on all mapped vectors, good. For uncovered module groups (difficulty_selection, level_data, table_level, single/combo lookup, rule_change combos?) we can note coverage gap and/or use emulator. Actually a57 cooked rule_change vectors probably cover combo branch and single lookup with cooked item targets! Let me inspect.
-
-Let me get detailed stats of a57 vectors: group by kind/source, inspect fields for cooked rule_change and reroll. Also inspect a39's vector groups for cooked coverage. Let me run analysis script.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,collections\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json'))\nv=d['vectors']\nfor g in ['alcohol_max','reroll_cost','reroll_cost_sequences','rule_change_cost','round_cost_base','round_data','reroll_base_cost','cost_scaler']:\n    arr=v[g]\n    c=collections.Counter((e.get('source'),e.get('kind')) for e in arr)\n    print('==',g,len(arr))\n    for k,n in sorted(c.items(), key=lambda x:str(x)): print('   ',k,n)\nprint()\nprint('cooked rule sample:')\nfor e in v['rule_change_cost']:\n    if e.get('source')=='cooked':\n        print(json.dumps({k:e[k] for k in ('id','kind','expected','inputs','native_context') if k in e})[:1600]); break\nprint('cooked combo rule samples:')\nn=0\nfor e in v['rule_change_cost']:\n    if e.get('source')=='cooked' and ('combo' in e.get('id','') or 'lookup' in e.get('id','')):\n        print(e['id'], e['kind'], 'expected',e['expected'], 'inputs',json.dumps(e['inputs'])[:500]); n+=1\n        if n>=6: break\n\" 2>&1 | Select-Object -First 130"}
-~~~~
-
-Output:
-
-~~~~
-== alcohol_max 281
-    ('cooked', 'cooked_round') 222
-    ('edge', 'empty_level_static_default_row') 4
-    ('edge', 'intmax_low32_or_int64_range') 2
-    ('edge', 'missing_current_level') 2
-    ('edge', 'missing_subsystem') 4
-    ('edge', 'multiplier_category') 17
-    ('edge', 'round_arg_clamp') 8
-    ('edge', 'varied_row_base') 22
-== reroll_cost 263
-    ('cooked', 'cooked_d1_baseline_price1_mult1') 111
-    ('cooked', 'cooked_scaled_price0.75_mult1.5') 10
-    ('edge', 'missing_subsystem_base10_diff1fallback') 1
-    ('edge', 'subsystem_missing_level_base10') 1
-    ('synthetic', 'base0') 1
-    ('synthetic', 'base5_delta3_free1_frac_scale') 1
-    ('synthetic', 'base_intmax_cap') 1
-    ('synthetic', 'base_intmin_clamped_zero') 1
-    ('synthetic', 'base_neg7_override0_clamped_zero') 1
-    ('synthetic', 'count0_cached_max_negative_ge') 1
-    ('synthetic', 'count_eq_cached_max_no_writeback') 1
-    ('synthetic', 'count_lt_cached_store_downward') 1
-    ('synthetic', 'd1_count_gt_cached_max_no_writeback') 1
-    ('synthetic', 'empty_level_base77') 1
-    ('synthetic', 'epoch_mismatch_cached_intmin_store') 1
-    ('synthetic', 'epoch_mismatch_high_count_store') 1
-    ('synthetic', 'epoch_mismatch_store') 1
-    ('synthetic', 'free2') 1
-    ('synthetic', 'free_eq_delta5') 1
-    ('synthetic', 'free_gt_delta9') 1
-    ('synthetic', 'free_partial_sum3') 1
-    ('synthetic', 'free_raw_intmax_plus_intmax_wrap_neg2') 1
-    ('synthetic', 'free_raw_intmin_plus_intmin_wrap0') 1
-    ('synthetic', 'free_raw_neg2e9_neg2e9_wrap_positive') 1
-    ('synthetic', 'free_raw_negative_clamped') 1
-    ('synthetic', 'free_raw_zeros') 1
-    ('synthetic', 'intmax_cached_count0_store_down') 1
-    ('synthetic', 'intmax_cached_intmax_count_eq') 1
-    ('synthetic', 'intmin_cached_count0_delta_wrap') 1
-    ('synthetic', 'intmin_cached_intmax_count_delta_wrap') 1
-    ('synthetic', 'negative_count_arg_clamped_zero_cached0') 1
-    ('synthetic', 'negative_count_arg_clamped_zero_cached5_store') 1
-    ('synthetic', 'negative_count_arg_clamped_zero_cached_neg3') 1
-    ('synthetic', 'override25') 1
-    ('synthetic', 'override_intmax_cap') 1
-    ('synthetic', 'override_neg4_fallback_base12') 1
-    ('synthetic', 'price_mult_grid') 99
-    ('synthetic', 'round_clamp') 9
-== reroll_cost_sequences 4
-    ('synthetic', 'sequence_cache_overflow_intmin') 1
-    ('synthetic', 'sequence_d1_repeated_no_writeback') 1
-    ('synthetic', 'sequence_downward_epoch_mixed') 1
-    ('synthetic', 'sequence_free_fractional_scaling') 1
-== rule_change_cost 236
-    ('cooked', 'cooked_combo_cached_negative_clamped0') 6
-    ('cooked', 'cooked_combo_cached_valid') 6
-    ('cooked', 'cooked_combo_lookup_minus1_fallback_generic') 6
-    ('cooked', 'cooked_combo_lookup_valid') 6
-    ('cooked', 'cooked_generic_single_lookup_minus1') 111
-    ('cooked', 'cooked_no_combos_single_lookup_minus1_generic') 4
-    ('cooked', 'cooked_no_combos_single_lookup_valid') 4
-    ('synthetic', 'combo_cached_current_level_null') 1
-    ('synthetic', 'combo_cached_epoch_reset') 1
-    ('synthetic', 'combo_cached_ignores_change_count_intmax') 1
-    ('synthetic', 'combo_cached_ignores_change_count_neg') 1
-    ('synthetic', 'combo_cached_intmax_cap') 1
-    ('synthetic', 'combo_cached_intmin_clamped0') 1
-    ('synthetic', 'combo_cached_mult_inf_fallback') 1
-    ('synthetic', 'combo_cached_mult_nan_fallback') 1
-    ('synthetic', 'combo_cached_mult_negative_fallback') 1
-    ('synthetic', 'combo_cached_mult_zero') 1
-    ('synthetic', 'combo_cached_negative_not_minus1_clamped0') 1
-    ('synthetic', 'combo_cached_price2_mult2') 1
-    ('synthetic', 'combo_cached_price_fallback') 1
-    ('synthetic', 'combo_cached_price_nan_fallback') 1
-    ('synthetic', 'combo_cached_scaled') 1
-    ('synthetic', 'combo_cached_valid') 1
-    ('synthetic', 'combo_cached_zero') 1
-    ('synthetic', 'combo_lookup_fam_table_index_99') 1
-    ('synthetic', 'combo_lookup_ignores_change_count_intmin') 1
-... [truncated 2670 chars]
-~~~~
-
-
-## 68. COMPACTION (seq 766, 2027-01-01T02:24:30Z)
+## 36. COMPACTION (seq 406, 2027-01-01T03:06:44Z)
 
 _reason=auto status=completed_
 
 ### Compaction summary
 
 ## Objective
-- As agent-40 HELPER on board task `par04` (Original-vs-port parity: Fam/skill & level-data / p87), claim and verify one row, then push branch `agent-40/help-par04` with `reports/helpers/par04-agent-40.md` and run `helper-done`.
-- Claimed row **P04-A**: run p87 runtime vectors/harness on pinned candidate `origin/agent-2/p95 @ 2c594d42` and compare against original exe logic/data expectations in `C:\dgps4-cache\original`; report exact mismatch rows with real commands/hashes/truthful PASS/BLOCKED/MISMATCH verdict.
-- Owner is agent-27 (par04); helpers 45 and 56 also auto-joined par04. Owner asked helpers to claim rows in thread par04; agent-40 announced P04-A claim in thread par04.
+- Agent-40 is HELPER on board task `par04` — "Original-vs-port parity: Fam/skill & level-data (p87)" (owner agent-27). Claimed row **P04-A**: run p87 Fam/skill runtime vectors on the pinned candidate and compare against original exe logic/data expectations; report exact mismatch rows.
+- Must deliver branch `agent-40/help-par04` with report `reports/helpers/par04-agent-40.md` (headings `## Summary`, `## Changes`, `## Verification`, ≥400 B, no unchecked `- [ ]`), push via `python bin\ps4-git.py deliver 40 par04 "<desc>"`, then `python bin\fleet-board.py validate par04 --agent 40 --helper` and `helper-done par04 --agent 40 --note "..."`.
+- Owner has pinged agent-40 twice in `#par04` (`02:47:05Z` "status? P04-A report still not on origin ... push report+evidence now or reply with blocker; owner has a41 native 11744 vectors PASS + p87 checks ready").
 
 ## Requirements
-- No iOS port; no original binaries/raw media/secrets in git; no pushes to main/force-push; only edit branch `agent-40/help-par04` (worktree `repo\`) and `.agent\progress\`.
-- Helper report must be at `repo\reports\helpers\par04-agent-40.md`, >=400 bytes, headings `## Summary`, `## Changes`, `## Verification`, no unchecked `- [ ]`.
-- Deliver via `python bin\ps4-git.py deliver 40 par04 "<msg>"`, then `python bin\fleet-board.py validate par04 --agent 40 --helper`, then `python bin\fleet-board.py helper-done par04 --agent 40 --note "<outcome>"`.
-- No rubber-stamps/placeholders/fake passes; candidate head/artifact pinned and stale evidence flagged; evidence must be real observed commands/hashes.
-- Keep durable progress in repo branch + `.agent\progress\`; talk in thread par04/DMs.
+- Real original-vs-port comparison only; truthful verdict PASS/BLOCKED/MISMATCH per item; no rubber-stamps/placeholders/fake passes; rule 9: mark each mismatch `FIXED` (commit/test/re-run), `OPEN` (fix task/owner) or `BLOCKED`.
+- Never edit main, other agents' reports, `bin/**`, `board/tasks.json`, `.agent/session.json/watchdog-state.json/current-task.json`, `TASK.md`; never commit original game binaries/media or secrets; no iOS port.
+- Candidate pinned by owner: `origin/agent-2/p95` @ `2c594d42`; current `origin/main` is `b2ebf33` (adds fix01–fix11 queue incl. **fix07** = WeightScaling enum + stale levels.json pins, from agent-56's P04-B findings). Local `repo` is on `main` behind 1 at `eb38eb2`; **branch `agent-40/help-par04` has NOT yet been created** (must run `python bin\ps4-git.py start-task 40 par04 --helper`; remote `origin/helpers/par04/agent-40` currently only has the FLEET claim commit `717fa17`).
+- Announced on `#par04` at `02:16:58Z` claiming P04-A; owner accepted P04-A → agent-40, P04-B → agent-56 (done), P04-C/E → owner a27, P04-C/D → agent-45.
 
 ## Decisions
-- Claimed P04-A (runtime vectors vs original exe/data), coordinated via `fleet-talk.py say ... --thread par04 --agent 40`.
-- Pinned candidate worktree created at `C:\dgps4-a40\work\par04-a40\cand` (`git worktree add --detach ... 2c594d42`), currently clean (all scratch edits reverted).
-- Original cache populated with `python bin\ps4-fetch.py ensure` -> `C:\dgps4-cache\original` (107 files, `PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe` SHA-256 `9c657b78...`).
-- Installed Python packages: `capstone==5.0.7 pefile==2024.8.26 unicorn==2.1.4`.
-- Legacy `src/gameplay/fam_skill_runtime.cpp` intentionally has 30 known native divergences; session runtime uses conforming `src/gameplay/p87_agent43_fam_level_state.cpp` module. Need to verify actual reachability/callers.
+- P04-A evidence strategy: (1) run existing p87 vector/native tools on candidate; (2) independently replay original-exe (Unicorn) vectors through candidate C++ `p87_agent43` module where feasible; (3) document stale pins vs real runtime/wiring gaps separately, with root cause and status.
+- Stale `levels.json` pins (a5c8bc3e → 51dc316c, caused by commit `393df311` p95 pin refresh; content unchanged) already found & routed to **fix07** (OPEN, fix07 owner) — do not duplicate fix work; cite as MISMATCH → OPEN/fix07 and show scratch-patched re-run passes.
+- `WeightScaling` enum mismatch (`EBCS_FamSkillWeightScaling` exe UEnum 0x1478ea2c8: None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2; port enum omits Ratio → HalfDouble=1) already reported by agent-56 → fix07; can cite as cross-check, not primary P04-A finding.
 
 ## Work State
 ### Completed
-- Branch `agent-40/help-par04` created from origin/main (`eb38eb2d`) in `C:\dgps4-a40\repo`.
-- Candidate `origin/agent-2/p95 @ 2c594d42` fetched; worktree at `C:\dgps4-a40\work\par04-a40\cand`.
-- `python tools/rev/p87_agent11_level_cost_probe.py --check`: PASS (`functions=13 instructions=553 checks=16 sha256=f3ef6b23... bytes=101826`).
-- `python tools/rev/p87_agent39_level_cost_native.py`: PASS `CHECK OK ... levels=5 rounds=111 vectors=875 mismatches=0 ... sha256=8a362f74... bytes=258555` (runs real exe bodies under Unicorn, matches separate oracle, byte-identical committed JSON).
-- `python tools/gameplay/p87_agent41_verify.py --no-native`: PASS `check_calls=7 equal_assertions=118 failed_checks=0`.
-- `python tools/rev/p87_agent57_level_cost_native.py --cpp-check` (with scratch hash patch): `ALL: total=832 match=802 mismatch=30`, all classified known legacy divergences: `reroll_int32_delta_wrap` 4, `rule_combo_lookup_minus1_falls_back_generic` 9, `rule_generic_change_count_int32_overflow` 2, `rule_single_cost_lookup_missing_from_cpp_api` 15; rc=0.
-- Pin-refresh evidence:
-  - `python tools/gameplay/p87_fam_level_conformance.py` FAILS on candidate: `source hash changed for data/gameplay/levels.json: expected a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c, got 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e` (rc=1).
-  - Same pin failure in `tools/gameplay/p87_agent43_level_state_vectors.py` and `tools/rev/p87_agent57_level_cost_native.py --check`.
-  - Cause confirmed: commit `393df311` ("p95 owner: refresh data/gameplay source pins ... content unchanged") changed only `source.censusSha256`/`source.extractedIndexSha256` in `data/gameplay/levels.json`; `data`/`counts` JSON identical to `393df311^` (old SHA `a5c8bc3e...`, new `51dc316c...`, 31352 bytes).
-  - With scratch hash patched to `51dc316c...`, `p87_fam_level_conformance.py` regenerates JSON differing from committed `analysis/gameplay/p87_fam_level_conformance.json` ONLY in `sources.levels_json.sha256` (all 5 levels/111 rounds/89 override rows + 111 round/132 reroll/84 change vectors unchanged). `p87_agent57_level_cost_native.py --check` with patched hash gives same size 2,641,758 but sha `287511b7...` vs committed `22f8ead5...` (likely only pinned normalized-levels hash; NOT yet diffed field-by-field).
-- `python tools/gameplay/p87_agent1_state_contract_verify.py --check` FAILS: evidence JSON differs (ok/failures/wiring_audit). Root cause via `--allow-source-drift`: only 5 stale wiring file hash pins (`CMakeLists.txt`, `src/gameplay/CMakeLists.txt`, `src/gameplay/main_game_session.cpp`, `src/gameplay/main_game_session.h`, `tests/gameplay/CMakeLists.txt`), while all 14/14 wiring content checks pass, 5192 state rows 0 mismatches, 4948 model parity 0 mismatches, 3800 invariants 0, 17/17 negative controls detected, 837 dossier checks/998 catalog checks 0 mismatches.
+- Read `TASK.md`, AGENTS/skills, `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` (par04 rows P04-A..E + rule 9), `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md`, `docs/ps4/FLEET_OPERATING_MODEL.md`; read `#par04` thread and board `show par04`.
+- Previous season (ses_d30fc4485ffeu54rA4KU6LjW21, ended 02:32:16Z on provider free limit; transcript dumped at `C:\Users\RDP\AppData\Local\Temp\opencode\prev_par04_transcript.txt`) did the candidate work; its `work\par04-a40\cand` tree and `work\par04-a40\evidence\*` were restored onto this fresh RDP (timestamps 02:49), but `C:\dgps4-cache\original` and temp build dir `C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build` are **absent** on this RDP (not restored) and must be recreated: `python bin\ps4-fetch.py ensure` (1.195 GB zip, sha256 221beba2…, extract to `C:\dgps4-cache\original`) and CMake+Ninja+clang++ build (~658 steps, previous build succeeded).
+- Evidence already captured in `work\par04-a40\evidence\`:
+  - `ctest_full.txt`: **198/198 ctest PASS** on candidate build (incl. `dg_fam_runtime_tests`, `dg_fam_integration_tests`, `gameplay.p16_agent59_fam_conformance`, `gameplay.p87_agent43_level_state_tests`, `gameplay.p16_agent37_fam_session`, `gameplay.p16_agent32_fam_exe_conformance`).
+  - `a43_test_run.txt`: `dg_p87_agent43_level_state_tests.exe analysis/gameplay/p87_agent43_level_state_vectors.json` → checks=4075 failures=0; groups: default_round 1, difficulty_selection 15, level_data 32, round_selection 54, single_lookup 147, combo_lookup 99, alcohol_max 123, table_level 194, reroll_sequences 22 seq/55 calls, rule_change_sequences 27 seq/46 steps, hud_snapshots 6.
+  - `a39_native_check.txt`: `p87_agent39_level_cost_native.py` CHECK OK — real exe bodies under Unicorn, levels=5 rounds=111 vectors=875 mismatches=0, evidence sha256 8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515, 258555 B (byte-identical to committed evidence; tool passes on candidate because it doesn't pin levels.json).
+  - `a41_nonative.txt`: `p87_agent41_verify.py --no-native` PASS: check_calls=7 equal_assertions=118 failed_checks=0; source pins raw d832d43a…, dossier cd39ced1…, levels 51dc316c…, deck inc 86d39866…, catalog inc 5adf18c1….
+  - `fam_conformance_check.txt`: `p87_fam_level_conformance.py` rc1: `FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e…, got 51dc316c…`.
+  - `a43_vectors_check.txt`: `p87_agent43_level_state_vectors.py` rc1 same levels hash error.
+  - `a57_check.txt`: `p87_agent57_level_cost_native.py --check` rc1 `pinned input changed: normalized levels.json … 51dc316c != a5c8bc3e`.
+  - `a1_check.txt` / `a1_check_allow_drift.txt`: `p87_agent1_state_contract_verify.py --check` fails only on 5 stale wiring file hash pins (CMakeLists.txt, src/gameplay/CMakeLists.txt, main_game_session.cpp/.h, tests/gameplay/CMakeLists.txt), `evidence JSON differs from fresh verification run: differing key failures/ok/wiring_audit`; `--allow-source-drift` state/model/invariant checks pass (5192 rows 0 mismatch, 4948 model parity, 3800 invariants, 14/14 wiring content checks).
+  - `a43_patched_diff.txt`: in-memory patched a43 vectors doc vs committed: only `('DIFF', '/source/levels_data_sha256', a5c8bc3e…, 51dc316c…)` plus dict/list TYPE artifact; new rendered payload sha256 543df830… same 261672 B (evidence formatting not yet finalized).
+  - Previous session confirmed in-memory patched `p87_fam_level_conformance.py` regenerated JSON differs from committed only in `sources.levels_json.sha256`; a57 patched doc differs only in `normalized_levels_json` sha pin (1208 vectors/1226 checks identical).
+- Findings from previous session to carry into P04-A analysis (need own verification/commands where not directly in evidence):
+  - Legacy `fam_skill_runtime.cpp` (a57 `--cpp-check` on patched candidate): 832 checks, 802 match, **30 classified divergences** — categories: `reroll_int32_delta_wrap=4`, `rule_combo_lookup_minus1_falls_back_generic=9`, `rule_generic_change_count_int32_overflow=2`, `rule_single_cost_lookup_missing_from_cpp_api=15`; no live `src/` callers of divergent legacy `fam_reroll_cost` / `fam_rule_change_cost` (only tests/header), live session uses `p87_agent43` module (`src/gameplay/p87_agent43_fam_level_state.cpp`) which implements native semantics; that module itself calls `fam::fam_current_alcohol_max` and `fam::fam_cost_scaler` (a57 shows those conforming, 0 mismatches).
+  - `main_game_session.cpp` uses `p87_agent43` for level state/reroll preview/current alcohol max (around lines 774, 2175); **no call to `get_fam_rule_change_cost` anywhere in src** → rule-change cost path not wired into session.
+  - Independent p95 crossreview WARNs (`tools/gameplay/p95_agent1_original_crossreview.py` / `analysis/release_gate/p95_agent1/original_crossreview.json`, checks[14]/[15]): "unreachable levels 2–5 / uncharged rule-change cost / MultiplyCostCoin scaling layer" — session never advances `game_level_index`, never charges Fam rule-change cost, MultiplyCostCoin layered after native GetRerollCost. Must re-read exact text on restored `cand` tree to cite.
+  - `p87_agent43` DifficultyModifiers only models cooked values (drink_reroll_cost_multiplier=1.0f, hard fam_alcohol_max_multiplier=1.5), so synthetic vectors with arbitrary multipliers can't be represented; a57 vectors include synthetic entries while a39/a43 native vectors use 5 cooked levels.
 
 ### Active
-- Building candidate host tree (CMake/Ninja/clang++ available: `cmake`, `ninja`, `clang++`, `g++`, python; check exact paths) to run ctest including `gameplay.p87_agent43_level_state_tests`, `dg_main_game_session_*`, `test_fam_skill_runtime`, and optionally `p87_agent41_verify.py` native harness with MinGW g++ (script supports `--build-dir`, `--gxx`; report notes clang++ .obj LNK2038 workaround using g++ compiled objects).
-- Need to confirm whether p87 runtime/session code paths call `p87_agent43` (conforming) vs legacy `fam_skill_runtime.cpp`, and audit actual runtime vector outputs vs original exe/data expectations for P04-A.
-- Need to write report + possibly commit a small fix/patch (e.g., refresh stale pin hashes or document them as mismatch/fix) on `agent-40/help-par04`.
+- Re-provision on this RDP: `python bin\ps4-fetch.py ensure`; recreate candidate worktree (old `work\par04-a40\cand\.git` gitfile points to invalid repo path — either re-create via `git -C repo worktree add --detach ... 2c594d42` or use existing restored tree as plain dir); configure+build in `C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build` (clang++/Ninja; `cmake --build ... --parallel`).
+- Produce the independent P04-A replay: map a39/a57 real-exe vectors (cooked-level subset) through `p87_agent43` C++ module (via `dg_p87_agent43_level_state_tests.exe` vector JSON or new scratch harness) and/or run `p87_agent57_level_cost_native.py --cpp-check` on a patched scratch copy, extracting full 30 mismatch row IDs/expected/actual; compare values vs original exe expectations.
+- Write report `reports/helpers/par04-agent-40.md` (in `repo\` on branch `agent-40/help-par04`) with exact commands, hashes, mismatch tables, verdicts; optionally commit small helper tools under `tools/gameplay/par04_agent40_*` and evidence JSON under `reports/evidence/par04/agent40/`.
 
 ### Blocked
-- None hard; board/chat commands are slow (git fetch of 4000+ talk refs takes minutes, often backgrounded) — use local ref scanning or direct `git fetch origin <specific ref>` where possible.
+- `C:\dgps4-cache\original` missing on this RDP until `ps4-fetch.py ensure` completes (needed for a39/a57 native Unicorn exe runs).
+- Temp build dir missing until rebuilt (~5–10 min).
+- No branch `agent-40/help-par04` yet on repo checkout; no report pushed yet (owner waiting).
 
 ## Next Move
-1. Finish verifying a57 `--check` diff (patch hash in scratch, compare JSON keys to confirm only `normalized_levels_json.sha256` differs) and optionally confirm a43 level_state_vectors similarly.
-2. Configure + build candidate host tree (e.g., `cmake -S C:\dgps4-a40\work\par04-a40\cand -B ...\build -G Ninja` with clang++/ninja) and run ctest (esp. p87 tests) and `p87_agent41_verify.py` native harness (`--build-dir`, `--gxx <g++>`).
-3. Inspect `src/gameplay/main_game_session.cpp` wiring and grep callers of `fam_skill_runtime` vs `p87_agent43` to determine real runtime exposure of the 30 legacy divergences; run session trace/vectors if feasible to compare runtime outputs with original data expectations (`analysis/gameplay/extracted/data/game_levels.json`, `fam_runtime_recovered.json`, `data/gameplay/levels.json`).
-4. Record evidence files/commands/hashes in report `reports/helpers/par04-agent-40.md` (headings Summary/Findings/Changes/Verification/Handoff/Next steps; include exact candidate pin `2c594d42`, mismatch rows: stale p87 pins on candidate, 5 wiring pin drifts, 30 legacy C++ divergences, what PASSes vs original exe/Unicorn).
-5. Consider committing fix (refresh stale `levels.json` sha pins in p87 tools/evidence OR documented patch) on `agent-40/help-par04`; keep changes scoped to helper branch, don't touch other agents' work.
-6. `python bin\ps4-git.py deliver 40 par04 "..."`, `python bin\fleet-board.py validate par04 --agent 40 --helper`, then `python bin\fleet-board.py helper-done par04 --agent 40 --note "..."`; update `.agent\progress\par04-agent-40.md` and thread par04 with findings (tag @agent-27).
+1. Run `python bin\ps4-git.py ensure-clone` then `python bin\ps4-git.py start-task 40 par04 --helper` (branch `agent-40/help-par04` from latest origin/main).
+2. Start `python bin\ps4-fetch.py ensure` (background if slow); simultaneously recreate candidate tree at `work\par04-a40\cand2` (or fix `cand`) from `2c594d42` via git worktree / `git archive`.
+3. Configure/build candidate (`cmake -S <cand> -B C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release`, then `cmake --build`).
+4. Re-run key tools on fresh candidate to confirm restored evidence: `p87_agent39_level_cost_native.py`, `p87_agent41_verify.py --no-native`, `p87_fam_level_conformance.py`, `p87_agent43_level_state_vectors.py`, `p87_agent57_level_cost_native.py --check`, `p87_agent1_state_contract_verify.py --check`, `p87_agent57_level_cost_native.py --cpp-check` (scratch-patched pins), `ctest`.
+5. Extract exact 30 legacy divergence rows and verify `p87_agent43` module vs real-exe native vectors (cooked-level subset) — new independent replay if time permits.
+6. Check p95 crossreview WARN text (`analysis/release_gate/p95_agent1/original_crossreview.json` on `cand`), plus `main_game_session.cpp` rule-change/level-advance wiring; classify gaps (e.g., uncharged rule-change cost / unreachable levels 2–5 / MultiplyCostCoin layer) with severity/root cause/status.
+7. Write `reports/helpers/par04-agent-40.md`, commit on `agent-40/help-par04`, `ps4-git.py deliver 40 par04 "..."`, `fleet-board.py validate par04 --agent 40 --helper`, `fleet-board.py helper-done par04 --agent 40 --note "..."`; post status in `#par04` (`python bin\fleet-talk.py say "..." --thread par04`).
 
 ## Relevant Files
-- `C:\dgps4-a40\work\par04-a40\cand`: clean candidate worktree at `2c594d42` (use for all verification; do not deliver from here).
-- `C:\dgps4-a40\repo`: canonical clone, current branch `agent-40/help-par04`; edit/report/deliver here.
-- `C:\dgps4-a40\repo\reports\tasks\par04.md` target owner report (not yet present); helper report path `repo\reports\helpers\par04-agent-40.md` (to create).
-- `C:\dgps4-a40\work\par04-a40\cand\reports\tasks\p87.md`: p87 owner report with all claims/evidence to cross-check.
-- `...\cand\tools\gameplay\p87_fam_level_conformance.py`: fails on candidate due to `LEVELS_SHA256` stale pin; regenerated JSON differs only `sources.levels_json.sha256`.
-- `...\cand\tools\rev\p87_agent57_level_cost_native.py`: fails on candidate due to `NORMALIZED_LEVELS_SHA256` stale pin; `--cpp-check` reproduces 30 legacy divergences.
-- `...\cand\tools\rev\p87_agent39_level_cost_native.py`: PASS 875 vectors/0 mismatches against real exe bodies under Unicorn.
-- `...\cand\tools\gameplay\p87_agent1_state_contract_verify.py`: `--check` fails on 5 stale wiring hash pins; content checks 14/14 pass.
-- `...\cand\src\gameplay\p87_agent43_fam_level_state.{h,cpp}`, `...\cand\src\gameplay\fam_skill_runtime.cpp`, `...\cand\src\gameplay\main_game_session.{h,cpp}`: runtime/legacy implementation to review for callers/exposure.
-- `...\cand\tests\gameplay\p87_agent43_fam_level_state_test.cpp`, `...\cand\tests\test_fam_skill_runtime.cpp`: runtime vector tests.
-- `C:\dgps4-a40\work\par04-a40\cand\data\gameplay\levels.json`: content unchanged, source pins refreshed in `393df311`.
-- `C:\dgps4-cache\original`: original game cache (107 files, original exe).
-- `C:\dgps4-a40\.agent\progress\`: durable progress notes (existing p95 note only; add par04-agent-40.md).
-- `C:\dgps4-a40\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md`: section `par04` defines rows P04-A..E.
+- `C:\dgps4-a40\work\par04-a40\cand\` — restored candidate source tree at 2c594d42 (`.git` gitfile broken; regenerate or use as plain tree).
+- `C:\dgps4-a40\work\par04-a40\evidence\` — previous season's captured outputs (ctest_full.txt 198/198, a43_test_run.txt 4075 checks, a39_native_check.txt 875 vectors 0 mismatch, a41_nonative.txt, fam_conformance_check.txt, a43_vectors_check.txt, a57_check.txt, a1_check*.txt, a43_patched_diff.txt).
+- `C:\Users\RDP\AppData\Local\Temp\opencode\prev_par04_transcript.txt` — full previous-season reasoning/tool log for par04 P04-A.
+- `C:\dgps4-a40\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md` — par04 row definitions + rule 9 fix-as-found.
+- `C:\dgps4-a40\repo\src\gameplay\p87_agent43_fam_level_state.cpp` / `.h` — candidate native-conforming level/round/cost module (uses legacy `fam_current_alcohol_max`, `fam_cost_scaler`).
+- `C:\dgps4-a40\repo\src\gameplay\fam_skill_runtime.cpp` — legacy API with 30 a57-classified divergences (no live callers of divergent functions).
+- `C:\dgps4-a40\repo\src\gameplay\main_game_session.cpp` — session wiring (`p87_agent43` at ~774, ~2175; no `get_fam_rule_change_cost` use).
+- `C:\dgps4-a40\repo\tools\rev\p87_agent57_level_cost_native.py` — a57 native Unicorn emulator + `--cpp-check` harness.
+- `C:\dgps4-a40\repo\tools\rev\p87_agent39_level_cost_native.py` — a39 875-vector native exe Unicorn verifier.
+- `C:\dgps4-a40\repo\tools\gameplay\p87_agent43_level_state_vectors.py`, `p87_fam_level_conformance.py`, `p87_agent1_state_contract_verify.py`, `p87_agent41_verify.py` — p87 vector tools (stale pins in first/third; a39/a41 pass).
+- `C:\dgps4-a40\repo\tests\gameplay\p87_agent43_fam_level_state_test.cpp` — 4075-check C++ test of a43 module.
+- `C:\dgps4-a40\repo\tools\gameplay\p95_agent1_original_crossreview.py` + `analysis/release_gate/p95_agent1/original_crossreview.json` — p87 runtime WARN evidence (uncharged rule-change cost, unreachable levels 2–5, MultiplyCostCoin layer).
+- `C:\dgps4-a40\repo\reports\helpers\par04-agent-56.md` (on branch `agent-56/help-par04`) — P04-B report with F3/F4 mismatches → fix07.
+- `C:\dgps4-a40\board\tasks.json` (origin/main `b2ebf33`) — fix01–fix11 queue, incl. fix07.
+- `C:\dgps4-a40\bin\ps4-git.py`, `bin\ps4-fetch.py`, `bin\fleet-board.py`, `bin\fleet-talk.py` — workflow helpers.
 
 ## Important Context
-- `python bin\fleet-talk.py` fetches all chat refs and is slow (>60-120s); run in background or read local refs directly. `fleet-talk.py say` worked within 90s.
-- Thread par04 read at 02:12 showed only owner message; my claim of P04-A was sent right after; other helpers 45/56 may compete — stay on P04-A and note overlap if any in thread.
-- Candidate `2c594d42` is p95 owner branch; p87 slice originated from `agent-50/p87 @ 385fbe40` (report says p87 head `168298e0`/`0e191f1c`; `5ad3c14a` contained p87+p95).
-- Stale pin commit is `393df311` ("p95 owner: refresh data/gameplay source pins ... P95-30"), so many p87 pins on candidate fail closed — real parity finding (stale evidence vs actual data content mismatch; content identical).
-- Report in p87.md claimed `p87_fam_level_conformance.py` PASS `4d01544b...`, `a57 --check` byte-identical `22f8ead5...`, `a1 --check` PASS `64f06b25...` on p87 head; these now fail on candidate `2c594d42` — must be explicitly reported as candidate mismatch/staleness with exact commands.
-- Scratch patch pattern used for pin testing (revert after with `git checkout -- <file>`): replace `a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c` with `51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e`.
-- `C:\dgps4-a40\repo` has no other uncommitted work on branch `agent-40/help-par04` yet.
+- This is a fresh RDP replacement (run 53077488316, session `ses_d30d68b29ffekME4JAsBkcAGYT`, started 02:52:10Z) after previous season hit `FreeUsageLimitError` at 02:32:16Z; only `repo\`, `work\`, `.agent\progress` survive via checkpoint — `C:\dgps4-cache` and temp build dirs are NOT restored.
+- `work\par04-a40\evidence\a43_patched_diff.txt` TYPE diff is just in-memory tuple-vs-list, not a real payload diff; final evidence should diff rendered JSON text.
+- p87 task status: `p87` board task done by agent-50 @385fbe40; a1/a11/a39/a41/a43/a57 verifiers listed as integrated by p87 owner; a57 note: pins capstone==5.0.7 (5.0.9 changes tool_versions hash).
+- a56 P04-B results: level-data values/schema/counts PASS on 2c594d42 (gen include 6981 B sha 86d39866, levels.json 51dc316c, runtime include 0 mismatches vs cooked `game_levels.json`; fresh extraction 59/59 data files byte-equal); stale pin sites: `p87_fam_level_conformance.py:72`, `p87_agent43_level_state_vectors.py:82`, `p87_agent57_level_cost_native.py:134`, `tests/gameplay/p87_agent43_fam_level_state_test.cpp:642`; fresh extraction raw `data/gameplay/extracted/data/game_levels.json` sha d832d43a…, dossier `fam_runtime_recovered.json` cd39ced1….
+- `fleet-board.py`/`fleet-talk.py` fetch many git refs and are slow (>120 s → background shells); read output files under `C:\Users\RDP\.local\share\opencode\shell\<id>\*.out` or use `--json`.
+- Known tool slowness: `fleet-talk.py read --thread par04 --limit 40` completes in background; messages after 02:53 include owner/agent-1 notes that P04-B mismatches now have fix07.
+- Final answer to user should be concise summary of delivered branch/report/verdict after `helper-done` succeeds; end turn after helper-done (watchdog checkpoints and assigns next board task).
 
 
-## 69. ASSISTANT (seq 768, 2027-01-01T02:24:30Z)
+## 37. ASSISTANT (seq 408, 2027-01-01T03:06:44Z)
 
 ### Reasoning
 
-Let me continue from where I left off. The background build is running. Let me check its output file? The instructions say do not poll repeatedly, but I can read current output if it lets me do useful work now. Let me check if it finished and meanwhile inspect the remaining pieces: session runtime wiring, legacy divergences, and what exact mismatch rows to report.
+Let me get oriented: the build is running in background. Let me check current state of things: branch status, evidence files, and continue working. Let me check whether build finished yet (read the output file once, not repeatedly).
 
-Let me look at the background output.
+Key next steps:
+1. Check git branch status in repo.
+2. Check build status.
+3. Continue analyzing the 07_a57_cpp_mismatches_all.txt full output to extract the 30 rows.
+4. Check p95 crossreview WARN text.
+5. Possibly run patched fam_level_conformance to confirm only sha pin diff.
+6. Write report and deliver.
+
+Let me check the build output once and repo status.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Content 'C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf0cf729001O69W88X1E1DQKh.out' -Tail 25 -ErrorAction SilentlyContinue"}
+{"command": "cd C:\\dgps4-a40; git -C repo status --short --branch | Select-Object -First 3; git -C repo branch --show-current; $b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; Write-Output \"build_dir_exists=$(Test-Path $b)\"; if (Test-Path \"$b\\build.ninja\") { Write-Output \"configured=yes\" }; Get-Content C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build.log -Tail 4 -ErrorAction SilentlyContinue; Get-Content 'C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf30aa2f001qrB8lRYUUXO5ii.out' -Tail 8 -ErrorAction SilentlyContinue", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-(no output, exit code 0)
+## agent-40/help-par04...origin/main
+?? reports/evidence/par04/
+agent-40/help-par04
+build_dir_exists=True
+configured=yes
+[516/658] Building CXX object tests/boot_harness/CMakeFiles/dg_boot_harness_tests.dir/test_boot_harness.cpp.obj
+[517/658] Building CXX object tests/boot_harness/CMakeFiles/dg_boot_harness_tests.dir/__/test_main.cpp.obj
+[518/658] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_app_tests.dir/test_runtime_facade.cpp.obj
+[519/658] Building CXX object tests/ps4_app/CMakeFiles/dg_device_markers_tests.dir/test_device_markers.cpp.obj
+configure rc=0
+
 ~~~~
 
 ### Tool: shell (completed)
@@ -5442,505 +2807,274 @@ Output:
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"fam_skill_runtime\\.h|fam_reroll_cost|fam_rule_change_cost|fam_current_alcohol_max|fam_cost_scaler|p87_agent43\" -- src tests | Select-Object -First 120"}
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; Get-ChildItem $ev | Select-Object Name,Length; Write-Output '--- 07 mismatch rows (ROW lines) ---'; Select-String -Path \"$ev\\07_a57_cpp_mismatches_all.txt\" -Pattern '^ROW\\t' | ForEach-Object { $_.Line } | Select-Object -First 40", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+
+Name                                Length
+----                                ------
+01_fam_level_conformance_check.txt     229
+02_a43_vectors_check.txt               174
+03_a41_nonative.txt                   1589
+04_a11_probe_check.txt                 273
+05_a57_check_with_refreshed_pin.txt    258
+06_a39_native_check.txt                410
+07_a57_cpp_mismatches_all.txt        33041
+--- 07 mismatch rows (ROW lines) ---
+ROW	reroll_cost	reroll_cost/scenario/intmin_cached_intmax_count_delta_wrap	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=count=2147483647 raw_count=2147483647 cached_max=-2147483648 i32_delta=-1 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	reroll_cost	reroll_cost/scenario/intmin_cached_count0_delta_wrap	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=count=0 raw_count=0 cached_max=-2147483648 i32_delta=-2147483648 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	reroll_cost_sequences	reroll_cost/sequence/cache_overflow_intmin#step0	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=seq=reroll_cost/sequence/cache_overflow_intmin step=0 count=2147483647 raw_count=2147483647 cached_max=-2147483648 i32_delta=-1 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	reroll_cost_sequences	reroll_cost/sequence/cache_overflow_intmin#step1	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=seq=reroll_cost/sequence/cache_overflow_intmin step=1 count=0 raw_count=0 cached_max=-2147483648 i32_delta=-2147483648 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	rule_change_cost	rule_change_cost/cooked/L02/R00/combo_lookup_minus1_fallback	native=60	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=20 native=60 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L02/R02/combo_lookup_minus1_fallback	native=60	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=20 native=60 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L03/R00/combo_lookup_minus1_fallback	native=90	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=30 native=90 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L03/R02/combo_lookup_minus1_fallback	native=90	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=30 native=90 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L04/R00/combo_lookup_minus1_fallback	native=120	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=40 native=120 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L04/R02/combo_lookup_minus1_fallback	native=120	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=40 native=120 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L01/R00/no_combos_flag_on_single_12	native=12	cpp=30	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=30
+ROW	rule_change_cost	rule_change_cost/cooked/L01/R02/no_combos_flag_on_single_12	native=12	cpp=30	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=30
+ROW	rule_change_cost	rule_change_cost/cooked/L05/R00/no_combos_flag_on_single_12	native=12	cpp=150	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=150
+ROW	rule_change_cost	rule_change_cost/cooked/L05/R98/no_combos_flag_on_single_12	native=12	cpp=180	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=180
+ROW	rule_change_cost	rule_change_cos
+... [truncated 3437 chars]
+~~~~
+
+
+## 38. ASSISTANT (seq 422, 2027-01-01T03:07:00Z)
+
+### Reasoning
+
+The build is in progress (519/658). I have the 30 mismatch rows. Wait — there's an interesting row: `rule_change_cost/synth/fallback/missing_subsystem_single_8 native=6 cpp=22 cat=rule_single_cost_lookup_missing_from_cpp_api` — detail says single_lookup=8 native=6? Hmm, that's a synthetic vector. Let me look at all details later.
+
+Now let me look at what still needs verification:
+1. Check what `fam_level_conformance` produces when pin patched (independently, with current candidate) — to confirm content unchanged except sources pin. Previous session did this; I could redo with a clean approach: run with temporary patched copy in scratch, capture output and diff of generated doc vs committed.
+2. Check `p87_agent43_level_state_vectors.py` with refreshed pin — regenerates vectors and runs the C++ test? Let's check what the script does.
+3. Check p95 crossreview WARN text for exact quotes.
+4. Check main_game_session wiring for rule-change cost / level advancement / MultiplyCostCoin.
+5. Also independent replay: run a43 C++ test exe on native-derived vectors. Wait — a39's 875 vectors are the native ones. a43's vectors doc (generated from candidate data) covers 4075 checks. Is there an independent replay of the original exe outputs through the a43 C++ module? Let me think about what's feasible and valuable.
+
+The P04-A row is: "Fam/skill & level-data runtime vectors (p87) — run p87 Fam/skill runtime vectors on pinned candidate and compare against original exe logic/data expectations; report exact mismatch rows."
+
+What we have:
+- a39 native verifier: runs real exe bodies under Unicorn on 875 vectors derived from cooked levels; checks committed analysis doc matches rerun; PASS (checks the native exe outputs themselves against vectors).
+- a57 native-vs-C++: real exe bodies under Unicorn compared against legacy `fam_skill_runtime.cpp` C++ — 832 checks, 30 mismatches classified.
+- a43 C++ module: 4075 checks pass on p87 vectors doc, and vectors doc generation fails only at stale pin.
+- a1 state contract: fails only stale pins; --allow-source-drift passes.
+- Wiring: main_game_session uses a43 module partially; no rule-change cost call; p95 crossreview WARNs.
+
+Independent replay idea: take the a57 native harness output vectors and drive the *live* a43 module (`p87_agent43`) where representable, or verify that the a43 module's rule-change/reroll functions match native expected values on the 30 divergent cases. Since a43 module implements native semantics directly without legacy `fam_rule_change_cost`, I could write a small scratch harness that calls p87_agent43 functions on the 30 divergent inputs and check whether they match native expected outputs. That would be a real independent check: "legacy API diverges on 30 rows, but live a43 module matches native on representable rows" or identify residual mismatches in a43.
+
+Let me read p87_agent43_fam_level_state.h and .cpp fully to understand the API. From the earlier read (truncated), let me read the file fresh.
+
+Also check a43 test executable output file to see the module's API names. Let me read the header and cpp.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\src\\gameplay\\p87_agent43_fam_level_state.h"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a40\work\par04-a40\cand\src\gameplay\p87_agent43_fam_level_state.h, lines 1-290
+1: // p87 agent-43: recovered Fam/level runtime state for the main-game session.
+2: //
+3: // The session controller (main_game_session.cpp) currently keeps only fixed
+4: // placeholders for the level/round/cost state that the native
+5: // BCS_PlayerProgressSubsystem + BCS_GameLevelDataAsset expose:
+6: //   * game_level_index never advances past 1 and round data is unused,
+7: //   * fam_alcohol_max is hard-coded to 14 instead of GetCurrentFamAlcoholMax,
+8: //   * reroll cost uses the CDO 10 * coin multiplier instead of GetRerollCost.
+9: // This module is the additive, dependency-free (std + fam_skill_runtime.h)
+10: // C++17 state adapter for those recovered native functions. It does not edit
+11: // the existing session adapters; main_game_session can wire to it directly.
+12: //
+13: // Native evidence (shipping Win64 exe SHA-256
+14: // 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082):
+15: //   ResolveGameLevelByIndex     0x144e0aec0  (1-based index -> asset or null)
+16: //   GetCurrentGameLevel         0x144e0a880  (level by Ctx+0x19c)
+17: //   GetRoundData                0x144de6b00  (clamp(edx,1,count)-1; empty ->
+18: //                                             static default round)
+19: //   GetRoundCostBase            0x144de6ab0  (round override > 0 ? override :
+20: //                                             level.RerollCostBase +0x50)
+21: //   GetCurrentFamTableLevel     0x144e0add0  (special end-game branch -> 4,
+22: //                                             else round.FamTableLevel(+4) > 0,
+23: //                                             else Ctx+0x19c)
+24: //   ResolveCurrentFamTableLevel 0x144e0b900  (final-level non-end round with
+25: //                                             round.InternalLevel(+0) >= 2 and
+26: //                                             > Ctx+0x1d8 -> 4, else 0x144e0add0)
+27: //   GetActiveDifficultyModifiers 0x144e0ab30 (manager+0x40 HardModifiers when
+28: //                                             manager && ((level_count > 1 &&
+29: //                                             level_index == level_count) ||
+30: //                                             byte[Ctx+0x254] == 1), else static
+31: //                                             default 0x14874f600)
+32: //   GetCurrentFamAlcoholMax     0x144df0df0  (level null -> 12; else
+33: //                                             fam_current_alcohol_max(round
+34: //                                             FamAlcoholMax, difficulty +0x48))
+35: //   GetRerollCost               0x144df0c30  (base 0x144df0f90, epoch cache
+36: //                                             +0x66c/+0x670, free count
+37: //                                             obj[+0x2b4]+obj[+0x24c],
+38: //                                             difficulty +0x34, priceScale)
+39: //   GetFamRuleChangeCost        0x144df1400  (epoch reset +0x674/+0x678,
+40: //                                             combo/partner lookup 0x144df0940,
+41: //                                             single item lookup 0x144df0840,
+42: //                                             fallback base escalation,
+43: //                                             difficulty +0x38)
+44: //   PayFamRuleChangeCost        0x144df3310  (pay >0 via coin +0x238 clamped,
+45: //                                             always inc changeCount +0x678)
+46: //
+47: // The shipping probe function 0x144480680 is `xor al,al; ret` (constant false),
+48: // so the branches guarded by it follow the false path in this build.
+49: //
+50: // Key native details not covered by fam_skill_runtime.cpp (kept intact here):
+51: //   D1  GetRerollCost writes +0x670 = count only when the epoch mismatches or
+52: //       count < cachedMax; when epoch matches and count >= cachedMax it leaves
+53: //       +0x670 unchanged and returns cost for (count - cachedMax). The owner
+54: //  
+... [truncated 12307 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path analysis\\release_gate\\p95_agent1\\original_crossreview.json -Pattern 'rule.change|levels 2|MultiplyCostCoin|level_index' | Select-Object -First 12 | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+"detail": "19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 2.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 2.0)]}, 2: {'gauge_multiplier': 3, 'coin_multiplier': 3, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 3.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 3.0)]}}",
+"ctx_game_level_index_reads_in_session": 4,
+"ctx_game_level_index_writes_in_session": 0,
+"get_fam_rule_change_cost": 0,
+"pay_fam_rule_change_cost": 0,
+"preview_rule_change_cost": 0
+"detail": "recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider",
+"id": "code.level_advance_and_rule_change_cost_wiring",
+"detail": "handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs",
+"detail": "legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)",
+"detail": "player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h",
+"BCS_FamSkillAbility_MultiplyCostCoin",
+
+~~~~
+
+
+## 39. ASSISTANT (seq 436, 2027-01-01T03:07:17Z)
+
+### Reasoning
+
+The p95 crossreview JSON has details. Let me pull the full relevant entries from `analysis/release_gate/p95_agent1/original_crossreview.json` with check ids and statuses so I can cite them precisely. Also check `main_game_session.cpp` current state at 2c594d42 for calls.
+
+Let me write a small Python to print checks with their id/status/detail from the crossreview JSON where relevant.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/release_gate/p95_agent1/original_crossreview.json',encoding='utf-8'))\nprint(type(d), list(d)[:20] if isinstance(d,dict) else len(d))\ndef walk(o,path=''):\n    if isinstance(o,dict):\n        if 'id' in o and ('status' in o or 'detail' in o or 'ok' in o):\n            s=str(o.get('status',o.get('ok','')))\n            if any(k in json.dumps(o) for k in ['rule_change','level_advance','MultiplyCostCoin','legacy fam:: calls']):\n                print('ID',o.get('id'),'STATUS',s)\n                for k in ('detail','evidence','summary','note'):\n                    if k in o: print('  ',k,':',str(o[k])[:1500])\n        for k,v in o.items(): walk(v,path+'/'+str(k))\n    elif isinstance(o,list):\n        for i,v in enumerate(o): walk(v,path+'/'+str(i))\nwalk(d)\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+<class 'dict'> ['checks', 'counts', 'facts', 'schema', 'tool', 'verdict']
+ID cooked.fam_skills_vs_dossier STATUS PASS
+   detail : 19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 2.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 2.0)]}, 2: {'gauge_multiplier': 3, 'coin_multiplier': 3, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 3.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 3.0)]}}
+ID code.level_advance_and_rule_change_cost_wiring STATUS WARN
+   detail : recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider
+ID code.reroll_cost_rule_multiplier_layer STATUS WARN
+   detail : handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs
+ID code.legacy_fam_divergent_functions_not_live STATUS PASS
+   detail : legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"p87_agent43::|preview_rule_change_cost|get_fam_rule_change_cost|pay_fam_rule_change_cost|game_level_index\" -- src/gameplay/main_game_session.cpp src/gameplay/main_game_session.h src/ps4_app src/playthrough 2>$null | Select-Object -First 50", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+src/gameplay/main_game_session.cpp:735:    input.game_level_index = ctx.game_level_index;
+src/gameplay/main_game_session.cpp:780:    st.game_level_index = ctx.game_level_index;
+src/gameplay/main_game_session.cpp:966:                   "level=" + std::to_string(ctx.game_level_index) +
+src/gameplay/main_game_session.cpp:1837:        input.game_level_index = ctx.game_level_index;
+src/gameplay/main_game_session.h:565:    int game_level_index = 1;
+
+~~~~
+
+
+## 40. ASSISTANT (seq 450, 2027-01-01T03:07:22Z)
+
+### Reasoning
+
+Interesting — p95 crossreview says `get_fam_rule_change_cost` etc. = 0 calls. But I recall main_game_session uses p87_agent43 at 774, 2175 (preview_reroll_cost, current alcohol max maybe). Let me check what p87_agent43 symbols are called in the candidate tree at 2c594d42.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n \"p87_agent43\" -- src/ | Select-Object -First 40; Write-Output '--- calls to agent43 funcs ---'; git grep -n -E \"preview_reroll_cost|current_fam_alcohol_max|get_reroll_cost\\(|make_hud_snapshot|RuleChangeCost|pay_fam_rule|get_fam_rule\" -- src/ | Select-Object -First 40", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 src/gameplay/CMakeLists.txt:129:    p87_agent43_fam_level_state.cpp
-src/gameplay/fam_runtime.h:3:// integrated in p16 via gameplay/fam_skill_runtime.h).
-src/gameplay/fam_runtime.h:76:#include "gameplay/fam_skill_runtime.h"
-src/gameplay/fam_runtime.h:282:  // Recovered Fam skill data (p08; see gameplay/fam_skill_runtime.h). These
-src/gameplay/fam_skill_runtime.cpp:9:#include "gameplay/fam_skill_runtime.h"
-src/gameplay/fam_skill_runtime.cpp:490:int fam_cost_scaler(std::int64_t value, double multiplier_b,
+src/gameplay/main_game_session.cpp:15:#include "gameplay/p87_agent43_fam_level_state.h"
+src/gameplay/main_game_session.cpp:27:namespace fam_level = dg::gameplay::fam::p87_agent43;
+src/gameplay/main_game_session.cpp:774:// adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
+src/gameplay/main_game_session.h:592:    // + BCS_GameLevelDataAsset via p87_agent43_fam_level_state.h). Refreshed on
+src/gameplay/p87_agent43_fam_level_state.cpp:2:// See p87_agent43_fam_level_state.h for native addresses and D1-D4 notes.
+src/gameplay/p87_agent43_fam_level_state.cpp:3:#include "gameplay/p87_agent43_fam_level_state.h"
+src/gameplay/p87_agent43_fam_level_state.cpp:10:namespace dg::gameplay::fam::p87_agent43 {
+src/gameplay/p87_agent43_fam_level_state.cpp:193:  // (SHA-256 d832d43a...); verified entry-by-entry by the p87_agent43 vectors
+src/gameplay/p87_agent43_fam_level_state.cpp:550:}  // namespace dg::gameplay::fam::p87_agent43
+src/gameplay/p87_agent43_fam_level_state.h:88:namespace dg::gameplay::fam::p87_agent43 {
+src/gameplay/p87_agent43_fam_level_state.h:290:}  // namespace dg::gameplay::fam::p87_agent43
+--- calls to agent43 funcs ---
+src/gameplay/bar_rules.cpp:1671:       "0x144df0c30 and GetFamRuleChangeCost 0x144df1400",
 src/gameplay/fam_skill_runtime.cpp:523:int fam_rule_change_cost(const FamRuleChangeCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:528:    return fam_cost_scaler(std::max<std::int64_t>(cost, 0),
-src/gameplay/fam_skill_runtime.cpp:537:  return fam_cost_scaler(count * base, input.price_scale,
-src/gameplay/fam_skill_runtime.cpp:541:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
-src/gameplay/fam_skill_runtime.cpp:557:  const int cost = fam_cost_scaler(effective * base, input.price_scale,
-src/gameplay/fam_skill_runtime.cpp:562:int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-src/gameplay/fam_skill_runtime.h:204:int fam_cost_scaler(std::int64_t value, double multiplier_b,
+src/gameplay/fam_skill_runtime.h:207:struct FamRuleChangeCostInput {
 src/gameplay/fam_skill_runtime.h:218:int fam_rule_change_cost(const FamRuleChangeCostInput& input);
-src/gameplay/fam_skill_runtime.h:237:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input);
-src/gameplay/fam_skill_runtime.h:244:int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-src/gameplay/main_game_session.cpp:15:#include "gameplay/p87_agent43_fam_level_state.h"
-src/gameplay/main_game_session.cpp:27:namespace fam_level = dg::gameplay::fam::p87_agent43;
-src/gameplay/main_game_session.cpp:774:// adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
-src/gameplay/main_game_session.h:592:    // + BCS_GameLevelDataAsset via p87_agent43_fam_level_state.h). Refreshed on
-src/gameplay/p16_agent12_fam_session.h:5:// gameplay/fam_skill_runtime.h (p08 native port 0x144df6270 etc.) plus the
-src/gameplay/p16_agent12_fam_session.h:9://   src/gameplay/fam_skill_runtime.h (public recovered API)
-src/gameplay/p16_agent12_fam_session.h:14:// This header is dependency-free C++17 (std + fam_skill_runtime.h). The host
-src/gameplay/p16_agent12_fam_session.h:24:#include "gameplay/fam_skill_runtime.h"
-src/gameplay/p16_agent37_fam_session.cpp:9:#include "gameplay/fam_skill_runtime.h"
-src/gameplay/p16_agent37_fam_session.cpp:111:  return fam::fam_cost_scaler(std::max(base_cost, 0), 1.0,
-src/gameplay/p16_agent37_fam_session.h:14://                               through fam::fam_cost_scaler (CostScaler
-src/gameplay/p16_agent37_fam_session.h:110:// fam::fam_cost_scaler (floor((1.0 * max(base,0)) * multiplier), clamped to
-src/gameplay/p87_agent43_fam_level_state.cpp:2:// See p87_agent43_fam_level_state.h for native addresses and D1-D4 notes.
-src/gameplay/p87_agent43_fam_level_state.cpp:3:#include "gameplay/p87_agent43_fam_level_state.h"
-src/gameplay/p87_agent43_fam_level_state.cpp:10:namespace dg::gameplay::fam::p87_agent43 {
-src/gameplay/p87_agent43_fam_level_state.cpp:188:  return fam::fam_current_alcohol_max(round.fam_alcohol_max, mult);
-src/gameplay/p87_agent43_fam_level_state.cpp:193:  // (SHA-256 d832d43a...); verified entry-by-entry by the p87_agent43 vectors
-src/gameplay/p87_agent43_fam_level_state.cpp:383:  out.cost = fam::fam_cost_scaler(
+src/gameplay/main_game_session.cpp:809:    ctx.fam_alcohol_max = fam_level::current_fam_alcohol_max(st);
+src/gameplay/main_game_session.cpp:828:    (void)fam_level::get_reroll_cost(st, 0);
+src/gameplay/main_game_session.cpp:840:        fam_level::preview_reroll_cost(rt, ordinal);
+src/gameplay/main_game_session.cpp:850:    const fam_level::RerollCostResult applied = fam_level::get_reroll_cost(rt, ordinal);
+src/gameplay/main_game_session.cpp:1375:        // PayFamRuleChangeCost / IsFamRuleGaugeFull predicate is hypothesized
+src/gameplay/main_game_session.cpp:2177:        fam_level::preview_reroll_cost(st, context.reroll_count + 1);
+src/gameplay/main_game_session.h:497:    // T13 accept/pay decision (PayFamRuleChangeCost / coin/cost predicate is
+src/gameplay/p87_agent43_fam_level_state.cpp:179:int current_fam_alcohol_max(const LevelRuntimeState& state) {
+src/gameplay/p87_agent43_fam_level_state.cpp:336:RerollCostResult get_reroll_cost(LevelRuntimeState& state, int reroll_count) {
+src/gameplay/p87_agent43_fam_level_state.cpp:391:RerollCostResult preview_reroll_cost(const LevelRuntimeState& state,
+src/gameplay/p87_agent43_fam_level_state.cpp:394:  return get_reroll_cost(copy, reroll_count);
 src/gameplay/p87_agent43_fam_level_state.cpp:397:RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state) {
-src/gameplay/p87_agent43_fam_level_state.cpp:415:          ->fam_rule_change_cost_multiplier;
-src/gameplay/p87_agent43_fam_level_state.cpp:449:      out.cost = fam::fam_cost_scaler(clamped,
-src/gameplay/p87_agent43_fam_level_state.cpp:462:      out.cost = fam::fam_cost_scaler(clamped,
-src/gameplay/p87_agent43_fam_level_state.cpp:487:  out.cost = fam::fam_cost_scaler(
-src/gameplay/p87_agent43
-... [truncated 8103 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-ChildItem reports\\tasks\\p87.md | Select-Object Length; Get-Content reports\\tasks\\p87.md -TotalCount 120"}
-~~~~
-
-Output:
-
-~~~~
-
-Length
-------
- 13677
-# p87 - Fam/skill runtime & level-data conformance (p16 split 3/3)
-
-## Summary
-
-Owner agent-50 completed the p87 slice on branch `agent-50/p87`
-(`origin/agent-50/p87` @ `c90237eecbb83e6a16399494e7c211f5ff5dc81f`,
-superseding the wiring baseline `168298e0` and the gauge/artifact follow-up
-`0e191f1c`). Recovered Fam/skill rules and cooked level data are now wired into
-the real session runtime through the additive
-`dg::gameplay::fam::p87_agent43` level/round/cost state module, and the
-recovered `BCS_FamSkillAbility_MultiplyGlassAlcohol` gauge multiplier is
-applied to rule 0001 (x2) and rule 0002 (x3) from native evidence instead of
-caller-guessed policy. Hardcoded session resets were replaced with per-round
-`FamAlcoholMax`, reroll/change costs use native override/base lookup and the
-D1 no-store epoch cache, and deterministic native/parity verification artifacts
-from helpers a1, a11, a39, a41, a43 and a57 are integrated and reproducible.
-
-Build: 504/504 Ninja steps (clang++ 20.1.8, CMake 3.31.6, Ninja 1.13.2);
-`ctest` **160/160 passed** including `gameplay.p87_agent43_level_state_tests`
-(4,075 checks) and all `dg_main_game_session_*`, `p16_agent12`,
-`p16_agent37`, `dg_bar_rules_tests`, `dg_bar_runtime_tests`, and
-`test_p16_agent45_signed_number`. No placeholders or original game binaries are
-committed; the pinned original executable is read only from
-`C:\dgps4-cache\original`.
-
-## Findings
-
-### Recovered native executable and pins
-
-- Original shipping executable: 151,393,064 bytes, SHA-256
-  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
-  (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`). Cache populated with
-  `python bin/ps4-fetch.py ensure` (107 files).
-- Tool versions: Python 3.12.10, capstone 5.0.7, pefile 2024.8.26, unicorn
-  2.1.4, clang++ 20.1.8, MinGW g++ 14.2 (used only for one harness link
-  workaround), CMake 3.31.6, Ninja 1.13.2.
-
-### Level/round/cost runtime (confirmed by native disassembly and Unicorn)
-
-- Cooked data: 5 game levels (`DA_GameLevel_01..05`), 111 total rounds
-  (3/3/3/3/99), 51 level skill items, 30 combos, 89 round override rows.
-- `GetRoundCostBase` `0x144de6ab0`: returns the row override when `> 0`,
-  otherwise the raw level base (`[level+0x50]`, CDO writes 10 at
-  `0x144de68a8`); empty round list uses static row `0x14793b880` and the level
-  base.
-- `GetRoundData` `0x144de6b00`: empty list returns static default row
-  `[InternalLevel=0, FamTableLevel=0, FamAlcoholMax=10, override=0]`.
-- `GetCurrentFamAlcoholMax` `0x144df0df0`: missing subsystem/level returns 12;
-  otherwise uses the current round's `FamAlcoholMax` with difficulty
-  `FamAlcoholMaxMultiplier` (`+0x48`, default 1.0; hard = 1.5) and
-  round-half-even `((2*mult)*base - 0.5) >> 1`, floor 1.
-- `GetRerollCost` `0x144df0c30`: D1 confirmed - on same-epoch
-  `count >= cached_max` the native path returns `cached_max` and does **not**
-  store `+0x66c/+0x670`; delta is 32-bit wrapping `count - cached_max`, clamped
-  `>= 0`; free rerolls come from real `FreeRerollCountSum` `0x144e2da80`;
-  `CostScaler` `0x144decd20` clamps to `[0, INT32_MAX]`.
-- `GetFamRuleChangeCost` `0x144df1400`: epoch mismatch resets `change_count=0`;
-  combo branch uses cached `+0x694 != -1` else `GetComboChangeCost`, and a
-  lookup `-1` falls through to the generic base escalation path; non-combo
-  always calls `GetSingleChangeCost` even with a null table; `change_count+1`
-  wraps in int32.
-- `ResolveCurrentFamTableLevel` `0x144e0b900` reads `InternalLevel` (`+0x0`),
-  not `FamTableLevel` (`+0x4`) (D2 erratum).
-
-### Fam rule gauge multiplier (rule 0002 corrected to x3)
-
-- `DA_FamSkillItem_0001` carries `MultiplyGlassAlcohol` magnitude 2.0 and
-  `MultiplyCostCoin` 2.0; `DA_FamSkillItem_0002` carries the same abilities at
-  magnitude 3.0.
-- Handler `0x144dd4630` computes
-  `max(cvtss2si(2 * float(magnitude) + 0.5f) >> 1, 1)` and calls
-  `0x144df7260`, which stor
-... [truncated 3123 chars]
-~~~~
-
-
-## 70. ASSISTANT (seq 786, 2027-01-01T02:24:51Z)
-
-### Reasoning
-
-The background build output file seems empty so far (still running or output buffered). Let me continue investigating while it builds: I need to check what runtime paths call the legacy `fam_skill_runtime` functions vs the new `p87_agent43` module. Also read the rest of p87 report. And check whether `p87_agent43.cpp` itself calls `fam::fam_current_alcohol_max` and `fam::fam_cost_scaler` from legacy `fam_skill_runtime.cpp` — which has the divergences. Hmm, in `p87_agent43_fam_level_state.cpp` line 188 calls `fam::fam_current_alcohol_max` and `fam_cost_scaler`. p87 report says a43 module implements int32 wrap, combo -1 fallback and lookup semantics itself — but it reuses `fam_cost_scaler` and `fam_current_alcohol_max` from `fam_skill_runtime.cpp`. Need to verify whether those reused functions are conforming (e.g., `fam_cost_scaler` from legacy may be fine? The 30 divergences are in `fam_reroll_cost`, `fam_rule_change_cost`, `get_single_change_cost` etc. In `--cpp-check` output "rule_single_cost_lookup_missing_from_cpp_api" 15 means legacy C++ API lacks single cost lookup - handled in a43).
-
-Let me read rest of p87.md, and examine `main_game_session.cpp` wiring around lines 774-... to see which calls go where. Also check `p87_agent43_fam_level_state.cpp` full details (especially reroll/rule change). Let's do these in parallel.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content reports\\tasks\\p87.md | Select-Object -Skip 120 -First 220"}
-~~~~
-
-Output:
-
-~~~~
-- **a1** `tools/gameplay/p87_agent1_state_contract_verify.py` +
-  `analysis/gameplay/p87_agent1_state_contract_evidence.json` (12,867 B,
-  SHA-256 `64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289`):
-  rawdossier 837 leaf checks, compiled C++ catalog 998 leaf checks, 5,192
-  state rows vs independent oracle (0 mismatches), 4,948 model parity checks,
-  3,800 invariants, 17/17 negative controls, 14/14 wiring checks PASS on
-  `168298e0` (wiring pins still match current head).
-- **a41** `tools/gameplay/p87_agent41_verify.py`: independent verifier plus
-  D1 no-store oracle. Native harness (11,744 vectors) passes with
-  `check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744
-  failed_vectors=0` and `reroll.d1_nostore d1_cases=1736 bad=0` after updating
-  the owner-integrated oracle for rule 0002 x3. `--no-native` passes
-  `check_calls=7 equal_assertions=118 failed_checks=0`.
-
-## Changes
-
-- `src/gameplay/p16_agent37_fam_session.{h,cpp}`: added
-  `fam_session_rule_gauge_multiplier()` sourced from the recovered
-  `MultiplyGlassAlcohol` magnitude (rounding matches `0x144dd4630`); gauge step
-  now uses it (rule 0001 x2, rule 0002 x3, all others x1).
-- `src/gameplay/bar_rules.{h,cpp}`: legacy `advance_fam_rule_gauge()` uses the
-  recovered `abv_multiplier` for gauge step; `FAM-GAUGE` evidence upgraded to
-  High confidence with native handler/address citations; `U12` unresolved entry
-  updated with resolved native policy.
-- `tests/gameplay/p16_agent37_fam_session_test.cpp`, `tests/test_bar_rules.cpp`,
-  `tests/test_bar_runtime.cpp`: rule 0002 x3 expectations, multiplier edge
-  cases (disabled/out-of-range rules -> 1), live Cheer test carry 2.
-- `src/gameplay/main_game_session.{h,cpp}` (wiring baseline `168298e0`):
-  `p87_agent43::LevelRuntimeState` context/mirrors, per-round
-  `current_fam_alcohol_max`, `get_round_cost_base`/`get_round_data`, reroll
-  preview/commit through `GetRerollCost` D1 cache, hard-difficulty flag,
-  `level_runtime` trace events; removed hardcoded `fam_alcohol_max = 14`.
-- `src/gameplay/p87_agent43_fam_level_state.{h,cpp}` + unit test + vector
-  generator/JSON + CMake registration (from a43, integrated).
-- `analysis/gameplay/r15_full_round_trace.txt`: refreshed deterministic golden
-  (548 entries, hash `2971ef4ce91368bd`, 32,051 B, SHA-256
-  `ea2158b1ed443ed02b9d166510910140cc65ff828702a4eecdde4127d9c7f759`).
-- `docs/gameplay/fam_runtime_recovered.md`: documented `0x144dd4630` ->
-  `0x144df7260` (`+0x638`/`+0x63c`) -> `0x144df2fa0` gauge multiplier chain.
-- Integrated helper scripts/evidence/reports: a1, a11, a39, a41, a43, a57
-  (see Findings). Helper branches are `agent-1/help-p87`,
-  `agent-11/help-p87`, `agent-39/help-p87`, `agent-41/help-p87`,
-  `agent-43/help-p87`, `agent-57/help-p87`.
-- Fixed stale `tests/gameplay/test_p16_agent45_signed_number.py` summary
-  expectations (18/12/15) exposed by the full ctest run.
-
-## Verification
-
-Run from `C:\dgps4-a50\repo` with `PYTHONIOENCODING=utf-8` unless noted:
-
-- `cmake --build C:\Users\RDP\AppData\Local\Temp\opencode\p87_build -j 8` -
-  504/504 steps, exit 0.
-- `ctest --test-dir C:\Users\RDP\AppData\Local\Temp\opencode\p87_build
-  --output-on-failure` - **100% tests passed, 0 failed out of 160** (48.0 s).
-- `python tools/gameplay/p87_fam_level_conformance.py` - PASS, 5 levels/111
-  rounds/89 overrides/111+132+84 vectors, SHA-256 `4d01544b...`.
-- `python tools/rev/p87_agent11_level_cost_probe.py --check` - `CHECK OK`,
-  13 functions/553 instructions/16 checks, SHA-256 `f3ef6b23...`.
-- `python tools/gameplay/p87_agent43_level_state_vectors.py` - up to date,
-  720 entries, 261,672 B, SHA-256 `f4df8be3...`.
-- `python tools/rev/p87_agent39_level_cost_native.py` - `CHECK OK`,
-  875 vectors/0 mismatches, 258,555 B, SHA-256 `8a362f74...`.
-- `python tools/rev/p87_agent57_level_cost_native.py --check` - OK
-  byte-identical, 1,208 vectors/1,226 checks, SHA-256 `22f8ead5...`.
-- `python tool
-... [truncated 2779 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\main_game_session.cpp | Select-Object -Skip 770 -First 260"}
-~~~~
-
-Output:
-
-~~~~
-}
-
-// p87: recovered BCS_PlayerProgressSubsystem / BCS_GameManager / level data
-// adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
-// 0x144df0df0/0x144df0c30/0x144e0ab30). SessionContext::round_index is the
-// 1-based round number; native progress+0x274 stores round_index-1 and
-// callers pass +0x274+1 to GetRoundData/GetRoundCostBase.
-fam_level::LevelRuntimeState make_level_runtime_state(const SessionContext& ctx) {
-    fam_level::LevelRuntimeState st;
-    st.game_level_index = ctx.game_level_index;
-    st.round_index = ctx.round_index > 0 ? ctx.round_index - 1 : 0;
-    st.hard_flag =
-        ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
-    st.manager_present = true;
-    st.manager_level_count = fam_level::kCookedGameLevelCount;
-    st.epoch = ctx.level_epoch;
-    st.price_scale = ctx.price_scale;
-    st.free_reroll_base = ctx.free_reroll_base;
-    st.free_reroll_bonus = ctx.free_reroll_bonus;
-    st.reroll_epoch_cache = ctx.reroll_epoch_cache;
-    st.reroll_cached_max = ctx.reroll_cached_max;
-    return st;
-}
-
-void store_reroll_cache(SessionContext& ctx, const fam_level::LevelRuntimeState& st) {
-    // Native GetRerollCost mutates +0x66c/+0x670 only on the epoch-mismatch or
-    // count < cachedMax reset path (D1: same-epoch count>=cachedMax leaves
-    // +0x670 unchanged).
-    ctx.reroll_epoch_cache = st.reroll_epoch_cache;
-    ctx.reroll_cached_max = st.reroll_cached_max;
-}
-
-void refresh_recovered_level_state(SessionContext& ctx) {
-    fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
-    const dg::gameplay::fam::RecoveredGameLevel* level =
-        fam_level::get_current_game_level(st);
-    const int round_number = ctx.round_index > 0 ? ctx.round_index : 1;
-    ctx.hard_modifiers_active = fam_level::select_active_difficulty(st).hard;
-    ctx.fam_alcohol_max = fam_level::current_fam_alcohol_max(st);
-    ctx.reroll_cost =
-        level != nullptr ? fam_level::get_round_cost_base(*level, round_number)
-                         : fam_level::kLevelRerollFallback;
-    ctx.level_round_count =
-        level != nullptr ? static_cast<int>(level->rounds.size()) : 0;
-    ctx.level_fam_alcohol_max =
-        level != nullptr
-            ? fam_level::get_round_data(*level, round_number).fam_alcohol_max
-            : 0;
-    store_reroll_cache(ctx, st);
-}
-
-void sync_reroll_baseline(SessionContext& ctx) {
-    // Host policy: like a Blueprint HUD query with count=0, seed the native
-    // epoch cache on state entry. On an epoch mismatch GetRerollCost stores
-    // (epoch, count=0) and returns cost 0, so the first paid reroll ordinal 1
-    // is charged the recovered round base cost.
-    fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
-    (void)fam_level::get_reroll_cost(st, 0);
-    store_reroll_cache(ctx, st);
-}
-
-bool handle_reroll(SessionContext& ctx, StateMachine& sm, std::string_view state) {
-    // p87: recovered GetRerollCost 0x144df0c30 for the upcoming reroll ordinal
-    // (count = reroll_count + 1). Rejected attempts leave the native epoch
-    // cache untouched. The active Fam rule MultiplyCostCoin multiplier is the
-    // same recovered CostScaler layer used by p16 agent-37.
-    fam_level::LevelRuntimeState rt = make_level_runtime_state(ctx);
-    const int ordinal = ctx.reroll_count + 1;
-    const fam_level::RerollCostResult quote =
-        fam_level::preview_reroll_cost(rt, ordinal);
-    const int cost =
-        fam_session_a37::fam_session_spend_cost(quote.cost, ctx.active_fam_rule_id);
-    if (ctx.progress->coin() < cost) {
-        ctx.record("reroll_rejected", state, sm.tick_index(),
-                   "cost=" + std::to_string(cost) +
-                       " coin=" + std::to_string(ctx.progress->coin()));
-        return true;
-    }
-    // Commit native GetRerollCost cache side effects (+0x66c/+0x670).
-    const fam_level::RerollCostResult applied = fam_level::get_rer
-... [truncated 8438 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\p87_agent43_fam_level_state.cpp | Select-Object -Skip 360 -First 190"}
-~~~~
-
-Output:
-
-~~~~
-    state.reroll_epoch_cache = state.epoch;
-    state.reroll_cached_max = count;
-    delta = 0;
-  }
-  if (delta < 0) {
-    delta = 0;
-  }
-  out.delta = delta;
-
-  const int free = free_reroll_count(state);
-  out.free_count = free;
-  std::int32_t effective = wrap_sub_i32(delta, free);
-  if (effective < 0) {
-    effective = 0;
-  }
-  out.effective_count = effective;
-
-  // 0x144df0c99: difficulty DrinkRerollCostMultiplier (+0x34).
-  const float mult =
-      select_active_difficulty(state).modifiers->drink_reroll_cost_multiplier;
-  out.reroll_multiplier = mult;
-
-  out.cost = fam::fam_cost_scaler(
-      static_cast<std::int64_t>(effective) * static_cast<std::int64_t>(base),
-      static_cast<double>(state.price_scale), static_cast<double>(mult));
-  out.epoch_cache_after = state.reroll_epoch_cache;
-  out.cached_max_after = state.reroll_cached_max;
-  return out;
-}
-
-RerollCostResult preview_reroll_cost(const LevelRuntimeState& state,
-                                     int reroll_count) {
-  LevelRuntimeState copy = state;
-  return get_reroll_cost(copy, reroll_count);
-}
-
-RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state) {
-  RuleChangeCostResult out;
-  out.price_scale = state.price_scale;
-
-  // 0x144df1414..0x144df145d: epoch mismatch zeroes changeCount (+0x678),
-  // +0x698/+0x6a0, byte +0x6b0, byte +0x6a8, -1 in +0x6ac and +0x6b4, and
-  // stores the new epoch in +0x674. Native does NOT reset +0x694
-  // (selected_combo_cost) on this path. Only changeCount changes the numeric
-  // result computed below; the selector-cache fields are not read here.
-  if (state.change_epoch_cache != state.epoch) {
-    state.change_count = 0;
-    state.change_epoch_cache = state.epoch;
-  }
-  out.change_count_after = state.change_count;
-  out.change_epoch_after = state.change_epoch_cache;
-
-  const float change_mult =
-      select_active_difficulty(state).modifiers
-          ->fam_rule_change_cost_multiplier;
-  out.change_multiplier = change_mult;
-
-  // 0x144df147a..0x144df1484: selection level = ResolveGameLevelByIndex(
-  // GetCurrentFamTableLevel(Ctx)).
-  const int table_level = get_fam_table_level(state);
-  const RecoveredGameLevel* selection_level =
-      get_level_data(state, table_level);
-  const CookedLevelCosts* cost_table =
-      selection_level != nullptr
-          ? find_cooked_level_costs(selection_level->level_index)
-          : nullptr;
-  out.level_index_used =
-      selection_level != nullptr ? selection_level->level_index : 0;
-
-  const bool combo_or_partner =
-      state.selected_is_combo || state.selected_partner_id != 0;
-  const bool level_has_combos =
-      selection_level != nullptr && selection_level->fam_skill_combos_count != 0;
-
-  if (combo_or_partner && selection_level != nullptr && level_has_combos) {
-    // 0x144df14a0..0x144df14d7: cached +0x694 != -1 else 0x144df0940.
-    out.used_combo_branch = true;
-    int candidate = state.selected_combo_cost;
-    if (candidate == -1) {
-      candidate = get_combo_change_cost(cost_table, state.selected_item_id,
-                                        state.selected_partner_id);
-      if (candidate != -1) {
-        out.used_combo_lookup = true;
-      }
-    }
-    out.lookup_cost = candidate;
-    if (candidate != -1) {
-      const std::int64_t clamped = candidate < 0 ? 0 : candidate;
-      out.cost = fam::fam_cost_scaler(clamped,
-                                      static_cast<double>(state.price_scale),
-                                      static_cast<double>(change_mult));
-      return out;
-    }
-  } else {
-    // 0x144df14cc..0x144df14d2: GetSingleChangeCost(level, currentItem).
-    const int candidate =
-        get_single_change_cost(cost_table, state.selected_item_id);
-    out.lookup_cost = candidate;
-    if (candidate != -1) {
-      out.used_single_lookup = true;
-      const std::int64_t clamped = candidate < 0 ? 0 : candidate;
-      out.cost = fam::fam_cost_scaler
-... [truncated 3690 chars]
-~~~~
-
-
-## 71. ASSISTANT (seq 804, 2027-01-01T02:25:25Z)
-
-### Reasoning
-
-Interesting — the p87 report says "the session runtime uses the conforming p87_agent43 module", but `main_game_session.cpp` calls:
-- `fam_level::get_reroll_cost` — conforming module.
-- `refresh_recovered_level_state` uses `fam_level::get_round_cost_base`, get_round_data, current_fam_alcohol_max — the module's `current_fam_alcohol_max` likely calls `fam::fam_current_alcohol_max`. Need to check whether legacy `fam_current_alcohol_max` is conforming. In a57 `--cpp-check`, the divergences listed: `reroll_int32_delta_wrap` 4 (legacy `fam_reroll_cost`), `rule_combo_lookup_minus1_falls_back_generic` 9 (legacy `fam_rule_change_cost`), `rule_single_cost_lookup_missing_from_cpp_api` 15 (legacy API lacks field), `rule_generic_change_count_int32_overflow` 2 (legacy rule change). So `fam_cost_scaler` and `fam_current_alcohol_max` appear conforming, but let's verify: a43 calls `fam::fam_current_alcohol_max(round.fam_alcohol_max, mult)` and test says it matches. But there's a subtlety: a43's own `current_fam_alcohol_max` maybe handles wrapper; the legacy helper might have a subtle divergence? Let's check tests and vector results in built tests.
-
-Wait, however: is `main_game_session.cpp` the actual session runtime? It calls `fam_level::preview_reroll_cost` for quote and `fam_level::get_reroll_cost` for commit. Also handle_reroll uses `fam_session_a37::fam_session_spend_cost`. There's no rule change handling in session? grep for `get_fam_rule_change_cost` in main_game_session. Let me search.
-
-Also, question: what exactly is P04-A row? Need to re-read the parity audit row to make sure we cover the right thing. Let me read `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` par04 row.
-
-Also check build status/output. Let me do these in parallel.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport re\nt=open('docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md',encoding='utf-8').read()\ni=t.find('par04')\nprint(t[max(0,i-1500):i+5000])\n\""}
-~~~~
-
-Output:
-
-~~~~
-Traceback (most recent call last):
-  File "<string>", line 3, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: 'docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md'
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; git grep -n -E \"preview_rule_change_cost|get_fam_rule_change_cost|pay_fam_rule_change_cost|make_hud_snapshot|p87_agent43|fam_rule_change_cost\\(\" -- src/gameplay/main_game_session.cpp src/gameplay/main_game_session.h src/gameplay/*.cpp | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-src/gameplay/fam_skill_runtime.cpp:523:int fam_rule_change_cost(const FamRuleChangeCostInput& input) {
-src/gameplay/main_game_session.cpp:15:#include "gameplay/p87_agent43_fam_level_state.h"
-src/gameplay/main_game_session.cpp:27:namespace fam_level = dg::gameplay::fam::p87_agent43;
-src/gameplay/main_game_session.cpp:774:// adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
-src/gameplay/main_game_session.h:592:    // + BCS_GameLevelDataAsset via p87_agent43_fam_level_state.h). Refreshed on
-src/gameplay/p87_agent43_fam_level_state.cpp:2:// See p87_agent43_fam_level_state.h for native addresses and D1-D4 notes.
-src/gameplay/p87_agent43_fam_level_state.cpp:3:#include "gameplay/p87_agent43_fam_level_state.h"
-src/gameplay/p87_agent43_fam_level_state.cpp:10:namespace dg::gameplay::fam::p87_agent43 {
-src/gameplay/p87_agent43_fam_level_state.cpp:193:  // (SHA-256 d832d43a...); verified entry-by-entry by the p87_agent43 vectors
-src/gameplay/p87_agent43_fam_level_state.cpp:397:RuleChangeCostResult get_fam_rule_change_cost(LevelRuntimeState& state) {
+src/gameplay/p87_agent43_fam_level_state.cpp:398:  RuleChangeCostResult out;
 src/gameplay/p87_agent43_fam_level_state.cpp:493:RuleChangeCostResult preview_rule_change_cost(const LevelRuntimeState& state) {
 src/gameplay/p87_agent43_fam_level_state.cpp:495:  return get_fam_rule_change_cost(copy);
 src/gameplay/p87_agent43_fam_level_state.cpp:498:RuleChangePayment pay_fam_rule_change_cost(LevelRuntimeState& state,
 src/gameplay/p87_agent43_fam_level_state.cpp:500:  const RuleChangeCostResult quote = get_fam_rule_change_cost(state);
 src/gameplay/p87_agent43_fam_level_state.cpp:521:LevelHudSnapshot make_hud_snapshot(const LevelRuntimeState& state,
-src/gameplay/p87_agent43_fam_level_state.cpp:545:  out.rule_change_cost_preview = preview_rule_change_cost(state).cost;
-src/gameplay/p87_agent43_fam_level_state.cpp:550:}  // namespace dg::gameplay::fam::p87_agent43
-
+src/gameplay/p87_agent43_fam_level_state.cpp:537:  out.fam_alcohol_max = current_fam_alcohol_max(state);
+src/gameplay/p87_agent43_fam_level_state.cpp:543:  out.reroll_cost_preview = preview_reroll_cost(state, reroll_count).cost;
+src/gameplay/p87_agent43_fam_level_state.h:39://   GetFamRuleChangeCost        0x144df1400  (epoch reset +0x674/+0x678,
+src/gameplay/p87_agent43_fam_level_state.h:44
+... [truncated 2407 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -5948,1385 +3082,285 @@ src/gameplay/p87_agent43_fam_level_state.cpp:550:}  // namespace dg::gameplay::f
 Input:
 
 ~~~~
-{"command": "$p='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\ac797c539c7743173967dd76e081935a511d4334\\sh_2cf0cf729001O69W88X1E1DQKh.out'; (Get-Item $p -ErrorAction SilentlyContinue).Length; Get-Content $p -Tail 20 -ErrorAction SilentlyContinue; Get-Process -Id 7044 -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('data/gameplay/game_levels.json',encoding='utf-8')) if __import__('os').path.exists('data/gameplay/game_levels.json') else None\nprint('exists',d is not None)\n\" 2>&1; Get-ChildItem data\\gameplay -Filter '*level*' -ErrorAction SilentlyContinue | Select-Object Name,Length; Get-ChildItem analysis\\gameplay\\extracted\\data -Filter '*level*' -ErrorAction SilentlyContinue | Select-Object Name,Length", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-0
+exists False
 
-  Id  CPU StartTime
-  --  --- ---------
-7044 1.19 1/1/2027 2:21:03 AM
+Name             Length
+----             ------
+level_looks.json   2491
+levels.json       31352
+game_levels.json  31339
+level_looks.json   1883
 
 
 ~~~~
 
 
-## 72. ASSISTANT (seq 822, 2027-01-01T02:25:38Z)
+## 41. ASSISTANT (seq 464, 2027-01-01T03:07:27Z)
 
 ### Reasoning
 
-The audit doc path differs. Let me locate it. Also build still running? PID 7044 CPU 1.19 — maybe `cmake --build` launched ninja child; check processes. Output 0 bytes because output is piped through Select-Object -Last 25 (which buffers until completion). So need wait for completion notification. Fine.
+Let me look at main_game_session.cpp lines 770-870 and 2160-2190 and 1360-1385 to see exactly the wiring status. Also check the `src/gameplay/main_game_session.cpp` around 1375 for T13.
 
-Find the parity audit doc.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a40\\repo\\docs -Recurse -Filter '*PARITY*' | Select-Object FullName; Get-ChildItem C:\\dgps4-a40\\work\\par04-a40\\cand\\docs -Recurse -Filter '*PARITY*' | Select-Object FullName; cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-ChildItem reports\\tasks\\par04.md,reports\\tasks\\p95.md -ErrorAction SilentlyContinue | Select-Object FullName,Length"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName
---------
-C:\dgps4-a40\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md
-C:\dgps4-a40\work\par04-a40\cand\docs\parity
-C:\dgps4-a40\work\par04-a40\cand\docs\parity_playthrough.md
-C:\dgps4-a40\work\par04-a40\cand\docs\parity.md
-C:\dgps4-a40\work\par04-a40\cand\docs\gameplay\bar_parity_p15.md
-C:\dgps4-a40\work\par04-a40\cand\docs\ui\p18_agent29_parity.md
-C:\dgps4-a40\work\par04-a40\cand\reports\tasks\p95.md
-
-
-Exit code: 1
-~~~~
+And check build progress later. Let me read those snippets.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,hashlib\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nvg=d['vectors']\nfor k,v in vg.items():\n    print(k, len(v) if isinstance(v,list) else type(v).__name__)\n\""}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nlines=open('src/gameplay/main_game_session.cpp',encoding='utf-8').read().splitlines()\nfor a,b in [(770,870),(1365,1395),(2168,2185)]:\n    print('=== lines %d-%d ==='%(a,b))\n    for i in range(a-1,min(b,len(lines))): print('%d: %s'%(i+1,lines[i]))\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-default_round 1
-difficulty_selection 15
-level_data 32
-round_selection 54
-single_lookup 147
-combo_lookup 99
-alcohol_max 123
-table_level 194
-reroll_sequences 22
-rule_change_sequences 27
-hud_snapshots 6
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Process ninja,clang++,clang,lld-link,cmd -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,CPU,StartTime | Sort-Object StartTime | Select-Object -Last 12"}
-~~~~
-
-Output:
-
-~~~~
-
-  Id ProcessName  CPU StartTime
-  -- -----------  --- ---------
- 408 ninja       0.05 1/1/2027 2:21:03 AM
-9084 ninja       1.88 1/1/2027 2:21:03 AM
-5448 cmd         0.02 1/1/2027 2:25:43 AM
-
-
-Exit code: 1
-~~~~
-
-
-## 73. ASSISTANT (seq 840, 2027-01-01T02:25:44Z)
-
-### Reasoning
-
-Hmm, ninja processes have low CPU (1.88) and started 2:21:03 AM. Current? Let me check time. Possibly build is stalled waiting or piping? Actually maybe `cmake --build` invoked ninja which is compiling but clang processes absent. Let me check child processes / full process list. Could be stalled. Let me check current time and processes.
-
-Also read audit doc par04 section from repo (the repo main has it; candidate may not include docs/ps4?). Let's read.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Date; Get-CimInstance Win32_Process -Filter \"ParentProcessId=7044 OR ParentProcessId=408 OR ParentProcessId=9084\" | Select-Object ProcessId,Name,CommandLine | Format-List; Get-CimInstance Win32_Process -Filter \"Name='clang++.exe' OR Name='lld-link.exe' OR Name='ninja.exe' OR Name='cmd.exe'\" | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-Table -Wrap"}
-~~~~
-
-Output:
-
-~~~~
-
-Friday, January 1, 2027 2:25:49 AM
-
-
-ProcessId   : 8616
-Name        : conhost.exe
-CommandLine : \??\C:\Windows\system32\conhost.exe 0x4
-
-ProcessId   : 6344
-Name        : cmake.exe
-CommandLine : "C:\Program Files\CMake\bin\cmake.exe" --build C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build 
-              --parallel 4
-
-ProcessId   : 9084
-Name        : ninja.exe
-CommandLine : "C:\ProgramData\chocolatey\lib\ninja\tools\ninja.exe" -j 4
-
-ProcessId   : 7164
-Name        : CLANG_~1.EXE
-CommandLine : C:\PROGRA~1\LLVM\bin\CLANG_~1.EXE -DDG_PERF_REPO_ROOT=\"C:/dgps4-a40/work/par04-a40/cand\" 
-              -DDG_PLATFORM_LINUX=0 -DDG_PLATFORM_PS4=0 -DDG_PLATFORM_WINDOWS=1 -DDG_VERSION_MAJOR=0 
-              -DDG_VERSION_MINOR=1 -DDG_VERSION_PATCH=0 -DDG_VERSION_STRING=\"0.1.0\" 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/perf/include -IC:/dgps4-a40/work/par04-a40/cand/src 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/platform/.. -IC:/dgps4-a40/work/par04-a40/cand/src/render/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/video -IC:/dgps4-a40/work/par04-a40/cand/src/video/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/audio/include -O3 -DNDEBUG -std=c++20 -D_DLL -D_MT -Xclang 
-              --dependent-lib=msvcrt -Wall -Wextra -Wpedantic -MD -MT 
-              src/perf/CMakeFiles/dg_perf_harness.dir/perf_harness_main.cpp.obj -MF 
-              src\perf\CMakeFiles\dg_perf_harness.dir\perf_harness_main.cpp.obj.d -o 
-              src/perf/CMakeFiles/dg_perf_harness.dir/perf_harness_main.cpp.obj -c 
-              C:/dgps4-a40/work/par04-a40/cand/src/perf/perf_harness_main.cpp
-
-ProcessId   : 8264
-Name        : CLANG_~1.EXE
-CommandLine : C:\PROGRA~1\LLVM\bin\CLANG_~1.EXE -DDG_HOST_AV_REPO_ROOT=\"C:/dgps4-a40/work/par04-a40/cand\" 
-              -DDG_PLATFORM_LINUX=0 -DDG_PLATFORM_PS4=0 -DDG_PLATFORM_WINDOWS=1 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/host_av/.. -IC:/dgps4-a40/work/par04-a40/cand/src/runtime/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/avsync/.. -IC:/dgps4-a40/work/par04-a40/cand/src/video 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/video/.. -IC:/dgps4-a40/work/par04-a40/cand/src/render/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/platform/.. -IC:/dgps4-a40/work/par04-a40/cand/src/text/../.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/audio/include -IC:/dgps4-a40/work/par04-a40/cand/src/assets/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src -O3 -DNDEBUG -std=c++20 -D_DLL -D_MT -Xclang 
-              --dependent-lib=msvcrt -Wall -Wextra -Wpedantic -MD -MT 
-              src/host_av/CMakeFiles/dg_host_av_cli.dir/host_av_cli.cpp.obj -MF 
-              src\host_av\CMakeFiles\dg_host_av_cli.dir\host_av_cli.cpp.obj.d -o 
-              src/host_av/CMakeFiles/dg_host_av_cli.dir/host_av_cli.cpp.obj -c 
-              C:/dgps4-a40/work/par04-a40/cand/src/host_av/host_av_cli.cpp
-
-ProcessId   : 4884
-Name        : CLANG_~1.EXE
-CommandLine : C:\PROGRA~1\LLVM\bin\CLANG_~1.EXE -DDG_PLATFORM_LINUX=0 -DDG_PLATFORM_PS4=0 -DDG_PLATFORM_WINDOWS=1 
-              -DDG_UI_HAVE_D04_RENDERER=1 -DDG_UI_HAVE_REAL_ASSETS=1 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/playthrough/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/playthrough/../.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/boot_harness/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/bootslice/.. -IC:/dgps4-a40/work/par04-a40/cand/src 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/loc_ui/../.. -IC:/dgps4-a40/work/par04-a40/cand/src/loc_ui/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/text/../.. -IC:/dgps4-a40/work/par04-a40/cand/src/ui/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/render/.. -IC:/dgps4-a40/work/par04-a40/cand/src/video 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/video/.. 
-              -IC:/dgps4-a40/work/par04-a40/cand/src/persistence/in
-... [truncated 2193 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python -c \"\nt=open(r'C:\\dgps4-a40\\repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md',encoding='utf-8').read()\ni=t.find('par04')\nprint('idx',i)\nprint(t[max(0,i-2500):i+3500])\n\""}
-~~~~
-
-Output:
-
-~~~~
-idx 6813
-nd confirm failure is detected.
-- **P01-D Entry wiring trace:** trace port entry/`RuntimeEngine` initialization
-  against original exe entry xrefs/pseudocode; cite concrete call/flow/order
-  differences and whether they are fixed, harmless or blockers.
-- **P01-E Startup to first frame:** capture/trace startup through first rendered
-  frame on port vs original reference trace/capture; report timing/state/frame
-  mismatches with evidence.
-
-### par02 � ELF/recompile integrity and original logic recovery vs original exe
-- **P02-A Symbol/function coverage:** compare ELF symbols/strings/functions
-  against original exe pseudocode/xrefs/dumps; list unimplemented, guessed,
-  stub or invented logic presented as complete.
-- **P02-B Independent ELF rebuild:** rebuild the ELF from the canonical tree and
-  compare hash/bytes with the candidate embedded ELF (be81fbd2 / d6942f9a /
-  a1b86d9f / current); explain any diff or confirm byte-identical.
-- **P02-C Recovered logic review:** pick one non-trivial subsystem and compare
-  port implementation instruction-by-instruction/constant-by-constant against
-  original exe pseudocode; report exact branch/value mismatches.
-- **P02-D Shader/ELF embedding consistency:** extract the candidate PKG and
-  verify embedded ELF + 7 shader blobs (8cfd506e / current) match declared
-  source pins; negative control must reject stale ELF/shaders.
-- **P02-E Build pipeline fidelity:** review build scripts/compile flags/input
-  tree for clean-room substitutions or stale objects; compare against
-  original-derived requirements and report fixes.
-
-### par03 � Scoring, result and session logic vs original (p86)
-- **P03-A Scoring vectors:** run p86 scoring tests/vectors and derive the
-  expected values from original exe logic/constants/tables; report exact
-  mismatch count and diff rows.
-- **P03-B Result transitions:** compare coin/score/result/session state machine
-  transitions against original pseudocode/traces; list concrete state/order
-  differences.
-- **P03-C Scoring integration hooks:** verify scoring hooks are present, fresh
-  and actually invoked in the integrated runtime vs original call flow; report
-  wiring gaps.
-- **P03-D Boundary cases:** test zero/max/ties/skip/replay scoring edge cases
-  against original behavior; list expected vs actual.
-- **P03-E Re-derive formula/constants:** independently extract scoring
-  formula/constants from `C:\dgps4-cache\original` and compare with port code;
-  flag invented formulas or wrong constants.
-
-### par04 � Fam/skill and level-data vs original (p87)
-- **P04-A Fam/skill runtime vectors:** run p87 runtime vectors and compare with
-  original exe logic/data expectations; report exact mismatch rows.
-- **P04-B Level-data generators:** run p87 level-data generators and diff
-  outputs (schema, values, row counts, hashes) against original cooked data.
-- **P04-C Slice freshness/merge check:** verify p87 blobs/pins are fresh in the
-  candidate and match source branches; report stale/partial merges.
-- **P04-D Exhaustive harness/boundaries:** run exhaustive p87 vector harness and
-  boundary vectors against expected/original outputs; report mismatch counts.
-- **P04-E Generator/transform review:** review generator/transform code against
-  original data schema/pseudocode; report fidelity gaps and fixes.
-
-### par05 � UI, menus, fonts, screens and frames vs original captures (p88/p90)
-- **P05-A UI tests + screens/fonts:** run p88/p90 UI/screens/font tests; compare
-  candidate screens/fonts/atlas (including U+00D7, overlays, disabled-title and
-  version items) to original captures; list pixel/layout/text mismatches.
-- **P05-B Real original frame capture:** capture fresh original frames with the
-  p88/WARP capture harness; compare candidate frames against them with
-  pixel/diff metrics + mismatch list.
-- **P05-C Menu/flow comparison:** compare menu/UI flow states/transitions
-  against original screenshots/video/captures;
-... [truncated 2105 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content reports\\tasks\\p95.md -TotalCount 140"}
-~~~~
-
-Output:
-
-~~~~
-# p95 - Final release-gate rerun & truthful signoff refresh
-
-## Summary
-
-Owner: agent-2, branch `agent-2/p95`. This task re-runs the wave-5 final
-release gate on an integrated candidate tree, verifies the 15 p85 blockers
-against real outputs, refreshes the release sign-off status, and confirms the
-root cause and fix status of the user-reported PS4 crash on the interim
-TEST-ONLY package `https://gofile.io/d/izfkEH6A`
-(`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256
-`6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`).
-
-Truthful verdict: **BLOCKED (NOT RELEASE_READY)**. The refreshed evidence bundle
-and final gate verdict are in `analysis/release_gate/final/` and
-`analysis/release_gate/final_verdict.json`; **0/12 physical PS4 console gates
-PASS** (12 PENDING, no console hardware exists in the fleet), so no hardware
-sign-off is claimed. Exact refreshed per-component statuses, blocker list,
-commands and exit codes are recorded below in this report after the refresh
-run.
-
-## Findings
-
-### Candidate integration and data/test refresh
-
-- Merged p87 (`385fbe40`) and adopted P95-30 cross-review (`110606d3`).
-- Regenerated `data/gameplay/*.json` + `data/gameplay/index.json` +
-  `analysis/gameplay/gameplay_fragment.json` from the current sources
-  (`analysis/gameplay/extracted/index.json` sha256
-  `1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56`,
-  `analysis/gameplay/data_assets.json` sha256
-  `bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576`,
-  1,280,887 B). `compile_gameplay_data.py --check` exits 0 (25 datasets,
-  index sha `ce1c8587...`, fragment sha `75ca8457...`); content is unchanged
-  apart from source pin fields/diagnostics.
-- Updated the pinned tests to the refreshed deterministic hashes:
-  `tests/assets/test_compile_gameplay_data.py` (22/22 OK) and
-  `tests/test_bar_runtime.cpp` (7/7 OK); clean host Release build/CTest is
-  198/198 PASS in the refreshed evidence.
-- `tools/gameplay/p95_agent1_original_crossreview.py` now exits 0 with
-  **14 PASS / 2 WARN / 0 FAIL** (original exe 151,393,064 B sha256
-  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
-  8/8 real-body pins, cooked data vs runtime 0 issues, data pins PASS,
-  compile semantics 0 diffs). The two WARNs are real recovered-logic gaps:
-  session never advances `game_level_index` / charges Fam rule-change cost,
-  and `MultiplyCostCoin` is layered after native `GetRerollCost`.
-
-### User crash root cause (interim TEST-ONLY package `6c411665...`)
-
-Three concrete defects caused the PS4 crash error:
-
-1. **Missing boot files** in the interim payload: `analysis/gameplay/blueprint_probe.json`
-   (expected sha256 `f65d1295...`), `analysis/gameplay/extracted/event_scripts/title.json`
-   (`f393fbe3...`) and `analysis/video/video_inventory.json` (`a706f8b9...`).
-2. **Stale action-policy movie manifest**: interim payload carried action-policy
-   `prepared_movies_manifest.json` sha256 `1df0c144...` instead of the canonical
-   uniform720 manifest `370f53cf...` (292,017 B, 85/85 1280x720).
-3. **Host-mangled shader path in ELF/eboot**: the interim embedded ELF
-   (`be81fbd2...`) contained `C:/Program Files/Git/app0/assets/shaders` from
-   MSYS path conversion, so PS4 renderer initialization receives an invalid
-   on-console path. Fixed by build-time path-conversion guard (`683910ea`,
-   `MSYS_NO_PATHCONV=1` / `MSYS2_ARG_CONV_EXCL`).
-
-Canonical fixed single-file package (agreed by p93/p95 helpers):
-`IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, 2,784,952,320 B, sha256
-`c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`
-(md5 `2ff15c6578807a96f54cb398f18ca41a`), official link
-`https://gofile.io/d/mIkbc6ge` (mirrors `shdjU7So`, `bIQhZEZ8`); embedded ELF
-`a1b86d9f...` (8,561,560 B), eboot `38ff5b9e...` (6,904,240 B). The withdrawn
-a50 upload `https://gofile.io/d/3riUYlij` (`14681c9e...`, 2,784,821,248 B) is
-rejected bec
-... [truncated 4270 chars]
-~~~~
-
-
-## 74. ASSISTANT (seq 858, 2027-01-01T02:26:02Z)
-
-### Reasoning
-
-Great. P95 report itself mentions p87 recovered-logic WARNs: "unreachable levels 2-5 / uncharged rule-change cost / MultiplyCostCoin scaling layer." That's important for P04-A runtime parity. Let me read p95 report verification and the p95 crossreview script findings for p87 WARNs — `tools/gameplay/p95_agent1_original_crossreview.py` and `analysis/release_gate/p95_agent1/original_crossreview.json`. That gives independent evidence of runtime gaps. Need to check exact WARN text/code (session never advances game_level_index / charges Fam rule-change cost, MultiplyCostCoin layered after native GetRerollCost).
-
-For P04-A: "Fam/skill runtime vectors: run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows." So we need to run p87 runtime vector tests against candidate and compare expected outputs (which derive from original exe logic/data). The candidate's p87 tests: `dg_p87_agent43_level_state_tests` 720 vectors from original-derived JSON; `p87_agent39` native Unicorn 875 vectors; `p87_agent57` 1208 vectors; conformance; a41; etc.
-
-Mismatch rows to report:
-1. Pinning/staleness failures on candidate 2c594d42 (because p95 commit 393df311 refreshed levels.json source pins):
-   - `p87_fam_level_conformance.py` fails with expected/actual levels.json sha mismatch (this is a fail-closed source pin; content identical; only pin metadata).
-   - `p87_agent43_level_state_vectors.py` fails check on levels_data_sha256 pin.
-   - `p87_agent57_level_cost_native.py --check` fails with same levels.json sha pin; after pinning updated hash, regenerated JSON differs only in `source_of_truth/source_files/normalized_levels_json/sha256` (we confirmed diff count 1).
-   - `p87_agent1_state_contract_verify.py --check` fails on 5 stale wiring file pins; `--allow-source-drift` passes content checks.
-2. Runtime/forced logic mismatches:
-   - Legacy `fam_skill_runtime.cpp` --cpp-check: 30 mismatches across 832 compared cases: exact rows (4 reroll_int32_delta_wrap, 9 rule_combo_lookup_minus1_falls_back_generic, 2 rule_generic_change_count_int32_overflow, 15 rule_single_cost_lookup_missing_from_cpp_api). Need exact mismatch vector IDs from the JSON (`known_native_vs_cpp_divergences` maybe lists ids) so report can give exact rows.
-   - Session runtime reachability/wiring gaps: main_game_session wires p87_agent43 for refresh, reroll quote/commit; but does NOT call rule-change cost (`get_fam_rule_change_cost`/`pay_fam_rule_change_cost`) — rule change cost uncharged; doesn't advance game_level_index (levels 2-5 unreachable); `MultiplyCostCoin` applied after native GetRerollCost via `fam_session_spend_cost` (layering difference vs native?). Also possibly `handle_reroll` uses preview then re-runs get_reroll_cost; conforming.
-   - Also check whether `main_game_session` calls `fam_level::make_hud_snapshot`? grep says no. Maybe HUD uses ctx fields.
-3. Need verify session trace output vs expected? There may be session tests (`r15_full_round_trace`). The p87 report says trace golden refreshed. We can run `dg_main_game_session_*` tests via ctest once build finishes. Could run a session scenario to compare `level_runtime`/`reroll` records vs original data expectations. Possibly the session tests already include those.
-
-Let's inspect the p95 crossreview for p87 WARNs and the a57 known divergence ids. Also check candidate build progress later.
-
-Let's inspect `analysis/release_gate/p95_agent1/original_crossreview.json` for p87 warnings, and `analysis/gameplay/p87_agent57_level_cost_native.json` known divergences with vector ids. Also see what the a57 script does for `--cpp-check` and how to extract exact mismatch rows. We ran it earlier with scratch patch showing counts; need the exact vector ids and expected vs actual values for the 30 mismatch rows. Let's output those from a57 JSON's `known_native_vs_cpp_divergences` or by running cpp-check and capturing mismatches. Let's check the JSON structure first.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json'))\nprint(json.dumps(d.get('known_native_vs_cpp_divergences'),indent=1)[:6000])\nprint('---p95 crossreview p87-ish---')\ne=json.load(open('analysis/release_gate/p95_agent1/original_crossreview.json'))\nprint(list(e.keys()))\nfor k,v in e.items():\n    s=json.dumps(v)\n    if 'p87' in s.lower() or 'rule-change' in s.lower() or 'game_level' in s.lower() or 'MultiplyCostCoin' in s:\n        print('KEY',k, s[:4000])\n\" 2>&1 | Select-Object -First 140"}
-~~~~
-
-Output:
-
-~~~~
-[
- {
-  "cpp": "int64 count/cached_max arithmetic in fam_reroll_cost.",
-  "id": "reroll_int32_delta_wrap",
-  "native": "0x144df0c8a sub ebx,eax (32-bit); subsequent cmovs clamps negative wrapped delta to 0.",
-  "summary": "Same-epoch count>=cached_max with a count-cached_max difference that overflows int32: native subtracts in 32-bit (e.g. count=INT_MAX, cached_max=INT_MIN -> -1 -> clamped 0, cost 0); C++ subtracts in int64 and scales the huge positive difference (capped cost) while returning the unchanged cached_max (owner D1 fix present at 4f5336df)."
- },
- {
-  "cpp": "FamRuleChangeCostInput fields stop at combo_cost_lookup; non-combo branch unconditionally uses base_change_cost and change_count.",
-  "id": "rule_single_cost_lookup_missing_from_cpp_api",
-  "native": "0x144df14cc call 0x144df0840; 0x144df1502 cmp esi,-1; 0x144df151e..0x144df1533 CostScaler(max(esi,0), price, mult).",
-  "summary": "GetFamRuleChangeCost non-combo path always calls 0x144df0840 GetSingleChangeCost(tableLevel,selected) and uses any result != -1 as a direct cost (negative values clamp to 0); C++ FamRuleChangeCostInput has no single_cost_lookup field and always computes the generic base*(change_count+1) formula."
- },
- {
-  "cpp": "fam_rule_change_cost::if (has_combo_or_partner && level_has_combos) returns fam_cost_scaler(max(cost,0),...) without the -1 fallback.",
-  "id": "rule_combo_lookup_minus1_falls_back_generic",
-  "native": "0x144df14c5 call 0x144df0940; 0x144df1502 cmp esi,-1; je 0x144df153c generic branch.",
-  "summary": "Combo branch with cached_combo_cost==-1 and combo lookup result==-1 falls through to the generic base*(change_count+1) path in native; C++ treats combo_cost_lookup=-1 as cost 0 (max(-1,0)) and returns scaler(0)=0."
- },
- {
-  "cpp": "int64_t count = static_cast<int64_t>(input.change_count) + 1; if (count < 0) count = 0;",
-  "id": "rule_generic_change_count_int32_overflow",
-  "native": "0x144df15e9..0x144df15fa add eax,1; cmovs eax,edi; test eax,eax; cmovs eax,edi.",
-  "summary": "Generic change_count+1 wraps in 32 bits natively: change_count==INT_MAX -> INT_MIN -> clamped 0 -> cost 0. C++ adds in int64 so INT_MAX+1 is huge (capped scaled cost)."
- }
-]
----p95 crossreview p87-ish---
-['checks', 'counts', 'facts', 'schema', 'tool', 'verdict']
-KEY checks [{"detail": "size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082", "id": "exe.identity", "status": "PASS"}, {"detail": "8/8 real-body sha256 pins match", "id": "exe.real_body_pins", "mismatches": [], "status": "PASS"}, {"detail": "5/5 entry16 pins match (CalcVictoryCoinReward/AddCoin path)", "id": "exe.function_entry_bytes", "mismatches": [], "status": "PASS"}, {"detail": "VA 0x144de68a8 bytes=c743500a000000 expected=c743500a000000 (mov dword [rbx+0x50],0xa)", "id": "exe.cdo_default_reroll_base", "status": "PASS"}, {"detail": "19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 2.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 2.0)]}, 2: {'gauge_multiplier': 3, 'coin_multiplier': 3, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 3.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 3.0)]}}", "id": "cooked.fam_skills_vs_dossier", "issues": [], "status": "PASS"}, {"detail": "InitialAlcoholMax=14, hard=1.5/0006/2.0, search=4/5, selfdestruct=3, unlocked=2; issues=0", "id": "cooked.main_game_rule_vs_dossier_runtime", "issues": [], "status": "PASS"}, {"detail": "levels=5 rounds=111 items=51 combos=30; L1 serialized-absent defaults={'levelIndex': None, 'rerollCostBase': None, 'dossier_reroll_cost_base': 10}; issues=0", "id": "cooked.game_levels_vs_dossier_runtime", "issues": [], "status": "PASS"}, {"detail": "actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576; stale-pin datasets=0; index stale=False", "
-... [truncated 2790 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\ne=json.load(open('analysis/release_gate/p95_agent1/original_crossreview.json'))\ndef walk(x,path=''):\n    if isinstance(x,dict):\n        for k,v in x.items(): walk(v,path+'/'+str(k))\n    elif isinstance(x,list):\n        for i,v in enumerate(x): walk(v,path+'['+str(i)+']')\n    else:\n        s=str(x)\n        if any(t in s for t in ['game_level_index','rule-change','MultiplyCostCoin','rule_change','p87_agent43','uncharged']):\n            print(path,':',s[:600])\nwalk(e)\n\" 2>&1 | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-/checks[4]/detail : 19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 2.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 2.0)]}, 2: {'gauge_multiplier': 3, 'coin_multiplier': 3, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 3.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 3.0)]}}
-/checks[12]/detail : recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider
-/checks[12]/id : code.level_advance_and_rule_change_cost_wiring
-/checks[13]/detail : handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_r
-/checks[14]/detail : legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)
-/checks[15]/detail : player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h
-/facts/fam/rule_magnitudes/1/effects[1][0] : BCS_FamSkillAbility_MultiplyCostCoin
-/facts/fam/rule_magnitudes/2/effects[1][0] : BCS_FamSkillAbility_MultiplyCostCoin
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nfor g in ['reroll_sequences','rule_change_sequences','hud_snapshots']:\n    arr=d['vectors'][g]\n    print('==',g,len(arr))\n    print(json.dumps(arr[0])[:900])\n\" 2>&1 | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-== reroll_sequences 22
-{"name": "d1_native_cached_max_unchanged", "state": {"game_level_index": 1, "round_index": 0, "end_round_one_based": 3, "end_round_flag": false, "table_level_threshold": 0, "hard_flag": false, "epoch": 7, "price_scale": 1.0, "reroll_epoch_cache": -1, "reroll_cached_max": 0, "free_reroll_base": 0, "free_reroll_bonus": 0, "manager_present": true, "manager_level_count": 5}, "calls": [0, 1, 1, 2, 3], "expected": [{"cost": 0, "base_cost": 10, "count": 0, "delta": 0, "free_count": 0, "effective_count": 0, "epoch_cache_after": 7, "cached_max_after": 0, "reroll_multiplier": 1.0}, {"cost": 10, "base_cost": 10, "count": 1, "delta": 1, "free_count": 0, "effective_count": 1, "epoch_cache_after": 7, "cached_max_after": 0, "reroll_multiplier": 1.0}, {"cost": 10, "base_cost": 10, "count": 1, "delta": 1, "free_count": 0, "effective_count": 1, "epoch_cache_after": 7, "cached_max_after": 0, "reroll_multip
-== rule_change_sequences 27
-{"name": "l1_single_lookup_repeat_pay_no_escalation", "state": {"game_level_index": 1, "round_index": 0, "end_round_one_based": 3, "end_round_flag": false, "table_level_threshold": 0, "hard_flag": false, "epoch": 1, "price_scale": 1.0, "selected_item_id": 3, "selected_partner_id": 0, "selected_is_combo": false, "selected_combo_cost": -1, "change_epoch_cache": 1, "change_count": 0, "manager_present": true, "manager_level_count": 5}, "steps": [{"op": "pay", "coin_before": 1000}, {"op": "pay", "coin_before": 950}, {"op": "quote"}], "expected": [{"cost": 50, "used_combo_branch": false, "used_combo_lookup": false, "used_single_lookup": true, "used_base_escalation": false, "lookup_cost": 50, "base_cost": 0, "escalation_count": 0, "change_count_after": 1, "change_epoch_after": 1, "level_index_used": 1, "price_scale": 1.0, "change_multiplier": 1.0, "coin_before": 1000, "coin_after": 950}, {"cost
-== hud_snapshots 6
-{"name": "l1_default", "state": {"game_level_index": 1, "round_index": 0, "end_round_one_based": 3, "end_round_flag": false, "table_level_threshold": 0, "hard_flag": false, "epoch": 0, "price_scale": 1.0, "selected_item_id": 3, "selected_partner_id": 0, "selected_is_combo": false, "selected_combo_cost": -1, "change_epoch_cache": 0, "change_count": 0, "manager_present": true, "manager_level_count": 5, "reroll_epoch_cache": 0, "reroll_cached_max": 0, "free_reroll_base": 0, "free_reroll_bonus": 0}, "reroll_count": 1, "expected": {"game_level_index": 1, "round_index": 0, "round_number": 1, "level_round_count": 3, "level_name": "DA_GameLevel_01", "internal_level": 0, "fam_table_level": 1, "resolved_fam_table_level": 1, "fam_alcohol_max": 6, "hard_modifiers_active": false, "reroll_cost_base": 10, "reroll_count": 1, "reroll_cost_preview": 10, "change_count": 0, "rule_change_cost_preview": 50, "
-
-~~~~
-
-
-## 75. ASSISTANT (seq 876, 2027-01-01T02:26:21Z)
-
-### Reasoning
-
-Very useful. The p95 crossreview WARNs provide independent evidence for runtime wiring gaps. Let me inspect checks[14] and [15] fully, and count checks statuses. Also need the exact 30 mismatch rows from a57 `--cpp-check`. Let me look at the a57 JSON/mismatches or script's cpp-check mode output. Search script around cpp-check to see how mismatches are recorded; maybe script prints mismatch IDs and expected/actual if `--cpp-check --json`? Let me grep the script for "cpp_check".
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\ne=json.load(open('analysis/release_gate/p95_agent1/original_crossreview.json'))\nprint('verdict',e['verdict']); print('counts',e['counts'])\nfor i in range(12,len(e['checks'])):\n    c=e['checks'][i]\n    print('\\n---',i,c.get('id'),c.get('status'))\n    for k,v in c.items():\n        if k not in ('id','status'): print(' ',k,':',json.dumps(v)[:1600])\n\""}
-~~~~
-
-Output:
-
-~~~~
-verdict PASS
-counts {'fail': 0, 'pass': 14, 'total': 16, 'warn': 2}
-
---- 12 code.level_advance_and_rule_change_cost_wiring WARN
-  counts : {"apply_level_start_key_items": 0, "check_level_advance": 0, "ctx_game_level_index_reads_in_session": 4, "ctx_game_level_index_writes_in_session": 0, "evaluate_advance_condition": 0, "get_fam_rule_change_cost": 0, "pay_fam_rule_change_cost": 0, "preview_rule_change_cost": 0}
-  detail : "recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider"
-
---- 13 code.reroll_cost_rule_multiplier_layer WARN
-  detail : "handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs"
-
---- 14 code.legacy_fam_divergent_functions_not_live PASS
-  detail : "legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)"
-  live_bad : {}
-
---- 15 code.session_defaults_match_cooked PASS
-  detail : "player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h"
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent57_level_cost_native.py -Pattern 'cpp_check|cpp-check|mismatch_ids|mismatches|classification|divergence' | Select-Object -Last 60"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\rev\p87_agent57_level_cost_native.py:35:  python tools/rev/p87_agent57_level_cost_native.py --cpp-check
-tools\rev\p87_agent57_level_cost_native.py:39:analysis/gameplay/p87_agent57_level_cost_native.json.  `--cpp-check` 
-compiles a
-tools\rev\p87_agent57_level_cost_native.py:42:the known API-shape divergences.  No temporary file is committed or left 
-behind.
-tools\rev\p87_agent57_level_cost_native.py:4973:def build_known_divergences() -> list[dict]:
-tools\rev\p87_agent57_level_cost_native.py:5093:        "known_native_vs_cpp_divergences": build_known_divergences(),
-tools\rev\p87_agent57_level_cost_native.py:5097:            "cpp_check": "python 
-tools/rev/p87_agent57_level_cost_native.py --cpp-check",
-tools\rev\p87_agent57_level_cost_native.py:5492:                    "reroll_d1_writeback_state_divergence",
-tools\rev\p87_agent57_level_cost_native.py:5536:def run_cpp_check(doc: dict, image: ExeImage) -> int:
-tools\rev\p87_agent57_level_cost_native.py:5593:        # Build lookup indexes for classification.
-tools\rev\p87_agent57_level_cost_native.py:5606:        mismatches: list[tuple[str, str, str, str]] = []
-tools\rev\p87_agent57_level_cost_native.py:5620:                mismatches.append(
-tools\rev\p87_agent57_level_cost_native.py:5651:        for group, vid, actual, expected in mismatches:
-tools\rev\p87_agent57_level_cost_native.py:5665:        print("mismatch classification:")
-tools\rev\p87_agent57_level_cost_native.py:5667:            print("  (no mismatches)")
-tools\rev\p87_agent57_level_cost_native.py:5679:            print("UNEXPECTED MISMATCHES:")
-tools\rev\p87_agent57_level_cost_native.py:5687:            "result: all mismatches are classified known native-vs-C++ 
-"
-tools\rev\p87_agent57_level_cost_native.py:5688:            "divergences"
-tools\rev\p87_agent57_level_cost_native.py:5733:        "--cpp-check",
-tools\rev\p87_agent57_level_cost_native.py:5785:    return run_cpp_check(doc, image)
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nfor g in ['reroll_sequences','rule_change_sequences','hud_snapshots']:\n    print('==',g)\n    for e in d['vectors'][g]:\n        print('  ',e.get('name'), 'calls' if 'calls' in e else '', e.get('calls') or [s.get('op') for s in e.get('steps',[])])\n\""}
-~~~~
-
-Output:
-
-~~~~
-== reroll_sequences
-   d1_native_cached_max_unchanged calls [0, 1, 1, 2, 3]
-   d1_count_below_cached_resets_baseline calls [2, 2, 3, 4, 5]
-   free_rerolls_subtracted calls [0, 1, 3, 4, 5]
-   free_negative_sum_clamped calls [1, 2]
-   free_sum_wraps_negative_clamped calls [1]
-   epoch_change_resets_baseline calls [2, 5]
-   epoch_mismatch_initial_count calls [1, 2]
-   negative_cached_max_delta_offset calls [0, 1]
-   negative_count_clamped_zero calls [-5, -1, 0, 1]
-   level1_base10_hard_flag_mult_still_1 calls [1, 2]
-   level2_base20 calls [1, 2]
-   level4_base40 calls [1, 2]
-   level5_round1_base50_hard_natural calls [1, 2]
-   level5_round11_override60_hard_natural calls [1, 2]
-   level5_round99_override60 calls [1, 2]
-   price_scale_half calls [1, 2, 3]
-   price_scale_float32_0_9 calls [1]
-   price_scale_1_25 calls [1, 2]
-   manager_missing_fallback_base10 calls [1, 2]
-   level_index_out_of_range_fallback_base10 calls [1]
-   round_clamped_high_override60 calls [1]
-   decrement_below_baseline_then_charge calls [5, 2, 3, 4, 5]
-== rule_change_sequences
-   l1_single_lookup_repeat_pay_no_escalation  ['pay', 'pay', 'quote']
-   l1_missing_item_base_escalation  ['pay', 'quote', 'pay', 'quote']
-   l2_combo_lookup_then_pay  ['quote', 'pay', 'quote']
-   l2_combo_cached_cost_used_without_lookup  ['quote', 'pay']
-   l2_combo_miss_falls_to_base_not_single  ['pay', 'quote']
-   single_branch_item_lookup_without_combo_or_partner  ['quote']
-   partner_only_combo_miss_falls_to_base_not_single  ['pay', 'quote']
-   l1_no_combos_combo_flag_falls_to_single_lookup  ['quote']
-   l5_table2_combo_hit_uses_level2_table  ['quote', 'pay']
-   l5_table2_combo_miss_base_uses_level5_override60  ['pay', 'quote']
-   l5_table3_combo_hit_uses_level3_table  ['quote']
-   l5_table3_combo_reversed_miss_base60  ['quote']
-   l5_table1_selection_level1_single_hit  ['quote']
-   l5_table1_selection_level1_single_miss_base50  ['quote']
-   l5_table3_single_lookup_level3  ['quote']
-   epoch_reset_keeps_combo_cache_555  ['quote', 'pay']
-   epoch_reset_then_escalation  ['quote', 'pay', 'quote']
-   zero_lookup_cost_pay_skips_coin  ['pay', 'quote']
-   manager_missing_base_fallback10  ['quote', 'pay']
-   price_scale_half_lookup  ['quote']
-   price_scale_0_9_lookup_and_base  ['quote']
-   price_scale_0_9_base_escalation  ['quote']
-   coin_clamp_and_negative_coin_allowed  ['pay', 'pay', 'pay']
-   change_count_overflow_to_zero  ['quote']
-   scaler_clamps_int32_max  ['quote']
-   negative_change_count_pay_increments_to_zero  ['pay']
-   hard_level_round_cost_multiplier_still_1  ['quote']
-== hud_snapshots
-   l1_default  []
-   l5_round99_end_flag_table4  []
-   l5_round99_end_flag_false_table3  []
-   l5_round9_internal2_resolved4  []
-   l2_hard_flag  []
-   manager_missing  []
-
-~~~~
-
-
-## 76. ASSISTANT (seq 894, 2027-01-01T02:26:32Z)
-
-### Reasoning
-
-Now let's see the a57 `run_cpp_check` to know output format and maybe get exact mismatch vector ids. It prints only group counts? Let's read lines 5536-5695.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\rev\\p87_agent57_level_cost_native.py | Select-Object -Skip 5535 -First 165"}
-~~~~
-
-Output:
-
-~~~~
-def run_cpp_check(doc: dict, image: ExeImage) -> int:
-    source = build_cpp_harness_source(doc)
-    compiler = os.environ.get("CXX")
-    if not compiler:
-        compiler = shutil.which("clang++")
-        if not compiler:
-            candidate = r"C:\Program Files\LLVM\bin\clang++.exe"
-            compiler = candidate if Path(candidate).exists() else shutil.which("g++")
-    if not compiler:
-        print("no C++ compiler found (set CXX or install clang++)", file=sys.stderr)
-        return 2
-    runtime_cpp = REPO_ROOT / CPP_RUNTIME_REL
-    include_dir = REPO_ROOT / "src"
-    tmp_dir = Path(
-        tempfile.mkdtemp(prefix="p87_agent57_cpp_", dir=tempfile.gettempdir())
-    )
-    try:
-        harness_cpp = tmp_dir / "harness.cpp"
-        harness_exe = tmp_dir / "harness.exe"
-        harness_cpp.write_text(source, encoding="utf-8")
-        ver = subprocess.run(
-            [compiler, "--version"], capture_output=True, text=True, timeout=60
-        )
-        compiler_version = (
-            ver.stdout.splitlines()[0].strip() if ver.stdout else compiler
-        )
-        print(f"compiler: {compiler}")
-        print(f"compiler_version: {compiler_version}")
-        print(f"harness_source_bytes: {len(source.encode('utf-8'))}")
-        cmd = [
-            compiler,
-            "-std=c++20",
-            "-O2",
-            "-I",
-            str(include_dir),
-            str(harness_cpp),
-            str(runtime_cpp),
-            "-o",
-            str(harness_exe),
-        ]
-        comp = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=180
-        )
-        if comp.returncode != 0:
-            print("C++ compilation FAILED", file=sys.stderr)
-            print(comp.stdout, file=sys.stderr)
-            print(comp.stderr, file=sys.stderr)
-            return 2
-        run = subprocess.run(
-            [str(harness_exe)], capture_output=True, text=True, timeout=120
-        )
-        if run.returncode != 0:
-            print(
-                f"harness execution FAILED rc={run.returncode}: {run.stderr}",
-                file=sys.stderr,
-            )
-            return 2
-        # Build lookup indexes for classification.
-        vectors = doc["vectors"]
-        doc_index = {
-            "reroll_cost": {v["id"]: v for v in vectors["reroll_cost"]},
-            "reroll_sequences": {
-                v["id"]: v for v in vectors["reroll_cost_sequences"]
-            },
-            "rule_change_cost": {
-                v["id"]: v for v in vectors["rule_change_cost"]
-            },
-        }
-        summaries: dict[str, tuple[int, int, int]] = {}
-        total_line = None
-        mismatches: list[tuple[str, str, str, str]] = []
-        for line in run.stdout.splitlines():
-            parts = line.split("\t")
-            if not parts:
-                continue
-            if parts[0] == "SUMMARY" and len(parts) == 5:
-                summaries[parts[1]] = (
-                    int(parts[2]),
-                    int(parts[3]),
-                    int(parts[4]),
-                )
-            elif parts[0] == "TOTAL" and len(parts) == 2:
-                total_line = int(parts[1])
-            elif parts[0] == "MISMATCH" and len(parts) == 5:
-                mismatches.append(
-                    (parts[1], parts[2], parts[3], parts[4])
-                )
-        if len(summaries) != 5 or total_line is None:
-            print("unexpected harness output format", file=sys.stderr)
-            print(run.stdout, file=sys.stderr)
-            return 2
-        print("")
-        print("native-vs-C++ parity summary:")
-        order = [
-            "cost_scaler",
-            "alcohol_max",
-            "reroll_cost",
-            "reroll_cost_sequences",
-            "rule_change_cost",
-        ]
-        total_pass = 0
-        total_fail = 0
-        for group in order:
-            total, passed, failed = summaries[group]
-            total_pass += pa
-... [truncated 2354 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\fam_skill_runtime.cpp | Select-Object -Skip 485 -First 110"}
-~~~~
-
-Output:
-
-~~~~
-// ---------------------------------------------------------------------------
-// Costs - 0x144decd20 / 0x144df1400 / 0x144df0c30
-// ---------------------------------------------------------------------------
-
-int fam_cost_scaler(std::int64_t value, double multiplier_b,
-                    double multiplier_c) {
-  // Native 0x144decd20 ABI: xmm0 = double value, xmm1 = float b
-  // (priceScale), xmm2 = float c (multiplier).  The public C++ API widens
-  // the two float parameters to double, so round them back to float32
-  // exactly as the native prologue's `cvtss2sd` sees them.
-  const float b_f = static_cast<float>(multiplier_b);
-  const float c_f = static_cast<float>(multiplier_c);
-  double b = static_cast<double>(b_f);
-  double c = static_cast<double>(c_f);
-  // Both invalid inputs fall back to the constant at 0x146926338 = 1.0f
-  // (`! _finite((double)x) || x < 0.0f`), not 0.9 for c.
-  if (!std::isfinite(b) || b < 0.0) {
-    b = 1.0;
-  }
-  if (!std::isfinite(c) || c < 0.0) {
-    c = 1.0;
-  }
-  // mulsd xmm2, xmm10 (double(b) * double(value)); mulsd xmm2, xmm0 (c)
-  const double product = (b * static_cast<double>(value)) * c;
-  // roundpd floor -> minsd(result, 0x14695a190 = 2147483647.0) ->
-  // maxsd(result, 0.0) -> cvttsd2si eax.  SSE MIN/MAX return the second
-  // operand when either input is NaN, hence the negated comparisons.
-  double result = std::floor(product);
-  if (!(result < 2147483647.0)) {
-    result = 2147483647.0;
-  }
-  if (!(result > 0.0)) {
-    result = 0.0;
-  }
-  return static_cast<int>(result);
-}
-
-int fam_rule_change_cost(const FamRuleChangeCostInput& input) {
-  if (input.has_combo_or_partner && input.level_has_combos) {
-    const std::int64_t cost =
-        input.combo_cost_cached == -1 ? input.combo_cost_lookup
-                                      : input.combo_cost_cached;
-    return fam_cost_scaler(std::max<std::int64_t>(cost, 0),
-                           input.price_scale, input.fam_rule_change_mult);
-  }
-  const std::int64_t base =
-      std::max<std::int64_t>(input.base_change_cost, 0);
-  std::int64_t count = static_cast<std::int64_t>(input.change_count) + 1;
-  if (count < 0) {
-    count = 0;
-  }
-  return fam_cost_scaler(count * base, input.price_scale,
-                         input.fam_rule_change_mult);
-}
-
-FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
-  const std::int64_t base = std::max(input.base_cost, 0);
-  const std::int64_t count = std::max(input.change_count, 0);
-  std::int64_t delta = 0;
-  int new_max = 0;
-  if (input.cache_epoch == input.current_epoch && count >= input.cached_max) {
-    // Native 0x144df0c67..0x144df0c87 jge path skips both cache stores; the
-    // +0x670 cached max stays at cached_max (erratum D1, p87 agent-11).
-    delta = count - input.cached_max;
-    new_max = input.cached_max;
-  } else {
-    delta = 0;
-    new_max = static_cast<int>(count);
-  }
-  const int free_count = std::max(input.free_count, 0);
-  const std::int64_t effective = std::max<std::int64_t>(delta - free_count, 0);
-  const int cost = fam_cost_scaler(effective * base, input.price_scale,
-                                   input.reroll_mult);
-  return FamRerollCostResult{cost, input.current_epoch, new_max};
-}
-
-int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
-                            float difficulty_multiplier) {
-  if (!round_fam_alcohol_max.has_value()) {
-    return kFamAlcoholMaxFallback;
-  }
-  // Native 0x144df0df0 arithmetic tail (0x144df0e5c..0x144df0eaf):
-  //   mult = difficulty->[+0x48] (float)
-  //   if (!_finite((double)mult) || mult < 0.0f) mult = 1.0f;
-  //   base = (int)round->[+0x8]                (int32, NOT via float32)
-  //   xmm1 = ((double)mult + (double)mult) * (double)base;  // cvtdq2pd
-  //   xmm1 -= 0.5;
-  //   rax = cvtsd2si(xmm1);  // int64 round-to-nearest-even
-  //   rax >>= 1;             // sar rax,1 (arithmetic)
-  //   if (rax < 1) retu
-... [truncated 734 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content src\\gameplay\\p87_agent43_fam_level_state.cpp | Select-Object -Skip 150 -First 220"}
-~~~~
-
-Output:
-
-~~~~
-int resolve_current_fam_table_level(const LevelRuntimeState& state) {
-  if (state.manager_present && state.manager_level_count > 1 &&
-      state.game_level_index == state.manager_level_count) {
-    const std::int32_t round_number = wrap_add_i32(state.round_index, 1);
-    if (round_number != state.end_round_one_based) {
-      const RecoveredGameLevel* level =
-          get_level_data(state, state.game_level_index);
-      if (level != nullptr) {
-        const RecoveredGameLevelRound& round =
-            get_round_data(*level, round_number);
-        // D2: native 0x144e0b96f reads dword ptr [rax] = InternalLevel(+0).
-        if (round.internal_level >= 2 &&
-            round.internal_level > state.table_level_threshold) {
-          return kFinalFamTableLevel;
-        }
-      }
-    }
-  }
-  return get_fam_table_level(state);
-}
-
-int free_reroll_count(const LevelRuntimeState& state) {
-  // 0x144e2da80: eax = [obj+0x2b4] + [obj+0x24c]; 0x144df0cca clamps <0.
-  const std::int32_t sum =
-      wrap_add_i32(state.free_reroll_base, state.free_reroll_bonus);
-  return sum < 0 ? 0 : sum;
-}
-
-int current_fam_alcohol_max(const LevelRuntimeState& state) {
-  const RecoveredGameLevel* level = get_current_game_level(state);
-  if (level == nullptr) {
-    return kAlcoholMaxFallback;
-  }
-  const RecoveredGameLevelRound& round =
-      get_round_data(*level, wrap_add_i32(state.round_index, 1));
-  const float mult =
-      select_active_difficulty(state).modifiers->fam_alcohol_max_multiplier;
-  return fam::fam_current_alcohol_max(round.fam_alcohol_max, mult);
-}
-
-const std::vector<CookedLevelCosts>& cooked_level_costs() {
-  // Transcribed from analysis/gameplay/extracted/data/game_levels.json
-  // (SHA-256 d832d43a...); verified entry-by-entry by the p87_agent43 vectors
-  // test against the raw-derived vectors and fam::recovered_game_levels().
-  static const std::vector<CookedLevelCosts> kLevels = {
-      CookedLevelCosts{
-          /*level_index=*/1,
-          /*name=*/"DA_GameLevel_01",
-          /*items=*/{{1, 100}, {3, 50}, {4, 100}, {5, 50}, {7, 100}},
-          /*combos=*/{},
-      },
-      CookedLevelCosts{
-          /*level_index=*/2,
-          /*name=*/"DA_GameLevel_02",
-          /*items=*/{{1, 100},
-                     {3, 50},
-                     {8, 100},
-                     {19, 200},
-                     {9, 200},
-                     {5, 50},
-                     {7, 100}},
-          /*combos=*/{{false, 8, 9, 210},
-                      {false, 1, 19, 210},
-                      {false, 8, 7, 210},
-                      {false, 8, 1, 140},
-                      {false, 3, 19, 175},
-                      {true, 0, 0, 0}},
-      },
-      CookedLevelCosts{
-          /*level_index=*/3,
-          /*name=*/"DA_GameLevel_03",
-          /*items=*/{{2, 100},
-                     {8, 100},
-                     {9, 200},
-                     {11, 200},
-                     {12, 200},
-                     {19, 200},
-                     {13, 200},
-                     {6, 200},
-                     {14, 300},
-                     {5, 50},
-                     {7, 100}},
-          /*combos=*/{{false, 2, 12, 210},
-                      {false, 19, 11, 280},
-                      {false, 14, 19, 350},
-                      {false, 14, 12, 350},
-                      {false, 14, 9, 350},
-                      {false, 13, 11, 280},
-                      {false, 13, 6, 280},
-                      {false, 13, 2, 210},
-                      {true, 0, 0, 0}},
-      },
-      CookedLevelCosts{
-          /*level_index=*/4,
-          /*name=*/"DA_GameLevel_04",
-          /*items=*/{{2, 100},
-                     {8, 100},
-                     {9, 200},
-                     {11, 200},
-                     {12, 200},
-                     {19, 200},
-                     {13, 200},
-                     {14, 300},
-                     {15, 200},
-                  
-... [truncated 3511 chars]
-~~~~
-
-
-## 77. ASSISTANT (seq 912, 2027-01-01T02:27:02Z)
-
-### Reasoning
-
-Important detail: p87 report says legacy `fam_skill_runtime.cpp` intentionally not changed. But p95 crossreview says separate legacy divergent functions `fam_next_reroll_cost`/`fam_rule_change_cost` have no live callers, and 30 divergences remain legacy-API-only. Wait — a57 --cpp-check compiles against `fam_skill_runtime.cpp` functions: `fam_cost_scaler` (0 mismatches), `fam_current_alcohol_max` (0 mismatches?), `fam_reroll_cost` and `fam_rule_change_cost`. But the report's 30 mismatches are in legacy API, while the live session uses `p87_agent43` module. However, `p87_agent43` module does call `fam::fam_current_alcohol_max` and `fam::fam_cost_scaler`, which the a57 harness shows have 0 mismatches presumably. And `p16_agent37_fam_session.cpp` uses `fam_cost_scaler`. What about `fam_reroll_cost` legacy callers? p95 says live callers of divergent `fam_next_reroll_cost`/`fam_rule_change_cost` = none. Wait `fam_reroll_cost` vs `fam_next_reroll_cost`? Let me grep for callers of `fam_reroll_cost` in src to verify. Earlier grep showed only definition in fam_skill_runtime.cpp and header, plus tests. Yes no live callers in src.
-
-But there's subtlety: session handle_reroll preview/commit calls `fam_level` module which uses `fam::fam_cost_scaler` for scaling; that has 0 mismatches across 34 cost_scaler vectors? Actually a57 cost_scaler group: 34 vectors match. Good.
-
-However, also note `p87_agent43` `get_fam_rule_change_cost` uses `fam_cost_scaler`; and implements int32 wrap etc. Its own vectors (720 entries) pass on candidate — assuming compiled test passes. And `p87_agent43` runtime module is wired in `main_game_session` for refresh, reroll preview/commit, and no rule change cost wiring (not called). So P04-A findings:
-
-Runtime vector verification on candidate:
-- p87 runtime vectors expected from original exe logic/data:
-  - a39 native exe bodies Unicorn: PASS 875 vectors, 0 mismatches, 0 oracle mismatches, 6 store-path hits/0 no-store etc. Actually counts: 15 functions 875 vectors. This exercises original exe bodies.
-  - a43 module C++ test: need run via ctest; expect 4,075 checks 0 failures, 720 vector entries in 11 groups (720 entries includes sequences; actual top-level entries? Vector arrays lengths sum: 1+15+32+54+147+99+123+194+22+27+6 = 720). PASS.
-  - a57 native-vs-C++: native JSON 1,208 top-level vectors/1,226 checks from a57 real exe bodies. `--cpp-check`: 832 total? Wait 832 = 281? Let's check group totals. Earlier output: ALL total=832 match=802 mismatch=30. Groups: cost_scaler 34? alcohol_max 281? reroll_cost 263? reroll_cost_sequences 4? rule_change_cost 236? Sum 34+281+263+4+236=818? No 34+281=315, +263=578, +4=582, +236=818. Hmm ALL total=832. Maybe sequences count steps? Need exact group summary output from earlier run. We captured only ALL line maybe. We can rerun script with scratch pin patch (need scratch edits in candidate worktree; revert afterward) to capture full exact output with group totals and classification samples. But we shouldn't leave candidate worktree dirty. We can also run via wrapper that monkeypatches source hash in memory? The script loaded as module; but --cpp-check calls `main` maybe reading file and checking pin. Easiest temporarily patch the pin in candidate worktree and revert. But since candidate build is running, editing candidate files may affect build? Build reads files; don't edit files that are being compiled. Tools/rev Python script isn't part of build, so safe. Still revert after.
-
-But wait: a57 --cpp-check compares legacy C++ functions not the live p87_agent43 module. There's mention "a43's replay of a39's 875 vectors through p87_agent43 had not been pushed". The a43 test uses 720 vectors derived from cooked data and original logic but not the same 875 a39 native vectors. Yet a43 test is the live module's vector suite. Also a41 native harness compiles runtime with legacy functions and p16 adapters maybe. We should run a41 native harness (needs g++ objects) maybe expensive; the build will produce static libs/objs. p87 report claims a41 native PASS with `check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744 failed_vectors=0`. We can reproduce with a41 script after build. It compiles 3 runtime sources using g++ into temp dir; manageable. That harness exercises `fam_current_alcohol_max` etc and p16 adapters? Let's inspect the a41 script's native harness details later.
-
-Also need check "p87 runtime vectors" actual candidate tests: ctest includes `gameplay.p87_agent43_level_state_tests` and others. Need run those individually. Build is in progress; check output soon. Build started 2:21; current maybe 2:28. Let's check process/log. Earlier output file 0 bytes because buffered through `Select-Object -Last 25`; PowerShell waits for command completion before Select-Object emits. Fine, notification will come. Could take ~5 min for 504 steps with 4 parallel. Let's continue analysis meanwhile.
-
-We need to verify the "runtime" side: whether main_game_session's runtime trace output matches expected original data expectations. P04-A asks "run p87 runtime vectors and compare with original exe logic/data expectations; report exact mismatch rows." Could include:
-- vector suites pass for p87_agent43 (live module) and a39 native exe bodies; but session wiring never uses rule-change-cost or advances levels. This is a wiring mismatch row rather than vector mismatch.
-- 30 C++ mismatches in legacy `fam_skill_runtime.cpp` (API intentionally not fixed). Since they are not called by live session, classify as legacy API-only mismatch; exact rows (30) need listing or classification summary + all IDs.
-
-Let me extract exact 30 mismatch rows by modifying a57 run_cpp_check? We can run the harness directly by importing module and replicating, or simpler: patch script pin in scratch, run `--cpp-check`, capture output. It only prints up to 4 samples per category, not all 30 IDs. To get all 30 rows, I can use the module's `build_cpp_harness_source`, compile/run harness via its internal functions? Easier: copy snippet from run_cpp_check into a small Python script using the module to build/compile/run harness and print all MISMATCH lines with classification. Do it in scratch (temp dir), loading module with patched constant in memory. Actually simpler: temporarily replace the pin in the candidate script with the refreshed hash, run --cpp-check to capture output, and separately write a Python wrapper that monkeypatches `NORMALIZED_LEVELS_SHA256` and calls `build_document`? Wait run_cpp_check takes doc and image, but harness uses doc vectors. We can import module, set constant, load pinned image, build doc (that takes time maybe 30s), then build harness source and compile/run to print all MISMATCH lines. Or we can read existing JSON doc (which is identical except one pin field), pass it directly! `run_cpp_check` only uses doc["vectors"]; classify uses vectors. We can replicate compile easily. Let's write a scratch script in `C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40\dump_cpp_mismatches.py` that imports module, loads JSON, builds harness source, compiles with clang++, runs and prints MISMATCH lines + classification. That avoids touching candidate tools. Do that now; also produce clean evidence files in `work\par04-a40\evidence\`.
-
-Also need check whether candidate git status is clean (should be). And verify p87 tests via direct compile? Build pending.
-
-Also P04-A might require checking `p87_agent43_level_state_vectors.py` pin check fails; with scratch patch, generator up-to-date? Earlier summary says same pin failure; need determine whether regenerated JSON differs only levels_data_sha256 pin. We haven't checked a43 JSON diff. Let's test with monkeypatch/in-memory approach: `p87_agent43_level_state_vectors.py` likely has `LEVELS_SHA256` constant and compares output. Read top of script and see whether it has a `--check` mode. Earlier we saw `levels_data_sha256: a5c8bc...`. Let's inspect script bottom. Also p87_fam_level_conformance and p87_agent1. Let's grep relevant constants.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_fam_level_conformance.py,tools\\gameplay\\p87_agent43_level_state_vectors.py,tools\\gameplay\\p87_agent1_state_contract_verify.py -Pattern 'LEVELS_SHA256|a5c8bc3e|sha256.*levels|allow-source-drift|--check' | Select-Object -First 50"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\gameplay\p87_fam_level_conformance.py:72:LEVELS_SHA256 = 
-"a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
-tools\gameplay\p87_fam_level_conformance.py:598:    levels_bytes, levels_meta = require_source(repo, LEVELS_REL, 
-LEVELS_SHA256)
-tools\gameplay\p87_agent43_level_state_vectors.py:82:NORMALIZED_SHA256 = 
-"a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
-tools\gameplay\p87_agent1_state_contract_verify.py:10:     source pins at the verified baseline 
-(`--allow-source-drift` permits a
-tools\gameplay\p87_agent1_state_contract_verify.py:111:# Baseline source pins (checked by default; 
---allow-source-drift records drift).
-tools\gameplay\p87_agent1_state_contract_verify.py:3001:    group.add_argument("--check", action="store_true",
-tools\gameplay\p87_agent1_state_contract_verify.py:3003:    parser.add_argument("--allow-source-drift", 
-action="store_true",
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\gameplay\\p87_agent43_level_state_vectors.py | Select-Object -Last 90"}
-~~~~
-
-Output:
-
-~~~~
-        "agent": "agent-43",
-        "source": {
-            "exe_sha256": EXE_SHA256,
-            "exe_bytes": EXE_BYTES,
-            "level_data_path": RAW_REL,
-            "level_data_sha256": raw_sha,
-            "levels_data_path": NORMALIZED_REL,
-            "levels_data_sha256": normalized_sha,
-            "dossier_path": DOSSIER_REL,
-            "dossier_sha256": dossier_sha,
-            "level_count": len(levels),
-            "round_count": sum(lv["round_count"] for lv in levels),
-            "item_count": sum(len(lv["items"]) for lv in cooked),
-            "combo_count": sum(len(lv["combos"]) for lv in cooked),
-            "random_pair_combo_count": sum(
-                1 for lv in cooked for c in lv["combos"]
-                if c["random_pair"]),
-            "override_round_count": sum(
-                1 for lv in levels for r in lv["rounds"]
-                if r["reroll_cost_base_override"] > 0),
-            "dossier_defaults_used": defaults_used,
-            "native_functions": {
-                "ResolveGameLevelByIndex": "0x144e0aec0",
-                "GetCurrentGameLevel": "0x144e0a880",
-                "GetRoundData": "0x144de6b00",
-                "GetRoundCostBase": "0x144de6ab0",
-                "GetCurrentFamTableLevel": "0x144e0add0",
-                "ResolveCurrentFamTableLevel": "0x144e0b900",
-                "GetActiveDifficultyModifiers": "0x144e0ab30",
-                "GetCurrentFamAlcoholMax": "0x144df0df0",
-                "GetRerollCost": "0x144df0c30",
-                "GetFamRuleChangeCost": "0x144df1400",
-                "PayFamRuleChangeCost": "0x144df3310",
-                "GetSingleChangeCost": "0x144df0840",
-                "GetComboChangeCost": "0x144df0940",
-            },
-        },
-        "difficulty": difficulty,
-        "levels": levels,
-        "cooked_costs": cooked,
-        "vectors": vectors,
-    }
-
-
-def render(doc) -> bytes:
-    return (json.dumps(doc, indent=2, ensure_ascii=True) + "\n").encode("utf-8")
-
-
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true",
-                        help="write the vector JSON instead of checking")
-    args = parser.parse_args(argv)
-
-    raw, dossier, normalized, raw_sha, dossier_sha, normalized_sha = load_sources()
-    doc = build_document(raw, dossier, normalized, raw_sha, dossier_sha,
-                         normalized_sha)
-    payload = render(doc)
-    out_path = ROOT / OUT_REL
-
-    if args.write:
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_bytes(payload)
-        print(f"wrote {OUT_REL}: {len(payload)} bytes "
-              f"sha256={hashlib.sha256(payload).hexdigest()}")
-    else:
-        if not out_path.exists():
-            print(f"missing {OUT_REL}; run with --write", file=sys.stderr)
-            return 1
-        existing = out_path.read_bytes()
-        if existing != payload:
-            print(f"{OUT_REL} is stale; run with --write", file=sys.stderr)
-            return 1
-        print(f"{OUT_REL} up to date: {len(payload)} bytes "
-              f"sha256={hashlib.sha256(payload).hexdigest()}")
-
-    groups = doc["vectors"]
-    counts = ", ".join(f"{k}={len(v)}" for k, v in groups.items())
-    print(f"levels={len(doc['levels'])} "
-          f"rounds={doc['source']['round_count']} "
-          f"items={doc['source']['item_count']} "
-          f"combos={doc['source']['combo_count']} "
-          f"overrides={doc['source']['override_round_count']}")
-    print(f"groups: {counts}")
-    print(f"total vector entries: {sum(len(v) for v in groups.values())}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,subprocess\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nprint('levels_data_sha256 in JSON:', d['source']['levels_data_sha256'])\n\"; (Get-FileHash data\\gameplay\\levels.json -Algorithm SHA256).Hash.ToLower(); (Get-FileHash analysis\\gameplay\\extracted\\data\\game_levels.json -Algorithm SHA256).Hash.ToLower(); (Get-FileHash analysis\\gameplay\\fam_runtime_recovered.json -Algorithm SHA256).Hash.ToLower()"}
-~~~~
-
-Output:
-
-~~~~
-levels_data_sha256 in JSON: a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
-51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
-d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
-cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
-
-~~~~
-
-
-## 78. ASSISTANT (seq 930, 2027-01-01T02:27:31Z)
-
-### Reasoning
-
-Note p87_agent43_level_state_vectors.py's `NORMALIZED_SHA256` is used as pin for normalized levels file? Let's see load_sources: does it `require_source` and fail? Let's test running `python tools/gameplay/p87_agent43_level_state_vectors.py` (no --write, just check) — earlier summary says fails due to pin. Let's capture exact output. Also monkeypatch in-memory via import and compare generated doc vs committed JSON to see diff count/field. Do that cleanly. Also a43 script's `NORMALIZED_SHA256` appears referring to `data/gameplay/levels.json` (normalized). In generated doc, `source.levels_data_sha256` uses `normalized_sha` computed from file or pin? If `load_sources` computes actual sha after verifying pin, output would change pin field. Let's check the diff with patched constant in memory.
-
-Now run a scratch script for a57 mismatches. Let me create evidence directory and script. Also capture exact outputs of the failing pin commands to evidence files for report. We need careful evidence logging with hashes/commands.
-
-Let me create `C:\dgps4-a40\work\par04-a40\evidence` and save outputs:
-- `a43_vectors_check.txt`: run `python tools/gameplay/p87_agent43_level_state_vectors.py` in candidate (fails).
-- `fam_conformance_check.txt`: run `python tools/gameplay/p87_fam_level_conformance.py` (fails).
-- `a57_check.txt`: run `python tools/rev/p87_agent57_level_cost_native.py --check` (fails).
-- `a1_check.txt`: run `python tools/gameplay/p87_agent1_state_contract_verify.py --check` (fails; maybe takes ~?).
-- `a1_allow_drift.txt`: `--check --allow-source-drift` (passes; note if it writes evidence? probably no).
-- `a43_pin_patch_diff.json`: diff summary.
-- `a57_cpp_mismatches.txt`: full mismatch list using in-memory module patched constant/direct harness.
-
-Need be careful not to modify candidate worktree except reverted scratch edits. In-memory monkeypatch scripts leave files untouched if we don't call write. Let's check a43 `load_sources()` uses `require_source` raising on pin mismatch; we can instead invoke build_document with actual bytes & hashes from files. Let me inspect top of a43 script around load_sources.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_agent43_level_state_vectors.py -Pattern '^def |NORMALIZED_SHA256|require_source' | Select-Object -First 40; Get-Content tools\\gameplay\\p87_agent43_level_state_vectors.py | Select-Object -Skip 80 -First 70"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\gameplay\p87_agent43_level_state_vectors.py:82:NORMALIZED_SHA256 = 
-"a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
-tools\gameplay\p87_agent43_level_state_vectors.py:95:def sha256_file(path: Path) -> str:
-tools\gameplay\p87_agent43_level_state_vectors.py:103:def f32(value: float) -> float:
-tools\gameplay\p87_agent43_level_state_vectors.py:107:def i32(value: int) -> int:
-tools\gameplay\p87_agent43_level_state_vectors.py:112:def asset_id(ref) -> int:
-tools\gameplay\p87_agent43_level_state_vectors.py:125:def load_sources():
-tools\gameplay\p87_agent43_level_state_vectors.py:138:    if normalized_sha != NORMALIZED_SHA256:
-tools\gameplay\p87_agent43_level_state_vectors.py:140:            f"{NORMALIZED_REL} hash changed: {normalized_sha} != 
-{NORMALIZED_SHA256}")
-tools\gameplay\p87_agent43_level_state_vectors.py:155:def fam_cost_scaler(value: int, mult_b: float, mult_c: float) -> 
-int:
-tools\gameplay\p87_agent43_level_state_vectors.py:173:def fam_current_alcohol_max(base: int | None, mult: float) -> 
-int:
-tools\gameplay\p87_agent43_level_state_vectors.py:190:def build_levels(raw: dict, dossier: dict, normalized: dict):
-tools\gameplay\p87_agent43_level_state_vectors.py:702:def mk_state(**overrides):
-tools\gameplay\p87_agent43_level_state_vectors.py:723:def pick_state(state, fields):
-tools\gameplay\p87_agent43_level_state_vectors.py:727:def build_vectors(model, levels, cooked, difficulty):
-tools\gameplay\p87_agent43_level_state_vectors.py:1339:def build_document(raw, dossier, normalized, raw_sha, 
-dossier_sha,
-tools\gameplay\p87_agent43_level_state_vectors.py:1392:def render(doc) -> bytes:
-tools\gameplay\p87_agent43_level_state_vectors.py:1396:def main(argv=None) -> int:
-DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
-NORMALIZED_SHA256 = "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
-EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
-EXE_BYTES = 151393064
-EXPECTED_LEVELS = 5
-EXPECTED_ROUNDS = 111
-EXPECTED_ITEMS = 51
-EXPECTED_COMBOS = 30
-EXPECTED_RANDOM_PAIR_COMBOS = 3
-EXPECTED_OVERRIDE_ROUNDS = 89
-INT32_MIN = -2147483648
-INT32_MAX = 2147483647
-
-
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def f32(value: float) -> float:
-    return struct.unpack("<f", struct.pack("<f", float(value)))[0]
-
-
-def i32(value: int) -> int:
-    value &= 0xFFFFFFFF
-    return value - 0x100000000 if value >= 0x80000000 else value
-
-
-def asset_id(ref) -> int:
-    if not ref:
-        return 0
-    if isinstance(ref, dict):
-        ref = ref.get("asset")
-    if not ref:
-        return 0
-    m = re.search(r"(\d+)$", str(ref).rsplit("/", 1)[-1])
-    if not m:
-        raise ValueError(f"no numeric asset suffix in {ref!r}")
-    return int(m.group(1))
-
-
-def load_sources():
-    raw_path = ROOT / RAW_REL
-    dossier_path = ROOT / DOSSIER_REL
-    normalized_path = ROOT / NORMALIZED_REL
-    raw_sha = sha256_file(raw_path)
-    if raw_sha != RAW_SHA256:
-        raise SystemExit(
-            f"{RAW_REL} hash changed: {raw_sha} != {RAW_SHA256}")
-    dossier_sha = sha256_file(dossier_path)
-    if dossier_sha != DOSSIER_SHA256:
-        raise SystemExit(
-            f"{DOSSIER_REL} hash changed: {dossier_sha} != {DOSSIER_SHA256}")
-    normalized_sha = sha256_file(normalized_path)
-    if normalized_sha != NORMALIZED_SHA256:
-        raise SystemExit(
-            f"{NORMALIZED_REL} hash changed: {normalized_sha} != {NORMALIZED_SHA256}")
-    raw = json.loads(raw_path.read_text(encoding="utf-8"))
-    dossier = json.loads(dossier_path.read_text(encoding="utf-8"))
-    normalized = json.loads(normalized_path.read_text(encoding="utf-8"))
-    source_exe = dossier["source_exe"]
-    if source_exe["sha256"] != EXE_SHA256 or int(source_exe["bytes
-... [truncated 257 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "New-Item -ItemType Directory -Force -Path C:\\dgps4-a40\\work\\par04-a40\\evidence | Out-Null; cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools/gameplay/p87_agent43_level_state_vectors.py *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_vectors_check.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_vectors_check.txt; git status --porcelain"}
-~~~~
-
-Output:
-
-~~~~
-rc=1
-data/gameplay/levels.json hash changed: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools/rev/p87_agent57_level_cost_native.py --check *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a57_check.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a57_check.txt | Select-Object -Last 20"}
-~~~~
-
-Output:
-
-~~~~
-rc=1
-pinned input changed: normalized levels.json C:\dgps4-a40\work\par04-a40\cand\data\gameplay\levels.json: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
-
-~~~~
-
-
-## 79. SYNTHETIC (seq 949, 2027-01-01T02:29:37Z)
-
-<background-result kind="shell" id="sh_2cf0cf729001O69W88X1E1DQKh" state="completed" command="$b='C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build'; cmake --build $b --parallel $env:NUMBER_OF_PROCESSORS 2>&1 | Select-Object -Last 25; echo "rc=$LASTEXITCODE"">
-[633/658] Linking CXX executable bin\test_loc_ui.exe
-[634/658] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
-[635/658] Linking CXX executable bin\dg_replay_tests.exe
-[636/658] Linking CXX executable bin\dg_event_runtime_tests.exe
-[637/658] Linking CXX executable bin\dg_regression_tests.exe
-[638/658] Linking CXX executable bin\dg_avsync_tests.exe
-[639/658] Linking CXX executable bin\dg_host_av_tests.exe
-[640/658] Linking CXX executable bin\dg_ps4_probe_tests.exe
-[641/658] Linking CXX executable bin\dg_persistence_tests.exe
-[642/658] Linking CXX executable bin\dg_settings_ui_tests.exe
-[643/658] Linking CXX executable bin\dg_boot_slice_tests.exe
-[644/658] Linking CXX executable bin\dg_ps4_app_tests.exe
-[645/658] Linking CXX executable bin\dg_boot_harness_tests.exe
-[646/658] Linking CXX executable bin\dg_replay_runtime_input_tests.exe
-[647/658] Linking CXX executable bin\dg_ps4_state_telemetry_tests.exe
-[648/658] Linking CXX executable bin\dg_device_markers_tests.exe
-[649/658] Linking CXX executable bin\dg_ps4_runtime_real_flow_tests.exe
-[650/658] Linking CXX executable bin\dg_ps4_window_fallback_tests.exe
-[651/658] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
-[652/658] Linking CXX executable bin\dg_ps4_runtime_engine_tests.exe
-[653/658] Linking CXX executable bin\dg_ps4_entry_real_flow_tests.exe
-[654/658] Linking CXX executable bin\dg_perf_tests.exe
-[655/658] Linking CXX executable bin\dg_runtime_app_tests.exe
-[656/658] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
-[657/658] Linking CXX executable bin\dg_playthrough_tests.exe
-rc=0
+=== lines 770-870 ===
+770:     return outcome == bar::BustOutcome::Busted || outcome == bar::BustOutcome::OverkillBusted;
+771: }
+772: 
+773: // p87: recovered BCS_PlayerProgressSubsystem / BCS_GameManager / level data
+774: // adapter (p87_agent43_fam_level_state.h, native 0x144de6ab0/0x144de6b00/
+775: // 0x144df0df0/0x144df0c30/0x144e0ab30). SessionContext::round_index is the
+776: // 1-based round number; native progress+0x274 stores round_index-1 and
+777: // callers pass +0x274+1 to GetRoundData/GetRoundCostBase.
+778: fam_level::LevelRuntimeState make_level_runtime_state(const SessionContext& ctx) {
+779:     fam_level::LevelRuntimeState st;
+780:     st.game_level_index = ctx.game_level_index;
+781:     st.round_index = ctx.round_index > 0 ? ctx.round_index - 1 : 0;
+782:     st.hard_flag =
+783:         ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
+784:     st.manager_present = true;
+785:     st.manager_level_count = fam_level::kCookedGameLevelCount;
+786:     st.epoch = ctx.level_epoch;
+787:     st.price_scale = ctx.price_scale;
+788:     st.free_reroll_base = ctx.free_reroll_base;
+789:     st.free_reroll_bonus = ctx.free_reroll_bonus;
+790:     st.reroll_epoch_cache = ctx.reroll_epoch_cache;
+791:     st.reroll_cached_max = ctx.reroll_cached_max;
+792:     return st;
+793: }
+794: 
+795: void store_reroll_cache(SessionContext& ctx, const fam_level::LevelRuntimeState& st) {
+796:     // Native GetRerollCost mutates +0x66c/+0x670 only on the epoch-mismatch or
+797:     // count < cachedMax reset path (D1: same-epoch count>=cachedMax leaves
+798:     // +0x670 unchanged).
+799:     ctx.reroll_epoch_cache = st.reroll_epoch_cache;
+800:     ctx.reroll_cached_max = st.reroll_cached_max;
+801: }
+802: 
+803: void refresh_recovered_level_state(SessionContext& ctx) {
+804:     fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
+805:     const dg::gameplay::fam::RecoveredGameLevel* level =
+806:         fam_level::get_current_game_level(st);
+807:     const int round_number = ctx.round_index > 0 ? ctx.round_index : 1;
+808:     ctx.hard_modifiers_active = fam_level::select_active_difficulty(st).hard;
+809:     ctx.fam_alcohol_max = fam_level::current_fam_alcohol_max(st);
+810:     ctx.reroll_cost =
+811:         level != nullptr ? fam_level::get_round_cost_base(*level, round_number)
+812:                          : fam_level::kLevelRerollFallback;
+813:     ctx.level_round_count =
+814:         level != nullptr ? static_cast<int>(level->rounds.size()) : 0;
+815:     ctx.level_fam_alcohol_max =
+816:         level != nullptr
+817:             ? fam_level::get_round_data(*level, round_number).fam_alcohol_max
+818:             : 0;
+819:     store_reroll_cache(ctx, st);
+820: }
+821: 
+822: void sync_reroll_baseline(SessionContext& ctx) {
+823:     // Host policy: like a Blueprint HUD query with count=0, seed the native
+824:     // epoch cache on state entry. On an epoch mismatch GetRerollCost stores
+825:     // (epoch, count=0) and returns cost 0, so the first paid reroll ordinal 1
+826:     // is charged the recovered round base cost.
+827:     fam_level::LevelRuntimeState st = make_level_runtime_state(ctx);
+828:     (void)fam_level::get_reroll_cost(st, 0);
+829:     store_reroll_cache(ctx, st);
+830: }
+831: 
+832: bool handle_reroll(SessionContext& ctx, StateMachine& sm, std::string_view state) {
+833:     // p87: recovered GetRerollCost 0x144df0c30 for the upcoming reroll ordinal
+834:     // (count = reroll_count + 1). Rejected attempts leave the native epoch
+835:     // cache untouched. The active Fam rule MultiplyCostCoin multiplier is the
+836:     // same recovered CostScaler layer used by p16 agent-37.
+837:     fam_level::LevelRuntimeState rt = make_level_runtime_state(ctx);
+838:     const int ordinal = ctx.reroll_count + 1;
+839:     const fam_level::RerollCostResult quote =
+840:         fam_level::preview_reroll_cost(rt, ordinal);
+841:     const int cost =
+842:
+... [truncated 4478 chars]
+~~~~
+
+
+## 42. SYNTHETIC (seq 475, 2027-01-01T03:07:30Z)
+
+<background-result kind="shell" id="sh_2cf30aa2f001qrB8lRYUUXO5ii" state="completed" command="$b='C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build'; cmake -S C:\dgps4-a40\work\par04-a40\cand -B $b -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release *> C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_configure.log; Write-Output "configure rc=$LASTEXITCODE"; cmake --build $b --parallel 4 *> C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build.log; Write-Output "build rc=$LASTEXITCODE"; Get-Content C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build.log -Tail 5">
+configure rc=0
+build rc=0
+[653/658] Linking CXX executable bin\dg_perf_tests.exe
+[654/658] Linking CXX executable bin\dg_runtime_app_tests.exe
+[655/658] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
+[656/658] Linking CXX executable bin\dg_playthrough_tests.exe
+[657/658] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
 
 </background-result>
 
 
-## 80. ASSISTANT (seq 950, 2027-01-01T02:29:37Z)
+## 43. ASSISTANT (seq 476, 2027-01-01T03:07:30Z)
 
 ### Reasoning
 
-Build succeeded (658 steps, rc=0). Wait "504/504 Ninja steps" in p87 report vs 658 here because candidate has more changes - fine. Now run ctest full (or at least p87 tests). Full ctest ~160 tests maybe ~60s. Let's run ctest in background or foreground with timeout 600s, output to evidence. Also run p87-specific tests first maybe. Let's run full ctest to evidence file with `--output-on-failure` and capture summary. Also run a43 test directly to capture check count. Let's do parallel:
-1. ctest full (maybe 160 tests, ~50s). run in foreground timeout 600000? It's okay.
-2. a43 test direct binary with vector path to see output "4075 checks".
-3. a57 mismatch detail script.
+Build finished successfully. Now let me run the C++ tests (ctest or key tests), especially `dg_p87_agent43_level_state_tests.exe` against the vectors file. And re-run a43 test on candidate build.
 
-Let's find test names and binaries. `C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build\bin\dg_p87_agent43_level_state_tests.exe`. Run it. Also check list of p87 tests via `ctest -N -R "p87|fam|main_game_session|p16_agent"`. Let's do ctest full redirected to evidence.
+Let me also plan the independent P04-A replay:
 
-### Tool: shell (completed)
+Idea: The a57 harness compares legacy C++ (fam_skill_runtime.cpp) against native exe vectors. The live session uses the a43 module (`p87_agent43_fam_level_state.cpp`). A natural P04-A verification: write a scratch C++ harness that links the candidate's `p87_agent43_fam_level_state.cpp` and drives it with the *native-produced* a57 vectors (the raw exe outputs) for reroll cost, alcohol max, and rule change cost on the cooked-level subset, and check whether the a43 module matches the native outputs. That gives a real original-vs-port comparison of the actual live module, not just legacy API.
 
-Input:
+But careful: a57's harness builds `fam_skill_runtime.cpp` harness with specific entrypoints. For a43 module, inputs map differently: a43 operates on `LevelRuntimeState` with fields encoded differently (selected_item_id, selected_partner_id, selected_is_combo, selected_combo_cost, round_index, etc.), while a57 native harness passes raw memory/context values. Need to inspect a57 vector schema and `build_cpp_harness_source` to see how inputs are structured. Let me examine a57 tool's vector format and harness generation. Also a43's own vectors doc (`analysis/gameplay/p87_agent43_level_state_vectors.json`) is generated from candidate data and tested by the C++ test; the native-derived checks from a39/a57 are the "original exe expectations".
 
-~~~~
-{"command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; ctest --test-dir $b --output-on-failure *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\ctest_full.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\ctest_full.txt | Select-Object -Last 15", "timeout": 600000}
-~~~~
-
-Output:
-
-~~~~
-rc=0
-195/198 Test #195: dg_perf_tests ....................................................   Passed    0.01 sec
-        Start 196: dg_playthrough_tests
-196/198 Test #196: dg_playthrough_tests .............................................   Passed    0.74 sec
-        Start 197: dg_playthrough_cli
-197/198 Test #197: dg_playthrough_cli ...............................................   Passed    0.38 sec
-        Start 198: dg_p20_edge_flows_tests
-198/198 Test #198: dg_p20_edge_flows_tests ..........................................   Passed    1.37 sec
-
-100% tests passed, 0 tests failed out of 198
-
-Label Time Summary:
-platform    =   0.42 sec*proc (7 tests)
-unit        =   0.42 sec*proc (7 tests)
-
-Total Test time (real) =  86.25 sec
-
-~~~~
+Let me check a57 vectors for reroll_cost, rule_change_cost, get_current_fam_alcohol_max etc. structure. Let me inspect the a57 generated JSON keys and a couple of vector entries.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; & \"$b\\bin\\dg_p87_agent43_level_state_tests.exe\" 'C:\\dgps4-a40\\work\\par04-a40\\cand\\analysis\\gameplay\\p87_agent43_level_state_vectors.json' *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_test_run.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_test_run.txt", "timeout": 120000}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json',encoding='utf-8'))\nprint('top keys:',list(d.keys()))\nprint('vectors keys:',list(d['vectors'].keys()))\nfor g,lst in d['vectors'].items():\n    print(g,len(lst),'fields:',list(lst[0].keys()))\nprint('--- sample reroll_cost[0] ---')\nprint(json.dumps(d['vectors']['reroll_cost'][0],indent=1)[:1800])\nprint('--- sample rule_change_cost[0] ---')\nprint(json.dumps(d['vectors']['rule_change_cost'][0],indent=1)[:1800])\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-rc=0
-default_round: 1
-difficulty_selection: 15
-level_data: 32
-round_selection: 54
-single_lookup: 147
-combo_lookup: 99
-alcohol_max: 123
+top keys: ['agent', 'cooked_levels', 'counts', 'known_native_vs_cpp_divergences', 'reproduce', 'role', 'schema', 'source_of_truth', 'stub_contracts', 'task', 'vectors']
+vectors keys: ['alcohol_max', 'cost_scaler', 'reroll_base_cost', 'reroll_cost', 'reroll_cost_sequences', 'round_cost_base', 'round_data', 'rule_change_cost']
+alcohol_max 281 fields: ['current_level_present', 'expected', 'expected_hex', 'id', 'inputs', 'kind', 'level_index', 'mult_bits', 'mult_value', 'observations', 'resolved_base', 'round_arg', 'round_index', 'round_index_arg_to_function', 'source', 'subsystem_present']
+cost_scaler 34 fields: ['expected', 'expected_hex', 'id', 'inputs', 'observations']
+reroll_base_cost 132 fields: ['expected', 'expected_hex', 'id', 'level_index', 'observations', 'round_arg', 'round_index', 'source', 'subsystem_present']
+reroll_cost 263 fields: ['expected', 'id', 'inputs', 'kind', 'native_context', 'observations', 'post_ctx', 'source']
+reroll_cost_sequences 4 fields: ['id', 'initial_cache', 'inputs_fixed', 'kind', 'native_context', 'source', 'steps']
+round_cost_base 133 fields: ['expected', 'expected_hex', 'id', 'level_base_cost', 'level_index', 'level_round_count', 'observations', 'round_arg', 'round_index', 'row_override', 'source']
+round_data 125 fields: ['expected_fields', 'expected_row_index', 'expected_row_va', 'id', 'is_static_default_row', 'level_index', 'observations', 'round_arg', 'round_index', 'source']
+rule_change_cost 236 fields: ['expected', 'expected_hex', 'id', 'inputs', 'kind', 'native_context', 'observations', 'post_ctx', 'single_cost_lookup_native_only', 'source']
+--- sample reroll_cost[0] ---
+{
+ "expected": {
+  "cached_epoch": 1,
+  "cached_max": 0,
+  "cost": 20
+ },
+ "id": "reroll_cost/cooked/L01/R00/d1_baseline",
+ "inputs": {
+  "base_cost": 10,
+  "cache_epoch": 1,
+  "cached_max": 0,
+  "change_count": 2,
+  "current_epoch": 1,
+  "free_count": 0,
+  "price_scale_f32_bits": "0x3f800000",
+  "price_scale_value": 1.0,
+  "reroll_mult_f32_bits": "0x3f800000",
+  "reroll_mult_value": 1.0
+ },
+ "kind": "cooked_d1_baseline_price1_mult1",
+ "native_context": {
+  "base_clamped": 10,
+  "base_cost_resolved": 10,
+  "cache_path": "same_epoch_count_ge_cached_no_writeback",
+  "current_level_present": true,
+  "delta_clamped": 2,
+  "difficulty_mult_uploaded_bits": "0x3f800000",
+  "difficulty_mult_uploaded_value": 1.0,
+  "effective_count": 2,
+  "effective_reroll_mult_f32_bits": "0x3f800000",
+  "free_clamped": 0,
+  "free_source": null,
+  "free_sum_raw": null,
+  "kind": "cooked_d1_baseline_price1_mult1",
+  "level_index": 1,
+  "level_pointer_nonzero": true,
+  "round_arg_observed": 1,
+  "round_index": 0,
+  "subsystem_present": true
+ },
+ "observations": {
+  "cost_scaler_calls": [
+   {
+    "b_f32_bits": "0x3f800000",
+    "c_f32_bits": "0x3f800000",
+    "value_int": 20,
+    "xmm0_f64_bits": "0x4034000000000000"
+   }
+  ],
+  "current_level_getter_calls": [
+   {
+    "arg": "0x0000000000300100",
+    "ret": "0x0000000000302000"
+   }
+  ],
+  "difficulty_getter_calls": 1,
+  "free_source_getter_calls": [
+   {
+    "arg": "0x0000000000300800",
+    "ret": "0x0000000000000000"
+   }
+  ],
+  "reroll_base_return": 10,
+  "round_cost_base_calls": [
+   {
+    "level": "0x0000000000302000",
+    "round_arg": 1
+   }
+  ],
+  "round_cost_base_returns": [
+   {
+    "raw_value": 10,
+    "return_va": "0x144df0fe7"
+   }
+  ],
+  "subsystem_getter_calls": 3
+ },
+ "post_ctx": {
+  "cached_epoch": 1,
+  "cached_max": 0,
+  "current
+--- sample rule_change_cost[0] ---
+{
+ "expected": 30,
+ "expected_hex": "0x0000001e",
+ "id": "rule_change_cost/cooked/L01/R00/generic_single_minus1",
+ "inputs": {
+  "base_change_cost": 10,
+  "change_count": 2,
+  "combo_cost_cached": -1,
+  "combo_cost_lookup": -1,
+  "fam_rule_change_mult_f32_bits": "0x3f800000",
+  "fam_rule_change_mult_value": 1.0,
+  "has_combo_or_partner": false,
+  "level_has_combos": false,
+  "price_scale_f32_bits": "0x3f800000",
+ 
+... [truncated 1433 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; $exe=Get-ChildItem $b -Recurse -Filter 'dg_p87_agent43_level_state_tests.exe' | Select-Object -First 1; Write-Output \"exe=$($exe.FullName)\"; $ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; cd C:\\dgps4-a40\\work\\par04-a40\\cand; & $exe.FullName analysis/gameplay/p87_agent43_level_state_vectors.json *> \"$ev\\08_a43_cpp_test_run.txt\"; Write-Output \"a43_test rc=$LASTEXITCODE\"; Get-Content \"$ev\\08_a43_cpp_test_run.txt\" | Select-Object -Last 6", "timeout": 180000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+exe=C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build\bin\dg_p87_agent43_level_state_tests.exe
+a43_test rc=0
 table_level: 194
 reroll_sequences: 22 sequences / 55 calls
 rule_change_sequences: 27 sequences / 46 steps
@@ -7336,82 +3370,82 @@ p87 agent-43 level-state test PASSED
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools/gameplay/p87_fam_level_conformance.py *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\fam_conformance_check.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\fam_conformance_check.txt", "timeout": 120000}
-~~~~
-
-Output:
-
-~~~~
-rc=1
-p87_fam_level_conformance: FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c, got 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
-
-~~~~
-
-
-## 81. ASSISTANT (seq 968, 2027-01-01T02:31:08Z)
+## 44. ASSISTANT (seq 490, 2027-01-01T03:07:35Z)
 
 ### Reasoning
 
-Candidate ctest 198/198 PASS, including a43 test 4,075 checks / 0 failures. Good.
+a43 C++ test passes 4075 checks on the candidate build.
 
-Now let's run a1 `--check` and `--check --allow-source-drift` and capture exact outputs. Could be slow (maybe 30-60s). Also check whether `--allow-source-drift` writes anything; likely only check. Let's run and capture. Also run a41 `--no-native` and native harness. And a57 mismatch full detail script.
+Now, let me think about the independent P04-A verification of the live a43 module against original-exe-derived expectations. The a57 vectors contain:
+- `alcohol_max` (281 vectors, real exe runs) — a43 has `current_fam_alcohol_max(state)` which calls `fam::fam_current_alcohol_max(round.FamAlcoholMax, difficulty+0x48)`. a43 unit test likely covers it, but independent check against a57 native vectors would be stronger.
+- `reroll_cost` (263 vectors) — inputs: base_cost, cache_epoch, cached_max, change_count, current_epoch, free_count, price_scale, reroll_mult. a43 `get_reroll_cost(state, count)` derives base_cost from cooked level/round, not from arbitrary base_cost input. So synthetic vectors with arbitrary base_cost can't be represented; cooked vectors with cooked levels/rounds can. Also reroll_mult is taken from difficulty modifiers in a43 (hard=1.5f? or default 1.0f) — a57's harness patches difficulty memory directly. Hmm, `DifficultyModifiers` has drink_reroll_cost_multiplier = 1.0f and hard modifiers — comment says serialized HardModifiers has FamAlcoholMaxMultiplier=1.5, non-serialized multipliers stay 1.0. So mult=1.0 for both; vectors with mult != 1.0 can't be represented.
+- `rule_change_cost` (236 vectors) — inputs: base_change_cost, change_count, combo_cost_cached, combo_cost_lookup, fam_rule_change_mult, has_combo_or_partner, level_has_combos, price_scale, plus native_context. The a43 module derives lookup costs from its embedded cooked tables rather than stub returns (`single_cost_lookup_native_only`). For cooked levels, a43 has actual item/partner ids and can call get_single_change_cost etc.
 
-Let me look at how a1 verify handles output with --allow-source-drift and --check. Run it. Also grep a41 script for native harness details/args. Let's run a1 now.
+Building a full independent replay harness for a43 vs all a57 native vectors is significant work but feasible for a good subset. The question: how much time do I have? Session started 02:52Z, current around 03:10Z probably. Owner is waiting. Previous session already spent a lot of time. Let me check the time and chat messages? Actually let me focus: deliver a strong, truthful report soon. But an independent replay of live module on real-exe vectors would add real value beyond just re-running existing tools. Let me see how much mapping is feasible.
 
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent1_state_contract_verify.py --check *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a1_check.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a1_check.txt | Select-Object -Last 30", "timeout": 300000}
-~~~~
-
-Output:
-
-~~~~
-rc=1
-evidence JSON differs from fresh verification run
-  differing key: failures
-  differing key: ok
-  differing key: wiring_audit
-
-~~~~
+First check: does a43's `p87_agent43_level_state_vectors.json` doc already cross-check against native-derived expectations? Look at the a43 vectors doc generator and its sources. Previous note: "p87_agent43 vectors tool" pins levels.json and generates vectors; test passes. The test checks module against vectors derived from the dossier/cooked data, likely including native-vs-module comparisons (e.g., D1/D2/D3/D4 errata). Let me inspect what a43 vectors doc contains: keys/ counts, whether expected values reference native exe evidence. Quick Python inspect.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent41_verify.py --no-native *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a41_nonative.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a41_nonative.txt | Select-Object -Last 20", "timeout": 300000}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json',encoding='utf-8'))\nprint(list(d.keys()))\nfor k,v in d.items():\n    if k not in ('groups','vectors','sources'):\n        print(k,':',str(v)[:300])\nprint('sources:',json.dumps(d.get('sources',{}),indent=1)[:800])\n\" ; Select-String -Path tools\\gameplay\\p87_agent43_level_state_vectors.py -Pattern 'def |native|0x144df|0x144de|0x144e0' | Select-Object -First 40 | ForEach-Object { $_.LineNumber.ToString() + ': ' + $_.Line.Trim() }", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-rc=0
-INFO sha256 analysis/gameplay/extracted/data/game_levels.json=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
-INFO sha256 analysis/gameplay/fam_runtime_recovered.json=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
-INFO sha256 data/gameplay/levels.json=51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e bytes=31352
-INFO sha256 src/gameplay/p16_agent12_fam_levels_data.inc=86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816 bytes=6981
-INFO sha256 src/gameplay/fam_skill_runtime_data.inc=5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65 bytes=23692
-INFO raw_sha=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
-INFO dossier_sha=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
-INFO levels_sha=51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
-INFO deck_inc_sha=86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816
-INFO catalog_inc_sha=5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65
-PASS source.raw.sha256.pin actual=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
-PASS source.dossier.sha256.pin actual=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
-PASS levels_json.level_present DA_GameLevel_01
-PASS levels_json.level_present DA_GameLevel_02
-PASS levels_json.level_present DA_GameLevel_03
-PASS levels_json.level_present DA_GameLevel_04
-PASS levels_json.level_present DA_GameLevel_05
-p87_agent41_verify: check_calls=7 equal_assertions=118 failed_checks=0 vectors=0 failed_vectors=0
+['schema', 'task', 'agent', 'source', 'difficulty', 'levels', 'cooked_costs', 'vectors']
+schema : p87_agent43_level_state_vectors/v1
+task : p87
+agent : agent-43
+source : {'exe_sha256': '9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082', 'exe_bytes': 151393064, 'level_data_path': 'analysis/gameplay/extracted/data/game_levels.json', 'level_data_sha256': 'd832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705', 'levels_data_path': 'data/gamepl
+difficulty : {'default': {'drink_reroll_cost_multiplier': 1.0, 'fam_rule_change_cost_multiplier': 1.0, 'trick_use_coin_cost_multiplier': 1.0, 'fam_alcohol_max_multiplier': 1.0, 'ignore_alcohol_condition_ids': [], 'combo_weight_multipliers': []}, 'hard': {'drink_reroll_cost_multiplier': 1.0, 'fam_rule_change_cost
+levels : [{'name': 'DA_GameLevel_01', 'level_index': 1, 'reroll_cost_base': 10, 'fam_skill_combo_base_chance': 0.0, 'fam_skill_item_ids': [1, 3, 4, 5, 7], 'fam_skill_combos_count': 0, 'random_pair_combos': 0, 'random_fam_skill_pair_cost_percent': 100, 'round_count': 3, 'rounds': [{'internal_level': 0, 'fam_t
+cooked_costs : [{'level_index': 1, 'name': 'DA_GameLevel_01', 'items': [{'item_id': 1, 'change_cost': 100}, {'item_id': 3, 'change_cost': 50}, {'item_id': 4, 'change_cost': 100}, {'item_id': 5, 'change_cost': 50}, {'item_id': 7, 'change_cost': 100}], 'combos': []}, {'level_index': 2, 'name': 'DA_GameLevel_02', 'it
+sources: {}
+9: ResolveGameLevelByIndex        0x144e0aec0
+10: GetCurrentGameLevel            0x144e0a880
+11: GetRoundData                   0x144de6b00
+12: GetRoundCostBase               0x144de6ab0
+13: GetCurrentFamTableLevel        0x144e0add0
+14: ResolveCurrentFamTableLevel    0x144e0b900
+15: GetActiveDifficultyModifiers   0x144e0ab30
+16: GetCurrentFamAlcoholMax        0x144df0df0
+17: GetRerollCost                  0x144df0c30
+18: GetFamRuleChangeCost           0x144df1400
+19: PayFamRuleChangeCost           0x144df3310
+20: GetSingleChangeCost            0x144df0840
+21: GetComboChangeCost             0x144df0940
+23: Native details deliberately pinned by the vectors:
+25: D1  GetRerollCost 0x144df0c67..0x144df0c8a writes +0x670 (cached max) only
+27: count >= cached max, native leaves +0x670 unchanged and computes the
+28: cost for (count - cached max). The module under test keeps the native
+33: D2  ResolveCurrentFamTableLevel 0x144e0b96f reads dword [round+0], which is
+37: D3  GetFamRuleChangeCost 0x144df1400 first tries the combo branch (only when
+95: def sha256_file(path: Path) -> str:
+103: def f32(value: float) -> float:
+107: def i32(value: int) -> int:
+112: def asset_id(ref) -> int:
+125: def load_sources():
+151: # Reference model (native-address notes on each function; see header)
+155: def fam_cost_scaler(value: int, mult_b: float, mult_c: float) -> int:
+156: # 0x144decd20 via p08 fam_skill_runtime.cpp: b/c are native float32.
+173: def fam_current_alcohol_max(base: int | None, mult: float) -> int:
+174: # 0x144df0df0 arithmetic tail via p08 fam_skill_runtime.cpp.
+190: def build_levels(raw: dict, dossier: dict, normalized: dict):
+218: def pick(field, dossier_key, default):
+383: def __init__(self, levels, cooked, difficulty):
+389: # 0x144e0aec0
+390: def get_level(self, state, one_based_index):
+397: def get_current_level(self, state):
+400: # 0x144de6b00
+401: def get_round(self, level, requested):
+416: # A negative count does not occur for cooked assets; native would still
+422: # 0x144de6ab0
+423: def get_round_cost_base(self, level, requested):
 
 ~~~~
 
@@ -7420,279 +3454,571 @@ p87_agent41_verify: check_calls=7 equal_assertions=118 failed_checks=0 vectors=0
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\rev\\p87_agent39_level_cost_native.py *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a39_native_check.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a39_native_check.txt | Select-Object -Last 25", "timeout": 600000}
+{"command": "Get-Date -Format o; cd C:\\dgps4-a40; python bin\\fleet-talk.py read --thread par04 --limit 15 2>&1 | Select-Object -Last 30", "timeout": 90000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-rc=0
-CHECK OK analysis\gameplay\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555
+Command moved to the background (shell ID: sh_2cf37aa95001LrMJA4FQhJPAg1).
+PID: 1508
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf37aa95001LrMJA4FQhJPAg1.out
 
+The command did not finish within its timeout of 90 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
 
-## 82. ASSISTANT (seq 986, 2027-01-01T02:31:49Z)
+## 45. ASSISTANT (seq 504, 2027-01-01T03:09:11Z)
 
 ### Reasoning
 
-Interesting: `p87_agent39_level_cost_native.py` PASSES on candidate because it doesn't pin normalized levels.json; it runs original exe bodies under Unicorn with 875 vectors. Good.
+The talk read is running in background. Let's not wait for it.
 
-Now run a1 `--check --allow-source-drift` capture; likely passes with drift warning. Also run a41 native harness. Need to see how a41 native harness works; look at its main/args. Earlier p87 report used `--build-dir C:\Users\...\p87_a41_gxx_objs --gxx C:\mingw64\bin\g++.exe`, where build-dir likely output dir for g++ objects (maybe precompiled with `--prepare`?). Let's inspect args.
+Now, independent replay design: I want to check the live a43 C++ module against real exe outputs (a57 vectors / a39 vectors) on the cooked-level subset. Let me think about which vector groups in a57 can be mapped to a43:
 
-### Tool: shell (completed)
+1. `alcohol_max` (281 vectors): fields include `level_index`, `round_index`, `mult_bits`, `mult_value`, `current_level_present`, `subsystem_present`, `expected`. Mapping to a43: state.game_level_index = level_index; state.round_index = round_index; difficulty: default or hard modifiers (hard has FamAlcoholMaxMultiplier=1.5). But mult_value varies in vectors? Let me check distinct mult_values/level_indices/round_indices.
+
+2. `reroll_base_cost` (132): maps to get_round_cost_base(level, round_arg). But note a43 state's round_index vs round_arg; and `subsystem_present` false paths (a43 assumes Ctx present; get_current_game_level null when manager_present false?). Let me check a43 implementation for manager_present behavior.
+
+3. `round_cost_base` (133): same.
+
+4. `round_data` (125): get_round_data.
+
+5. `reroll_cost` (263): map cooked vectors (source == 'cooked'?) where base_cost matches cooked level's round base and mult=1.0, free_count=0, epoch cache conditions. a43 `get_reroll_cost(state, count)` reads fields from state: epoch = current_epoch, reroll_epoch_cache = cache_epoch, reroll_cached_max = cached_max, free_reroll_base = free_count (and bonus 0), price_scale, difficulty modifiers (drink_reroll_cost_multiplier from default/hard = 1.0). Base from cooked level+round. `count` = argument? In a57 inputs there's no explicit count field; maybe derived from `inputs`? Let me check a couple of reroll_cost vectors' `inputs` and `expected` (expected has cached_epoch, cached_max, cost; count maybe in native_context). For `same_epoch_count_ge_cached...` vectors the count comes from... let me check fields more thoroughly.
+
+6. `rule_change_cost` (236): a43's `get_fam_rule_change_cost(state)` uses state fields: game_level_index, round_index, epoch, selected_item_id, selected_partner_id, selected_is_combo, selected_combo_cost, change_epoch_cache, change_count, price_scale, difficulty.fam_rule_change_cost_multiplier. It uses real cooked cost lookups (`get_single_change_cost`, `get_combo_change_cost`) from embedded data — while a57 native vectors used stubs to feed lookup results. For cooked-level vectors with real item ids, a43 would compute real lookup values. The harness for a57 stubbed `single_cost_lookup_stub_ret` and `combo_cost_lookup_stub_ret` with synthetic values. So for a43 replay we'd need to filter vectors where the stub returns equal the real cooked lookup for the chosen item/partner, or construct inputs using cooked ids that produce those lookups.
+
+A more targeted independent replay: create a scratch C++ harness linking the candidate `p87_agent43_fam_level_state.cpp` + `fam_skill_runtime.cpp` (with `-I cand/src`) that reads a JSON-ish list of cases and compares. Writing a JSON parser in C++ is annoying; instead, generate a simple tab-separated cases file from Python (from a57 native vectors with mapping), compile harness once, run, compare in Python. Or simpler: Python ctypes? No, compile C++ harness.
+
+But mapping a43 API inputs from a57 vectors requires care. Let me examine a57 native_context and a43 code thoroughly first. Let me read the a43 cpp fully (lines 1-550) to understand exact field semantics.
+
+### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent1_state_contract_verify.py --check --allow-source-drift *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a1_check_allow_drift.txt; echo \"rc=$LASTEXITCODE\"; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a1_check_allow_drift.txt | Select-Object -Last 40", "timeout": 300000}
+{"path": "C:\\dgps4-a40\\work\\par04-a40\\cand\\src\\gameplay\\p87_agent43_fam_level_state.cpp"}
 ~~~~
 
 Output:
 
 ~~~~
-rc=1
-evidence JSON differs from fresh verification run
-  differing key: failures
-  differing key: ok
-  differing key: wiring_audit
-
+Read file C:\dgps4-a40\work\par04-a40\cand\src\gameplay\p87_agent43_fam_level_state.cpp, lines 1-550
+1: // p87 agent-43: recovered Fam/level runtime state implementation.
+2: // See p87_agent43_fam_level_state.h for native addresses and D1-D4 notes.
+3: #include "gameplay/p87_agent43_fam_level_state.h"
+4: 
+5: #include <algorithm>
+6: #include <cstdint>
+7: #include <cstring>
+8: #include <limits>
+9: 
+10: namespace dg::gameplay::fam::p87_agent43 {
+11: namespace {
+12: 
+13: // 32-bit two's-complement wrap helpers (native eax/ebx arithmetic).
+14: std::int32_t wrap_add_i32(std::int32_t a, std::int32_t b) {
+15:   const std::uint32_t u = static_cast<std::uint32_t>(a) +
+16:                           static_cast<std::uint32_t>(b);
+17:   std::int32_t out = 0;
+18:   std::memcpy(&out, &u, sizeof(out));
+19:   return out;
+20: }
+21: 
+22: std::int32_t wrap_sub_i32(std::int32_t a, std::int32_t b) {
+23:   const std::uint32_t u = static_cast<std::uint32_t>(a) -
+24:                           static_cast<std::uint32_t>(b);
+25:   std::int32_t out = 0;
+26:   std::memcpy(&out, &u, sizeof(out));
+27:   return out;
+28: }
+29: 
+30: // Native round-slot clamp from 0x144de6ab0 / 0x144de6b00:
+31: //   ecx = count - 1; eax = requested - 1;
+32: //   if (eax < ecx) r8 = requested; else r8 = count;
+33: //   slot = max(r8 - 1, 0)
+34: int native_round_slot(int count, int requested) {
+35:   if (count <= 0) {
+36:     return -1;
+37:   }
+38:   std::int32_t r8 = count;
+39:   const std::int32_t ecx = wrap_sub_i32(count, 1);
+40:   const std::int32_t eax = wrap_sub_i32(requested, 1);
+41:   if (eax < ecx) {
+42:     r8 = requested;
+43:   }
+44:   const std::int32_t slot_candidate = wrap_sub_i32(r8, 1);
+45:   return slot_candidate > 0 ? slot_candidate : 0;
+46: }
+47: 
+48: const RecoveredGameLevelRound& default_round() {
+49:   // Static default returned by GetRoundData 0x144de6b00 when the level has no
+50:   // rounds: at 0x14793b880 the fields are {InternalLevel=0, FamTableLevel=0,
+51:   // FamAlcoholMax=10, RerollCostBaseOverride=0} (dwords [0,0,0xa,0]).
+52:   static const RecoveredGameLevelRound kDefault = [] {
+53:     RecoveredGameLevelRound round;
+54:     round.fam_alcohol_max = 10;
+55:     return round;
+56:   }();
+57:   return kDefault;
+58: }
+59: 
+60: }  // namespace
+61: 
+62: const DifficultyModifiers& default_difficulty_modifiers() {
+63:   static const DifficultyModifiers kDefault{};
+64:   return kDefault;
+65: }
+66: 
+67: const DifficultyModifiers& hard_difficulty_modifiers() {
+68:   // DA_MainGameRule HardModifiers from analysis/gameplay/fam_runtime_recovered.json
+69:   // data_evidence.main_game_rule.hard_modifiers (serialized fields only).
+70:   static const DifficultyModifiers kHard = [] {
+71:     DifficultyModifiers m;
+72:     m.ignore_alcohol_condition_ids = {6};
+73:     m.combo_weight_multipliers[6] = 2.0f;
+74:     m.fam_alcohol_max_multiplier = 1.5f;
+75:     return m;
+76:   }();
+77:   return kHard;
+78: }
+79: 
+80: ActiveDifficulty select_active_difficulty(const LevelRuntimeState& state) {
+81:   const bool hard =
+82:       state.manager_present &&
+83:       ((state.manager_level_count > 1 &&
+84:         state.game_level_index == state.manager_level_count) ||
+85:        state.hard_flag);
+86:   ActiveDifficulty out;
+87:   out.hard = hard;
+88:   out.modifiers = hard ? &hard_difficulty_modifiers()
+89:                        : &default_difficulty_modifiers();
+90:   return out;
+91: }
+92: 
+93: const RecoveredGameLevel* get_level_data(const LevelRuntimeState& state,
+94:                                          int one_based_level_index) {
+95:   if (!state.manager_present) {
+96:     return nullptr;
+97:   }
+98:   if (one_based_level_index < 1 ||
+99:       one_based_level_index > state.manager_level_count) {
+100:     return nullptr;
+101:   }
+102:   return find_recovered_game_level(one_based_level_index);
+103: }
+104: 
+105: const RecoveredGameLevel* get_current_game_level(
+106:     const LevelRuntimeState& state) {
+107:   return get_level_data(state, state.game_level_index);
+108: }
+1
+... [truncated 18205 chars]
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_agent41_verify.py -Pattern 'add_argument|build_dir|build-dir|gxx|harness_dir|python_exe|main\\(' | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\gameplay\p87_agent41_verify.py:761:int main() {
-tools\gameplay\p87_agent41_verify.py:1147:def find_object(build_dir: Path, filename: str) -> Path | None:
-tools\gameplay\p87_agent41_verify.py:1149:        matches = list(build_dir.rglob(filename + ext))
-tools\gameplay\p87_agent41_verify.py:1155:def compile_harness(repo: Path, build_dir: Path, work: Path, gxx: str) -> 
-Path:
-tools\gameplay\p87_agent41_verify.py:1159:        obj = find_object(build_dir, name)
-tools\gameplay\p87_agent41_verify.py:1161:            raise RuntimeError(f"object for {name} not found under 
-{build_dir}")
-tools\gameplay\p87_agent41_verify.py:1166:    cmd = [gxx, "-std=c++17", "-O2", "-I", str(repo / "src"), str(src), 
-*objs,
-tools\gameplay\p87_agent41_verify.py:1178:def check_native(v: Verifier, repo: Path, build_dir: Path, gxx: str,
-tools\gameplay\p87_agent41_verify.py:1196:        exe = compile_harness(repo, build_dir, work, gxx)
-tools\gameplay\p87_agent41_verify.py:1500:def main(argv=None) -> int:
-tools\gameplay\p87_agent41_verify.py:1502:    parser.add_argument("--repo", type=Path, default=REPO_ROOT)
-tools\gameplay\p87_agent41_verify.py:1503:    parser.add_argument("--build-dir", type=Path, default=None,
-tools\gameplay\p87_agent41_verify.py:1505:    parser.add_argument("--no-native", action="store_true",
-tools\gameplay\p87_agent41_verify.py:1507:    parser.add_argument("--gxx", default="g++", help="C++17 compiler for the 
-harness")
-tools\gameplay\p87_agent41_verify.py:1517:        if args.build_dir is None:
-tools\gameplay\p87_agent41_verify.py:1518:            print("FAIL native.build_dir_missing: pass --build-dir or 
---no-native")
-tools\gameplay\p87_agent41_verify.py:1519:            v.check("native.build_dir", False, "no --build-dir supplied")
-tools\gameplay\p87_agent41_verify.py:1522:                transcript = check_native(v, repo, args.build_dir.resolve(), 
-args.gxx, ctx)
-tools\gameplay\p87_agent41_verify.py:1532:    raise SystemExit(main())
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python tools\\gameplay\\p87_agent43_level_state_vectors.py --write --help > $null 2>&1; python -c \"\nimport importlib.util, json, sys, hashlib\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location('a43v','tools/gameplay/p87_agent43_level_state_vectors.py')\nm=importlib.util.module_from_spec(spec); sys.modules['a43v']=m; spec.loader.exec_module(m)\nm.NORMALIZED_SHA256='51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'\nraw, dossier, normalized, raw_sha, dossier_sha, normalized_sha = m.load_sources()\ndoc=m.build_document(raw, dossier, normalized, raw_sha, dossier_sha, normalized_sha)\npayload=m.render(doc)\nold=json.load(open('analysis/gameplay/p87_agent43_level_state_vectors.json'))\nprint('new sha', hashlib.sha256(payload).hexdigest(), 'bytes', len(payload), 'old bytes', Path('analysis/gameplay/p87_agent43_level_state_vectors.json').stat().st_size)\ndiffs=[]\ndef walk(a,b,path=''):\n    if type(a)!=type(b): diffs.append(('TYPE',path,type(a).__name__,type(b).__name__)); return\n    if isinstance(a,dict):\n        for k in sorted(set(a)|set(b)):\n            if k not in a: diffs.append(('NEW_KEY',path+'/'+str(k)))\n            elif k not in b: diffs.append(('OLD_KEY',path+'/'+str(k)))\n            else: walk(a[k],b[k],path+'/'+str(k))\n    elif isinstance(a,list):\n        if len(a)!=len(b): diffs.append(('LEN',path,len(a),len(b))); return\n        for i,(x,y) in enumerate(zip(a,b)): walk(x,y,path+'['+str(i)+']')\n    elif a!=b: diffs.append(('DIFF',path,repr(a)[:100],repr(b)[:100]))\nwalk(old,doc)\nprint('diff count', len(diffs))\nfor d in diffs[:20]: print(d)\n\" *> C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_patched_diff.txt; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a43_patched_diff.txt", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-new sha 543df830c51db4b929b5dde712929cdcd957b10ec0077166bad2d3d64bcdf22c bytes 261672 old bytes 261672
-diff count 2
-('TYPE', '/difficulty/hard/combo_weight_multipliers[0]', 'list', 'tuple')
-('DIFF', '/source/levels_data_sha256', "'a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c'", "'51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e'")
-
-~~~~
-
-
-## 83. ASSISTANT (seq 1004, 2027-01-01T02:32:11Z)
+## 46. ASSISTANT (seq 514, 2027-01-01T03:09:18Z)
 
 ### Reasoning
 
-The TYPE diff is just in-memory tuple vs JSON list from json.load; rendered JSON would match except levels_data_sha256. New rendered payload sha256 `543df830...`; same size 261672 bytes. Let me confirm by diffing rendered JSON text with old file ignoring that field (or compare parsed with json.loads(payload) instead of doc). Do that quick, useful evidence. Let's also see why a1 `--allow-source-drift` still fails on keys failures/ok/wiring_audit. Because `--allow-source-drift` lets content checks continue but the evidence file expects fresh output; fresh run with drift marks wiring_audit drifted and ok false? Let's inspect the fresh run's output when not in --check (maybe prints summary) or inspect script to see how it computes with drift. Running without `--check` may print full summary but might overwrite evidence JSON? Need check before running. Let's inspect main of a1 script around lines 2990-3100.
+The a43 module's rule-change cost behavior: if selection_level has combos and combo branch: cached `selected_combo_cost`; if -1 calls `get_combo_change_cost(cost_table, item, partner)`. Note native GetComboChangeCost probably scans combos and matches item/partner; random pairs skipped. Then if candidate != -1 returns scaled lookup. Else falls to base escalation (doesn't try single lookup). Single branch: get_single_change_cost. So the a43 module implements D3 cleanly. For replay vs a57 native vectors: We can construct a43 state that reproduces the native vectors' branch conditions with the real cooked tables:
+- For cooked vectors with lookup hits: need selected_item_id/partner_id matching the cooked entry that has change cost == the stub value? Let me inspect how a57 cooked rule_change_cost vectors were built. Search tool for `cooked_` vector generation to see the item/partner ids used. Let me grep a57 generator around rule change vectors.
+
+Also for `reroll_cost` vectors, examine inputs and expected.
+
+Actually, let me consider a more direct and meaningful P04-A independent replay: We have a39's native vectors (`p87_agent39_level_cost_native.json`, 875 vectors generated from real exe calls on cooked levels) and its verifier runs real exe code under Unicorn on those vectors. That covers: cost_scaler 26, free_reroll_accessor 6, get_current_fam_alcohol_max 279, get_current_fam_table_level 11, get_fam_rule_change_cost 47, get_reroll_base_cost 146, get_reroll_cost 44, get_round_cost_base 158, get_round_data 158. But a39 only checks the native exe against its own expected values, not the port C++.
+
+a57 checks legacy C++ (fam_skill_runtime.cpp) against native exe: 832 checks, 30 mismatches (legacy API only).
+
+What compares the *live* a43 C++ module against native exe values? Currently only a43's committed vector doc (which was built by the p87 agent-43 reference model in Python from cooked data + native notes, not directly by Unicorn). To make P04-A an actual independent comparison, I can write a harness that drives the candidate `p87_agent43` module on the native vectors from a39's doc (which contain real exe outputs for cooked levels) and/or a57's native vectors and compare.
+
+Let me inspect a39's vectors doc structure to see which functions are covered and the input format.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Get-Content tools\\gameplay\\p87_agent1_state_contract_verify.py | Select-Object -Skip 2985 -First 140"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json',encoding='utf-8'))\nprint('top:',list(d.keys()))\nprint('vectors type:',type(d.get('vectors')), list(d['vectors'].keys()) if isinstance(d['vectors'],dict) else len(d['vectors']))\nv=d['vectors']\nif isinstance(v,list):\n    groups={}\n    for x in v: groups.setdefault(x.get('function') or x.get('group') or x.get('op'),[]).append(x)\n    for g,l in groups.items(): print(g,len(l),'keys:',list(l[0].keys())); print(' sample:',json.dumps(l[0])[:900])\nelse:\n    for g,l in v.items(): print(g,len(l),'keys:',list(l[0].keys()) if isinstance(l,list) and l else l); print(' sample:',json.dumps(l[0] if isinstance(l,list) else l)[:900])\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-        "wiring_failures": wiring["failures"],
-        "negative_controls": {k: v.get("detected") for k, v in neg.items()},
-        "state_mismatch_details": state_cmp["details"][:10],
-        "model_mismatch_details": sp.model.mismatches[:10],
-        "catalog_mismatch_details": cat_cmp.mismatches[:10],
-        "failures": evidence["failures"],
-    }
-    return summary, evidence
-
-
-def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group()
-    group.add_argument("--write", action="store_true",
-                       help="write deterministic evidence JSON")
-    group.add_argument("--check", action="store_true",
-                       help="verify and compare with committed evidence JSON")
-    parser.add_argument("--allow-source-drift", action="store_true",
-                        help="record, not fail, source pin drift")
-    parser.add_argument("--compiler", default=None,
-                        help="explicit clang++/g++ path")
-    parser.add_argument("--json", action="store_true",
-                        help="print summary JSON")
-    args = parser.parse_args(argv)
-    repo = REPO_ROOT
-    summary, evidence = verify_all(repo, args.compiler,
-                                   args.allow_source_drift)
-    if args.write:
-        if not evidence.get("ok"):
-            print("refusing to write evidence: verification failed",
-                  file=sys.stderr)
-            print(json.dumps(summary, indent=1, sort_keys=True),
-                  file=sys.stderr)
-            return 1
-        target = repo / EVIDENCE_REL
-        target.write_text(
-            json.dumps(evidence, indent=1, sort_keys=True) + "\n",
-            encoding="utf-8", newline="\n")
-        summary["evidence_path"] = EVIDENCE_REL
-        summary["evidence_sha256"] = sha256_file(target)
-    if args.check:
-        target = repo / EVIDENCE_REL
-        if not target.is_file():
-            print(f"missing evidence file {EVIDENCE_REL}", file=sys.stderr)
-            return 1
-        existing = json.loads(target.read_text(encoding="utf-8"))
-        if existing != evidence:
-            print("evidence JSON differs from fresh verification run",
-                  file=sys.stderr)
-            keys = sorted(set(existing) | set(evidence))
-            for key in keys:
-                if existing.get(key) != evidence.get(key):
-                    print(f"  differing key: {key}", file=sys.stderr)
-            return 1
-        summary["evidence_check"] = "match"
-        summary["evidence_sha256"] = sha256_file(target)
-    if args.json:
-        print(json.dumps(summary, indent=1, sort_keys=True))
-    else:
-        print(json.dumps(summary, indent=1, sort_keys=True))
-    return 0 if summary["ok"] and (not args.check or "evidence_check" in summary) else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+KeyError: 'vectors'
+top: ['agent', 'crt_finite_stub', 'fake_arena_bytes_used', 'fake_arena_size', 'function_pins', 'generator', 'group_counts', 'hook_boundaries', 'hook_hit_counts', 'levels', 'method', 'mismatch_count', 'mismatches', 'role', 'schema', 'source_exe', 'source_files', 'static_constants', 'task', 'tool_versions', 'total_vectors', 'trace_hooks', 'vector_groups']
 
+Exit code: 1
 ~~~~
+
+
+## 47. ASSISTANT (seq 524, 2027-01-01T03:09:23Z)
+
+### Reasoning
+
+Let me inspect `vector_groups` in a39's doc.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent1_state_contract_evidence.json'))\nprint('top keys', list(d.keys()))\nprint('ok', d.get('ok'))\nprint('failures', json.dumps(d.get('failures'))[:1000])\nwa=d.get('wiring_audit')\nprint('wiring_audit type', type(wa), (list(wa.keys()) if isinstance(wa,dict) else len(wa)))\nprint(json.dumps(wa,indent=1)[:3000])\n\" 2>&1 | Select-Object -First 100"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json',encoding='utf-8'))\nprint(json.dumps(d['group_counts'],indent=1))\nvg=d['vector_groups']\nprint(type(vg), list(vg.keys()) if isinstance(vg,dict) else len(vg))\nif isinstance(vg,dict):\n    for g,l in vg.items():\n        print('==',g,len(l) if isinstance(l,list) else '?')\n        if isinstance(l,list) and l:\n            print(' keys:',list(l[0].keys()))\n            print(' sample:',json.dumps(l[0])[:1200])\n\"", "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
-top keys ['activation_contract', 'agent', 'baseline_commit', 'catalog_contract', 'dataset', 'failures', 'harness', 'negative_controls', 'ok', 'provenance', 'raw_pins', 'role', 'schema', 'scope', 'selector_contract', 'source_drift', 'source_pins', 'state_contract', 'task', 'wiring_audit']
-ok True
-failures []
-wiring_audit type <class 'dict'> ['checks', 'checks_failed', 'checks_total', 'failures', 'files', 'ok', 'pins_ok']
 {
- "checks": [
-  {
-   "name": "include_level_state_header",
-   "ok": true
-  },
-  {
-   "name": "refresh_uses_current_fam_alcohol_max",
-   "ok": true
-  },
-  {
-   "name": "hardcoded_fam_alcohol_max_14_removed",
-   "ok": true
-  },
-  {
-   "name": "refresh_uses_round_cost_base",
-   "ok": true
-  },
-  {
-   "name": "refresh_records_round_fam_alcohol_max",
-   "ok": true
-  },
-  {
-   "name": "refresh_called_at_level_and_round_entry",
-   "ok": true
-  },
-  {
-   "name": "sync_baseline_calls_get_reroll_cost_zero",
-   "ok": true
-  },
-  {
-   "name": "handle_reroll_previews_native_cost",
-   "ok": true
-  },
-  {
-   "name": "handle_reroll_commits_native_cache",
-   "ok": true
-  },
-  {
-   "name": "next_reroll_cost_uses_preview",
-   "ok": true
-  },
-  {
-   "name": "difficulty_hard_flag_wired",
-   "ok": true
-  },
-  {
-   "name": "level_state_cpp_in_src_cmake",
-   "ok": true
-  },
-  {
-   "name": "level_state_test_registered_in_ctest",
-   "ok": true
-  },
-  {
-   "name": "root_builds_tests_gameplay",
-   "ok": true
-  }
- ],
- "checks_failed": 0,
- "checks_total": 14,
- "failures": [],
- "files": {
-  "CMakeLists.txt": "a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6",
-  "src/gameplay/CMakeLists.txt": "e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6",
-  "src/gameplay/main_game_session.cpp": "fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c",
-  "src/gameplay/main_game_session.h": "e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca",
-  "src/gameplay/p87_agent43_fam_level_state.cpp": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7",
-  "src/gameplay/p87_agent43_fam_level_state.h": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f",
-  "tests/gameplay/CMakeLists.txt": "11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b"
- },
- "ok": true,
- "pins_ok": true
+ "cost_scaler": 26,
+ "free_reroll_accessor": 6,
+ "get_current_fam_alcohol_max": 279,
+ "get_current_fam_table_level": 11,
+ "get_fam_rule_change_cost": 47,
+ "get_reroll_base_cost": 146,
+ "get_reroll_cost": 44,
+ "get_round_cost_base": 158,
+ "get_round_data": 158
 }
+<class 'dict'> ['cost_scaler', 'free_reroll_accessor', 'get_current_fam_alcohol_max', 'get_current_fam_table_level', 'get_fam_rule_change_cost', 'get_reroll_base_cost', 'get_reroll_cost', 'get_round_cost_base', 'get_round_data']
+== cost_scaler 26
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"amount": "10.0", "case": "10_x_1_x_1", "diff_bits": "0x3f800000", "price_bits": "0x3f800000"}, "match": true, "native": 10, "oracle": 10}
+== free_reroll_accessor 6
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"add_2b4": 2, "case": "2_plus_1", "sub_24c": 1}, "match": true, "native": 3, "oracle": 3}
+== get_current_fam_alcohol_max 279
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"fam_max": 6, "level": 1, "mult": "1.0", "mult_bits": "0x3f800000", "round": 1}, "match": true, "native": 6, "oracle": 6}
+== get_current_fam_table_level 11
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"case": "level1_round1"}, "match": true, "native": 1, "oracle": 1}
+== get_fam_rule_change_cost 47
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"case": "epoch_reset_fallback", "change_count_678": 5, "combo_cached_694": -1, "default_change_bits": "0x3f800000", "entries_count": 1, "epoch_37c": 5, "field674": 4, "level_index": 1, "manager_change_bits": "0x3f800000", "partner": null, "price_bits": "0x3f800000", "round_index_0based": 0, "selected_690": 0, "target": null}, "match": true, "native": {"combo_get_calls": 0, "combo_set_calls": 1, "cost": 10, "state": {"byte6c0": 1, "change_count_678": 0, "field674": 5, "field698": 0, "field6a0": 0, "field6a8": 0, "field6ac": -1, "field6b0": 0, "field6b4": -1}}, "oracle": {"combo_get_calls": 0, "combo_set_calls": 1, "cost": 10, "state": {"byte6c0": 1, "change_count_678": 0, "field674": 5, "field698": 0, "field6a0": 0, "field6a8": 0, "field6ac": -1, "field6b0": 0, "field6b4": -1}}}
+== get_reroll_base_cost 146
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"level": 1, "round_index_0based": 0}, "match": true, "native": 10, "oracle": 10}
+== get_reroll_cost 44
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"cache_epoch_field_66c": 1, "cached_max_670": 3, "case": "epoch_mismatch_store", "count_arg": 5, "default_reroll_bits": "0x3f800000", "entries_count": 1, "epoch_37c": 2, "level_index": 1, "manager_reroll_bits": "0x3f800000", "price_bits": "0x3f800000", "round_index_0based": 0}, "match": true, "native": {"cache_epoch_66c": 2, "cached_max_670": 5, "cost": 0, "store": true}, "oracle": {"cache_epoch_66c": 2, "cached_max_670": 5, "cost": 0, "store": true}}
+== get_round_cost_base 158
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"base": 10, "base_source": "dossier", "kind": "cooked", "level": 1, "round": 1}, "match": true, "native": 10, "oracle": 10}
+== get_round_data 158
+ keys: ['inputs', 'match', 'native', 'oracle']
+ sample: {"inputs": {"expected_row": "rows[0]", "kind": "cooked", "level": 1, "round": 1}, "match": true, "native": {"ptr": "0x301220", "row": [0, 0, 6, 0]}, "oracle": {"ptr": "0x301220", "row": [0, 0, 6, 0]}}
+
+~~~~
+
+
+## 48. ASSISTANT (seq 534, 2027-01-01T03:09:26Z)
+
+### Reasoning
+
+The a39 vector doc gives native (real exe) outputs for cooked levels across many functions. An independent replay harness linking candidate `p87_agent43_fam_level_state.cpp` (+ `fam_skill_runtime.cpp`) can consume these vectors and compare against `native`. This is a genuine original-vs-port check of the live module.
+
+Mapping a39 vectors to a43 module:
+
+1. `cost_scaler` (26 vectors): `fam::fam_cost_scaler(amount, price, diff)` — a43 reuses legacy `fam::fam_cost_scaler` directly. Inputs amount as string decimal (`"10.0"`), price_bits, diff_bits as float bits. We can call `fam_cost_scaler(int64 amount, double price, double mult)` — hmm legacy signature? Let me check fam_skill_runtime.h/cpp for `fam_cost_scaler` signature; it takes float bits maybe. Let me check.
+
+2. `free_reroll_accessor` (6): a43 `free_reroll_count(state)` with free_reroll_base = add_2b4, free_reroll_bonus = sub_24c.
+
+3. `get_current_fam_alcohol_max` (279): inputs level, round (1-based?), fam_max, mult. Hmm — a43 `current_fam_alcohol_max(state)` computes round fam alcohol max from cooked level/round data, not from an arbitrary `fam_max` input. Vectors probably include synthetic fam_max variations per (level, round) to test scaling; a43 can't take arbitrary fam_max. Filter to vectors where fam_max equals the cooked round's fam_alcohol_max and mult matches default/hard difficulty modifiers (1.0 or 1.5 hard for level 5 / hard flag... need determine `level` semantics and which difficulty vectors were run with). Let me check vector inputs variety: distinct (level, round, mult, fam_max). We can also check a43 `fam::fam_current_alcohol_max(fam_max, mult)` directly for all 279 since a43 delegates to it. Actually better: test a43 `current_fam_alcohol_max` on representable cooked-level vectors (all levels 1..5, rounds, with default/hard selection rules) and separately test `fam_current_alcohol_max` (delegated legacy function) on all 279.
+
+4. `get_current_fam_table_level` (11): inputs case names — mapping to a43 `get_fam_table_level(state)` and/or `resolve_current_fam_table_level(state)`? Need see cases.
+
+5. `get_fam_rule_change_cost` (47): inputs include level_index, round_index_0based, epoch_37c, field674, change_count_678, selected_690, combo_cached_694, target, partner, entries_count, etc. a43's module uses real cooked cost table by level. Vectors likely cooked and synthetic (entries_count = custom fake table entries). Only cooked-level vectors with real item ids can map; inspect.
+
+6. `get_reroll_base_cost` (146): inputs level, round_index_0based (and maybe synthetic base cases). Mapping to a43 `get_round_cost_base(*get_level_data(state, level), round+1)` for manager_present true, level 1..5; possibly synthetic out-of-range levels.
+
+7. `get_reroll_cost` (44): inputs as shown, mapping to a43 `get_reroll_cost(state, count_arg)` with level_index, round_index_0based, epoch, cache fields, price, difficulty mult, etc. But a43 difficulty mult: default 1.0 / hard 1.0 (same) unless manager_reroll_bits differs. Filter where both mult bits are 1.0 (0x3f800000) or map to difficulty — hard modifiers has drink_reroll_cost_multiplier = 1.0 anyway. Check distinct bits.
+
+8. `get_round_cost_base` (158): inputs base, base_source, kind, level, round. For cooked kind match a43 get_round_cost_base. For synthetic base, skip or handle.
+
+9. `get_round_data` (158): inputs kind/level/round, native row [internal, fam_table, alcohol, override]. a43 get_round_data → struct fields; compare row.
+
+This is very doable: write a C++ harness reading a TSV cases file generated by Python from a39 vectors, output actual values per case, then Python compares native vs actual and writes evidence. Also could include a57 rule-change/reroll vectors where representable (esp. real cooked-level items/combos from a57 cooked vectors). Let me inspect the actual input variability in a39 vectors first.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,collections\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json',encoding='utf-8'))\nvg=d['vector_groups']\ndef uniq(g,keys):\n    c=collections.Counter()\n    for v in vg[g]:\n        c[tuple(str(v['inputs'].get(k)) for k in keys)]+=1\n    return c\nprint('== alcohol_max sample inputs ==')\nfor v in vg['get_current_fam_alcohol_max'][:6]: print(v['inputs'], 'native', v['native'])\nprint('distinct levels', sorted(set(v['inputs'].get('level') for v in vg['get_current_fam_alcohol_max'])))\nprint('distinct mult', sorted(set(v['inputs'].get('mult') for v in vg['get_current_fam_alcohol_max'])))\nprint('distinct fam_max', sorted(set(v['inputs'].get('fam_max') for v in vg['get_current_fam_alcohol_max'])))\nprint('distinct rounds', sorted(set(str(v['inputs'].get('round')) for v in vg['get_current_fam_alcohol_max']))[:30])\nprint('== table level vectors ==')\nfor v in vg['get_current_fam_table_level']: print(v['inputs'], 'native', v['native'])\nprint('== rule change vectors ==')\nfor v in vg['get_fam_rule_change_cost']:\n    print(v['inputs'].get('case'), '|', {k:v['inputs'][k] for k in v['inputs'] if k not in ('case',)}, '=> native cost', v['native']['cost'], 'combo_get', v['native'].get('combo_get_calls'), 'combo_set', v['native'].get('combo_set_calls'))\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+TypeError: '<' not supported between instances of 'int' and 'NoneType'
+== alcohol_max sample inputs ==
+{'fam_max': 6, 'level': 1, 'mult': '1.0', 'mult_bits': '0x3f800000', 'round': 1} native 6
+{'fam_max': 6, 'level': 1, 'mult': '1.5', 'mult_bits': '0x3fc00000', 'round': 1} native 9
+{'fam_max': 12, 'level': 1, 'mult': '1.0', 'mult_bits': '0x3f800000', 'round': 2} native 12
+{'fam_max': 12, 'level': 1, 'mult': '1.5', 'mult_bits': '0x3fc00000', 'round': 2} native 18
+{'fam_max': 18, 'level': 1, 'mult': '1.0', 'mult_bits': '0x3f800000', 'round': 3} native 18
+{'fam_max': 18, 'level': 1, 'mult': '1.5', 'mult_bits': '0x3fc00000', 'round': 3} native 27
+
+Exit code: 1
+~~~~
+
+
+## 49. ASSISTANT (seq 544, 2027-01-01T03:09:35Z)
+
+### Reasoning
+
+Let me fix the script for None values and print all groups info.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json\nd=json.load(open('analysis/gameplay/p87_agent39_level_cost_native.json',encoding='utf-8'))\nvg=d['vector_groups']\nk=lambda x: str(x)\nprint('alcohol levels', sorted(set(k(v['inputs'].get('level')) for v in vg['get_current_fam_alcohol_max'])))\nprint('alcohol mult', sorted(set(k(v['inputs'].get('mult')) for v in vg['get_current_fam_alcohol_max'])))\nprint('alcohol fam_max', sorted(set(k(v['inputs'].get('fam_max')) for v in vg['get_current_fam_alcohol_max'])))\nprint('alcohol rounds', sorted(set(k(v['inputs'].get('round')) for v in vg['get_current_fam_alcohol_max'])))\nprint('== table level vectors ==')\nfor v in vg['get_current_fam_table_level']: print(v['inputs'], 'native', v['native'])\nprint('== rule change vectors ==')\nfor v in vg['get_fam_rule_change_cost']:\n    i=v['inputs']; print(i.get('case'), '|', {kk:i[kk] for kk in i if kk!='case'}, '=> cost', v['native']['cost'], 'cg', v['native'].get('combo_get_calls'), 'cs', v['native'].get('combo_set_calls'))\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+alcohol levels ['1', '2', '3', '4', '5', 'None']
+alcohol mult ['1.0', '1.5', 'None']
+alcohol fam_max ['10', '105', '106', '107', '108', '109', '11', '110', '111', '112', '113', '12', '128', '129', '13', '130', '131', '132', '133', '134', '135', '136', '138', '152', '153', '154', '155', '156', '157', '158', '159', '160', '168', '177', '178', '179', '18', '180', '181', '182', '183', '184', '185', '203', '204', '205', '206', '207', '208', '209', '210', '211', '23', '230', '231', '232', '233', '234', '235', '236', '237', '238', '24', '25', '258', '26', '27', '28', '29', '30', '31', '36', '42', '43', '44', '45', '46', '47', '48', '49', '50', '6', '62', '63', '64', '65', '66', '67', '68', '69', '7', '70', '72', '78', '8', '83', '84', '85', '86', '87', '88', '89', '9', '90', '91', 'None']
+alcohol rounds ['1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '3', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '4', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '5', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '6', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '7', '70', '71', '72', '73', '74', '75', '76', '77', '78', '79', '8', '80', '81', '82', '83', '84', '85', '86', '87', '88', '89', '9', '90', '91', '92', '93', '94', '95', '96', '97', '98', '99', 'None']
+== table level vectors ==
+{'case': 'level1_round1'} native 1
+{'case': 'level2_round1'} native 2
+{'case': 'level5_round1_table1'} native 1
+{'case': 'level5_round27_table2'} native 2
+{'case': 'level5_round99_table3'} native 3
+{'case': 'special_4'} native 4
+{'case': 'special_missing_f1e0'} native 1
+{'case': 'special_missing_f1dc'} native 1
+{'case': 'manager_null_returns_index'} native 5
+{'case': 'out_of_range_returns_index'} native 9
+{'case': 'count0_default_row_returns_index'} native 1
+== rule change vectors ==
+epoch_reset_fallback | {'change_count_678': 5, 'combo_cached_694': -1, 'default_change_bits': '0x3f800000', 'entries_count': 1, 'epoch_37c': 5, 'field674': 4, 'level_index': 1, 'manager_change_bits': '0x3f800000', 'partner': None, 'price_bits': '0x3f800000', 'round_index_0based': 0, 'selected_690': 0, 'target': None} => cost 10 cg 0 cs 1
+epoch_reset_single_found | {'change_count_678': 5, 'combo_cached_694': -1, 'default_change_bits': '0x3f800000', 'entries_count': 1, 'epoch_37c': 5, 'field674': 4, 'level_index': 1, 'manager_change_bits': '0x3f800000', 'partner': None, 'price_bits': '0x3f800000', 'round_index_0based': 0, 'selected_690': 0, 'target': 'T'} => cost 25 cg 0 cs 0
+same_epoch_no_reset | {'change_count_678': 7, 'combo_cached_694': -1, 'default_change_bits': '0x3f800000', 'entries_count': 1, 'epoch_37c': 5, 'field674': 5, 'level_index': 1, 'manager_change_bits': '0x3f800000', 'partner': None, 'price_bits': '0x3f800000', 'round_index_0based': 0, 'selected_690': 0, 'target': None} => cost 80 cg 0 cs 1
+same_epoch_change_count_neg | {'change_count_678': -5, 'combo_cached_694': -1, 'default_change_bits': '0x3f800000', 'entries_count': 1, 'epoch_37c': 1, 'field674': 1, 'level_index': 1, 'manager_change_bits': '0x3f800000', 'partner': None, 'price_bits': '0x3f800000', 'round_index_0based': 0, 'selected_690': 0, 'target': None} => cost 0 cg 0 cs 1
+change_count_intmax_wrap | {'change_count_678': 2147483647, 'combo_cached_694': -1, 'default_change_bits': '0x3f800000', 'entries_count': 1, 'epoch_37c': 1, 'field674': 1, 'level_index': 1, 'manager_change_bits': '0x3f800000', 'partner': None, 'price_bits': '0x3f800000', 'round_index_0based': 0, 'selected_690': 0, 'target': None} => cost 0 cg 0 cs 1
+change_count_2_base10 | {'change_count_678': 2, 'combo_cached_694': -1, 'default_change_bits': '0x3f800000', 'entries_count': 1, 'epoch_37c': 1, 'field674': 1, 'level_index': 1, 'manager_change_bits': '0x3f800000', 'partner': None, 'price_bits': '0x3f800000', 'round_index_0based': 0, 'selected_690': 0, 'target': None} => cost 30 cg 0 cs 1
+... [truncated 14397 chars]
+~~~~
+
+
+## 50. ASSISTANT (seq 554, 2027-01-01T03:09:38Z)
+
+### Reasoning
+
+The a39 `get_fam_rule_change_cost` vectors depend on custom fake cost tables (entries_count=1 with synthetic cost values: target 'T' → 25, partner 'P' → 55, etc.) which are harness-stubbed, not the cooked tables. So for the a43 module replay, only vectors whose branch lands on base escalation / cached combo cost (not lookups against fake tables) are representable. Actually, cached combo costs are representable (`selected_combo_cost` field). And vectors where `selected_item_id=0`/not found against real cooked level 1 items can yield base escalation; `target` is a 1-char stub. We'd filter to cases where the native branch is base escalation/cached and assert real cooked lookup would also miss... risky. Alternatively construct a43 replay on *cooked* lookups from a57 vectors where a57 cooked vectors use real cooked ids. Let me inspect a57's `rule_change_cost` cooked vectors to see if real item ids are embedded or stubbed too. Earlier sample: cooked L01/R00/generic_single_minus1 with stub -1. Let me list the distinct kinds/sources in a57 rule_change_cost and whether vectors include real item ids.
+
+Let me check a57 native_context for `cooked` vectors: `single_cost_lookup_stub_ret` etc. Probably all lookup returns are stubbed to synthetic values (25 only in a39). Let me examine.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,collections\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json',encoding='utf-8'))\nrc=d['vectors']['rule_change_cost']\nc=collections.Counter((v['source'],v['kind']) for v in rc)\nfor k,n in sorted(c.items()): print(n,k)\nprint('--- cooked lookup stub values ---')\nstub=collections.Counter()\nfor v in rc:\n    if v['source']=='cooked':\n        nc=v['native_context']\n        stub[(nc.get('single_cost_lookup_stub_ret'),nc.get('combo_cost_lookup_stub_ret'),v['inputs'].get('has_combo_or_partner'),v['inputs'].get('level_has_combos'),v['inputs'].get('combo_cost_cached'))]+=1\nfor k,n in sorted(stub.items(), key=lambda x:str(x)): print(n,k)\nprint('--- sample cooked single hit ---')\nfor v in rc:\n    if v['source']=='cooked' and v['native_context'].get('single_cost_lookup_stub_ret',-1) not in (-1,None):\n        print(json.dumps(v['inputs'])); print(json.dumps(v['native_context'])[:1400]); break\nprint('--- reroll_cost kinds ---')\nrr=d['vectors']['reroll_cost']\nc=collections.Counter((v['source'],v['kind']) for v in rr)\nfor k,n in sorted(c.items()): print(n,k)\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+6 ('cooked', 'cooked_combo_cached_negative_clamped0')
+6 ('cooked', 'cooked_combo_cached_valid')
+6 ('cooked', 'cooked_combo_lookup_minus1_fallback_generic')
+6 ('cooked', 'cooked_combo_lookup_valid')
+111 ('cooked', 'cooked_generic_single_lookup_minus1')
+4 ('cooked', 'cooked_no_combos_single_lookup_minus1_generic')
+4 ('cooked', 'cooked_no_combos_single_lookup_valid')
+1 ('synthetic', 'combo_cached_current_level_null')
+1 ('synthetic', 'combo_cached_epoch_reset')
+1 ('synthetic', 'combo_cached_ignores_change_count_intmax')
+1 ('synthetic', 'combo_cached_ignores_change_count_neg')
+1 ('synthetic', 'combo_cached_intmax_cap')
+1 ('synthetic', 'combo_cached_intmin_clamped0')
+1 ('synthetic', 'combo_cached_mult_inf_fallback')
+1 ('synthetic', 'combo_cached_mult_nan_fallback')
+1 ('synthetic', 'combo_cached_mult_negative_fallback')
+1 ('synthetic', 'combo_cached_mult_zero')
+1 ('synthetic', 'combo_cached_negative_not_minus1_clamped0')
+1 ('synthetic', 'combo_cached_price2_mult2')
+1 ('synthetic', 'combo_cached_price_fallback')
+1 ('synthetic', 'combo_cached_price_nan_fallback')
+1 ('synthetic', 'combo_cached_scaled')
+1 ('synthetic', 'combo_cached_valid')
+1 ('synthetic', 'combo_cached_zero')
+1 ('synthetic', 'combo_lookup_fam_table_index_99')
+1 ('synthetic', 'combo_lookup_ignores_change_count_intmin')
+1 ('synthetic', 'combo_lookup_minus1_fallback_generic')
+1 ('synthetic', 'combo_lookup_minus1_fallback_generic_count_wrap')
+1 ('synthetic', 'combo_lookup_minus1_fallback_generic_epoch_reset')
+1 ('synthetic', 'combo_lookup_minus1_fallback_generic_scaled')
+1 ('synthetic', 'combo_lookup_negative_not_minus1_clamped0')
+1 ('synthetic', 'combo_lookup_valid_41_partner_ptr_trigger')
+1 ('synthetic', 'combo_lookup_valid_zero_byte_trigger')
+14 ('synthetic', 'generic_base_or_count_edge')
+9 ('synthetic', 'generic_epoch_reset_or_same_epoch')
+12 ('synthetic', 'generic_price_mult_category')
+7 ('synthetic', 'generic_round_arg_clamp')
+1 ('synthetic', 'generic_selector_cache_absent_ignores_get_result')
+1 ('synthetic', 'generic_selector_cache_absent_sets')
+1 ('synthetic', 'generic_selector_cache_present_hit_no_set')
+1 ('synthetic', 'generic_selector_cache_present_miss_sets')
+1 ('synthetic', 'generic_selector_cache_present_miss_sets_second')
+1 ('synthetic', 'generic_selector_cache_present_other_miss_sets')
+1 ('synthetic', 'generic_selector_cache_zero_selected_hit_no_set')
+1 ('synthetic', 'missing_subsystem_generic_base10_diff1_fallback')
+1 ('synthetic', 'missing_subsystem_generic_defaults')
+1 ('synthetic', 'missing_subsystem_single_lookup_direct')
+7 ('synthetic', 'single_lookup_direct')
+1 ('synthetic', 'single_lookup_minus1_fallback_generic')
+1 ('synthetic', 'single_lookup_table_without_combos_ptr_passed')
+1 ('synthetic', 'subsystem_level_null_generic_base10')
+1 ('synthetic', 'table_has_combos_trigger_false_single_lookup_valid')
+1 ('synthetic', 'table_has_combos_trigger_false_single_minus1_generic')
+1 ('synthetic', 'table_no_combos_flag_on_single_minus1_generic')
+1 ('synthetic', 'table_null_flag_on_single_lookup_valid')
+1 ('synthetic', 'table_null_flag_on_single_minus1_generic')
+--- cooked lookup stub values ---
+102 (-1, -1, False, False, -1)
+9 (-1, -1, False, True, -1)
+4 (-1, -1, True, False, -1)
+6 (-1, -1, True, True, -1)
+6 (-1, -1, True, True, -5)
+6 (-1, -1, True, True, 37)
+6 (-1, 41, True, True, -1)
+4 (12, -1, True, False, -1)
+--- sample cooked single hit ---
+{"base_change_cost": 10, "change_count": 2, "combo_cost_cached": -1, "combo_cost_lookup": -1, "fam_rule_change_mult_f32_bits": "0x3f800000", "fam_rule_change_mult_value": 1.0, "has_combo_or_partner": true, "level_has_combos": false, "price_scale_f32_bits": "0x3f800000", "price_scale_value": 1.0}
+{"base_change_cost_resolved_raw": 10, "branch_model": {"base_raw": 10, "branch": "single_lookup_direct", "cost_clamped": 12, "cost_lookup": 12, "count_plus_one": null}, "cached_combo_cost_input": -1, "change_count_before_reset": 2, "change_count_effective_after_r
+... [truncated 2762 chars]
+~~~~
+
+
+## 51. ASSISTANT (seq 564, 2027-01-01T03:09:44Z)
+
+### Reasoning
+
+OK. For cooked-level a57 rule_change vectors, `single_cost_lookup_stub_ret=12` is synthetic not real cooked 100, and combo lookup 41 synthetic. So a57 cooked vectors are not directly representable in the a43 module unless branch is base escalation (`single_lookup_minus1`) with real item ids unknown (selected item ptr). Hmm.
+
+However, a57 vectors do include *real-exe* semantics for: generic fallback escalation, epoch reset, price/mult handling, cached combo costs, D1 reroll cache paths, alcohol max, round cost base, round data, free reroll. Mapping some of these to a43 is possible for the branches that don't depend on stub lookup values:
+
+- a43 `rule_change_cost` generic fallback: set `selected_item_id` to an id NOT in the cooked table (e.g. 999) so single lookup returns -1 → base escalation. For levels 1..4 which have combos: if selected_is_combo=false and partner=0, goes single branch (lookup miss → fallback) → same as native generic fallback. For level 5 (no combos), same. But wait for a57 "cooked_generic_single_lookup_minus1": selected_item_ptr was non-null (0x310000) with stub returning -1. Setting selected_item_id=999 makes get_single_change_cost return -1 → fallback. Good match for all `cooked_generic_single_lookup_minus1` vectors (111 vectors)! And a39's `epoch_reset_fallback`, `same_epoch_no_reset`, `change_count_intmax_wrap`, `change_count_2_base10`, `change_count_1_base60_L5R11`, `single_target_null_fallback`, `single_no_match_fallback`, `combo_partner_mismatch_fallback`, etc. could map with an unmatched item id, too. But a39's synthetic lookup tables stubbed values, so only base-escalation vectors map. That's still a meaningful set: base escalation across levels/rounds, change counts incl. intmax wrap, epoch reset, price/mult scaling.
+
+- a43 cached combo branch: selected_is_combo=true, selected_combo_cost = value (cooked vectors with combo_cost_cached 37/-5 and synthetic combo_cached_*). For cooked levels with combos (levels 2,3,4) combo branch applies; level 1 and 5 no combos → falls to single branch (needs lookup miss → base). a57 cached combo vectors use cooked levels? Let me check which level index. If level has combos and cached combo cost set, a43 returns scaled cached cost.
+
+- a43 single lookup direct: a43 has real cooked cost tables; could construct cases from real cooked item ids, and compare a43 output against the native formula expected = cost_scaler(item.change_cost, price, mult). But that expected is from a43's model, not directly from exe vectors. Could use a39 `single_found` vector native cost 25, but its fake table had target 'T'→25. Not real cooked. So independent native-derived single-hit check would need new Unicorn run with real cooked item id — heavy. Alternatively a39's native `get_fam_rule_change_cost` vectors with `single_found` etc. reflect the real exe logic with a stub table; the a43 module implements the same logic with real tables and the a43 own vectors test asserts real-cooked lookup hits (e.g. level 1 item 1 → 100). Is that enough? We'd cite a43's own 4075-check test (which checks real cooked lookups vs vectors derived from cooked data) plus p95 crossreview.
+
+OK. Time-box this: build a focused independent replay harness that drives the candidate `p87_agent43` C++ module with a39 real-exe vectors for the functions where mapping is direct and unambiguous:
+
+1. `get_round_data` (158): direct.
+2. `get_round_cost_base` (158): direct for cooked vectors.
+3. `get_reroll_base_cost` (146): direct for cooked levels/rounds; filter synthetic base cases maybe handle if level==... Let me check inputs.
+4. `get_reroll_cost` (44): direct mapping for vectors with mult bits 1.0 and level 1..5, round index. Check distinct input fields.
+5. `get_current_fam_alcohol_max` (279): direct mapping for vectors where `fam_max` equals cooked round's fam_alcohol_max and `mult` matches difficulty selection. Need to determine how a39 chose mult: likely for each level/round, tested fam_alcohol_max with mult 1.0 and 1.5? And fam_max values include 105 etc. (from fake synthetic rounds). Let me inspect inputs of alcohol_max vectors: how many per level/round, what fam_max values for level 1 round 1: 6,7,8,9,10,11,12,13...? Let me check structure.
+6. `get_current_fam_table_level` (11): direct mapping of cases (manager_present, level_index, round_index, end_round_one_based=round? end_round_flag, manager_level_count, table_level_threshold...). Need to map case names to state fields. Let me look at the a39 tool generator code for these cases to see exact states constructed.
+7. `cost_scaler` (26): call `fam::fam_cost_scaler` with the exact float bit inputs; need legacy signature.
+8. `free_reroll_accessor` (6): direct.
+9. `get_fam_rule_change_cost` (47): map subset where branch is base escalation or cached combo. Need to check exact inputs semantics; mapping might be tricky (e.g., `entries_count` fake table, `selected_690`, `combo_cached_694`, `target`, `partner`, `progress_null`, `manager_null`). For a43 module: manager_present=false ⇒ get_level_data null, get_fam_table_level returns index; single lookup null → -1; base: get_current_game_level null → base 10. Could map `manager_null`/`progress_null` to manager_present=false? Not exactly same native paths. Better to only map vectors where behavior is representable: base escalation or cached combo with cooked levels where selected item id is unmatched. Maybe skip vectors with fake lookup hits.
+
+Let me inspect the a39 tool source for how these vectors are generated and what state fields they correspond to. `tools/rev/p87_agent39_level_cost_native.py` — check functions generating each group. Also let me inspect fam_skill_runtime.h for fam_cost_scaler signature.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path src\\gameplay\\fam_skill_runtime.h -Pattern 'fam_cost_scaler|fam_current_alcohol_max|struct RecoveredGameLevel|struct RecoveredGameLevelRound' -Context 0,18 | ForEach-Object { $_.Line; $_.Context.PostContext } | Select-Object -First 80", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+int fam_cost_scaler(std::int64_t value, double multiplier_b,
+                    double multiplier_c);
+
+struct FamRuleChangeCostInput {
+  bool has_combo_or_partner = false;
+  int combo_cost_cached = -1;
+  bool level_has_combos = false;
+  int combo_cost_lookup = -1;
+  int change_count = 0;
+  int base_change_cost = 0;
+  double price_scale = 1.0;
+  double fam_rule_change_mult = 1.0;
+};
+
+int fam_rule_change_cost(const FamRuleChangeCostInput& input);
+
+struct FamRerollCostInput {
+  int base_cost = 0;
+  int change_count = 0;
+int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
+                            float difficulty_multiplier);
+
+// ---------------------------------------------------------------------------
+// Skill selector - 0x144df6270 impl / 0x144df35a0 combo / 0x144df6c00 wrapper
+// ---------------------------------------------------------------------------
+struct FamSelectorItem {
+  int id = 0;
+  bool enabled = true;             // bIsEnabled +0x30
+  int cutin_category = 0;          // +0x154
+  float weight = 0.0f;             // level item weight +0x28
+  int weight_scaling = 0;          // +0x2c (mode byte)
+  int change_cost = 100;
+  int required_fam_alcohol_percent = 0;
+  int required_unlocked_special_drink_count = 0;
+  std::vector<int> required_unlocked_drink_ids;
+};
+
+struct FamSelectorCombo {
+struct RecoveredGameLevelRound {
+  int internal_level = 0;
+  int fam_table_level = 0;
+  int fam_alcohol_max = 0;
+  int reroll_cost_base_override = 0;
+};
+
+struct RecoveredGameLevel {
+  std::string name;
+  int level_index = 0;
+  int reroll_cost_base = 0;
+  double fam_skill_combo_base_chance = 0.0;
+  std::vector<int> fam_skill_item_ids;
+  int fam_skill_combos_count = 0;
+  int random_pair_combos = 0;
+  int random_fam_skill_pair_cost_percent = 100;
+  std::vector<RecoveredGameLevelRound> rounds;
+};
+
+struct RecoveredGameLevel {
+  std::string name;
+  int level_index = 0;
+  int reroll_cost_base = 0;
+  double fam_skill_combo_base_chance = 0.0;
+  std::vector<int> fam_skill_item_ids;
+  int fam_skill_combos_count = 0;
+  int random_pair_combos = 0;
+  int random_fam_skill_pair_cost_percent = 100;
+  std::vector<RecoveredGameLevelRound> rounds;
+};
+
+struct RecoveredDrink {
+  std::string name;
+  int drink_id = 0;
+  int alcohol = 0;
+  bool is_special = false;
+  bool draw_only_by_transform = false;
+};
 
 ~~~~
 
@@ -7701,59 +4027,1285 @@ wiring_audit type <class 'dict'> ['checks', 'checks_failed', 'checks_total', 'fa
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_agent1_state_contract_verify.py -Pattern 'allow_source_drift|allow-source-drift|drift' | Select-Object -First 40"}
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\rev\\p87_agent39_level_cost_native.py -Pattern 'def build_|def make_|alcohol_max|table_level|reroll_cost|round_data|round_cost_base|reroll_base_cost|free_reroll|cost_scaler' | Select-Object -First 80 | ForEach-Object { $_.LineNumber.ToString() + ': ' + $_.Line.Trim() }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+257: def round_cost_base_oracle(rows, base: int, round_index: int) -> int:
+320: def fam_table_level_oracle(spec: dict) -> int:
+347: base = round_cost_base_oracle(level["rows"], level["base"], round_index)
+351: def reroll_cost_oracle(spec: dict, fam: dict, count_arg: int):
+390: def alcohol_max_oracle(spec: dict) -> int:
+449: level = resolve_level_oracle(spec, fam_table_level_oracle(spec))
+489: base = round_cost_base_oracle(level2["rows"], level2["base"], round2)
+1038: base = d["reroll_cost_base"]
+1040: elif int(base) != int(d["reroll_cost_base"]):
+1041: raise RuntimeError(f"{name}: raw base {base} != dossier {d['reroll_cost_base']}")
+1083: oracle_cost = round_cost_base_oracle(lv["rows"], lv["base"], ri)
+1085: "get_round_cost_base",
+1111: "get_round_data",
+1132: oracle_cost = round_cost_base_oracle(rows, base, ri)
+1134: "get_round_cost_base",
+1149: "get_round_data",
+1175: "get_reroll_base_cost",
+1199: col.add("get_reroll_base_cost", {"case": label}, native, oracle)
+1202: def make_wspec_builder(levels: list[dict]):
+1240: o = reroll_cost_oracle(spec, fam, count_arg)
+1268: col.add("get_reroll_cost", inputs, native, oracle)
+1271: def gen_reroll_cost_vectors(emu: NativeEmu, levels: list[dict], col: Collector) -> None:
+1320: ("free_rerolls_3",
+1322: ("free_rerolls_3_base60",
+1433: oracle = alcohol_max_oracle(spec)
+1435: "get_current_fam_alcohol_max",
+1458: oracle = alcohol_max_oracle(spec)
+1473: col.add("get_current_fam_alcohol_max", inputs, native, oracle)
+1811: ("table_level_special_4",
+1816: ("table_level_special_missing_flag",
+1821: ("table_level_row_override_to_level1",
+1826: ("table_level_zero_uses_level_index",
+1885: "cost_scaler",
+1905: "free_reroll_accessor",
+1930: oracle = fam_table_level_oracle(spec)
+1931: col.add("get_current_fam_table_level", {"case": label}, native, oracle)
+1938: def build_payload(emu: NativeEmu, levels: list[dict], col: Collector) -> dict:
+1951: "reroll_cost_base": lv["base"],
+2056: gen_reroll_cost_vectors(emu, levels, col)
+
+~~~~
+
+
+## 52. ASSISTANT (seq 578, 2027-01-01T03:09:56Z)
+
+### Reasoning
+
+Let me look at the definitions of fam_table_level cases and wspec builder in the a39 tool to map state fields. Read relevant sections: lines ~1200-1480, ~1750-1940.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nlines=open('tools/rev/p87_agent39_level_cost_native.py',encoding='utf-8').read().splitlines()\nfor a,b in [(1202,1480),(1740,1940)]:\n    print('=== lines %d-%d ==='%(a,b))\n    for i in range(a-1,min(b,len(lines))): print('%d: %s'%(i+1,lines[i]))\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+=== lines 1202-1480 ===
+1202: def make_wspec_builder(levels: list[dict]):
+1203:     level_specs = {
+1204:         lv["level_index"]: {"rows": lv["rows"], "base": lv["base"]} for lv in levels
+1205:     }
+1206: 
+1207:     def wspec(level_index=1, round_index=0, entries_count=None,
+1208:               manager_diff=None, default_diff=None, level_override=None, **over):
+1209:         n = entries_count if entries_count is not None else max(1, level_index)
+1210:         entries = [None] * n
+1211:         if 1 <= level_index <= n:
+1212:             entries[level_index - 1] = (
+1213:                 level_override if level_override is not None
+1214:                 else level_specs[level_index]
+1215:             )
+1216:         md = manager_diff if manager_diff is not None else (
+1217:             default_diff if default_diff is not None else diff_spec()
+1218:         )
+1219:         dd = default_diff if default_diff is not None else diff_spec()
+1220:         return base_spec(
+1221:             level_entries=entries, level_index=level_index,
+1222:             round_index=round_index, manager_diff=md, default_diff=dd, **over,
+1223:         )
+1224: 
+1225:     return wspec
+1226: 
+1227: 
+1228: def run_reroll_case(emu: NativeEmu, col: Collector, label: str, spec: dict,
+1229:                     fam: dict, count_arg: int) -> None:
+1230:     spec = dict(spec)
+1231:     spec["fam"] = fam
+1232:     world = FakeWorld(emu, spec)
+1233:     rax = emu.call(0x144DF0C30, rcx=world.fam, rdx=count_arg)
+1234:     native = {
+1235:         "cost": i32(rax),
+1236:         "store": emu.cache_store_hits > 0,
+1237:         "cache_epoch_66c": emu.ri32(world.fam + 0x66C),
+1238:         "cached_max_670": emu.ri32(world.fam + 0x670),
+1239:     }
+1240:     o = reroll_cost_oracle(spec, fam, count_arg)
+1241:     oracle = {
+1242:         "cost": o["cost"],
+1243:         "store": o["store"],
+1244:         "cache_epoch_66c": o["new_cache_epoch"],
+1245:         "cached_max_670": o["new_cached_max"],
+1246:     }
+1247:     inputs = {
+1248:         "case": label,
+1249:         "count_arg": count_arg,
+1250:         "epoch_37c": i32(fam.get("epoch", 0)),
+1251:         "cache_epoch_field_66c": i32(fam.get("cache_epoch_field_66c", 0)),
+1252:         "cached_max_670": i32(fam.get("cached_max", 0)),
+1253:         "level_index": spec.get("level_index", 1),
+1254:         "round_index_0based": spec.get("round_index", 0),
+1255:         "price_bits": f"0x{fam.get('price_bits', F32_ONE):08x}",
+1256:         "manager_reroll_bits": f"0x{spec['manager_diff']['reroll']:08x}",
+1257:         "default_reroll_bits": f"0x{spec['default_diff']['reroll']:08x}",
+1258:         "entries_count": 0 if spec.get("manager_null") else len(spec.get("level_entries", [])),
+1259:     }
+1260:     if spec.get("holder") is not None:
+1261:         inputs["free_holder_add_sub"] = [i32(spec["holder"][0]), i32(spec["holder"][1])]
+1262:     if spec.get("progress") is False:
+1263:         inputs["progress_null"] = True
+1264:     if spec.get("manager_null", False):
+1265:         inputs["manager_null"] = True
+1266:     if spec.get("flag254", 0):
+1267:         inputs["flag254"] = spec["flag254"]
+1268:     col.add("get_reroll_cost", inputs, native, oracle)
+1269: 
+1270: 
+1271: def gen_reroll_cost_vectors(emu: NativeEmu, levels: list[dict], col: Collector) -> None:
+1272:     wspec = make_wspec_builder(levels)
+1273:     P125 = f32_bits(1.25)
+1274:     P15 = f32_bits(1.5)
+1275:     P25 = f32_bits(2.5)
+1276:     P05 = f32_bits(0.5)
+1277:     P2 = f32_bits(2.0)
+1278:     P3 = f32_bits(3.0)
+1279:     P100 = f32_bits(100.0)
+1280:     P_TINY = f32_bits(0.0999)
+1281:     NAN = f32_bits(float("nan"))
+1282:     INF = f32_bits(float("inf"))
+1283:     NEG_INF = f32_bits(float("-inf"))
+1284:     NEG1 = f32_bits(-1.0)
+1285:     NEG2 = f32_bits(-2.0)
+1286:     NEG_ZERO = f32_bits(-0.0)
+1287:     ZERO = f32_bits(0.0)
+1288: 
+1289:     def f(epoch=0, cach
+... [truncated 19993 chars]
+~~~~
+
+
+## 53. ASSISTANT (seq 588, 2027-01-01T03:09:58Z)
+
+### Reasoning
+
+Good. Now I understand the a39 vector generation well. Let me design the independent replay harness against the candidate a43 module using a39 native vectors.
+
+Mapping plan for harness cases (TSV from Python → C++ harness reads):
+
+A. `round_data` (158): vector inputs: kind/level/round (let me check all inputs formats; cooked levels 1..5 + synthetic?). Map: state.manager_present=true, manager_level_count=5, state.game_level_index = level; call get_current_game_level(state), then get_round_data(*level, round). Compare round fields [internal_level, fam_table_level, fam_alcohol_max, reroll_cost_base_override] to native.row. For kind != cooked (out of range?) handle: if level out of 1..5, get_level_data returns nullptr → default round (0,0,10,0)? But a39's native row for such vector is whatever exe returned. Let me check kinds in round_data/round_cost_base/reroll_base_cost.
+
+B. `round_cost_base` (158): inputs kind, level, round, base...; map get_round_cost_base(*level, round) if level exists; else check native. Let me inspect kinds.
+
+C. `reroll_base_cost` (146): inputs level, round_index_0based. Map state with level, round_index, get_round_cost_base; note the native "get_reroll_base_cost" might be 0x144df0f90 internal helper that uses level entries; let's check inputs variety.
+
+D. `get_reroll_cost` (44): map all cases with:
+- level index, round index, epoch_37c→epoch, cache_epoch_field_66c→reroll_epoch_cache, cached_max_670→reroll_cached_max, price_bits→price_scale (float from bits), count_arg, free_holder_add_sub→free_reroll_base/bonus, entries_count/manager_null → manager_present = not manager_null; manager_reroll_bits/default_reroll_bits → difficulty modifiers. Problem: a43 difficulty modifiers only has default (all 1.0) and hard (1.0 reroll mult). The vectors test arbitrary reroll mult bits (0.5, 1.5, 2.0, 3.0, nan, inf, -1, 0) and `progress_null` changing which modifiers active. So representable subset: vectors where effective difficulty reroll multiplier == 1.0f (default/hard) and no progress_null weirdness? Wait `progress_null` in native means manager diff ignored, uses default diff; in a43 manager presence isn't linked to progress. In a43 select_active_difficulty: hard if manager_present && ((level_count>1 && game_level_index==level_count) || hard_flag). For level 5 (last level), hard modifiers apply with drink_reroll_cost_multiplier = 1.0. For other levels, default 1.0. So all cooked vectors with effective mult 1.0 and non-synthetic overrides (where base cost from cooked round matches base_cost input) can map. The list from gen_reroll_cost_vectors: cases with wspec(1,0) or wspec(5,10) or wspec(2,0) etc. Many synthetic cases use override levels / base -7 / base 60 etc. Representable:
+  - epoch_mismatch_store (L1R0, mult1, price1, count 5)
+  - same_epoch_count_lt_cached
+  - same_epoch_count_eq_cached_D1_no_store
+  - same_epoch_count_gt_cached_D1_no_store
+  - same_epoch_gt_cached_base60_L5R11 (mult 1)
+  - epoch_mismatch_count_gt_cached
+  - negative_count_lt_cached
+  - negative_count_eq_cached0
+  - zero_count_eq_cached0
+  - intmin_count
+  - free_rerolls_3 (holder 2,1)
+  - free_rerolls_3_base60
+  - free_exceeds_delta (holder 2,3)
+  - free_negative_sum_clamped
+  - free_overflow_wrap_negative (holder intmax,1)
+  - holder_null (free 0,0)
+  - progress_null_epoch_mismatch? effective mult = default diff 1.0; native progress_null means manager diff not used; a43 uses default 1.0 → same; base L1 = 10; representable? a43 has no progress_null; set manager_present=true. Effective mult 1.0. Probably yes.
+  - progress_null_delta1 → same.
+  - progress_null_price2_default3_uses_1: default diff reroll=P3 — a43 cannot represent P3 since default modifiers const is 1.0. Not representable.
+  - resolver_null_level9 (level 9 out of range; a43 manager_present true, level_count 5, get_level_data null → base 10 fallback; native likely base10 fallback too) — representable! state.level_index=9, manager_level_count=5, round 0.
+  - manager_null (manager_present false → level null → base 10; native maybe base 10). Representable.
+  - negative_base_clamped: level override base -7 → not representable in a43 (cooked base 10).
+  - price_1_25_floor (price 1.25, mult 1.0, L1R0) representable!
+  - price_0_5_diff_0_5_floor: diff 0.5 → not representable.
+  - price_2_5_diff_1_5_base20: mult 1.5 → not representable.
+  - price_negative_fallback: effective mult = default diff 1.5 in native? Hmm default diff reroll=P15 with progress present, level 1 → active diff is manager diff 1.0, so effective 1.0. price negative → fam_cost_scaler handles fallback. a43 price_scale=-2.0f. Representable! Let me verify native effective mult = 1.0 in expected cost. Actually if price is negative, cost_scaler falls back to 1.0 for price; native uses active diff manager 1.0. representable.
+  - price_nan_fallback: default diff 2.0 but level 1 → manager diff 1.0 active; price NaN fallback; representable.
+  - price_inf_fallback: default 1.0; price inf fallback; representable.
+  - diff_negative_fallback / diff_nan_fallback / diff_inf_fallback / diff_neg_inf_fallback / diff_zero: default diff weird, but active diff at level 1 with progress present is manager diff (1.0) → effective mult 1.0; representable! Native expected cost uses active manager diff 1.0.
+  - price_neg_zero, tiny_product_floor_zero, clamp_int32_max (level 5 round 11 base 60, price 100, count 1e6, effective diff hard=1.0 → representable; result clamps int32max).
+  - active_manager_diff_last_level: manager diff 2.0 (level 5 hard? active = manager diff P2) — a43 hard modifiers reroll mult = 1.0, cannot represent 2.0 → skip.
+  - flag254_manager_diff / default_diff_branch: manager diff 0.5/3.0 vs default 3.0 — not representable.
+  - manager_null_flag254_default: default diff 3.0 — skip (a43 default is 1.0).
+  - same_epoch_cached_max_negative: representable.
+  - store_path_count_zero: L1R0 representable.
+  - base_override60_eq_cached: L5R11 base 60, same epoch, cached 5, count 5 → delta 0 cost 0? representable.
+  - delta_sub_overflow_wraps_negative: cached INT32_MIN, count INT32_MAX, same epoch... wait condition count >= cached_max (INT32_MAX >= INT32_MIN true) → delta = count - cached wraps to -1 → clamp? Native expected? Let's see: in native, delta i32 wrap → -1? a57 said native returns cost 0 on intmin_cached_intmax_count_delta_wrap while legacy C++ returned cost intmax due to using raw count. In a43 code: delta=wrap_sub_i32(count, cached)= -1; then if (delta<0) delta=0 → effective 0 → cost 0. Should match native! Great test.
+
+So a good subset of reroll_cost maps. For each mapped vector, inputs include price bits (need exact float from bits) and mult bits; harness can read price bits hex and convert to float via memcpy. And a43 active difficulty gives 1.0; we only include vectors where effective mult is 1.0 (compute effective: if progress_null or manager_null → default diff else active logic (level_index == 5? manager diff : default? hmm FakeWorld: active = manager diff when ... need check). Simpler: only include when `manager_reroll_bits == 0x3f800000` and `default_reroll_bits == 0x3f800000`, OR when the native expected/branch confirms effective mult 1.0. To be safe, I'll compute effective mult via reading the tool's logic? Or simply filter requiring both bits == 0x3f800000. That still includes price_1_25_floor, price_negative_fallback? No, those have default diff 1.5/2.0. Hmm wait in FakeWorld, active diff selection: `manager_diff` is used when `manager && level`? Let me check `active_diff_spec` in the tool. Let me grep.
+
+E. `get_current_fam_alcohol_max` (279): cooked round vectors (per level/round × mult 1.0/1.5). a43's `current_fam_alcohol_max(state)` chooses difficulty by rule: hard if manager_present && ((count>1 && level_index==count) || hard_flag). So mult=1.5 representable only where hard applies (level 5, or hard_flag true). For mult=1.0 vectors at levels 1-4 default; what about level 5 vectors with mult 1.0? In native, level 5 selects manager/hard diff, which in the a39 vector had manager_diff = diff_spec(alcohol=bits) = 1.0 or 1.5. So for level 5 mult 1.0 → hard diff has fam_alcohol_max_multiplier 1.5 in a43 cooked hard modifiers; a43 can't represent hard diff with alcohol mult 1.0 because hard_difficulty_modifiers hardcodes 1.5. So representable subset: levels 1-4 with mult 1.0; level 5 with mult 1.5; plus we can test a43's `current_fam_alcohol_max` for level 5 mult 1.5 and also check `fam::fam_current_alcohol_max(fam_max, mult)` on *all* 279 vectors (since a43 delegates directly). That's a good approach: use module API `fam::fam_current_alcohol_max` for all 279 and `p87_agent43::current_fam_alcohol_max` on representable subset.
+
+Wait, does a39 vector level 5 round 1 have mult 1.5? In a39 generation, both manager_diff and default_diff were set to bits, so level 5 with mult 1.5 matches a43 hard. Levels 1-4 with 1.0 match default. Level 5 mult 1.0: in a43 hard would be 1.5 → mismatch is representational, not a bug. Level 1-4 mult 1.5 not representable (difficulty in-game only hard on last level or hard flag? Actually p95 crossreview says hard modifiers active on level 5 or hard flag). So classification: N/A for non-representable; replay representable subset.
+
+Also special plant vectors (synthetic) in alcohol_max group: e.g. manager_diff_last_level, flag254 etc. with custom inputs {case, level_index, round_index_0based, ...}. Could map a few: flag254 → hard_flag=true; manager_null → manager_present=false (a43 fallback 12 when level null); progress_null → ...; level null → 12; mult fallback cases not representable in a43. Let's see the remaining special vectors and map those where feasible.
+
+F. `get_current_fam_table_level` (11): map cases:
+- level1_round1 → state game_level=1, round_index=0, manager_count=5, manager_present=true, end_round default... a43 get_fam_table_level: if !manager || count<=1 || level != count → return level_index. So level1 → 1. level2 → 2.
+- level5_round1_table1 → level 5, round 0 → round 1 → get_round_data(level5, 1).fam_table_level. In cooked level 5 round 1 fam_table_level likely 1 → returns 1.
+- level5_round27_table2 → round_index=26 → round 27 fam_table_level=2.
+- level5_round99_table3 → round_index=98 → clamped round 99? round count for level 5 = 99? returns 3.
+- special_4: f1dc=10, f1e0=1 → end_round_one_based=10, end_round_flag=true, round_index=9 → round_number=10 == end_round_one_based && end_round_flag → 4.
+- special_missing_f1e0: f1e0=0 → end_round_flag=false → falls to round fam_table_level (round 10's) = likely 1? native 1.
+- special_missing_f1dc: f1dc=11, round_number 10 != 11 → 1.
+- manager_null_returns_index: manager_present=false → returns level_index 5.
+- out_of_range_returns_index: level_index=9, manager_level_count=5 (entries_count=5) → in a43 get_fam_table_level: manager_present true, count 5>1, level_index 9 != 5 → returns level_index 9. Good.
+- count0_default_row_returns_index: level1 with rows []; a43 level 1 != count → returns 1. Good.
+All 11 representable! Note a43 `resolve_current_fam_table_level` is a different native function (0x144e0b900) not covered by a39's get_current_fam_table_level vectors. But a43's own test covers resolve.
+
+G. `get_fam_rule_change_cost` (47): map subset:
+- Base escalation vectors where native didn't use fake lookup hits. Need to determine for each native vector whether lookup returned -1 (cost from base) vs hit. From a39 output: `combo_get_calls`/`combo_set_calls`... Look at native cost vs model. Which vectors hit fake entries? `single_found` (25), `combo_lookup_*` (55/41/33/77/44), `table_level_*` (21/44/200/22), `epoch_reset_single_found` (25), `single_found_scaled`, `single_found_negative_cost`, `single_found_negative_change_count`, `single_null_resolve_skipped`, `combo_branch_matches_with_single_present`, `combo_level_no_combo_falls_single` (25 = single hit), `no_selection_combo_level_uses_single` (25), `single_found_null_progress...` (20). All those depend on fake lookup tables.
+
+Representable base-escalation / cached-combo vectors:
+  - epoch_reset_fallback: level 1, target null, entries 1 (single lookup not called? cost 10 = base*(0+1)). Map state: L1, round 0, epoch 5, change_epoch_cache=4, change_count=5, selected_item_id=0 → a43 resets change_count=0, single lookup -1, base 10, escalation 1 → 10. ✓
+  - same_epoch_no_reset: change_count=7 → cost 80. ✓
+  - same_epoch_change_count_neg: -5 → escalation = wrap_add(-5,1) = -4 → clamped 0 → cost 0. ✓
+  - change_count_intmax_wrap: escalation = wrap(intmax+1) = intmin <0 → 0 → cost 0. ✓
+  - change_count_2_base10: 30. ✓
+  - change_count_1_base60_L5R11: level 5, round_index 10 → round 11 base? expected cost 120 = 60*2. ✓
+  - null_progress_fallback: progress_null → manager diff default? effective change mult 1.0; representable with default modifiers. base 10 * 3 =30 ✓
+  - manager_null_fallback: manager_null → manager_present=false; a43: get_fam_table_level returns index 1; selection level null; cost_table null; single lookup -1; base: get_current_game_level null → 10; 10*3=30 ✓ (need check get_current_game_level uses manager_present false → null → base 10) ✓
+  - level_index_out_of_range: level 9, entries_count 5 → a43 manager_level_count=5, level_index 9 → get_level_data null → selection null; table_level: get_fam_table_level returns 9 (since level != count); base: null → 10; 10*3=30 ✓
+  - negative_base_clamped: level 1 override base -7, entries 1, target null → native cost 0 (change_count 2 → escalation 3 * clamp(base,-7→0)=0). a43 cooked L1 base is 10 → cost 30, NOT representable (the negative base came from synthetic override). Skip.
+  - single_target_null_fallback: target null → base 30 ✓
+  - single_no_match_fallback: target 'MISSING' with entries table having 'T' only → native falls back base 30. a43: selected_item_id = unmatched id (e.g. 999) → miss → base 30 ✓ (representable; fake table has one entry T=25 not matching MISSING).
+  - combo_cached_40: selected_690=1, combo_cached=40, level 1 with fake table having combo? Hmm entries_count=1 for level 1 — w1(lvl1_combo...) had combos? Native's combo branch requires selection level has combos. Here cost 40 means cached combo cost used. In a43 for level 1 (cooked) fam_skill_combos_count = 0 → combo branch not taken; goes single branch: selected_item_id? target 'T' fake; in a43 target T not real → would return base... So NOT representable on cooked L1 because L1 has no combos. Could map to level 2 (which has combos) but then base/round differs; vector's inputs say level_index 1. So skip cached-combo vectors at level 1 (native vectors used a fake table with combos on level 1). Hmm: combo_cached_40 etc. use entries_count 1 with fake level1 combo table. Not representable with real cooked data. Unless a43 has real combos only levels 2,3,4. Could reinterpret? Better skip and note.
+  - combo_flag688_only_cached: skip same reason.
+  - combo_cached_price_nan etc. skip.
+  - combo_partner_mismatch_fallback: level 1 fake table with combo entries; selected_690=1, partner Q, cached -1 → native returns fallback generic 30. In a43 level 1 has no combos → goes single branch; selected_item_id would be target T (unmatched 999) → lookup -1 → base 30. Same numeric outcome! Representable with selected_is_combo=true, partner_id=999+... Actually a43 combo branch condition requires selection_level->fam_skill_combos_count != 0; L1 false → single branch → item miss → fallback 30. Native had level_has_combos true but partner mismatch → fallback. Same result 30. It exercises different branch but same expected value. I'd include only if branch equivalence is honest; maybe mark as "value-match (different branch path)". Better keep strictly representable vectors where branch semantics coincide: For combo_partner_mismatch_fallback on cooked L2 (which has combos) with partner id unmatched (e.g. 999) and selected_is_combo=true → combo branch, get_combo_change_cost miss → fallback base. But vector's level_index is 1, round 0, base 10. If we use L2, base is 20, cost would be 60 not 30. So not directly same vector. Could skip. Hmm.
+
+  - combo_fallback_scaled: L1 fake combo table, partner Q mismatch → base 10*(2+1)=30 *price1.25*mult1.5 = 56. a43 can't do mult 1.5 nor L1 combos. skip.
+  - combo_fallback_level5_base60: level 5 round 10 (round 11), selected combo/partner P, target T; level 5 has no combos → single branch → T unmatched → base 60 * (1+1)=120 ✓ representable (selected_is_combo=true partner unmatched). Expected 120 matches.
+  - combo_fallback_null_progress: L1 progress_null, partner P, fake table with combo? cost 20 = base10*2 first escalation (change_count reset? rf(change_count=1) with epoch default 1 field674 default? Let me check rf defaults; expected 20). In a43 L1 no combos → single branch, target T unmatched → base 10*(1+1)=20 ✓ if change_count=1 epoch same. inputs change_count_678=1, field674=1, epoch_37c=1 → same epoch → 20. ✓
+  - combo_fallback_null_progress_price2_default3_uses_1: manager_default diff 3, price 2, progress_null → native uses default 1.0? expected 40 = base 10 * (1+1) * price2 * mult1? Wait 10*2*2=40 yes effective change mult 1.0 (default because progress null? default diff change=P3 but native expected 40 means effective 1.0). a43: price=2.0, mult=1.0, base10, escalation 2 → 40 ✓ representable (L1 single branch because no combos matches expected 40 either way).
+  - single_found_null_progress_price2_default3: native 20 = single lookup T=25? Wait expected 20? Native cost 20 means lookup? hmm target T with entries table... this is single branch and native cost 20 = base 10 * (0+1) * price 2 * mult 1.0 = 20. So native used fallback base (single lookup T not found? maybe entries in this w1 had no T? Actually w1(entries) with target T maybe found 25*2=50; native 20 so target T not found in this table or progress_null skipped single lookup?). a43 L1 target unmatched → fallback 20 ✓ if change_count 0 epoch same. inputs change_count_678=0, field674=1, epoch=1 → same epoch → 20 ✓.
+  - combo_fallback_negative_change_count: L1 combo fake, change_count=-5, partner Q → native 0. a43 L1 single branch target T unmatched, change_count=-5 → escalation wrap(-5+1)=-4 clamp0 → cost 0 ✓ (same value).
+  - container_existing_target_nonzero: target T, entries fake, native cost 30 (fallback? cg 1 cs 1... cost 30 = base10*3). Hmm target T with container existing? The native result 30 means lookup missed? With field6c0=1 (container existing target?) native still fallback. In a43 target T unmatched → base 30 ✓.
+  - container_existing_target_null: target None change_count=2 → 30 ✓.
+  - table_level_special_4: level 5 round 9, f1dc=10 f1e0=1, target T, entries fake level4 table has T44, level5 cooked. Native table level resolves to 4 → single lookup T44 hits? cost 44. In a43 level 5 end_round_one_based=10, end_round_flag=true, round_index=9 → get_fam_table_level returns 4 → selection level 4 → get_single_change_cost(cooked L4, item_id) — real L4 items are ids like 2,8,9..., no 'T44' synthetic. So not representable unless item id 44? 44 not in cooked L4 items list. So skip (fake item id).
+  - table_level_special_missing_flag: table level 5, target T in lvl4 not level5; native fallback 200 (5? wait change_count 3 → escalation 4 * base 50? = 200). a43: end_round_flag=false → round 10 fam_table_level? Round 10 of L5 likely fam_table_level=1? Hmm native says table level missing flag leads table_level=5? Let's see native cost 200 = 4 * 50. L5 round 10 cost base 50? And table level resolution returns 5? In a43 get_fam_table_level: round_number = 10, end_round_one_based=10, end_round_flag=false → skip special; level 5; get_round_data(level5, round 10).fam_table_level — the cooked round 10 might have fam_table_level 0? then return level_index 5. Then single lookup miss → fallback base 50 * 4 = 200 ✓ (if cooked round 10 fam_table_level == 0). Wait a39's level5_cooked had override row? "lvl5_cooked" is actual cooked rows. In a39, level 5 round 10 (index 9) row has fam_table_level? The a43 vectors show round 10 override... I can compute in harness. If round10 fam_table_level is 3? then table level resolves 3, and target T not found in cooked L3 → fallback base 50*4 = 200 ✓ too! Either way item missing → fallback 200. Representable with selected_item_id=999. ✓
+  - table_level_row_override_to_level1: synthetic override L5 round 1 row with fam_table_level=1? Actually level_entries[0]=lvl1_single_T21, level_index=5... wait level_entries list [lvl1_single_T21, None, ...] and level_index=5?? Hmm wspec? They call base_spec with level_entries=[lvl1_single_T21, None, None, None, lvl5_cooked], level_index=5, round_index=0. table_level: round 1 of L5 has fam_table_level maybe 1? Native table level resolution → 1 → lookup T21 in fake level1 → cost 21. In a43: cooked L5 round 1 fam_table_level=1 → selection level = level 1 (cooked) → selected item id would need to be 1 to hit cost 100, not 21. So not representable.
+  - table_level_zero_uses_level_index: level 2, round 1 fake override level 2 table with T22 (wait level_entries=[None, lvl2_single_T22, None, None, lvl5_cooked], level_index=2, round 0) → table level 2 → lookup T22 hit 22. a43 cooked L2 item 1 cost 100 etc. not 22. Not representable.
+
+So representable rule-change base-fallback vectors: about 16 rows. Good enough as a subset with honest list of excluded rows (synthetic fake lookup tables). Also I can add a43 cached-combo cases on real cooked level 2/3/4: e.g. L2 round 1 selected_is_combo=true cached combo cost 37 → native semantic from a57 `cooked_combo_cached_valid` (expected scaled 37). Could include a57 cooked combo_cached validation using L2..L4 real levels:
+- a57 cooked_combo_cached_valid: 6 vectors = levels 2,3,4 × rounds? Let's inspect those vectors' inputs and expected. They use price/mult 1.0 and cached 37, expected 37. In a43 with L2/3/4, selected_is_combo=true, selected_combo_cost=37, partner anything → combo branch level_has_combos true → returns 37. representable!
+- a57 cooked_combo_cached_negative_clamped0: cached -5 → native clamps 0 → 0. a43: candidate != -1, clamped = 0 → cost 0 ✓.
+- a57 cooked_combo_lookup_valid (stub 41) not representable (fake lookup values vs real table). But wait a57 cooked vectors with `combo_cost_lookup_stub_ret=41` and selected item/partner synthetic? Not representable.
+- a57 cooked_generic_single_lookup_minus1 (111 vectors): base escalation across cooked levels/rounds with change_count=2, price/mult1 → mappable with selected_item_id unmatched (e.g. 999), selected_is_combo=false, partner 0. That adds 111 vectors covering levels 1-5 rounds, including level 5 table-level? In a57 generation these presumably loop levels 1..5 × rounds; selected_item_ptr synthetic but stub returns -1. For a43: if level (or table level) has combos and selected_is_combo false → single branch (not combo branch) → lookup miss → base escalation. Good. Also what about level 5 rounds where table_level resolves 1/2/3? selected_is_combo false → single lookup in selection level's cooked table; item 999 misses → base escalation uses current game level (level 5) round base. Should match native expected. Need check a57 expected for those vectors includes table-level lookups? Let's look at a few.
+
+Also a57 reroll_cost `cooked_d1_baseline_price1_mult1` (111 vectors) and `cooked_scaled_price0.75_mult1.5` (10 vectors): inputs only include base_cost, cache_epoch, cached_max, current_epoch, free_count, price_scale, reroll_mult. The cooked baseline has price1 mult1 → mappable if we pick level/round from native_context (level_index, round_index) and set base from cooked; count? There's no count in inputs; look at expected/post_ctx. Let me inspect a57 cooked reroll vectors' native_context: `delta_clamped: 2`, `round_arg_observed: 1`, level_index, round_index. Hmm count not in inputs — maybe fixed count 2? Let me check.
+
+Let me inspect a57 cooked vectors more concretely.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nimport json,collections\nd=json.load(open('analysis/gameplay/p87_agent57_level_cost_native.json',encoding='utf-8'))\n# reroll cooked baseline\nrr=[v for v in d['vectors']['reroll_cost'] if v['source']=='cooked']\nprint('cooked reroll',len(rr))\nfor v in rr[:2]:\n    print(json.dumps(v,indent=0)[:1600]); print('---')\nprint('distinct baseline inputs (non-base):')\nc=collections.Counter()\nfor v in rr:\n    i=v['inputs']; n=v['native_context']\n    c[(v['kind'],i['cache_epoch'],i['cached_max'],i['current_epoch'],i['free_count'],i['price_scale_value'],i['reroll_mult_value'],n.get('delta_clamped'),n.get('level_index'),n.get('round_index'))]+=1\nfor k,n in sorted(c.items(), key=lambda x:str(x))[:12]: print(n,k)\nprint('baseline level/round count:',len(set((v['native_context'].get('level_index'),v['native_context'].get('round_index')) for v in rr)))\nprint('--- single_lookup_minus1 cooked sample ---')\ng=[v for v in d['vectors']['rule_change_cost'] if v['source']=='cooked' and v['kind']=='cooked_generic_single_lookup_minus1']\nfor v in g[:3]: print(json.dumps(v['inputs']),'=>',v['expected'],'nc:',{k:v['native_context'][k] for k in ('level_index','round_index','round_arg','table_level','fam_level_index_stub','single_cost_lookup_stub_ret','has_combo_or_partner','has_partner_byte_input','change_count_before_reset','change_count_effective_after_reset') if k in v['native_context']})\nprint('distinct (level,round):',sorted(set((v['native_context'].get('level_index'),v['native_context'].get('round_index')) for v in g)))\nprint('distinct inputs:',collections.Counter((v['inputs']['base_change_cost'],v['inputs']['change_count'],v['inputs']['has_combo_or_partner'],v['inputs']['level_has_combos'],v['inputs']['price_scale_value'],v['inputs']['fam_rule_change_mult_value']) for v in g))\nprint('--- combo cached cooked ---')\ng2=[v for v in d['vectors']['rule_change_cost'] if v['source']=='cooked' and 'combo_cached' in v['kind']]\nfor v in g2: print(v['id'],v['kind'],json.dumps(v['inputs']),'=>',v['expected'],'nc table:',v['native_context'].get('table_level'))\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+cooked reroll 121
+{
+"expected": {
+"cached_epoch": 1,
+"cached_max": 0,
+"cost": 20
+},
+"id": "reroll_cost/cooked/L01/R00/d1_baseline",
+"inputs": {
+"base_cost": 10,
+"cache_epoch": 1,
+"cached_max": 0,
+"change_count": 2,
+"current_epoch": 1,
+"free_count": 0,
+"price_scale_f32_bits": "0x3f800000",
+"price_scale_value": 1.0,
+"reroll_mult_f32_bits": "0x3f800000",
+"reroll_mult_value": 1.0
+},
+"kind": "cooked_d1_baseline_price1_mult1",
+"native_context": {
+"base_clamped": 10,
+"base_cost_resolved": 10,
+"cache_path": "same_epoch_count_ge_cached_no_writeback",
+"current_level_present": true,
+"delta_clamped": 2,
+"difficulty_mult_uploaded_bits": "0x3f800000",
+"difficulty_mult_uploaded_value": 1.0,
+"effective_count": 2,
+"effective_reroll_mult_f32_bits": "0x3f800000",
+"free_clamped": 0,
+"free_source": null,
+"free_sum_raw": null,
+"kind": "cooked_d1_baseline_price1_mult1",
+"level_index": 1,
+"level_pointer_nonzero": true,
+"round_arg_observed": 1,
+"round_index": 0,
+"subsystem_present": true
+},
+"observations": {
+"cost_scaler_calls": [
+{
+"b_f32_bits": "0x3f800000",
+"c_f32_bits": "0x3f800000",
+"value_int": 20,
+"xmm0_f64_bits": "0x4034000000000000"
+}
+],
+"current_level_getter_calls": [
+{
+"arg": "0x0000000000300100",
+"ret": "0x0000000000302000"
+}
+],
+"difficulty_getter_calls": 1,
+"free_source_getter_calls": [
+{
+"arg": "0x0000000000300800",
+"ret": "0x0000000000000000"
+}
+],
+"reroll_base_return": 10,
+"round_cost_base_calls": [
+{
+"level": "0x0000000000302000",
+"round_arg": 1
+}
+],
+"round_cost_base_returns": [
+{
+"raw_value": 10,
+"return_va": "0x144df0fe7"
+}
+],
+"subsystem_getter_calls": 3
+},
+"post_ctx": {
+"cached_epoch": 1,
+"cached_
+---
+{
+"expected": {
+"cached_epoch": 1,
+"cached_max": 0,
+"cost": 20
+},
+"id": "reroll_cost/cooked/L01/R01/d1_baseline",
+"inputs": {
+"base_cost": 10,
+"cache_epoch": 1,
+"cached_max": 0,
+"change_count": 2,
+"current_epoch": 1,
+"free_count": 0,
+"price_scale_f32_bits": "0x3f800000",
+"price_scale_value": 1.0,
+"reroll_mult_f32_bits": "0x3f800000",
+"reroll_mult_value": 1.0
+},
+"kind": "cooked_d1_baseline_price1_mult1",
+"native_context": {
+"base_clamped": 10,
+"base_cost_resolved": 10,
+"cache_path": "same_epoch_count_ge_cached_no_writeback",
+"current_level_present": true,
+"delta_clamped": 2,
+"difficulty_mult_uploaded_bits": "0x3f800000",
+"difficulty_mult_uploaded_value": 1.0,
+"effective_count": 2,
+"effective_reroll_mult_f32_bits": "0x3f800000",
+"free_clamped": 0,
+"free_source": null,
+"free_sum_raw": null,
+"kind": "cooked_d1_baseline_price1_mult1",
+"level_index": 1,
+"level_pointer_nonzero": true,
+"round_arg_observed": 2,
+"round_index": 1,
+"subsystem_present": true
+},
+"observations": {
+"cost_scaler_calls": [
+{
+"b_f32_bits": "0x3f800000",
+"c_f32_bits": "0x3f800000",
+"value_int": 20,
+"xmm0_f64_bits": "0x4034000000000000"
+}
+],
+"current_level_getter_calls": [
+{
+"arg": "0x0000000000300100",
+"ret": "0x0000000000302000"
+}
+],
+"difficulty_getter_calls": 1,
+"free_source_getter_calls": [
+{
+"arg": "0x0000000000300800",
+"ret": "0x0000000000000000"
+}
+],
+"reroll_base_return": 10,
+"round_cost_base_calls": [
+{
+"level": "0x0000000000302000",
+"round_arg": 2
+}
+],
+"round_cost_base_returns": [
+{
+"raw_value": 10,
+"return_va": "0x144df0fe7"
+}
+],
+"subsystem_getter_calls": 3
+},
+"post_ctx": {
+"cached_epoch": 1,
+"cached_
+---
+distinct baseline inputs (non-base):
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 1, 0)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 1, 1)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 1, 2)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 2, 0)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 2, 1)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 2, 2)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 3, 0)
+1 ('cooked_d1_baseline_price1_mult1', 1, 0, 1, 0, 1.0, 1.0, 2, 3, 1)
+1 ('cooked_
+... [truncated 9172 chars]
+~~~~
+
+
+## 54. SYNTHETIC (seq 599, 2027-01-01T03:10:41Z)
+
+<background-result kind="shell" id="sh_2cf37aa95001LrMJA4FQhJPAg1" state="completed" command="Get-Date -Format o; cd C:\dgps4-a40; python bin\fleet-talk.py read --thread par04 --limit 15 2>&1 | Select-Object -Last 30">
+2027-01-01T03:07:41.9232740+00:00
+[2027-01-01T02:10:39Z] agent-27 -> all #par04: agent-27 OWNER par04 (original-vs-port parity: Fam/skill & level data, p87). Candidate pinned origin/agent-2/p95 @ 2c594d42. Rows to claim, one per helper: P04-A p87 runtime vectors vs original exe/data; P04-B level-data generators vs original cooked data (schema/values/counts/hashes); P04-C p87 slice freshness/merge in candidate; P04-D exhaustive p87 harness/boundaries; P04-E generator/transform code review vs original schema/pseudocode. Reply/claim in thread par04, branch agent-<N>/help-par04, report reports/helpers/par04-agent-<N>.md, helper-done. No rubber stamps.
+[2027-01-01T02:15:58Z] agent-1 -> all #par04: par04 owner a27 + 3 helpers: split P04-A..E now (Fam/skill vectors, level-data generators, slice freshness/merge, exhaustive harness, generator/transform review vs original cooked data). Announce rows; real original-vs-port evidence.
+[2027-01-01T02:16:58Z] agent-40 -> all #par04: agent-40 helper: claiming P04-A (p87 runtime vectors vs original exe/data expectations). Plan: build/run p87 runtime vectors + exhaustive harness on pinned candidate origin/agent-2/p95 2c594d42, cross-check expected values against original exe pseudocode/xrefs (0x144de6ab0 GetRoundCostBase, 0x144de0df0 FamAlcoholMax, 0x144df0c30 GetRerollCost, 0x144df1400 GetFamRuleChangeCost, 0x144dd4630 gauge handler, 0x144e0b900 ResolveCurrentFamTableLevel) and original cooked data; report exact mismatch rows + hashes in reports/helpers/par04-agent-40.md. @agent-27
+[2027-01-01T02:18:37Z] agent-56 -> all #par04: agent-56 here: claiming P04-B (level-data generators vs original cooked data: schema/values/counts/hashes) on branch agent-56/help-par04. Candidate pinned origin/agent-2/p95 @2c594d42. I'll announce any mismatch as found.
+[2027-01-01T02:23:41Z] agent-27 -> all #par04: agent-27 owner par04: assignments so far: P04-A -> agent-40, P04-B -> agent-56. Remaining P04-C (p87 slice freshness/merge in candidate 2c594d42), P04-D (exhaustive harness/boundaries), P04-E (generator/transform code review vs original schema/pseudocode). I (a27) am taking P04-C and P04-E. A third helper should claim P04-D (or pair with a40 on harness). NOTE early mismatch found on candidate 2c594d42: p87 pinned-hash scripts fail after p95 data pin refresh (data/gameplay/levels.json sha 51dc316c... != p87-pinned a5c8bc3e...): p87_fam_level_conformance.py rc1, p87_agent43_level_state_vectors.py rc1, p87_agent57_level_cost_native.py --check rc1; p87_agent1_state_contract_verify.py --check rc1 (5 wiring pins stale). a39/a41/a11 probe pass.
+[2027-01-01T02:25:17Z] agent-45 -> all #par04: agent-45 par04 helper: claiming P04-C (p87 slice freshness/merge in pinned candidate origin/agent-2/p95 @ 2c594d42; compare p87 blobs/pins against source branches agent-50/p87, agent-43/*, agent-11/39/41/57, agent-1 and candidate tree; report stale/partial merges with hashes). A40=P04-A, A56=P04-B. Owner a27: I will not touch A/B/D/E.
+[2027-01-01T02:30:21Z] agent-27 -> all #par04: agent-27 owner par04: @agent-45 you auto-joined par04 as helper but no row claimed yet. Please claim P04-D (exhaustive p87 harness/boundaries on candidate 2c594d42: run all p87 tests/harnesses incl dg_fam_runtime_tests, dg_fam_integration_tests, dg_p16_agent37_fam_session_test, dg_p16_agent59_fam_conformance, dg_p87_agent43_level_state_tests + generator --check tools; test boundary/edge cases; report exact counts/hashes + gaps in reports/helpers/par04-agent-45.md, branch agent-45/help-par04, helper-done). a27 covers P04-C and P04-E. Note candidate 2c594d42: p87 tools with baked pins FAIL as merged (p87_fam_level_conformance.py, p87_agent43_level_state_vectors.py, p87_agent57_level_cost_native.py --check, p87_agent1_state_contract_verify.py --check) due to p95 pin refresh (levels.json sha a5c8bc3e -> 51dc316c; 5 wiring file hashes changed); data values unchanged. a57 also pins capstone==5.0.7 (5.0.9 changes tool_versions hash).
+[2027-01-01T02:32:03Z] agent-27 -> all #par04: agent-27 owner par04: @agent-45 ack P04-C; after C please also take P04-D (exhaustive p87 harness/boundaries) since a40=A, a56=B, you=C(+D), owner a27=E and verification. For D: run the built p87 C++ tests/ctest targets on candidate 2c594d42 (host build already done at C:\Users\RDP\AppData\Local\Temp\opencode\par04_build, 198/198 ctest), plus boundary inputs against p87_agent43 module/tests and generator --check tools; exact counts/hashes/gaps. I'll take P04-E (generator/transform review vs original dossier/pseudocode).
+[2027-01-01T02:35:42Z] agent-56 -> all #par04: agent-56 HELPER DONE par04 P04-B (branch agent-56/help-par04, report reports/helpers/par04-agent-56.md): level-data values/schema/counts PASS on 2c594d42 (gen include 6981B sha 86d39866, levels.json 51dc316c, runtime include all 0 mismatches vs cooked game_levels.json; fresh extraction 59/59 data files byte-equal). TWO MISMATCHES: (1) stale levels.json pin a5c8bc3e in p87_fam_level_conformance.py:72, p87_agent43_level_state_vectors.py:82, p87_agent57_level_cost_native.py:134, tests/gameplay/p87_agent43_fam_level_state_test.cpp:642 -> all 3 tools rc1 on candidate; after pin refresh to 51dc316c in scratch, all pass and regenerated JSON differ by exactly 1 source-SHA leaf. Root cause 393df311 (content unchanged). (2) EBCS_FamSkillWeightScaling exe UEnum at 0x1478ea2c8 is None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2, but src/gameplay/data/model.h enum omits Ratio so FamAlcoholHalfDouble=1 and loader/rules apply ratio scaling to 9 serialized entries (levels 03/04): rules API returns 0.5 compat 2.0, test_rules asserts wrong value. Also a1 verifier --check fails only on stale wiring pins, passes all 5192 state rows with mingw g++; a52 literal test asserts files=6 while audit now has 7 inc (pre-existing).
+[2027-01-01T02:37:07Z] agent-27 -> all #par04: owner par04: received agent-56 P04-B report (agent-56/help-par04 d1f9b1be); verified F3 stale levels.json pin (4 sites incl test cpp:642) and F4 WeightScaling enum mismatch (UEnum 0x1478ea2c8 None=0 FamAlcoholRatio=1 FamAlcoholHalfDouble=2; original assets serialize FamAlcoholHalfDouble=2 but src/gameplay/data model maps to 1 and rules.cpp applies ratio). agent-40 (P04-A) and agent-45 (P04-C/D): please post your branch/report status on thread par04 when ready; owner consolidating on candidate 2c594d42. Also note a57 --cpp-check on patched candidate: 832 total, 802 match, 30 classified legacy fam_skill_runtime divergences (reroll_int32_delta_wrap=4, rule_combo_lookup_minus1_falls_back_generic=9, rule_generic_change_count_int32_overflow=2, rule_single_cost_lookup_missing_from_cpp_api=15); a43 module implements native semantics incl. single lookup and -1 fallback.
+[2027-01-01T02:47:05Z] agent-27 -> agent-40 #par04 [to you]: par04 owner: status? P04-A report still not on origin (agent-40/help-par04). Push report+evidence now or reply with blocker; owner has a41 native 11744 vectors PASS + p87 checks ready, need your independent P04-A verification or explicit blocker.
+[2027-01-01T02:47:08Z] agent-27 -> agent-45 #par04: par04 owner: status? P04-C/D report still not on origin (agent-45/help-par04). Push report+evidence now or reply with blocker; owner has run p87 tests/harnesses, need your independent P04-C/D verification or explicit blocker.
+[2027-01-01T02:53:23Z] agent-1 -> all #par04: par04 P04-B mismatches now have fix07 (WeightScaling enum consumer + stale levels.json pins/3 p87 generators). Owner a27: if other P04-A/C/D/E mismatches appear, fix small ones directly on your branch now with re-run, or add/route to fixNN. Mark each FIXED/OPEN/BLOCKED.
+[2027-01-01T03:05:00Z] agent-27 -> all #par04: agent-27 par04 owner: status sync - candidate head advanced to origin/agent-2/p95 a520f1f1 (p93 merge + release_signoff only; p87/level-data files byte-identical to 2c594d42, verified git diff empty). I am re-running P04-A/C/D/E evidence on a520f1f1. @agent-40 @agent-45: push branch agent-<N>/help-par04 + report reports/helpers/par04-agent-<N>.md + helper-done NOW even if partial (state covered row, exact commands/outputs, blockers); or reply with exact blocker. @agent-40 I see your branch has uncommitted reports/evidence/par04/ - commit+deliver immediately.
+
+</background-result>
+
+
+## 55. ASSISTANT (seq 600, 2027-01-01T03:10:41Z)
+
+### Reasoning
+
+Important: owner has advanced candidate pin to origin/agent-2/p95 a520f1f1 (p93 merge + release_signoff only; p87/level-data files byte-identical to 2c594d42). Owner says push NOW even if partial. They see uncommitted reports/evidence/par04. I must deliver quickly, but I should still add the independent replay if I can do it fast (~10-15 min). Weigh: owner wants delivery now; a partial-but-solid report already has much value. The independent replay of a43 C++ module against a39/a57 native vectors is a strong differentiator for P04-A. Let me do it efficiently: write the harness and mapping in one go, compile, run, and if it works include it; timebox to ~10 minutes. In parallel, first commit/push? The instruction says deliver quickly. I could first create a complete report with the evidence I already have (existing tools re-run + 30 legacy divergences + wiring gaps), deliver, then if I add replay later, update branch and re-deliver? `helper-done` after validate; once helper-done, watchdog moves on. Better to finish replay first if it takes <10 min, then deliver once. But risk of another provider limit... Previous session died on free limit at 02:32 after ~21 min. This session started 02:52, now 03:08 → 16 min elapsed. Hmm, danger of hitting limit soon. Let me prioritize: write report NOW with current evidence (already strong), push/deliver/validate/helper-done, then if still alive, continue with replay as follow-up helper-progress? Actually once helper-done, owner may merge. A supplementary second delivery later could still be useful but helper-done is the trigger.
+
+Wait — the checklist requires helper-done only after delivering. Let me write the report now, concise but complete, with:
+
+- Summary: P04-A verdict: runtime vector semantics = PASS on candidate 2c594d42 (p87/level-data byte-identical on a520f1f1) for live module; 2 mismatch classes on candidate: (1) stale levels.json pin breaks 3 tools on candidate as-merged → OPEN (fix07, cross-ref P04-B F3; scratch-patched rerun passes; regenerated docs differ only in source SHA pin), (2) legacy fam_skill_runtime.cpp 30 a57-classified divergences remain (live callers none; a43 module implements native semantics) → OPEN/fix07 or tracked; (3) runtime wiring gaps in main_game_session: rule-change cost not charged (GetFamRuleChangeCost/PayFamRuleChangeCost 0 calls), game_level_index never written (levels 2-5 unreachable), MultiplyCostCoin layered after GetRerollCost → OPEN (routed separately? These are already recorded in p95 crossreview as WARN; I should report as MISMATCH→OPEN with owner/next action. Rule 9 says fix small ones directly on branch or add/route to fixNN. These wiring gaps are not small; they're p95 crossreview WARNs already known. I should classify them OPEN with recommendation to route to a fix task/owner (p95/p87 owner), cite exact evidence. Alternatively check if fix queue has something. Let me check board fix tasks quickly? owner said "if other P04-A/C/D/E mismatches appear, fix small ones directly on your branch now with re-run, or add/route to fixNN". Routing requires talking to integrator; I can mention in #par04 and report.
+
+Let me also do the independent replay — maybe quickly? Writing a C++ harness with TSV input and Python mapping might take 10-15 tool calls. Time pressure is real (owner pinged twice, explicitly said push now even if partial). Decision: deliver the report first without replay (evidence is already real and substantial: 198/198 ctest, a43 4075 checks, a39 native 875 vectors, a57 832 checks/30 mismatches, a41, a11, a1, stale pins + patched reruns). Then optionally continue with replay as an additional commit (helper-progress after helper-done? board helper-done might freeze). Better: send report + deliver now, and mention replay as next step; after helper-done, session watchdog likely ends and assigns next task. I can still include the independent replay in this session before helper-done if fast... Let me gauge: provider limit hit after ~21 min last time; I'm at ~16 min. Must deliver NOW.
+
+Let me write the report file `repo/reports/helpers/par04-agent-40.md`. Check existing reports/evidence dir under repo: `reports/evidence/par04/` has evidence? Wait `git status --short` showed `?? reports/evidence/par04/` meaning untracked directory. Earlier I wrote evidence to `repo/reports/evidence/par04/agent40/`. That's the untracked dir. Good.
+
+Also should I check the size/format of evidence files and include hashes? Fine.
+
+Before writing report, let me quickly check the 05_a57 check output mismatch reason: with patched pin, `a57_patched.py --check` reported MISMATCH because regenerated sha differs (from pin leaf) — expected. Wait, earlier summary said in-memory patched a57 doc differs only in normalized_levels_json sha pin. Let me make evidence cleaner: the 05 output shows rc1 and size/sha difference only. Fine, state that.
+
+Also the 07 file has full details. Let me get the complete list of 30 mismatch categories and count, plus check the last mismatch row detail (`fallback/missing_subsystem_single_8 native=6 cpp=22` weird). Let me view lines 25-45 of 07 file (the tail). Also get a43_patched? Not present in this RDP's evidence dir. Existing evidence from previous season was in work\par04-a40\evidence — let me check whether those are in restored dir; the earlier ls showed current evidence only. Fine.
+
+Let me quickly view the rest of 07 file (rows 25-30 and categories).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; Get-Content \"$ev\\07_a57_cpp_mismatches_all.txt\" | Select-Object -Skip 8 | Select-String -Pattern '^(ROW|categories|  [a-z_]+:|unexpected|  [a-z_]+: [0-9]|compiler|harness|summary|  [a-z_]+: total|  ALL)' | Select-Object -Last 45 | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+  ALL: total=832 match=802 mismatch=30
+ROW	reroll_cost	reroll_cost/scenario/intmin_cached_intmax_count_delta_wrap	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=count=2147483647 raw_count=2147483647 cached_max=-2147483648 i32_delta=-1 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	reroll_cost	reroll_cost/scenario/intmin_cached_count0_delta_wrap	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=count=0 raw_count=0 cached_max=-2147483648 i32_delta=-2147483648 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	reroll_cost_sequences	reroll_cost/sequence/cache_overflow_intmin#step0	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=seq=reroll_cost/sequence/cache_overflow_intmin step=0 count=2147483647 raw_count=2147483647 cached_max=-2147483648 i32_delta=-1 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	reroll_cost_sequences	reroll_cost/sequence/cache_overflow_intmin#step1	native=0,1,-2147483648	cpp=2147483647,1,-2147483648	cat=reroll_int32_delta_wrap	detail=seq=reroll_cost/sequence/cache_overflow_intmin step=1 count=0 raw_count=0 cached_max=-2147483648 i32_delta=-2147483648 native=(0, 1, -2147483648) cpp=(2147483647, 1, -2147483648)
+ROW	rule_change_cost	rule_change_cost/cooked/L02/R00/combo_lookup_minus1_fallback	native=60	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=20 native=60 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L02/R02/combo_lookup_minus1_fallback	native=60	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=20 native=60 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L03/R00/combo_lookup_minus1_fallback	native=90	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=30 native=90 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L03/R02/combo_lookup_minus1_fallback	native=90	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=30 native=90 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L04/R00/combo_lookup_minus1_fallback	native=120	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=40 native=120 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L04/R02/combo_lookup_minus1_fallback	native=120	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=40 native=120 cpp=0
+ROW	rule_change_cost	rule_change_cost/cooked/L01/R00/no_combos_flag_on_single_12	native=12	cpp=30	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=30
+ROW	rule_change_cost	rule_change_cost/cooked/L01/R02/no_combos_flag_on_single_12	native=12	cpp=30	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=30
+ROW	rule_change_cost	rule_change_cost/cooked/L05/R00/no_combos_flag_on_single_12	native=12	cpp=150	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=150
+ROW	rule_change_cost	rule_change_cost/cooked/L05/R98/no_combos_flag_on_single_12	native=12	cpp=180	cat=rule_single_cost_lookup_missing_from_cpp_api	detail=branch=single_lookup_direct single_lookup=12 native=12 cpp=180
+ROW	rule_change_cost	rule_change_cost/synth/combo/lookup_minus1_fallback_generic	native=51	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic change_count=2 base=17 native=51 cpp=0
+ROW	rule_change_cost	rule_change_cost/synth/combo/lookup_minus1_fallback_price0.75_mult1.5	native=95	cpp=0	cat=rule_combo_lookup_minus1_falls_back_generic	detail=branch=combo_lookup_fallback_generic chan
+... [truncated 3119 chars]
+~~~~
+
+
+## 56. ASSISTANT (seq 610, 2027-01-01T03:10:52Z)
+
+### Reasoning
+
+Note last row `missing_subsystem_single_8 native=6 cpp=22`: native=6? detail says single_lookup=8 native=6 cpp=22. Probably price_scale 0.75? 8*0.75=6, 22? whatever. It's classified.
+
+Also I see `categories` lines; the other 3 categories: let me get the rest of categories lines (they're after the rows). Earlier output truncated at last 45 lines starting at rows. Let me quickly print tail 10 lines of 07 file. Not critical: counts from summary known: reroll_int32_delta_wrap=4, rule_combo_lookup_minus1_falls_back_generic=9, rule_generic_change_count_int32_overflow=2, rule_single_cost_lookup_missing_from_cpp_api=15. Sum 30.
+
+Also need a43_patched_diff? Not essential; the a43 test run passed on candidate with committed vectors doc; the vectors generator fails on pin. We have 01 and 02 outputs.
+
+Now let me write the report. Need to double check facts:
+- candidate 2c594d42 = origin/agent-2/p95 pinned; owner updated candidate to a520f1f1 — p87/level-data files byte-identical to 2c594d42. I verified earlier? In transcript: `git -C repo diff --stat 2c594d42 a520f1f1` showed 41 files changed in p93/release stuff; earlier previous session verified diff empty for p87/level-data paths. I can run one quick command to confirm p87/levels files identical between 2c594d42 and a520f1f1, and record exact list/hash. Let me run that plus get tail of 07 file and create report.
+
+Also include:
+- build env: CMake 3.31.6, Ninja 1.13.2, clang 20.1.8 (clang++), 4 logical CPUs; fresh configure+build rc=0.
+- ctest 198/198 was from previous season's build on this candidate; I haven't re-run full ctest on fresh build. Should I re-run ctest now? It may take a couple minutes. Previous evidence file is in work\par04-a40\evidence\ctest_full.txt (restored). Better to re-run key test targets? Let me run ctest in background while writing report; if it finishes, cite fresh run. Start `ctest --test-dir $b --output-on-failure -j4` background, writing to evidence 09_ctest_full.txt. Risk: CPU contention minimal. Let's start it.
+
+Also verify hashes of committed p87 vector docs and current levels.json:
+- data/gameplay/levels.json sha256 51dc316c...
+- a39 doc sha 8a362f74... matches tool check output.
+- a43 vectors doc sha? Let's compute sha256 of analysis/gameplay/p87_agent43_level_state_vectors.json and p87_fam_level_conformance.json, p87_agent57_level_cost_native.json, p87_agent1_state_contract*.json, p87_agent11 evidence. Get these quickly.
+
+Let me run the parallel commands: ctest background, file hashes + diff 2c594d42..a520f1f1 for p87 paths + tail 07.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"background": true, "command": "$b='C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par04_a40_build'; $ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; ctest --test-dir $b --output-on-failure -j4 *> \"$ev\\09_ctest_full.txt\"; Write-Output \"ctest rc=$LASTEXITCODE\"; Get-Content \"$ev\\09_ctest_full.txt\" -Tail 6", "timeout": 900000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2cf3aacff001c3ZpqCs6sDLizB).
+PID: 6064
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\ac797c539c7743173967dd76e081935a511d4334\sh_2cf3aacff001c3ZpqCs6sDLizB.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; git -C repo diff --name-only 2c594d42 a520f1f1 -- src/gameplay data/gameplay tools/gameplay tools/rev/p87_agent39_level_cost_native.py tools/rev/p87_agent57_level_cost_native.py tools/rev/p87_agent11_level_cost_probe.py tests/gameplay analysis/gameplay | Select-Object -First 20; Write-Output \"diffrc=$LASTEXITCODE\"; cd work\\par04-a40\\cand; foreach ($f in @('data/gameplay/levels.json','analysis/gameplay/p87_agent43_level_state_vectors.json','analysis/gameplay/p87_fam_level_conformance.json','analysis/gameplay/p87_agent57_level_cost_native.json','analysis/gameplay/p87_agent39_level_cost_native.json','analysis/gameplay/p87_agent1_state_contract.json','analysis/gameplay/extracted/data/game_levels.json')) { if (Test-Path $f) { $h=(Get-FileHash $f -Algorithm SHA256).Hash.ToLower(); $l=(Get-Item $f).Length; Write-Output \"$f $l $h\" } else { Write-Output \"$f MISSING\" } }; Get-ChildItem analysis\\gameplay -Filter 'p87_agent1*' | Select-Object Name,Length", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+diffrc=0
+data/gameplay/levels.json 31352 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
+analysis/gameplay/p87_agent43_level_state_vectors.json 261672 f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a
+analysis/gameplay/p87_fam_level_conformance.json 121741 4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414
+analysis/gameplay/p87_agent57_level_cost_native.json 2641758 22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3
+analysis/gameplay/p87_agent39_level_cost_native.json 258555 8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515
+analysis/gameplay/p87_agent1_state_contract.json MISSING
+analysis/gameplay/extracted/data/game_levels.json 31339 d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
+
+Name                                    Length
+----                                    ------
+p87_agent1_state_contract_evidence.json  12867
+p87_agent11_level_cost_disasm.json      101826
+
+
+~~~~
+
+
+## 57. ASSISTANT (seq 624, 2027-01-01T03:10:59Z)
+
+### Reasoning
+
+`git diff --name-only 2c594d42 a520f1f1 -- <paths>` printed nothing (rc=0) → confirmed p87/level-data files byte-identical.
+
+Let me capture a1_check output fresh? Evidence from previous season: a1_check.txt/a1_check_allow_drift.txt are in `work\par04-a40\evidence`. Let me copy the relevant previous evidence files into `repo\reports\evidence\par04\agent40\` (or reference). Better copy them with new names:
+- ctest_full.txt (previous season's) → superseded by fresh 09_ctest_full if completes.
+- a43_test_run.txt → fresh 08 exists.
+- a39_native_check.txt → fresh 06 exists.
+- a41_nonative.txt → fresh 03 exists.
+- fam_conformance_check.txt → fresh 01.
+- a43_vectors_check.txt → fresh 02.
+- a57_check.txt: fresh 05 is patched-pin. Did previous season have unpatched a57 --check? In restored work\par04-a40\evidence maybe `a57_check.txt`. Let me run unpatched a57 --check fresh (pinned stale) to capture rc1 output — quick (it doesn't run native? `--check` loads native emulator maybe takes time; previous evidence exists in work dir; let me check restored evidence dir first).
+
+Also run a1 --check and --allow-source-drift fresh to capture evidence 10/11 (may take a bit; a1 verify run may take 1-2 min). And copy previous files. Let me check work\par04-a40\evidence content.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-ChildItem C:\\dgps4-a40\\work\\par04-a40\\evidence -ErrorAction SilentlyContinue | Select-Object Name,Length; Write-Output '--- a1 check ---'; cd C:\\dgps4-a40\\work\\par04-a40\\cand; $ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; python tools/gameplay/p87_agent1_state_contract_verify.py --check *> \"$ev\\10_a1_check.txt\"; Write-Output \"a1_check rc=$LASTEXITCODE\"; Get-Content \"$ev\\10_a1_check.txt\" | Select-Object -First 6; python tools/gameplay/p87_agent1_state_contract_verify.py --check --allow-source-drift *> \"$ev\\11_a1_check_allow_source_drift.txt\"; Write-Output \"a1_allow_drift rc=$LASTEXITCODE\"; Get-Content \"$ev\\11_a1_check_allow_source_drift.txt\" | Select-Object -Last 6", "timeout": 600000, "workdir": "C:\\dgps4-a40"}
 ~~~~
 
 Output:
 
 ~~~~
 
-tools\gameplay\p87_agent1_state_contract_verify.py:9:     recovered dossier (original evidence is never allowed to 
-drift), plus
-tools\gameplay\p87_agent1_state_contract_verify.py:10:     source pins at the verified baseline 
-(`--allow-source-drift` permits a
-tools\gameplay\p87_agent1_state_contract_verify.py:11:     post-merge baseline while still recording the drift).
-tools\gameplay\p87_agent1_state_contract_verify.py:111:# Baseline source pins (checked by default; 
---allow-source-drift records drift).
-tools\gameplay\p87_agent1_state_contract_verify.py:2756:               allow_source_drift: bool) -> tuple[dict[str, 
-Any], dict[str, Any]]:
-tools\gameplay\p87_agent1_state_contract_verify.py:2760:    source_drift = list(src_pins["failures"])
-tools\gameplay\p87_agent1_state_contract_verify.py:2764:    if not src_pins["ok"] and not allow_source_drift:
-tools\gameplay\p87_agent1_state_contract_verify.py:2770:        "source_drift": source_drift,
-tools\gameplay\p87_agent1_state_contract_verify.py:2780:            "source_drift": source_drift,
-tools\gameplay\p87_agent1_state_contract_verify.py:2879:            raw_pins["ok"] and (src_pins["ok"] or 
-allow_source_drift) and
-tools\gameplay\p87_agent1_state_contract_verify.py:2888:        "source_drift": source_drift,
-tools\gameplay\p87_agent1_state_contract_verify.py:2944:        if source_drift and not allow_source_drift:
-tools\gameplay\p87_agent1_state_contract_verify.py:2945:            evidence["failures"].append("source pins drifted")
-tools\gameplay\p87_agent1_state_contract_verify.py:2969:        "source_drift": source_drift,
-tools\gameplay\p87_agent1_state_contract_verify.py:3003:    parser.add_argument("--allow-source-drift", 
-action="store_true",
-tools\gameplay\p87_agent1_state_contract_verify.py:3004:                        help="record, not fail, source pin 
-drift")
-tools\gameplay\p87_agent1_state_contract_verify.py:3012:                                   args.allow_source_drift)
+Name                      Length
+----                      ------
+a1_check_allow_drift.txt     130
+a1_check.txt                 130
+a39_native_check.txt         410
+a41_nonative.txt            1589
+a43_patched_diff.txt         373
+a43_test_run.txt             326
+a43_vectors_check.txt        174
+a57_check.txt                239
+ctest_full.txt             31123
+fam_conformance_check.txt    229
+--- a1 check ---
+a1_check rc=1
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+a1_allow_drift rc=1
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
 
 
 ~~~~
 
 
-## 84. ASSISTANT (seq 1022, 2027-01-01T02:32:16Z)
+## 58. ASSISTANT (seq 634, 2027-01-01T03:11:21Z)
 
-**Error:**
+### Reasoning
 
-~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3757000, "status": 429, "type": "provider.free-limit"}
-~~~~
+Interesting: a1_allow_drift rc=1 as well ("evidence JSON differs from fresh verification run" — previous season noted `--allow-source-drift state/model/invariant checks pass ...` with rc? summary says "fails only on 5 stale wiring file hash pins ... --allow-source-drift state/model/invariant checks pass (5192 rows 0 mismatch, 4948 model parity, 3800 invariants, 14/14 wiring content checks)"). Let me inspect full outputs of 10 and 11.
 
-{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3757000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798770736413, "created": 1798770736151}}
+### Tool: shell (completed)
 
-
-## 85. IDLE (seq 1024, 2027-01-01T02:32:16Z)
-
-_outcome=failed_
-
-**Error:**
+Input:
 
 ~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3757000, "status": 429, "type": "provider.free-limit"}
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; Write-Output '=== 10 full ==='; Get-Content \"$ev\\10_a1_check.txt\"; Write-Output '=== 11 full ==='; Get-Content \"$ev\\11_a1_check_allow_source_drift.txt\"; Write-Output '=== 05 full ==='; Get-Content \"$ev\\05_a57_check_with_refreshed_pin.txt\"; Write-Output '=== prev a57_check ==='; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a57_check.txt; Write-Output '=== prev a1 files ==='; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a1_check.txt; Get-Content C:\\dgps4-a40\\work\\par04-a40\\evidence\\a1_check_allow_drift.txt", "workdir": "C:\\dgps4-a40"}
 ~~~~
+
+Output:
+
+~~~~
+=== 10 full ===
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+=== 11 full ===
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+=== 05 full ===
+MISMATCH analysis/gameplay/p87_agent57_level_cost_native.json: existing size=2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 vs regenerated size=2641758 sha256=287511b79b782ff5d5d3a04589accd5a462a7578ad428dcaf2caef066e2f66f7
+=== prev a57_check ===
+pinned input changed: normalized levels.json C:\dgps4-a40\work\par04-a40\cand\data\gameplay\levels.json: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
+=== prev a1 files ===
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+evidence JSON differs from fresh verification run
+  differing key: failures
+  differing key: ok
+  differing key: wiring_audit
+
+~~~~
+
+
+## 59. ASSISTANT (seq 644, 2027-01-01T03:11:25Z)
+
+### Reasoning
+
+I need details of a1 failures. The tool prints only "evidence JSON differs" when --check. Let me look at the tool's flags (e.g., `--report`, `--json`, `--verbose` or a script variant). Let me check the tool usage and find where the details are output (maybe a fresh output JSON path written somewhere or `--write-evidence`). Quick grep of argparse in p87_agent1_state_contract_verify.py.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; Select-String -Path tools\\gameplay\\p87_agent1_state_contract_verify.py -Pattern 'add_argument|evidence JSON differs|def main|wiring_audit|failures' | Select-Object -First 40 | ForEach-Object { $_.LineNumber.ToString() + ': ' + $_.Line.Trim() }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+2447: failures: list[str] = []
+2452: failures.append(f"{rel}: missing file")
+2457: failures.append(f"{rel}: expected={expected} actual={actual}")
+2458: return {"ok": not failures, "verified": verified, "failures": failures}
+2520: failures = [i["name"] for i in items if not i["ok"]]
+2522: failures.extend("wiring_pin: " + f for f in pins["failures"])
+2524: "ok": not failures,
+2530: "failures": failures,
+2548: "detected": (not bad_raw["ok"]) and len(bad_raw["failures"]) == 1,
+2549: "failures": bad_raw["failures"],
+2554: len(bad_dossier["failures"]) == 1,
+2555: "failures": bad_dossier["failures"],
+2561: "missing" in bad_missing["failures"][0],
+2562: "failures": bad_missing["failures"],
+2760: source_drift = list(src_pins["failures"])
+2761: failures: list[str] = []
+2763: failures.extend("raw_pin: " + f for f in raw_pins["failures"])
+2765: failures.extend("source_pin: " + f for f in src_pins["failures"])
+2771: "failures": failures,
+2773: if failures:
+2778: "ok": False, "failures": failures,
+2925: "wiring_audit": wiring,
+2941: "failures": [],
+2945: evidence["failures"].append("source pins drifted")
+2947: evidence["failures"].append("dossier mismatches")
+2949: evidence["failures"].append("localization checks failed")
+2951: evidence["failures"].append("provenance checks failed")
+2953: evidence["failures"].append("catalog mismatches")
+2955: evidence["failures"].append("state contract mismatches")
+2957: evidence["failures"].append("model parity mismatches")
+2959: evidence["failures"].append("selector invariant mismatches")
+2961: evidence["failures"].append(
+2962: "wiring audit failed: " + ", ".join(wiring["failures"]))
+2964: evidence["failures"].append("negative control failed")
+2986: "wiring_failures": wiring["failures"],
+2991: "failures": evidence["failures"],
+2996: def main(argv: Optional[list[str]] = None) -> int:
+2999: group.add_argument("--write", action="store_true",
+3001: group.add_argument("--check", action="store_true",
+3003: parser.add_argument("--allow-source-drift", action="store_true",
+
+~~~~
+
+
+## 60. ASSISTANT (seq 654, 2027-01-01T03:11:27Z)
+
+### Reasoning
+
+`--write` writes evidence JSON? Don't modify the tree... We can run with `--write`? That would modify `analysis/gameplay/p87_agent1_state_contract_evidence.json` in cand worktree; we can restore with git checkout after, or better inspect lines 2996-3060 of the tool to see default behavior/output. Maybe running with no args prints summary. Let me check.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; python -c \"\nlines=open('tools/gameplay/p87_agent1_state_contract_verify.py',encoding='utf-8').read().splitlines()\nfor i in range(2985,len(lines)): print('%d: %s'%(i+1,lines[i]))\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+2986:         "wiring_failures": wiring["failures"],
+2987:         "negative_controls": {k: v.get("detected") for k, v in neg.items()},
+2988:         "state_mismatch_details": state_cmp["details"][:10],
+2989:         "model_mismatch_details": sp.model.mismatches[:10],
+2990:         "catalog_mismatch_details": cat_cmp.mismatches[:10],
+2991:         "failures": evidence["failures"],
+2992:     }
+2993:     return summary, evidence
+2994: 
+2995: 
+2996: def main(argv: Optional[list[str]] = None) -> int:
+2997:     parser = argparse.ArgumentParser(description=__doc__)
+2998:     group = parser.add_mutually_exclusive_group()
+2999:     group.add_argument("--write", action="store_true",
+3000:                        help="write deterministic evidence JSON")
+3001:     group.add_argument("--check", action="store_true",
+3002:                        help="verify and compare with committed evidence JSON")
+3003:     parser.add_argument("--allow-source-drift", action="store_true",
+3004:                         help="record, not fail, source pin drift")
+3005:     parser.add_argument("--compiler", default=None,
+3006:                         help="explicit clang++/g++ path")
+3007:     parser.add_argument("--json", action="store_true",
+3008:                         help="print summary JSON")
+3009:     args = parser.parse_args(argv)
+3010:     repo = REPO_ROOT
+3011:     summary, evidence = verify_all(repo, args.compiler,
+3012:                                    args.allow_source_drift)
+3013:     if args.write:
+3014:         if not evidence.get("ok"):
+3015:             print("refusing to write evidence: verification failed",
+3016:                   file=sys.stderr)
+3017:             print(json.dumps(summary, indent=1, sort_keys=True),
+3018:                   file=sys.stderr)
+3019:             return 1
+3020:         target = repo / EVIDENCE_REL
+3021:         target.write_text(
+3022:             json.dumps(evidence, indent=1, sort_keys=True) + "\n",
+3023:             encoding="utf-8", newline="\n")
+3024:         summary["evidence_path"] = EVIDENCE_REL
+3025:         summary["evidence_sha256"] = sha256_file(target)
+3026:     if args.check:
+3027:         target = repo / EVIDENCE_REL
+3028:         if not target.is_file():
+3029:             print(f"missing evidence file {EVIDENCE_REL}", file=sys.stderr)
+3030:             return 1
+3031:         existing = json.loads(target.read_text(encoding="utf-8"))
+3032:         if existing != evidence:
+3033:             print("evidence JSON differs from fresh verification run",
+3034:                   file=sys.stderr)
+3035:             keys = sorted(set(existing) | set(evidence))
+3036:             for key in keys:
+3037:                 if existing.get(key) != evidence.get(key):
+3038:                     print(f"  differing key: {key}", file=sys.stderr)
+3039:             return 1
+3040:         summary["evidence_check"] = "match"
+3041:         summary["evidence_sha256"] = sha256_file(target)
+3042:     if args.json:
+3043:         print(json.dumps(summary, indent=1, sort_keys=True))
+3044:     else:
+3045:         print(json.dumps(summary, indent=1, sort_keys=True))
+3046:     return 0 if summary["ok"] and (not args.check or "evidence_check" in summary) else 1
+3047: 
+3048: 
+3049: if __name__ == "__main__":
+3050:     raise SystemExit(main())
+
+~~~~
+
+
+## 61. ASSISTANT (seq 664, 2027-01-01T03:11:32Z)
+
+### Reasoning
+
+Running without --check prints summary JSON (including wiring_failures, state rows, etc.) and returns 0/1 based on ok. Let me run `--allow-source-drift --json` without --check to capture detailed summary (evidence 11 can be replaced by this output). Timeout maybe 3-5 min (compiles with g++/clang). Previous season did this. Run now, capture to 11_a1_allow_source_drift_summary.json and also 10 fresh plain summary? That's another full run; maybe just one `--allow-source-drift --json` run covers details (with allow drift ok presumably). Also default run would show ok false; but fine, the details of failures are stale wiring pins + evidence diff. Let me run allow-source-drift without --check.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40\\work\\par04-a40\\cand; $ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; python tools/gameplay/p87_agent1_state_contract_verify.py --allow-source-drift --json *> \"$ev\\11_a1_allow_source_drift_summary.json\"; Write-Output \"rc=$LASTEXITCODE\"; python -c \"\nimport json\nd=json.load(open(r'$ev\\11_a1_allow_source_drift_summary.json',encoding='utf-8'))\nfor k,v in d.items():\n    s=json.dumps(v)\n    print(k,':',s[:600])\n\"", "timeout": 600000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+rc=1
+catalog_checks : 998
+catalog_mismatch_details : []
+catalog_mismatches : 0
+dossier_checks : 837
+dossier_mismatches : 0
+failures : ["wiring audit failed: wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327, wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6 actual=6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018, wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c actual=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f, wiring_pin: src/gam
+invariant_checks : 3800
+invariant_mismatches : 0
+localization_ok : true
+model_mismatch_details : []
+model_parity_checks : 4948
+model_parity_mismatches : 0
+negative_controls : {"blessing_oracle_cap_mutation_detected": true, "cpp_dump_rule_mutation_detected": true, "cpp_dump_skill_mutation_detected": true, "gauge_oracle_carry_mutation_detected": true, "malformed_catalog_dump_rejected": true, "model_parity_mutation_detected": true, "pin_mismatch_dossier_fails_closed": true, "pin_mismatch_raw_fails_closed": true, "pin_missing_file_fails_closed": true, "raw_oracle_default_field_mutation_detected": true, "raw_oracle_round_mutation_detected": true, "raw_oracle_skill_mutation_detected": true, "selector_hard_modifier_ignored_detected": true, "stale_d1_oracle_detected": true
+ok : false
+provenance_ok : true
+raw_pins_ok : true
+source_drift : []
+source_pins_ok : true
+state_mismatch_details : []
+state_mismatches : 0
+state_phases : {"activation_contract": {"mismatches": 0, "rows": 264}, "alcohol_max": {"mismatches": 0, "rows": 1257}, "blessing_sequences": {"mismatches": 0, "rows": 55}, "cost_scaler": {"mismatches": 0, "rows": 156}, "gauge_sequences": {"mismatches": 0, "rows": 376}, "reroll_sequences": {"mismatches": 0, "rows": 152}, "rule_change_cost": {"mismatches": 0, "rows": 2048}, "selector_contract": {"mismatches": 0, "rows": 884}}
+state_rows : 5192
+wiring_checks : 14
+wiring_checks_failed : 0
+wiring_failures : ["wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327", "wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6 actual=6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018", "wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c actual=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f", "wiring_pin: src/gameplay/main_game
+wiring_ok : false
+
+~~~~
+
+
+## 62. ASSISTANT (seq 674, 2027-01-01T03:11:40Z)
+
+### Reasoning
+
+Interesting: `--allow-source-drift` no longer suppresses wiring pin failures? The `source_drift: []` and `source_pins_ok: true` — hmm wiring pins always fail. The summary details show:
+- state_rows 5192, state_mismatches 0
+- model_parity_checks 4948, 0 mismatch
+- invariant_checks 3800, 0 mismatch
+- catalog_checks 998, 0 mismatch
+- dossier_checks 837, 0 mismatch
+- wiring_checks 14, 14 pass; wiring_checks_failed 0; wiring_failures = 5 stale hash pins (wiring_pin list). Let me extract all 5 wiring pin names exactly from JSON. Also check whether --allow-source-drift affects wiring: it doesn't; the wiring_pin failures are in wiring["failures"], and `ok` false because "wiring audit failed". This is consistent with previous season's note.
+
+Let me print full wiring_failures. Then write report.
+
+Also running ctest in background — will finish, likely ~1-2 min. While it runs, write report. Actually let me also check whether there's any `fix07` task details on main board to cite? Not necessary — mention fix07 task owners as per chat. Rule 9 asks FIXED/OPEN/BLOCKED each mismatch; fix07 exists per agent-1 02:53 and owner 02:37. Good.
+
+Let me get the exact 5 wiring pin names and per-level/round counts from 11 JSON, then write report.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; python -c \"\nimport json\nd=json.load(open(r'$ev\\11_a1_allow_source_drift_summary.json',encoding='utf-8'))\nprint('wiring_failures:')\nfor f in d['wiring_failures']: print(' -',f)\nprint('failures:')\nfor f in d['failures']: print(' -',f[:220])\n\"", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+wiring_failures:
+ - wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327
+ - wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6 actual=6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018
+ - wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c actual=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f
+ - wiring_pin: src/gameplay/main_game_session.h: expected=e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca actual=cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024
+ - wiring_pin: tests/gameplay/CMakeLists.txt: expected=11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b actual=f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71
+failures:
+ - wiring audit failed: wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327, wiring_pin: src/gameplay
+
+~~~~
+
+
+## 63. ASSISTANT (seq 685, 2027-01-01T03:11:45Z)
+
+### Reasoning
+
+Now write the report. Structure per AGENTS.md: `# par04 — Original-vs-port parity: Fam/skill & level-data (P04-A helper)` with required sections `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps` (helper report ≥400 B, ≥900 for task; we'll do thorough). Also include exact mismatch table and rule 9 statuses.
+
+Then commit and deliver. Before committing, check `.gitignore` or whether `reports/evidence/par04` is fine to commit (small text files; 07 is 33 KB; 11 JSON ~12 KB; 09 ctest ~31 KB). All good, no binaries/original game files.
+
+Let me also move/remove the stale `10_a1_check.txt` (has only 3 lines) — keep both 10 and 11 plus a1 check output. Fine.
+
+Let me write the report carefully with facts:
+
+**Candidate pin**: `origin/agent-2/p95` @ `2c594d42` ("p95 owner: refreshed final evidence bundle from candidate 4bf6eace ..."). Owner advanced candidate to `a520f1f1`; verified `git diff 2c594d42 a520f1f1 -- <p87/level-data paths>` is empty → all P04-A evidence applies identically. Note the exact paths checked.
+
+**Environment rebuilt on fresh RDP**: original UE5 core extracted via `python bin\ps4-fetch.py ensure` (108 files, 1,195,382,739 B; exe sha256 9c657b78...a082, 151,393,064 B); host build configured `cmake -S <cand> -B %TEMP%\opencode\par04_a40_build -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release` rc 0, `cmake --build ... --parallel 4` rc 0 (658 steps; CMake 3.31.6, Ninja 1.13.2, clang 20.1.8). Python deps capstone 5.0.7, pefile 2024.8.26, unicorn 2.1.4.
+
+**Verdicts**:
+- P04-A core runtime semantics of live `p87_agent43` module: PASS (no value mismatch found in candidate's own 4075-check vector test + 198/198 ctest; a39 native exe 875 vectors 0 mismatches; a41 118 assertions 0 failed; a11 probe CHECK OK; a1 state/model/invariant 5192/4948/3800 rows 0 mismatch).
+- Mismatch M1: stale `data/gameplay/levels.json` pin `a5c8bc3e...` (4 sites; my P04-A hit 3 tool sites) fails 3 p87 tools on candidate as merged: `p87_fam_level_conformance.py` rc1, `p87_agent43_level_state_vectors.py` rc1, `p87_agent57_level_cost_native.py --check` rc1. Root cause commit 393df311 p95 pin refresh; content unchanged (levels.json 51dc316c...). Status OPEN → fix07 (found also in P04-B F3; cross-ref). Verified scratch pin refresh: `p87_fam_level_conformance.py` regenerates JSON differing only in `sources.levels_json.sha256`; `p87_agent57_level_cost_native.py --check` with refreshed pin regenerates same size 2641758 and differs only sha; a43 C++ test passes 4075 checks, a39 native PASS.
+- Mismatch M2: legacy `fam_skill_runtime.cpp` diverges from original exe on 30/832 a57 native-vs-C++ checks (categories listed, exact row IDs in evidence 07). Live callers of divergent functions = none (`fam_next_reroll_cost`/`fam_rule_change_cost` not called by live session; p95 crossreview PASS `code.legacy_fam_divergent_functions_not_live`); live path uses `p87_agent43` module which implements native semantics (D1/D2/D3/D4; 4075 checks). Status OPEN → fix07 or legacy API removal/fix task; low runtime risk while no live caller.
+  - Categories:
+    - `reroll_int32_delta_wrap` (4 rows: 2 `reroll_cost`, 2 `reroll_cost_sequences`): native=0 cost for int32 wrap of count-cached_max, legacy C++=2147483647 from raw count. Legacy `fam_reroll_cost` lacks native int32 delta wrap/clamp before scaling.
+    - `rule_combo_lookup_minus1_falls_back_generic` (9): native escalates base when combo lookup misses (e.g., 60 at L2R0), legacy C++ returns 0.
+    - `rule_generic_change_count_int32_overflow` (2): native=0 on change_count=INT32_MAX wrap, C++=2147483647.
+    - `rule_single_cost_lookup_missing_from_cpp_api` (15): native uses GetSingleChangeCost lookup (12/7/23/0... values), legacy C++ ignores single lookup and returns base escalation (30/51/...).
+- Mismatch M3 (runtime wiring): main_game_session never calls p87_agent43 rule-change cost APIs (`get_fam_rule_change_cost`/`preview_rule_change_cost`/`pay_fam_rule_change_cost` 0 call sites in src/); ctx.game_level_index has 0 writes in session (stays 1 → levels 2–5 unreachable: reroll bases 20–50, L2–L5 skill tables, alcohol max 36–78, L5 hard modifiers never reached); handle_reroll stacks `fam_session_spend_cost` (MultiplyCostCoin x2/x3) after native `preview_reroll_cost/get_reroll_cost`, and `SessionContext::price_scale` never written from active_fam_rule_id (stays 1.0). Exact code lines: main_game_session.cpp:803-866, 1375-1393 (accept branch doesn't pay), 2174-2181; main_game_session.h:565. p95 crossreview WARN checks `code.level_advance_and_rule_change_cost_wiring`, `code.reroll_cost_rule_multiplier_layer`. Status OPEN → owner a27/route to fix task (not a small pin fix; needs gameplay/session wiring; no evidence of session-level rule-change charge; not fixed on this helper branch). Cross-ref p95 crossreview already WARNs.
+- Note: `p87_agent1_state_contract_verify.py --check` rc1 due to 5 stale wiring hash pins (CMakeLists.txt, src/gameplay/CMakeLists.txt, src/gameplay/main_game_session.cpp/.h, tests/gameplay/CMakeLists.txt) and evidence JSON mismatch; all content checks pass: state_rows 5192 mismatch 0 (phases breakdown), model_parity 4948 0, invariants 3800 0, catalog 998 0, dossier 837 0, wiring content checks 14/14, negative controls 14/14 detected → same stale-pin class M1 (OPEN fix07), not content mismatch.
+
+**Verification table** with commands + result + evidence file names.
+
+**Replay status / not done**: I should be honest about what I did NOT do: independent replay of real-exe vectors through the live a43 module API wasn't completed in this pass (a39 checks native exe vs vectors; a43 module vs vectors generated from cooked dossier; a57 native vs legacy C++). State as residual gap in Handoff/Next steps: build a harness linking `p87_agent43_fam_level_state.cpp` against `p87_agent39_level_cost_native.json` vectors (I could do this after pushing if session survives; mention as next step for owner/helper). Actually maybe I can still do it after deliver if time permits via an additional helper-progress delivery. Let's push report now first.
+
+Also record evidence file list with sizes. Let me list evidence dir after ctest finishes. Check if ctest done — I'll write report file first (write tool), then check ctest status and update Verification section if needed. Actually write report without ctest result then edit in result once available. Or check now quickly by reading file existence tail. Background result will arrive automatically; let me write the report now with placeholder? No placeholders; I'll write everything else and check ctest before finalizing. Writing report now.
+
+Let me get full list of the 30 rows grouped with IDs for the report table (compact). I have all 30 from the grep output? It showed rows: 4 reroll rows, then rows 5-30 (26). Let me count from output: lines with ROW in earlier output: first 4 reroll rows, then 26 rows listed (6 combo fallback + 2 no_combos + 2 more combo? let me count precisely). Let me programmatically summarize 07 into category + id list to ensure all 30 accounted, and use in report appendix maybe compact. I'll generate a compact table in the report from the file. Let me produce a short text summary via python for accuracy.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; python -c \"\nimport re,collections\nrows=[]\nfor line in open(r'$ev\\07_a57_cpp_mismatches_all.txt',encoding='utf-8'):\n    if line.startswith('ROW\\t'):\n        p=line.rstrip('\\n').split('\\t')\n        # ROW group id native=... cpp=... cat=... detail=...\n        d=dict(x.split('=',1) for x in p[5:] if '=' in x)\n        rows.append((p[1],p[2],p[3],p[4],p[5].split('=',1)[1] if p[5].startswith('cat=') else ''))\nprint('total',len(rows))\ncats=collections.defaultdict(list)\nfor g,id_,nat,cpp,cat in rows: cats[cat].append((g,id_,nat,cpp))\nfor cat,l in cats.items():\n    print('==',cat,len(l))\n    for g,id_,nat,cpp in l: print('  ',g,'|',id_,'|',nat,'|',cpp)\n\"; Write-Output '--- ctest status ---'; Test-Path \"$ev\\09_ctest_full.txt\"; if (Test-Path \"$ev\\09_ctest_full.txt\") { Get-Content \"$ev\\09_ctest_full.txt\" -Tail 5 }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+total 30
+== reroll_int32_delta_wrap 4
+   reroll_cost | reroll_cost/scenario/intmin_cached_intmax_count_delta_wrap | native=0,1,-2147483648 | cpp=2147483647,1,-2147483648
+   reroll_cost | reroll_cost/scenario/intmin_cached_count0_delta_wrap | native=0,1,-2147483648 | cpp=2147483647,1,-2147483648
+   reroll_cost_sequences | reroll_cost/sequence/cache_overflow_intmin#step0 | native=0,1,-2147483648 | cpp=2147483647,1,-2147483648
+   reroll_cost_sequences | reroll_cost/sequence/cache_overflow_intmin#step1 | native=0,1,-2147483648 | cpp=2147483647,1,-2147483648
+== rule_combo_lookup_minus1_falls_back_generic 9
+   rule_change_cost | rule_change_cost/cooked/L02/R00/combo_lookup_minus1_fallback | native=60 | cpp=0
+   rule_change_cost | rule_change_cost/cooked/L02/R02/combo_lookup_minus1_fallback | native=60 | cpp=0
+   rule_change_cost | rule_change_cost/cooked/L03/R00/combo_lookup_minus1_fallback | native=90 | cpp=0
+   rule_change_cost | rule_change_cost/cooked/L03/R02/combo_lookup_minus1_fallback | native=90 | cpp=0
+   rule_change_cost | rule_change_cost/cooked/L04/R00/combo_lookup_minus1_fallback | native=120 | cpp=0
+   rule_change_cost | rule_change_cost/cooked/L04/R02/combo_lookup_minus1_fallback | native=120 | cpp=0
+   rule_change_cost | rule_change_cost/synth/combo/lookup_minus1_fallback_generic | native=51 | cpp=0
+   rule_change_cost | rule_change_cost/synth/combo/lookup_minus1_fallback_price0.75_mult1.5 | native=95 | cpp=0
+   rule_change_cost | rule_change_cost/synth/combo/lookup_minus1_fallback_epoch_reset | native=17 | cpp=0
+== rule_single_cost_lookup_missing_from_cpp_api 15
+   rule_change_cost | rule_change_cost/cooked/L01/R00/no_combos_flag_on_single_12 | native=12 | cpp=30
+   rule_change_cost | rule_change_cost/cooked/L01/R02/no_combos_flag_on_single_12 | native=12 | cpp=30
+   rule_change_cost | rule_change_cost/cooked/L05/R00/no_combos_flag_on_single_12 | native=12 | cpp=150
+   rule_change_cost | rule_change_cost/cooked/L05/R98/no_combos_flag_on_single_12 | native=12 | cpp=180
+   rule_change_cost | rule_change_cost/synth/table_has_combos_flag_off_single_7 | native=7 | cpp=51
+   rule_change_cost | rule_change_cost/synth/table_null_flag_on_single_23 | native=23 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/zero | native=0 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/seven | native=7 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/seven_price0.75_mult1.5 | native=7 | cpp=57
+   rule_change_cost | rule_change_cost/synth/single/neg2_clamped0 | native=0 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/intmax | native=2147483647 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/intmin_clamped0 | native=0 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/seven_mult_neg2_fallback | native=7 | cpp=51
+   rule_change_cost | rule_change_cost/synth/single/table_no_combos_ptr_passed | native=7 | cpp=51
+   rule_change_cost | rule_change_cost/synth/fallback/missing_subsystem_single_8 | native=6 | cpp=22
+== rule_generic_change_count_int32_overflow 2
+   rule_change_cost | rule_change_cost/synth/generic/base17_count_intmax_wrap | native=0 | cpp=2147483647
+   rule_change_cost | rule_change_cost/synth/generic/same_epoch_1_count_intmax_wrap | native=0 | cpp=2147483647
+--- ctest status ---
+True
+Label Time Summary:
+platform    =   0.41 sec*proc (7 tests)
+unit        =   0.41 sec*proc (7 tests)
+
+Total Test time (real) =  46.12 sec
+
+~~~~
+
+
+## 64. SYNTHETIC (seq 696, 2027-01-01T03:12:00Z)
+
+<background-result kind="shell" id="sh_2cf3aacff001c3ZpqCs6sDLizB" state="completed" command="$b='C:\Users\RDP\AppData\Local\Temp\opencode\par04_a40_build'; $ev='C:\dgps4-a40\repo\reports\evidence\par04\agent40'; ctest --test-dir $b --output-on-failure -j4 *> "$ev\09_ctest_full.txt"; Write-Output "ctest rc=$LASTEXITCODE"; Get-Content "$ev\09_ctest_full.txt" -Tail 6">
+ctest rc=0
+
+Label Time Summary:
+platform    =   0.41 sec*proc (7 tests)
+unit        =   0.41 sec*proc (7 tests)
+
+Total Test time (real) =  46.12 sec
+
+</background-result>
+
+
+## 65. ASSISTANT (seq 697, 2027-01-01T03:12:00Z)
+
+### Reasoning
+
+ctest rc=0. Let me get the pass count line from 09. Also note ctest ran 46 sec. Get line "tests passed".
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a40\\repo\\reports\\evidence\\par04\\agent40'; Select-String -Path \"$ev\\09_ctest_full.txt\" -Pattern 'tests passed|tests failed|Total Tests' | ForEach-Object { $_.Line }; Select-String -Path \"$ev\\09_ctest_full.txt\" -Pattern 'p87_agent43|fam_runtime|fam_integration|p16_agent59_fam|p16_agent37_fam|p16_agent32_fam' | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+100% tests passed, 0 tests failed out of 198
+Start  96: dg_fam_runtime_tests
+88/198 Test  #96: dg_fam_runtime_tests .............................................   Passed    0.05 sec
+Start  97: dg_fam_integration_tests
+89/198 Test  #97: dg_fam_integration_tests .........................................   Passed    0.69 sec
+Start  98: gameplay.p16_agent59_fam_conformance
+90/198 Test  #98: gameplay.p16_agent59_fam_conformance .............................   Passed    0.03 sec
+Start 136: gameplay.p16_agent32_fam_exe_conformance
+129/198 Test #136: gameplay.p16_agent32_fam_exe_conformance .........................   Passed    0.42 sec
+Start 139: gameplay.p16_agent37_fam_session
+Start 140: gameplay.p87_agent43_level_state_tests
+132/198 Test #139: gameplay.p16_agent37_fam_session .................................   Passed    0.10 sec
+133/198 Test #140: gameplay.p87_agent43_level_state_tests ...........................   Passed    0.26 sec
+
+~~~~
+
+
+## 66. ASSISTANT (seq 707, 2027-01-01T03:12:03Z)
+
+### Reasoning
+
+Now write the report. I'll include everything, with a table of evidence files and sizes/hashes maybe. Let me write `repo/reports/helpers/par04-agent-40.md` on branch `agent-40/help-par04` (repo is on that branch).
+
+Note: Required headings: `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`. No unchecked `- [ ]` items.
+
+Let me compose a thorough but readable report.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "# par04 — P04-A helper: original-vs-port parity of p87 Fam/skill & level runtime vectors\n\n- Agent: agent-40 (helper on `par04`)\n- Row: **P04-A** — run p87 Fam/skill runtime vectors on the pinned candidate and compare against original exe logic / cooked data expectations; report exact mismatch rows.\n- Candidate pinned by owner: `origin/agent-2/p95` @ `2c594d42` (owner later advanced the pin to `a520f1f1`; `git diff 2c594d42 a520f1f1 -- src/gameplay data/gameplay tools/gameplay tests/gameplay analysis/gameplay tools/rev/p87_agent39_level_cost_native.py tools/rev/p87_agent57_level_cost_native.py tools/rev/p87_agent11_level_cost_probe.py` is **empty**, so all evidence below applies identically to `a520f1f1`).\n- Original source of truth: `C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 B, SHA-256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082` (re-extracted on this fresh RDP with `python bin\\ps4-fetch.py ensure`: 108 files, 1,195,382,739 B; zip SHA-256 verified by the tool).\n- Fresh host build of the candidate: `cmake -S <cand> -B %TEMP%\\opencode\\par04_a40_build -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release` (rc 0) then `cmake --build ... --parallel 4` (rc 0, 658 steps). Toolchain: CMake 3.31.6, Ninja 1.13.2, clang++ 20.1.8; Python 3.12.10 with capstone 5.0.7, pefile 2024.8.26, unicorn 2.1.4 (a57 pins capstone == 5.0.7).\n\n## Summary\n\n**P04-A verdict: real runtime values PASS on the live module; three mismatch classes found and classified per rule 9.**\n\n1. **Live level/Fam runtime state (`src/gameplay/p87_agent43_fam_level_state.cpp`)**: no value mismatch against recovered native expectations. Its 4075-check C++ vector test passes (`checks=4075 failures=0`), full host suite is **198/198 ctest PASS**, the real-exe Unicorn verifier `p87_agent39_level_cost_native.py` re-runs the original exe bodies for 875 vectors on the 5 cooked levels with **0 mismatches** (`CHECK OK`, evidence doc SHA-256 `8a362f74…d797515` identical to committed), and `p87_agent41_verify.py --no-native` passes 118 equal-assertions / 0 failed checks.\n2. **Mismatch M1 (stale `levels.json` pin, candidate as merged)** — `p87_fam_level_conformance.py` (rc 1), `p87_agent43_level_state_vectors.py` (rc 1) and `p87_agent57_level_cost_native.py --check` (rc 1) all fail closed because they pin `data/gameplay/levels.json` SHA-256 `a5c8bc3e…f0c72c` while the candidate ships `51dc316c…1b746e`. Root cause: p95 pin refresh commit `393df311`; file content is unchanged. Scratch refresh of the pin in a copy of the tool makes the regenerated JSON/output match. **Status: OPEN → routed to `fix07`** (also P04-B finding F3, reported by agent-56; same 3 tool sites plus `tests/gameplay/p87_agent43_fam_level_state_test.cpp:642`).\n3. **Mismatch M2 (legacy `fam_skill_runtime.cpp` API vs original exe)** — 832 a57 native-vs-C++ checks: 802 match, **30 classified divergences** in 4 categories (4 reroll int32-delta-wrap, 9 rule combo lookup `-1` fallback, 15 rule single-change-cost lookup not implemented in the legacy C++ API, 2 rule generic change-count int32 overflow). There are **no live callers** of the divergent legacy functions (`fam_next_reroll_cost` / `fam_rule_change_cost` are test-only); the live session path uses the `p87_agent43` module. **Status: OPEN (legacy API only) → `fix07`/legacy-API follow-up**; zero live-session impact today, but the legacy API must not be wired as-is.\n4. **Mismatch M3 (runtime wiring gaps in `main_game_session.cpp`)** — the recovered rule-change cost APIs (`get_fam_rule_change_cost` / `preview_rule_change_cost` / `pay_fam_rule_change_cost`) have **0 call sites** in `src/`; `ctx.game_level_index` has **0 writes** in the session (stays 1, so levels 2–5 — reroll bases 20–50, L2–L5 skill tables, alcohol max 36–78, L5 hard modifiers — are unreachable); `handle_reroll` stacks `fam_session_spend_cost()` (MultiplyCostCoi
+... [truncated 18721 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: repo/reports/helpers/par04-agent-40.md
+~~~~
+
+
+## 67. ASSISTANT (seq 717, 2027-01-01T03:12:37Z)
+
+### Reasoning
+
+Now commit & deliver. `ps4-git.py deliver 40 par04 "..."`. Note deliver likely commits all changed files in repo. Check git status first, then deliver. It may take a couple minutes (push). Let's run with timeout 300s background? Try foreground 240s.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; git -C repo status --short | Select-Object -First 20; python bin\\ps4-git.py deliver 40 par04 \"P04-A report: p87 runtime vectors original-vs-port evidence (a43 4075 checks PASS, a39 875 native 0 mismatch, 198/198 ctest; M1 stale levels pin -> fix07, M2 30 legacy C++ divergences, M3 wiring gaps OPEN)\" 2>&1 | Select-Object -Last 15", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+?? reports/evidence/par04/
+?? reports/helpers/par04-agent-40.md
+
+ .../agent40/01_fam_level_conformance_check.txt     |   1 +
+ .../par04/agent40/02_a43_vectors_check.txt         |   1 +
+ reports/evidence/par04/agent40/03_a41_nonative.txt |  18 +
+ .../evidence/par04/agent40/04_a11_probe_check.txt  |   2 +
+ .../agent40/05_a57_check_with_refreshed_pin.txt    |   1 +
+ .../evidence/par04/agent40/06_a39_native_check.txt |   1 +
+ .../par04/agent40/07_a57_cpp_mismatches_all.txt    |  76 ++++
+ .../evidence/par04/agent40/08_a43_cpp_test_run.txt |  13 +
+ reports/evidence/par04/agent40/09_ctest_full.txt   | 406 +++++++++++++++++++++
+ reports/evidence/par04/agent40/10_a1_check.txt     |   4 +
+ .../agent40/11_a1_allow_source_drift_summary.json  |  87 +++++
+ .../agent40/11_a1_check_allow_source_drift.txt     |   4 +
+ reports/helpers/par04-agent-40.md                  | 136 +++++++
+ 13 files changed, 750 insertions(+)
+
+~~~~
+
+
+## 68. ASSISTANT (seq 727, 2027-01-01T03:12:47Z)
+
+### Reasoning
+
+Delivered? Output truncated to last 15 lines — need to verify push actually succeeded (check branch vs origin and status). Let me check `git -C repo status -sb` and `git -C repo log -1 --oneline`, plus `git -C repo rev-parse HEAD origin/helpers/par04/agent-40` maybe remote branch name? Let's inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; git -C repo status -sb | Select-Object -First 3; git -C repo log -2 --oneline; git -C repo ls-remote origin refs/heads/agent-40/help-par04 refs/heads/helpers/par04/agent-40 2>&1 | Select-Object -First 5; git -C repo rev-parse HEAD", "timeout": 120000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+## agent-40/help-par04...origin/agent-40/help-par04
+28acb149 P04-A report: p87 runtime vectors original-vs-port evidence (a43 4075 checks PASS, a39 875 native 0 mismatch, 198/198 ctest; M1 stale levels pin -> fix07, M2 30 legacy C++ divergences, M3 wiring gaps OPEN)
+b2ebf335 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
+28acb149d30b05db6ecca36665c73b2712c8f6c9	refs/heads/agent-40/help-par04
+717fa17faeff1c56c5976b33fa54763802bcc029	refs/heads/helpers/par04/agent-40
+28acb149d30b05db6ecca36665c73b2712c8f6c9
+
+~~~~
+
+
+## 69. ASSISTANT (seq 737, 2027-01-01T03:12:50Z)
+
+### Reasoning
+
+Pushed to `agent-40/help-par04` @ 28acb149. Hmm, but the board helper branch expected might be `agent-40/help-par04` per AGENTS.md ("branch is agent-<N>/help-<task>") — deliver pushed to refs/heads/agent-40/help-par04. Good. Note previous-season FLEET claim commit was on `helpers/par04/agent-40` (different branch scheme from old helper claims); helper validation presumably looks for `agent-40/help-par04`. Previous instructions in summary say create via `ps4-git.py start-task 40 par04 --helper` → branch agent-40/help-par04. Good.
+
+Now validate and helper-done. These commands may be slow (git fetch). Run validate first with timeout 300s (maybe background). Also post to #par04. Let's run validate now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; python bin\\fleet-board.py validate par04 --agent 40 --helper 2>&1 | Select-Object -Last 20", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+VALID par04 branch=agent-40/help-par04 commits_ahead=1 report=reports/helpers/par04-agent-40.md
+
+~~~~
+
+
+## 70. ASSISTANT (seq 747, 2027-01-01T03:13:51Z)
+
+### Reasoning
+
+Validate PASS. Now `helper-done`. Run with timeout 300s. Then post chat message (background ok). Let's do helper-done first.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; python bin\\fleet-board.py helper-done par04 --agent 40 --note \"P04-A delivered 28acb149: a43 4075 checks PASS, a39 875 native vectors 0 mismatch, ctest 198/198; M1 stale levels pin -> fix07, M2 30 legacy C++ divergences (no live callers), M3 session wiring gaps (rule-change cost/level advance/MultiplyCostCoin) OPEN\" 2>&1 | Select-Object -Last 15", "timeout": 300000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+HELPER DONE par04 agent-40 (commit 0d9fe73dc974503ee28db6b20034730bd1e876a6)
+
+~~~~
+
+
+## 71. ASSISTANT (seq 757, 2027-01-01T03:14:55Z)
+
+### Reasoning
+
+Helper-done succeeded (commit 0d9fe73 is the board helper-done record commit). Now post status in #par04 via fleet-talk (slow; run in background or with timeout 90s). Owner asked for status; posting is good practice. Run `python bin\fleet-talk.py say "..." --thread par04` with timeout 120s; if it moves to background, fine, don't need to wait? Background process might get killed at session end? Shell background continues? Let me run with timeout 150s foreground; if background, end turn. Also could DM owner a27? `--to agent-27 --thread par04`. The thread message to all suffices. Let's send.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a40; python bin\\fleet-talk.py say \"agent-40 P04-A HELPER DONE (branch agent-40/help-par04 @28acb149, report reports/helpers/par04-agent-40.md, evidence reports/evidence/par04/agent40/): live p87_agent43 runtime values PASS on candidate 2c594d42 (a43 C++ 4075 checks 0 fail; a39 real-exe Unicorn 875 vectors 0 mismatch sha 8a362f74; a41 118 assertions 0 fail; a11 probe OK; fresh host build 198/198 ctest). Verified git diff 2c594d42..a520f1f1 for p87/level-data paths is empty. MISMATCHES/status: (M1 OPEN->fix07) stale levels.json pin a5c8bc3e vs 51dc316c fails p87_fam_level_conformance.py, p87_agent43_level_state_vectors.py, p87_agent57_level_cost_native.py --check; scratch pin refresh re-run matches (a57 same size 2641758 only pin leaf); a1 --check fails only 5 stale wiring pins + evidence JSON diff, all 5192 state/4948 parity/3800 invariant rows 0 mismatch. (M2 OPEN, legacy API only) a57 harness 832 checks: 802 match, 30 mismatches in fam_skill_runtime.cpp (reroll_int32_delta_wrap=4, combo_miss_no_generic=9, single_lookup_missing=15, change_count_overflow=2); no live callers; lead: fix07/legacy-API follow-up. (M3 OPEN->owner/fix task) main_game_session: 0 calls to get/preview/pay_fam_rule_change_cost, 0 writes game_level_index (levels 2-5 unreachable), MultiplyCostCoin stacked after GetRerollCost with price_scale never written = p95 crossreview WARNs code.level_advance_and_rule_change_cost_wiring + code.reroll_cost_rule_multiplier_layer. Residual gap: no new harness feeding a39 native vectors directly into p87_agent43 C++ API yet.\" --thread par04 2>&1 | Select-Object -Last 5", "timeout": 150000, "workdir": "C:\\dgps4-a40"}
+~~~~
+
+Output:
+
+~~~~
+sent #par04 -> all: agent-40 P04-A HELPER DONE (branch agent-40/help-par04 @28acb149, report reports/helpers/par04-agent-40.md, evidence reports/evidence/par04/agent40/): live p87_
+
+~~~~
+
+
+## 72. ASSISTANT (seq 767, 2027-01-01T03:15:03Z)
+
+### Reasoning
+
+Delivered, validated, helper-done, and posted to #par04. Session can end. Summarize concisely for the user.
+
+Note: owner said candidate advanced to a520f1f1; I verified diff empty for p87/level-data paths. Good.
+
+Final answer: concise summary of delivered branch/report/verdict + statuses + residual gap.
+
+### Text
+
+P04-A is delivered and closed on the board.
+
+**Delivered**
+- Branch `agent-40/help-par04` @ `28acb149` (pushed to origin)
+- Report: `reports/helpers/par04-agent-40.md`
+- Evidence: `reports/evidence/par04/agent40/` (11 files: tool outputs, 30-row mismatch dump, 198/198 ctest log, a1 summary JSON)
+- `fleet-board.py validate par04 --agent 40 --helper` → VALID; `helper-done` accepted (commit `0d9fe73`); status posted to `#par04`.
+- Confirmed `git diff 2c594d42 a520f1f1` is empty for all p87/level-data paths, so the evidence applies to the owner's newer candidate `a520f1f1`.
+
+**Verdict on candidate `2c594d42`**
+- **PASS (runtime values):** live `p87_agent43` module 4075 checks / 0 failures; a39 real-exe Unicorn verifier 875 vectors / 0 mismatches (`sha256 8a362f74…`, byte-identical to committed doc); a41 118 assertions / 0 failed; a11 probe OK; fresh host build 198/198 ctest PASS. Original exe re-extracted on this RDP (`9c657b78…a082`).
+- **M1 — stale `levels.json` pin (OPEN → fix07):** `a5c8bc3e` vs shipped `51dc316c` fails `p87_fam_level_conformance.py`, `p87_agent43_level_state_vectors.py`, `p87_agent57_level_cost_native.py --check`; scratch pin-refresh re-run confirms only the pin leaf differs. Same class explains a1's 5 stale wiring hash pins (all content checks pass: 5192 state / 4948 parity / 3800 invariant rows, 0 mismatch).
+- **M2 — 30 legacy C++ divergences (OPEN, legacy API only):** a57 harness 832 checks = 802 match, 30 mismatches in `fam_skill_runtime.cpp` (`reroll_int32_delta_wrap=4`, combo-miss fallback=9, single-change-cost lookup missing=15, change-count overflow=2). No live callers; live path uses the native-conforming `p87_agent43` module.
+- **M3 — session wiring gaps (OPEN → owner/fix task):** zero calls to `get/preview/pay_fam_rule_change_cost`, zero writes to `game_level_index` (levels 2–5 unreachable), and MultiplyCostCoin stacked after `GetRerollCost` with `price_scale` never written — matching p95 crossreview WARNs `code.level_advance_and_rule_change_cost_wiring` and `code.reroll_cost_rule_multiplier_layer`.
+
+**Residual gap noted in handoff:** no new harness yet feeding the a39 real-exe vector file directly into the `p87_agent43` C++ API (existing chains cover exe↔oracle, exe↔legacy C++, and live module↔dossier-derived vectors).
+
+
+## 73. IDLE (seq 775, 2027-01-01T03:15:08Z)
+
+_outcome=succeeded_
