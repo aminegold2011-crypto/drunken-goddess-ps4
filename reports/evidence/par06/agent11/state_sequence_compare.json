@@ -1,0 +1,1397 @@
+{
+ "schema": "par06-state-sequence-compare/1",
+ "candidate": "a520f1f10b4615923f5560f90e2937974afea171 (worktree cand520; fresh clone tree = ee2d4d54 identical except 2 docs)",
+ "original_goldens": [
+  {
+   "id": "p02.full_flow",
+   "path": "originals/p02/p02.full_flow.jsonl",
+   "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+   "manifest_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+   "sha_matches_manifest": true,
+   "records": 178,
+   "state_count": 15,
+   "state_sequence": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "states": [
+    {
+     "tick": 32399,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "probe_01",
+     "from": null
+    },
+    {
+     "tick": 240554,
+     "screen": "title",
+     "phase": "replace",
+     "raw": "video_05",
+     "from": "boot"
+    },
+    {
+     "tick": 319745,
+     "screen": "settings",
+     "phase": "replace",
+     "raw": "settings_from_title",
+     "from": "title"
+    },
+    {
+     "tick": 440732,
+     "screen": "menu",
+     "phase": "replace",
+     "raw": "after_newgame_click",
+     "from": "settings"
+    },
+    {
+     "tick": 538924,
+     "screen": "cutscene",
+     "phase": "replace",
+     "raw": "story_a1",
+     "from": "menu"
+    },
+    {
+     "tick": 880048,
+     "screen": "bar_round",
+     "phase": "replace",
+     "raw": "event_drink_a",
+     "from": "cutscene"
+    },
+    {
+     "tick": 2598109,
+     "screen": "result",
+     "phase": "replace",
+     "raw": "after_fade",
+     "from": "bar_round"
+    },
+    {
+     "tick": 2793087,
+     "screen": "pause",
+     "phase": "replace",
+     "raw": "ingame_pause4",
+     "from": "result"
+    },
+    {
+     "tick": 2814719,
+     "screen": "settings",
+     "phase": "replace",
+     "raw": "ingame_settings2",
+     "from": "pause"
+    },
+    {
+     "tick": 3058711,
+     "screen": "pause",
+     "phase": "replace",
+     "raw": "to_title_dlg_b",
+     "from": "settings"
+    },
+    {
+     "tick": 3100471,
+     "screen": "title",
+     "phase": "replace",
+     "raw": "title_after_save_b",
+     "from": "pause"
+    },
+    {
+     "tick": 3196514,
+     "screen": "load",
+     "phase": "replace",
+     "raw": "continue_load2",
+     "from": "title"
+    },
+    {
+     "tick": 3201844,
+     "screen": "bar_round",
+     "phase": "replace",
+     "raw": "continue_load3",
+     "from": "load"
+    },
+    {
+     "tick": 3286117,
+     "screen": "menu",
+     "phase": "replace",
+     "raw": "deception_click_b",
+     "from": "bar_round"
+    },
+    {
+     "tick": 3350537,
+     "screen": "search",
+     "phase": "replace",
+     "raw": "explore_w3",
+     "from": "menu"
+    }
+   ],
+   "input_keys": [
+    "ENTER",
+    "ENTER",
+    "W",
+    "W",
+    "W",
+    "W",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "SPACE",
+    "ESC",
+    "ESC",
+    "ESC",
+    "W",
+    "ESC",
+    "W",
+    "W",
+    "E"
+   ],
+   "gate": false,
+   "source": "original"
+  },
+  {
+   "id": "p49.boot_title",
+   "path": "originals/p49/p49.boot_title.jsonl",
+   "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+   "manifest_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+   "sha_matches_manifest": true,
+   "records": 32,
+   "state_count": 6,
+   "state_sequence": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "states": [
+    {
+     "tick": 37248,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "lang_select",
+     "from": null
+    },
+    {
+     "tick": 66506,
+     "screen": "title",
+     "phase": "replace",
+     "raw": "title",
+     "from": "boot"
+    },
+    {
+     "tick": 70831,
+     "screen": "settings",
+     "phase": "replace",
+     "raw": "settings_general",
+     "from": "title"
+    },
+    {
+     "tick": 83408,
+     "screen": "title",
+     "phase": "replace",
+     "raw": "title",
+     "from": "settings"
+    },
+    {
+     "tick": 87429,
+     "screen": "menu",
+     "phase": "replace",
+     "raw": "difficulty",
+     "from": "title"
+    },
+    {
+     "tick": 97962,
+     "screen": "cutscene",
+     "phase": "replace",
+     "raw": "opening_quote",
+     "from": "menu"
+    }
+   ],
+   "input_keys": [
+    "ENTER",
+    "SPACE"
+   ],
+   "gate": false,
+   "source": "original"
+  },
+  {
+   "id": "p49.late_flow",
+   "path": "originals/p49/p49.late_flow.jsonl",
+   "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+   "manifest_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+   "sha_matches_manifest": true,
+   "records": 106,
+   "state_count": 10,
+   "state_sequence": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "states": [
+    {
+     "tick": 212811,
+     "screen": "title",
+     "phase": "enter",
+     "raw": "title_continue_available",
+     "from": null
+    },
+    {
+     "tick": 313391,
+     "screen": "bar_round",
+     "phase": "replace",
+     "raw": "bar_explore_round2",
+     "from": "title"
+    },
+    {
+     "tick": 433476,
+     "screen": "search",
+     "phase": "replace",
+     "raw": "talk_dialogue_bottom",
+     "from": "bar_round"
+    },
+    {
+     "tick": 575528,
+     "screen": "bar_round",
+     "phase": "replace",
+     "raw": "challenge_intro_table",
+     "from": "search"
+    },
+    {
+     "tick": 2201274,
+     "screen": "cutscene",
+     "phase": "replace",
+     "raw": "rule_change_cutin_water_chaser",
+     "from": "bar_round"
+    },
+    {
+     "tick": 2304704,
+     "screen": "bar_round",
+     "phase": "replace",
+     "raw": "bar_round_turn4_rule_active",
+     "from": "cutscene"
+    },
+    {
+     "tick": 2670537,
+     "screen": "result",
+     "phase": "replace",
+     "raw": "round_end_dialogue",
+     "from": "bar_round"
+    },
+    {
+     "tick": 2833248,
+     "screen": "pause",
+     "phase": "replace",
+     "raw": "in_game_pause_menu",
+     "from": "result"
+    },
+    {
+     "tick": 2905533,
+     "screen": "settings",
+     "phase": "replace",
+     "raw": "settings_general",
+     "from": "pause"
+    },
+    {
+     "tick": 3875699,
+     "screen": "menu",
+     "phase": "replace",
+     "raw": "drunken_deception_deck",
+     "from": "settings"
+    }
+   ],
+   "input_keys": [
+    "ENTER",
+    "E",
+    "W",
+    "W",
+    "W",
+    "E",
+    "ESC",
+    "ESC"
+   ],
+   "gate": false,
+   "source": "original"
+  }
+ ],
+ "port_replays": [
+  {
+   "id": "p89.port.p49_boot_title",
+   "path": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+   "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+   "records": 60,
+   "state_count": 6,
+   "state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "states": [
+    {
+     "tick": 1,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "loading",
+     "from": null
+    },
+    {
+     "tick": 50,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "boot_notice",
+     "from": null
+    },
+    {
+     "tick": 800,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "boot_logo",
+     "from": null
+    },
+    {
+     "tick": 41342,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "language_select",
+     "from": null
+    },
+    {
+     "tick": 43537,
+     "screen": "title",
+     "phase": "enter",
+     "raw": "title",
+     "from": "boot"
+    },
+    {
+     "tick": 98125,
+     "screen": "gameplay",
+     "phase": "enter",
+     "raw": "gameplay",
+     "from": "title"
+    }
+   ],
+   "input_keys": [
+    "Enter",
+    "Space"
+   ],
+   "screenshot_records": 0
+  },
+  {
+   "id": "p89.port.p02_full_flow",
+   "path": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+   "sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+   "records": 60,
+   "state_count": 6,
+   "state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "states": [
+    {
+     "tick": 1,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "loading",
+     "from": null
+    },
+    {
+     "tick": 50,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "boot_notice",
+     "from": null
+    },
+    {
+     "tick": 800,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "boot_logo",
+     "from": null
+    },
+    {
+     "tick": 41342,
+     "screen": "boot",
+     "phase": "enter",
+     "raw": "language_select",
+     "from": null
+    },
+    {
+     "tick": 136525,
+     "screen": "title",
+     "phase": "enter",
+     "raw": "title",
+     "from": "boot"
+    },
+    {
+     "tick": 138696,
+     "screen": "gameplay",
+     "phase": "enter",
+     "raw": "gameplay",
+     "from": "title"
+    }
+   ],
+   "input_keys": [
+    "Enter",
+    "Enter"
+   ],
+   "screenshot_records": 0
+  }
+ ],
+ "pairings": [
+  {
+   "original_id": "p02.full_flow",
+   "port_replay_id": "p89.port.p49_boot_title",
+   "state_sequence_equal": false,
+   "common_prefix_states": 1,
+   "original_state_count": 15,
+   "port_state_count": 6,
+   "original_state_sequence": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "port_state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "input_key_sequence_equal": false,
+   "missing_original_screens": [
+    "bar_round",
+    "cutscene",
+    "load",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+   ]
+  },
+  {
+   "original_id": "p49.boot_title",
+   "port_replay_id": "p89.port.p49_boot_title",
+   "state_sequence_equal": false,
+   "common_prefix_states": 1,
+   "original_state_count": 6,
+   "port_state_count": 6,
+   "original_state_sequence": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "port_state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "input_key_sequence_equal": false,
+   "missing_original_screens": [
+    "cutscene",
+    "menu",
+    "settings"
+   ]
+  },
+  {
+   "original_id": "p49.late_flow",
+   "port_replay_id": "p89.port.p49_boot_title",
+   "state_sequence_equal": false,
+   "common_prefix_states": 0,
+   "original_state_count": 10,
+   "port_state_count": 6,
+   "original_state_sequence": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "port_state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "input_key_sequence_equal": false,
+   "missing_original_screens": [
+    "bar_round",
+    "cutscene",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+   ]
+  },
+  {
+   "original_id": "p02.full_flow",
+   "port_replay_id": "p89.port.p02_full_flow",
+   "state_sequence_equal": false,
+   "common_prefix_states": 1,
+   "original_state_count": 15,
+   "port_state_count": 6,
+   "original_state_sequence": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "port_state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "input_key_sequence_equal": false,
+   "missing_original_screens": [
+    "bar_round",
+    "cutscene",
+    "load",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+   ]
+  },
+  {
+   "original_id": "p49.boot_title",
+   "port_replay_id": "p89.port.p02_full_flow",
+   "state_sequence_equal": false,
+   "common_prefix_states": 1,
+   "original_state_count": 6,
+   "port_state_count": 6,
+   "original_state_sequence": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "port_state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "input_key_sequence_equal": false,
+   "missing_original_screens": [
+    "cutscene",
+    "menu",
+    "settings"
+   ]
+  },
+  {
+   "original_id": "p49.late_flow",
+   "port_replay_id": "p89.port.p02_full_flow",
+   "state_sequence_equal": false,
+   "common_prefix_states": 0,
+   "original_state_count": 10,
+   "port_state_count": 6,
+   "original_state_sequence": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "port_state_sequence": [
+    "boot",
+    "boot",
+    "boot",
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "input_key_sequence_equal": false,
+   "missing_original_screens": [
+    "bar_round",
+    "cutscene",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+   ]
+  }
+ ],
+ "p20_fresh_trace": {
+  "path": "C:\\dgps4-a11\\work\\par06\\v_run1\\trace.jsonl",
+  "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "records": 733,
+  "state_count": 74,
+  "state_sequence": [
+   "boot",
+   "boot",
+   "video",
+   "title",
+   "gameplay",
+   "pause",
+   "settings",
+   "pause",
+   "gameplay",
+   "pause",
+   "title",
+   "menu",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "search",
+   "result",
+   "save",
+   "load"
+  ],
+  "state_transitions_compressed": [
+   {
+    "tick": 0,
+    "screen": "boot",
+    "phase": "enter",
+    "raw": "boot_checks",
+    "from": null
+   },
+   {
+    "tick": 11,
+    "screen": "boot",
+    "phase": "replace",
+    "raw": "boot_notice",
+    "from": "boot"
+   },
+   {
+    "tick": 56,
+    "screen": "video",
+    "phase": "replace",
+    "raw": "boot_logo",
+    "from": "boot"
+   },
+   {
+    "tick": 2489,
+    "screen": "title",
+    "phase": "replace",
+    "raw": "title",
+    "from": "video"
+   },
+   {
+    "tick": 2494,
+    "screen": "gameplay",
+    "phase": "replace",
+    "raw": "gameplay",
+    "from": "title"
+   },
+   {
+    "tick": 2497,
+    "screen": "pause",
+    "phase": "push",
+    "raw": "pause",
+    "from": "gameplay"
+   },
+   {
+    "tick": 2506,
+    "screen": "settings",
+    "phase": "push",
+    "raw": "settings",
+    "from": "pause"
+   },
+   {
+    "tick": 2518,
+    "screen": "pause",
+    "phase": "pop",
+    "raw": "pause",
+    "from": "settings"
+   },
+   {
+    "tick": 2531,
+    "screen": "gameplay",
+    "phase": "pop",
+    "raw": "gameplay",
+    "from": "pause"
+   },
+   {
+    "tick": 2534,
+    "screen": "pause",
+    "phase": "push",
+    "raw": "pause",
+    "from": "gameplay"
+   },
+   {
+    "tick": 2549,
+    "screen": "title",
+    "phase": "replace",
+    "raw": "title",
+    "from": "pause"
+   },
+   {
+    "tick": 2550,
+    "screen": "menu",
+    "phase": "replace",
+    "raw": "difficulty_select",
+    "from": "title"
+   },
+   {
+    "tick": 2570,
+    "screen": "bar_round",
+    "phase": "replace",
+    "raw": "MapEntry",
+    "from": "menu"
+   },
+   {
+    "tick": 2571,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Start",
+    "from": null
+   },
+   {
+    "tick": 2571,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "PlayDrinkToBoard",
+    "from": null
+   },
+   {
+    "tick": 2572,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ShuffleDrinksOnBoard",
+    "from": null
+   },
+   {
+    "tick": 2572,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectTrickCard",
+    "from": null
+   },
+   {
+    "tick": 2573,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassPlayer",
+    "from": null
+   },
+   {
+    "tick": 2574,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassBartender",
+    "from": null
+   },
+   {
+    "tick": 2575,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectedGlassBoth",
+    "from": null
+   },
+   {
+    "tick": 2575,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Cheer",
+    "from": null
+   },
+   {
+    "tick": 2576,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "DrawCard",
+    "from": null
+   },
+   {
+    "tick": 2576,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SuggestChangeRules",
+    "from": null
+   },
+   {
+    "tick": 2576,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "PlayDrinkToBoard",
+    "from": null
+   },
+   {
+    "tick": 2577,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ShuffleDrinksOnBoard",
+    "from": null
+   },
+   {
+    "tick": 2577,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectTrickCard",
+    "from": null
+   },
+   {
+    "tick": 2578,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassPlayer",
+    "from": null
+   },
+   {
+    "tick": 2579,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassBartender",
+    "from": null
+   },
+   {
+    "tick": 2580,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectedGlassBoth",
+    "from": null
+   },
+   {
+    "tick": 2580,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Cheer",
+    "from": null
+   },
+   {
+    "tick": 2581,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "DrawCard",
+    "from": null
+   },
+   {
+    "tick": 2581,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SuggestChangeRules",
+    "from": null
+   },
+   {
+    "tick": 2581,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "PlayDrinkToBoard",
+    "from": null
+   },
+   {
+    "tick": 2582,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ShuffleDrinksOnBoard",
+    "from": null
+   },
+   {
+    "tick": 2582,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectTrickCard",
+    "from": null
+   },
+   {
+    "tick": 2583,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassPlayer",
+    "from": null
+   },
+   {
+    "tick": 2584,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassBartender",
+    "from": null
+   },
+   {
+    "tick": 2585,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectedGlassBoth",
+    "from": null
+   },
+   {
+    "tick": 2585,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Cheer",
+    "from": null
+   },
+   {
+    "tick": 2586,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "DrawCard",
+    "from": null
+   },
+   {
+    "tick": 2586,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SuggestChangeRules",
+    "from": null
+   },
+   {
+    "tick": 2586,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "PlayDrinkToBoard",
+    "from": null
+   },
+   {
+    "tick": 2587,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ShuffleDrinksOnBoard",
+    "from": null
+   },
+   {
+    "tick": 2587,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectTrickCard",
+    "from": null
+   },
+   {
+    "tick": 2588,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassPlayer",
+    "from": null
+   },
+   {
+    "tick": 2589,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassBartender",
+    "from": null
+   },
+   {
+    "tick": 2590,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectedGlassBoth",
+    "from": null
+   },
+   {
+    "tick": 2590,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Cheer",
+    "from": null
+   },
+   {
+    "tick": 2590,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "BustBartender",
+    "from": null
+   },
+   {
+    "tick": 2590,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ChoiseSkillItem",
+    "from": null
+   },
+   {
+    "tick": 2592,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SuggestChangeRules",
+    "from": null
+   },
+   {
+    "tick": 2592,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "PlayDrinkToBoard",
+    "from": null
+   },
+   {
+    "tick": 2593,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ShuffleDrinksOnBoard",
+    "from": null
+   },
+   {
+    "tick": 2593,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectTrickCard",
+    "from": null
+   },
+   {
+    "tick": 2594,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassPlayer",
+    "from": null
+   },
+   {
+    "tick": 2595,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassBartender",
+    "from": null
+   },
+   {
+    "tick": 2596,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectedGlassBoth",
+    "from": null
+   },
+   {
+    "tick": 2596,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Cheer",
+    "from": null
+   },
+   {
+    "tick": 2596,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "BustPlayer",
+    "from": null
+   },
+   {
+    "tick": 2596,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ChoiseSkillItem",
+    "from": null
+   },
+   {
+    "tick": 2597,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SuggestChangeRules",
+    "from": null
+   },
+   {
+    "tick": 2597,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "PlayDrinkToBoard",
+    "from": null
+   },
+   {
+    "tick": 2598,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "ShuffleDrinksOnBoard",
+    "from": null
+   },
+   {
+    "tick": 2598,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectTrickCard",
+    "from": null
+   },
+   {
+    "tick": 2599,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassPlayer",
+    "from": null
+   },
+   {
+    "tick": 2600,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectGlassBartender",
+    "from": null
+   },
+   {
+    "tick": 2601,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "SelectedGlassBoth",
+    "from": null
+   },
+   {
+    "tick": 2601,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "Cheer",
+    "from": null
+   },
+   {
+    "tick": 2601,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "BustPlayer",
+    "from": null
+   },
+   {
+    "tick": 2601,
+    "screen": "bar_round",
+    "phase": "enter",
+    "raw": "GameOver",
+    "from": null
+   },
+   {
+    "tick": 2610,
+    "screen": "search",
+    "phase": "replace",
+    "raw": "search_mode",
+    "from": "bar_round"
+   },
+   {
+    "tick": 2630,
+    "screen": "result",
+    "phase": "replace",
+    "raw": "game_over",
+    "from": "search"
+   },
+   {
+    "tick": 2650,
+    "screen": "save",
+    "phase": "replace",
+    "raw": "save_profile",
+    "from": "result"
+   },
+   {
+    "tick": 2670,
+    "screen": "load",
+    "phase": "replace",
+    "raw": "load_profile",
+    "from": "save"
+   }
+  ],
+  "screens": [
+   "bar_round",
+   "boot",
+   "gameplay",
+   "load",
+   "menu",
+   "pause",
+   "result",
+   "save",
+   "search",
+   "settings",
+   "title",
+   "video"
+  ],
+  "input_keys": [
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Escape",
+   "Escape",
+   "Enter",
+   "Enter",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "R",
+   "R",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Backspace",
+   "Backspace",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Enter",
+   "Enter",
+   "Escape",
+   "Escape",
+   "Escape",
+   "Escape",
+   "Down",
+   "Down",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Left",
+   "Left",
+   "Enter"
+  ]
+ },
+ "p20_vs_original_summary": {
+  "original_screens_union": [
+   "bar_round",
+   "boot",
+   "cutscene",
+   "load",
+   "menu",
+   "pause",
+   "result",
+   "search",
+   "settings",
+   "title"
+  ],
+  "p20_screens": [
+   "bar_round",
+   "boot",
+   "gameplay",
+   "load",
+   "menu",
+   "pause",
+   "result",
+   "save",
+   "search",
+   "settings",
+   "title",
+   "video"
+  ],
+  "original_screens_missing_from_p20": [
+   "cutscene"
+  ],
+  "p20_only_screens": [
+   "gameplay",
+   "save",
+   "video"
+  ],
+  "p20_state_count": 74,
+  "original_state_counts": {
+   "p02.full_flow": 15,
+   "p49.boot_title": 6,
+   "p49.late_flow": 10
+  },
+  "original_ticks_are_ms_at_1000hz": true,
+  "p20_tick_rate": 60
+ },
+ "verdict": "MISMATCH: every port replay state sequence (boot x4, title, gameplay) differs from all 3 original sequences; 0/6 ordered screen sequences equal; original cutscene/bar_round/search/result/pause/settings/menu/load flows absent from the 60-record dg_runtime replays."
+}

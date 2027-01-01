@@ -1,0 +1,21 @@
+record rc=0
+recorded scenario=boot_flow format=binary frames=69 events=109 ticks=94 trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+saved v_replay2\boot_flow.dgreplay
+
+replay rc=0
+actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1
+replay ok hash_match=yes
+
+inspect rc=0
+scenario=boot_flow
+version=1
+fixed_dt=0.0166667
+max_fixed_steps_per_frame=8
+max_frame_dt=0.25
+stop_on_empty_stack=1
+frames=69
+events=109
+expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+

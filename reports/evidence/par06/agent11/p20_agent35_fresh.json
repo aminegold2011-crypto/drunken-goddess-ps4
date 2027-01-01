@@ -1,0 +1,1288 @@
+{
+  "av_cue_table": {
+    "actual_audio_records": 14,
+    "counts": {
+      "entries": 109,
+      "play_bgm": 27,
+      "play_se": 82,
+      "scripts": 50
+    },
+    "dispatched_scripts_with_cues": [
+      "CS_Battle_Lose",
+      "CS_Battle_Win",
+      "CS_EVENT_000_00",
+      "CS_EVENT_010_00",
+      "CS_EVENT_020_00"
+    ],
+    "expected_audio_records": 14,
+    "generator_present": true,
+    "manifest_sha256_matches": true,
+    "mismatches": [],
+    "projection_matches_table": true,
+    "regenerated_bytes": 25213,
+    "regenerated_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "regenerates": true,
+    "table_present": true,
+    "table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+  },
+  "candidate": {
+    "binary": {
+      "bytes": 6765056,
+      "path": "dg_playthrough.exe",
+      "sha256": "7c30159113c4da2fbbce03952b6f38f0381ccce813d4aae07e74de0b38d701ae"
+    },
+    "docs_keywords": {
+      "docs_bytes": 23308,
+      "keywords": {
+        "audio_cues": {
+          "found": [
+            "audio",
+            "cue"
+          ],
+          "missing": []
+        },
+        "determinism": {
+          "found": [
+            "deterministic",
+            "byte-identical",
+            "identical"
+          ],
+          "missing": []
+        },
+        "event_script": {
+          "found": [
+            "eventscript",
+            "event_runtime"
+          ],
+          "missing": [
+            "event script"
+          ]
+        },
+        "growth_result": {
+          "found": [
+            "growth",
+            "result",
+            "xp"
+          ],
+          "missing": []
+        },
+        "limitations": {
+          "found": [
+            "limitation",
+            "gap",
+            "blocker",
+            "not modelled",
+            "pending"
+          ],
+          "missing": [
+            "not modeled",
+            "not simulated"
+          ]
+        },
+        "not_original_capture": {
+          "found": [
+            "not an original",
+            "not a capture",
+            "reference port trace"
+          ],
+          "missing": []
+        },
+        "save_schema": {
+          "found": [
+            "dgrs",
+            "clean-room"
+          ],
+          "missing": [
+            "not byte-compatible",
+            "byte-compatible"
+          ]
+        },
+        "screens": {
+          "found": [
+            "boot",
+            "title",
+            "menu",
+            "bar_round",
+            "search",
+            "result",
+            "pause",
+            "settings",
+            "save",
+            "load"
+          ],
+          "missing": []
+        },
+        "tick_bases": {
+          "found": [
+            "tick",
+            "2550",
+            "2570",
+            "composition",
+            "compos"
+          ],
+          "missing": []
+        }
+      }
+    },
+    "git": {
+      "branch": "HEAD",
+      "head": "a520f1f10b4615923f5560f90e2937974afea171",
+      "status_porcelain": []
+    },
+    "golden_manifest": {
+      "entries_total": 9,
+      "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+      "original_entries": [
+        {
+          "gate": false,
+          "gate_reason_present": true,
+          "id": "p02.full_flow",
+          "records": 178
+        },
+        {
+          "gate": false,
+          "gate_reason_present": true,
+          "id": "p49.boot_title",
+          "records": 32
+        },
+        {
+          "gate": false,
+          "gate_reason_present": true,
+          "id": "p49.late_flow",
+          "records": 106
+        }
+      ],
+      "original_gated": 0,
+      "present": true
+    },
+    "source_hashes": {
+      "agent7_tool": {
+        "bytes": 32056,
+        "path": "tools/parity/p20_trace_tool.py",
+        "sha256": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
+      },
+      "audio_manifest": {
+        "bytes": 125487,
+        "path": "data/audio/audio_cue_manifest.json",
+        "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+      },
+      "av_cue_generator": {
+        "bytes": 8270,
+        "path": "tools/parity/p20_build_av_cue_table.py",
+        "sha256": "c775d00359633040258c51cda2a5ddfc5d7357fa17a9fb7d125967c8dc8b0bb1"
+      },
+      "av_cue_table": {
+        "bytes": 25213,
+        "path": "analysis/parity/p20_av_cue_table.json",
+        "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+      },
+      "docs": {
+        "bytes": 23308,
+        "path": "docs/parity_playthrough.md",
+        "sha256": "e4b21d3eea64bbeb0456b0b03099e5356b70cfbc3ad928d0ef948bccafa300ba"
+      },
+      "golden_manifest": {
+        "bytes": 10278,
+        "path": "tools/parity/goldens/manifest.json",
+        "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400"
+      },
+      "playthrough_cmake": {
+        "bytes": 1088,
+        "path": "src/playthrough/CMakeLists.txt",
+        "sha256": "06c4414fd0d3aefa5bb781e8a2d5083f2af7b64af14d2efe5ae2660291820390"
+      },
+      "playthrough_header": {
+        "bytes": 5577,
+        "path": "src/playthrough/playthrough.h",
+        "sha256": "555dd8e92eb0966de1c010868c367ba4644f34f2894cb0368bfe6e7cb9188026"
+      },
+      "playthrough_main": {
+        "bytes": 6280,
+        "path": "src/playthrough/playthrough_main.cpp",
+        "sha256": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f"
+      },
+      "playthrough_source": {
+        "bytes": 68571,
+        "path": "src/playthrough/playthrough.cpp",
+        "sha256": "7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c"
+      },
+      "playthrough_tests": {
+        "bytes": 9240,
+        "path": "tests/playthrough/test_playthrough.cpp",
+        "sha256": "286e7864daa407ab560fca673c2e77a84d45dcd7b622f56df1062abe9f75f6ba"
+      },
+      "reference_trace": {
+        "bytes": 99102,
+        "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+      },
+      "task_report": {
+        "bytes": 13663,
+        "path": "reports/tasks/p20.md",
+        "sha256": "e2007c5e3cc69a9cbf56f256a1c9d960299dde3845273b2b62160143e0a15187"
+      },
+      "trace_golden": {
+        "bytes": 2595,
+        "path": "analysis/parity/p20_trace_golden.json",
+        "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+      },
+      "video_inventory": {
+        "bytes": 491557,
+        "path": "analysis/video/video_inventory.json",
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    }
+  },
+  "deliverables": {
+    "cmake_wired": {
+      "detail": "root add_subdirectory(src/playthrough)=True; tests add_subdirectory(tests/playthrough)=True",
+      "ok": true
+    },
+    "docs_parity_playthrough": {
+      "detail": "docs/parity_playthrough.md bytes=23308 (min 900)",
+      "ok": true
+    },
+    "runner_source": {
+      "detail": "src/playthrough/{CMakeLists.txt,playthrough.cpp,playthrough.h,playthrough_main.cpp} all present and non-empty",
+      "ok": true
+    },
+    "task_report": {
+      "detail": "reports/tasks/p20.md bytes=13663; missing_headings=[]; next_steps=True; unchecked_boxes=False",
+      "ok": true
+    }
+  },
+  "gaps": [
+    {
+      "detail": "dg_playthrough_core does not link dg_event_runtime/dg_story (EventScript VM). The p20 brief requires driving the flow using recovered EventScript/gameplay/UI/save/input/AV cue logic; only gameplay_session/search_runtime/ui/persistence are linked.",
+      "id": "eventscript_vm_not_linked",
+      "severity": "high"
+    },
+    {
+      "detail": "all 39 input records belong to the boot_harness prefix (tick < 2550); menu/bar_round/search/result/save/load stages are scripted module calls with no input records and no interactive wiring.",
+      "id": "post_title_stages_have_no_input_records",
+      "severity": "medium"
+    },
+    {
+      "detail": "6 state 'replace' records from tick 2550 onward are emitted by the playthrough composition at fixed tick bases rather than produced by one recovered state machine; stages run as independent scenarios (menu=difficulty_select, bar_round=r15 seed scenario, search=start_search_from_lose, result=bind_game_over xp0/level1).",
+      "id": "hand_authored_stage_transitions",
+      "severity": "medium",
+      "stage_replace_states": [
+        {
+          "from": "title",
+          "raw": "difficulty_select",
+          "screen": "menu",
+          "tick": 2550
+        },
+        {
+          "from": "menu",
+          "raw": "MapEntry",
+          "screen": "bar_round",
+          "tick": 2570
+        },
+        {
+          "from": "bar_round",
+          "raw": "search_mode",
+          "screen": "search",
+          "tick": 2610
+        },
+        {
+          "from": "search",
+          "raw": "game_over",
+          "screen": "result",
+          "tick": 2630
+        },
+        {
+          "from": "result",
+          "raw": "save_profile",
+          "screen": "save",
+          "tick": 2650
+        },
+        {
+          "from": "save",
+          "raw": "load_profile",
+          "screen": "load",
+          "tick": 2670
+        }
+      ]
+    },
+    {
+      "all_growth_events": [
+        {
+          "data": {
+            "seq": 551,
+            "state": "GameOver"
+          },
+          "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+          "tick": 2601
+        },
+        {
+          "data": {
+            "bound": 37,
+            "finished": true,
+            "level_after": 1,
+            "level_before": 1,
+            "status_rows": 4,
+            "ticks_executed": 1,
+            "total_xp_after": 0,
+            "total_xp_before": 0,
+            "xp_granted": 0
+          },
+          "detail": "g02 simulate_growth_transition bound onto WB_GameOver and WB_Choise",
+          "tick": 2630
+        }
+      ],
+      "detail": "result growth_transition bind event tick=2630 uses total_xp_before=0 xp_granted=0 level=1->1 status_rows=4 bound=37 (scenario inputs mirroring the r15 GameOver trace, where the loss round granted 0 xp; session xp/level events in trace=2).",
+      "id": "growth_transition_inputs",
+      "severity": "low"
+    },
+    {
+      "detail": "save/load stage writes the recovered p73 serializers: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav) and BCS_GameUserSettings INI (GameUserSettings.ini); files are re-read from disk and parsed by the recovered loaders. Payload values come from the host r15/r18 scenario (LastSavedTime pinned 0), not a live original-game save capture.",
+      "id": "save_format_p73_host_payload",
+      "run_files": {
+        "save_state/GameData.sav": {
+          "bytes": 4623,
+          "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+        },
+        "save_state/GameUserSettings.ini": {
+          "bytes": 464,
+          "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+        },
+        "save_state/SystemData.sav": {
+          "bytes": 1869,
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+        }
+      },
+      "save_format": {
+        "files": {
+          "GameData": {
+            "bytes": 4623,
+            "gvas_magic": true,
+            "magic": "GVAS",
+            "magic_hex": "47564153",
+            "path": "save_state/GameData.sav",
+            "present": true
+          },
+          "SystemData": {
+            "bytes": 1869,
+            "gvas_magic": true,
+            "magic": "GVAS",
+            "magic_hex": "47564153",
+            "path": "save_state/SystemData.sav",
+            "present": true
+          },
+          "settings": {
+            "bcs_game_user_settings_section": true,
+            "bytes": 464,
+            "magic": "[/Sc",
+            "magic_hex": "5b2f5363",
+            "path": "save_state/GameUserSettings.ini",
+            "present": true
+          }
+        },
+        "recovered_p73_gvas_ini": true
+      },
+      "severity": "low"
+    },
+    {
+      "channels": [
+        "bgm",
+        "me",
+        "se"
+      ],
+      "detail": "14 audio records emitted from recovered p13 unconditional direct PlaySE/PlayBGM commands of scripts executed by the r15 scenario (see analysis/parity/p20_av_cue_table.json); emitted at script dispatch tick, intra-script Wait timing not modelled; boot/title/menu/search/result/save stages emit no audio records; dispatched scripts with cues=['CS_Battle_Lose', 'CS_Battle_Win', 'CS_EVENT_000_00', 'CS_EVENT_010_00', 'CS_EVENT_020_00'].",
+      "dispatched_scripts_with_cues": [
+        "CS_Battle_Lose",
+        "CS_Battle_Win",
+        "CS_EVENT_000_00",
+        "CS_EVENT_010_00",
+        "CS_EVENT_020_00"
+      ],
+      "id": "audio_cue_semantics_scope",
+      "severity": "medium"
+    },
+    {
+      "detail": "original p02/p49 goldens in the p14 corpus are reference-only (gate=false); no port trace is diff-gated against an original golden.",
+      "id": "original_golden_gate_status",
+      "manifest": {
+        "entries_total": 9,
+        "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+        "original_entries": [
+          {
+            "gate": false,
+            "gate_reason_present": true,
+            "id": "p02.full_flow",
+            "records": 178
+          },
+          {
+            "gate": false,
+            "gate_reason_present": true,
+            "id": "p49.boot_title",
+            "records": 32
+          },
+          {
+            "gate": false,
+            "gate_reason_present": true,
+            "id": "p49.late_flow",
+            "records": 106
+          }
+        ],
+        "original_gated": 0,
+        "present": true
+      },
+      "severity": "medium"
+    },
+    {
+      "detail": "expected limitation keywords in docs/parity_playthrough.md; missing entries must be explicitly documented by the owner.",
+      "id": "docs_honesty_keywords",
+      "keywords": {
+        "event_script": [
+          "event script"
+        ],
+        "limitations": [
+          "not modeled",
+          "not simulated"
+        ],
+        "save_schema": [
+          "not byte-compatible",
+          "byte-compatible"
+        ]
+      },
+      "severity": "low"
+    }
+  ],
+  "hard_checks": {
+    "deliverables.cmake_wired": {
+      "detail": "root add_subdirectory(src/playthrough)=True; tests add_subdirectory(tests/playthrough)=True",
+      "ok": true
+    },
+    "deliverables.docs_parity_playthrough": {
+      "detail": "docs/parity_playthrough.md bytes=23308 (min 900)",
+      "ok": true
+    },
+    "deliverables.reference_trace_and_golden": {
+      "detail": "reference_trace_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace_sha=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 golden_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 golden_error=None",
+      "ok": false
+    },
+    "deliverables.runner_source": {
+      "detail": "src/playthrough/{CMakeLists.txt,playthrough.cpp,playthrough.h,playthrough_main.cpp} all present and non-empty",
+      "ok": true
+    },
+    "deliverables.task_report": {
+      "detail": "reports/tasks/p20.md bytes=13663; missing_headings=[]; next_steps=True; unchecked_boxes=False",
+      "ok": true
+    },
+    "recovered.module_linkage": {
+      "detail": "missing_libs=[] forbidden=[] missing_includes=[]",
+      "ok": true
+    },
+    "recovered.no_cleanroom_or_placeholder_code": {
+      "detail": "markers=[]",
+      "ok": true
+    },
+    "recovered.p86_scoring_conformance": {
+      "detail": "synthetic_u08_coin_hook=False old_status_rows_pin=False status_rows=4 victory_coin=['base=0 coins=0 resolved=true unresolved='] expected_post_p86={'synthetic_hook': False, 'status_rows': 4, 'victory_coin': 'base=0 coins=0 resolved=true unresolved=', 'reference': 'origin/agent-5/p86 @3249452b (p07 U08 recovered default)'}",
+      "ok": true
+    },
+    "run.binary_present": {
+      "detail": "dg_playthrough.exe exists=True",
+      "ok": true
+    },
+    "run.deterministic": {
+      "detail": "rc1=0 rc2=0 bytes1=99258 bytes2=99258 sha1=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 same=True",
+      "ok": true
+    },
+    "trace.audio_cues_resolve": {
+      "detail": "audio=14 unresolved_manifest=[] unresolved_table=[]",
+      "ok": true
+    },
+    "trace.audio_projection_matches_table": {
+      "detail": "expected=14 actual=14 mismatches=[] manifest_sha256_matches=True",
+      "ok": true
+    },
+    "trace.av_cue_table_regenerates": {
+      "detail": "regenerates=True table_sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 regenerated_sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "ok": true
+    },
+    "trace.canonical": {
+      "detail": "errors=[]",
+      "ok": true
+    },
+    "trace.cue_types": {
+      "detail": "counts={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
+      "ok": true
+    },
+    "trace.header_and_summary": {
+      "detail": "source=port result=ok monotonic=True",
+      "ok": true
+    },
+    "trace.p14_schema_valid": {
+      "detail": "errors=0",
+      "ok": true
+    },
+    "trace.save_load_digest_pairs": {
+      "detail": "pairs=[{'slot': 'GameData', 'saves': [{'tick': 2651, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623, 'on_disk': True, 'disk_rel': 'save_state/GameData.sav'}], 'loads': [{'tick': 2671, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623}], 'matched': True}, {'slot': 'SystemData', 'saves': [{'tick': 2652, 'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869, 'on_disk': True, 'disk_rel': 'save_state/SystemData.sav'}], 'loads': [{'tick': 2672, 'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869}], 'matched': True}, {'slot': 'settings', 'saves': [{'tick': 2653, 'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464, 'on_disk': True, 'disk_rel': 'save_state/GameUserSettings.ini'}], 'loads': [{'tick': 2673, 'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464}], 'matched': True}]",
+      "ok": true
+    },
+    "trace.screen_coverage": {
+      "detail": "header=['boot', 'title', 'menu', 'bar_round', 'gameplay', 'search', 'result', 'save', 'load', 'settings', 'pause', 'video'] state=['bar_round', 'boot', 'gameplay', 'load', 'menu', 'pause', 'result', 'save', 'search', 'settings', 'title', 'video']",
+      "ok": true
+    },
+    "trace.video_assets_resolve": {
+      "detail": "videos=[{'tick': 56, 'action': 'play', 'asset': 'T_PRERENDER_OP_EN', 'in_inventory': True}, {'tick': 2489, 'action': 'end', 'asset': 'T_PRERENDER_OP_EN', 'in_inventory': True}]",
+      "ok": true
+    }
+  },
+  "p86_scoring": {
+    "expected_post_p86": {
+      "reference": "origin/agent-5/p86 @3249452b (p07 U08 recovered default)",
+      "status_rows": 4,
+      "synthetic_hook": false,
+      "victory_coin": "base=0 coins=0 resolved=true unresolved="
+    },
+    "ok": true,
+    "old_status_rows_pin_present": false,
+    "synthetic_u08_coin_hook_present": false,
+    "trace_result_status_rows": 4,
+    "trace_victory_coin": [
+      {
+        "base": 0,
+        "coins": 0,
+        "detail": "base=0 coins=0 resolved=true unresolved=",
+        "resolved": "true",
+        "tick": 2590,
+        "unresolved": ""
+      }
+    ]
+  },
+  "runs": {
+    "deterministic": true,
+    "output_files_run1": {
+      "save_state/GameData.sav": {
+        "bytes": 4623,
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "save_state/GameUserSettings.ini": {
+        "bytes": 464,
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      },
+      "save_state/SystemData.sav": {
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      },
+      "summary.json": {
+        "bytes": 2189,
+        "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+      },
+      "trace.jsonl": {
+        "bytes": 99258,
+        "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+      }
+    },
+    "run1_stdout": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 trace=run1\\trace.jsonl",
+    "run1_trace_bytes": 99258,
+    "run1_trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "run2_stdout": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 trace=run2\\trace.jsonl",
+    "run2_trace_bytes": 99258,
+    "run2_trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "trace_paths": [
+      "run1/trace.jsonl",
+      "run2/trace.jsonl"
+    ]
+  },
+  "save_format": {
+    "files": {
+      "GameData": {
+        "bytes": 4623,
+        "gvas_magic": true,
+        "magic": "GVAS",
+        "magic_hex": "47564153",
+        "path": "save_state/GameData.sav",
+        "present": true
+      },
+      "SystemData": {
+        "bytes": 1869,
+        "gvas_magic": true,
+        "magic": "GVAS",
+        "magic_hex": "47564153",
+        "path": "save_state/SystemData.sav",
+        "present": true
+      },
+      "settings": {
+        "bcs_game_user_settings_section": true,
+        "bytes": 464,
+        "magic": "[/Sc",
+        "magic_hex": "5b2f5363",
+        "path": "save_state/GameUserSettings.ini",
+        "present": true
+      }
+    },
+    "recovered_p73_gvas_ini": true
+  },
+  "schema": "p20-agent35-acceptance-audit/v1",
+  "static": {
+    "cmake_links": {
+      "forbidden_present": [],
+      "missing": [],
+      "ok": true,
+      "required": [
+        "dg_boot_harness",
+        "dg_gameplay_session",
+        "dg_search_runtime",
+        "dg_scoring_ui",
+        "dg_ui",
+        "dg_scoring",
+        "dg_save"
+      ]
+    },
+    "eventscript": {
+      "includes": [],
+      "linked": false,
+      "note": "EventScript/event_runtime VM linkage is required by the p20 brief 'using recovered EventScript/gameplay/UI/save/input/AV cue logic'; absence is reported as a gap unless explicitly documented."
+    },
+    "includes": {
+      "all": [
+        "boot_harness/boot_harness.h",
+        "boot_harness/trace_json.h",
+        "dg/save/bcs_paths.hpp",
+        "dg/save/bcs_save.hpp",
+        "dg/save/bcs_settings_ini.hpp",
+        "dg/save/gameplay.hpp",
+        "gameplay/main_game_session.h",
+        "gameplay/scoring.h",
+        "gameplay/search_runtime.h",
+        "playthrough/playthrough.h",
+        "scoring_ui/scoring_ui.h",
+        "ui/flow/ui_flow_runtime.h",
+        "ui/runtime/ui_catalog.h",
+        "ui/runtime/ui_json.h",
+        "ui/runtime/ui_screen_runtime.h"
+      ],
+      "missing": [],
+      "ok": true,
+      "required": [
+        "boot_harness/boot_harness.h",
+        "gameplay/main_game_session.h",
+        "gameplay/search_runtime.h",
+        "scoring_ui/scoring_ui.h",
+        "ui/flow/ui_flow_runtime.h",
+        "dg/save/bcs_save.hpp"
+      ]
+    },
+    "suspicious_code_markers": []
+  },
+  "tool": "tools/qa/p20_agent35_acceptance_audit.py",
+  "trace": {
+    "audio_audit": {
+      "actions_valid": true,
+      "audio_manifest_present": true,
+      "av_cue_table_present": true,
+      "channels": [
+        "bgm",
+        "me",
+        "se"
+      ],
+      "count": 14,
+      "records": [
+        {
+          "action": "play",
+          "channel": "bgm",
+          "cue": "bgm/bgm010",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": true,
+          "tick": 2571
+        },
+        {
+          "action": "one_shot",
+          "channel": "se",
+          "cue": "se/ArtNext",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2571
+        },
+        {
+          "action": "play",
+          "channel": "bgm",
+          "cue": "bgm/bgm070",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": true,
+          "tick": 2571
+        },
+        {
+          "action": "one_shot",
+          "channel": "se",
+          "cue": "se/CloseBarDoor",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2571
+        },
+        {
+          "action": "one_shot",
+          "channel": "se",
+          "cue": "se/ArtNext",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2571
+        },
+        {
+          "action": "one_shot",
+          "channel": "se",
+          "cue": "se/JustLocked",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2571
+        },
+        {
+          "action": "one_shot",
+          "channel": "me",
+          "cue": "me/me002",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2590
+        },
+        {
+          "action": "play",
+          "channel": "bgm",
+          "cue": "bgm/bgm130",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": true,
+          "tick": 2590
+        },
+        {
+          "action": "play",
+          "channel": "bgm",
+          "cue": "bgm/bgm130",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": true,
+          "tick": 2590
+        },
+        {
+          "action": "one_shot",
+          "channel": "me",
+          "cue": "me/me004",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2596
+        },
+        {
+          "action": "one_shot",
+          "channel": "se",
+          "cue": "se/Blackout",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2596
+        },
+        {
+          "action": "one_shot",
+          "channel": "me",
+          "cue": "me/me004",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2601
+        },
+        {
+          "action": "one_shot",
+          "channel": "se",
+          "cue": "se/Playerlimit",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": false,
+          "tick": 2601
+        },
+        {
+          "action": "play",
+          "channel": "bgm",
+          "cue": "bgm/bgm200",
+          "in_av_cue_table": true,
+          "in_manifest_assets": true,
+          "in_manifest_cues": false,
+          "loop": true,
+          "tick": 2601
+        }
+      ],
+      "unresolved_in_av_cue_table": [],
+      "unresolved_in_manifest": []
+    },
+    "bytes": 99258,
+    "canonical_errors": [],
+    "cues": {
+      "audio": 14,
+      "event": 558,
+      "input": 39,
+      "save": 8,
+      "ui": 32,
+      "video": 2
+    },
+    "first_tick": 0,
+    "growth_events": [
+      {
+        "data": {
+          "seq": 551,
+          "state": "GameOver"
+        },
+        "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+        "name": "growth_transition",
+        "tick": 2601,
+        "type": "event"
+      },
+      {
+        "data": {
+          "bound": 37,
+          "finished": true,
+          "level_after": 1,
+          "level_before": 1,
+          "status_rows": 4,
+          "ticks_executed": 1,
+          "total_xp_after": 0,
+          "total_xp_before": 0,
+          "xp_granted": 0
+        },
+        "detail": "g02 simulate_growth_transition bound onto WB_GameOver and WB_Choise",
+        "name": "growth_transition",
+        "tick": 2630,
+        "type": "event"
+      }
+    ],
+    "header": {
+      "has_provenance": true,
+      "scenario": "p20.full_playthrough",
+      "schema": "dg-parity-trace-v1",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round",
+        "gameplay",
+        "search",
+        "result",
+        "save",
+        "load",
+        "settings",
+        "pause",
+        "video"
+      ],
+      "source": "port",
+      "tick_rate": 60
+    },
+    "inputs": {
+      "by_screen": {
+        "gameplay": 2,
+        "pause": 18,
+        "settings": 16,
+        "title": 3
+      },
+      "menu_first_tick": 2550,
+      "post_menu": 0,
+      "prefix_before_menu": 39,
+      "total": 39
+    },
+    "last_tick": 2674,
+    "monotonic_ticks": true,
+    "p14_schema_errors": [],
+    "p14_schema_ok": true,
+    "records": 733,
+    "records_by_type": {
+      "audio": 14,
+      "event": 558,
+      "header": 1,
+      "input": 39,
+      "save": 8,
+      "score": 4,
+      "state": 74,
+      "summary": 1,
+      "ui": 32,
+      "video": 2
+    },
+    "save": {
+      "digest_pairs": [
+        {
+          "loads": [
+            {
+              "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+              "size": 4623,
+              "tick": 2671
+            }
+          ],
+          "matched": true,
+          "saves": [
+            {
+              "disk_rel": "save_state/GameData.sav",
+              "on_disk": true,
+              "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+              "size": 4623,
+              "tick": 2651
+            }
+          ],
+          "slot": "GameData"
+        },
+        {
+          "loads": [
+            {
+              "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "size": 1869,
+              "tick": 2672
+            }
+          ],
+          "matched": true,
+          "saves": [
+            {
+              "disk_rel": "save_state/SystemData.sav",
+              "on_disk": true,
+              "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "size": 1869,
+              "tick": 2652
+            }
+          ],
+          "slot": "SystemData"
+        },
+        {
+          "loads": [
+            {
+              "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "size": 464,
+              "tick": 2673
+            }
+          ],
+          "matched": true,
+          "saves": [
+            {
+              "disk_rel": "save_state/GameUserSettings.ini",
+              "on_disk": true,
+              "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "size": 464,
+              "tick": 2653
+            }
+          ],
+          "slot": "settings"
+        }
+      ],
+      "records": [
+        {
+          "action": "load",
+          "result": "ok",
+          "slot": "system",
+          "tick": 0,
+          "type": "save"
+        },
+        {
+          "action": "save",
+          "result": "ok",
+          "slot": "system",
+          "tick": 2489,
+          "type": "save"
+        },
+        {
+          "action": "save",
+          "result": "ok",
+          "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "size": 4623,
+          "slot": "GameData",
+          "tick": 2651,
+          "type": "save"
+        },
+        {
+          "action": "save",
+          "result": "ok",
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "size": 1869,
+          "slot": "SystemData",
+          "tick": 2652,
+          "type": "save"
+        },
+        {
+          "action": "save",
+          "result": "ok",
+          "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+          "size": 464,
+          "slot": "settings",
+          "tick": 2653,
+          "type": "save"
+        },
+        {
+          "action": "load",
+          "result": "ok",
+          "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "size": 4623,
+          "slot": "GameData",
+          "tick": 2671,
+          "type": "save"
+        },
+        {
+          "action": "load",
+          "result": "ok",
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "size": 1869,
+          "slot": "SystemData",
+          "tick": 2672,
+          "type": "save"
+        },
+        {
+          "action": "load",
+          "result": "ok",
+          "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+          "size": 464,
+          "slot": "settings",
+          "tick": 2673,
+          "type": "save"
+        }
+      ]
+    },
+    "schema_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "score_records": [
+      {
+        "delta": 0,
+        "reason": "bust_bartender_victory_coin",
+        "target": "coins",
+        "tick": 2590,
+        "type": "score",
+        "value": 0
+      },
+      {
+        "delta": 50,
+        "reason": "rabbit_reward",
+        "target": "coins",
+        "tick": 2611,
+        "type": "score",
+        "value": 50
+      },
+      {
+        "delta": 0,
+        "reason": "growth_transition",
+        "target": "xp.total",
+        "tick": 2631,
+        "type": "score",
+        "value": 0
+      },
+      {
+        "delta": 0,
+        "reason": "growth_transition",
+        "target": "player.level",
+        "tick": 2631,
+        "type": "score",
+        "value": 1
+      }
+    ],
+    "screen_coverage": {
+      "bar_round": {
+        "header": true,
+        "state": true
+      },
+      "boot": {
+        "header": true,
+        "state": true
+      },
+      "load": {
+        "header": true,
+        "state": true
+      },
+      "menu": {
+        "header": true,
+        "state": true
+      },
+      "pause": {
+        "header": true,
+        "state": true
+      },
+      "result": {
+        "header": true,
+        "state": true
+      },
+      "save": {
+        "header": true,
+        "state": true
+      },
+      "search": {
+        "header": true,
+        "state": true
+      },
+      "settings": {
+        "header": true,
+        "state": true
+      },
+      "title": {
+        "header": true,
+        "state": true
+      }
+    },
+    "session_xp_events": 2,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "stage_replace_states": [
+      {
+        "from": "title",
+        "raw": "difficulty_select",
+        "screen": "menu",
+        "tick": 2550
+      },
+      {
+        "from": "menu",
+        "raw": "MapEntry",
+        "screen": "bar_round",
+        "tick": 2570
+      },
+      {
+        "from": "bar_round",
+        "raw": "search_mode",
+        "screen": "search",
+        "tick": 2610
+      },
+      {
+        "from": "search",
+        "raw": "game_over",
+        "screen": "result",
+        "tick": 2630
+      },
+      {
+        "from": "result",
+        "raw": "save_profile",
+        "screen": "save",
+        "tick": 2650
+      },
+      {
+        "from": "save",
+        "raw": "load_profile",
+        "screen": "load",
+        "tick": 2670
+      }
+    ],
+    "state_screens": [
+      "bar_round",
+      "boot",
+      "gameplay",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "save",
+      "search",
+      "settings",
+      "title",
+      "video"
+    ],
+    "summary": {
+      "counters": {
+        "audio_cue_bgm": 5,
+        "audio_cue_one_shot": 9,
+        "audio_cue_records": 14,
+        "audio_cue_scripts": 5,
+        "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+        "body_records": 731,
+        "boot_harness_records": 108,
+        "boot_harness_ticks": 2550,
+        "final_tick": 2674,
+        "menu_bound": 27,
+        "records": 733,
+        "result_bound": 37,
+        "result_status_rows": 4,
+        "save_profile_bytes": 4623,
+        "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "save_settings_bytes": 464,
+        "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "save_system_bytes": 1869,
+        "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "script_dispatches": 57,
+        "search_coins": 50,
+        "search_events": 8,
+        "search_log_hash": "6851bd110e522968",
+        "search_log_hash_low32": 240265576,
+        "search_rabbit_coin": 50,
+        "session_entries": 560,
+        "session_score_records": 1,
+        "session_states": 15,
+        "session_ticks": 32,
+        "session_trace_hash": "be9a6e1aeb039f74"
+      },
+      "final_screen": "load",
+      "result": "ok",
+      "tick": 2674
+    },
+    "top_event_names": [
+      [
+        "script",
+        57
+      ],
+      [
+        "script_completed",
+        57
+      ],
+      [
+        "transition",
+        57
+      ],
+      [
+        "send_event",
+        48
+      ],
+      [
+        "tag",
+        44
+      ],
+      [
+        "wait",
+        32
+      ],
+      [
+        "camera_mode",
+        21
+      ],
+      [
+        "script_note",
+        21
+      ],
+      [
+        "activate_ability",
+        12
+      ],
+      [
+        "drink",
+        12
+      ],
+      [
+        "tag_check",
+        12
+      ],
+      [
+        "menu_block",
+        9
+      ]
+    ],
+    "video": [
+      {
+        "action": "play",
+        "asset": "T_PRERENDER_OP_EN",
+        "in_inventory": true,
+        "tick": 56
+      },
+      {
+        "action": "end",
+        "asset": "T_PRERENDER_OP_EN",
+        "in_inventory": true,
+        "tick": 2489
+      }
+    ]
+  },
+  "verdict": "FAIL"
+}

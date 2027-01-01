@@ -1,0 +1,505 @@
+{
+ "schema": "dgps4.par06.agent11.pinned-evidence/1",
+ "generated_utc": "2027-01-01T03:12:54Z",
+ "owner": "agent-11",
+ "track": "par06",
+ "candidate_pin": {
+  "p95_tip": "a520f1f10b4615923f5560f90e2937974afea171",
+  "p95_tip_at_generation_origin": "a520f1f10b4615923f5560f90e2937974afea171",
+  "p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "p93_tip_at_generation_origin": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "p95_contains_p93_merge_commit": "ee2d4d54 (p95 owner merged p93 d8d0a25f)",
+  "p95_tip_tree": "602424e0ded9abf52b056c03bc78e9316b05ea3f",
+  "worktree_verified": "C:/dgps4-a11/work/par06/cand520 (git worktree at a520f1f1)",
+  "built_worktree_content_note": "C:/dgps4-a11/work/par06/cand (previous merge of 2c594d42+d8d0a25f) differs from a520f1f1 only in docs/ps4/release_signoff.md, docs/ps4/runtime_constraints.md and .git; all src/tests/tools/analysis/data files identical (sha256 walk 2845 files) -> build artifacts are source-identical to a520f1f1",
+  "source_identical_to_p95_2c594d42": ""
+ },
+ "environment": {
+  "os": "Windows",
+  "python": "3.12.10",
+  "cmake": "3.31.6",
+  "ninja": "1.13.2",
+  "compiler_build": "clang 20.1.8 (build used previous season; helper agent-1 rebuilt a520f1f1 fresh with clang 20.1.8 658/658 targets rc0)"
+ },
+ "build": {
+  "ctest": {
+   "passed": 198,
+   "failed": 0,
+   "total": 198,
+   "log_tail": "195/198 Test #196: dg_playthrough_tests .............................................   Passed    1.23 sec\n196/198 Test #173: dg_boot_slice_tests ..............................................   Passed    9.58 sec\n197/198 Test #198: dg_p20_edge_flows_tests ..........................................   Passed    1.56 sec\n198/198 Test #188: dg_runtime_app_tests .............................................   Passed   12.40 sec\n\n100% tests passed, 0 tests failed out of 198\n\nLabel Time Summary:\nplatform    =   0.45 sec*proc (7 tests)\nunit        =   0.45 sec*proc (7 tests)\n\nTotal Test time (real) =  39.17 sec"
+  },
+  "binaries": {
+   "dg_playthrough": {
+    "bytes": 6765056,
+    "sha256": "7c30159113c4da2fbbce03952b6f38f0381ccce813d4aae07e74de0b38d701ae"
+   },
+   "dg_replay": {
+    "bytes": 543232,
+    "sha256": "b8f195251f6ab646c92b07004fa3e7bebec326283989323774925a31c9782c54"
+   },
+   "dg_runtime": {
+    "bytes": 4963840,
+    "sha256": "26b705cba71a17ff29c2e35c684b5e87ff795a28934347d184fbeb568dccf53b"
+   },
+   "dg_boot_slice_cli": {
+    "bytes": 3111424,
+    "sha256": "1816709f9651889f333fd36eac45dd7476526d04eb7c7393ee3b0452d8b5ddca"
+   },
+   "dg_gameplay_session_trace": {
+    "bytes": 1167360,
+    "sha256": "ede49be3910a773d236fe1210c41ca237a74a80c00ba823a3d968a6dbf772de3"
+   }
+  }
+ },
+ "candidate_files_at_a520f1f1": {
+  "analysis/parity/p20_trace_golden.json": {
+   "bytes": 2595,
+   "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+  },
+  "analysis/parity/p20_full_playthrough.trace.jsonl": {
+   "bytes": 99102,
+   "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+  },
+  "docs/parity_playthrough.md": {
+   "bytes": 23308,
+   "sha256": "e4b21d3eea64bbeb0456b0b03099e5356b70cfbc3ad928d0ef948bccafa300ba"
+  },
+  "reports/tasks/p20.md": {
+   "bytes": 13663,
+   "sha256": "e2007c5e3cc69a9cbf56f256a1c9d960299dde3845273b2b62160143e0a15187"
+  },
+  "reports/tasks/p90.md": {
+   "bytes": 19473,
+   "sha256": "3217621410af2a5e11f6dd4f7ea505385cbad8854af3c314881c4a998a3141c1"
+  },
+  "reports/tasks/p95.md": {
+   "bytes": 9759,
+   "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595"
+  },
+  "analysis/release_gate/final_verdict.json": {
+   "bytes": 25856,
+   "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+  },
+  "analysis/release_gate/final/components.json": {
+   "bytes": 50792,
+   "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120"
+  },
+  "analysis/release_gate/final/truth_gate.json": {
+   "bytes": 12121,
+   "sha256": "91a4c1e9d40f11fedbae082f53ca840468834c549f868a800f6686abe613ad82"
+  },
+  "analysis/parity/p89_port_vs_original.json": {
+   "bytes": 32542,
+   "sha256": "0cbb0cdf12518bde22791439728853e2bb62b3e38630b33edb8c57cbda659b22"
+  },
+  "tools/parity/p20_agent47_scoring_flow_audit.py": {
+   "bytes": 21854,
+   "sha256": "edd2c63d3c55c216ae23af750e1e474a2dada0601de835a1c72fb68e0d842c6f"
+  },
+  "src/playthrough/playthrough.cpp": {
+   "bytes": 68571,
+   "sha256": "7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c"
+  },
+  "reports/evidence/p93/final_delivery.json": {
+   "bytes": 2331,
+   "sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a"
+  },
+  "analysis/gameplay/r15_full_round_trace.txt": {
+   "bytes": 33305,
+   "sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2"
+  },
+  "tests/gameplay/save_vectors/bcs_system_culture.sav": {
+   "bytes": 1869,
+   "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+  }
+ },
+ "rows": {
+  "P06-A": {
+   "verdict": "MISMATCH (stale committed p20 trace/golden/docs/tool pins) + original reference BLOCKED / ORIGINAL_PARITY_GAP",
+   "owner": "agent-11",
+   "helpers": [
+    "agent-12 (P06-A report reports/helpers/par06-agent-12.md)",
+    "agent-44 (P07-C independent confirmation)"
+   ],
+   "fresh_run_on_a520f1f1": {
+    "ok": 1,
+    "records": 733,
+    "body_records": 731,
+    "final_tick": 2674,
+    "final_screen": "load",
+    "trace": {
+     "bytes": 99258,
+     "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    },
+    "summary": {
+     "bytes": 2189,
+     "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+    },
+    "save_state": {
+     "GameData.sav": {
+      "bytes": 4623,
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+     },
+     "SystemData.sav": {
+      "bytes": 1869,
+      "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+     },
+     "GameUserSettings.ini": {
+      "bytes": 464,
+      "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+     }
+    }
+   },
+   "committed_golden_pins": {
+    "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "trace_bytes": 99102,
+    "records": 732,
+    "GameData": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7 (5752 B)"
+   },
+   "check_golden": {
+    "rc": 1,
+    "errors": [
+     "trace_sha256",
+     "trace_bytes",
+     "records",
+     "record_counts",
+     "cues",
+     "save_load"
+    ]
+   },
+   "validate_rc": 0,
+   "determinism_rc": 0,
+   "root_cause": "p87 merge 534cdf28 (FamAlcoholMax 14->6, +level_runtime event, session 560/be9a6e1aeb039f74) + p16 placement (SoulAssignments 12->3 => GameData 5752->4623); old tree 48388701 rebuild reproduces committed golden byte-for-byte (agent-12)",
+   "fix_ticket": "fix08 (OPEN on main b2ebf335) - regenerate trace/golden (proposed golden 2595 B sha256 75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574 from agent-12 & agent-1), fix playthrough.cpp:1449 hard-coded 559-entry header literal, refresh docs/p20/agent47/agent21 pins",
+   "fresh_owner_verification": {
+    "validate": "PASS trace sha256=47417b66... bytes=99258 records=733 rc=0",
+    "determinism": "PASS runs=2 identical=true rc=0",
+    "check_golden": "FAIL rc=1 errors: trace_sha256, trace_bytes, records, record_counts, cues, save_load (golden 732/99102/8b579471 vs fresh 733/99258/47417b66)",
+    "committed_golden_file": {
+     "bytes": 2595,
+     "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+    }
+   }
+  },
+  "P06-B": {
+   "verdict": "Host functional acceptance PASS; committed reference/docs MISMATCH; original state-sequence parity BLOCKED / ORIGINAL_PARITY_GAP",
+   "owner": "agent-11",
+   "helpers": [
+    "agent-1 (P06-B report reports/helpers/par06-agent-1.md @ 6074c6f7)"
+   ],
+   "agent1_pin": "a520f1f1 fresh clang 20.1.8 build 658/658 targets; ctest 198/198 (41.60s); unittest test_p20*.py 134 OK (skip 2); fresh trace x2 identical 733/99258/47417b66; agent31 check 9/9 + run 3/3; agent9 9/10 (linkage false-negative .a vs .lib); agent35 FAIL 17/18 only deliverables.reference_trace_and_golden; agent47 77/79 default, 78/79 with be9a hash; p14 gate PASS 6/6 synthetic + 3 originals loaded-only gate=false; state-sequence compare 0/6 equal, missing cutscene, input vocab 0 overlap; p89 fresh ORIGINAL_PARITY_GAP 0/6 exact/runtime/semantic",
+   "fresh_owner_verification": {
+    "agent31_check": {
+     "pass": true,
+     "checks": "9/9",
+     "record_count": 733,
+     "load_records_ok": 4
+    },
+    "agent31_run": {
+     "pass": true,
+     "runs": 2,
+     "determinism_identical": true,
+     "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+     "checks": "3/3"
+    },
+    "agent9_host_integration_clang_build": {
+     "pass": false,
+     "checks_passed": "9/10",
+     "only_failed": "linkage",
+     "linkage_detail": "no LINK_LIBRARIES libdg_*.a found for dg_playthrough.exe (clang-cl/CMake .lib naming false-negative; CMake deliverables confirm required recovered libs linked)"
+    },
+    "agent9_host_integration_mingw_build": {
+     "pass": true,
+     "checks_passed": "10/10",
+     "trace_sha256": "47417b66...",
+     "records": 733
+    },
+    "agent35_audit": {
+     "verdict": "FAIL",
+     "hard_checks": "19/20 ok",
+     "only_failed": "deliverables.reference_trace_and_golden",
+     "detail": "reference_trace_sha=8b579471 trace_sha=47417b66 golden_sha=8b579471",
+     "static_event_script_vm_linked": false,
+     "runs_deterministic": true
+    },
+    "agent47_default": {
+     "passed": "77/79",
+     "rc": 1,
+     "failures": [
+      "session.entries expected 559 got 560",
+      "session.trace_hash expected 9b591e95711a7b4e got be9a6e1aeb039f74"
+     ]
+    },
+    "agent47_with_be9a_hash": {
+     "passed": "78/79",
+     "rc": 1,
+     "failures": [
+      "session.entries expected 559 got 560"
+     ]
+    },
+    "agent47_corrected_560_hash_be9a": {
+     "passed": "79/79",
+     "rc": 0,
+     "note": "work/par06/evidence/p20_agent47_audit_560.py (entries=560) + --session-trace-hash be9a6e1aeb039f74 => PASS"
+    },
+    "run_parity_gate": {
+     "pass": true,
+     "entries_total": 9,
+     "gate_entries_passed": 6,
+     "gate_entries_failed": 0,
+     "loaded_by_source": {
+      "original": 3,
+      "synthetic": 6
+     },
+     "loaded_only": 3,
+     "host_smoke_ok": true,
+     "coverage_ok": true,
+     "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400"
+    },
+    "state_sequence_compare": {
+     "verdict": "MISMATCH",
+     "equal_screen_sequences": "0/6",
+     "p20_states": 74,
+     "original_state_counts": {
+      "p02.full_flow": 15,
+      "p49.boot_title": 6,
+      "p49.late_flow": 10
+     },
+     "original_screens_missing_from_p20": [
+      "cutscene"
+     ],
+     "p20_only_screens": [
+      "gameplay",
+      "save",
+      "video"
+     ],
+     "note": "original goldens tick_rate=1000ms source=original gate=false; p20 tick_rate=60; port replays 60 records boot x4/title/gameplay vs 3 original 178/32/106 records"
+    }
+   }
+  },
+  "P06-C": {
+   "verdict": "Port deterministic replay/gameplay PASS (byte-identical); original replay parity MISMATCH/BLOCKED (p89 ORIGINAL_PARITY_GAP 0/6; no original replay emitter/trace)",
+   "owner": "agent-11",
+   "helpers": [
+    "agent-50 (claimed P06-C, pending)"
+   ],
+   "p90_boot_flow": {
+    "record_rc": 0,
+    "replay_rc": 0,
+    "inspect_rc": 0,
+    "frames": 69,
+    "events": 109,
+    "ticks": 94,
+    "trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "dgreplay": {
+     "bytes": 4067,
+     "sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463"
+    },
+    "trace_out": {
+     "bytes": 42024,
+     "sha256": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
+    },
+    "replay_line": "replay ok hash_match=yes"
+   },
+   "r15_session_trace": {
+    "committed": {
+     "bytes": 33305,
+     "sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2"
+    },
+    "fresh_full_round": {
+     "bytes": 33305,
+     "sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2"
+    },
+    "equal": true,
+    "seed12345_fresh": {
+     "bytes": 33305,
+     "sha256": "f6f61231a14508c0b1504b080050b701679d7255d33ca2e57db0c05d611084f2"
+    },
+    "seed12345_test_pin": "59fceb22cffdb6e5 (FNV trace hash asserted in tests/gameplay/test_main_game_session_scenario.cpp)"
+   },
+   "verify_input_dossier": {
+    "rc": 0,
+    "summary": "checks: passed=1104 failed=0 skipped=3 total=1107"
+   },
+   "p89_fresh": {
+    "verdict": "ORIGINAL_PARITY_GAP",
+    "exact": "0/6",
+    "runtime": "0/6",
+    "semantic": "0/6",
+    "screenshots": "0 port vs 66 original",
+    "replays": {
+     "p89.port.p49_boot_title": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54 (60 rec)",
+     "p89.port.p02_full_flow": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659 (60 rec)"
+    },
+    "missing_screens": [
+     "bar_round",
+     "cutscene",
+     "load",
+     "menu",
+     "pause",
+     "result",
+     "search",
+     "settings"
+    ],
+    "evidence_json": {
+     "bytes": 32645,
+     "sha256": "66a8617ba8291f75ae7f5ccd699721ed809932fff92919a824644126f2dd6d52"
+    }
+   },
+   "state_sequence_compare": {
+    "file": "state_sequence_compare.json",
+    "port_replays_vs_originals": "0/6 state sequences equal; common prefix 0-1 states",
+    "p20_vs_original": "original screens absent from p20: cutscene; p20-only screens: gameplay, save, video; original goldens are reference-only gate=false, tick_rate 1000ms vs p20 60",
+    "r15": "fresh dg_gameplay_session_trace full_round LF-normalized sha256 67354120... byte-identical to committed analysis/gameplay/r15_full_round_trace.txt (33305 B); seed12345 fresh sha256 f6f61231...",
+    "input_dossier": "checks: passed=1104 failed=0 skipped=3 total=1107 rc=0 (3 skipped: original DefaultInput/UINav/Game INI absent from cache after ps4-fetch ensure; previously 1098/0/1 without cache)"
+   }
+  },
+  "P06-D": {
+   "verdict": "Determinism/fresh-clone/save-load roundtrip PASS; original progressed GameData/INI byte comparison BLOCKED (no original progressed capture); SystemData.sav byte-identical to original capture fixture",
+   "owner": "agent-11",
+   "helpers": [
+    "agent-39 (claimed P06-D, pending)"
+   ],
+   "fresh_runs_identical": true,
+   "freshclone": {
+    "dir": "C:/dgps4-a11/work/par06/freshclone",
+    "provenance": "clean clone of candidate merge 6dc32242 (= p95 2c594d42 + p93 d8d0a25f); content byte-identical to git tree ee2d4d54 (2844/2844 files); tree a520f1f1 = ee2d4d54 + 2 reconciled docs (docs/ps4/release_signoff.md, docs/ps4/runtime_constraints.md)",
+    "diff_vs_a520f1f1": [
+     "docs/ps4/release_signoff.md",
+     "docs/ps4/runtime_constraints.md"
+    ],
+    "fresh_build": "work/par06/freshbuild 274 targets OK (clang++ 20.1.8, CMake 3.31.6, Ninja 1.13.2 Release)",
+    "runs": {
+     "run1": {
+      "summary.json": [
+       2189,
+       "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+      ],
+      "trace.jsonl": [
+       99258,
+       "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+      ],
+      "save_state\\GameData.sav": [
+       4623,
+       "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      ],
+      "save_state\\GameUserSettings.ini": [
+       464,
+       "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      ],
+      "save_state\\SystemData.sav": [
+       1869,
+       "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      ]
+     },
+     "run2": {
+      "summary.json": [
+       2189,
+       "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+      ],
+      "trace.jsonl": [
+       99258,
+       "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+      ],
+      "save_state\\GameData.sav": [
+       4623,
+       "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      ],
+      "save_state\\GameUserSettings.ini": [
+       464,
+       "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      ],
+      "save_state\\SystemData.sav": [
+       1869,
+       "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      ]
+     }
+    },
+    "equal_to_worktree_runs": true
+   },
+   "save_load_trace_lines": "fresh 725/729 GameData 7d65aa32 4623; 726/730 SystemData d007c2b8 1869; 727/731 settings e57b3c0a 464; 728 state save->load; 732 save_load_verified profile_equal/system_equal/settings_equal=true",
+   "fixtures_check": "python tools/save/gen_bcs_fixtures.py --check: 14 fixtures (checked), 0 failure(s) rc=0",
+   "bcs_tests": "dg_save_bcs_tests.exe: 693 checks, 0 failures rc=0",
+   "original_comparison": {
+    "SystemData.sav": "1869 B d007c2b8... byte-identical to tests/gameplay/save_vectors/bcs_system_culture.sav, documented byte-identical to original probe captures p31_i_system_class.sav / systemsave_culture.sav (docs/gameplay/save_format_host.md:503, p73 report; original capture files themselves on agent-51 probe_out not available here for independent re-hash)",
+    "GameData.sav": "fresh 4623 7d65aa32 vs committed golden 5752 7a3a1ba2; delta fully explained as p16 SoulAssignments 12->3; no original progressed GameData.sav capture exists in repo/cache -> BLOCKED",
+    "GameUserSettings.ini": "fresh 464 B e57b3c0a; no original INI capture available; INI fixtures are synthetic -> BLOCKED"
+   },
+   "worktree_runs": {
+    "v_run1": {
+     "trace": [
+      99258,
+      "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+     ],
+     "summary": [
+      2189,
+      "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+     ],
+     "GameData": [
+      4623,
+      "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+     ],
+     "SystemData": [
+      1869,
+      "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+     ],
+     "GameUserSettings": [
+      464,
+      "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+     ]
+    },
+    "v_run2_trace": [
+     99258,
+     "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    ],
+    "binary_dg_playthrough": [
+     null,
+     "7c30159113c4da2fbbce03952b6f38f0381ccce813d4aae07e74de0b38d701ae"
+    ]
+   }
+  },
+  "P06-E": {
+   "verdict": "MISMATCH (stale committed claims/final_verdict vs candidate) + BLOCKED (no on-console PS4 playthrough; canonical ELF OPENH264=OFF movie decode; boot slice reaches title only); canonical PKG fixes interim boot failure (boot slice host evidence)",
+   "owner": "agent-11",
+   "helpers": [],
+   "artifacts": {
+    "canonical_pkg": {
+     "name": "DRUNKENGODDESS00.pkg (IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg)",
+     "bytes": 2784952320,
+     "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+     "md5": "2ff15c6578807a96f54cb398f18ca41a",
+     "rehashed_on": "agent-44 C:/dgps4-a44/work/dl_canon/DRUNKENGODDESS00.pkg",
+     "matches": "reports/evidence/p93/final_delivery.json @ a520f1f1"
+    },
+    "interim_pkg": {
+     "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+     "bytes": 2783248384,
+     "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+     "rehashed_on": "agent-44 C:/dgps4-a44/work/dl_interim/...",
+     "matches": "user crash report"
+    },
+    "canonical_eboot": {
+     "bytes": 6904240,
+     "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "interim_eboot": {
+     "bytes": 6372928,
+     "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+    }
+   },
+   "boot_slice_candidate_built_binary": {
+    "binary_sha256": "1816709f9651889f333fd36eac45dd7476526d04eb7c7393ee3b0452d8b5ddca",
+    "canonical_uroot": "ok=true reached_title=true final_phase=title entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title ticks=2482 trace_lines=35 trace_hash=f476557f2ade1144 assets_loaded=12/12 logo_played=true rc=0",
+    "interim_uroot": "ok=false reached_title=false final_phase=error entered_states=boot_checks,loading,error ticks=1 trace_lines=9 trace_hash=8aa089cfd8f274bd assets_loaded=0/12 error_code=AssetMissing error=AssetMissing: missing asset: Boot.umap rc=1"
+   },
+   "stale_claims": {
+    "analysis/release_gate/final_verdict.json": "sha256 8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304, generated 2026-12-30T15:41:38Z tree df88f5dd branch agent-2/p85, 14 components, 15 blockers, claims PKG v2 ELF 796913c1, 0 original goldens, p14 not merged; contradicts a520f1f1 PKG c1d9a22a/p93+p95 merged",
+    "analysis/release_gate/final/components.json": "generated 2027-01-01T01:17:33Z tree 4bf6eace dirty, 13 components, 19 blockers (host_build_tests FAIL, release_artifacts BLOCKED, parity_original BLOCKED, p29/p31/p34 FAIL, docs_claims BLOCKED; no_placeholder/signoff_truth PASS)",
+    "analysis/release_gate/final/truth_gate.json": "tree 4bf6eace dirty=true, verdict pending exit 3, 12 gates PENDING/0 verified PASS",
+    "reports/tasks/p95.md": "claims final_verdict refreshed and gate-results appended below, but at a520f1f1 final_verdict.json is still the p85 df88f5dd blob and the report has no gate-results section (headings: Summary/Findings/Changes/Verification/Handoff / Next steps)"
+   },
+   "limits": "no PS4 console hardware in fleet (12/12 hardware gates PENDING); canonical ELF a1b86d9f built DG_VIDEO_ENABLE_OPENH264=OFF (movie decode null hook); host boot slice of extracted uroot reaches title only, not full console playthrough"
+  }
+ },
+ "evidence_provenance_note": "All JSON/txt outputs under reports/evidence/par06/agent11 were produced on 2027-01-01 in this session against worktree cand520 @ a520f1f1 with binaries built from the content-identical tree (work/par06/build, clang 20.1.8); freshclone and agent-1 helper outputs are labelled separately. Helper agent-12/agent-1 evidence lives under agent12/agent1 directories from their branches."
+}

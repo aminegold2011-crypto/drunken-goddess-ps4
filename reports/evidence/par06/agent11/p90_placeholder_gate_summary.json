@@ -1,0 +1,87 @@
+{
+ "schema": "par06-agent11.p90-placeholder-gate-summary/1",
+ "source_full_json": "work/par06/v_ev/p90_placeholder_gate_fresh.json (not committed: 331242 bytes)",
+ "summary": {
+  "files_scanned": 661,
+  "rules": 15,
+  "allowlist_entries": 10,
+  "findings": 525,
+  "suppressed_benign": 136,
+  "by_rule": {
+   "CLAIM-UNVERIFIED": 19,
+   "GAME-CLEANROOM-MARKER": 16,
+   "GAME-DIAGNOSTIC-CONTINUE": 41,
+   "GAME-HYPOTHESIS": 64,
+   "GAME-RULEHOOK": 256,
+   "PH-GENERIC-PLACEHOLDER": 21,
+   "PH-HASHED-BLOCK": 2,
+   "PH-PLACEHOLDER-STATE": 81,
+   "STUB-BLACK-FRAME-SHELL": 1,
+   "STUB-DECODE-HOOK": 1,
+   "STUB-PS4-BUILD-GNM-OFF": 7,
+   "STUB-RENDER-BACKEND": 16
+  },
+  "by_category": {
+   "clean-room-reimplementation": 16,
+   "clean-room-rulehook": 256,
+   "decode-stub": 1,
+   "diagnostic-continue": 41,
+   "hashed-placeholder-block": 2,
+   "hypothesis": 64,
+   "placeholder": 21,
+   "placeholder-flow": 81,
+   "renderer-stub": 23,
+   "runtime-shell-stub": 1,
+   "unchecked-claim": 19
+  }
+ },
+ "gate": {
+  "passed": false,
+  "exit_code": 1,
+  "strict_stale": true,
+  "fail_on_any": false,
+  "baseline_path": "C:\\dgps4-a11\\work\\par06\\cand520\\analysis\\placeholder_scan.json",
+  "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+  "baseline_findings": 554,
+  "current_findings": 525,
+  "new_count": 32,
+  "stale_count": 61,
+  "config_match": true,
+  "current_config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+  "baseline_config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e"
+ },
+ "new_by_rule": {
+  "STUB-PS4-BUILD-GNM-OFF": 2,
+  "GAME-RULEHOOK": 17,
+  "GAME-HYPOTHESIS": 3,
+  "PH-GENERIC-PLACEHOLDER": 7,
+  "CLAIM-UNVERIFIED": 1,
+  "STUB-RENDER-BACKEND": 2
+ },
+ "stale_by_rule": {
+  "STUB-PS4-BUILD-GNM-OFF": 3,
+  "GAME-RULEHOOK": 25,
+  "GAME-CLEANROOM-MARKER": 7,
+  "GAME-HYPOTHESIS": 21,
+  "PH-GENERIC-PLACEHOLDER": 5
+ },
+ "new_by_path": {
+  "scripts/ps4/ci/build-ps4-runtime.sh": 2,
+  "src/gameplay/bar_rules.cpp": 1,
+  "src/gameplay/main_game_session.cpp": 2,
+  "src/gameplay/main_game_session.h": 3,
+  "src/gameplay/p87_agent43_fam_level_state.h": 2,
+  "src/gameplay/scoring.cpp": 6,
+  "src/gameplay/scoring.h": 1,
+  "src/gameplay/search_collection.cpp": 6,
+  "src/gameplay/search_collection.h": 1,
+  "src/playthrough/playthrough.cpp": 1,
+  "src/render/ps4/gnm_scene3d_ps4.h": 1,
+  "src/render/ps4/ps4_scene3d_main.cpp": 1,
+  "src/scoring_ui/scoring_ui.h": 1,
+  "src/ui/real/real_screen_renderer.cpp": 1,
+  "src/ui/runtime/ui_extracted.cpp": 1,
+  "src/ui/runtime/ui_model.h": 1,
+  "src/ui/runtime/ui_parse.h": 1
+ }
+}

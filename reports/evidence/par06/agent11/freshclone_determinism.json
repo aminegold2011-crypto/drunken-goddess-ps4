@@ -1,0 +1,74 @@
+{
+ "schema": "par06-agent11.freshclone-determinism/1",
+ "freshclone_dir": "C:/dgps4-a11/work/par06/freshclone",
+ "provenance": "clean clone of local candidate merge 6dc32242 (= origin/agent-2/p95 2c594d42 + origin/agent-51/p93 d8d0a25f); content verified byte-identical to git tree ee2d4d54 for 2844/2844 files (git blob SHA-1 per file). a520f1f1 tree equals ee2d4d54 except 2 reconciled docs.",
+ "files_freshclone": 2844,
+ "files_cand520": 2850,
+ "only_freshclone": [],
+ "only_cand520": [
+  ".git"
+ ],
+ "diff_files_vs_a520f1f1": [
+  "docs\\ps4\\release_signoff.md",
+  "docs\\ps4\\runtime_constraints.md"
+ ],
+ "pycache_only_counts": {
+  "only_fresh": 0,
+  "only_cand": 5
+ },
+ "fresh_build": {
+  "dir": "C:/dgps4-a11/work/par06/freshbuild",
+  "toolchain": "clang++ 20.1.8 / CMake 3.31.6 / Ninja 1.13.2 Release",
+  "targets_built": 274,
+  "result": "OK",
+  "log": "work/par06/freshclone_build.log"
+ },
+ "runs": {
+  "run1": {
+   "summary.json": [
+    2189,
+    "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+   ],
+   "trace.jsonl": [
+    99258,
+    "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+   ],
+   "save_state\\GameData.sav": [
+    4623,
+    "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+   ],
+   "save_state\\GameUserSettings.ini": [
+    464,
+    "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   ],
+   "save_state\\SystemData.sav": [
+    1869,
+    "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+   ]
+  },
+  "run2": {
+   "summary.json": [
+    2189,
+    "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+   ],
+   "trace.jsonl": [
+    99258,
+    "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+   ],
+   "save_state\\GameData.sav": [
+    4623,
+    "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+   ],
+   "save_state\\GameUserSettings.ini": [
+    464,
+    "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   ],
+   "save_state\\SystemData.sav": [
+    1869,
+    "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+   ]
+  }
+ },
+ "equal_to_worktree_runs": true,
+ "worktree_run_reference": "work/par06/v_run1 and v_run2 (trace sha 47417b66..., 99258 B, 733 records; identical save hashes)"
+}

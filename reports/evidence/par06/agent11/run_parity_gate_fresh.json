@@ -1,0 +1,364 @@
+{
+  "coverage": {
+    "bar_round": {
+      "all": [
+        "p02.full_flow",
+        "p49.late_flow",
+        "synthetic.bar_round",
+        "synthetic.result"
+      ],
+      "gate": [
+        "synthetic.bar_round",
+        "synthetic.result"
+      ]
+    },
+    "boot": {
+      "all": [
+        "p02.full_flow",
+        "p49.boot_title",
+        "synthetic.bar_round",
+        "synthetic.boot_title_menu",
+        "synthetic.save_load",
+        "synthetic.search",
+        "synthetic.settings"
+      ],
+      "gate": [
+        "synthetic.bar_round",
+        "synthetic.boot_title_menu",
+        "synthetic.save_load",
+        "synthetic.search",
+        "synthetic.settings"
+      ]
+    },
+    "load": {
+      "all": [
+        "p02.full_flow",
+        "synthetic.save_load"
+      ],
+      "gate": [
+        "synthetic.save_load"
+      ]
+    },
+    "menu": {
+      "all": [
+        "p02.full_flow",
+        "p49.boot_title",
+        "p49.late_flow",
+        "synthetic.bar_round",
+        "synthetic.boot_title_menu",
+        "synthetic.save_load",
+        "synthetic.search",
+        "synthetic.settings"
+      ],
+      "gate": [
+        "synthetic.bar_round",
+        "synthetic.boot_title_menu",
+        "synthetic.save_load",
+        "synthetic.search",
+        "synthetic.settings"
+      ]
+    },
+    "result": {
+      "all": [
+        "p02.full_flow",
+        "p49.late_flow",
+        "synthetic.result"
+      ],
+      "gate": [
+        "synthetic.result"
+      ]
+    },
+    "save": {
+      "all": [
+        "synthetic.save_load"
+      ],
+      "gate": [
+        "synthetic.save_load"
+      ]
+    },
+    "search": {
+      "all": [
+        "p02.full_flow",
+        "p49.late_flow",
+        "synthetic.search"
+      ],
+      "gate": [
+        "synthetic.search"
+      ]
+    },
+    "settings": {
+      "all": [
+        "p02.full_flow",
+        "p49.boot_title",
+        "p49.late_flow",
+        "synthetic.settings"
+      ],
+      "gate": [
+        "synthetic.settings"
+      ]
+    },
+    "title": {
+      "all": [
+        "p02.full_flow",
+        "p49.boot_title",
+        "p49.late_flow",
+        "synthetic.bar_round",
+        "synthetic.boot_title_menu",
+        "synthetic.save_load",
+        "synthetic.search",
+        "synthetic.settings"
+      ],
+      "gate": [
+        "synthetic.bar_round",
+        "synthetic.boot_title_menu",
+        "synthetic.save_load",
+        "synthetic.search",
+        "synthetic.settings"
+      ]
+    }
+  },
+  "coverage_gaps": [],
+  "coverage_ok": true,
+  "entries": [
+    {
+      "diff": null,
+      "error": null,
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p02.full_flow",
+      "pass": true,
+      "path": "originals/p02/p02.full_flow.jsonl",
+      "records": 178,
+      "scenario": "p02_full_flow",
+      "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "source": "original",
+      "status": "loaded"
+    },
+    {
+      "diff": null,
+      "error": null,
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p49.boot_title",
+      "pass": true,
+      "path": "originals/p49/p49.boot_title.jsonl",
+      "records": 32,
+      "scenario": "p49_boot_title",
+      "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+      "source": "original",
+      "status": "loaded"
+    },
+    {
+      "diff": null,
+      "error": null,
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p49.late_flow",
+      "pass": true,
+      "path": "originals/p49/p49.late_flow.jsonl",
+      "records": 106,
+      "scenario": "p49_late_flow",
+      "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+      "source": "original",
+      "status": "loaded"
+    },
+    {
+      "actual_sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+      "diff": {
+        "counts": {
+          "actual_records": 24,
+          "compared_record_pairs": 23,
+          "extra_records": 0,
+          "float_fields_compared": 1,
+          "golden_records": 24,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 0,
+          "missing_records": 0,
+          "numeric_fields_compared": 23
+        },
+        "first_mismatches": [],
+        "max_float_delta": 0.0,
+        "pass": true
+      },
+      "error": null,
+      "gate": true,
+      "id": "synthetic.bar_round",
+      "pass": true,
+      "path": "synthetic/synthetic.bar_round.jsonl",
+      "records": 24,
+      "scenario": "bar_round",
+      "sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+      "source": "synthetic",
+      "status": "replayed"
+    },
+    {
+      "actual_sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+      "diff": {
+        "counts": {
+          "actual_records": 19,
+          "compared_record_pairs": 18,
+          "extra_records": 0,
+          "float_fields_compared": 0,
+          "golden_records": 19,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 0,
+          "missing_records": 0,
+          "numeric_fields_compared": 9
+        },
+        "first_mismatches": [],
+        "max_float_delta": null,
+        "pass": true
+      },
+      "error": null,
+      "gate": true,
+      "id": "synthetic.boot_title_menu",
+      "pass": true,
+      "path": "synthetic/synthetic.boot_title_menu.jsonl",
+      "records": 19,
+      "scenario": "boot_title_menu",
+      "sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+      "source": "synthetic",
+      "status": "replayed"
+    },
+    {
+      "actual_sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+      "diff": {
+        "counts": {
+          "actual_records": 14,
+          "compared_record_pairs": 13,
+          "extra_records": 0,
+          "float_fields_compared": 1,
+          "golden_records": 14,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 0,
+          "missing_records": 0,
+          "numeric_fields_compared": 11
+        },
+        "first_mismatches": [],
+        "max_float_delta": 0.0,
+        "pass": true
+      },
+      "error": null,
+      "gate": true,
+      "id": "synthetic.result",
+      "pass": true,
+      "path": "synthetic/synthetic.result.jsonl",
+      "records": 14,
+      "scenario": "result",
+      "sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+      "source": "synthetic",
+      "status": "replayed"
+    },
+    {
+      "actual_sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+      "diff": {
+        "counts": {
+          "actual_records": 25,
+          "compared_record_pairs": 24,
+          "extra_records": 0,
+          "float_fields_compared": 0,
+          "golden_records": 25,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 0,
+          "missing_records": 0,
+          "numeric_fields_compared": 12
+        },
+        "first_mismatches": [],
+        "max_float_delta": null,
+        "pass": true
+      },
+      "error": null,
+      "gate": true,
+      "id": "synthetic.save_load",
+      "pass": true,
+      "path": "synthetic/synthetic.save_load.jsonl",
+      "records": 25,
+      "scenario": "save_load",
+      "sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+      "source": "synthetic",
+      "status": "replayed"
+    },
+    {
+      "actual_sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+      "diff": {
+        "counts": {
+          "actual_records": 25,
+          "compared_record_pairs": 24,
+          "extra_records": 0,
+          "float_fields_compared": 0,
+          "golden_records": 25,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 0,
+          "missing_records": 0,
+          "numeric_fields_compared": 16
+        },
+        "first_mismatches": [],
+        "max_float_delta": null,
+        "pass": true
+      },
+      "error": null,
+      "gate": true,
+      "id": "synthetic.search",
+      "pass": true,
+      "path": "synthetic/synthetic.search.jsonl",
+      "records": 25,
+      "scenario": "search",
+      "sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+      "source": "synthetic",
+      "status": "replayed"
+    },
+    {
+      "actual_sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+      "diff": {
+        "counts": {
+          "actual_records": 23,
+          "compared_record_pairs": 22,
+          "extra_records": 0,
+          "float_fields_compared": 5,
+          "golden_records": 23,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 0,
+          "missing_records": 0,
+          "numeric_fields_compared": 12
+        },
+        "first_mismatches": [],
+        "max_float_delta": 0.0,
+        "pass": true
+      },
+      "error": null,
+      "gate": true,
+      "id": "synthetic.settings",
+      "pass": true,
+      "path": "synthetic/synthetic.settings.jsonl",
+      "records": 23,
+      "scenario": "settings",
+      "sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+      "source": "synthetic",
+      "status": "replayed"
+    }
+  ],
+  "entries_total": 9,
+  "gate_entries_failed": 0,
+  "gate_entries_passed": 6,
+  "host_smoke": null,
+  "host_smoke_ok": true,
+  "loaded_by_source": {
+    "original": 3,
+    "synthetic": 6
+  },
+  "loaded_only": 3,
+  "manifest": "tools/parity/goldens/manifest.json",
+  "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+  "notes": [
+    "synthetic entries are clearly labelled harness unit vectors, not game evidence"
+  ],
+  "pass": true,
+  "require_original": false,
+  "schema": "dg-parity-gate-v1"
+}
