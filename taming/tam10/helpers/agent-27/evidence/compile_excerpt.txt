@@ -1,0 +1,51 @@
+TAM10 agent-27 CommandRegistry.cs + WomenRoomGate.cs compile evidence excerpt
+==============================================================================
+
+== Baseline (C:\taming\work: 388-file tree, clean OrderMenuBuilder from owner agent-9 present) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\work --log C:\taming\work_base_a27.log --json C:\taming\work_base_a27.json
+rc=1 sources=388 refs=167 errors=13872 files_with_errors=134 files_zero_error=254 files_zero_error_zero_markers=231 total_markers=27345
+Reception\Controllers\CommandRegistry.cs: errors=46 markers=186 log_lines=48
+  C:\dgps4-a27\work\taming\work\Reception\Controllers\CommandRegistry.cs(97,26): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')
+  C:\dgps4-a27\work\taming\work\Reception\Controllers\CommandRegistry.cs(97,17): error CS0030: Cannot convert type 'object*' to 'object'
+  C:\dgps4-a27\work\taming\work\Reception\Controllers\CommandRegistry.cs(98,147): error CS1503: Argument 2: cannot convert from 'int' to 'System.IntPtr'
+  C:\dgps4-a27\work\taming\work\Reception\Controllers\CommandRegistry.cs(116,147): error CS1503: Argument 2: cannot convert from 'int' to 'System.IntPtr'
+  C:\dgps4-a27\work\taming\work\Reception\Controllers\CommandRegistry.cs(129,147): error CS1503: Argument 2: cannot convert from 'int' to 'System.IntPtr'
+  ... (43 more baseline diagnostic lines for this file)
+LockerMiniGame\WomenRoomGate.cs: errors=42 markers=77 log_lines=45
+  C:\dgps4-a27\work\taming\work\LockerMiniGame\WomenRoomGate.cs(1136,26): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  C:\dgps4-a27\work\taming\work\LockerMiniGame\WomenRoomGate.cs(1139,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  C:\dgps4-a27\work\taming\work\LockerMiniGame\WomenRoomGate.cs(1142,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  C:\dgps4-a27\work\taming\work\LockerMiniGame\WomenRoomGate.cs(1146,22): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  C:\dgps4-a27\work\taming\work\LockerMiniGame\WomenRoomGate.cs(1150,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+  ... (40 more baseline diagnostic lines for this file)
+
+Baseline notes:
+- Reception\Controllers\CommandRegistry.cs: baseline log lines=48 (error=46, warning=2)
+- LockerMiniGame\WomenRoomGate.cs: baseline log lines=45 (error=42, warning=3)
+- Every other file in C:\taming\work has the same error/marker counts as the owner's 04:31 baseline
+  (C:\taming\c_work.json: 13875 errors / 135 files / 253 zero-error / 230 zero-error-zero-marker / 27374 markers)
+  EXCEPT Reception/Controllers/OrderMenuBuilder.cs, which the owner replaced with a clean 0/0 version in
+  C:\taming\work before this baseline run (was 3 errors / 29 markers -> 0 / 0, accounting for the 3-error delta).
+
+== After reconstruction (C:\taming\sub_a27: copy of C:\taming\work with ONLY the two assigned files replaced) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\sub_a27 --log C:\taming\sub_a27_wrg.log --json C:\taming\sub_a27_wrg.json
+rc=1 sources=388 refs=167 errors=13784 files_with_errors=132 files_zero_error=256 files_zero_error_zero_markers=233 total_markers=27082
+Reception\Controllers\CommandRegistry.cs: errors=0 markers=0 log_lines=0
+LockerMiniGame\WomenRoomGate.cs: errors=0 markers=0 log_lines=0
+
+== Differential vs baseline (full JSONs committed as evidence/before.json and evidence/after.json) ==
+Files whose per_file_errors changed: [('LockerMiniGame/WomenRoomGate.cs', 42, 0), ('Reception/Controllers/CommandRegistry.cs', 46, 0)]
+Files whose per_file_markers changed: [('LockerMiniGame/WomenRoomGate.cs', 77, 0), ('Reception/Controllers/CommandRegistry.cs', 186, 0)]
+Number of distinct files changed: 2; other 386 files identical in both error and marker counts.
+Errors delta: -88 (= 13784 - 13872); markers delta: -263
+rc=1 is expected: 132 untouched files still carry baseline compiler errors; both delivered files have 0 errors and 0 markers.
+
+== Marker scan of the delivered files (committed copies under repo/taming/tam10/helpers/agent-27) ==
+Reception\Controllers\CommandRegistry.cs: bytes=10365 lines=219 sha256=804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361
+  marker counts: {'//IL_': 0, 'NoteDecompilerIssue': 0, 'Method not found @': 0, 'Cpp2IL': 0, 'NotImplementedException': 0} total_forbidden=0
+LockerMiniGame\WomenRoomGate.cs: bytes=16878 lines=634 sha256=e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679
+  marker counts: {'//IL_': 0, 'NoteDecompilerIssue': 0, 'Method not found @': 0, 'Cpp2IL': 0, 'NotImplementedException': 0} total_forbidden=0
+
+== Evidence file hashes ==
+evidence/before.json: bytes=19808 sha256=e8585ffa7f0edc769b03b74799a45209ae2b61540e3f95ef39627a79ff20ac63
+evidence/after.json: bytes=19712 sha256=ebc0edf6f4d718f81c59b28a4d26500161f3546bb265f726d08191a901e9e7b4

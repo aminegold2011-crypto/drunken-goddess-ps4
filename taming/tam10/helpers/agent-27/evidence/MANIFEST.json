@@ -1,0 +1,178 @@
+{
+  "task": "tam10",
+  "helper": "agent-27",
+  "owner": "agent-9",
+  "role": "helper",
+  "branch": "agent-27/help-tam10",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "target_files": [
+    "Reception/Controllers/CommandRegistry.cs",
+    "LockerMiniGame/WomenRoomGate.cs"
+  ],
+  "delivered_files": {
+    "Reception/Controllers/CommandRegistry.cs": {
+      "path": "taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+      "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+      "bytes": 10365,
+      "lines": 219
+    },
+    "LockerMiniGame/WomenRoomGate.cs": {
+      "path": "taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+      "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+      "bytes": 16878,
+      "lines": 634
+    }
+  },
+  "baseline": {
+    "tree": "C:\\taming\\work (388 sources: combined pass5 tree with clean peer overrides; owner agent-9's clean OrderMenuBuilder.cs already present)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work --log C:\\taming\\work_base_a27.log --json C:\\taming\\work_base_a27.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13872,
+    "files_with_errors": 134,
+    "files_zero_error": 254,
+    "files_zero_error_zero_markers": 231,
+    "total_markers": 27345,
+    "targets": {
+      "Reception/Controllers/CommandRegistry.cs": {
+        "errors": 46,
+        "markers": 186
+      },
+      "LockerMiniGame/WomenRoomGate.cs": {
+        "errors": 42,
+        "markers": 77
+      }
+    },
+    "note": "C:\\taming\\c_work.json (owner 04:31Z baseline) had 13875 errors / 135 files / 253 zero-error / 230 zero-error-zero-marker / 27374 markers with OrderMenuBuilder.cs at 3 errors / 29 markers; by 05:08Z C:\\taming\\work contained the clean OrderMenuBuilder.cs (0/0), accounting for the 3-error / 29-marker baseline delta."
+  },
+  "after": {
+    "tree": "C:\\taming\\sub_a27 (copy of C:\\taming\\work with ONLY the two assigned files replaced)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\sub_a27 --log C:\\taming\\sub_a27_wrg.log --json C:\\taming\\sub_a27_wrg.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13784,
+    "files_with_errors": 132,
+    "files_zero_error": 256,
+    "files_zero_error_zero_markers": 233,
+    "total_markers": 27082,
+    "targets": {
+      "Reception/Controllers/CommandRegistry.cs": {
+        "errors": 0,
+        "markers": 0
+      },
+      "LockerMiniGame/WomenRoomGate.cs": {
+        "errors": 0,
+        "markers": 0
+      }
+    }
+  },
+  "delta": {
+    "errors": -88,
+    "markers": -263,
+    "files_with_errors": -2,
+    "files_zero_error": 2,
+    "files_zero_error_zero_markers": 2
+  },
+  "regressions": {
+    "changed_error_count_files": [
+      "LockerMiniGame/WomenRoomGate.cs",
+      "Reception/Controllers/CommandRegistry.cs"
+    ],
+    "changed_marker_count_files": [
+      "LockerMiniGame/WomenRoomGate.cs",
+      "Reception/Controllers/CommandRegistry.cs"
+    ],
+    "other_files_with_changed_error_counts": 0,
+    "other_files_with_changed_marker_counts": 0,
+    "other_386_files_identical": true
+  },
+  "untouched_target_counts_after": {
+    "Reception/Controllers/OrderMenuBuilder.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "Reception/UI/CommandBox.cs": {
+      "errors": 70,
+      "markers": 144
+    },
+    "Reception/Controllers/DanaController.cs": {
+      "errors": 45,
+      "markers": 57
+    },
+    "MTimingBar.cs": {
+      "errors": 278,
+      "markers": 357
+    },
+    "ActionOrderManager.cs": {
+      "errors": 264,
+      "markers": 400
+    }
+  },
+  "marker_scan_delivered_files": {
+    "Reception/Controllers/CommandRegistry.cs": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "Cpp2IL": 0,
+      "NotImplementedException": 0,
+      "total": 0
+    },
+    "LockerMiniGame/WomenRoomGate.cs": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "Cpp2IL": 0,
+      "NotImplementedException": 0,
+      "total": 0
+    }
+  },
+  "compiler": {
+    "tool": "C:\\taming\\tools\\compile_real.py",
+    "compiler_package": "Roslyn via dotnet/csc with C:\\taming\\unityrefs\\refs2 (166 DLLs + 1 extra ref = 167 refs) and C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "rc_explanation": "compile_real.py returns rc=1 because 132 untouched files still carry 13784 baseline compiler errors; the two delivered files have 0 errors and 0 markers and 0 log lines"
+  },
+  "evidence_files": {
+    "evidence/before.json": {
+      "bytes": 19808,
+      "sha256": "e8585ffa7f0edc769b03b74799a45209ae2b61540e3f95ef39627a79ff20ac63",
+      "note": "raw compile JSON from C:\\taming\\work_base_a27.json"
+    },
+    "evidence/after.json": {
+      "bytes": 19712,
+      "sha256": "ebc0edf6f4d718f81c59b28a4d26500161f3546bb265f726d08191a901e9e7b4",
+      "note": "raw compile JSON from C:\\taming\\sub_a27_wrg.json"
+    },
+    "evidence/compile_excerpt.txt": {
+      "bytes": 5185,
+      "sha256": "d4442626c71d3ee4577d78ada0142a1a410cfc3e3b3fb15f47602903b2d5fee9",
+      "note": "human-readable before/after summary, baseline/after log samples, differential, marker scan"
+    },
+    "evidence/NOTES.md": {
+      "bytes": 33673,
+      "sha256": "d13248c647c6c9cdec7d3fce6d518bc211d838c6d6fa97651762f6b4da01cd2e",
+      "note": "method/IL mapping for both files, HYPOTHESIS/lost-IL items with evidence, cross-file caveats"
+    }
+  },
+  "inferred_items": {
+    "CommandRegistry.cs": [
+      "DefaultCostSeconds = 5 for non-touch commands (ctor cost operand lost; 0 for the three tempo toggles)",
+      "reaction = default(ReactionThreshold) (ctor operand lost)",
+      "isLewd = true (ctor operand lost; matches CommandDefinition ctor default in tree)",
+      "commands[\"touch.sex\"].isContinuous = true (stfld lost; get_Item + ldc.i4 1; pop present)"
+    ],
+    "WomenRoomGate.cs": [
+      "<>8__1.<>4__this = <>4__this in BargeIn MoveNext state 0 (store lost at IL_0903-0956)",
+      "p.womenRoomBargedDay = p.daysSinceArinArrived in BargeIn MoveNext state 0 (store lost at IL_09b0)",
+      "foreach (GameObject item in hidden) item.SetActive(true) in BargeIn state 3 (GetEnumerator lost at IL_0137 / 0x18101C140)",
+      "dialogueManager.OnDialogueEnd = <>8__1.<Blocked>b__0 in Blocked MoveNext state 1 (store lost at IL_0590)",
+      "playerKey.Substring(\"WL12_\".Length) in SpotKey (length arg lost at IL_0115-0127)",
+      "unmanaged field offsets +28/+30/+48 of WomenRoomGate in Blocked MoveNext = playerManager/dialogueManager/doorSpotKey"
+    ]
+  },
+  "blockers": {
+    "external": [
+      "Original Windows GameAssembly.dll is not available on this RDP; lost native targets 0x18044ED40 (CommandRegistry ctor args), 0x18101C140 (List<GameObject>.GetEnumerator), 0x18032C750 (NotSupportedException ctor message) cannot be inspected further.",
+      "Reception/Data/CommandDefinition.cs (not owned by agent-27) is still dirty (0 errors, 2 markers) and ignores its costSeconds/reaction/isLewd parameters, so CommandRegistry values will not take effect until its owner reconstructs it."
+    ]
+  }
+}
