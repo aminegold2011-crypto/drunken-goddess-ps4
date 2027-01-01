@@ -1,0 +1,231 @@
+{
+  "round": 2,
+  "agent": "agent-20",
+  "task": "tam10",
+  "owner": "agent-9",
+  "purpose": "Independent combined integration compile of all delivered tam10 helper overrides (agent-34, agent-27, agent-20) on local baseline work tree",
+  "overrides": {
+    "MTimingBar.cs": {
+      "source": "origin/agent-34/help-tam10:taming/tam10/helpers/agent-34/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+      "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "bytes": 11032,
+      "baseline": {
+        "errors": 278,
+        "markers": 357
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    "Reception/Controllers/CommandRegistry.cs": {
+      "source": "origin/agent-27/help-tam10:taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+      "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+      "bytes": 10365,
+      "baseline": {
+        "errors": 46,
+        "markers": 186
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    "LockerMiniGame/WomenRoomGate.cs": {
+      "source": "origin/agent-27/help-tam10:taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+      "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+      "bytes": 16878,
+      "baseline": {
+        "errors": 42,
+        "markers": 77
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    "Reception/Controllers/DanaController.cs": {
+      "source": "agent-20/help-tam10 delivered file (taming/tam10/helpers/agent-20/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs)",
+      "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+      "bytes": 25651,
+      "baseline": {
+        "errors": 45,
+        "markers": 57
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    }
+  },
+  "baseline": {
+    "tree": "C:\\taming\\work",
+    "json": "evidence/before.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13872,
+    "files_with_errors": 134,
+    "files_zero_error": 254,
+    "files_zero_error_zero_markers": 231,
+    "total_markers": 27345
+  },
+  "integrated": {
+    "tree": "C:\\taming\\integ (copy of work with ONLY the 4 delivered tam10 helper override files replaced)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\integ --log C:\\taming\\integ_a20.log --json C:\\taming\\integ_a20.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13461,
+    "files_with_errors": 130,
+    "files_zero_error": 258,
+    "files_zero_error_zero_markers": 235,
+    "total_markers": 26668
+  },
+  "delta": {
+    "errors": -411,
+    "markers": -677,
+    "files_with_errors": -4,
+    "files_zero_error": 4,
+    "files_zero_error_zero_markers": 4
+  },
+  "differential": {
+    "changed_error_count_files": [
+      [
+        "LockerMiniGame/WomenRoomGate.cs",
+        42,
+        0
+      ],
+      [
+        "MTimingBar.cs",
+        278,
+        0
+      ],
+      [
+        "Reception/Controllers/CommandRegistry.cs",
+        46,
+        0
+      ],
+      [
+        "Reception/Controllers/DanaController.cs",
+        45,
+        0
+      ]
+    ],
+    "changed_marker_count_files": [
+      [
+        "LockerMiniGame/WomenRoomGate.cs",
+        77,
+        0
+      ],
+      [
+        "MTimingBar.cs",
+        357,
+        0
+      ],
+      [
+        "Reception/Controllers/CommandRegistry.cs",
+        186,
+        0
+      ],
+      [
+        "Reception/Controllers/DanaController.cs",
+        57,
+        0
+      ]
+    ],
+    "other_files_with_changed_error_counts": [],
+    "other_files_with_changed_marker_counts": [],
+    "changed_source_files_between_work_and_integ": [
+      "LockerMiniGame/WomenRoomGate.cs",
+      "MTimingBar.cs",
+      "Reception/Controllers/CommandRegistry.cs",
+      "Reception/Controllers/DanaController.cs"
+    ]
+  },
+  "tam10_target_status_in_integ": {
+    "Reception/Controllers/ArinIdleTalk.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "ConfirmWindowManager.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "Reception/Controllers/OrderMenuBuilder.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "Reception/Utils/DanaVoiceManager.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "MTimingBar.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "ActionOrderManager.cs": {
+      "errors": 264,
+      "markers": 400
+    },
+    "Reception/Controllers/CommandRegistry.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "CharacterInteractionMenu.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "Reception/Controllers/DanaController.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "Reception/UI/CommandBox.cs": {
+      "errors": 70,
+      "markers": 144
+    },
+    "LockerMiniGame/WomenRoomGate.cs": {
+      "errors": 0,
+      "markers": 0
+    }
+  },
+  "findings_for_owner": {
+    "remaining_tam10_files": [
+      "ActionOrderManager.cs",
+      "Reception/UI/CommandBox.cs"
+    ],
+    "ChoiceUI.isActive_public": [
+      [
+        33,
+        "public bool isActive;"
+      ],
+      [
+        37,
+        "public bool IsActive => isActive;"
+      ]
+    ],
+    "ChoiceUI.cs": {
+      "errors": 0,
+      "markers": 0
+    },
+    "Reception/Data/CommandDefinition.cs": {
+      "errors": 0,
+      "markers": 2
+    }
+  },
+  "evidence_files": {
+    "round2/after-integ.json": {
+      "bytes": 20683,
+      "sha256": "eb78d602f4e5f3f0991ff807e05a04b14d855eef45405b6c0940e1ad515e7289",
+      "note": "raw compile JSON from C:\\taming\\integ_a20.json"
+    },
+    "round2/NOTES.md": {
+      "bytes": 5017,
+      "sha256": "eadc56c4aca52ba5c192578c9e08ab5eac83a63edaec1f73dc502d48cdca2e6b",
+      "note": "round 2 integration method, findings, remaining targets"
+    },
+    "reports/helpers/tam10-agent-20-round2.md": {
+      "bytes": 6853,
+      "sha256": "6a379467db008b1b0dd6ced9fa32d3be97000033a20bd66640908692e89a5a36",
+      "note": "round 2 helper report"
+    }
+  }
+}
