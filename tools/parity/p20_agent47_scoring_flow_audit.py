@@ -8,12 +8,13 @@ against the recovered p86 evidence:
   recovered Normal preview values (alcohol_max 15, lp 0, initial_hand 0,
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
-  p86 recovered pins (559 entries, 32 ticks, trace hash 9b591e95711a7b4e,
-  seed 12345 => 547 entries / 2107e5fbaadcf063). On the merged agent-44/p20
-  branch (which also carries the p15/p71 session updates + recovered U01
-  classification) the r15 golden is 559 entries / 32 ticks with trace hash
-  f142f4eacaa64e57 (seed 12345 => 559 / 9e84f08d4bc2958c); pass
-  ``--session-trace-hash f142f4eacaa64e57`` for that merged baseline.
+  the current recovered p95 candidate pins (560 entries, 32 ticks, trace hash
+  be9a6e1aeb039f74): p87 adds the Start-state ``level_runtime`` line and uses
+  the recovered L1R1 FamAlcoholMax=6. Historical baselines: p86 branch 559
+  entries / 9b591e95711a7b4e (seed 12345 => 547 / 2107e5fbaadcf063); merged
+  agent-44/p20 559 entries / f142f4eacaa64e57 (seed 12345 => 559 /
+  9e84f08d4bc2958c). Pass ``--session-trace-hash`` only when auditing a trace
+  from one of those older baselines.
 * BustBartender victory coin reward: p86 removed the synthetic
   ``victory_coin_reward = 100`` host hook; the recovered p07 U08 default yields
   ``base=0 coins=0 resolved=true unresolved=`` and ``add_coin amount=0
@@ -47,18 +48,17 @@ from pathlib import Path
 
 AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 
-# Recovered p86 expectations. Sources:
+# Recovered p86 expectations + current candidate r15 pins. Sources:
 #  * tools + analysis/gameplay/r15_full_round_trace.txt (origin/agent-5/p86
 #    @3249452b, sha256 6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
-#  * tests/gameplay/test_main_game_session_scenario.cpp (559 entries, 32 ticks,
-#    trace_hash 9b591e95711a7b4e; seed 12345 -> 547 / 2107e5fbaadcf063)
-P86_SESSION_TRACE_HASH = "9b591e95711a7b4e"
-P86_SESSION_ENTRIES = 559
-P86_SESSION_TICKS = 32
-P86_SEED12345_HASH = "2107e5fbaadcf063"
-P86_SEED12345_ENTRIES = 547
+#  * tests/gameplay/test_main_game_session_scenario.cpp (560 entries, 32 ticks,
+#    trace_hash be9a6e1aeb039f74 on p95 after p87; historical p86 pins were
+#    559 entries / 9b591e95711a7b4e, merged p20 559 / f142f4eacaa64e57)
+SESSION_TRACE_HASH = "be9a6e1aeb039f74"
+SESSION_ENTRIES = 560
+SESSION_TICKS = 32
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -202,7 +202,7 @@ class Checks:
 
 
 def audit_records(records: list[dict],
-                  session_trace_hash: str = P86_SESSION_TRACE_HASH) -> dict:
+                  session_trace_hash: str = SESSION_TRACE_HASH) -> dict:
     checks = Checks()
     if len(records) < 3:
         checks.check("trace.structure", False,
@@ -260,8 +260,8 @@ def audit_records(records: list[dict],
 
     # ---- Session golden / round category -------------------------------
     checks.eq("session.entries", counters.get("session_entries"),
-              P86_SESSION_ENTRIES)
-    checks.eq("session.ticks", counters.get("session_ticks"), P86_SESSION_TICKS)
+              SESSION_ENTRIES)
+    checks.eq("session.ticks", counters.get("session_ticks"), SESSION_TICKS)
     checks.eq("session.trace_hash", counters.get("session_trace_hash"),
               session_trace_hash)
 
@@ -459,7 +459,7 @@ def _result(checks: Checks, counters: dict | None = None,
 
 
 def audit_file(path: str | Path,
-               session_trace_hash: str = P86_SESSION_TRACE_HASH) -> dict:
+               session_trace_hash: str = SESSION_TRACE_HASH) -> dict:
     records, raw = load_trace(path)
     result = audit_records(records, session_trace_hash=session_trace_hash)
     result["trace"] = {
@@ -477,10 +477,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json-out", help="write full audit JSON to this path")
     parser.add_argument("--quiet", action="store_true", help="only print failures")
     parser.add_argument(
-        "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
-        help="expected r15 session trace hash (default: p86 branch constant; "
-             "pass the merged agent-44/p20 golden f142f4eacaa64e57 when the "
-             "p20 branch carries the p15/p71 session updates)")
+        "--session-trace-hash", default=SESSION_TRACE_HASH,
+        help="expected r15 session trace hash (default: current candidate "
+             "constant be9a6e1aeb039f74; pass the historical p86 "
+             "9b591e95711a7b4e or merged agent-44/p20 f142f4eacaa64e57 when "
+             "auditing a trace from those older baselines)")
     args = parser.parse_args(argv)
     try:
         result = audit_file(args.trace, session_trace_hash=args.session_trace_hash)
@@ -489,7 +490,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.json_out:
         Path(args.json_out).write_text(
-            json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            json.dumps(result, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8", newline="\n")
     if not args.quiet:
         print(f"{AUDIT_VERSION}: trace={result['trace']['path']} "
               f"bytes={result['trace']['bytes']} sha256={result['trace']['sha256']} "

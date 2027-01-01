@@ -107,8 +107,8 @@ def make_valid_trace():
     summary = {
         "type": "summary", "result": "ok", "tick": 2673, "final_screen": "load",
         "counters": {
-            "session_entries": 559, "session_ticks": 32,
-            "session_trace_hash": "9b591e95711a7b4e",
+            "session_entries": 560, "session_ticks": 32,
+            "session_trace_hash": "be9a6e1aeb039f74",
             "result_status_rows": 4, "result_bound": 41,
         },
     }
@@ -156,10 +156,16 @@ class AuditTests(unittest.TestCase):
             self.assertIn(check, failures)
 
     def test_pre_p86_session_hash_rejected(self):
+        for stale_hash in ("18ab32864d7c9869", "9b591e95711a7b4e",
+                           "f142f4eacaa64e57"):
+            records = make_valid_trace()
+            records[-1]["counters"]["session_trace_hash"] = stale_hash
+            failures = ids_of(audit.audit_records(records))
+            self.assertIn("session.trace_hash", failures, stale_hash)
         records = make_valid_trace()
-        records[-1]["counters"]["session_trace_hash"] = "18ab32864d7c9869"
+        records[-1]["counters"]["session_entries"] = 559
         failures = ids_of(audit.audit_records(records))
-        self.assertIn("session.trace_hash", failures)
+        self.assertIn("session.entries", failures)
 
     def test_choice_key_mismatch_rejected(self):
         records = make_valid_trace()
