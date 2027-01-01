@@ -1,0 +1,197 @@
+{
+ "schema": "tam20-owner-manifest/1",
+ "task": "tam20",
+ "owner_agent": 59,
+ "branch": "agent-59/tam20",
+ "base_main": "613896ee",
+ "generated_at": "2027-01-01T15:54:50.196013+00:00",
+ "toolchain": {
+  "dotnet": "11.0.101",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "compile_driver": "C:\\taming\\tools\\compile_real.py",
+  "ilspycmd": "11.3.0.10298",
+  "python": "3.12.10",
+  "recovered_dll": {
+   "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+   "bytes": 3726848,
+   "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+  }
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_marker": 275,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "per_code": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67,
+   "CS1950": 43,
+   "CS1678": 26,
+   "CS0165": 26,
+   "CS0234": 26,
+   "CS1661": 23,
+   "CS0177": 17,
+   "CS0079": 16,
+   "CS0269": 13,
+   "CS0272": 12,
+   "CS0103": 12,
+   "CS0123": 12,
+   "CS0716": 9,
+   "CS0191": 9,
+   "CS0161": 2,
+   "CS8172": 2,
+   "CS0020": 2,
+   "CS0149": 2,
+   "CS0246": 2,
+   "CS0128": 2,
+   "CS1686": 1
+  }
+ },
+ "final": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12689,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_marker": 276,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23226,
+  "per_code": {
+   "CS0030": 6706,
+   "CS1061": 1452,
+   "CS0019": 1229,
+   "CS0266": 756,
+   "CS0122": 676,
+   "CS0037": 663,
+   "CS0029": 291,
+   "CS0023": 208,
+   "CS0104": 165,
+   "CS0117": 146,
+   "CS1503": 77,
+   "CS1510": 67,
+   "CS1950": 43,
+   "CS1678": 26,
+   "CS0165": 26,
+   "CS0234": 24,
+   "CS1661": 23,
+   "CS0177": 17,
+   "CS0079": 16,
+   "CS0269": 13,
+   "CS0272": 12,
+   "CS0103": 12,
+   "CS0123": 10,
+   "CS0716": 9,
+   "CS0191": 9,
+   "CS0161": 2,
+   "CS8172": 2,
+   "CS0020": 2,
+   "CS0149": 2,
+   "CS0246": 2,
+   "CS0128": 2,
+   "CS1686": 1
+  }
+ },
+ "delta": {
+  "errors": 160,
+  "markers": 270,
+  "files_with_errors": 1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1
+ },
+ "conservation": {
+  "errors_delta_equals_target_before": true,
+  "markers_delta_equals_target_before": true,
+  "only_overrides_changed": true,
+  "zero_regressions": true,
+  "target_before_errors": 160,
+  "target_before_markers": 270,
+  "target_after_errors": 0,
+  "target_after_markers": 0
+ },
+ "overrides": {
+  "WRMY/Legal/CreditsMenu.cs": {
+   "status": "clean",
+   "override": {
+    "path": "WRMY/Legal/CreditsMenu.cs",
+    "bytes": 21898,
+    "lines": 791,
+    "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c"
+   },
+   "baseline": {
+    "path": "WRMY/Legal/CreditsMenu.cs",
+    "bytes": 66154,
+    "sha256": "c1e121a4a0827dbf56e5c345cb7bac0b9bc1b13577f302b272f55a39c34f29f1"
+   },
+   "before_errors": 160,
+   "before_markers": 270,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 18
+  }
+ },
+ "verification_ok": true,
+ "files": [
+  {
+   "path": "taming/tam20/evidence/baseline_compile.json",
+   "bytes": 18923,
+   "sha256": "20c6ebf520bdb764c0ddfbf0f95c30de95654f1ad05851c995ed1f983f0270b6"
+  },
+  {
+   "path": "taming/tam20/evidence/final_compile.json",
+   "bytes": 22295,
+   "sha256": "f6afd8550d13c0efe01b12e02db22b39ed830c8c65aa8e090b3de39f23ce0474"
+  },
+  {
+   "path": "taming/tam20/evidence/final_vs_baseline.json",
+   "bytes": 2552,
+   "sha256": "727949af8bb160096ff23345a7cf2274a3e71e714002d375399b3abd039eef4f"
+  },
+  {
+   "path": "taming/tam20/evidence/verification.json",
+   "bytes": 1142,
+   "sha256": "d0141252ae1147acdad5976e39daf3b53087452e5b96aceb14d2cd8c21bf8503"
+  },
+  {
+   "path": "taming/tam20/helpers/agent-59/notes/tam20.md",
+   "bytes": 1513,
+   "sha256": "eb868c38dc4974c6db18ba02688695d93a016b703f0b674b1ed7216b8c03c024"
+  },
+  {
+   "path": "taming/tam20/helpers/agent-59/wip/PlaybackSpeedButton.cs",
+   "bytes": 41494,
+   "sha256": "eca455c70be9ceddc5163974332448ba9cf107aeee7c014fa878b9c681aeab6f"
+  },
+  {
+   "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+   "bytes": 21898,
+   "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c"
+  },
+  {
+   "path": "taming/tam20/tools/build_evidence.py",
+   "bytes": 10373,
+   "sha256": "231ce0b9cda2b2cc21bbdbd5ada52b5541ac48d3f45f1f6d325d1a8f3706c53f"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "tam20-owner-verification/1",
+ "ok": true,
+ "overrides_count": 1,
+ "all_overrides_clean": true,
+ "conservation": {
+  "errors_delta_equals_target_before": true,
+  "markers_delta_equals_target_before": true,
+  "only_overrides_changed": true,
+  "zero_regressions": true,
+  "target_before_errors": 160,
+  "target_before_markers": 270,
+  "target_after_errors": 0,
+  "target_after_markers": 0
+ },
+ "per_override": {
+  "WRMY/Legal/CreditsMenu.cs": {
+   "status": "clean",
+   "override": {
+    "path": "WRMY/Legal/CreditsMenu.cs",
+    "bytes": 21898,
+    "lines": 791,
+    "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c"
+   },
+   "baseline": {
+    "path": "WRMY/Legal/CreditsMenu.cs",
+    "bytes": 66154,
+    "sha256": "c1e121a4a0827dbf56e5c345cb7bac0b9bc1b13577f302b272f55a39c34f29f1"
+   },
+   "before_errors": 160,
+   "before_markers": 270,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 18
+  }
+ }
+}
