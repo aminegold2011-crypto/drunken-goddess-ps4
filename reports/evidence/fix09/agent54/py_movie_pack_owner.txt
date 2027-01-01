@@ -1,0 +1,20 @@
+test_faststart_and_ctts_detection (tests.assets.test_build_movie_pack.BoxScanTest.test_faststart_and_ctts_detection) ... ok
+test_truncated_and_invalid_boxes_report_error (tests.assets.test_build_movie_pack.BoxScanTest.test_truncated_and_invalid_boxes_report_error) ... ok
+test_fragment_validates_against_manifest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_fragment_validates_against_manifest) ... ok
+test_manifest_summary_and_digest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_manifest_summary_and_digest) ... ok
+test_pinned_hashes_and_source_manifest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_pinned_hashes_and_source_manifest) ... ok
+test_prepared_manifest_validator_with_synthetic_binaries (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_prepared_manifest_validator_with_synthetic_binaries) ... ok
+test_verify_one_accepts_valid_and_rejects_tampered_clip (tests.assets.test_build_movie_pack.FfmpegSyntheticTest.test_verify_one_accepts_valid_and_rejects_tampered_clip) ... ok
+test_negative_cases_fail_validation (tests.assets.test_build_movie_pack.FragmentNegativeTest.test_negative_cases_fail_validation) ... ok
+test_build_fragment_entry_meta_shapes (tests.assets.test_build_movie_pack.PathAndMetaRulesTest.test_build_fragment_entry_meta_shapes) ... ok
+test_fps_number (tests.assets.test_build_movie_pack.PathAndMetaRulesTest.test_fps_number) ... ok
+test_path_problem_rules (tests.assets.test_build_movie_pack.PathAndMetaRulesTest.test_path_problem_rules) ... ok
+test_payload_hashes_and_sizes_match (tests.assets.test_build_movie_pack.RealPayloadsTest.test_payload_hashes_and_sizes_match) ... ok
+test_uniform720_build_manifest_escalated_zero_and_recipe (tests.assets.test_build_movie_pack.Uniform720ContractTest.test_uniform720_build_manifest_escalated_zero_and_recipe) ... ok
+test_uniform720_contract_negatives (tests.assets.test_build_movie_pack.Uniform720ContractTest.test_uniform720_contract_negatives) ... ok
+test_uniform720_serializer_contract (tests.assets.test_build_movie_pack.Uniform720ContractTest.test_uniform720_serializer_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.715s
+
+OK

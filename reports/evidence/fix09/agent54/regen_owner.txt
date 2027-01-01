@@ -1,0 +1,15 @@
+prepare: policy=uniform720 jobs=4 x264_threads=1 videos=85 source=C:\dgps4-cache\analysis\video out=C:\dgps4-a54\work\fix09_a54\regen_owner
+[10/85] index=10 action=transcode status=ok out_bytes=2892366 t=18.776s
+[20/85] index=20 action=transcode status=ok out_bytes=166189 t=2.576s
+[30/85] index=28 action=transcode status=ok out_bytes=165164 t=2.781s
+[40/85] index=39 action=transcode status=ok out_bytes=530148 t=4.391s
+[50/85] index=50 action=transcode status=ok out_bytes=287209 t=1.699s
+[60/85] index=60 action=transcode status=ok out_bytes=84073 t=1.656s
+[70/85] index=72 action=transcode status=ok out_bytes=248837 t=3.248s
+[80/85] index=82 action=transcode status=ok out_bytes=561483 t=7.596s
+[85/85] index=84 action=transcode status=ok out_bytes=3415819 t=17.159s
+summary: inputs=85 outputs=85 passed=85 failed=0 actions={'transcode': 85} escalated=0
+bytes: input=484012981 (461.59 MiB) output=118386372 (112.90 MiB) ratio=0.2446 web=0.2446
+verify: probe=85 faststart=85 decode=85 frames=85 fps=85 duration=85 audio=85 no_ctts=85
+pack_digest_sha256=d4e3936963cb1e1dba35223b641103b656b65832edce2dc0eaadb67c9fc26ab3 wall_seconds=185.836 pruned_stale=0
+manifest=C:\dgps4-a54\work\fix09_a54\regen_owner\prepared_movies_manifest.json bytes=292015 sha256=cff6e3941a1ef1ba24c9dc65e2fc3f3dbbd7e623deb6d335d35826dae190c491

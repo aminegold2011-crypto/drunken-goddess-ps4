@@ -1,0 +1,12 @@
+first mdat diff at 3009143 offset into mdat 2987080
+canon ctx 2f57504dee1f617cdb00d1d7ef211a4ffc7ffeff7ea6cf0765221442736132128bdd2f4455c59caae6a83beed4043663d027bdf39e5f50b31f7a94fb1b2c52f0490c21911005a03aa15e1a297f89284c
+new   ctx 2f57504dee1f617cdb00d1d7ef211a4ffc7ffeff7ea6cf0765221442736132128bdd2f4455c59caae583beed4043663d027bdf39e5f50b31f7a94fb1b2c52f0490c21911005a03aa15e1a297f89284c3
+insert-at 3009141 tail_equal_after_skip1: False 17558520 17558520
+insert-at 3009142 tail_equal_after_skip1: False 17558519 17558519
+insert-at 3009143 tail_equal_after_skip1: False 17558518 17558518
+insert-at 3009144 tail_equal_after_skip1: False 17558517 17558517
+insert-at 3009145 tail_equal_after_skip1: False 17558516 17558516
+canon slice 65221442736132128bdd2f4455c59caae6a83beed4043663d027bdf39e5f50b3
+new slice   65221442736132128bdd2f4455c59caae583beed4043663d027bdf39e5f50b31f7
+common suffix bytes: 46784 => first diff from end at canon 20520877 new 20520878
+common prefix bytes: 5687

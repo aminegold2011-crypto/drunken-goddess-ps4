@@ -82,13 +82,13 @@ manifest=...\analysis\video\prepared_movies_manifest.json bytes=292017 sha256=37
 fragment=...\analysis\video\video_fragment.json bytes=58168 sha256=b6801f6b... entries=85 wrote=False mode=verify-only
 ```
 
-Log: `verify_only_owner.log`. Python tests (now discovering local ffmpeg and
+Log: `verify_only_owner.txt`. Python tests (now discovering local ffmpeg and
 canonical payloads, so both previously skipped tests ran):
-`test_build_movie_pack` 15 tests OK (`py_movie_pack_owner.log`),
-`test_build_game_bundle` 8 OK (`py_bundle_owner.log`),
-`test_build_manifest` 18 OK (`py_manifest_owner.log`).
+`test_build_movie_pack` 15 tests OK (`py_movie_pack_owner.txt`),
+`test_build_game_bundle` 8 OK (`py_bundle_owner.txt`),
+`test_build_manifest` 18 OK (`py_manifest_owner.txt`).
 
-`test_compile_config_data` (32 tests, 4 failures, `py_config_owner.log`) fails
+`test_compile_config_data` (32 tests, 4 failures, `py_config_owner.txt`) fails
 identically on a clean main `c51e2131` worktree: `CMakeLists.txt` is 9,891 B
 on disk while `data/config/index.json` pins 6,583 B and
 `analysis/config/config_fragment.json` differs from compiler output. This is
@@ -100,7 +100,7 @@ report it so the owner does not chase it as a fix09 regression.
 Built independently with CMake/Ninja + MinGW g++ 15.2.0 (`work/fix09_a54/`):
 
 - `dg_runtime_tests.exe` EXIT=1: `checks=6694 failures=73
-  foundation_failures=73`. Log `runtime_tests_owner.log` contains **64 `FAIL`
+  foundation_failures=73`. Log `runtime_tests_owner.txt` contains **64 `FAIL`
   lines** and **9 `FATAL` lines**:
   - Stale manifest pins in `tests/runtime/runtime_tests.cpp`:
     line 77 `json.size() == 165744`; line 79 `1df0c144...`;
@@ -141,14 +141,14 @@ Built independently with CMake/Ninja + MinGW g++ 15.2.0 (`work/fix09_a54/`):
     with audio, entry 51 output 1280x720/High@L4.0 without audio.
 - `dg_fam_integration_tests.exe` EXIT=1: `16 test(s) run, 1 failed`
   (`fam_integration.catalog_loads_and_joins_compiled_manifests`), 4 checks
-  (`fam_owner.log`, `tests/test_fam_integration.cpp`):
+  (`fam_owner.txt`, `tests/test_fam_integration.cpp`):
   line 384 `prepared_action == "remux_faststart"` got `"transcode"`;
   line 390/391 `output_width/height == 1920/1080` got `1280/720`;
   line 406 `rule_movie->action == "remux_faststart"` got `"transcode"`.
   Index 51 `T_FAM_RULE_CUTIN.mp4` is now transcoded 1280x720 under the
   uniform720 policy (input stays 1920x1080/653,707 B).
-- `dg_runtime_app_tests.exe` 17/17 passed (`runtime_app_owner.log`);
-  `dg_boot_slice_tests.exe` 12/12 passed (`bootslice_owner.log`).
+- `dg_runtime_app_tests.exe` 17/17 passed (`runtime_app_owner.txt`);
+  `dg_boot_slice_tests.exe` 12/12 passed (`bootslice_owner.txt`).
 
 `tests/runtime/runtime_tests.cpp` and `tests/test_fam_integration.cpp` are
 owner-reserved; this report gives exact replacement values instead of editing
@@ -169,7 +169,7 @@ pack_digest_sha256=d4e3936963cb1e1dba35223b641103b656b65832edce2dc0eaadb67c9fc26
 manifest=...\prepared_movies_manifest.json bytes=292015 sha256=cff6e3941a1ef1ba24c9dc65e2fc3f3dbbd7e623deb6d335d35826dae190c491
 ```
 
-(`regen_owner.log`, `compare_regen.py`, `compare_regen.log`.)
+(`regen_owner.txt`, `compare_regen.py`, `compare_regen.txt`.)
 
 - **82/85 outputs are byte-identical to canonical**; the 3 boot logo movies
   differ by exactly +1 byte each with identical metadata (1280x720, High@L4.0,
@@ -235,11 +235,11 @@ canonical payloads staged under `...\staged_root\movies`:
 - with the canonical manifest copied to `...\movies\prepared_movies_manifest.json`:
   `EXIT=1`, `FAILED: prepared manifest validation found 1 error(s)`,
   `ERROR: unexpected files in ...\staged_root\movies: ['prepared_movies_manifest.json']`
-  (`verify_only_staged_manifest.log`);
+  (`verify_only_staged_manifest.txt`);
 - after removing the staged manifest, using `--out-dir ...\staged_root`:
   `EXIT=1`, `FAILED: existing fragment ...\video_fragment.json is stale (1 difference(s))`,
   `ERROR: existing fragment source_root differs from freshly derived value`
-  (`verify_only_staged_clean.log`).
+  (`verify_only_staged_clean.txt`).
 
 So the agent-22 H3 recommendation to stage the manifest once at
 `/app0/movies/prepared_movies_manifest.json` cannot pass `--verify-only`
@@ -338,15 +338,15 @@ Added on branch `agent-54/help-fix09`:
 - `reports/helpers/fix09-agent-54.md` (this report).
 - `reports/evidence/fix09/agent54/`:
   - audit: `audit_h2.py`, `audit_28aa3ef.json`
-  - canonical verify-only: `verify_only_owner.log`,
-    `verify_only_staged_manifest.log`, `verify_only_staged_clean.log`
-  - regeneration/determinism: `regen_owner.log`, `compare_regen.py`,
-    `compare_regen.log`, `bytediff_logo.py/.log`, `bytediff_boxes.py/.log`,
-    `bytediff_align.py/.log`, `host_info.txt`
-  - C++ reproduction: `runtime_tests_owner.log`, `fam_owner.log`,
-    `runtime_app_owner.log`, `bootslice_owner.log`
-  - Python tests: `py_movie_pack_owner.log`, `py_bundle_owner.log`,
-    `py_manifest_owner.log`, `py_config_owner.log`
+  - canonical verify-only: `verify_only_owner.txt`,
+    `verify_only_staged_manifest.txt`, `verify_only_staged_clean.txt`
+  - regeneration/determinism: `regen_owner.txt`, `compare_regen.py`,
+    `compare_regen.txt`, `bytediff_logo.py/.txt`, `bytediff_boxes.py/.txt`,
+    `bytediff_align.py/.txt`, `host_info.txt`
+  - C++ reproduction: `runtime_tests_owner.txt`, `fam_owner.txt`,
+    `runtime_app_owner.txt`, `bootslice_owner.txt`
+  - Python tests: `py_movie_pack_owner.txt`, `py_bundle_owner.txt`,
+    `py_manifest_owner.txt`, `py_config_owner.txt`
   - logo selection: `disasm_logo.py`, `disasm_logo_full.txt`,
     `check_props.py`, `check_props2.py`, `repro_probe.py`,
     `bootslice_language_matrix.txt`

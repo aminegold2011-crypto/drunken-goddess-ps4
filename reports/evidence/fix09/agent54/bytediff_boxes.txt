@@ -1,0 +1,19 @@
+moov children: [('mvhd', 40, 108), ('trak', 148, 8624), ('trak', 8772, 13177), ('udta', 21949, 98)]
+ trak 148 8624
+   mdia 284 8488
+     minf 389 8383
+       stbl 453 8319
+         stco 4864 3908
+moov diffs 2575
+mdat region diffs (aligned) 16617201
+moov byte 5680-5700 canon 002dc35f002decda002e17e4002e3f69002e647f
+moov byte 5680-5700 new   002dc35f002decdb002e17dd002e3f62002e6482
+stsz at 952 size 3912 sample_count 0
+  stsz differing entries: 0 first: [] last: []
+stsz at 10355 size 7628 sample_count 0
+  stsz differing entries: 0 first: [] last: []
+stco at 4864 size 3908  None
+stco at 17983 size 3912  None
+stts at 652 size 24  None
+stts at 9211 size 24  None
+stss at 676 size 248  None
