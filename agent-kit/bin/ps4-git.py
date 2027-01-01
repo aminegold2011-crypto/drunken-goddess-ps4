@@ -95,10 +95,36 @@ def fetch_all(cwd: Path):
 def cmd_ensure_clone(args):
     cwd = repo_dir()
     existed = (cwd / ".git").exists()
+    had_files = False
+    if not existed:
+        try:
+            had_files = any(p.name != ".git" for p in cwd.iterdir())
+        except Exception:
+            had_files = False
     ensure_repo(cwd)
     if not existed:
         fetch_all(cwd)
-        git(["checkout", "-q", "-B", "main", "refs/remotes/origin/main"], cwd=cwd)
+        # .git is excluded from checkpoints, so a restored workspace can contain the
+        # repo worktree files without a .git directory. Snapshot the restored tree into
+        # a local branch BEFORE forcing the main checkout so uncommitted progress is
+        # never lost, then force-checkout (cleaning conflicting untracked files if needed).
+        if had_files:
+            try:
+                git(["add", "-A"], cwd=cwd, check=False)
+                git(["-c", "user.name=dgps4-checkpoint",
+                     "-c", "user.email=dgps4-checkpoint@users.noreply.github.com",
+                     "commit", "-q", "-m", "restored worktree before clone checkout"],
+                    cwd=cwd, check=False)
+                cur = git(["rev-parse", "--verify", "HEAD"], cwd=cwd, check=False)
+                if cur.returncode == 0 and cur.stdout.strip():
+                    git(["branch", "-f", "checkpoint-restored", cur.stdout.strip()],
+                        cwd=cwd, check=False)
+            except Exception:
+                pass
+        co = git(["checkout", "-q", "-f", "-B", "main", "refs/remotes/origin/main"], cwd=cwd, check=False)
+        if co.returncode != 0:
+            git(["clean", "-fd"], cwd=cwd, check=False)
+            git(["checkout", "-q", "-f", "-B", "main", "refs/remotes/origin/main"], cwd=cwd)
         print(f"Cloned {repo_slug()} into {cwd} (main)")
     else:
         fetch_all(cwd)
