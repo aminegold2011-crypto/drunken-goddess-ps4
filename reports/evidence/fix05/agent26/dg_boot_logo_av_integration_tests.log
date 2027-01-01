@@ -1,0 +1,11 @@
+[test] real original boot logo: audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 logo_ticks=2433 ended_tick=2433 live_audio_frames=1946400 clock_hw_frames=1946400 clock_playing_at_end=0 uploads=973 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=972 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=973 service_dropped=0 service_last_frame=972 audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12 ends=1 elapsed_ms=46819
+  logo audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 clock_grains=9732 clock_content_frames=1946000 clock_silence_frames=400 ref_pcm_sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+  logo surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304
+  logo surface: final_nonblack=0/2304
+[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
+  movie0: ticks=65 frames=26 uploads=26 presents=65 presented=26 dropped=0 last_frame=25 audio_updates=65 wall_updates=0 fallback_updates=0 stall_fallbacks=0 max_drift_s=1.44329e-15 clock_hw=52000 pcm_sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+  movie0 replay: ticks=35 live_frames=28000 presented_total=40 dropped_total=0 last_frame=25 clock_hw=28000 seeks=1 play_calls=2 ends=2 clock_seeks=2
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  movie_51: ticks=105 frames=42 uploads=42 presents=105 presented=42 dropped=0 last_frame=41 wall_updates=105 audio_updates=0 fallback_updates=0 clock_hw=0 reason=movie has no audio track
+dg_boot_logo_av_integration_tests: PASS checks=480
