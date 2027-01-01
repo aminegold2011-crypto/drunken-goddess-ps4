@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-22",
   "branch": "agent-22/session-log",
-  "latest": "20270101T041320Z-sesd3091",
-  "updated_at": "2027-01-01T04:13:21Z",
+  "latest": "20270101T044259Z-sesd3085",
+  "updated_at": "2027-01-01T04:43:00Z",
   "seasons": [
     {
       "id": "20261231T134019Z-sesd33ab",
@@ -116,6 +116,20 @@
       "json": "history/20270101T041320Z-sesd3091.json",
       "md_bytes": 175015,
       "json_bytes": 186152
+    },
+    {
+      "id": "20270101T044259Z-sesd3085",
+      "archived_at": "2027-01-01T04:42:59Z",
+      "session_id": "ses_d3085e7f4ffegsjjCxq7ch6sYB",
+      "title": "fix09 movie manifest and boot logo parity",
+      "reason": "task_complete:fix09",
+      "run_id": "53086980918",
+      "session_updated": "2027-01-01T04:42:14Z",
+      "message_count": 106,
+      "md": "history/20270101T044259Z-sesd3085.md",
+      "json": "history/20270101T044259Z-sesd3085.json",
+      "md_bytes": 620403,
+      "json_bytes": 664841
     }
   ]
 }
