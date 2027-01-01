@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-20",
   "branch": "agent-20/session-log",
-  "latest": "20270101T065114Z-sesd3021",
-  "updated_at": "2027-01-01T06:51:15Z",
+  "latest": "20270101T074828Z-sesd2fef",
+  "updated_at": "2027-01-01T07:48:29Z",
   "seasons": [
     {
       "id": "20261231T182259Z-sesd32a8",
@@ -60,6 +60,20 @@
       "json": "history/20270101T065114Z-sesd3021.json",
       "md_bytes": 1866780,
       "json_bytes": 1973880
+    },
+    {
+      "id": "20270101T074828Z-sesd2fef",
+      "archived_at": "2027-01-01T07:48:28Z",
+      "session_id": "ses_d2fef8f00ffeDs3PktrGuxCpxJ",
+      "title": "PS4 fix12 mismatches and recompile",
+      "reason": "task_complete:fix12",
+      "run_id": "53103197209",
+      "session_updated": "2027-01-01T07:47:16Z",
+      "message_count": 176,
+      "md": "history/20270101T074828Z-sesd2fef.md",
+      "json": "history/20270101T074828Z-sesd2fef.json",
+      "md_bytes": 1182594,
+      "json_bytes": 1254327
     }
   ]
 }
