@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 #include "gameplay/bar_rules.h"
 #include "gameplay/main_game_session.h"
@@ -2476,5 +2477,185 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
                            "to=ChoiseSkillItem T26"));
         DG_CHECK_EQ(rig.scripts->aborted().size(), static_cast<std::size_t>(1));
         DG_CHECK(rig.scripts->completed().empty());
+    }
+}
+
+namespace {
+
+std::vector<std::string> fix12a_script_commands(const SessionContext& ctx,
+                                                std::string_view state) {
+    std::vector<std::string> out;
+    for (const SessionTraceEntry& entry : ctx.trace) {
+        if (entry.action == "script_command" && entry.state == state) {
+            out.push_back(entry.detail);
+        }
+    }
+    return out;
+}
+
+// Result-script visible side effects in presentation order. WB_MainGame
+// show/hide is excluded here because the state entry shows the HUD; the
+// HideCoinUI decoding (out_coin_ui, never hide_widget WB_MainGame) is checked
+// separately.
+std::vector<std::string> fix12a_presentation_flow(const Rig& rig) {
+    static const char* const kWidgets[] = {"WB_OverkillBonus", "WB_LevelUpOk",
+                                           "WB_CoinFlip", "WB_CoinFlipResult",
+                                           "WB_Ending_Kari"};
+    std::vector<std::string> out;
+    for (const MemoryPresentationService::Event& event :
+         rig.presentation->events()) {
+        if (event.kind == "out_coin_ui" || event.kind == "coin_display") {
+            out.push_back(event.kind + ":" + event.detail);
+            continue;
+        }
+        if (event.kind != "show_widget" && event.kind != "hide_widget") {
+            continue;
+        }
+        for (const char* widget : kWidgets) {
+            if (event.detail == widget) {
+                out.push_back(event.kind + ":" + event.detail);
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+const std::string kFix12aAddCoinCommand =
+    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin";
+
+}  // namespace
+
+DG_TEST(fix12a_result_script_command_order_matches_decoded) {
+    // fix12a helper agent-19: decoded event_scripts_decoded.json root Commands
+    // (original shipping assets, read independently of
+    // scoring::plan_battle_coin_flow) fix the result-command order:
+    //   CS_EVENT_010_00: If(FamOverkill){ShowOverkillBonus} -> AddCoinBattleWin
+    //                    -> HideCoinUI -> HideOverkillBonus -> HideCoinUI
+    //                    -> ShowLevelUp -> StartSearchMode
+    //   CS_Battle_Win:   If(FamOverkill){ShowOverkillBonus} -> AddCoinBattleWin
+    //                    -> HideCoinUI -> HideOverkillBonus -> ShowLevelUp
+    //                    -> StartSearchMode (Switch_8 selects one of three)
+    //   CS_Battle_Draw:  AddCoinBattleWin -> HideCoinUI -> RestartMainGame
+    // The pre-fix occurrence-count loop emitted both CS_EVENT_010_00
+    // HideCoinUI rows before HideOverkillBonus (exec 41 before exec 21).
+    {
+        // Fresh save win: MarkFamWon=true -> CS_EVENT_010_00, overkill true.
+        Rig rig({}, false);
+        rig.progress->set_coin(5);
+        rig.ctx().active_fam_rule_id = 1;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().battle_alcohol_score = 120;
+        rig.ctx().overkill_excess = 112;
+        rig.enter(StateIndex::BustBartender);
+        rig.session.pump(rig.machine);
+        rig.step(2);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        const std::vector<std::string> commands =
+            fix12a_script_commands(done, "BustBartender");
+        const std::vector<std::string> expected_commands = {
+            "ShowOverkillBonus",
+            kFix12aAddCoinCommand,
+            "HideCoinUI",
+            "HideOverkillBonus",
+            "HideCoinUI",
+            "ShowLevelUp",
+            "StartSearchMode win=true"};
+        DG_CHECK(commands == expected_commands);
+        const std::vector<std::string> flow = fix12a_presentation_flow(rig);
+        const std::vector<std::string> expected_flow = {
+            "show_widget:WB_OverkillBonus", "coin_display:old=5 new=1605",
+            "out_coin_ui:WB_MainGame", "hide_widget:WB_OverkillBonus",
+            "out_coin_ui:WB_MainGame", "show_widget:WB_LevelUpOk"};
+        DG_CHECK(flow == expected_flow);
+        DG_CHECK_EQ(done.trace.size() > 0, true);
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    }
+    {
+        // CS_EVENT_010_00 with FamOverkill false: ShowOverkillBonus skipped,
+        // HideOverkillBonus still runs between the two HideCoinUI commands.
+        SessionDependencies deps;
+        deps.scoring_hooks.victory_coin_reward =
+            [](const scoring::VictoryCoinInput&) -> std::optional<int> {
+            return 100;
+        };
+        Rig rig(std::move(deps), false);
+        rig.progress->set_coin(5);
+        rig.ctx().overkill_excess = 0;
+        rig.enter(StateIndex::BustBartender);
+        rig.session.pump(rig.machine);
+        rig.step(2);
+        const SessionContext& done = rig.ctx();
+        const std::vector<std::string> commands =
+            fix12a_script_commands(done, "BustBartender");
+        const std::vector<std::string> expected_commands = {
+            kFix12aAddCoinCommand, "HideCoinUI", "HideOverkillBonus",
+            "HideCoinUI", "ShowLevelUp", "StartSearchMode win=true"};
+        DG_CHECK(commands == expected_commands);
+        const std::vector<std::string> flow = fix12a_presentation_flow(rig);
+        const std::vector<std::string> expected_flow = {
+            "coin_display:old=5 new=105", "out_coin_ui:WB_MainGame",
+            "hide_widget:WB_OverkillBonus", "out_coin_ui:WB_MainGame",
+            "show_widget:WB_LevelUpOk"};
+        DG_CHECK(flow == expected_flow);
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+    }
+    {
+        // Repeat win: MarkFamWon=false -> CS_Battle_Win, single HideCoinUI
+        // before HideOverkillBonus.
+        SessionDependencies deps;
+        deps.scoring_hooks.victory_coin_reward =
+            [](const scoring::VictoryCoinInput&) -> std::optional<int> {
+            return 100;
+        };
+        Rig rig(std::move(deps), false);
+        rig.progress->set_coin(5);
+        DG_CHECK(rig.progress->mark_fam_won());
+        rig.ctx().overkill_excess = 112;
+        rig.enter(StateIndex::BustBartender);
+        rig.session.pump(rig.machine);
+        rig.step(2);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        const std::vector<std::string> commands =
+            fix12a_script_commands(done, "BustBartender");
+        const std::vector<std::string> expected_commands = {
+            "ShowOverkillBonus", kFix12aAddCoinCommand, "HideCoinUI",
+            "HideOverkillBonus", "ShowLevelUp", "StartSearchMode win=true"};
+        DG_CHECK(commands == expected_commands);
+        const std::vector<std::string> flow = fix12a_presentation_flow(rig);
+        const std::vector<std::string> expected_flow = {
+            "show_widget:WB_OverkillBonus", "coin_display:old=5 new=105",
+            "out_coin_ui:WB_MainGame", "hide_widget:WB_OverkillBonus",
+            "show_widget:WB_LevelUpOk"};
+        DG_CHECK(flow == expected_flow);
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+    }
+    {
+        // Double bust: BustBoth -> CS_Battle_Draw -> RestartMainGame -> Start.
+        Rig rig({}, false);
+        rig.progress->set_coin(5);
+        rig.ctx().active_fam_rule_id = 1;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().battle_alcohol_score = 120;
+        rig.ctx().overkill_excess = 112;
+        rig.enter(StateIndex::BustBoth);
+        rig.session.pump(rig.machine);
+        rig.step(2);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        const std::vector<std::string> commands =
+            fix12a_script_commands(done, "BustBoth");
+        const std::vector<std::string> expected_commands = {
+            kFix12aAddCoinCommand, "HideCoinUI", "RestartMainGame"};
+        DG_CHECK(commands == expected_commands);
+        const std::vector<std::string> flow = fix12a_presentation_flow(rig);
+        const std::vector<std::string> expected_flow = {
+            "coin_display:old=5 new=1605", "out_coin_ui:WB_MainGame"};
+        DG_CHECK(flow == expected_flow);
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     }
 }

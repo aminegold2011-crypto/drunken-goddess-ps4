@@ -2402,24 +2402,33 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
         award_victory_coin(ctx, state, tick);
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
-    // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
-    // count so the session trace/presentation matches the decoded script flow.
+    // and export 36 @41) with HideOverkillBonus (export 14 @21) BETWEEN them;
+    // Win/Draw run HideCoinUI once before HideOverkillBonus (event_scripts_
+    // decoded.json root Commands: AddCoinBattleWin -> HideCoinUI ->
+    // HideOverkillBonus -> [HideCoinUI] -> ShowLevelUp -> StartSearchMode).
+    // Emit the decoded occurrence order, not a loop over all HideCoinUI runs.
     const int hide_coin_ui_runs =
         plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
                                     : (plan.runs_hide_coin_ui ? 1 : 0);
-    for (int i = 0; i < hide_coin_ui_runs; ++i) {
+    auto emit_hide_coin_ui = [&]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
             // (non-empty guard) and call their local virtual OutCoinUI().
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
+    };
+    if (hide_coin_ui_runs > 0) {
+        emit_hide_coin_ui();  // CS_EVENT_010_00 @20 / CS_Battle_Win @53 / Draw @30
     }
     if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
         if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
+    }
+    for (int i = 1; i < hide_coin_ui_runs; ++i) {
+        emit_hide_coin_ui();  // CS_EVENT_010_00 second occurrence @41
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
