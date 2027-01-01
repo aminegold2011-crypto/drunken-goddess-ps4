@@ -4,8 +4,8 @@
 - Title: tam24 wave-3 verification, PS4 crash
 - Directory: `C:/dgps4-a49`
 - Session updated: 2027-01-01T19:52:42Z
-- Exported: 2027-01-01T19:53:42Z
-- Reason: task_complete:tam24
+- Exported: 2027-01-01T19:56:38Z
+- Reason: no_assignable_work
 - Run: 53185509074
 - Messages: 131 (assistant=123, compaction=1, idle=1, synthetic=5, user=1)
 - Repo archive: `seasons/agent-49/latest.md` + `seasons/agent-49/history/` (previous seasons; branch `agent-49/session-log`)
