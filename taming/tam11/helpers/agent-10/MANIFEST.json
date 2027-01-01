@@ -1,0 +1,269 @@
+{
+  "helper": "agent-10",
+  "task": "tam11",
+  "branch": "agent-10/help-tam11",
+  "base_main": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "owner_branch": "agent-18/tam11",
+  "owner_tip": "5478b0fcec6db6ca043245b73aa30b001ff7bfc8",
+  "owner_manifest_source": "origin/agent-18/tam11:taming/tam11/MANIFEST.json",
+  "il_text_dumps": {
+    "provenance": "ilspycmd IL text dumps of the recovered DLL, produced by agent-57 at C:\\taming\\a57\\il and copied to local C:\\taming\\il; independently parsed for this audit.",
+    "files": {
+      "PoseChangeTalk.il.txt": {
+        "bytes": 71423,
+        "sha256": "5cd21dd847acbad31bd001ea7e7a5270b8128924e7c33faca00972083e926fda"
+      },
+      "VersionLabel.il.txt": {
+        "bytes": 44616,
+        "sha256": "3f13c094a7452ac7064cd0dfaeaee4ce47008df50770f6f477d846b409a6a048"
+      }
+    }
+  },
+  "agent52_proposal_cross_check": {
+    "ref": "origin/agent-52/help-tam11:taming/tam11/helpers/agent-52/PROPOSED_TowelOffer_cleanup.diff",
+    "branch_tip_observed": "c2362e50732247cbb8f852e21a7ba43806b3efdb",
+    "relation": "agent-10 independently derived the same state-restoration calls (rage.Finish(true); playing = false; before yield break) with its own comment wording; not copied from agent-52."
+  },
+  "owner_targets_verified": {
+    "GambleRoulette.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+      "bytes": 5258,
+      "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 5258,
+        "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd",
+        "baseline_errors": 2,
+        "after_errors": 0,
+        "baseline_markers": 20,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 3,
+        "UNRECOVERED": 0
+      }
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+      "bytes": 1465,
+      "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 1465,
+        "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+        "baseline_errors": 0,
+        "after_errors": 0,
+        "baseline_markers": 0,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 0,
+        "UNRECOVERED": 0
+      }
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerCutscene.cs",
+      "bytes": 23101,
+      "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 23101,
+        "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab",
+        "baseline_errors": 32,
+        "after_errors": 0,
+        "baseline_markers": 127,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 2,
+        "UNRECOVERED": 0
+      }
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchMenuBuilder.cs",
+      "bytes": 3427,
+      "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 3427,
+        "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6",
+        "baseline_errors": 2,
+        "after_errors": 0,
+        "baseline_markers": 8,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 1,
+        "UNRECOVERED": 0
+      }
+    },
+    "Reception/UI/HeartGauge.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+      "bytes": 3327,
+      "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 3327,
+        "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+        "baseline_errors": 1,
+        "after_errors": 0,
+        "baseline_markers": 12,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 1,
+        "UNRECOVERED": 0
+      }
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/StatusHeartsUI.cs",
+      "bytes": 6871,
+      "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 6871,
+        "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+        "baseline_errors": 0,
+        "after_errors": 0,
+        "baseline_markers": 40,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 0,
+        "UNRECOVERED": 0
+      }
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HintTooltip.cs",
+      "bytes": 6704,
+      "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 6704,
+        "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce",
+        "baseline_errors": 75,
+        "after_errors": 0,
+        "baseline_markers": 167,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 0,
+        "UNRECOVERED": 1
+      }
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+      "bytes": 17892,
+      "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 17892,
+        "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+        "baseline_errors": 52,
+        "after_errors": 0,
+        "baseline_markers": 119,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 2,
+        "UNRECOVERED": 3
+      }
+    },
+    "WRMY/VersionLabel.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/VersionLabel.cs",
+      "bytes": 8080,
+      "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 8080,
+        "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989",
+        "baseline_errors": 32,
+        "after_errors": 0,
+        "baseline_markers": 47,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 8,
+        "UNRECOVERED": 5
+      }
+    },
+    "PoseChangeTalk.cs": {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+      "bytes": 10680,
+      "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+      "matches_owner_manifest": true,
+      "owner_manifest_declared": {
+        "bytes": 10680,
+        "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+        "baseline_errors": 10,
+        "after_errors": 0,
+        "baseline_markers": 53,
+        "after_markers": 0
+      },
+      "decompiler_markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "labels": {
+        "HYPOTHESIS": 5,
+        "UNRECOVERED": 2
+      }
+    }
+  },
+  "owner_hash_matches": 10,
+  "patched_override": {
+    "file": "PoseChangeTalk.cs",
+    "baseline_owner_sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+    "patched_bytes": 11461,
+    "patched_sha256": "32b99574c35379824fa50d8d90ce3d36a738bd185e12bf3543eaa65ba86e6de1",
+    "purpose": "State restoration cleanup in unrecovered TowelOffer stub: rage.Finish(true); playing = false; yield break;",
+    "independent_of_agent52_diff": true,
+    "semantics_equal_to": "origin/agent-52/help-tam11:taming/tam11/helpers/agent-52/PROPOSED_TowelOffer_cleanup.diff"
+  }
+}
