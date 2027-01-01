@@ -1,0 +1,54 @@
+{
+  "schema": "dgps4.scan_refs/1",
+  "pattern": "Start Select Reward Item|Wait Item Select|Wait Check Unhover|Restart Check Unhover|After Reject|PopCoin|Choise Get Special Item|OnSelectDrinkCoutinue|OnSelectGoOutBar",
+  "packages_scanned": 3672,
+  "packages_failed": 0,
+  "matching_packages": 3,
+  "errors": [],
+  "matches": [
+    {
+      "file": "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.uasset",
+      "matched_names": [
+        "PopCoinUI"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "PopCoinUI"
+      ]
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "matched_names": [
+        "After Reject",
+        "Choise Get Special Item",
+        "OnSelectDrinkCoutinue",
+        "OnSelectGoOutBar",
+        "PopCoin",
+        "Restart Check Unhover",
+        "Start Select Reward Item",
+        "Wait Check Unhover",
+        "Wait Item Select"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "After Reject",
+        "Choise Get Special Item",
+        "OnSelectDrinkCoutinue",
+        "OnSelectGoOutBar",
+        "PopCoin",
+        "Restart Check Unhover",
+        "Start Select Reward Item",
+        "Wait Check Unhover",
+        "Wait Item Select"
+      ]
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+      "matched_names": [
+        "PopCoinUI"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    }
+  ]
+}
