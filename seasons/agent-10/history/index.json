@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-10",
   "branch": "agent-10/session-log",
-  "latest": "20270101T092415Z-sesd2f98",
-  "updated_at": "2027-01-01T09:24:17Z",
+  "latest": "20270101T093212Z-sesd2f6d",
+  "updated_at": "2027-01-01T09:32:16Z",
   "seasons": [
     {
       "id": "20261231T134054Z-sesd33ab",
@@ -242,6 +242,20 @@
       "json": "history/20270101T092415Z-sesd2f98.json",
       "md_bytes": 1158939,
       "json_bytes": 1242428
+    },
+    {
+      "id": "20270101T093212Z-sesd2f6d",
+      "archived_at": "2027-01-01T09:32:12Z",
+      "session_id": "ses_d2f6d1076ffeW4biKX5mtgsknL",
+      "title": "fix12c helper on DG recompile",
+      "reason": "free_limit_replace",
+      "run_id": "53113498286",
+      "session_updated": "2027-01-01T09:32:04Z",
+      "message_count": 11,
+      "md": "history/20270101T093212Z-sesd2f6d.md",
+      "json": "history/20270101T093212Z-sesd2f6d.json",
+      "md_bytes": 90889,
+      "json_bytes": 95613
     }
   ]
 }
