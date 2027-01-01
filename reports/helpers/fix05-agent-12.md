@@ -176,3 +176,123 @@ Commands and observed outputs (re-checked on 2027-01-01 in the replacement seaso
 * Peer evidence independently corroborated: agent-8 (`agent-8/help-fix05` @2fd9fab4), agent-47
   (`agent-47/help-fix05` @96e2e358), agent-53 root-cause analysis; agent-12 adds the ELF closure proof,
   original/prepared decode manifests, and the P01-D/audio wiring proposals above.
+
+## Round 2 (helper review + concrete fix)
+
+### Summary
+Independent defect review of the integrated candidate `50a60f91` found a real
+looped-movie A/V defect in the `VideoService::update()` loop-wrap path
+(`src/runtime/video_service.cpp`, introduced with the a43 movie-audio path) and
+fixed it on this branch, which now contains `50a60f91` merged with the round-1
+delivery (merge commit `dc6b4646`; round-2 fix commit is its child).
+
+Defect: on loop wrap with the PS4 audio clock, the device clock timeline stays
+monotonic (`Ps4AudioOutClock` counts submitted hardware frames; `VideoPlayer`
+computes clip-local time as `masterTime - lap*duration`). `VideoService::update`
+restarted the movie PCM source with `movieAudio_.start(0.0)`. At the wrap tick
+the clock has already advanced epsilon past the loop boundary, so video shows
+local time `epsilon` while the new lap's audio restarts at PCM frame 0 (audio
+lags video by epsilon). In addition the previous lap's tail underrun debt
+(silence counted by the clock when the AAC track is shorter than the video)
+was left in `Ps4AudioOutClock::debtFrames_`; the feeder then repaid it by
+dropping 16 PCM frames per 256-frame grain at the head of the new lap, pushing
+audio ahead of video. Net effect on lap 2: audio-vs-video offset starts at
+`-epsilon` and converges to `+(video_duration - audio_duration)` for the rest
+of the lap.
+
+Fix:
+* `src/video/ps4_audio_clock.h/.cpp`: add `Ps4AudioOutClock::clearDebt()`
+  (clears `debtFrames_` under the writer lock; does not move the device
+  timeline, anchors or flags).
+* `src/runtime/video_service.cpp` loop-wrap block: restart at
+  `player_.positionSeconds()` (the clip-local epsilon) instead of `0.0`, then
+  call `ps4AudioClock_.clearDebt()` and `movieAudio_.clearRepayment()`.
+* `tools/ps4/fix05/agent12/loop_wrap_debt_regression_test.cpp`: standalone
+  host regression compiled from the production `ps4_audio_clock.cpp` +
+  `movie_audio_output.cpp` with a deterministic PCM ramp source.
+
+### Changes (round 2, on top of candidate 50a60f91 + round-1 tooling)
+* `src/video/ps4_audio_clock.h` (+7): `clearDebt()` declaration + rationale.
+* `src/video/ps4_audio_clock.cpp` (+6): `clearDebt()` implementation.
+* `src/runtime/video_service.cpp` (+16/-1): loop wrap restarts audio at the
+  player's clip-local position and clears clock debt + pending repayment.
+* `tools/ps4/fix05/agent12/loop_wrap_debt_regression_test.cpp` (new).
+* `reports/evidence/fix05/agent12/round2/loop_wrap_debt_regression.log` (new):
+  exact test output.
+* `reports/evidence/fix05/agent12/round2/video_service_syntax_check.log` (new).
+* `reports/helpers/fix05-agent-12.md`: this Round 2 section.
+
+### Findings (verified)
+Scenario in the regression: 48 kHz, 256-frame grains, video duration
+47,872 frames (0.997333 s), audio track 45,472 frames (50 ms shorter), wrap
+tick detected epsilon = 512 frames (2 grains) past the boundary.
+* OLD (restart at 0, keep debt): `debt_at_wrap=2912`; lap-2 content position
+  minus clock-local video position = `-512` frames (-10.67 ms) at the first
+  grain, growing to `+1872` frames (+39.00 ms) at 0.8 s into lap 2, with 512
+  debt frames still to repay (asymptote +2400 frames = +50 ms).
+* NEW (restart at local epsilon, clear debt + pending repayment): offset is
+  `0` frames on all 150 measured lap-2 grains (0.00..0.00 ms), debt 0,
+  hardware timeline still monotonic (`wrap_hw=48384`,
+  `hw_after=48384+150*256`), ramp PCM values match the expected positions.
+* `clearDebt()` primitive: underrun grain creates 256 debt frames; first full
+  grain returns repay=16; `clearDebt()` -> debt 0; next full grain returns
+  repay=0; `hardwareFrames` advances by 512 (2 grains) and
+  `mediaTimeSeconds` advances by 0.010666667 s, clock still available/playing.
+* Direction of the fix matches `VideoPlayer::update()`: at the wrap tick it
+  sets `currentMediaTime_ = masterTime - targetLap*duration` and presents that
+  clip-local frame; restarting audio at the same local time keeps audio on the
+  same frame timeline for the new lap. Explicit `seek()` is unaffected (it
+  still calls `player_.seek()` -> `onSeek()`, which zeroes debt, plus
+  `clearRepayment()`); `play()` from `Ended` still restarts at 0 with a fresh
+  clock epoch.
+
+### Verification
+Commands (Git Bash / MinGW g++ 14.2.0, `C:\mingw64\bin\g++.exe`), run in
+`C:\dgps4-a12\repo` at this branch:
+```
+C:\mingw64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -I src ^
+  tools\ps4\fix05\agent12\loop_wrap_debt_regression_test.cpp ^
+  src\video\ps4_audio_clock.cpp src\video\movie_audio_output.cpp ^
+  -o C:\dgps4-a12\work\loop_wrap_debt_test.exe
+C:\dgps4-a12\work\loop_wrap_debt_test.exe
+```
+Observed (clean compile, no warnings; exit 0):
+```
+OLD start(0.0)+keepDebt: wrap_hw=48384 eps_frames=512 debt_at_wrap=2912 local=0.010667s | lap2 grains=150 err_frames[min=-512 max=1872 final=1872] (-10.67..39.00 ms) debt_after=512 ramp_ok=1
+NEW start(local)+clearDebt: wrap_hw=48384 eps_frames=512 debt_at_wrap=2912 local=0.010667s | lap2 grains=150 err_frames[min=0 max=0 final=0] (0.00..0.00 ms) debt_after=0 ramp_ok=1
+clearDebt primitive: debt_after_underrun=256 repay_before=16 debt_after_clear=0 repay_after_clear=0 hw_delta=512 t_delta=0.010666667s available=1 playing=1 -> PASS
+RESULT: new_aligned=1 old_broken=1 clearDebt_primitive=1 timeline_monotonic=1 -> PASS
+```
+Full-output log: `reports/evidence/fix05/agent12/round2/loop_wrap_debt_regression.log`.
+
+`src/runtime/video_service.cpp` syntax/type check against the merged tree
+(includes runtime/video_service.h, MovieAudioPlayback::clearRepayment and
+Ps4AudioOutClock::clearDebt):
+```
+C:\mingw64\bin\g++.exe -std=c++17 -fsyntax-only -I src -I src/video -I src/avsync -I src/render -I src/runtime -I src/core -I src/story/include -I src/platform src\runtime\video_service.cpp
+```
+exit 0 (log: `reports/evidence/fix05/agent12/round2/video_service_syntax_check.log`).
+
+Honest limits of this verification: this RDP has no host OpenH264/FDK-AAC
+archives or extracted 85-movie pack, so the full candidate host test build and
+a VideoService-level regression test through `MovieAudioPlayback` were NOT run
+here. The regression executes the real `Ps4AudioOutClock` +
+`MovieAudioGrainFeeder` units and reproduces the exact sequence of calls the
+old/new `VideoService::update()` makes; `video_service.cpp` was syntax-checked
+only. `MovieAudioPlayback::clearRepayment()` and `start(seconds)` already exist
+in the candidate header and were not modified. Console hardware (Orbis GNM
+present, `sceAudioOutOutput` cadence, audible loop seam) remains PENDING and is
+not claimed PASS.
+
+### Handoff / Next steps
+* **Owner agent-44**: cherry-pick the round-2 fix commit (the child of merge
+  `dc6b4646` on `agent-12/help-fix05`; only the 3 source files + test +
+  evidence/report files change) onto the integrated branch, or merge
+  `agent-12/help-fix05`. On a machine with the real FDK-AAC + OpenH264 host
+  build, add/run a VideoService-level test with a looped audio movie (e.g.
+  prepared movie_68 or any movie with an AAC track shorter than video) to
+  confirm the loop wrap offset on real media.
+* Console validation remains PENDING: looped movie audible seam and A/V sync
+  on PS4 hardware (`sceAudioOutOutput` queue latency also still needs a
+  console measurement; the submitted-frames clock is ahead of audible output by
+  the queued AudioOut blocks, unchanged by this fix).
