@@ -133,6 +133,18 @@ struct RuntimeEngineStatus {
   std::uint64_t gameplay_overkill_evaluations = 0;
   std::uint64_t gameplay_overkill_true_count = 0;
   bool gameplay_fam_overkill = false;
+  // fix12 helper agent-12: decoded result-script bar-board state applied from
+  // routed tilt_board / remove_all_glasses events (RuntimeState.board).
+  // TiltBoard Reset=false saves the baseline once then tilts (0x144e428b0);
+  // Reset=true restores/clears only when a baseline is saved (0x144e42f40).
+  int gameplay_board_tilt_commands = 0;
+  int gameplay_board_tilt_baseline_saves = 0;
+  int gameplay_board_tilt_reset_commands = 0;
+  int gameplay_board_tilt_resets_applied = 0;
+  int gameplay_board_tilt_reset_noops = 0;
+  bool gameplay_board_baseline_saved = false;
+  bool gameplay_board_tilted = false;
+  int gameplay_remove_all_glasses_commands = 0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

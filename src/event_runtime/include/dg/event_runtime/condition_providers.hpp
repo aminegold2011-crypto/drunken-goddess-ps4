@@ -142,6 +142,37 @@ struct RuntimeSearchCommandState {
                                   // rejected_event_scene
 };
 
+// Transient bar-board snapshot updated by the bound runtime services from the
+// decoded result-script board/glass commands. Not part of the r28 save schema.
+//
+// BCS_ChobiCommand_TiltBoard Execute 0x144d74c60 reads cmd byte +0x98 (Reset,
+// ctor 0x144d74c30 default 0; schema BoolProperty @0x98 in
+// analysis/gameplay/p17_agent36_bcs_state_handlers.json) and calls the board
+// actor effect 0x144e42f40 when Reset != 0, else 0x144e428b0:
+//   * 0x144e428b0 (Reset=false): when byte [actor+0x6ac] == 0, copies the
+//     baseline transform (24 bytes from [[actor+0x3b0]+0x160..0x178], the
+//     transform at actor+0x690..0x6a8) and sets [actor+0x6ac] = 1; then
+//     zeroes dword [actor+0x6a8], sets [actor+0x6ad] = 1 and applies the
+//     saved transform (call 0x14270a4c0 + virtual slot +0x488(1)). A repeated
+//     Reset=false while [actor+0x6ac] != 0 does NOT overwrite the baseline.
+//   * 0x144e42f40 (Reset=true): only when [actor+0x6ac] != 0 restores the
+//     saved transform, clears the word at [actor+0x6ac] (+0x6ac and +0x6ad)
+//     and calls virtual slot +0x488(0x144e440d0(actor)); when +0x6ac == 0 the
+//     command is a no-op.
+// RemoveAllGlasses Execute 0x144d6d3d0 resolves the board object through
+// ctx+0x1e8, snapshots the glass TArray at +0x310/+0x318 and destroys every
+// valid entry through 0x144dc6a40 (the live array is emptied).
+struct RuntimeBoardState {
+  bool baseline_saved = false;  // board actor +0x6ac (baseline kept)
+  bool tilted = false;          // board actor +0x6ad (tilt applied)
+  int tilt_commands = 0;        // Reset=false commands applied
+  int baseline_saves = 0;       // tilts that saved the baseline (+0x6ac 0->1)
+  int reset_commands = 0;       // Reset=true commands received
+  int resets_applied = 0;       // Reset=true with +0x6ac != 0 (restored)
+  int reset_noops = 0;          // Reset=true with +0x6ac == 0 (no-op)
+  int remove_all_glasses_commands = 0;  // 0x144d6d3d0 executions
+};
+
 // Transient dialogue/wait snapshot updated by RuntimeDialogueService from the
 // decoded Dialogue (text_key/auto) and Wait-category (wait_next,
 // wait_script_time, ...; timed wait_* payloads expose seconds/duration)
@@ -162,7 +193,7 @@ struct RuntimeDialogueState {
 // challenge mirrors the r28 challenge save; battle carries the transient
 // battle-round snapshot; dialogue/audio/presentation carry transient
 // dialogue/wait, playback and ending/fade state applied from decoded script
-// events.
+// events; board carries the transient bar-board tilt/glass command state.
 struct RuntimeState {
   gameplay::search::SearchState search;
   save::ProfileSave profile = save::default_profile_save();
@@ -172,6 +203,7 @@ struct RuntimeState {
   RuntimeAudioState audio;
   RuntimePresentationState presentation;
   RuntimeSearchCommandState search_command;
+  RuntimeBoardState board;
   // [inferred] MainGameRule.OneNightEndingCount was not present in the
   // extracted data (analysis/gameplay/scoring.json lists it as unresolved);
   // the runtime treats profile.one_night_count >= threshold as OneNightEnding.
