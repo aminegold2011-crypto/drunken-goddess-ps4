@@ -4,8 +4,8 @@
 - Title: tam24 wave-3 verification audit
 - Directory: `C:/dgps4-a43`
 - Session updated: 2027-01-01T19:52:37Z
-- Exported: 2027-01-01T19:53:37Z
-- Reason: task_complete:tam24
+- Exported: 2027-01-01T19:56:12Z
+- Reason: no_assignable_work
 - Run: 53185301211
 - Messages: 125 (assistant=117, compaction=3, idle=1, synthetic=3, user=1)
 - Repo archive: `seasons/agent-43/latest.md` + `seasons/agent-43/history/` (previous seasons; branch `agent-43/session-log`)
