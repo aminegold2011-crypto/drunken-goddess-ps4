@@ -1,0 +1,677 @@
+{
+  "schema": "drunken-goddess-pak-summary-v1",
+  "source": {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "size_bytes": 592471391,
+    "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "footer": {
+    "magic": "0x5A6F12E1",
+    "version": 12,
+    "footer_offset": 592471187,
+    "footer_offset_hex": "0x23506493",
+    "footer_size": 204,
+    "footer_layout": "magic u32, version i32, index_offset i64, index_size i64, index_sha1[20], compression_method_names[5][32]; no encrypted-index byte/key-guid in this v12 footer",
+    "index_offset": 592148378,
+    "index_offset_hex": "0x234b779a",
+    "index_size": 76402,
+    "index_sha1": "09ba62b5289b7ac4907090467b4700026bd48fb8",
+    "compression_method_slots": [
+      "Oodle",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "compression_methods_nonempty": [
+      "Oodle"
+    ]
+  },
+  "primary_index": {
+    "offset": 592148378,
+    "size": 76402,
+    "sha1": "09ba62b5289b7ac4907090467b4700026bd48fb8",
+    "sha1_verified": true,
+    "mount_point": "../../../",
+    "num_entries": 4633,
+    "path_hash_seed": "0x000000000c0d6196",
+    "has_path_hash_index": true,
+    "path_hash_index": {
+      "offset": 592224780,
+      "size": 135227,
+      "sha1": "04d959a109c42b18b2ce320f46f7472a3cad238c",
+      "hash_entries": 4633,
+      "collision_map_dirs": 275,
+      "collision_map_files": 3719
+    },
+    "has_full_directory_index": true,
+    "full_directory_index": {
+      "offset": 592360007,
+      "size": 111163,
+      "sha1": "8a159ea7d150c24889be3403f485458ba17017a8",
+      "directories": 364,
+      "files": 4633
+    },
+    "encoded_entries_offset_in_index": 110,
+    "encoded_entries_size": 76288,
+    "files_array_count": 0,
+    "primary_index_bytes_parsed": 76402
+  },
+  "entries": {
+    "total": 4633,
+    "total_compressed_bytes": 590311970,
+    "total_uncompressed_bytes": 733145783,
+    "total_local_header_bytes": 333341,
+    "compression_ratio_percent": 80.518,
+    "uncompressed_entries": 3041,
+    "compressed_entries": 1592
+  },
+  "compression": {
+    "None": {
+      "entries": 3041,
+      "compressed_bytes": 485045108,
+      "uncompressed_bytes": 485045108
+    },
+    "Oodle": {
+      "entries": 1592,
+      "compressed_bytes": 105266862,
+      "uncompressed_bytes": 248100675
+    }
+  },
+  "areas": {
+    "game_content": {
+      "entries": 108,
+      "compressed_bytes": 546769657,
+      "uncompressed_bytes": 601783673
+    },
+    "engine_content": {
+      "entries": 4274,
+      "compressed_bytes": 42718146,
+      "uncompressed_bytes": 126637305
+    },
+    "engine_root": {
+      "entries": 1,
+      "compressed_bytes": 230358,
+      "uncompressed_bytes": 1931865
+    },
+    "game_root": {
+      "entries": 2,
+      "compressed_bytes": 171353,
+      "uncompressed_bytes": 1313554
+    },
+    "game_plugins": {
+      "entries": 22,
+      "compressed_bytes": 207235,
+      "uncompressed_bytes": 655528
+    },
+    "engine_config": {
+      "entries": 23,
+      "compressed_bytes": 75296,
+      "uncompressed_bytes": 473642
+    },
+    "engine_plugins": {
+      "entries": 197,
+      "compressed_bytes": 125069,
+      "uncompressed_bytes": 246876
+    },
+    "game_config": {
+      "entries": 6,
+      "compressed_bytes": 14856,
+      "uncompressed_bytes": 103340
+    }
+  },
+  "kinds": {
+    "movie": {
+      "entries": 85,
+      "compressed_bytes": 484012981,
+      "uncompressed_bytes": 484012981
+    },
+    "font": {
+      "entries": 47,
+      "compressed_bytes": 67573703,
+      "uncompressed_bytes": 129225667
+    },
+    "localization": {
+      "entries": 53,
+      "compressed_bytes": 28349137,
+      "uncompressed_bytes": 91550963
+    },
+    "icu_data": {
+      "entries": 3463,
+      "compressed_bytes": 8288300,
+      "uncompressed_bytes": 22072253
+    },
+    "image": {
+      "entries": 774,
+      "compressed_bytes": 1450007,
+      "uncompressed_bytes": 2021911
+    },
+    "shader_cache": {
+      "entries": 3,
+      "compressed_bytes": 243296,
+      "uncompressed_bytes": 1993049
+    },
+    "asset_registry": {
+      "entries": 1,
+      "compressed_bytes": 169480,
+      "uncompressed_bytes": 1299548
+    },
+    "config_ini": {
+      "entries": 70,
+      "compressed_bytes": 114692,
+      "uncompressed_bytes": 693893
+    },
+    "project_descriptor": {
+      "entries": 134,
+      "compressed_bytes": 108600,
+      "uncompressed_bytes": 273744
+    },
+    "font_support": {
+      "entries": 3,
+      "compressed_bytes": 1774,
+      "uncompressed_bytes": 1774
+    }
+  },
+  "extensions": {
+    ".mp4": {
+      "entries": 85,
+      "compressed_bytes": 484012981,
+      "uncompressed_bytes": 484012981
+    },
+    ".ufont": {
+      "entries": 32,
+      "compressed_bytes": 65033261,
+      "uncompressed_bytes": 123211519
+    },
+    ".locres": {
+      "entries": 49,
+      "compressed_bytes": 28348802,
+      "uncompressed_bytes": 91550628
+    },
+    ".res": {
+      "entries": 3438,
+      "compressed_bytes": 5758925,
+      "uncompressed_bytes": 17572224
+    },
+    ".ttf": {
+      "entries": 15,
+      "compressed_bytes": 2540442,
+      "uncompressed_bytes": 6014148
+    },
+    ".bin": {
+      "entries": 2,
+      "compressed_bytes": 399838,
+      "uncompressed_bytes": 3231413
+    },
+    ".dict": {
+      "entries": 5,
+      "compressed_bytes": 2130882,
+      "uncompressed_bytes": 2881775
+    },
+    ".png": {
+      "entries": 429,
+      "compressed_bytes": 1249270,
+      "uncompressed_bytes": 1727257
+    },
+    ".icu": {
+      "entries": 4,
+      "compressed_bytes": 264377,
+      "uncompressed_bytes": 874798
+    },
+    ".ini": {
+      "entries": 70,
+      "compressed_bytes": 114692,
+      "uncompressed_bytes": 693893
+    },
+    ".brk": {
+      "entries": 12,
+      "compressed_bytes": 56813,
+      "uncompressed_bytes": 534416
+    },
+    ".svg": {
+      "entries": 345,
+      "compressed_bytes": 200737,
+      "uncompressed_bytes": 294654
+    },
+    ".nrm": {
+      "entries": 3,
+      "compressed_bytes": 60688,
+      "uncompressed_bytes": 163504
+    },
+    ".upluginmanifest": {
+      "entries": 1,
+      "compressed_bytes": 13894,
+      "uncompressed_bytes": 143117
+    },
+    ".uplugin": {
+      "entries": 132,
+      "compressed_bytes": 92833,
+      "uncompressed_bytes": 116621
+    },
+    ".stinfo": {
+      "entries": 2,
+      "compressed_bytes": 12938,
+      "uncompressed_bytes": 61184
+    },
+    ".cfu": {
+      "entries": 1,
+      "compressed_bytes": 16615,
+      "uncompressed_bytes": 45536
+    },
+    ".uproject": {
+      "entries": 1,
+      "compressed_bytes": 1873,
+      "uncompressed_bytes": 14006
+    },
+    ".tps": {
+      "entries": 3,
+      "compressed_bytes": 1774,
+      "uncompressed_bytes": 1774
+    },
+    ".locmeta": {
+      "entries": 4,
+      "compressed_bytes": 335,
+      "uncompressed_bytes": 335
+    }
+  },
+  "top_level_directories": {
+    "PUKEY_GODDESS_SHOT_TRICK": {
+      "entries": 138,
+      "uncompressed_bytes": 603856095
+    },
+    "Engine": {
+      "entries": 4495,
+      "uncompressed_bytes": 129289688
+    }
+  },
+  "second_level_directories": {
+    "PUKEY_GODDESS_SHOT_TRICK/Content": {
+      "entries": 108,
+      "uncompressed_bytes": 601783673
+    },
+    "Engine/Content": {
+      "entries": 4274,
+      "uncompressed_bytes": 126637305
+    },
+    "Engine/GlobalShaderCache-PCD3D_SM5.bin": {
+      "entries": 1,
+      "uncompressed_bytes": 1931865
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/AssetRegistry.bin": {
+      "entries": 1,
+      "uncompressed_bytes": 1299548
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Plugins": {
+      "entries": 22,
+      "uncompressed_bytes": 655528
+    },
+    "Engine/Config": {
+      "entries": 23,
+      "uncompressed_bytes": 473642
+    },
+    "Engine/Plugins": {
+      "entries": 197,
+      "uncompressed_bytes": 246876
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Config": {
+      "entries": 6,
+      "uncompressed_bytes": 103340
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/PUKEY_GODDESS_SHOT_TRICK.uproject": {
+      "entries": 1,
+      "uncompressed_bytes": 14006
+    }
+  },
+  "third_level_directories": {
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus": {
+      "entries": 103,
+      "uncompressed_bytes": 601717536
+    },
+    "Engine/Content/Localization": {
+      "entries": 14,
+      "uncompressed_bytes": 91524468
+    },
+    "Engine/Content/Internationalization": {
+      "entries": 3463,
+      "uncompressed_bytes": 22072253
+    },
+    "Engine/Content/Slate": {
+      "entries": 789,
+      "uncompressed_bytes": 8032880
+    },
+    "Engine/Content/EngineFonts": {
+      "entries": 8,
+      "uncompressed_bytes": 5007704
+    },
+    "Engine/GlobalShaderCache-PCD3D_SM5.bin": {
+      "entries": 1,
+      "uncompressed_bytes": 1931865
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/AssetRegistry.bin": {
+      "entries": 1,
+      "uncompressed_bytes": 1299548
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Plugins/UINavigation": {
+      "entries": 9,
+      "uncompressed_bytes": 500766
+    },
+    "Engine/Config/BaseEngine.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 227951
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Plugins/PUKEY_GODDESS_SHOT_TRICK.upluginmanifest": {
+      "entries": 1,
+      "uncompressed_bytes": 143117
+    },
+    "Engine/Plugins/Animation": {
+      "entries": 22,
+      "uncompressed_bytes": 74697
+    },
+    "Engine/Config/BaseMaterialExpressions.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 66086
+    },
+    "Engine/Config/BaseDeviceProfiles.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 59542
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 52843
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo": {
+      "entries": 1,
+      "uncompressed_bytes": 47360
+    },
+    "Engine/Plugins/Online": {
+      "entries": 50,
+      "uncompressed_bytes": 35638
+    },
+    "Engine/Config/BaseScalability.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 35447
+    },
+    "Engine/Plugins/Runtime": {
+      "entries": 31,
+      "uncompressed_bytes": 33555
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultEngine.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 31594
+    },
+    "Engine/Plugins/FX": {
+      "entries": 5,
+      "uncompressed_bytes": 26164
+    },
+    "Engine/Config/BaseInput.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 24548
+    },
+    "Engine/Plugins/Experimental": {
+      "entries": 26,
+      "uncompressed_bytes": 20416
+    },
+    "Engine/Config/BaseCompat.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 16060
+    },
+    "Engine/Plugins/Media": {
+      "entries": 12,
+      "uncompressed_bytes": 14463
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/PUKEY_GODDESS_SHOT_TRICK.uproject": {
+      "entries": 1,
+      "uncompressed_bytes": 14006
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo": {
+      "entries": 1,
+      "uncompressed_bytes": 13824
+    },
+    "Engine/Config/Layouts": {
+      "entries": 2,
+      "uncompressed_bytes": 13595
+    },
+    "Engine/Plugins/Editor": {
+      "entries": 18,
+      "uncompressed_bytes": 12824
+    },
+    "Engine/Config/BaseGame.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 10641
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 8954
+    },
+    "Engine/Config/Windows": {
+      "entries": 6,
+      "uncompressed_bytes": 8513
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGameplayTags.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 8199
+    },
+    "Engine/Config/VulkanPC": {
+      "entries": 1,
+      "uncompressed_bytes": 6400
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Slate": {
+      "entries": 3,
+      "uncompressed_bytes": 4953
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Plugins/Cameras": {
+      "entries": 2,
+      "uncompressed_bytes": 4509
+    },
+    "Engine/Plugins/EnhancedInput": {
+      "entries": 3,
+      "uncompressed_bytes": 3774
+    },
+    "Engine/Plugins/MovieScene": {
+      "entries": 5,
+      "uncompressed_bytes": 3771
+    },
+    "Engine/Config/BaseHardware.ini": {
+      "entries": 1,
+      "uncompressed_bytes": 3528
+    },
+    "Engine/Plugins/Developer": {
+      "entries": 3,
+      "uncompressed_bytes": 2749
+    },
+    "Engine/Plugins/ChaosVD": {
+      "entries": 4,
+      "uncompressed_bytes": 2670
+    }
+  },
+  "validation": {
+    "ok": true,
+    "footer_magic_ok": true,
+    "index_sha1_ok": true,
+    "primary_index_parsed_exact": true,
+    "path_hash_index_sha1_ok": true,
+    "path_hash_index_parsed_exact": true,
+    "full_directory_index_sha1_ok": true,
+    "full_directory_index_parsed_exact": true,
+    "encoded_entries_contiguous": true,
+    "path_hash_offsets_match_directory": true,
+    "collision_map_matches_directory": true,
+    "entries_total": 4633,
+    "local_headers_matched": 4633,
+    "offset_bounds_ok": 4633,
+    "data_in_data_region_ok": 4633,
+    "uncompressed_entries": 3041,
+    "uncompressed_sha1_verified": 3041,
+    "compressed_entries": 1592,
+    "compressed_block_tables_ok": 1592,
+    "block_size_field_ok": 4633,
+    "local_header_mismatches": [],
+    "offset_bounds_failures": [],
+    "uncompressed_sha1_failures": [],
+    "compressed_block_failures": []
+  },
+  "sample_validated_offsets": [
+    {
+      "path": "Engine/Config/Base.ini",
+      "offset": 0,
+      "header_size": 53,
+      "data_offset": 53,
+      "compressed_size": 77,
+      "uncompressed_size": 77,
+      "compression_method": "None",
+      "block_count": 0,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 130,
+      "sha1_verified_uncompressed": true,
+      "data_prefix_16_hex": "efbbbf0d0a5b53656374696f6e73546f",
+      "first_block_range": null
+    },
+    {
+      "path": "Engine/Config/BaseCompat.ini",
+      "offset": 2048,
+      "header_size": 73,
+      "data_offset": 2121,
+      "compressed_size": 2541,
+      "uncompressed_size": 16060,
+      "compression_method": "Oodle",
+      "block_count": 1,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 4662,
+      "sha1_verified_uncompressed": false,
+      "data_prefix_16_hex": "8c060009e78809e5efbbbf5b41707043",
+      "first_block_range": [
+        73,
+        2614
+      ]
+    },
+    {
+      "path": "Engine/Config/BaseEngine.ini",
+      "offset": 12288,
+      "header_size": 121,
+      "data_offset": 12409,
+      "compressed_size": 39782,
+      "uncompressed_size": 227951,
+      "compression_method": "Oodle",
+      "block_count": 4,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 52191,
+      "sha1_verified_uncompressed": false,
+      "data_prefix_16_hex": "8c06002a75882a73efbbbf0d0a5b5365",
+      "first_block_range": [
+        121,
+        10996
+      ]
+    },
+    {
+      "path": "Engine/Config/BaseMaterialExpressions.ini",
+      "offset": 65536,
+      "header_size": 89,
+      "data_offset": 65625,
+      "compressed_size": 5844,
+      "uncompressed_size": 66086,
+      "compression_method": "Oodle",
+      "block_count": 2,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 71469,
+      "sha1_verified_uncompressed": false,
+      "data_prefix_16_hex": "8c06001588881586efbbbf0d0a5b2f53",
+      "first_block_range": [
+        89,
+        5607
+      ]
+    },
+    {
+      "path": "Engine/Content/EngineFonts/Faces/RobotoBold.ufont",
+      "offset": 1767424,
+      "header_size": 105,
+      "data_offset": 1767529,
+      "compressed_size": 67272,
+      "uncompressed_size": 163456,
+      "compression_method": "Oodle",
+      "block_count": 3,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 1834801,
+      "sha1_verified_uncompressed": false,
+      "data_prefix_16_hex": "8c06005af9805af7787e020000010000",
+      "first_block_range": [
+        105,
+        23400
+      ]
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultEngine.ini",
+      "offset": 44992512,
+      "header_size": 73,
+      "data_offset": 44992585,
+      "compressed_size": 4523,
+      "uncompressed_size": 31594,
+      "compression_method": "Oodle",
+      "block_count": 1,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 44997108,
+      "sha1_verified_uncompressed": false,
+      "data_prefix_16_hex": "8c060011a58811a3efbbbf5b2f536372",
+      "first_block_range": [
+        73,
+        4596
+      ]
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/PUKEY_GODDESS_SHOT_TRICK.uproject",
+      "offset": 592146432,
+      "header_size": 73,
+      "data_offset": 592146505,
+      "compressed_size": 1873,
+      "uncompressed_size": 14006,
+      "compression_method": "Oodle",
+      "block_count": 1,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 592148378,
+      "sha1_verified_uncompressed": false,
+      "data_prefix_16_hex": "8c0600074b8807497b0d0a092246696c",
+      "first_block_range": [
+        73,
+        1946
+      ]
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "offset": 292827136,
+      "header_size": 53,
+      "data_offset": 292827189,
+      "compressed_size": 83715183,
+      "uncompressed_size": 83715183,
+      "compression_method": "None",
+      "block_count": 0,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 376542372,
+      "sha1_verified_uncompressed": true,
+      "data_prefix_16_hex": "00000018667479706d70343200000000",
+      "first_block_range": null
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Plugins/UINavigation/UINavigation.uplugin",
+      "offset": 592144616,
+      "header_size": 53,
+      "data_offset": 592144669,
+      "compressed_size": 959,
+      "uncompressed_size": 959,
+      "compression_method": "None",
+      "block_count": 0,
+      "local_header_matches_index": true,
+      "range_within_file": true,
+      "data_end": 592145628,
+      "sha1_verified_uncompressed": true,
+      "data_prefix_16_hex": "7b0a092246696c6556657273696f6e22",
+      "first_block_range": null
+    }
+  ]
+}
