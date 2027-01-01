@@ -1,0 +1,1227 @@
+{
+ "schema": "tam16-blockers/1",
+ "generated_at_utc": "2027-01-01T17:33:14Z",
+ "generated_by": "agent-52 tam16 owner (tools/build_tam16_evidence.py)",
+ "audit_source": "taming/tam16/helpers/agent-52/il_loss_audit.json",
+ "verification_source": "C:\\dgps4-a52\\repo\\taming\\tam16\\evidence\\final\\verification.json",
+ "verification_label": "tam16_final_overrides",
+ "verification_pass": true,
+ "verification_fail_reasons": [],
+ "baseline_supplier_note": "CommandExecutor baseline is tam12_cand (sha256 6be16383...) with tam12's b__2/b__3 lambda fix; MassageTutorial and MeasureDetailPage baselines are raw388.",
+ "totals": {
+  "targets": 3,
+  "clean_overrides": 1,
+  "blocked_il_loss": 2,
+  "target_errors_before": 1245,
+  "target_errors_after": 842,
+  "target_markers_before": 2832,
+  "target_markers_after": 2115
+ },
+ "full_tree_before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "full_tree_after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12446,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 22779,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "conservation": {
+  "total_error_delta": -403,
+  "sum_target_error_delta": -403,
+  "sum_non_target_error_delta": 0,
+  "error_delta_conserved": true,
+  "total_marker_delta": -717,
+  "sum_target_marker_delta": -717,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ },
+ "non_target_changes": {},
+ "regressions": {
+  "errors": [],
+  "markers": [],
+  "hard_markers": []
+ },
+ "targets": [
+  {
+   "rel": "Reception/Controllers/CommandExecutor.cs",
+   "short": "CommandExecutor",
+   "type": "Reception.Controllers.CommandExecutor",
+   "baseline": {
+    "supplier": "tam12_cand",
+    "sha256": "6be16383fd1bf876f4f59a23424319d8d57add32745723ccde1aa42ab64de30d",
+    "bytes": 527872,
+    "lines": 18672,
+    "compile_errors": 422,
+    "compile_markers": 1476,
+    "compile_hard_markers": 0,
+    "marker_breakdown": {
+     "//IL_": 890,
+     "NoteDecompilerIssue": 410,
+     "Method not found @": 176,
+     "total": 1476,
+     "hard": 0
+    },
+    "note_calls_in_cs": 410
+   },
+   "il_audit": {
+    "dump_sha256": "5f782c9bc6242f04748d7850b905902130bbe29509918eb1c6cc9e9a4437b3ac",
+    "methods_total": 569,
+    "methods_with_note": 193,
+    "note_calls": 583,
+    "note_categories": {
+     "Unmanaged memory load": 179,
+     "Method not found @": 177,
+     "Warning": 170,
+     "Unknown call target": 30,
+     "Indirect jump": 9,
+     "Not implemented instruction": 9,
+     "Indirect call": 4,
+     "Invalid instruction": 4,
+     "other: Invalid numeric operand: \"pussy.soaked\"": 1
+    },
+    "unresolved_addresses": {
+     "18032B9C0": {
+      "uses": 8,
+      "categories": {
+       "Method not found @": 8
+      }
+     },
+     "18032C370": {
+      "uses": 7,
+      "categories": {
+       "Method not found @": 7
+      }
+     },
+     "18032C750": {
+      "uses": 102,
+      "categories": {
+       "Method not found @": 102
+      }
+     },
+     "1803EDE40": {
+      "uses": 7,
+      "categories": {
+       "Method not found @": 7
+      }
+     },
+     "180405B20": {
+      "uses": 4,
+      "categories": {
+       "Method not found @": 4
+      }
+     },
+     "18041E250": {
+      "uses": 7,
+      "categories": {
+       "Method not found @": 7
+      }
+     },
+     "18041E330": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "180427E70": {
+      "uses": 10,
+      "categories": {
+       "Method not found @": 10
+      }
+     },
+     "1804332D0": {
+      "uses": 12,
+      "categories": {
+       "Method not found @": 12
+      }
+     },
+     "1804333E0": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "180433420": {
+      "uses": 5,
+      "categories": {
+       "Method not found @": 5
+      }
+     },
+     "180433BF0": {
+      "uses": 3,
+      "categories": {
+       "Method not found @": 3
+      }
+     },
+     "180482B60": {
+      "uses": 6,
+      "categories": {
+       "Method not found @": 6
+      }
+     },
+     "180552BE0": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "18101C140": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1829A6989": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69AD": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69AE": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69AF": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69B6": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69B8": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69BC": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69C1": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69CA": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69CB": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69CC": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69CD": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69D5": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69DA": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69DB": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69DE": {
+      "uses": 3,
+      "categories": {
+       "Unmanaged memory load": 3
+      }
+     },
+     "1829A69E0": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69E7": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69E8": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69EA": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69EC": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69ED": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69EF": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69F1": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A69F6": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A69FB": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A03": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A04": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A06": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A6A07": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A08": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A6A0F": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A10": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A28": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A30": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A34": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A36": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A37": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A45": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A46": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A47": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A48": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6A53": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A6AD4": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     }
+    },
+    "unresolved_address_count": 59,
+    "compiler_generated_methods_with_notes": 101,
+    "compiler_generated_note_calls": 304,
+    "game_code_methods_with_notes": 92,
+    "game_code_note_calls": 279,
+    "generated_reset_methods": 51,
+    "generated_reset_note_calls": 207,
+    "game_code_top_methods": [
+     {
+      "key": "CommandExecutor::ExecuteOrder",
+      "notes": 45
+     },
+     {
+      "key": "CommandExecutor::ExecuteTouch",
+      "notes": 14
+     },
+     {
+      "key": "CommandExecutor::TriggerOutfitExpression",
+      "notes": 14
+     },
+     {
+      "key": "CommandExecutor::GetRageQuitTokens",
+      "notes": 9
+     },
+     {
+      "key": "CommandExecutor::ApplyTouchEffects",
+      "notes": 7
+     },
+     {
+      "key": "CommandExecutor::OnSexTick",
+      "notes": 7
+     },
+     {
+      "key": "CommandExecutor::OnStrainOutfitChoice",
+      "notes": 7
+     },
+     {
+      "key": "CommandExecutor::OnStrainAssShakeChoice",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::OnStrainChoice",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::OnStrainMasturbationChoice",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::TriggerOrderExpression",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::ExecuteOutfit",
+      "notes": 5
+     }
+    ],
+    "il_notes_missing_from_baseline_cs": 173,
+    "il_notes_missing_distinct": 16
+   },
+   "status": "blocked_il_loss",
+   "verdict": "blocked_il_loss: recovered Cpp2IL IL loses 193/569 methods with 583 note calls (92 game-code methods / 279 note calls); 59 unresolved distinct addresses; no clean 0-error override produced (no partial/stub override delivered).",
+   "wip_verifications": [
+    {
+     "label": "ce_a45_wip",
+     "test_type": "candidate",
+     "pass": false,
+     "before": {
+      "errors": 422,
+      "markers": 1476,
+      "hard_markers": 0
+     },
+     "after": {
+      "errors": 208,
+      "markers": 4,
+      "hard_markers": 0
+     },
+     "delta": {
+      "errors": -214,
+      "markers": -1472,
+      "hard_markers": 0
+     },
+     "override_sha256": "c37f9dcaea9b4f5849136967d7f9cf4e56ae687e34dcbb52a781aaa7150a8c13",
+     "override_bytes": 435628,
+     "hypothesis_count": 50,
+     "fail_reasons": [
+      "Reception/Controllers/CommandExecutor.cs: target not clean after: errors=208 markers=4 hard=0"
+     ],
+     "review_items": [
+      "Reception/Controllers/CommandExecutor.cs: HYPOTHESIS labels: 50 (lines [223, 421, 590, 641, 652, 1071, 1214, 1248, 1740, 2087])"
+     ],
+     "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203"
+    }
+   ]
+  },
+  {
+   "rel": "MassageTutorial.cs",
+   "short": "MassageTutorial",
+   "type": "MassageTutorial",
+   "baseline": {
+    "supplier": "raw388",
+    "sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+    "bytes": 166704,
+    "lines": 5940,
+    "compile_errors": 420,
+    "compile_markers": 639,
+    "compile_hard_markers": 0,
+    "marker_breakdown": {
+     "//IL_": 361,
+     "NoteDecompilerIssue": 194,
+     "Method not found @": 84,
+     "total": 639,
+     "hard": 0
+    },
+    "note_calls_in_cs": 194
+   },
+   "il_audit": {
+    "dump_sha256": "d03848e84a0b28c3dd10ba534438cce88d4a6e5aa9d6718163b7921ce3525563",
+    "methods_total": 158,
+    "methods_with_note": 55,
+    "note_calls": 233,
+    "note_categories": {
+     "Method not found @": 83,
+     "Unmanaged memory load": 78,
+     "Warning": 42,
+     "Indirect call": 17,
+     "Unknown call target": 6,
+     "Indirect jump": 4,
+     "Not implemented instruction": 2,
+     "Invalid instruction": 1
+    },
+    "unresolved_addresses": {
+     "18032B9C0": {
+      "uses": 20,
+      "categories": {
+       "Method not found @": 20
+      }
+     },
+     "18032B9E0": {
+      "uses": 4,
+      "categories": {
+       "Method not found @": 4
+      }
+     },
+     "18032C370": {
+      "uses": 20,
+      "categories": {
+       "Method not found @": 20
+      }
+     },
+     "18032C750": {
+      "uses": 20,
+      "categories": {
+       "Method not found @": 20
+      }
+     },
+     "1803B1560": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1803EDD20": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "180502690": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "180502750": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "180502790": {
+      "uses": 3,
+      "categories": {
+       "Method not found @": 3
+      }
+     },
+     "1805027D0": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "180502850": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "180512670": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "1807F5DA0": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "18101C140": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "1811B2C80": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "181F45A80": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A72C2": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A72C3": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     },
+     "1829A72D9": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     }
+    },
+    "unresolved_address_count": 19,
+    "compiler_generated_methods_with_notes": 22,
+    "compiler_generated_note_calls": 77,
+    "game_code_methods_with_notes": 33,
+    "game_code_note_calls": 156,
+    "generated_reset_methods": 10,
+    "generated_reset_note_calls": 40,
+    "game_code_top_methods": [
+     {
+      "key": "MassageTutorial::BuildUI",
+      "notes": 48
+     },
+     {
+      "key": "MassageTutorial::ApplyTexts",
+      "notes": 23
+     },
+     {
+      "key": "MassageTutorial::IsCalm",
+      "notes": 14
+     },
+     {
+      "key": "MassageTutorial::VisibleRect",
+      "notes": 11
+     },
+     {
+      "key": "MassageTutorial::CreateImage",
+      "notes": 6
+     },
+     {
+      "key": "MassageTutorial::CreateText",
+      "notes": 6
+     },
+     {
+      "key": "MassageTutorial::Update",
+      "notes": 6
+     },
+     {
+      "key": "MassageTutorial::ApplyHole",
+      "notes": 5
+     },
+     {
+      "key": "MassageTutorial::ScreenBounds",
+      "notes": 5
+     },
+     {
+      "key": "MassageTutorial::CardPosition",
+      "notes": 3
+     },
+     {
+      "key": "MassageTutorial::AutoNextRects",
+      "notes": 2
+     },
+     {
+      "key": "MassageTutorial::HandlePartChanged",
+      "notes": 2
+     }
+    ],
+    "il_notes_missing_from_baseline_cs": 42,
+    "il_notes_missing_distinct": 6
+   },
+   "status": "blocked_il_loss",
+   "verdict": "blocked_il_loss: recovered Cpp2IL IL loses 55/158 methods with 233 note calls (33 game-code methods / 156 note calls); 19 unresolved distinct addresses; no clean 0-error override produced (no partial/stub override delivered).",
+   "wip_verifications": [
+    {
+     "label": "mt_ilspy",
+     "test_type": "candidate",
+     "pass": false,
+     "before": {
+      "errors": 420,
+      "markers": 639,
+      "hard_markers": 0
+     },
+     "after": {
+      "errors": 11,
+      "markers": 893,
+      "hard_markers": 0
+     },
+     "delta": {
+      "errors": -409,
+      "markers": 254,
+      "hard_markers": 0
+     },
+     "override_sha256": "177df2d834ef5cf5b9387847a22a8498a158632fdab8e2337f72089f0b9d7256",
+     "override_bytes": 198226,
+     "hypothesis_count": 0,
+     "fail_reasons": [
+      "MassageTutorial.cs: target not clean after: errors=11 markers=893 hard=0",
+      "MassageTutorial.cs: candidate Roslyn parse errors: 11 (first: [{'id': 'CS1525', 'line': 702, 'col': 73, 'msg': \"Invalid expression term 'ref'\"}, {'id': 'CS1525', 'line': 1106, 'col': 74, 'msg': \"Invalid expression term 'ref'\"}])"
+     ],
+     "review_items": [
+      "MassageTutorial.cs: non-generated fields added: ['MassageTutorial::Instance__BackingField']"
+     ],
+     "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203"
+    },
+    {
+     "label": "mt_syntaxfix2",
+     "test_type": "candidate",
+     "pass": false,
+     "before": {
+      "errors": 420,
+      "markers": 639,
+      "hard_markers": 0
+     },
+     "after": {
+      "errors": 397,
+      "markers": 893,
+      "hard_markers": 0
+     },
+     "delta": {
+      "errors": -23,
+      "markers": 254,
+      "hard_markers": 0
+     },
+     "override_sha256": "3060638b9a9a7598747ffaa8b59ca1c99871d11c94b1f746055046b35c7ef5b3",
+     "override_bytes": 190972,
+     "hypothesis_count": 0,
+     "fail_reasons": [
+      "MassageTutorial.cs: target not clean after: errors=397 markers=893 hard=0"
+     ],
+     "review_items": [
+      "MassageTutorial.cs: non-generated fields added: ['MassageTutorial::Instance__BackingField']"
+     ],
+     "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203"
+    },
+    {
+     "label": "mt_probe_stripped",
+     "test_type": "candidate",
+     "pass": false,
+     "before": {
+      "errors": 420,
+      "markers": 639,
+      "hard_markers": 0
+     },
+     "after": {
+      "errors": 420,
+      "markers": 9,
+      "hard_markers": 0
+     },
+     "delta": {
+      "errors": 0,
+      "markers": -630,
+      "hard_markers": 0
+     },
+     "override_sha256": "cf5724318064e1c9a5f996b7e94e5966c1cba8c56279dffbe61f882bf1c84ea9",
+     "override_bytes": 133945,
+     "hypothesis_count": 0,
+     "fail_reasons": [
+      "MassageTutorial.cs: target not clean after: errors=420 markers=9 hard=0"
+     ],
+     "review_items": [],
+     "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203"
+    }
+   ]
+  },
+  {
+   "rel": "WRMY/Lobby/MeasureDetailPage.cs",
+   "short": "MeasureDetailPage",
+   "type": "WRMY.Lobby.MeasureDetailPage",
+   "baseline": {
+    "supplier": "raw388",
+    "sha256": "3aa4104bbdb51def8a222adbf44693109b515c44addd7c970c16f1f61223f04e",
+    "bytes": 165655,
+    "lines": 4482,
+    "compile_errors": 403,
+    "compile_markers": 717,
+    "compile_hard_markers": 0,
+    "marker_breakdown": {
+     "//IL_": 427,
+     "NoteDecompilerIssue": 244,
+     "Method not found @": 46,
+     "total": 717,
+     "hard": 0
+    },
+    "note_calls_in_cs": 244
+   },
+   "il_audit": {
+    "dump_sha256": "5bafb2e590e94fc88aa343bcb3d291e1a4e3165aa7b322304b3206c1cd380240",
+    "methods_total": 47,
+    "methods_with_note": 23,
+    "note_calls": 255,
+    "note_categories": {
+     "Unmanaged memory load": 176,
+     "Method not found @": 46,
+     "Indirect call": 10,
+     "Not implemented instruction": 10,
+     "Warning": 9,
+     "Indirect jump": 3,
+     "Unknown call target": 1
+    },
+    "unresolved_addresses": {
+     "1800043E0": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "18032B990": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "18032B9C0": {
+      "uses": 14,
+      "categories": {
+       "Method not found @": 14
+      }
+     },
+     "18032B9E0": {
+      "uses": 7,
+      "categories": {
+       "Method not found @": 7
+      }
+     },
+     "18032C370": {
+      "uses": 14,
+      "categories": {
+       "Method not found @": 14
+      }
+     },
+     "1803B1308": {
+      "uses": 2,
+      "categories": {
+       "Method not found @": 2
+      }
+     },
+     "1803B1560": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1803B1E84": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1803B1F0C": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1803B36D8": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1803B3778": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "1803EDE40": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "180C6BDF0": {
+      "uses": 1,
+      "categories": {
+       "Method not found @": 1
+      }
+     },
+     "181F44CD0": {
+      "uses": 7,
+      "categories": {
+       "Unmanaged memory load": 7
+      }
+     },
+     "181F44DC0": {
+      "uses": 2,
+      "categories": {
+       "Unmanaged memory load": 2
+      }
+     },
+     "1829A6FDB": {
+      "uses": 1,
+      "categories": {
+       "Unmanaged memory load": 1
+      }
+     }
+    },
+    "unresolved_address_count": 16,
+    "compiler_generated_methods_with_notes": 2,
+    "compiler_generated_note_calls": 2,
+    "game_code_methods_with_notes": 21,
+    "game_code_note_calls": 253,
+    "generated_reset_methods": 0,
+    "generated_reset_note_calls": 0,
+    "game_code_top_methods": [
+     {
+      "key": "MeasureDetailPage::Bind",
+      "notes": 99
+     },
+     {
+      "key": "MeasureDetailPage::Refresh",
+      "notes": 38
+     },
+     {
+      "key": "MeasureDetailPage::FitColumns",
+      "notes": 37
+     },
+     {
+      "key": "MeasureDetailPage::CreateLayout",
+      "notes": 25
+     },
+     {
+      "key": "MeasureDetailPage::Format",
+      "notes": 14
+     },
+     {
+      "key": "MeasureDetailPage::Place",
+      "notes": 6
+     },
+     {
+      "key": "MeasureDetailPage::Step",
+      "notes": 6
+     },
+     {
+      "key": "MeasureDetailPage::CreateMarker",
+      "notes": 5
+     },
+     {
+      "key": "MeasureDetailPage::MakeTexture",
+      "notes": 5
+     },
+     {
+      "key": "MeasureDetailPage::Segment",
+      "notes": 5
+     },
+     {
+      "key": "MeasureDetailPage::Animate",
+      "notes": 3
+     },
+     {
+      "key": "MeasureDetailPage::.ctor",
+      "notes": 1
+     }
+    ],
+    "il_notes_missing_from_baseline_cs": 11,
+    "il_notes_missing_distinct": 5
+   },
+   "override": {
+    "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+    "bytes": 45738,
+    "lines": 1455,
+    "markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "markers_total": 0,
+    "hard_markers": {
+     "/*Error": 0,
+     "Error near IL_": 0,
+     "Stack underflow": 0,
+     "void x =": 0
+    },
+    "hard_total": 0,
+    "forbidden_tokens": {},
+    "hypothesis_count": 33,
+    "hypothesis_lines": [
+     {
+      "line": 559,
+      "text": "// HYPOTHESIS (whole method): Cpp2IL lifted Refresh through a synthetic stack"
+     },
+     {
+      "line": 565,
+      "text": "// inferred operand is marked inline with its own HYPOTHESIS note."
+     },
+     {
+      "line": 568,
+      "text": "// HYPOTHESIS: nowPlayer comes from the lost load DataManager.instance.nowPlayer"
+     },
+     {
+      "line": 633,
+      "text": "// HYPOTHESIS: the lifted IL keeps Sprite.get_rect and"
+     },
+     {
+      "line": 643,
+      "text": "// HYPOTHESIS: the PlayerData.age read is lost (note \"+A0\"); the lifted"
+     },
+     {
+      "line": 664,
+      "text": "// HYPOTHESIS: PlayerData.currentMonth (+0x1C) and currentDay (+0x20)"
+     },
+     {
+      "line": 694,
+      "text": "// HYPOTHESIS: the lifted IL null-checks a cell, branches on"
+     },
+     {
+      "line": 714,
+      "text": "// HYPOTHESIS: the lifted IL keeps the _page > 0 guard and the"
+     },
+     {
+      "line": 729,
+      "text": "// HYPOTHESIS: same lost Color selection as _pagePrev; guard is"
+     },
+     {
+      "line": 744,
+      "text": "// HYPOTHESIS: the lifted FitColumns IL (Cpp2IL) keeps the guard, the max-right scan,"
+     },
+     {
+      "line": 750,
+      "text": "// Every inferred operand is listed in the HYPOTHESIS ledger of the tam16 evidence."
+     },
+     {
+      "line": 760,
+      "text": "// HYPOTHESIS: _cells is Text[4, 3] (custom ctor IL_0005); the four lifted loads"
+     },
+     {
+      "line": 776,
+      "text": "// HYPOTHESIS: right edge = Left(..) + Text.preferredWidth (the lifted"
+     },
+     {
+      "line": 788,
+      "text": "// HYPOTHESIS: the lost operand of the lifted \"pivot * val4\" is rect.size"
+     },
+     {
+      "line": 796,
+      "text": "// HYPOTHESIS: the lifted IL computes (0 > num13) and both branches converge on"
+     },
+     {
+      "line": 806,
+      "text": "// HYPOTHESIS: the Vector2 ctor between IL_06a7 and IL_06ab was lost;"
+     },
+     {
+      "line": 905,
+      "text": "// Every operand that Cpp2IL dropped is marked HYPOTHESIS or BLOCKER inline."
+     },
+     {
+      "line": 955,
+      "text": "// HYPOTHESIS: lifted IL_285e-0957 builds \"Table/Head\" + i.ToString() for"
+     },
+     {
+      "line": 971,
+      "text": "// HYPOTHESIS: lifted IL_0957-0a2b / IL_288c-28c1 iterates row 0..3"
+     },
+     {
+      "line": 988,
+      "text": "// HYPOTHESIS: Cpp2IL emitted \"(Text)0\" for array[2..9] (the _cells[...]"
+     },
+     {
+      "line": 1005,
+      "text": "// HYPOTHESIS: lifted IL_1cd5-1e72 / IL_2a4c loops i over array.Length, skips"
+     },
+     {
+      "line": 1081,
+      "text": "// HYPOTHESIS: raw IL dump lines 10168-10243. Cpp2IL emitted the two IL2CPP null"
+     },
+     {
+      "line": 1095,
+      "text": "// HYPOTHESIS: raw IL dump lines 10245-10320, same shape as FindImage above"
+     },
+     {
+      "line": 1107,
+      "text": "// HYPOTHESIS: ILSpy 11 could not decompile this member (delegate-construction"
+     },
+     {
+      "line": 1126,
+      "text": "// HYPOTHESIS: ILSpy 11 could not decompile this member, reconstructed from the"
+     },
+     {
+      "line": 1169,
+      "text": "// HYPOTHESIS: the lifted IL collapses the four root geometry setters onto one"
+     },
+     {
+      "line": 1186,
+      "text": "// HYPOTHESIS: the lifted IL passes four unassigned floats and a bogus (Sprite)N"
+     },
+     {
+      "line": 1198,
+      "text": "// HYPOTHESIS: the four trailing float literals of each lifted NewText call are"
+     },
+     {
+      "line": 1210,
+      "text": "// HYPOTHESIS: Zoom's NewImage rect is lost except the spilling 296/378 literals,"
+     },
+     {
+      "line": 1231,
+      "text": "// HYPOTHESIS: Place() x/w/h for the row are lost; Col's lifted parent frame"
+     },
+     {
+      "line": 1243,
+      "text": "// HYPOTHESIS: PagePrev/PageNext use the generated triangle sprite; PagePrev is"
+     },
+     {
+      "line": 1389,
+      "text": "// HYPOTHESIS: Cpp2IL lifted all four Color(..) initializers to default(Color)"
+     },
+     {
+      "line": 1393,
+      "text": "// values and are NOT recoverable from the fake IL; see the HYPOTHESIS"
+     }
+    ],
+    "override_rel": "taming/tam16/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs"
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0,
+    "hard_markers": 0
+   },
+   "delta": {
+    "errors": -403,
+    "markers": -717,
+    "hard_markers": 0
+   },
+   "baseline_sha256_verified": "3aa4104bbdb51def8a222adbf44693109b515c44addd7c970c16f1f61223f04e",
+   "status": "clean_override",
+   "verdict": "clean 0-error / 0-active-marker / 0-hard-marker full-file override verified in fresh full-tree Roslyn compile; 33 HYPOTHESIS label lines; sha256 6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+   "wip_verifications": []
+  }
+ ]
+}

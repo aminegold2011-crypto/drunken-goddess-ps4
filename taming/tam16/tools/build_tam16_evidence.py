@@ -127,6 +127,7 @@ def main():
                 "note_calls": ilsum["note_calls"],
                 "note_categories": ilsum["note_categories"],
                 "unresolved_addresses": ilsum.get("unresolved_addresses"),
+                "unresolved_address_count": ilsum.get("unresolved_address_count"),
                 "compiler_generated_methods_with_notes": g["compiler_generated_methods_with_notes"]["methods"],
                 "compiler_generated_note_calls": g["compiler_generated_methods_with_notes"]["note_calls"],
                 "game_code_methods_with_notes": g["game_code_methods_with_notes"]["methods"],
@@ -173,7 +174,7 @@ def main():
                 "produced (no partial/stub override delivered)." % (
                     ilsum["methods_with_note"], ilsum["methods_total"], ilsum["note_calls"],
                     g["game_code_methods_with_notes"]["methods"], g["game_code_methods_with_notes"]["note_calls"],
-                    ilsum.get("unresolved_addresses") or 0))
+                    ilsum.get("unresolved_address_count") or 0))
         entry["wip_verifications"] = wip_map.get(rel, [])
         targets.append(entry)
 
@@ -237,7 +238,11 @@ def main():
             t["rel"], b["compile_errors"], b["compile_markers"],
             ("%d / %d" % (aft["errors"], aft["markers"])) if aft else "%d / %d (unchanged)" % (b["compile_errors"], b["compile_markers"]),
             il["methods_with_note"], il["methods_total"], il["note_calls"], il["game_code_note_calls"],
-            il.get("unresolved_addresses") or 0, t["status"]))
+            il.get("unresolved_address_count") or 0, t["status"]))
+    md.append("\nNote: `after err/mk (unchanged)` means no clean override was delivered for that file, so the "
+              "integrated override tree leaves it at baseline; the best helper WIP / negative-control compile "
+              "results for it are listed under \u201cWIP/negative check\u201d in the per-file detail below. "
+              "Those WIPs are NOT delivered as overrides.\n")
     md.append("\n## Per-file detail\n")
     for t in targets:
         b, il = t["baseline"], t["il_audit"]

@@ -1,0 +1,147 @@
+{
+ "schema": "tam16-hypothesis-ledger/1",
+ "generated_at_utc": "2027-01-01T17:33:14Z",
+ "note": "Every line containing HYPOTHESIS in each delivered clean override; values inferred where recovered Cpp2IL IL lost constants/arguments/targets.",
+ "files": {
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+   "bytes": 45738,
+   "lines": 1455,
+   "hypothesis_count": 33,
+   "hypothesis_lines": [
+    {
+     "line": 559,
+     "text": "// HYPOTHESIS (whole method): Cpp2IL lifted Refresh through a synthetic stack"
+    },
+    {
+     "line": 565,
+     "text": "// inferred operand is marked inline with its own HYPOTHESIS note."
+    },
+    {
+     "line": 568,
+     "text": "// HYPOTHESIS: nowPlayer comes from the lost load DataManager.instance.nowPlayer"
+    },
+    {
+     "line": 633,
+     "text": "// HYPOTHESIS: the lifted IL keeps Sprite.get_rect and"
+    },
+    {
+     "line": 643,
+     "text": "// HYPOTHESIS: the PlayerData.age read is lost (note \"+A0\"); the lifted"
+    },
+    {
+     "line": 664,
+     "text": "// HYPOTHESIS: PlayerData.currentMonth (+0x1C) and currentDay (+0x20)"
+    },
+    {
+     "line": 694,
+     "text": "// HYPOTHESIS: the lifted IL null-checks a cell, branches on"
+    },
+    {
+     "line": 714,
+     "text": "// HYPOTHESIS: the lifted IL keeps the _page > 0 guard and the"
+    },
+    {
+     "line": 729,
+     "text": "// HYPOTHESIS: same lost Color selection as _pagePrev; guard is"
+    },
+    {
+     "line": 744,
+     "text": "// HYPOTHESIS: the lifted FitColumns IL (Cpp2IL) keeps the guard, the max-right scan,"
+    },
+    {
+     "line": 750,
+     "text": "// Every inferred operand is listed in the HYPOTHESIS ledger of the tam16 evidence."
+    },
+    {
+     "line": 760,
+     "text": "// HYPOTHESIS: _cells is Text[4, 3] (custom ctor IL_0005); the four lifted loads"
+    },
+    {
+     "line": 776,
+     "text": "// HYPOTHESIS: right edge = Left(..) + Text.preferredWidth (the lifted"
+    },
+    {
+     "line": 788,
+     "text": "// HYPOTHESIS: the lost operand of the lifted \"pivot * val4\" is rect.size"
+    },
+    {
+     "line": 796,
+     "text": "// HYPOTHESIS: the lifted IL computes (0 > num13) and both branches converge on"
+    },
+    {
+     "line": 806,
+     "text": "// HYPOTHESIS: the Vector2 ctor between IL_06a7 and IL_06ab was lost;"
+    },
+    {
+     "line": 905,
+     "text": "// Every operand that Cpp2IL dropped is marked HYPOTHESIS or BLOCKER inline."
+    },
+    {
+     "line": 955,
+     "text": "// HYPOTHESIS: lifted IL_285e-0957 builds \"Table/Head\" + i.ToString() for"
+    },
+    {
+     "line": 971,
+     "text": "// HYPOTHESIS: lifted IL_0957-0a2b / IL_288c-28c1 iterates row 0..3"
+    },
+    {
+     "line": 988,
+     "text": "// HYPOTHESIS: Cpp2IL emitted \"(Text)0\" for array[2..9] (the _cells[...]"
+    },
+    {
+     "line": 1005,
+     "text": "// HYPOTHESIS: lifted IL_1cd5-1e72 / IL_2a4c loops i over array.Length, skips"
+    },
+    {
+     "line": 1081,
+     "text": "// HYPOTHESIS: raw IL dump lines 10168-10243. Cpp2IL emitted the two IL2CPP null"
+    },
+    {
+     "line": 1095,
+     "text": "// HYPOTHESIS: raw IL dump lines 10245-10320, same shape as FindImage above"
+    },
+    {
+     "line": 1107,
+     "text": "// HYPOTHESIS: ILSpy 11 could not decompile this member (delegate-construction"
+    },
+    {
+     "line": 1126,
+     "text": "// HYPOTHESIS: ILSpy 11 could not decompile this member, reconstructed from the"
+    },
+    {
+     "line": 1169,
+     "text": "// HYPOTHESIS: the lifted IL collapses the four root geometry setters onto one"
+    },
+    {
+     "line": 1186,
+     "text": "// HYPOTHESIS: the lifted IL passes four unassigned floats and a bogus (Sprite)N"
+    },
+    {
+     "line": 1198,
+     "text": "// HYPOTHESIS: the four trailing float literals of each lifted NewText call are"
+    },
+    {
+     "line": 1210,
+     "text": "// HYPOTHESIS: Zoom's NewImage rect is lost except the spilling 296/378 literals,"
+    },
+    {
+     "line": 1231,
+     "text": "// HYPOTHESIS: Place() x/w/h for the row are lost; Col's lifted parent frame"
+    },
+    {
+     "line": 1243,
+     "text": "// HYPOTHESIS: PagePrev/PageNext use the generated triangle sprite; PagePrev is"
+    },
+    {
+     "line": 1389,
+     "text": "// HYPOTHESIS: Cpp2IL lifted all four Color(..) initializers to default(Color)"
+    },
+    {
+     "line": 1393,
+     "text": "// values and are NOT recoverable from the fake IL; see the HYPOTHESIS"
+    }
+   ]
+  }
+ }
+}

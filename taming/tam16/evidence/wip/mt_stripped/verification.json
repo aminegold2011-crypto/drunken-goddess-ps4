@@ -1,0 +1,206 @@
+{
+ "schema": "tam16-override-verification/1",
+ "label": "mt_probe_stripped",
+ "generated_at_utc": "2027-01-01T17:30:19Z",
+ "generated_by": "agent-52 (tam16 helper) independent verifier",
+ "pass": false,
+ "fail_reasons": [
+  "MassageTutorial.cs: target not clean after: errors=420 markers=9 hard=0"
+ ],
+ "review_items": [],
+ "tools": {
+  "verify_override_py_sha256": "457beb57e3fa67326957f0a988fb363aef1fd665cd59b547c0cce4508de6c22b",
+  "compile_real_py": "C:\\taming\\tools\\compile_real.py",
+  "compile_real_py_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+  "csaudit_exe_sha256": "0fbb3b98fc2ba9746bc246a555b2d8350d68272e3a67b84d447ac587516e49ac",
+  "python": "3.12.10",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll"
+ },
+ "inputs": {
+  "raw388_root": "C:\\taming\\raw388",
+  "fixtures_root": "C:\\taming\\parse_fixtures",
+  "fixture_cs_count": 4,
+  "layer_order": [
+   "tam02",
+   "tam09",
+   "tam10",
+   "tam11",
+   "tam12_cand",
+   "tam13"
+  ],
+  "layer_applied_at_before_build": {
+   "tam02": 228,
+   "tam09": 2,
+   "tam10": 12,
+   "tam11": 10,
+   "tam12_cand": 253,
+   "tam13": 26
+  },
+  "refs_dir": "C:\\taming\\unityrefs\\refs2",
+  "refs_dll_count": 271,
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203",
+  "after_tree_sha256": "9f28d68dc3ba0dbb7ad47b7eb7599c1e4aa8eb225ed65c61b7399c68c83b0198",
+  "before_compile_source": "cache:wave3_c9f8f268c9b4eaad_compile.json"
+ },
+ "override_roots": [
+  "C:\\dgps4-a52\\work\\tam16\\cand\\mt_probe_stripped\\Assets\\Scripts\\Assembly-CSharp"
+ ],
+ "applied_files": [
+  {
+   "rel": "MassageTutorial.cs",
+   "layer": "Assembly-CSharp",
+   "sha256": "cf5724318064e1c9a5f996b7e94e5966c1cba8c56279dffbe61f882bf1c84ea9",
+   "bytes": 133945
+  }
+ ],
+ "applied_count": 1,
+ "extra_cs_not_in_baseline": [],
+ "expected": [
+  "MassageTutorial.cs"
+ ],
+ "missing_expected": [],
+ "before_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 22866,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "targets": {
+  "MassageTutorial.cs": {
+   "applied": true,
+   "sha256": "cf5724318064e1c9a5f996b7e94e5966c1cba8c56279dffbe61f882bf1c84ea9",
+   "layer": "Assembly-CSharp",
+   "bytes": 133945,
+   "before": {
+    "errors": 420,
+    "markers": 639,
+    "hard_markers": 0
+   },
+   "after": {
+    "errors": 420,
+    "markers": 9,
+    "hard_markers": 0
+   },
+   "delta": {
+    "errors": 0,
+    "markers": -630,
+    "hard_markers": 0
+   },
+   "clean_after": false,
+   "baseline_sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+   "structural": {
+    "base_summary": {
+     "types": 14,
+     "methods": 121,
+     "constructors": 12,
+     "properties": 26,
+     "fields": 140,
+     "empty_like_methods": 10,
+     "methods_with_markers": 58,
+     "parse_errors": 0
+    },
+    "candidate_summary": {
+     "types": 14,
+     "methods": 121,
+     "constructors": 12,
+     "properties": 26,
+     "fields": 140,
+     "empty_like_methods": 10,
+     "methods_with_markers": 5,
+     "parse_errors": 0
+    },
+    "base_lines": 5940,
+    "candidate_lines": 5394,
+    "bytes_before": 166704,
+    "bytes_after": 133945,
+    "non_generated_missing": {
+     "types_missing": [],
+     "methods_missing": [],
+     "constructors_missing": [],
+     "properties_missing": [],
+     "fields_missing": []
+    },
+    "generated_missing_counts": {
+     "types_missing_generated": 0,
+     "methods_missing_generated": 0,
+     "fields_missing_generated": 0
+    },
+    "suspicious_tokens": {
+     "ILSpy could not decompile": 0,
+     "Error decompiling": 0,
+     "NotImplementedException": 0,
+     "TODO": 0,
+     "FIXME": 0,
+     "placeholder": 0,
+     "stub": 0
+    },
+    "suspicious_empties": [],
+    "allowed_empties": [],
+    "generated_empty_like_count": 10,
+    "preprocessor": {},
+    "hypothesis_count": 0,
+    "hypothesis_lines_first20": [],
+    "types_added": [],
+    "methods_added": [],
+    "fields_added": [],
+    "methods_missing_raw_count": 0,
+    "fields_missing_raw_count": 0,
+    "types_missing_raw_count": 0,
+    "throw_statements": 42,
+    "return_statements": 252,
+    "return_null_or_default": 0
+   },
+   "structural_full_fails": [],
+   "fail_reasons": [
+    "target not clean after: errors=420 markers=9 hard=0"
+   ],
+   "review_items": []
+  }
+ },
+ "non_target_changes": {},
+ "non_target_improvements": {},
+ "regressions": {
+  "errors": [],
+  "markers": [],
+  "hard_markers": []
+ },
+ "conservation": {
+  "total_error_delta": 0,
+  "sum_target_error_delta": 0,
+  "sum_non_target_error_delta": 0,
+  "error_delta_conserved": true,
+  "total_marker_delta": -630,
+  "sum_target_marker_delta": -630,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ },
+ "compile_before_stdout_tail": null,
+ "compile_after_stdout_tail": "{\"rc\": 1, \"sources\": 388, \"refs\": 271, \"errors\": 12849, \"files_with_errors\": 111, \"files_zero_error\": 277, \"files_zero_error_zero_markers\": 275}\ntop codes: [('CS0030', 6795), ('CS1061', 1463), ('CS0019', 1235), ('CS0266', 769), ('CS0037', 685), ('CS0122', 680), ('CS0029', 294), ('CS0023', 211), ('CS0104', 169), ('CS0117', 147), ('CS1503', 77), ('CS1510', 67)]"
+}

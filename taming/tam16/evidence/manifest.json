@@ -1,0 +1,54 @@
+{
+ "schema": "tam16-manifest/1",
+ "generated_at_utc": "2027-01-01T17:33:14Z",
+ "generated_by": "agent-52 tam16 owner",
+ "task": "tam16",
+ "cluster": "B",
+ "files": [
+  {
+   "rel": "taming/tam16/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+   "bytes": 45738,
+   "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6"
+  },
+  {
+   "rel": "taming/tam16/evidence/blockers.json",
+   "bytes": 30141,
+   "sha256": "28676ccb3693ce26c97de48988c2b01dd2995309afa7f7e103c7f98203c7e477"
+  },
+  {
+   "rel": "taming/tam16/evidence/blockers.md",
+   "bytes": 5936,
+   "sha256": "6a4bc77646486f228b55caf78a95259438064bbc7cc220781398bc1f60c497db"
+  },
+  {
+   "rel": "taming/tam16/evidence/hypothesis_ledger.json",
+   "bytes": 4632,
+   "sha256": "39c4b09d7cbfedd39a5b69181b3a3d1755bfe1e43cc737723498ad192b72885e"
+  },
+  {
+   "rel": "taming/tam16/evidence/final/compile_after.json",
+   "bytes": 18962,
+   "sha256": "4e45ebe5a554b457c564dfdc7b0b6bcf4f8a6d3c26ba3a5b87385c3f6695d8cb"
+  },
+  {
+   "rel": "taming/tam16/evidence/final/compile_after.log.gz",
+   "bytes": 128729,
+   "sha256": "931dbe78069ef3f37ffe8bf71df84f59d95cdf5d0ccec5806692ca0fab44787f"
+  },
+  {
+   "rel": "taming/tam16/evidence/final/compile_before.json",
+   "bytes": 19008,
+   "sha256": "3fcc0ec0275354db71e0aa1f172412992b9c9cd1c35e0e739b52b2a31011d74f"
+  },
+  {
+   "rel": "taming/tam16/evidence/final/compile_before.log.gz",
+   "bytes": 130830,
+   "sha256": "cefcc82f3c583911fa403af702b2cd55e55e5e8d4a400575c3ae21d3eb42e096"
+  },
+  {
+   "rel": "taming/tam16/evidence/final/verification.json",
+   "bytes": 6486,
+   "sha256": "9b8fc698b5c05e98c899703358a83912b3a087c9bdbe97d28203aefb82c638d3"
+  }
+ ]
+}

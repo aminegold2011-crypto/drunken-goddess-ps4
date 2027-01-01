@@ -1,0 +1,1318 @@
+{
+ "schema": "tam16-override-verification/1",
+ "label": "mt_ilspy",
+ "generated_at_utc": "2027-01-01T17:18:36Z",
+ "generated_by": "agent-52 (tam16 helper) independent verifier",
+ "pass": false,
+ "fail_reasons": [
+  "MassageTutorial.cs: target not clean after: errors=11 markers=893 hard=0",
+  "MassageTutorial.cs: candidate Roslyn parse errors: 11 (first: [{'id': 'CS1525', 'line': 702, 'col': 73, 'msg': \"Invalid expression term 'ref'\"}, {'id': 'CS1525', 'line': 1106, 'col': 74, 'msg': \"Invalid expression term 'ref'\"}])"
+ ],
+ "review_items": [
+  "MassageTutorial.cs: non-generated fields added: ['MassageTutorial::Instance__BackingField']"
+ ],
+ "tools": {
+  "verify_override_py_sha256": "457beb57e3fa67326957f0a988fb363aef1fd665cd59b547c0cce4508de6c22b",
+  "compile_real_py": "C:\\taming\\tools\\compile_real.py",
+  "compile_real_py_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+  "csaudit_exe_sha256": "0fbb3b98fc2ba9746bc246a555b2d8350d68272e3a67b84d447ac587516e49ac",
+  "python": "3.12.10",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll"
+ },
+ "inputs": {
+  "raw388_root": "C:\\taming\\raw388",
+  "fixtures_root": "C:\\taming\\parse_fixtures",
+  "fixture_cs_count": 4,
+  "layer_order": [
+   "tam02",
+   "tam09",
+   "tam10",
+   "tam11",
+   "tam12_cand",
+   "tam13"
+  ],
+  "layer_applied_at_before_build": {
+   "tam02": 228,
+   "tam09": 2,
+   "tam10": 12,
+   "tam11": 10,
+   "tam12_cand": 253,
+   "tam13": 26
+  },
+  "refs_dir": "C:\\taming\\unityrefs\\refs2",
+  "refs_dll_count": 271,
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203",
+  "after_tree_sha256": "aca865c7c77deed0bf7c6e7f358b6998abee3868de4a45b86dc4c8fc3657a821",
+  "before_compile_source": "cache:wave3_c9f8f268c9b4eaad_compile.json"
+ },
+ "override_roots": [
+  "C:\\dgps4-a52\\work\\tam16\\cand\\mt_ilspy\\Assets\\Scripts\\Assembly-CSharp"
+ ],
+ "applied_files": [
+  {
+   "rel": "MassageTutorial.cs",
+   "layer": "Assembly-CSharp",
+   "sha256": "177df2d834ef5cf5b9387847a22a8498a158632fdab8e2337f72089f0b9d7256",
+   "bytes": 198226
+  }
+ ],
+ "applied_count": 1,
+ "extra_cs_not_in_baseline": [],
+ "expected": [
+  "MassageTutorial.cs"
+ ],
+ "missing_expected": [],
+ "before_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 11,
+  "files_with_errors": 1,
+  "files_zero_error": 387,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23750,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "targets": {
+  "MassageTutorial.cs": {
+   "applied": true,
+   "sha256": "177df2d834ef5cf5b9387847a22a8498a158632fdab8e2337f72089f0b9d7256",
+   "layer": "Assembly-CSharp",
+   "bytes": 198226,
+   "before": {
+    "errors": 420,
+    "markers": 639,
+    "hard_markers": 0
+   },
+   "after": {
+    "errors": 11,
+    "markers": 893,
+    "hard_markers": 0
+   },
+   "delta": {
+    "errors": -409,
+    "markers": 254,
+    "hard_markers": 0
+   },
+   "clean_after": false,
+   "baseline_sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+   "structural": {
+    "base_summary": {
+     "types": 14,
+     "methods": 121,
+     "constructors": 12,
+     "properties": 26,
+     "fields": 140,
+     "empty_like_methods": 10,
+     "methods_with_markers": 58,
+     "parse_errors": 0
+    },
+    "candidate_summary": {
+     "types": 14,
+     "methods": 121,
+     "constructors": 12,
+     "properties": 26,
+     "fields": 141,
+     "empty_like_methods": 10,
+     "methods_with_markers": 61,
+     "parse_errors": 11
+    },
+    "base_lines": 5940,
+    "candidate_lines": 6222,
+    "bytes_before": 166704,
+    "bytes_after": 198226,
+    "non_generated_missing": {
+     "types_missing": [],
+     "methods_missing": [],
+     "constructors_missing": [],
+     "properties_missing": [],
+     "fields_missing": []
+    },
+    "generated_missing_counts": {
+     "types_missing_generated": 0,
+     "methods_missing_generated": 0,
+     "fields_missing_generated": 0
+    },
+    "suspicious_tokens": {
+     "ILSpy could not decompile": 0,
+     "Error decompiling": 0,
+     "NotImplementedException": 0,
+     "TODO": 0,
+     "FIXME": 0,
+     "placeholder": 0,
+     "stub": 0
+    },
+    "suspicious_empties": [],
+    "allowed_empties": [],
+    "generated_empty_like_count": 10,
+    "preprocessor": {},
+    "hypothesis_count": 0,
+    "hypothesis_lines_first20": [],
+    "types_added": [],
+    "methods_added": [],
+    "fields_added": [
+     "MassageTutorial::Instance__BackingField"
+    ],
+    "methods_missing_raw_count": 0,
+    "fields_missing_raw_count": 0,
+    "types_missing_raw_count": 0,
+    "throw_statements": 42,
+    "return_statements": 253,
+    "return_null_or_default": 0
+   },
+   "structural_full_fails": [
+    "candidate Roslyn parse errors: 11 (first: [{'id': 'CS1525', 'line': 702, 'col': 73, 'msg': \"Invalid expression term 'ref'\"}, {'id': 'CS1525', 'line': 1106, 'col': 74, 'msg': \"Invalid expression term 'ref'\"}])"
+   ],
+   "fail_reasons": [
+    "target not clean after: errors=11 markers=893 hard=0",
+    "candidate Roslyn parse errors: 11 (first: [{'id': 'CS1525', 'line': 702, 'col': 73, 'msg': \"Invalid expression term 'ref'\"}, {'id': 'CS1525', 'line': 1106, 'col': 74, 'msg': \"Invalid expression term 'ref'\"}])"
+   ],
+   "review_items": [
+    "non-generated fields added: ['MassageTutorial::Instance__BackingField']"
+   ]
+  }
+ },
+ "non_target_changes": {
+  "ActionEntryButton.cs": {
+   "errors": -124,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ActionOrderManager.cs": {
+   "errors": -15,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ArinMood.cs": {
+   "errors": -184,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ArinNextPanel.cs": {
+   "errors": -89,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ArinRequest.cs": {
+   "errors": -387,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "BodyPoseController.cs": {
+   "errors": -150,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "BraPeekSlider.cs": {
+   "errors": -16,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "BubbleLine.cs": {
+   "errors": -20,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ButtonHoverScale.cs": {
+   "errors": -18,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "CharacterInteractionMenu.cs": {
+   "errors": -11,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "CustomerManager.cs": {
+   "errors": -29,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "DemoShowcase.cs": {
+   "errors": -593,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "DialogueManager.cs": {
+   "errors": -165,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "DialogueTrigger.cs": {
+   "errors": -118,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FaceController.cs": {
+   "errors": -147,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FacePartTransitions.cs": {
+   "errors": -423,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FaceZoom.cs": {
+   "errors": -22,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FadeInOut.cs": {
+   "errors": -29,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Hstatus1Manager.cs": {
+   "errors": -4,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LanguageManager.cs": {
+   "errors": -42,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Lobby/DateSkip/DateSkipController.cs": {
+   "errors": -105,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Lobby/DateSkip/DateSkipSidePanel.cs": {
+   "errors": -102,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "errors": -33,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ArinLobbyFlow.cs": {
+   "errors": -84,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "errors": -12,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "errors": -456,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "errors": -35,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LockerEntryDoor.cs": {
+   "errors": -11,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "errors": -217,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "errors": -10,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/TimerGauge.cs": {
+   "errors": -53,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "M1Massage.cs": {
+   "errors": -101,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MRouteMassage.cs": {
+   "errors": -84,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MapManager.cs": {
+   "errors": -92,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageEnding.cs": {
+   "errors": -131,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageGaugeUI.cs": {
+   "errors": -34,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageModeUI.cs": {
+   "errors": -55,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageRejection.cs": {
+   "errors": -22,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ModeRuleHint.cs": {
+   "errors": -105,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "OptionButtons.cs": {
+   "errors": -93,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "OrderSlotDrag.cs": {
+   "errors": -60,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PainFlash.cs": {
+   "errors": -37,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PartCondition.cs": {
+   "errors": -118,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PlaybackSpeedButton.cs": {
+   "errors": -154,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PoseChangeTalk.cs": {
+   "errors": -15,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "RageReaction.cs": {
+   "errors": -159,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "errors": -422,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "errors": -4,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/DanaAssShakeVisual.cs": {
+   "errors": -12,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "errors": -28,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/ExpressionResolver.cs": {
+   "errors": -288,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "errors": -24,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/GuestController.cs": {
+   "errors": -150,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/PlayerActionSequencer.cs": {
+   "errors": -59,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/PlayerController.cs": {
+   "errors": -84,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "errors": -2,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Data/GameState.cs": {
+   "errors": -17,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/UI/ObedienceLevelHint.cs": {
+   "errors": -83,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "errors": -5,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ResultPanel.cs": {
+   "errors": -216,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "S1Massage.cs": {
+   "errors": -181,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SMMassage.cs": {
+   "errors": -109,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SRouteMassage.cs": {
+   "errors": -140,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SaveLoadPanel.cs": {
+   "errors": -30,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SaveSlot.cs": {
+   "errors": -24,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SelfActions.cs": {
+   "errors": -149,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SleepCutController.cs": {
+   "errors": -248,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "StatusPageBuilder.cs": {
+   "errors": -89,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SubPoseTogglePill.cs": {
+   "errors": -105,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TMPro/Examples/Benchmark01_UGUI.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TMPro/Examples/TMP_TextSelector_A.cs": {
+   "errors": -25,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TipToast.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TooltipPanel.cs": {
+   "errors": -248,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "UIManager.cs": {
+   "errors": -103,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "VoiceReferenceReel.cs": {
+   "errors": -230,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "errors": -269,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Legal/CreditsMenu.cs": {
+   "errors": -160,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Legal/LicenseMenu.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/AnalPulse.cs": {
+   "errors": -45,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/ChatTable.cs": {
+   "errors": -76,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "errors": -178,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/DanaLaundryDay.cs": {
+   "errors": -38,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/EEPRoomTooltip.cs": {
+   "errors": -129,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/EroUnlocks.cs": {
+   "errors": -44,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityCycle.cs": {
+   "errors": -130,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityIcon.cs": {
+   "errors": -48,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityPage.cs": {
+   "errors": -158,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityPulse.cs": {
+   "errors": -31,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/HStatus.cs": {
+   "errors": -67,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/HStatusPage.cs": {
+   "errors": -212,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/LobbyCuts.cs": {
+   "errors": -116,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "errors": -1,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/LobbyToast.cs": {
+   "errors": -137,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "errors": -13,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MeasureBody.cs": {
+   "errors": -4,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "errors": -131,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "errors": -403,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "errors": -302,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/ProfileArinLook.cs": {
+   "errors": -182,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "errors": -152,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "errors": -134,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/SpeakerFocus.cs": {
+   "errors": -107,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/StandingFace.cs": {
+   "errors": -100,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/StartButtonGlow.cs": {
+   "errors": -65,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/TimeSlotCard.cs": {
+   "errors": -203,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/XwitterFeed.cs": {
+   "errors": -131,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "errors": -164,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Opening/OpeningIntro.cs": {
+   "errors": -112,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Opening/PlayerNameEntry.cs": {
+   "errors": -272,
+   "markers": 0,
+   "hard_markers": 0
+  }
+ },
+ "non_target_improvements": {
+  "ActionEntryButton.cs": {
+   "errors": -124,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ActionOrderManager.cs": {
+   "errors": -15,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ArinMood.cs": {
+   "errors": -184,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ArinNextPanel.cs": {
+   "errors": -89,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ArinRequest.cs": {
+   "errors": -387,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "BodyPoseController.cs": {
+   "errors": -150,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "BraPeekSlider.cs": {
+   "errors": -16,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "BubbleLine.cs": {
+   "errors": -20,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ButtonHoverScale.cs": {
+   "errors": -18,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "CharacterInteractionMenu.cs": {
+   "errors": -11,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "CustomerManager.cs": {
+   "errors": -29,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "DemoShowcase.cs": {
+   "errors": -593,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "DialogueManager.cs": {
+   "errors": -165,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "DialogueTrigger.cs": {
+   "errors": -118,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FaceController.cs": {
+   "errors": -147,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FacePartTransitions.cs": {
+   "errors": -423,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FaceZoom.cs": {
+   "errors": -22,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "FadeInOut.cs": {
+   "errors": -29,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Hstatus1Manager.cs": {
+   "errors": -4,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LanguageManager.cs": {
+   "errors": -42,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Lobby/DateSkip/DateSkipController.cs": {
+   "errors": -105,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Lobby/DateSkip/DateSkipSidePanel.cs": {
+   "errors": -102,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "errors": -33,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ArinLobbyFlow.cs": {
+   "errors": -84,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "errors": -12,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "errors": -456,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "errors": -35,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LockerEntryDoor.cs": {
+   "errors": -11,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "errors": -217,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "errors": -10,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "LockerMiniGame/TimerGauge.cs": {
+   "errors": -53,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "M1Massage.cs": {
+   "errors": -101,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MRouteMassage.cs": {
+   "errors": -84,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MapManager.cs": {
+   "errors": -92,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageEnding.cs": {
+   "errors": -131,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageGaugeUI.cs": {
+   "errors": -34,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageModeUI.cs": {
+   "errors": -55,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "MassageRejection.cs": {
+   "errors": -22,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ModeRuleHint.cs": {
+   "errors": -105,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "OptionButtons.cs": {
+   "errors": -93,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "OrderSlotDrag.cs": {
+   "errors": -60,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PainFlash.cs": {
+   "errors": -37,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PartCondition.cs": {
+   "errors": -118,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PlaybackSpeedButton.cs": {
+   "errors": -154,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "PoseChangeTalk.cs": {
+   "errors": -15,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "RageReaction.cs": {
+   "errors": -159,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "errors": -422,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "errors": -4,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/DanaAssShakeVisual.cs": {
+   "errors": -12,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "errors": -28,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/ExpressionResolver.cs": {
+   "errors": -288,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "errors": -24,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/GuestController.cs": {
+   "errors": -150,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/PlayerActionSequencer.cs": {
+   "errors": -59,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/PlayerController.cs": {
+   "errors": -84,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "errors": -2,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Data/GameState.cs": {
+   "errors": -17,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/UI/ObedienceLevelHint.cs": {
+   "errors": -83,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "errors": -5,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "ResultPanel.cs": {
+   "errors": -216,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "S1Massage.cs": {
+   "errors": -181,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SMMassage.cs": {
+   "errors": -109,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SRouteMassage.cs": {
+   "errors": -140,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SaveLoadPanel.cs": {
+   "errors": -30,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SaveSlot.cs": {
+   "errors": -24,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SelfActions.cs": {
+   "errors": -149,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SleepCutController.cs": {
+   "errors": -248,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "StatusPageBuilder.cs": {
+   "errors": -89,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "SubPoseTogglePill.cs": {
+   "errors": -105,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TMPro/Examples/Benchmark01_UGUI.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TMPro/Examples/TMP_TextSelector_A.cs": {
+   "errors": -25,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TipToast.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "TooltipPanel.cs": {
+   "errors": -248,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "UIManager.cs": {
+   "errors": -103,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "VoiceReferenceReel.cs": {
+   "errors": -230,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "errors": -269,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Legal/CreditsMenu.cs": {
+   "errors": -160,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Legal/LicenseMenu.cs": {
+   "errors": -19,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/AnalPulse.cs": {
+   "errors": -45,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/ChatTable.cs": {
+   "errors": -76,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "errors": -178,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/DanaLaundryDay.cs": {
+   "errors": -38,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/EEPRoomTooltip.cs": {
+   "errors": -129,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/EroUnlocks.cs": {
+   "errors": -44,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityCycle.cs": {
+   "errors": -130,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityIcon.cs": {
+   "errors": -48,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityPage.cs": {
+   "errors": -158,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/FertilityPulse.cs": {
+   "errors": -31,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/HStatus.cs": {
+   "errors": -67,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/HStatusPage.cs": {
+   "errors": -212,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/LobbyCuts.cs": {
+   "errors": -116,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "errors": -1,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/LobbyToast.cs": {
+   "errors": -137,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "errors": -13,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MeasureBody.cs": {
+   "errors": -4,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "errors": -131,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "errors": -403,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "errors": -302,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/ProfileArinLook.cs": {
+   "errors": -182,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "errors": -152,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "errors": -134,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/SpeakerFocus.cs": {
+   "errors": -107,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/StandingFace.cs": {
+   "errors": -100,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/StartButtonGlow.cs": {
+   "errors": -65,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/TimeSlotCard.cs": {
+   "errors": -203,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Lobby/XwitterFeed.cs": {
+   "errors": -131,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "errors": -164,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Opening/OpeningIntro.cs": {
+   "errors": -112,
+   "markers": 0,
+   "hard_markers": 0
+  },
+  "WRMY/Opening/PlayerNameEntry.cs": {
+   "errors": -272,
+   "markers": 0,
+   "hard_markers": 0
+  }
+ },
+ "regressions": {
+  "errors": [],
+  "markers": [],
+  "hard_markers": []
+ },
+ "conservation": {
+  "total_error_delta": -12838,
+  "sum_target_error_delta": -409,
+  "sum_non_target_error_delta": -12429,
+  "error_delta_conserved": true,
+  "total_marker_delta": 254,
+  "sum_target_marker_delta": 254,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ },
+ "compile_before_stdout_tail": null,
+ "compile_after_stdout_tail": "{\"rc\": 1, \"sources\": 388, \"refs\": 271, \"errors\": 11, \"files_with_errors\": 1, \"files_zero_error\": 387, \"files_zero_error_zero_markers\": 275}\ntop codes: [('CS1525', 11)]"
+}
