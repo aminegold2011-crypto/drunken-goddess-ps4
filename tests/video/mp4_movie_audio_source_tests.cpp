@@ -192,6 +192,14 @@ class Sha256 {
 // Independent reference decode (mirrors tests/video/aac_decode_tests.cpp):
 // decode every AU, drop outputDelay + max(0, editMediaTime) frames at the
 // head, keep round(duration * rate) frames, zero-pad the tail.
+//
+// The two head offsets are distinct and therefore additive, not aliases:
+// FDK's outputDelay (1024) is the decoder's inherent priming delay for the
+// raw AAC stream, while editMediaTime (1024 in the prepared uniform720 pack)
+// is the MP4 edit-list media_time written by the FFmpeg AAC muxer to skip
+// encoder priming. Prepared/logo lag tests against an independent FFmpeg CLI
+// decode confirm lag-0 alignment with the sum (see
+// reports/evidence/fix05/agent56/).
 // ---------------------------------------------------------------------------
 struct ReferencePcm {
   bool opened = false;

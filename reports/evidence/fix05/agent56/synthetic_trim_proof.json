@@ -1,0 +1,68 @@
+{
+ "input": {
+  "file": "syn/av.mp4",
+  "content": "1.0 s 440 Hz stereo sine + testsrc H.264, FFmpeg native AAC 128k, 48000 Hz stereo",
+  "audio_elst_media_time": 1024,
+  "source_frames": 48000
+ },
+ "port_probe_line": "open_ok=1 frames=48000 accessUnits=48 AUsDecoded=48 decodeErrors=0 tails=896 headTrim=2048 outputDelay=1024 editMediaTime=1024 duration=1.000000 failed=0 err= pcm=C:\\dgps4-a56\\work\\fix05_agent56\\syn\\av_port.pcm",
+ "fdk_raw_probe_line": "aus=48 raw_frames=49152 errs=0 outputDelay=1024 frameSize=1024",
+ "port_frames": 48000,
+ "ffmpeg_cli_frames": 48000,
+ "fdk_raw_frames": 49152,
+ "input_frames": 48000,
+ "port_equals_fdk_raw_after_headtrim": {
+  "content_frames": 47104,
+  "mse": 0.0,
+  "max_abs": 0,
+  "tail_zero_frames": 896,
+  "port_tail_all_zero": true
+ },
+ "fdk_raw_vs_input_alignment_mse_equal_window_46080": {
+  "0": {
+   "compared_frames": 46080,
+   "mse_both_channels": 7026628.635872396,
+   "max_abs": 3898
+  },
+  "1024": {
+   "compared_frames": 46080,
+   "mse_both_channels": 14491865.217122396,
+   "max_abs": 5502
+  },
+  "2048": {
+   "compared_frames": 46080,
+   "mse_both_channels": 100.66684027777778,
+   "max_abs": 166
+  },
+  "3072": {
+   "compared_frames": 46080,
+   "mse_both_channels": 14727814.734461805,
+   "max_abs": 5453
+  }
+ },
+ "port_vs_ffmpeg_cli": {
+  "content_frames_compared": 47104,
+  "content_mse": 0.05069633152173913,
+  "content_max_abs": 1,
+  "full_full_mse_including_896_tail_frames": 78047.95658333333,
+  "lag_content_mse": {
+   "-2048": 7156714.66206239,
+   "-1024": 14724773.477214942,
+   "-512": 11302068.148322903,
+   "0": 0.051021904948171326,
+   "512": 11301584.63074516,
+   "1024": 14725710.86778799,
+   "2048": 7155829.653652455
+  }
+ },
+ "tail_nuance": {
+  "explanation": "FDK raw has 49152 frames (48 AUs * 1024); the source trims outputDelay 1024 + editMediaTime 1024 = 2048 and therefore has 47104 real frames for the 48000-frame presentation, zero-padding the last 896 frames. FFmpeg CLI decodes the full 48000 frames (its 48 AUs place content through frame 47999), so on this synthetic clip the zero-padded tail loses the final 896 signal frames and inflates the full-file MSE; over the 47104 common content frames FDK and FFmpeg agree to MSE 0.05.",
+  "port_last_nonzero_frame": 47103,
+  "ffmpeg_last_nonzero_frame": 47999,
+  "input_last_nonzero_frame": 47999,
+  "port_zero_padded_frames": 896,
+  "port_vs_input_mse_tail_896": 4178677.859375,
+  "ffmpeg_vs_input_mse_tail_896": 3.517857142857143,
+  "game_pack_impact": "In the real prepared pack the logos' last 400 frames are already digitally silent in both FDK and FFmpeg decodes (last nonzero frame 1,944,196 in both), so the zero-padded FDK tail causes no audible/sample loss for the shipped pack. 81 of 84 audio tracks are encoded silence; only the 3 logos are non-silent."
+ }
+}

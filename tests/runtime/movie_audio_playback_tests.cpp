@@ -10,7 +10,12 @@
 //   Event/T_EVENT_010_090.mp4   52,000-frame edit-list movie0 anchor
 //   Fam/T_FAM_RULE_CUTIN.mp4    no audio track (fail-closed)
 // Optional prepared uniform720 pack from DG_VIDEO_MOVIE_DIR (editMediaTime
-// 1024 -> headTrim 2048, tail zero-padding).
+// 1024 -> headTrim 2048, tail zero-padding). Pinned prepared-pack FNV goldens
+// apply only when the MP4 bytes match the recorded reference-pack SHA-256:
+// FFmpeg's native AAC/x264 encoders are host-CPU/SIMD dependent, so a pack
+// regenerated on a different CPU can differ by a byte or two. For a
+// non-reference pack the test still verifies structural invariants and that
+// playback grains equal the source's sequential PCM.
 #if defined(__ORBIS__)
 #error "movie_audio_playback_tests.cpp is a host-only test"
 #endif
@@ -22,6 +27,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -59,6 +65,19 @@ float refPcm16ToFloat(int16_t value) {
 std::string sha256Pcm16(const std::vector<int16_t>& pcm, size_t frames) {
   dg::runtime::Sha256 sha;
   sha.update(pcm.data(), frames * kMovieAudioChannels * sizeof(int16_t));
+  return sha.finalHex();
+}
+
+std::string sha256File(const std::filesystem::path& path) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return {};
+  dg::runtime::Sha256 sha;
+  char buf[1 << 16];
+  while (in) {
+    in.read(buf, sizeof(buf));
+    const std::streamsize n = in.gcount();
+    if (n > 0) sha.update(buf, static_cast<size_t>(n));
+  }
   return sha.finalHex();
 }
 
@@ -213,15 +232,21 @@ void testPlaybackPreparedPack() {
     uint64_t frames;
     uint64_t tailZeros;
     const char* fnv;
+    const char* sha256;  // reference-pack MP4 bytes the FNV golden applies to
   };
   // 52 AUs*1024 - headTrim 2048 = 51200 raw frames -> 800 zero-padded frames
   // of the 52000-frame presentation; movie_01: 111 AUs -> 384; movie_68:
   // 1902 AUs - 2048 = 1945600 raw -> 400. (tailZeroFrames is cumulative over
-  // deliveries, so these are the full-drain values.)
+  // deliveries, so these are the full-drain values.) The sha256 values are
+  // the output hashes recorded in
+  // reports/evidence/fix05/agent2/prepared_720_manifest.json.
   const Expected expected[] = {
-      {"movie_00.mp4", 52000, 800, "65f1b509c0659983"},
-      {"movie_01.mp4", 112000, 384, "a2d00c698de50b83"},
-      {"movie_68.mp4", 1946000, 400, "b0ce52ee0aa98ed8"},
+      {"movie_00.mp4", 52000, 800, "65f1b509c0659983",
+       "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275"},
+      {"movie_01.mp4", 112000, 384, "a2d00c698de50b83",
+       "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42"},
+      {"movie_68.mp4", 1946000, 400, "b0ce52ee0aa98ed8",
+       "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"},
   };
   std::error_code ec;
   const fs::path root(env);
@@ -229,6 +254,8 @@ void testPlaybackPreparedPack() {
             std::string("not a directory: ") + root.string());
   if (!fs::is_directory(root, ec)) return;
   size_t checked = 0;
+  size_t referencePackFiles = 0;
+  size_t hostDriftedFiles = 0;
   for (const Expected& e : expected) {
     const fs::path path = root / e.name;
     if (!fs::is_regular_file(path, ec)) {
@@ -281,9 +308,32 @@ void testPlaybackPreparedPack() {
                                       std::to_string(content));
     CHECK_MSG(zeros == (grains * kGrain - e.frames),
               std::string(e.name) + ": pad=" + std::to_string(zeros));
-    CHECK_MSG(hex64(hash) == e.fnv,
-              std::string(e.name) + ": PCM fnv=" + hex64(hash) +
-                  " expected=" + e.fnv);
+    // Playback grains must reproduce the source's sequential PCM exactly.
+    std::vector<int16_t> refPcm;
+    std::string refErr;
+    CHECK_MSG(loadReferencePcm(path, e.frames, &refPcm, &refErr),
+              std::string(e.name) + ": reference decode: " + refErr);
+    if (refPcm.size() == static_cast<size_t>(e.frames) * kMovieAudioChannels) {
+      const uint64_t refHash =
+          fnv1a64(refPcm.data(), refPcm.size() * sizeof(int16_t));
+      CHECK_MSG(hash == refHash,
+                std::string(e.name) + ": grain PCM fnv=" + hex64(hash) +
+                    " != source PCM fnv=" + hex64(refHash));
+    }
+    const std::string fileSha = sha256File(path);
+    if (fileSha == e.sha256) {
+      ++referencePackFiles;
+      CHECK_MSG(hex64(hash) == e.fnv,
+                std::string(e.name) + ": PCM fnv=" + hex64(hash) +
+                    " expected=" + e.fnv);
+    } else {
+      ++hostDriftedFiles;
+      std::cout << "playback_prepared: " << e.name
+                << " sha256=" << fileSha
+                << " differs from reference pack " << e.sha256
+                << " (host-dependent native encoder output); pinned FNV "
+                   "skipped, source-consistent PCM verified\n";
+    }
     CHECK_MSG(pb.atEnd(), std::string(e.name) + ": atEnd false");
     CHECK_MSG(pb.source().tailZeroFrames() == e.tailZeros,
               std::string(e.name) + ": tailZeroFrames=" +
@@ -304,6 +354,9 @@ void testPlaybackPreparedPack() {
   }
   CHECK_MSG(checked == 3, "prepared files checked=" +
                               std::to_string(checked));
+  std::cout << "playback_prepared: referencePackFiles="
+            << referencePackFiles
+            << " hostDriftedFiles=" << hostDriftedFiles << "\n";
 }
 
 // ---------------------------------------------------------------------------
