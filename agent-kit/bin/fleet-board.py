@@ -52,9 +52,9 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-# DG tasks keep a small core helper pool (extra DG review/verify helpers are
-# assigned explicitly by the phone dispenser); Taming absorbs the rest of the fleet.
-MAX_AUTO_HELPERS = 6
+# 2026-12-31 user directive: all 60 agents work the remaining DG slices (p93/p95)
+# plus the Taming follow-ups once p95 unlocks them; allow every idle agent to auto-join.
+MAX_AUTO_HELPERS = 60
 TAMING_MAX_AUTO_HELPERS = 0  # Taming paused 2026-12-30 per user directive; all 60 agents on DG remaining slices
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
@@ -782,15 +782,30 @@ def cmd_next(args):
         help_candidates.append((score, active_h, t.get("priority", 50), t["id"], t))
     help_candidates.sort(key=lambda x: x[:4])
     for _, _, _, _, t in help_candidates:
-        explicit = bool(board["claims"].get(t["id"], {}).get("payload", {}).get("help"))
+        tid = t["id"]
+        explicit = bool(board["claims"].get(tid, {}).get("payload", {}).get("help"))
         note = "auto-offered help from board next" if explicit else "auto-joined active task from board next"
-        payload = {"task": t["id"], "agent": agent, "role": "helper", "status": "active",
+        key = f"agent-{agent}"
+        existing_h = board["helpers"].get(tid, {}).get(key)
+        payload = {"task": tid, "agent": agent, "role": "helper", "status": "active",
                    "note": note, "ts": now_utc()}
-        sha = make_commit(cwd, payload)
-        ok, msg = push_ref(cwd, sha, f"refs/heads/helpers/{t['id']}/agent-{agent}")
+        if existing_h:
+            prev = existing_h.get("payload") or {}
+            if prev.get("status") != "done":
+                continue
+            # 2027-01-01 fix: rotate a finished helper into another round by
+            # fast-forwarding the existing helper ref. The old code created an
+            # orphan commit and pushed it non-force to an existing ref, which
+            # was rejected (non-fast-forward), leaving idle agents with NO_WORK.
+            payload["round"] = int(prev.get("round") or 1) + 1
+            payload["previous_note"] = " ".join(str(prev.get("note") or "").split())[:160]
+            sha = make_commit(cwd, payload, parents=[existing_h["sha"]])
+        else:
+            sha = make_commit(cwd, payload)
+        ok, msg = push_ref(cwd, sha, f"refs/heads/helpers/{tid}/{key}")
         if ok:
             board = read_board(cwd)
-            return _emit_next(args, find_task(board["tasks"], t["id"]), "offered-help", board)
+            return _emit_next(args, find_task(board["tasks"], tid), "offered-help", board)
     # 5. No work
     if args.json:
         print(json.dumps({"action": "none", "reason": "no unclaimed task or help request available", "counts": counts(board)}, indent=2))
