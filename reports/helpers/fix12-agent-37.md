@@ -332,3 +332,187 @@ Environment: Windows RDP `agent-37`, MinGW-w64 g++ 14.2.0
   `OnGrowthFinished` (`0x144d89400`) -> `WB_LevelUpOk` popup state into host
   presentation if a future decode covers the dialog's OK property/animation;
   do not merge it into this helper commit.
+
+## Round 3 — owner final merge, growth regression fix, and player Busted (+0x120) IsFamOverkill fix
+
+### Summary
+
+Round 3 helper assignment for `fix12` (owner agent-20, final head
+`af2ddd78`). The owner final tree was merged into `agent-37/help-fix12` at
+merge commit `daa4adbb` (parents: round-2 head `dd54ee00`, owner final
+`af2ddd78`). Relative to `af2ddd78` the branch deletes nothing
+(`git diff --diff-filter=D --name-status af2ddd78` is empty); the net
+contribution is the round-2 P03-C growth-widget slice, the growth regression
+fix found after that merge, and the new player-Busted overkill fix.
+
+Commits added in round 3 (on top of `daa4adbb`):
+
+- `fbc5ff6d` growth-widget merge fix (1 file, +9/-3): decoded growth-widget
+  commands apply immediately again instead of waiting behind the owner's timed
+  `PendingScriptEffect` queue.
+- `27eb5600` player_busted (`byte_0x120`) fix: 12 files, +208/-19 (7 source
+  files, 5 test files). Verified in a scratch detached worktree that this
+  single commit cherry-picks cleanly onto `af2ddd78` (exit 0; only
+  `main_game_session.cpp` and `runtime_engine.cpp` auto-merged), so the owner
+  can take the overkill fix without taking the growth slice.
+- final commit: this report section plus
+  `reports/evidence/fix12/agent-37/round3/` (25 files).
+
+### Findings
+
+1. **Owner final `af2ddd78` does not contain the round-2 growth-widget
+   slice.** Merging it keeps the slice with zero deletions vs `af2ddd78`.
+   Conflicts were resolved in `src/gameplay/main_game_session.{h,cpp}`: kept
+   owner `set_bgm_volume`, timed `PendingScriptEffect` (`due_seconds`,
+   `queue_effect`, `apply_script_effects_due`) and save-service ending dedup,
+   plus the round-2 growth-widget state/`RetryText` override. Round 2's
+   `b21995d4` was never merged into owner final.
+2. **Merge-induced regression (fixed in `fbc5ff6d`).** On the raw merge tree
+   `daa4adbb`, ctest was 205/206: only
+   `gameplay.fix12_agent37_growth_widget` failed (2/4 tests, 84 failed checks,
+   e.g. `last_command=None expected=ShowGrowthScreen`), while the other 205
+   tests and `dg_gameplay_session_tests` 69/69 passed. Cause: the merge
+   resolution routed the three growth branches through the owner's
+   `queue_effect`, deferring them behind wait barriers; the decoded
+   `CS_EVENT_*` scripts expect the widget state at execution time (as in round
+   2 `b21995d4` and in `RuntimePresentationService`). Fix: those three
+   branches call `apply_script_effect(*this, effect)` directly; ending, fade
+   and BGM effects keep the wait-ordered queue. Growth tests return to 4/4.
+3. **Original bug confirmed by own disassembly and a57 audits:** the recovered
+   `IsFamOverkill` `0x144df26b0` reads the Fam status overflow
+   (`GetExcessAlcohol` `0x144daa4d0` = `max(0, [rcx+0x124]-[rcx+0x12c])`),
+   margin `rule[+0xec]` clamped min 1 / default 10, and the player status byte
+   `+0x120`: `cmpb $0x0,0x120(%rdx)` at `0x144df273c` and
+   `test %dl,%dl; jne 0x144df2779` at `0x144df2763`-`0x144df276a`; a nonzero
+   byte forces false. The `IsBusted` getter `0x144cf8d30` reads the same byte
+   `+0x120`. `CalcVictoryCoinReward` `0x144ded2b0` calls `IsFamOverkill` at
+   `0x144ded350` and adds `max(rule[+0xf0],0; default 5) * excess`.
+   `tools/parity/fix12_agent57_overkill_exe_audit.py --exe <original exe>`
+   -> PASS 8/8 checks including
+   `is_fam_overkill_player_status_byte_0x120_must_be_zero` (json sha256
+   `b2f9ac0c...c60b3` in round-2 notes; round-3 copy in
+   `round3/a57_overkill_exe_audit.json`). Before this fix
+   `src/gameplay/scoring.cpp` hardcoded `byte_0x120 = 0` in both
+   `evaluate_victory_coin_reward` and `evaluate_overkill`, while the recovered
+   model `rec::is_fam_overkill`/`rec::calc_victory_coin_reward` in
+   `scoring_recovered.cpp` already honored the byte.
+4. **Runtime behavior.** `ctx.last_player_busted` / `last_fam_busted` are now
+   derived from `is_bust_outcome(app.outcome)` (`Busted || OverkillBusted`,
+   matching `bar_rules` `out.busted` / byte `+0x120`; `Safe` and
+   `LastCallReset` excluded) before `evaluate_overkill`, and forwarded to
+   `evaluate_overkill`, `evaluate_session_victory_coin`, the story bridge
+   `apply_fam_overkill`, and `runtime_engine.cpp`'s
+   `on_overkill_evaluated` -> `apply_battle_overkill`. The values themselves
+   were already computed in the same Cheer state, just after overkill and
+   before `busted_select`; only the timing moved earlier. Before the fix a
+   simultaneous both-bust (player 17/14, Fam 17/6, excess 11 >= margin 10)
+   yielded `overkill=true`, `overkill_excess=11`, victory-coin base
+   `2*34 + 5*11 = 123`; after the fix `overkill=false`, `overkill_excess=0`,
+   base `2*34 = 68` with no `ShowOverkillBonus`. A safe player with Fam bust
+   (1/14, Fam 109/6, excess 103) still yields `overkill=true` and base
+   `2*110 + 5*103 = 735`. `CS_Battle_Draw` always runs `AddCoinBattleWin`
+   (requires_overkill=false), so the both-bust branch pays 68; Win / Event 110
+   bonus commands stay gated on `BCS_ChobiCondition_FamOverkill`. No trace
+   line formats or texts were changed, so existing pins are unchanged.
+
+### Changes
+
+- `src/gameplay/main_game_session.cpp`: growth branches apply directly
+  (`fbc5ff6d`); bust flags derived before overkill and passed to
+  `evaluate_overkill` (line 2279), `evaluate_session_victory_coin` (line
+  2608), and the story bridge (line 3993) (`27eb5600`).
+- `src/gameplay/scoring.h`, `src/gameplay/scoring.cpp`:
+  `VictoryCoinInput::player_busted`, `OverkillEvaluation::player_busted`, 4th
+  `evaluate_overkill` parameter; the status object's `byte_0x120` is now taken
+  from the flag in both `evaluate_victory_coin_reward` and `evaluate_overkill`
+  (hooks see the corrected reference predicate).
+- `src/event_runtime/include/dg/event_runtime/condition_providers.hpp` +
+  `src/event_runtime/src/condition_providers.cpp`: `apply_fam_overkill(...,
+  bool player_busted = false)`.
+- `src/event_runtime/include/dg/event_runtime/event_router.hpp` +
+  `src/event_runtime/src/event_router.cpp`: `apply_battle_overkill(...,
+  bool player_busted = false)`.
+- `src/ps4_app/runtime_engine.cpp`: `on_overkill_evaluated` passes
+  `ctx.last_player_busted`.
+- Tests:
+  - `tests/gameplay/test_main_game_session_results.cpp`:
+    `fix12_agent37_player_busted_suppresses_fam_overkill` (both-bust
+    regression with trace/victory-coin/add-coin/state assertions plus a
+    safe-player Fam-bust control).
+  - `tests/gameplay/test_p16_agent47_scoring_facade.cpp`: `make_status(bool)`,
+    busted `VictoryCoinInput` parity against `rec::calc_victory_coin_reward`,
+    and `evaluate_overkill(24, 14, hooks, true)` predicate/hook checks.
+  - `tests/event_runtime/test_event_conditions.cpp`,
+    `tests/event_runtime/test_event_router.cpp`: `player_busted=true`
+    suppresses `battle.fam_overkill` and the router stream.
+- Evidence in `reports/evidence/fix12/agent-37/round3/`: disassembly excerpts
+  (`is_fam_overkill_144df26b0.txt`,
+  `calc_victory_coin_reward_144ded2b0.txt`,
+  `get_excess_alcohol_144daa4d0.txt`, `is_busted_getter_144cf8d30.txt`),
+  `a57_overkill_exe_audit.json`, `source_sha256.txt`, and logs `ctest.txt`,
+  `session_tests.txt`, `growth_widget_tests.txt`,
+  `growth_widget_audit.{txt,json}`, `scoring_facade_tests.txt`,
+  `event_runtime_tests.txt`, `overkill_bridge_tests.txt`, `pin_audit.txt`,
+  `p07_validate_exe.txt`, `par03_boundary.txt`, `par03_independent.txt`,
+  `a57_overkill_branch_audit.txt`, `p20_scoring_flow_audit.{txt,json}`,
+  `ref_flow.txt`, `ref_flow_evidence.json`, `unittest_parity.txt`,
+  `build_incremental.txt`.
+
+### Verification
+
+All checks ran on the final tree (equivalent to commit `27eb5600` plus this
+report/evidence) in worktree `...\Temp\opencode\a37-fix12-r3`, build dir
+`...\Temp\opencode\a37-r3-build` (MinGW g++ 14.2.0, CMake 3.31.6, Ninja, 4
+jobs, Release). Original exe: sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+151,393,064 B.
+
+| check | result |
+| --- | --- |
+| `cmake --build <build> -j 4` | exit 0 final incremental build (log `build_incremental.txt`; all affected test binaries relinked 11:45) |
+| `ctest --test-dir <build> -j 4 --output-on-failure` | `100% tests passed, 0 tests failed out of 206` (21.92 s); raw merge baseline was 205/206 |
+| `dg_gameplay_session_tests.exe` | `70/70 tests passed, 0 failed checks` (baseline merge tree 69/69; +1 new regression test) |
+| `dg_fix12_agent37_growth_widget_tests.exe` | `4/4 tests passed, 0 failed checks` (baseline merge tree 2/4, 84 failed checks) |
+| `dg_p16_agent47_scoring_facade_tests.exe` | `8/8 tests passed, 0 failed checks` |
+| `dg_event_runtime_tests.exe` | `98 test(s) run, 0 failed` |
+| `dg_fix12_agent51_overkill_bridge_tests.exe` | `PASS` |
+| `fix12_agent37_growth_widget_audit.py --harness <growth tests>` | `summary: 60/60 checks passed, 0 failed`; recorded source hashes match `round3/source_sha256.txt` |
+| `fix12_pin_consistency_audit.py --repo-root . --build-dir <build>` | `verdict=PASS`, pins `40 checked, 0 stale/missing`; r15 `598 entries/153 ticks/hash=84d8b725fc947348` (seed 12345 `e8295db5d337a882`), p20 `770 records/768 body/106,429 B sha256=a079ce1b...8f77 final_tick=2795 deterministic=True`; r15/p20 artifacts OK without refresh |
+| `python tools\gameplay\p07_validate.py --exe <original exe>` | `OVERALL PASS` (hashes 5/5, vectors 476/476, dossier 30/30, constants 111/111, exe 88/88 + data 14/14) |
+| `par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness <build>\bin\dg_p16_agent5_scoring_conformance.exe` | `boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS` |
+| `par03_independent_exe_audit.py --exe <original exe> --candidate-root . --data-dir analysis\gameplay\extracted\data` | `checks=216 passed=216 failed=0 verdict=PASS` |
+| `fix12_agent57_overkill_branch_audit.py` | `checks=17 passed=17 failed=0 verdict=PASS` |
+| `fix12_agent57_overkill_exe_audit.py --exe <original exe>` | `checks_passed=8 checks_total=8 verdict=PASS` |
+| `p20_agent47_scoring_flow_audit.py --trace analysis\parity\p20_full_playthrough.trace.jsonl` | `checks passed: 79/79`, `RESULT: PASS` |
+| `p20_agent21_reference_flow\run_reference_flow.py --runs 2` | `records=818 bytes=146463 sha256=e11f4bbe...0219 runs=2 deterministic=true checks=63 passed`, exit 0 |
+| `python -m unittest discover -s tests\parity -p "test_*.py"` | `Ran 407 tests ... OK (skipped=4)` |
+| `git diff --check` | exit 0 |
+
+### What failed / limitations
+
+- The raw merged tree `daa4adbb` failed `gameplay.fix12_agent37_growth_widget`
+  (2/4 tests, 84 checks) until `fbc5ff6d`; this is recorded above and fixed.
+- No PS4 hardware or live original-game runtime capture was available in this
+  environment; console behavior and the visual overkill widget remain
+  console-PENDING. All claims here are host/exe/disassembly based.
+- Owner `reports/tasks/fix12.md` and `reports/evidence/fix12/agent-20/` were
+  left untouched. The owner's documented session test count 69/69 becomes
+  70/70 once this slice is merged (one added regression test).
+- The growth-widget popup visual lifecycle gap from round 2 remains as stated
+  above; this round did not regress it.
+
+### Handoff / Next steps
+
+- **Owner a20**: `af2ddd78` is an ancestor of the pushed branch. Either merge
+  / fast-forward `agent-37/help-fix12` (zero deletions vs `af2ddd78`) or
+  cherry-pick `27eb5600` for the player_busted fix alone (verified clean on
+  `af2ddd78`, 12 files +208/-19, independent of the growth slice). If taking
+  the growth slice too, include `daa4adbb` + `fbc5ff6d` (or just merge the
+  branch).
+- Any other caller constructing a scoring status for a busted player must set
+  `VictoryCoinInput::player_busted` / pass `player_busted=true`; defaults stay
+  `false`, preserving previous behavior for non-busted players.
+- After integration re-run `ctest` and
+  `fix12_agent37_growth_widget_audit.py`; the pin audit should still pass
+  without `--refresh` because no trace text/format changed.
+- No PS4 console build/run was performed in this round.

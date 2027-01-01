@@ -1,0 +1,7 @@
+0000000144daa4d0 <.text+0x4da94d0>:
+   144daa4d0:	8b 91 24 01 00 00    	mov    0x124(%rcx),%edx
+   144daa4d6:	33 c0                	xor    %eax,%eax
+   144daa4d8:	2b 91 2c 01 00 00    	sub    0x12c(%rcx),%edx
+   144daa4de:	85 d2                	test   %edx,%edx
+   144daa4e0:	0f 4f c2             	cmovg  %edx,%eax
+   144daa4e3:	c3                   	ret

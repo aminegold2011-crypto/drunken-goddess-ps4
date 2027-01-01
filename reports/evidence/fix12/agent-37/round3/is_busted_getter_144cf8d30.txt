@@ -1,0 +1,16 @@
+0000000144cf8d30 <.text+0x4cf7d30>:
+   144cf8d30:	48 8b 42 20          	mov    0x20(%rdx),%rax
+   144cf8d34:	45 33 c9             	xor    %r9d,%r9d
+   144cf8d37:	48 85 c0             	test   %rax,%rax
+   144cf8d3a:	41 0f 95 c1          	setne  %r9b
+   144cf8d3e:	4c 03 c8             	add    %rax,%r9
+   144cf8d41:	4c 89 4a 20          	mov    %r9,0x20(%rdx)
+   144cf8d45:	0f b6 81 20 01 00 00 	movzbl 0x120(%rcx),%eax
+   144cf8d4c:	41 88 00             	mov    %al,(%r8)
+   144cf8d4f:	c3                   	ret
+   144cf8d50:	48 8b 42 20          	mov    0x20(%rdx),%rax
+   144cf8d54:	45 33 c9             	xor    %r9d,%r9d
+   144cf8d57:	48 85 c0             	test   %rax,%rax
+   144cf8d5a:	41 0f 95 c1          	setne  %r9b
+   144cf8d5e:	4c                   	rex.WR
+   144cf8d5f:	03                   	.byte 0x3
