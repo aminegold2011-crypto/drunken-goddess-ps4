@@ -161,3 +161,26 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_window_fallback_tests COMMAND dg_ps4_window_fallback_tests)
 endif()
+
+# fix10 helper (agent-43): independent original-vs-port RuntimeEngine BCS
+# persistence acceptance harness.  Prints ROW/OBS evidence lines; no add_test
+# so the pre-fix baseline stays a green build (use --gate on the fixed tree).
+add_executable(dg_fix10_agent43_runtime_bcs test_fix10_agent43_runtime_bcs.cpp)
+target_link_libraries(dg_fix10_agent43_runtime_bcs PRIVATE
+  dg_ps4_app
+  dg_save
+  dg_persistence
+  dg_ui
+  dg_warnings
+)
+target_compile_features(dg_fix10_agent43_runtime_bcs PRIVATE cxx_std_17)
+set_target_properties(dg_fix10_agent43_runtime_bcs PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_fix10_agent43_runtime_bcs PRIVATE
+  DG_RUNTIME_ENGINE_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+  DG_SAVE_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../src/save/tests/fixtures"
+)
+if(MSVC)
+  target_compile_options(dg_fix10_agent43_runtime_bcs PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_fix10_agent43_runtime_bcs PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
