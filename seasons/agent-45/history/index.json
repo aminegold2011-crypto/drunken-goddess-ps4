@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-45",
   "branch": "agent-45/session-log",
-  "latest": "20270101T060137Z-sesd3053",
-  "updated_at": "2027-01-01T06:01:39Z",
+  "latest": "20270101T072005Z-sesd3015",
+  "updated_at": "2027-01-01T07:20:07Z",
   "seasons": [
     {
       "id": "20261231T134005Z-sesd33ab",
@@ -130,6 +130,20 @@
       "json": "history/20270101T060137Z-sesd3053.json",
       "md_bytes": 1824068,
       "json_bytes": 1929914
+    },
+    {
+      "id": "20270101T072005Z-sesd3015",
+      "archived_at": "2027-01-01T07:20:05Z",
+      "session_id": "ses_d30153ceaffe5NMyBd2vHKfegn",
+      "title": "fix05 PS4 video decode backend",
+      "reason": "free_limit_replace",
+      "run_id": "53098293751",
+      "session_updated": "2027-01-01T07:18:35Z",
+      "message_count": 238,
+      "md": "history/20270101T072005Z-sesd3015.md",
+      "json": "history/20270101T072005Z-sesd3015.json",
+      "md_bytes": 1196389,
+      "json_bytes": 1273916
     }
   ]
 }
