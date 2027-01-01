@@ -482,6 +482,11 @@ public:
     virtual ~PresentationService() = default;
     virtual void show_widget(std::string_view widget) = 0;
     virtual void hide_widget(std::string_view widget) = 0;
+    // fix12 agent-4: decoded BP_ChobiCommand_HideCoinUI_C enumerates
+    // WB_MainGame_C, guards Array_IsNotEmpty and calls the widget's local
+    // virtual Out Coin UI(), not a generic widget hide. Keep it a distinct
+    // sink call so the host implements WB_MainGame_C::Out Coin UI() exactly.
+    virtual void out_coin_ui(std::string_view widget) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
@@ -501,6 +506,7 @@ public:
 
     void show_widget(std::string_view widget) override;
     void hide_widget(std::string_view widget) override;
+    void out_coin_ui(std::string_view widget) override;
     void set_text(std::string_view target, std::string_view value) override;
     void play_audio(std::string_view cue) override;
     void play_sequence(std::string_view sequence) override;

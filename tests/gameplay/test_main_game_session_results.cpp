@@ -395,7 +395,11 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
             DG_CHECK(!rig.search_mode->calls().front().arg_b);
         }
         DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        // fix12 agent-4: decoded BP_ChobiCommand_HideCoinUI_C calls
+        // WB_MainGame.Out Coin UI() (not hide_widget(WB_MainGame)), and
+        // CurveFloat_WinItemDrop belongs to Start Select Reward Item @7302.
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_LevelUpOk"));
         DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
@@ -412,7 +416,7 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(rig.progress->fam_won());
         DG_CHECK_EQ(ctx.last_coin_delta, 100);
         DG_CHECK(rig.presentation->has("coin_display", "old=5 new=105"));
-        DG_CHECK(rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
+        DG_CHECK(!rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
         DG_CHECK_EQ(trace_count(ctx, "victory_coin", "BustBartender"), 1);
         DG_CHECK_EQ(trace_count(ctx, "add_coin", "BustBartender"), 1);
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(3));
@@ -464,7 +468,9 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(trace_has(ctx, "add_coin", "BustBoth"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "HideCoinUI"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "RestartMainGame"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(trace_has(ctx, "restart_main_game", "BustBoth",
                            "RestartMainGame 0x144df5ed0"));
@@ -2008,6 +2014,7 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(!trace_has(ctx, "victory_coin", "BustBoth"));
         DG_CHECK(!trace_has(ctx, "add_coin", "BustBoth"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(ctx.last_bust_transition.empty());
 
@@ -2028,9 +2035,10 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
                            "amount=1600 coin=5->1605"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "RestartMainGame"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("coin_display", "old=5 new=1605"));
-        DG_CHECK(rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
+        DG_CHECK(!rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
         DG_CHECK(trace_has(done, "restart_main_game", "BustBoth",
                            "RestartMainGame 0x144df5ed0"));
         DG_CHECK(trace_has(done, "start_game_phase", "BustBoth",
@@ -2130,6 +2138,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(!trace_has(ctx, "add_coin", "BustBartender"));
         DG_CHECK(!trace_has(ctx, "transition", "BustBartender"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
 
         // Completion runs the decoded CS_EVENT_010_00 commands, the coin-UI
         // continuation, Turn.End broadcast and T26 exactly once.
@@ -2161,11 +2170,12 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
             DG_CHECK(!rig.search_mode->calls().front().arg_b);
         }
         DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_LevelUpOk"));
         DG_CHECK(rig.presentation->has("coin_display", "old=5 new=1605"));
-        DG_CHECK(rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
+        DG_CHECK(!rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
         DG_CHECK(trace_has(done, "wait_delay", "BustBartender",
                            "Delay=3.000000 SkipOffset=1367"));
         DG_CHECK(trace_has(done, "coin_ui", "BustBartender",
@@ -2227,7 +2237,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "transition", "BustBartender",
                            "to=ChoiseSkillItem T26"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
     }
     {
         // OnAborted shares the same continuation: aborting the deferred
