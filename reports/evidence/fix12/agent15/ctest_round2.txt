@@ -1,0 +1,5 @@
+# fix12 agent-15 round 2 - ctest on agent-15/help-fix12 @ 68d3eaf5 baseline tree (round-2 adds tools/tests/evidence only)
+build_dir: work/build15 (CMake Release Ninja, host Windows)
+command: ctest --test-dir C:\dgps4-a15\work\build15 --output-on-failure -j 8
+100% tests passed, 0 tests failed out of 198
+Total Test time (real) =  28.70 sec

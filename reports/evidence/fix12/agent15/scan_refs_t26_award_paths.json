@@ -1,0 +1,225 @@
+{
+  "schema": "dgps4.scan_refs/1",
+  "pattern": "Start Select Reward Item|Wait Item Select|PopCoin|Pop Coin UI|Out Coin UI|SkillItem\\.Selected|SkillItem\\.Hovered|CalcVictoryCoinReward|AddCoinBattleWin|bIsRecoverCoinFlip|WB_CoinFlip|WB_CoinFlipResult|PopCoinUI|OnPressedAccept",
+  "packages_scanned": 3672,
+  "packages_failed": 0,
+  "matching_packages": 19,
+  "errors": [],
+  "matches": [
+    {
+      "file": "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.uasset",
+      "matched_names": [
+        "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature",
+        "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_1_OnButtonHoverEvent__DelegateSignature",
+        "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_2_OnButtonHoverEvent__DelegateSignature",
+        "ExecuteUbergraph_WB_CoinFlip",
+        "Default__WB_CoinFlip_C",
+        "WB_CoinFlip_C",
+        "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature",
+        "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_1_OnButtonHoverEvent__DelegateSignature",
+        "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_2_OnButtonHoverEvent__DelegateSignature",
+        "ExecuteUbergraph_WB_CoinFlip",
+        "Default__WB_CoinFlip_C",
+        "WB_CoinFlip_C"
+      ]
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.uasset",
+      "matched_names": [
+        "ExecuteUbergraph_WB_CoinFlipResult",
+        "Default__WB_CoinFlipResult_C",
+        "WB_CoinFlipResult_C",
+        "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "ExecuteUbergraph_WB_CoinFlipResult",
+        "Default__WB_CoinFlipResult_C",
+        "WB_CoinFlipResult_C"
+      ]
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.uasset",
+      "matched_names": [
+        "PopCoinUI"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "PopCoinUI"
+      ]
+    },
+    {
+      "file": "Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+      "matched_names": [
+        "Out Coin UI",
+        "Pop Coin UI"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "Out Coin UI",
+        "Pop Coin UI"
+      ]
+    },
+    {
+      "file": "Bacchus/EventScript/Battle/CS_Battle_Draw.uasset",
+      "matched_names": [
+        "BP_ChobiCommand_AddCoinBattleWin_C"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BP_ChobiCommand_AddCoinBattleWin_C_1"
+      ]
+    },
+    {
+      "file": "Bacchus/EventScript/Battle/CS_Battle_Win.uasset",
+      "matched_names": [
+        "BP_ChobiCommand_AddCoinBattleWin_C"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BP_ChobiCommand_AddCoinBattleWin_C_1"
+      ]
+    },
+    {
+      "file": "Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+      "matched_names": [
+        "CallFunc_CalcVictoryCoinReward_ReturnValue",
+        "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin",
+        "Pop Coin UI",
+        "BP_ChobiCommand_AddCoinBattleWin_C",
+        "Default__BP_ChobiCommand_AddCoinBattleWin_C",
+        "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BP_ChobiCommand_AddCoinBattleWin_C",
+        "Default__BP_ChobiCommand_AddCoinBattleWin_C",
+        "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"
+      ]
+    },
+    {
+      "file": "Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+      "matched_names": [
+        "Out Coin UI"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.uasset",
+      "matched_names": [
+        "BP_ChobiCommand_AddCoinBattleWin_C"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BP_ChobiCommand_AddCoinBattleWin_C_1"
+      ]
+    },
+    {
+      "file": "Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00.uasset",
+      "matched_names": [
+        "BP_ChobiCommand_AddCoinBattleWin_C"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BP_ChobiCommand_AddCoinBattleWin_C_0"
+      ]
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillCard/BP_SkillCard.uasset",
+      "matched_names": [
+        "Bacchus.Event.SkillItem.Hovered",
+        "Bacchus.Event.SkillItem.Selected"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/BP_SkillItem.uasset",
+      "matched_names": [
+        "Bacchus.Event.SkillItem.Hovered",
+        "Bacchus.Event.SkillItem.Selected"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+      "matched_names": [
+        "bIsRecoverCoinFlip"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "matched_names": [
+        "Bacchus.Event.SkillItem.Hovered",
+        "Bacchus.Event.SkillItem.Selected",
+        "bIsRecoverCoinFlip",
+        "CallFunc_CalcVictoryCoinReward_ReturnValue",
+        "OnPressedAccept",
+        "Out Coin UI",
+        "Pop Coin UI",
+        "PopCoin",
+        "Start Select Reward Item",
+        "Wait Item Select"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "OnPressedAccept",
+        "PopCoin",
+        "Start Select Reward Item",
+        "Wait Item Select"
+      ]
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+      "matched_names": [
+        "Bacchus.Event.SkillItem.Hovered",
+        "Bacchus.Event.SkillItem.Selected"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+      "matched_names": [
+        "PopCoinUI"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+      "matched_names": [
+        "Out Coin UI",
+        "Pop Coin UI"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+      "matched_names": [
+        "Out Coin UI",
+        "Pop Coin UI"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+      "matched_names": [
+        "Out Coin UI",
+        "Pop Coin UI"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    }
+  ]
+}

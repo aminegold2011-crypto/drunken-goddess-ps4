@@ -230,3 +230,342 @@ configure rc=0 and build rc=0 (660 targets).
   RDP (no original runtime session executed; original exe only read statically and
   emulated in Unicorn). Re-run the same audit commands against the PS4 candidate
   when hardware/capture is available.
+
+---
+
+# ROUND 2 - independent original-Kismet reproduction of T26/F2 award paths + candidate review
+
+## Summary
+
+Round 2 is an independent, deterministic reproduction of the T26/F2 award-path
+evidence on top of round 1 (`agent-15/help-fix12` @ `68d3eaf5`), plus a review of
+the current fix12 candidate branches. It adds a stdlib tool, its test suite, a
+fresh `state_probe` dump of the two original cooked assets, a fresh 3,672-package
+ref scan, the assembled evidence JSON/Markdown, and a ctest summary.
+
+Round-2 conclusion (static, original assets + original shipping exe):
+
+- The **only statically wired award path** is
+  `K2_ActivateAbility@6087 -> Bust@6168/entry6909 -> MarkFamWon@4349 ->
+  SwitchValue@4546 -> RunScriptAsync` where **True -> `CS_EVENT_010_00`@4410**
+  (first win) and **False -> `CS_Battle_Win`@4429** (repeat win), then decoded
+  root command `BP_ChobiCommand_AddCoinBattleWin_C` ->
+  `Delay@346(0.5s, SkipOffset 26)` latent resume -> `CalcVictoryCoinReward@56` ->
+  `AddCoin@136` -> `FinishExecute@15`.
+- The `PopCoin`/`AddCoin@1646` path in `GA_MainGameState_BustBartender` is
+  **statically orphaned**: its only caller chain needs `EventReceived_344672`
+  bound to a `Bacchus.Event.SkillItem.Selected` wait created inside
+  `Start Select Reward Item@7302` / `Wait Item Select@8344`, both of which have
+  zero references in the asset, zero mentions in 3,672 scanned packages, and
+  zero strings in the original exe.
+- `RunScriptAsync` callbacks `OnStarted/OnCompleted/OnAborted/OnFailed` are
+  `EX_LetObj + EX_PopExecutionFlow` no-ops; `WB_CoinFlip` is created at `@4963`
+  immediately after `Activate@4926`, independent of script completion. There is
+  no `Delay(3.0)` / `Out Coin UI` / `Turn.End` / `ChoiseSkillItem` code in those
+  callbacks.
+- Candidate `agent-20/help-fix12` @ `f973d763` has the correct F1/F2 polarity
+  and a single-award helper, but its post-script continuation models the
+  statically orphaned `PopCoin` tail (`Delay=3.0`, `Out Coin UI ->
+  OnPressedAccept`, `Turn.End` K[28]@875, transition to `ChoiseSkillItem` T26)
+  and routes `OnCompleted`/`OnAborted`/`OnFailed` to the same continuation.
+- Runtime execution of either path remains **UNRESOLVED_STATIC_BLOCKED_RUNTIME**
+  (`B_RUNTIME_CAPTURE`): no live original runtime capture or PS4 console run was
+  possible here; static evidence is not a runtime PASS.
+
+## Findings
+
+### 1. Fresh original-asset probe and ref scan (independent inputs)
+
+- Probe: `reports/evidence/fix12/agent15/state_probe_t26_award_paths.json`
+  (253,265 B, sha256 `d61d3ba252085f37d2e95c53051c7c10e744280d72d75e002aad8613bd2255c6`),
+  schema `dgps4.state_probe/1`, tool `state_probe` (cue4parse `1.2.2.202612`),
+  engine `GAME_UE5_8`, mappings `usmap_sha256
+  d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de`, requested 2 /
+  loaded 2 / failed 0: `GA_MainGameState_BustBartender.uasset` and
+  `BP_ChobiCommand_AddCoinBattleWin.uasset`.
+- Scan: `reports/evidence/fix12/agent15/scan_refs_t26_award_paths.json`
+  (7,259 B, sha256 `edb440b2cf41c97e2e94da0fb8a57e5d91d9ab4b5bb39a394814d7f29928d0b2`),
+  schema `dgps4.scan_refs/1`, 3,672 packages scanned, 0 failed, 19 matching
+  packages, errors `[]`.
+
+### 2. BustBartender award inventory and reachability
+
+- `ExecuteUbergraph_GA_MainGameState_BustBartender`: 334 statements (declared
+  334), PCs 0..8575; prologue at PC 0 `PushExecutionFlow PushingAddress=8573`,
+  so the base return PC is 8573. 26 entry stubs plus 2 direct-body functions
+  (`Add SpecialItems`, `AddRewardByRandom`).
+- Only method award sites in the whole asset:
+  `BCS_MainGameSubsystem:CalcVictoryCoinReward` @ `1596` and
+  `BCS_PlayerProgressSubsystem:AddCoin` @ `1646`; both are in the PopCoin latent
+  resume body (1536..1687).
+- CFG reachability over `(pc, execution-flow stack)` states:
+  - with latent `SkipOffset` edges + same-asset local virtual call edges:
+    only `EventReceived_344672E54150CD98197E418DAF8970EC` and `PopCoin` reach
+    `@1596/@1646`;
+  - without latent edges: **none**;
+  - `K2_ActivateAbility`, `Bust`, `Result`, `OnPressed_Event`,
+    `Start Select Reward Item`, `Wait Item Select` never reach `@1596/@1646`
+    (sync or latent).
+- PopCoin entry `8364`: `@8364 SetArray FoundWidgets=[]` -> `@8375
+  GetAllWidgetsOfClass WB_MainGame_C` -> `@8427 Array_Get(0)` -> `@8482 local
+  virtual Pop Coin UI` -> `@8518 Delay(0.5, SkipOffset 1536, uid -211763396,
+  ExecuteUbergraph_GA_MainGameState_BustBartender)` -> `@8572 Pop` -> `@8573
+  Return`. Latent resume `@1536`: `@1536 GetGameInstanceSubsystem` (see
+  PopCoin latent body) -> `@1596 CalcVictoryCoinReward` -> `@1646 AddCoin` ->
+  `@1687 Delay(3.0, SkipOffset 1367, uid 1972044853)` -> latent `@1367` ->
+  `@1485 Out Coin UI` -> `@1521 OnPressedAccept` -> `@1535 Pop`.
+- PopCoin call sites in asset: only `@5828` (`EX_LocalVirtualFunction
+  VirtualFunctionName=PopCoin`), inside `EventReceived_344672` (witness:
+  5625, 5652, 5697, 5726, 5736, 5755, 5828).
+- `EventReceived_344672` has one delegate bind: `@7422` (`EX_BindDelegate`,
+  property on `Bacchus.Event` multicast), paired with
+  `WaitGameplayEvent@7332` tag `Bacchus.Event.SkillItem.Selected`
+  (`CallFunc_WaitGameplayEvent_ReturnValue_2`) and `ReadyForActivation@7486`.
+  Reachability to `@7332`/`@7422` comes **only** from `Start Select Reward
+  Item@7302` and `Wait Item Select@8344`. Both names have zero virtual calls,
+  zero local-final calls, zero delegate binds, and zero raw-text occurrences in
+  the asset; `scan_refs` finds them only in
+  `Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset`; the
+  original exe has 0 ASCII / 0 UTF-16 occurrences of `Start Select Reward Item`,
+  `PopCoin`, `Pop Coin UI`, `Out Coin UI`, `Wait Item Select`.
+  `Bacchus.Event.SkillItem.Selected` also appears in `BP_SkillCard`,
+  `BP_SkillItem`, `GA_MainGameState_ChoiseSkillItem` and BustBartender; those
+  packages do not create/reference the BustBartender wait task instances
+  (zero refs to the function names above).
+
+### 3. MarkFamWon / SwitchValue polarity and RunScriptAsync callbacks
+
+- `K2_ActivateAbility@6087`: `@6117 EX_JumpIfNot bIsRecoverCoinFlip
+  CodeOffset=6168` -> true path `@6153 Start CoinFlip` / `@6167 Pop`; false
+  path `@6168 Bust` (entry 6909 -> jump 6183 -> 4319).
+- Bust outcome: `@4319 GetGameInstanceSubsystem BCS_PlayerProgressSubsystem`
+  (`CallFunc_GetGameInstanceSubsystem_ReturnValue_1`) -> `@4349
+  BCS_PlayerProgressSubsystem:MarkFamWon` (result
+  `CallFunc_MarkFamWon_ReturnValue`) -> `@4391 EX_LetBool
+  Temp_bool_Variable = CallFunc_MarkFamWon_ReturnValue`. Script object constants:
+  `@4410` `CS_EVENT_010_00` (`/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00`),
+  `@4429` `CS_Battle_Win` (`/Game/Bacchus/EventScript/Battle/CS_Battle_Win`).
+- `@4546 RunScriptAsync` (`CBS_AsyncAction_RunScript:RunScriptAsync`) with
+  `SwitchValue IndexTerm=Temp_bool_Variable`: case `EX_True()` ->
+  `Temp_object_Variable_1` (`CS_EVENT_010_00`, next offset 4610); case
+  `EX_False()` -> `Temp_object_Variable_2` (`CS_Battle_Win`, next offset 4596).
+  This matches the fix12 F2 polarity: first win (MarkFamWon returns true) ->
+  `CS_EVENT_010_00`; repeat win (returns false) -> `CS_Battle_Win`.
+- After `RunScriptAsync`: `@4631 IsValid` -> `@4660 PopIfNot`; binds
+  `OnStarted@4670`, `OnCompleted@4734`, `OnAborted@4798`, `OnFailed@4862`;
+  `@4926 Activate`; `@4962 Pop`; `@4963 Create WB_CoinFlip_C`; `@5016` store
+  `WB CoinFlip`; `@5035 AddToViewport(0)`.
+- Callback entry regions: OnFailed `4239->4258`, OnAborted `4259->4278`,
+  OnCompleted `4279->4298`, OnStarted `4299->4318`; every one is exactly
+  `[EX_LetObj, EX_PopExecutionFlow]` with no calls or coin tokens. No
+  `Delay(3.0)`, `Out Coin UI`, `Turn.End`, `ChoiseSkillItem`, `AddCoin`, or
+  `PopCoin` statement exists in them. `K2_ActivateAbility` reachability never
+  includes `@1596/@1646`.
+
+### 4. Original `BP_ChobiCommand_AddCoinBattleWin` Kismet
+
+- 18 statements (declared 18), prologue return PC 401, entry `Execute@182`.
+- Sync path: `[182, 192, 203, 255, 310, 346, 400, 401]`:
+  - `@182` call parent `CBS_Command:Execute`;
+  - `@192` `SetArray FoundWidgets=[]`;
+  - `@203` `UMG.WidgetBlueprintLibrary:GetAllWidgetsOfClass` with
+    `WB_MainGame_C`;
+  - `@255` `Engine.KismetArrayLibrary:Array_Get` with **no**
+    `Array_IsNotEmpty` / `Array_IsValidIndex` guard;
+  - `@310` `EX_LocalVirtualFunction VirtualFunctionName=Pop Coin UI` ->
+    `PopCoinUI`;
+  - `@346` `KismetSystemLibrary:Delay` callmath, `EX_FloatConst(Value=0.5)`,
+    `LatentActionInfo` properties `EX_SkipOffsetConst(Value=26)`,
+    `EX_IntConst(Value=1224517412)`, `EX_NameConst(Value=ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin)`,
+    `EX_Self()`;
+  - `@400` `PopExecutionFlow`; `@401` `Return`.
+- Latent-only PCs `[26, 56, 106, 136, 177, 15, 25]`: `@26 GetWorldSubsystem
+  BCS_MainGameSubsystem` -> `@56 CalcVictoryCoinReward` -> `@106
+  GetGameInstanceSubsystem BCS_PlayerProgressSubsystem` -> `@136 AddCoin` ->
+  `@177 Jump CodeOffset=15` -> `@15 CBS_Command:FinishExecute` -> `@25
+  PopExecutionFlow` -> `@401`.
+  Award sites `[56]`/`[136]` are unreachable without the latent edge.
+- Call tokens in order (excluding subsystem getters): `["Execute",
+  "GetAllWidgetsOfClass", "Array_Get", "Pop Coin UI", "Delay",
+  "CalcVictoryCoinReward", "AddCoin", "FinishExecute"]`.
+
+### 5. Decoded event-script inventory (`analysis/gameplay/event_scripts_decoded.json`)
+
+- Schema `dgps4.event_script_decoded/1`, 126 assets, 6,547 exports, errors `[]`;
+  3,057 root-command refs checked, 0 unresolved.
+- `BP_ChobiCommand_AddCoinBattleWin_C` appears **4 times**, all direct root
+  `Commands` children (0 nested refs):
+
+| Script | Root pos | Root cmds | Fingerprint | Preceding If | Skipped by root jump | Root reachable |
+|---|---|---|---|---|---|---|
+| CS_Battle_Draw | 26 | 48 | 13834586750715580883 | - | - | true |
+| CS_Battle_Win | 26 | 103 | 15521337690423348558 | @25 FamOverkill -> TiltBoard + ShowOverkillBonus | - | true |
+| CS_EVENT_010_00 | 8 | 57 | 9881880876859785340 | @7 FamOverkill -> TiltBoard + ShowOverkillBonus | - | true |
+| CS_EVENT_110_00 | 40 | 79 | 12380971892116244736 | - | @22 -> 48 | false |
+
+- The `FamOverkill` If in `CS_Battle_Win@25` / `CS_EVENT_010_00@7` wraps only
+  `TiltBoard` + `ShowOverkillBonus`; the AddCoinBattleWin command follows the
+  If at root and is unconditional.
+- `CS_EVENT_110_00@40` is skipped at root by `Jump@22` targeting 48 (labels
+  `Label_2@24 オーバーキルの嘔吐`, `Label_3@48`); it is not reachable from root
+  position 0.
+- `BP_ChobiCommand_HideCoinUI_C` appears 6 times, all root-direct:
+  `CS_Battle_Draw@30`, `CS_Battle_Win@53`, `CS_EVENT_010_00@20` and `@41`,
+  `CS_Search_GetKey_Gold@10`, `CS_Search_GetKey_Silver@10`.
+
+### 6. Port conformance (`src/story/src/recovered_core_handlers.cpp`, `vm.cpp`, headers)
+
+- `make_add_coin_battle_win()` matches the original asset on all 19 scalar
+  fields (class, package, entry offset 182, expr count 18, Execute/FinishExecute
+  calls, guard flags, widget class/action, delay 0.5 / linkage 26 / uid
+  1224517412 / execution function, subsystems, reward/AddCoin method names),
+  15/15 steps in exact PC order with matching latent flags and keywords, and the
+  8-token `call_sequence`.
+- `execute_add_coin()` is events-only: sets `result.reward =
+  context.victory_coin_reward`, `result.coin_balance_delta = result.reward`,
+  `result.add_coin_invoked = true`, pushes `BpEventKind` events; it performs no
+  `Progress::add_coin` call. `vm.cpp` uses a single default-constructed
+  `const recovered::BpExecutionContext context;` (header defaults
+  `main_game_widget_count = 0`, `victory_coin_reward = 0`), with 0 context field
+  assignments and 0 `add_coin(` call sites in 10 scanned files under
+  `src/story/src` + include. So the BP VM command path currently emits
+  events/telemetry only and awards nothing by itself.
+
+### 7. Original exe byte/string verification
+
+- `PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe` size 151,393,064 B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+- PE32+, image base `0x140000000`; `MarkFamWon` impl VA `0x144e0d530` ->
+  RVA `0x4e0d530` -> `.text` (vaddr `0x1000`, rawptr `0x600`) -> file offset
+  81,840,944; first 32 bytes
+  `48895c2410574883ec20488b99d8030000488bf94885db0f858500000033c9e8` and
+  byte patterns `80bbb801000000`, `32c0`, `c683b801000001`, `b001` all present.
+  Cross-reference a17's separate `work\a17_exe_markfamwon.json` proof: getter
+  `0x144d041f0`, thunk `0x144d248f0`, impl `0x144e0d530`; reads save `+0x1b8`
+  (`bHasWonAgainstFam`), if 0 sets 1 and fires event returning true, if already 1
+  returns false. That is the executable basis for the SwitchValue polarity.
+- Strings (ASCII/UTF-16LE counts): `Start Select Reward Item` 0/0, `PopCoin`
+  0/0, `Pop Coin UI` 0/0, `Out Coin UI` 0/0, `Wait Item Select` 0/0,
+  `CalcVictoryCoinReward` 1/0, `bIsRecoverCoinFlip` 1/0, `bIsSpecial` 1/0,
+  `MarkFamWon` 1/0.
+
+### 8. Candidate review (helpers round 2)
+
+- `agent-20/help-fix12` @ `f973d763` (snapshot
+  `work\a20_r2_session.cpp`, sha256
+  `672a626f9cfdd5993d7dcab10d1cde8fc9a2375c2bac4279358c3921c333feee`, identical
+  to `git show f973d763:src/gameplay/main_game_session.cpp`; built on a50
+  `e3669f6b` + a30 + HideCoinUI OutCoinUI work):
+  - Correct: `award_victory_coin` at line 2015 has the single
+    `ctx.progress->add_coin(reward.coins)` at line 2024 (only when `reward.coins
+    != 0`), called only when `plan.runs_add_coin_battle_win` at line 2069/2072;
+    negative charge line 961 is distinct; polarity line 2199/2205 uses
+    `mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win"`.
+  - Deviations: the post-script continuation lines 2224-2242 records the
+    statically orphaned PopCoin tail (`wait_delay Delay=3.000000
+    SkipOffset=1367`, `coin_ui WB_MainGame Out Coin UI -> OnPressedAccept`,
+    `Turn.End` K[28]@875, transition to `ChoiseSkillItem` T26) and routes
+    `OnCompleted`/`OnAborted`/`OnFailed` to the same continuation; original
+    callbacks are no-op pops and `WB_CoinFlip` creation at `@4963` happens right
+    after `Activate@4926`, not after script completion. The helper also calls
+    `award_victory_coin` synchronously from script completion instead of
+    modeling the AddCoinBattleWin `Delay@346(0.5)` latent resume; whether a
+    host-side immediate award is acceptable should be an explicit owner
+    decision, not an inferred original behavior.
+- `agent-50/help-fix12` @ `e3669f6b`: underlying F2 polarity fix; a20 includes
+  it. `agent-10` @ `6b2d48c2`: F2 polarity fixed, but not the single-award
+  helper. `agent-2/help-fix12` @ `cebc9b0f` and `agent-43/help-fix12` @
+  `1406a37c`: old both-scripts/direct-`add_coin` session code (a43 merged a15
+  round 1 + a2 `cebc9b0f`); they do not satisfy F1/F2 and should not be
+  integrated as F1/F2-complete. `agent-5` @ `315af0b5` is B_BP_BYTECODE
+  presentation wiring on `e3669f6b`.
+- Current `agent-15/help-fix12` tree still has the owner WIP session code at
+  `src/gameplay/main_game_session.cpp`: line 1988 `run_script("CS_EVENT_010_00",
+  true)`, line 1989 `run_script("CS_Battle_Win", false)`, line 2011 direct
+  `add_coin(reward.coins)`, line 948 `add_coin(-charged)`. The tool classifies
+  it as `old_owner_both_scripts` (not edited by this helper; owner scope).
+
+## Changes
+
+- Added `tools/parity/fix12_agent15_t26_award_paths.py` - deterministic stdlib
+  audit tool: parses the fresh probe's ubergraphs, extracts entry stubs,
+  reconstructs CFG with execution-flow stack/Jump/latent/local-call edges,
+  computes entry reachability and witnesses, parses SwitchValue and delegate
+  binds and callback regions, analyzes decoded event scripts and root
+  reachability, parses/checks `make_add_coin_battle_win()` and
+  `execute_add_coin()` against the original, scans `src/story/src`, checks the
+  original exe bytes/strings, and emits JSON+Markdown evidence with a canonical
+  digest.
+- Added `reports/evidence/fix12/agent15/state_probe_t26_award_paths.json` (fresh
+  probe of the two original assets) and
+  `reports/evidence/fix12/agent15/scan_refs_t26_award_paths.json` (fresh ref
+  scan, 3,672 packages).
+- Added generated `reports/evidence/fix12/agent15/t26_award_paths.json` (65,922
+  B) and `reports/evidence/fix12/agent15/t26_award_paths.md` (11,122 B), plus
+  `reports/evidence/fix12/agent15/ctest_round2.txt`.
+- Added `tests/parity/test_fix12_agent15_t26_award_paths.py` - 20 stdlib
+  unittest tests: committed evidence pins/digest/verdicts, original Kismet pins,
+  port/VM conformance, decoded scripts, scan/exe pins, Markdown consistency,
+  session-source classifier fixtures (old owner / fixed helper / reversed
+  ternary) and the a20 snapshot, deterministic offline/full regeneration,
+  end-to-end mutations (SwitchValue case swap, remove `SkipOffsetConst(26)`,
+  add extra `AddCoin` site, corrupt port step PC, inject `ctx.progress->add_coin`
+  into `execute_add_coin`, wrong widget class, nest decoded award ref inside an
+  If, delete decoded occurrence, retarget `CS_EVENT_110_00` jump, missing exe ->
+  SKIP).
+- No C++/gameplay source files were modified in round 2. Report updated with
+  this round-2 section only.
+
+## Verification
+
+- Tool (from repo root, full run with original exe):
+  `python -X utf8 tools\parity\fix12_agent15_t26_award_paths.py`
+  -> `t26_award_paths: PASS verdicts=12/13 failed=[] port_mismatches=0
+  decoded_award=4 exe=verified
+  evidence_digest=acb2006190eff7c98bfea035fdbefe2d43b17608fbbb0d475627c767cf7e264e`.
+  The 13 verdicts are 12 PASS + `runtime_executed_path:
+  UNRESOLVED_STATIC_BLOCKED_RUNTIME` (no FAIL, hence `checks_pass=True`).
+- Tool (offline, no exe): `python -X utf8
+  tools\parity\fix12_agent15_t26_award_paths.py --skip-exe`
+  -> `PASS verdicts=11/13 failed=[] ... exe=skipped
+  evidence_digest=a52d16c9976b836694211c7c599198f3a336ebb95a4ba10966b6a6cdc42d3087`;
+  exe verdict is `SKIP`, not a silent PASS.
+- Tests: `python -X utf8 tests\parity\test_fix12_agent15_t26_award_paths.py -v`
+  -> `Ran 20 tests in 6.583s`, `OK` (all mutation tests produce the expected
+  failures / return code 1; deterministic offline and full runs are byte-equal
+  and the full-run digest matches the committed evidence when the session source
+  is unchanged).
+- CTest on the round-1 merged tree (`work/build15`, host Release Ninja):
+  `ctest --test-dir C:\dgps4-a15\work\build15 --output-on-failure -j 8`
+  -> `100% tests passed, 0 tests failed out of 198`, total 28.70 s (see
+  `reports/evidence/fix12/agent15/ctest_round2.txt`).
+- Independent a20 snapshot classification: `analyze_session_source` on
+  `work\a20_r2_session.cpp` -> `fixed_polarity_single_award_helper`,
+  `award_helper_add_coin_sites=[{"line": 2024, "arg": "reward.coins"}]`,
+  `negative_charge_sites=[{"line": 961, "arg": "-charged"}]`.
+- No live original runtime capture and no PS4 console execution were performed:
+  `runtime_executed_path` stays `UNRESOLVED_STATIC_BLOCKED_RUNTIME`
+  (`B_RUNTIME_CAPTURE`).
+
+## Handoff / Next steps
+
+- Owner agent-31: integrate round-2 tool/tests/evidence (branch
+  `agent-15/help-fix12`; round-2 changes are additive on top of `68d3eaf5`) and
+  consider using `tools\parity\fix12_agent15_t26_award_paths.py` as the
+  reproducible T26/F2 award-path gate.
+- For the F2 implementation, keep polarity `True -> CS_EVENT_010_00`,
+  `False -> CS_Battle_Win` and a single award per executed AddCoinBattleWin
+  command (a20 f973d763 already does the single-award helper part), but do not
+  treat the PopCoin `Delay(3.0)`/`Out Coin UI`/`Turn.End`/`ChoiseSkillItem`
+  continuation as original BustBartender behavior without runtime evidence:
+  original callbacks are no-op pops, `WB_CoinFlip@4963` is created immediately
+  after `Activate@4926`, and the PopCoin tail is statically orphaned.
+  `OnAborted` should be routed separately from completed (original `OnAborted`
+  is a no-op pop), and the synchronous host award vs latent `Delay@346(0.5)`
+  timing should be an explicit, documented host-modeling decision.
+- After the owner continuation changes, regenerate the affected p20/r15
+  traces/goldens/pins and rerun ctest + parity audits on the final owner tree.
+- Runtime capture remains BLOCKED (`B_RUNTIME_CAPTURE`): confirm on a live
+  original build / PS4 candidate which path actually executes at runtime before
+  marking F2 runtime-verified; the static evidence here is complete and
+  reproducible but explicitly not a runtime PASS.
