@@ -1,0 +1,48 @@
+tam17 helper agent-42 — fresh full-tree Roslyn compile evidence
+================================================================
+Working dir: C:\dgps4-a42\work\tam17-a42
+Staging tree: tree_final = tree_base (wave-3 merged baseline, 388 sources / 271 refs) with ONLY
+  WRMY/Lobby/OpeningStageScript.cs replaced by the delivered override (sha256 below).
+Delivered override sha256:
+  930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71
+Delivered override bytes/lines: 76762 / 3097
+
+Baseline (tree_base, base.json / base.log):
+  command: python -X utf8 tools\compile_real.py --src tree_base --log base.log --json base.json
+  result:  {"rc":1,"sources":388,"refs":271,"errors":12849,"files_with_errors":111,"files_zero_error":277,"files_zero_error_zero_markers":275}
+  markers total (sum per_file_markers): 23496
+  WRMY/Lobby/OpeningStageScript.cs: errors 302, markers 627
+
+After (tree_final, final.json / final.log):
+  command: python -X utf8 tools\compile_real.py --src tree_final --log final.log --json final.json
+  result:  {"rc":1,"sources":388,"refs":271,"errors":12547,"files_with_errors":110,"files_zero_error":278,"files_zero_error_zero_markers":276}
+  markers total (sum per_file_markers): 22869
+  WRMY/Lobby/OpeningStageScript.cs: errors 0, markers 0
+
+Normalized per-file delta verification (tree_base vs tree_final, 388 sources):
+  error-count differences: ONLY WRMY/Lobby/OpeningStageScript.cs 302 -> 0
+  marker-count differences: ONLY WRMY/Lobby/OpeningStageScript.cs 627 -> 0
+  other 387 files:
+    errors:  12849 - 302 = 12547  ==  after total 12547   (0 regressions)
+    markers: 23496 - 627 = 22869  ==  after total 22869   (0 regressions)
+  source-file hash diff tree_base vs tree_final: ONLY WRMY/Lobby/OpeningStageScript.cs changed
+  files_with_errors 111 -> 110; files_zero_error 277 -> 278; files_zero_error_zero_markers 275 -> 276
+
+Marker token scan inside delivered override (compile_real.py active-marker definition):
+  "//IL_" count: 0
+  "NoteDecompilerIssue" count: 0
+  "Method not found @" count: 0
+  HYPOTHESIS comment count: 35
+
+analysis command:
+  python analyze.py tree_final final.json final.log 5
+analysis output:
+  total errors 12547 files 110 zero+0mk 276
+  markers total 22869
+  OSS key WRMY/Lobby/OpeningStageScript.cs errors 0 markers 0
+  0 []
+
+IL source:
+  C:\taming\GameAssemblies\Assembly-CSharp.dll
+  sha256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dumps extracted for all reconstructed methods under evidence/IL_dumps/

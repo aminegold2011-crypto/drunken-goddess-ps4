@@ -1,0 +1,215 @@
+		.method private final hidebysig newslot virtual 
+			instance bool MoveNext () cil managed 
+		{
+			.override method instance bool [mscorlib]System.Collections.IEnumerator::MoveNext()
+			// Method begins at RVA 0x2289d8
+			// Header size: 12
+			// Code size: 556 (0x22c)
+			.maxstack 0
+			.locals init (
+				[0] object,
+				[1] object,
+				[2] object,
+				[3] bool,
+				[4] bool,
+				[5] bool,
+				[6] float32,
+				[7] float32,
+				[8] bool,
+				[9] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[10] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+				[11] bool,
+				[12] bool,
+				[13] class [mscorlib]System.NullReferenceException,
+				[14] bool,
+				[15] float32,
+				[16] float32,
+				[17] float32,
+				[18] object,
+				[19] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[20] object,
+				[21] class WRMY.Lobby.OpeningStageScript/'<Sway>d__7'
+			)
+
+			IL_0000: br IL_01d3
+
+			IL_0005: ldarg.0
+			IL_0006: ldc.i8 4294967295
+			IL_000f: stfld int32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<>1__state'
+			IL_0014: br IL_0019
+
+			IL_0019: ldarg.0
+			IL_001a: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_001f: ldnull
+			IL_0020: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0025: stloc 5
+			IL_0029: ldloc 5
+			IL_002d: brtrue IL_0037
+
+			IL_0032: br IL_01b7
+
+			IL_0037: br IL_003c
+
+			IL_003c: ldarg.0
+			IL_003d: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_0042: call bool WRMY.Lobby.OpeningStageScript::ViaFocus(class [UnityEngine.CoreModule]UnityEngine.RectTransform)
+			IL_0047: stloc 14
+			IL_004b: ldarg.0
+			IL_004c: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_0051: stloc 10
+			IL_0055: ldarg.0
+			IL_0056: ldloc 14
+			IL_005a: stfld bool WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<via>5__2'
+			IL_005f: ldarg.0
+			IL_0060: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_0065: ldc.i4 0
+			IL_006a: ceq
+			IL_006c: stloc 11
+			IL_0070: ldloc 11
+			IL_0074: brtrue IL_01c5
+
+			IL_0079: br IL_007e
+
+			IL_007e: ldarg.0
+			IL_007f: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_0084: call instance valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 [UnityEngine.CoreModule]UnityEngine.RectTransform::get_anchoredPosition()
+			IL_0089: stloc 9
+			IL_008d: ldarg.0
+			IL_008e: ldloc 9
+			IL_0092: stfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<basePos>5__3'
+			IL_0097: ldloc 20
+			IL_009b: pop
+			IL_009c: ldarg.0
+			IL_009d: ldc.r4 0.0
+			IL_00a2: stfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<t>5__4'
+			IL_00a7: br IL_01f5
+
+			IL_00ac: ldarg.0
+			IL_00ad: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<>1__state'
+			IL_00b2: ldc.i4 1
+			IL_00b7: ceq
+			IL_00b9: ldc.i4.0
+			IL_00ba: ceq
+			IL_00bc: stloc 4
+			IL_00c0: ldloc 4
+			IL_00c4: brtrue IL_01b7
+
+			IL_00c9: br IL_00ce
+
+			IL_00ce: ldarg.0
+			IL_00cf: ldc.i8 4294967295
+			IL_00d8: stfld int32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<>1__state'
+			IL_00dd: call float32 [UnityEngine.CoreModule]UnityEngine.Time::get_unscaledDeltaTime()
+			IL_00e2: stloc 6
+			IL_00e6: ldloc 6
+			IL_00ea: conv.r4
+			IL_00eb: ldarg.0
+			IL_00ec: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<t>5__4'
+			IL_00f1: conv.r4
+			IL_00f2: add
+			IL_00f3: stloc 7
+			IL_00f7: ldarg.0
+			IL_00f8: ldloc 7
+			IL_00fc: stfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<t>5__4'
+			IL_0101: ldnull
+			IL_0102: stloc 10
+			IL_0106: br IL_01f5
+
+			IL_010b: ldarg.0
+			IL_010c: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<t>5__4'
+			IL_0111: conv.r4
+			IL_0112: ldarg.0
+			IL_0113: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::seconds
+			IL_0118: conv.r4
+			IL_0119: div
+			IL_011a: stloc 15
+			IL_011e: ldloc 15
+			IL_0122: conv.r4
+			IL_0123: ldc.r4 3.1415927
+			IL_0128: conv.r4
+			IL_0129: mul
+			IL_012a: stloc 16
+			IL_012e: ldloc 16
+			IL_0132: conv.r4
+			IL_0133: ldc.r4 4
+			IL_0138: conv.r4
+			IL_0139: mul
+			IL_013a: stloc 17
+			IL_013e: ldstr "Method not found @1803B1560"
+			IL_0143: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0148: br IL_014d
+
+			IL_014d: ldarg.0
+			IL_014e: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_0153: ldloc 19
+			IL_0157: ldloc 19
+			IL_015b: ldarg.0
+			IL_015c: ldfld bool WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<via>5__2'
+			IL_0161: call void WRMY.Lobby.OpeningStageScript::Nudge(class [UnityEngine.CoreModule]UnityEngine.RectTransform, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, bool)
+			IL_0166: ldarg.0
+			IL_0167: ldnull
+			IL_0168: stfld object WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<>2__current'
+			IL_016d: br IL_0172
+
+			IL_0172: ldarg.0
+			IL_0173: ldc.i4 1
+			IL_0178: stfld int32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<>1__state'
+			IL_017d: ldc.i4 1
+			IL_0182: stloc 8
+			IL_0186: br IL_021d
+
+			IL_018b: br IL_0218
+
+			IL_0190: ldarg.0
+			IL_0191: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::rt
+			IL_0196: ldloc 19
+			IL_019a: ldloc 19
+			IL_019e: ldarg.0
+			IL_019f: ldfld bool WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<via>5__2'
+			IL_01a4: call void WRMY.Lobby.OpeningStageScript::Nudge(class [UnityEngine.CoreModule]UnityEngine.RectTransform, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, bool)
+			IL_01a9: ldc.i4 0
+			IL_01ae: stloc 8
+			IL_01b2: br IL_021d
+
+			IL_01b7: ldc.i4 0
+			IL_01bc: stloc 8
+			IL_01c0: br IL_021d
+
+			IL_01c5: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_01ca: stloc 13
+			IL_01ce: ldloc 13
+			IL_01d2: ret
+
+			IL_01d3: ldarg.0
+			IL_01d4: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<>1__state'
+			IL_01d9: ldc.i4 0
+			IL_01de: ceq
+			IL_01e0: ldc.i4.0
+			IL_01e1: ceq
+			IL_01e3: stloc 3
+			IL_01e7: ldloc 3
+			IL_01eb: brtrue IL_00ac
+
+			IL_01f0: br IL_0005
+
+			IL_01f5: ldarg.0
+			IL_01f6: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::seconds
+			IL_01fb: ldarg.0
+			IL_01fc: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Sway>d__7'::'<t>5__4'
+			IL_0201: cgt
+			IL_0203: ldc.i4.0
+			IL_0204: ceq
+			IL_0206: stloc 12
+			IL_020a: ldloc 12
+			IL_020e: brtrue IL_018b
+
+			IL_0213: br IL_010b
+
+			IL_0218: br IL_0190
+
+			IL_021d: ldloc 8
+			IL_0221: ret
+
+			IL_0222: ldstr "Warning: Method ends with non empty stack (-78), the output could be wrong!"
+			IL_0227: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		} // end of method '<Sway>d__7'::MoveNext

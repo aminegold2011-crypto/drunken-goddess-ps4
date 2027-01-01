@@ -1,0 +1,50 @@
+{
+  "job": "tam17 agent-42 independent clean full-file reconstruction verification",
+  "baseline": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496,
+    "oss_errors": 302,
+    "oss_markers": 627
+  },
+  "after": {
+    "errors": 12547,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 276,
+    "markers_total": 22869,
+    "oss_errors": 0,
+    "oss_markers": 0
+  },
+  "error_diffs": [
+    {
+      "file": "WRMY/Lobby/OpeningStageScript.cs",
+      "baseline": 302,
+      "after": 0
+    }
+  ],
+  "marker_diffs": [
+    {
+      "file": "WRMY/Lobby/OpeningStageScript.cs",
+      "baseline": 627,
+      "after": 0
+    }
+  ],
+  "other_files_error_regressions": 0,
+  "other_files_marker_regressions": 0,
+  "oss_marker_tokens": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+  },
+  "oss_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+  "compile_result_matches_expected": {
+    "errors_12849_minus_302": true,
+    "markers_23496_minus_627": true,
+    "files_with_errors_111_minus_1": true,
+    "zero_error_277_plus_1": true,
+    "zero_error_zero_markers_275_plus_1": true
+  }
+}

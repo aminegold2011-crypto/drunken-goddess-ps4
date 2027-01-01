@@ -1,0 +1,89 @@
+{
+  "task": "tam17",
+  "helper": "agent-42",
+  "branch": "agent-42/help-tam17",
+  "file": "WRMY/Lobby/OpeningStageScript.cs",
+  "override_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+  "il_dll_path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+  "il_dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "compile_command": "python -X utf8 tools/compile_real.py --src tree_final --log final.log --json final.json",
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12547,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 276,
+    "markers_total": 22869
+  },
+  "delta": {
+    "errors": -302,
+    "markers_total": -627,
+    "errors_in_file": -302,
+    "markers_in_file": -627,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+  },
+  "files": [
+    {
+      "file": "WRMY/Lobby/OpeningStageScript.cs",
+      "baseline_errors": 302,
+      "baseline_markers": 627,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+      "bytes": 76762,
+      "lines": 3097,
+      "marker_token_counts": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      }
+    }
+  ],
+  "conservation": {
+    "other_files_error_diffs": [],
+    "other_files_marker_diffs": [],
+    "other_387_files_errors_baseline": 12547,
+    "other_387_files_errors_after": 12547,
+    "other_387_files_markers_baseline": 22869,
+    "other_387_files_markers_after": 22869,
+    "changed_source_files_in_staging_tree": [
+      "WRMY/Lobby/OpeningStageScript.cs"
+    ],
+    "other_source_files_changed": 0
+  },
+  "recovered_methods": [
+    "DisplayClass1_0 b__0..b__8 + Events",
+    "SetAlpha",
+    "ClearDark",
+    "StopShake",
+    "StopBoxShake",
+    "ParseLine",
+    "Row.Get",
+    "Nudge",
+    "Later.MoveNext",
+    "Sway.MoveNext",
+    "ApplyWear.MoveNext",
+    "FadeWear/ctor factory",
+    "FadeWear.MoveNext",
+    "FadeDark.MoveNext",
+    "FindDeep",
+    "Dark",
+    "Shake.MoveNext",
+    "BoxShake.MoveNext"
+  ],
+  "il_evidence_dir": "evidence/IL_dumps"
+}

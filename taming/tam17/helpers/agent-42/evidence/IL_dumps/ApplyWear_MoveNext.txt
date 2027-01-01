@@ -1,0 +1,570 @@
+		.method private final hidebysig newslot virtual 
+			instance bool MoveNext () cil managed 
+		{
+			.override method instance bool [mscorlib]System.Collections.IEnumerator::MoveNext()
+			// Method begins at RVA 0x225c7c
+			// Header size: 12
+			// Code size: 1643 (0x66b)
+			.maxstack 0
+			.locals init (
+				[0] object,
+				[1] object,
+				[2] bool,
+				[3] object,
+				[4] char[],
+				[5] bool,
+				[6] bool,
+				[7] bool,
+				[8] float32,
+				[9] float32,
+				[10] class [UnityEngine.CoreModule]UnityEngine.Object,
+				[11] bool,
+				[12] object,
+				[13] class [mscorlib]System.Action`1<bool>,
+				[14] object,
+				[15] bool,
+				[16] string[],
+				[17] bool,
+				[18] int32,
+				[19] string,
+				[20] string[],
+				[21] class LockerMiniGame.ArinStandingLook,
+				[22] class LockerMiniGame.ArinStandingLook,
+				[23] class LockerMiniGame.ArinStandingLook,
+				[24] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+				[25] bool,
+				[26] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+				[27] bool,
+				[28] bool,
+				[29] bool,
+				[30] string[],
+				[31] class [mscorlib]System.IndexOutOfRangeException,
+				[32] string[],
+				[33] bool,
+				[34] string,
+				[35] class [mscorlib]System.Globalization.CultureInfo,
+				[36] bool,
+				[37] float32,
+				[38] bool,
+				[39] bool,
+				[40] class [UnityEngine.CoreModule]UnityEngine.WaitForSecondsRealtime,
+				[41] string,
+				[42] bool,
+				[43] bool,
+				[44] bool,
+				[45] class [mscorlib]System.Action`1<bool>,
+				[46] bool,
+				[47] bool,
+				[48] class [mscorlib]System.Action`1<bool>,
+				[49] bool,
+				[50] class [mscorlib]System.Action`1<bool>,
+				[51] string,
+				[52] bool,
+				[53] bool,
+				[54] bool,
+				[55] bool,
+				[56] bool,
+				[57] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[58] class [mscorlib]System.Collections.IEnumerator,
+				[59] class WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13',
+				[60] int32,
+				[61] int32,
+				[62] int32,
+				[63] int32
+			)
+
+			IL_0000: br IL_061c
+
+			IL_0005: ldarg.0
+			IL_0006: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>1__state'
+			IL_000b: ldc.i4 1
+			IL_0010: sub
+			IL_0011: stloc 3
+			IL_0015: ldloc 2
+			IL_0019: brtrue IL_0043
+
+			IL_001e: br IL_0023
+
+			IL_0023: ldloc 3
+			IL_0027: ldc.i4 1
+			IL_002c: ceq
+			IL_002e: ldc.i4.0
+			IL_002f: ceq
+			IL_0031: stloc 5
+			IL_0035: ldloc 5
+			IL_0039: brtrue IL_060e
+
+			IL_003e: br IL_0043
+
+			IL_0043: ldarg.0
+			IL_0044: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_0049: ldc.i4 1
+			IL_004e: add
+			IL_004f: stloc 60
+			IL_0053: ldarg.0
+			IL_0054: ldloc 60
+			IL_0058: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_005d: ldarg.0
+			IL_005e: ldc.i8 4294967295
+			IL_0067: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>1__state'
+			IL_006c: br IL_063b
+
+			IL_0071: ldarg.0
+			IL_0072: ldc.i8 4294967295
+			IL_007b: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>1__state'
+			IL_0080: ldc.i4 4
+			IL_0085: newarr [mscorlib]System.Char
+			IL_008a: stloc 4
+			IL_008e: ldloc 4
+			IL_0092: ldtoken field int64 '<PrivateImplementationDetails>'::'2643C0D5F767A5A70D658F3E9A10F71F67AA650A10AD5BAB8E266C4E5829AF45'
+			IL_0097: call void [mscorlib]System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(class [mscorlib]System.Array, valuetype [mscorlib]System.RuntimeFieldHandle)
+			IL_009c: br IL_00a1
+
+			IL_00a1: ldarg.0
+			IL_00a2: ldfld string WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::spec
+			IL_00a7: ldloc 4
+			IL_00ab: ldc.i4 1
+			IL_00b0: call instance string[] [mscorlib]System.String::Split(char[], valuetype [mscorlib]System.StringSplitOptions)
+			IL_00b5: stloc 30
+			IL_00b9: ldarg.0
+			IL_00ba: ldloc 30
+			IL_00be: stfld string[] WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap1'
+			IL_00c3: br IL_00c8
+
+			IL_00c8: ldarg.0
+			IL_00c9: ldc.i4 0
+			IL_00ce: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_00d3: br IL_063b
+
+			IL_00d8: ldarg.0
+			IL_00d9: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_00de: ldloc 16
+			IL_00e2: ldlen
+			IL_00e3: conv.i4
+			IL_00e4: clt
+			IL_00e6: ldc.i4.0
+			IL_00e7: ceq
+			IL_00e9: stloc 7
+			IL_00ed: ldloc 7
+			IL_00f1: brtrue IL_0602
+
+			IL_00f6: br IL_00fb
+
+			IL_00fb: ldarg.0
+			IL_00fc: ldfld string[] WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap1'
+			IL_0101: stloc 32
+			IL_0105: ldarg.0
+			IL_0106: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_010b: stloc 18
+			IL_010f: ldarg.0
+			IL_0110: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_0115: ldloc 32
+			IL_0119: ldlen
+			IL_011a: conv.i4
+			IL_011b: clt
+			IL_011d: ldc.i4.0
+			IL_011e: ceq
+			IL_0120: stloc 27
+			IL_0124: ldloc 27
+			IL_0128: brtrue IL_064a
+
+			IL_012d: br IL_0132
+
+			IL_0132: ldloc 32
+			IL_0136: ldloc 18
+			IL_013a: ldelem [mscorlib]System.String
+			IL_013f: ldstr "~"
+			IL_0144: call instance bool [mscorlib]System.String::StartsWith(string)
+			IL_0149: stloc 33
+			IL_014d: ldloc 33
+			IL_0151: brtrue IL_04f6
+
+			IL_0156: br IL_015b
+
+			IL_015b: br IL_0160
+
+			IL_0160: ldarg.0
+			IL_0161: ldfld class LockerMiniGame.ArinStandingLook WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::look
+			IL_0166: ldnull
+			IL_0167: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_016c: stloc 6
+			IL_0170: ldloc 6
+			IL_0174: brtrue IL_017e
+
+			IL_0179: br IL_060e
+
+			IL_017e: ldloc 32
+			IL_0182: ldloc 18
+			IL_0186: ldelem [mscorlib]System.String
+			IL_018b: ldstr "-"
+			IL_0190: call instance bool [mscorlib]System.String::StartsWith(string)
+			IL_0195: stloc 36
+			IL_0199: ldloc 36
+			IL_019d: ldc.i4 1
+			IL_01a2: xor
+			IL_01a3: stloc 11
+			IL_01a7: ldloc 32
+			IL_01ab: ldloc 18
+			IL_01af: ldelem [mscorlib]System.String
+			IL_01b4: ldc.i4 45
+			IL_01b9: call instance string [mscorlib]System.String::TrimStart(char)
+			IL_01be: stloc 19
+			IL_01c2: br IL_01c7
+
+			IL_01c7: ldloc 19
+			IL_01cb: ldc.i4 58
+			IL_01d0: ldc.i4 0
+			IL_01d5: call instance string[] [mscorlib]System.String::Split(char, valuetype [mscorlib]System.StringSplitOptions)
+			IL_01da: stloc 20
+			IL_01de: br IL_01e3
+
+			IL_01e3: ldloc 20
+			IL_01e7: ldlen
+			IL_01e8: conv.i4
+			IL_01e9: ldc.i4 0
+			IL_01ee: cgt
+			IL_01f0: ldc.i4.0
+			IL_01f1: ceq
+			IL_01f3: stloc 28
+			IL_01f7: ldloc 28
+			IL_01fb: brtrue IL_064a
+
+			IL_0200: br IL_0205
+
+			IL_0205: ldloc 20
+			IL_0209: ldc.i4 0
+			IL_020e: ldelem [mscorlib]System.String
+			IL_0213: call instance string [mscorlib]System.String::ToLowerInvariant()
+			IL_0218: stloc 41
+			IL_021c: br IL_0221
+
+			IL_0221: ldloc 20
+			IL_0225: ldc.i4 1
+			IL_022a: ldc.r4 0.45
+			IL_022f: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+			IL_0234: stloc 9
+			IL_0238: ldloc 41
+			IL_023c: ldstr "hat"
+			IL_0241: call bool [mscorlib]System.String::op_Equality(string, string)
+			IL_0246: stloc 42
+			IL_024a: br IL_024f
+
+			IL_024f: ldloc 42
+			IL_0253: ldc.i4.0
+			IL_0254: ceq
+			IL_0256: stloc 43
+			IL_025a: ldloc 43
+			IL_025e: brtrue IL_02b3
+
+			IL_0263: br IL_0268
+
+			IL_0268: ldarg.0
+			IL_0269: ldfld class LockerMiniGame.ArinStandingLook WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::look
+			IL_026e: stloc 21
+			IL_0272: br IL_0277
+
+			IL_0277: ldloc 21
+			IL_027b: ldfld class [UnityEngine.UI]UnityEngine.UI.Image LockerMiniGame.ArinStandingLook::hat
+			IL_0280: stloc 10
+			IL_0284: ldloc 21
+			IL_0288: ldftn instance void LockerMiniGame.ArinStandingLook::SetHat(bool)
+			IL_028e: newobj instance void class [mscorlib]System.Action`1<bool>::.ctor(object, native int)
+			IL_0293: stloc 45
+			IL_0297: nop
+			IL_0298: br IL_029d
+
+			IL_029d: ldc.i4 0
+			IL_02a2: stloc 12
+			IL_02a6: ldloc 45
+			IL_02aa: stloc 13
+			IL_02ae: br IL_0407
+
+			IL_02b3: ldloc 41
+			IL_02b7: ldstr "mask"
+			IL_02bc: call bool [mscorlib]System.String::op_Equality(string, string)
+			IL_02c1: stloc 44
+			IL_02c5: ldloc 44
+			IL_02c9: ldc.i4.0
+			IL_02ca: ceq
+			IL_02cc: stloc 46
+			IL_02d0: ldloc 46
+			IL_02d4: brtrue IL_0329
+
+			IL_02d9: br IL_02de
+
+			IL_02de: ldarg.0
+			IL_02df: ldfld class LockerMiniGame.ArinStandingLook WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::look
+			IL_02e4: stloc 22
+			IL_02e8: br IL_02ed
+
+			IL_02ed: ldloc 22
+			IL_02f1: ldfld class [UnityEngine.UI]UnityEngine.UI.Image LockerMiniGame.ArinStandingLook::mask
+			IL_02f6: stloc 10
+			IL_02fa: ldloc 22
+			IL_02fe: ldftn instance void LockerMiniGame.ArinStandingLook::SetMask(bool)
+			IL_0304: newobj instance void class [mscorlib]System.Action`1<bool>::.ctor(object, native int)
+			IL_0309: stloc 48
+			IL_030d: nop
+			IL_030e: br IL_0313
+
+			IL_0313: ldc.i4 0
+			IL_0318: stloc 12
+			IL_031c: ldloc 48
+			IL_0320: stloc 13
+			IL_0324: br IL_0407
+
+			IL_0329: ldloc 41
+			IL_032d: ldstr "sunglasses"
+			IL_0332: call bool [mscorlib]System.String::op_Inequality(string, string)
+			IL_0337: stloc 47
+			IL_033b: ldloc 47
+			IL_033f: brtrue IL_0349
+
+			IL_0344: br IL_03bc
+
+			IL_0349: ldloc 41
+			IL_034d: ldstr "glasses"
+			IL_0352: call bool [mscorlib]System.String::op_Inequality(string, string)
+			IL_0357: stloc 49
+			IL_035b: ldloc 49
+			IL_035f: brtrue IL_0369
+
+			IL_0364: br IL_03bc
+
+			IL_0369: ldstr "[OpeningStage] Unknown Arin_Wear item \""
+			IL_036e: ldloc 32
+			IL_0372: ldloc 18
+			IL_0376: ldelem [mscorlib]System.String
+			IL_037b: ldstr "\" on line "
+			IL_0380: ldarg.0
+			IL_0381: ldfld string WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::line
+			IL_0386: call string [mscorlib]System.String::Concat(string, string, string, string)
+			IL_038b: stloc 51
+			IL_038f: br IL_0394
+
+			IL_0394: ldloc 51
+			IL_0398: call void [UnityEngine.CoreModule]UnityEngine.Debug::LogWarning(object)
+			IL_039d: ldarg.0
+			IL_039e: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_03a3: ldc.i4 1
+			IL_03a8: add
+			IL_03a9: stloc 61
+			IL_03ad: ldarg.0
+			IL_03ae: ldloc 61
+			IL_03b2: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_03b7: br IL_063b
+
+			IL_03bc: ldarg.0
+			IL_03bd: ldfld class LockerMiniGame.ArinStandingLook WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::look
+			IL_03c2: stloc 23
+			IL_03c6: br IL_03cb
+
+			IL_03cb: ldloc 23
+			IL_03cf: ldfld class [UnityEngine.UI]UnityEngine.UI.Image LockerMiniGame.ArinStandingLook::sunglasses
+			IL_03d4: stloc 10
+			IL_03d8: ldloc 23
+			IL_03dc: ldftn instance void LockerMiniGame.ArinStandingLook::SetSunglasses(bool)
+			IL_03e2: newobj instance void class [mscorlib]System.Action`1<bool>::.ctor(object, native int)
+			IL_03e7: stloc 50
+			IL_03eb: nop
+			IL_03ec: br IL_03f1
+
+			IL_03f1: ldc.i4 0
+			IL_03f6: stloc 12
+			IL_03fa: ldloc 50
+			IL_03fe: stloc 13
+			IL_0402: br IL_0407
+
+			IL_0407: ldarg.0
+			IL_0408: ldfld class LockerMiniGame.ArinStandingLook WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::look
+			IL_040d: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+			IL_0412: stloc 24
+			IL_0416: br IL_041b
+
+			IL_041b: ldloc 24
+			IL_041f: call instance bool [UnityEngine.CoreModule]UnityEngine.GameObject::get_activeInHierarchy()
+			IL_0424: stloc 52
+			IL_0428: ldloc 52
+			IL_042c: ldc.i4.0
+			IL_042d: ceq
+			IL_042f: stloc 53
+			IL_0433: ldloc 53
+			IL_0437: brtrue IL_04cc
+
+			IL_043c: br IL_0441
+
+			IL_0441: br IL_0446
+
+			IL_0446: ldloc 10
+			IL_044a: ldnull
+			IL_044b: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0450: stloc 25
+			IL_0454: ldloc 25
+			IL_0458: ldc.i4.0
+			IL_0459: ceq
+			IL_045b: stloc 56
+			IL_045f: ldloc 56
+			IL_0463: brtrue IL_04cc
+
+			IL_0468: br IL_046d
+
+			IL_046d: ldc.i4 0
+			IL_0472: conv.r4
+			IL_0473: ldloc 9
+			IL_0477: clt
+			IL_0479: ldc.i4.0
+			IL_047a: ceq
+			IL_047c: stloc 29
+			IL_0480: ldloc 29
+			IL_0484: brtrue IL_04cc
+
+			IL_0489: br IL_048e
+
+			IL_048e: ldloc 10
+			IL_0492: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+			IL_0497: stloc 26
+			IL_049b: br IL_04a0
+
+			IL_04a0: ldloc 26
+			IL_04a4: call instance bool [UnityEngine.CoreModule]UnityEngine.GameObject::get_activeSelf()
+			IL_04a9: stloc 54
+			IL_04ad: ldloc 54
+			IL_04b1: ldloc 11
+			IL_04b5: ceq
+			IL_04b7: ldc.i4.0
+			IL_04b8: ceq
+			IL_04ba: stloc 55
+			IL_04be: ldloc 55
+			IL_04c2: brtrue IL_0594
+
+			IL_04c7: br IL_04cc
+
+			IL_04cc: ldstr "Indirect call: [v201 @ rsi_v8 (System.Action`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+			IL_04d1: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_04d6: ldarg.0
+			IL_04d7: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_04dc: ldc.i4 1
+			IL_04e1: add
+			IL_04e2: stloc 62
+			IL_04e6: ldarg.0
+			IL_04e7: ldloc 62
+			IL_04eb: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_04f0: nop
+			IL_04f1: br IL_063b
+
+			IL_04f6: ldloc 32
+			IL_04fa: ldloc 18
+			IL_04fe: ldelem [mscorlib]System.String
+			IL_0503: ldc.i4 1
+			IL_0508: call instance string [mscorlib]System.String::Substring(int32)
+			IL_050d: stloc 34
+			IL_0511: br IL_0516
+
+			IL_0516: call class [mscorlib]System.Globalization.CultureInfo [mscorlib]System.Globalization.CultureInfo::get_InvariantCulture()
+			IL_051b: stloc 35
+			IL_051f: ldloc 34
+			IL_0523: ldc.i4 167
+			IL_0528: ldloc 35
+			IL_052c: ldloca 8
+			IL_0530: call bool [mscorlib]System.Single::TryParse(string, valuetype [mscorlib]System.Globalization.NumberStyles, class [mscorlib]System.IFormatProvider, float32&)
+			IL_0535: stloc 15
+			IL_0539: br IL_053e
+
+			IL_053e: ldloc 15
+			IL_0542: ldc.i4.0
+			IL_0543: ceq
+			IL_0545: stloc 38
+			IL_0549: ldloc 38
+			IL_054d: brtrue IL_0575
+
+			IL_0552: br IL_0557
+
+			IL_0557: ldloc 8
+			IL_055b: ldc.i4 0
+			IL_0560: conv.r4
+			IL_0561: cgt
+			IL_0563: stloc 39
+			IL_0567: ldloc 39
+			IL_056b: brtrue IL_05d5
+
+			IL_0570: br IL_0575
+
+			IL_0575: ldarg.0
+			IL_0576: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_057b: ldc.i4 1
+			IL_0580: add
+			IL_0581: stloc 63
+			IL_0585: ldarg.0
+			IL_0586: ldloc 63
+			IL_058a: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap2'
+			IL_058f: br IL_063b
+
+			IL_0594: br IL_0599
+
+			IL_0599: ldloc 10
+			IL_059d: ldloc 13
+			IL_05a1: ldloc 11
+			IL_05a5: ldloc 57
+			IL_05a9: ldloc 37
+			IL_05ad: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::FadeWear(class [UnityEngine.UI]UnityEngine.UI.Image, class [mscorlib]System.Action`1<bool>, bool, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, float32)
+			IL_05b2: stloc 58
+			IL_05b6: ldarg.0
+			IL_05b7: ldloc 58
+			IL_05bb: stfld object WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>2__current'
+			IL_05c0: br IL_05c5
+
+			IL_05c5: ldarg.0
+			IL_05c6: ldc.i4 2
+			IL_05cb: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>1__state'
+			IL_05d0: br IL_0658
+
+			IL_05d5: ldloc 8
+			IL_05d9: newobj instance void [UnityEngine.CoreModule]UnityEngine.WaitForSecondsRealtime::.ctor(float32)
+			IL_05de: stloc 40
+			IL_05e2: nop
+			IL_05e3: br IL_05e8
+
+			IL_05e8: ldarg.0
+			IL_05e9: ldloc 40
+			IL_05ed: stfld object WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>2__current'
+			IL_05f2: ldarg.0
+			IL_05f3: ldc.i4 1
+			IL_05f8: stfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>1__state'
+			IL_05fd: br IL_0658
+
+			IL_0602: ldarg.0
+			IL_0603: ldnull
+			IL_0604: stfld string[] WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap1'
+			IL_0609: br IL_060e
+
+			IL_060e: ldc.i4 0
+			IL_0613: stloc 17
+			IL_0617: br IL_0666
+
+			IL_061c: ldarg.0
+			IL_061d: ldfld int32 WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>1__state'
+			IL_0622: ldc.i4 0
+			IL_0627: ceq
+			IL_0629: stloc 2
+			IL_062d: ldloc 2
+			IL_0631: brtrue IL_0071
+
+			IL_0636: br IL_0005
+
+			IL_063b: ldarg.0
+			IL_063c: ldfld string[] WRMY.Lobby.OpeningStageScript/'<ApplyWear>d__13'::'<>7__wrap1'
+			IL_0641: stloc 16
+			IL_0645: br IL_00d8
+
+			IL_064a: newobj instance void [mscorlib]System.IndexOutOfRangeException::.ctor()
+			IL_064f: stloc 31
+			IL_0653: ldloc 31
+			IL_0657: ret
+
+			IL_0658: ldc.i4 1
+			IL_065d: stloc 17
+			IL_0661: br IL_0666
+
+			IL_0666: ldloc 17
+			IL_066a: ret
+		} // end of method '<ApplyWear>d__13'::MoveNext

@@ -1,0 +1,1237 @@
+		.method private final hidebysig newslot virtual 
+			instance bool MoveNext () cil managed 
+		{
+			.override method instance bool [mscorlib]System.Collections.IEnumerator::MoveNext()
+			// Method begins at RVA 0x227c54
+			// Header size: 12
+			// Code size: 3296 (0xce0)
+			.maxstack 0
+			.locals init (
+				[0] object,
+				[1] class WRMY.Lobby.OpeningStageScript/'<Shake>d__47',
+				[2] object,
+				[3] object,
+				[4] object,
+				[5] object,
+				[6] object,
+				[7] object,
+				[8] object,
+				[9] object,
+				[10] object,
+				[11] bool,
+				[12] class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform>,
+				[13] bool,
+				[14] float32,
+				[15] float32,
+				[16] object,
+				[17] object,
+				[18] object,
+				[19] int32,
+				[20] bool,
+				[21] bool,
+				[22] native int,
+				[23] string[],
+				[24] native int,
+				[25] native int,
+				[26] bool,
+				[27] class [mscorlib]System.NullReferenceException,
+				[28] class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3>,
+				[29] float32,
+				[30] float32,
+				[31] float32,
+				[32] bool,
+				[33] bool,
+				[34] float32,
+				[35] bool,
+				[36] class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3>,
+				[37] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[38] float32,
+				[39] float32,
+				[40] float32,
+				[41] object,
+				[42] object,
+				[43] valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion,
+				[44] object,
+				[45] object,
+				[46] object,
+				[47] float32,
+				[48] float32,
+				[49] float32,
+				[50] float32,
+				[51] float32,
+				[52] float32,
+				[53] object,
+				[54] class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion>,
+				[55] class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform>,
+				[56] bool,
+				[57] bool,
+				[58] bool,
+				[59] bool,
+				[60] bool,
+				[61] bool,
+				[62] bool,
+				[63] valuetype [UnityEngine.CoreModule]UnityEngine.Vector3,
+				[64] class [mscorlib]System.Collections.IEnumerator,
+				[65] class [UnityEngine.CoreModule]UnityEngine.Transform,
+				[66] class [UnityEngine.CoreModule]UnityEngine.Transform,
+				[67] native int,
+				[68] class [UnityEngine.CoreModule]UnityEngine.Object,
+				[69] bool,
+				[70] bool,
+				[71] int32,
+				[72] object,
+				[73] bool,
+				[74] bool,
+				[75] object,
+				[76] bool,
+				[77] bool,
+				[78] object,
+				[79] object,
+				[80] bool,
+				[81] native int,
+				[82] class [UnityEngine.CoreModule]UnityEngine.Transform,
+				[83] int32,
+				[84] object,
+				[85] bool,
+				[86] object,
+				[87] bool,
+				[88] object,
+				[89] int32,
+				[90] object,
+				[91] float32,
+				[92] object,
+				[93] bool,
+				[94] float32,
+				[95] float32,
+				[96] object,
+				[97] object,
+				[98] object,
+				[99] object,
+				[100] int32,
+				[101] class [UnityEngine.CoreModule]UnityEngine.Object,
+				[102] native int,
+				[103] bool,
+				[104] native int,
+				[105] object,
+				[106] bool,
+				[107] bool,
+				[108] object,
+				[109] native int,
+				[110] object,
+				[111] bool,
+				[112] string,
+				[113] object,
+				[114] float32,
+				[115] object,
+				[116] float32,
+				[117] object,
+				[118] float32,
+				[119] float32,
+				[120] float32,
+				[121] object,
+				[122] float32,
+				[123] float32,
+				[124] float32,
+				[125] float32,
+				[126] bool,
+				[127] object,
+				[128] valuetype [UnityEngine.CoreModule]UnityEngine.Vector3,
+				[129] bool,
+				[130] object,
+				[131] valuetype [UnityEngine.CoreModule]UnityEngine.Vector3,
+				[132] bool,
+				[133] object,
+				[134] native int,
+				[135] valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion,
+				[136] bool,
+				[137] object,
+				[138] object,
+				[139] object,
+				[140] object,
+				[141] object,
+				[142] native int,
+				[143] native int,
+				[144] float32,
+				[145] native int,
+				[146] native int,
+				[147] native int,
+				[148] class [UnityEngine.CoreModule]UnityEngine.Transform,
+				[149] float32,
+				[150] native int,
+				[151] native int,
+				[152] native int,
+				[153] object,
+				[154] native int,
+				[155] native int,
+				[156] native int,
+				[157] native int,
+				[158] object,
+				[159] native int,
+				[160] native int,
+				[161] native int
+			)
+
+			IL_0000: ldloc 0
+			IL_0004: pop
+			IL_0005: ldarg.0
+			IL_0006: pop
+			IL_0007: ldloc 2
+			IL_000b: pop
+			IL_000c: ldloc 3
+			IL_0010: pop
+			IL_0011: ldloc 140
+			IL_0015: pop
+			IL_0016: ldloc 141
+			IL_001a: pop
+			IL_001b: ldloc 4
+			IL_001f: pop
+			IL_0020: ldloc 5
+			IL_0024: pop
+			IL_0025: ldloc 6
+			IL_0029: pop
+			IL_002a: ldloc 7
+			IL_002e: pop
+			IL_002f: ldloc 8
+			IL_0033: pop
+			IL_0034: ldloc 9
+			IL_0038: pop
+			IL_0039: br IL_0a26
+
+			IL_003e: ldarg.0
+			IL_003f: ldc.i8 4294967295
+			IL_0048: stfld int32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<>1__state'
+			IL_004d: newobj instance void class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform>::.ctor()
+			IL_0052: stloc 12
+			IL_0056: nop
+			IL_0057: br IL_005c
+
+			IL_005c: br IL_0a48
+
+			IL_0061: ldloc 28
+			IL_0065: stsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakePos
+			IL_006a: newobj instance void class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3>::.ctor()
+			IL_006f: stloc 36
+			IL_0073: br IL_0078
+
+			IL_0078: nop
+			IL_0079: ldloc 36
+			IL_007d: stsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakeScale
+			IL_0082: br IL_0087
+
+			IL_0087: newobj instance void class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion>::.ctor()
+			IL_008c: stloc 54
+			IL_0090: nop
+			IL_0091: br IL_0096
+
+			IL_0096: ldloc 54
+			IL_009a: stsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion> WRMY.Lobby.OpeningStageScript::_shakeRot
+			IL_009f: ldarg.0
+			IL_00a0: ldfld class [UnityEngine.CoreModule]UnityEngine.Transform WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::root
+			IL_00a5: stloc 148
+			IL_00a9: ldarg.0
+			IL_00aa: ldfld class [UnityEngine.CoreModule]UnityEngine.Transform WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::root
+			IL_00af: ldc.i4 0
+			IL_00b4: ceq
+			IL_00b6: stloc 57
+			IL_00ba: ldloc 57
+			IL_00be: brtrue IL_0a60
+
+			IL_00c3: br IL_00c8
+
+			IL_00c8: ldarg.0
+			IL_00c9: ldfld class [UnityEngine.CoreModule]UnityEngine.Transform WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::root
+			IL_00ce: call instance class [mscorlib]System.Collections.IEnumerator [UnityEngine.CoreModule]UnityEngine.Transform::GetEnumerator()
+			IL_00d3: stloc 64
+			IL_00d7: br IL_0b08
+
+			IL_00dc: ldstr "Method not found @180002430"
+			IL_00e1: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00e6: ldloc 75
+			IL_00ea: ldc.i4 0
+			IL_00ef: ceq
+			IL_00f1: stloc 76
+			IL_00f5: ldloc 76
+			IL_00f9: brtrue IL_051e
+
+			IL_00fe: br IL_0103
+
+			IL_0103: ldloc 23
+			IL_0107: ldc.i4 0
+			IL_010c: ceq
+			IL_010e: stloc 77
+			IL_0112: ldnull
+			IL_0113: stloc 148
+			IL_0117: ldloc 77
+			IL_011b: brtrue IL_0a05
+
+			IL_0120: br IL_0125
+
+			IL_0125: ldloc 23
+			IL_0129: stloc 67
+			IL_012d: ldc.i4 0
+			IL_0132: ldstr "Unmanaged memory load: [v971 @ r10_v8 (Il2CppClass<System.String[]>)+12E]"
+			IL_0137: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_013c: ldc.i4.0
+			IL_013d: conv.i
+			IL_013e: clt
+			IL_0140: ldc.i4.0
+			IL_0141: ceq
+			IL_0143: stloc 80
+			IL_0147: ldloc 80
+			IL_014b: brtrue IL_01a1
+
+			IL_0150: br IL_0155
+
+			IL_0155: ldstr "Unmanaged memory load: [v971 @ r10_v8 (Il2CppClass<System.String[]>)+B0]"
+			IL_015a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_015f: ldc.i4.0
+			IL_0160: conv.i
+			IL_0161: stloc 109
+			IL_0165: ldnull
+			IL_0166: stloc 92
+			IL_016a: br IL_0a6e
+
+			IL_016f: ldloc 92
+			IL_0173: ldc.i4 1
+			IL_0178: add
+			IL_0179: stloc 92
+			IL_017d: ldloc 92
+			IL_0181: ldstr "Unmanaged memory load: [v971 @ r10_v8 (Il2CppClass<System.String[]>)+12E]"
+			IL_0186: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_018b: ldc.i4.0
+			IL_018c: conv.i
+			IL_018d: clt
+			IL_018f: stloc 87
+			IL_0193: ldloc 87
+			IL_0197: brtrue IL_0a6e
+
+			IL_019c: br IL_01a1
+
+			IL_01a1: ldloc 23
+			IL_01a5: ldtoken [mscorlib]System.Collections.IEnumerator
+			IL_01aa: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_01af: call int32 [mscorlib]System.Array::IndexOf<string>(!!0[], !!0)
+			IL_01b4: stloc 89
+			IL_01b8: ldc.i4 1
+			IL_01bd: stloc 109
+			IL_01c1: ldloc 89
+			IL_01c5: stloc 100
+			IL_01c9: br IL_0aa5
+
+			IL_01ce: ldnull
+			IL_01cf: stloc 68
+			IL_01d3: br IL_02e8
+
+			IL_01d8: ldloc 92
+			IL_01dc: ldloc 92
+			IL_01e0: add
+			IL_01e1: stloc 96
+			IL_01e5: ldstr "Unmanaged memory load: [v1392 @ r8_v27 (Il2CppMethodInfo)+8+v1285 @ rcx_v106*8]"
+			IL_01ea: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_01ef: ldc.i4.0
+			IL_01f0: conv.i
+			IL_01f1: ldc.i4 1
+			IL_01f6: add
+			IL_01f7: stloc 97
+			IL_01fb: ldloc 97
+			IL_01ff: ldc.i4 4
+			IL_0204: shl
+			IL_0205: stloc 98
+			IL_0209: ldloc 98
+			IL_020d: ldc.i4 312
+			IL_0212: add
+			IL_0213: stloc 99
+			IL_0217: ldloc 99
+			IL_021b: ldloc 67
+			IL_021f: add
+			IL_0220: stloc 100
+			IL_0224: br IL_0aa5
+
+			IL_0229: ldloc 101
+			IL_022d: stloc 104
+			IL_0231: ldstr "Unmanaged memory load: [v1312 @ rdx_v42 (Il2CppClass<UnityEngine.Transform>)+130]"
+			IL_0236: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_023b: ldc.i4.0
+			IL_023c: conv.i
+			IL_023d: stloc 105
+			IL_0241: ldstr "Unmanaged memory load: [v1333 @ r8_v42 (Il2CppClass<UnityEngine.Object>)+130]"
+			IL_0246: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_024b: ldc.i4.0
+			IL_024c: conv.i
+			IL_024d: ldstr "Unmanaged memory load: [v1312 @ rdx_v42 (Il2CppClass<UnityEngine.Transform>)+130]"
+			IL_0252: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0257: ldc.i4.0
+			IL_0258: conv.i
+			IL_0259: clt
+			IL_025b: stloc 106
+			IL_025f: nop
+			IL_0260: ldtoken [UnityEngine.CoreModule]UnityEngine.Transform
+			IL_0265: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_026a: stloc 81
+			IL_026e: ldloc 101
+			IL_0272: stloc 82
+			IL_0276: ldloc 106
+			IL_027a: brtrue IL_09ef
+
+			IL_027f: br IL_0284
+
+			IL_0284: ldstr "Unmanaged memory load: [v1333 @ r8_v42 (Il2CppClass<UnityEngine.Object>)+C8]"
+			IL_0289: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_028e: ldc.i4.0
+			IL_028f: conv.i
+			IL_0290: stloc 108
+			IL_0294: ldstr "Unmanaged memory load: [v1373 @ rax_v130+FFFFFFF8+v1334 @ rax_v129*8]"
+			IL_0299: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_029e: ldc.i4.0
+			IL_029f: conv.i
+			IL_02a0: ldtoken [UnityEngine.CoreModule]UnityEngine.Transform
+			IL_02a5: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_02aa: ceq
+			IL_02ac: ldc.i4.0
+			IL_02ad: ceq
+			IL_02af: stloc 107
+			IL_02b3: ldloc 104
+			IL_02b7: stloc 109
+			IL_02bb: ldloc 101
+			IL_02bf: stloc 68
+			IL_02c3: nop
+			IL_02c4: ldtoken [UnityEngine.CoreModule]UnityEngine.Transform
+			IL_02c9: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_02ce: stloc 81
+			IL_02d2: ldloc 101
+			IL_02d6: stloc 82
+			IL_02da: ldloc 107
+			IL_02de: brtrue IL_09ef
+
+			IL_02e3: br IL_02e8
+
+			IL_02e8: br IL_0add
+
+			IL_02ed: ldloc 68
+			IL_02f1: call instance string [UnityEngine.CoreModule]UnityEngine.Object::get_name()
+			IL_02f6: stloc 112
+			IL_02fa: ldsfld string[] WRMY.Lobby.OpeningStageScript::ShakeSkip
+			IL_02ff: ldloc 112
+			IL_0303: call int32 [mscorlib]System.Array::IndexOf<object>(!!0[], !!0)
+			IL_0308: stloc 71
+			IL_030c: br IL_0311
+
+			IL_0311: ldloc 71
+			IL_0315: ldc.i4 0
+			IL_031a: clt
+			IL_031c: ldc.i4.0
+			IL_031d: ceq
+			IL_031f: stloc 69
+			IL_0323: ldtoken [mscorlib]System.Collections.IEnumerator
+			IL_0328: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_032d: stloc 22
+			IL_0331: ldsfld string[] WRMY.Lobby.OpeningStageScript::ShakeSkip
+			IL_0336: stloc 148
+			IL_033a: ldloc 69
+			IL_033e: brtrue IL_0b08
+
+			IL_0343: br IL_0348
+
+			IL_0348: br IL_0b25
+
+			IL_034d: ldsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_0352: ldloc 68
+			IL_0356: call instance void class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform>::Add(!0)
+			IL_035b: ldloc 68
+			IL_035f: call instance valuetype [UnityEngine.CoreModule]UnityEngine.Vector3 [UnityEngine.CoreModule]UnityEngine.Transform::get_localPosition()
+			IL_0364: stloc 128
+			IL_0368: br IL_036d
+
+			IL_036d: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakePos
+			IL_0372: ldc.i4 0
+			IL_0377: ceq
+			IL_0379: stloc 129
+			IL_037d: ldnull
+			IL_037e: stloc 109
+			IL_0382: ldloc 68
+			IL_0386: stloc 81
+			IL_038a: ldloc 129
+			IL_038e: brtrue IL_09c5
+
+			IL_0393: br IL_0398
+
+			IL_0398: nop
+			IL_0399: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakePos
+			IL_039e: ldloca 149
+			IL_03a2: call instance void class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3>::Add(!0)
+			IL_03a7: ldloc 68
+			IL_03ab: call instance valuetype [UnityEngine.CoreModule]UnityEngine.Vector3 [UnityEngine.CoreModule]UnityEngine.Transform::get_localScale()
+			IL_03b0: stloc 131
+			IL_03b4: br IL_03b9
+
+			IL_03b9: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakeScale
+			IL_03be: ldc.i4 0
+			IL_03c3: ceq
+			IL_03c5: stloc 132
+			IL_03c9: ldnull
+			IL_03ca: stloc 109
+			IL_03ce: ldloc 68
+			IL_03d2: stloc 81
+			IL_03d6: ldloc 132
+			IL_03da: brtrue IL_09ba
+
+			IL_03df: br IL_03e4
+
+			IL_03e4: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakeScale
+			IL_03e9: ldloca 153
+			IL_03ed: call instance void class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3>::Add(!0)
+			IL_03f2: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion> WRMY.Lobby.OpeningStageScript::_shakeRot
+			IL_03f7: stloc 66
+			IL_03fb: ldloc 68
+			IL_03ff: call instance valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion [UnityEngine.CoreModule]UnityEngine.Transform::get_localRotation()
+			IL_0404: stloc 135
+			IL_0408: br IL_040d
+
+			IL_040d: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion> WRMY.Lobby.OpeningStageScript::_shakeRot
+			IL_0412: ldc.i4 0
+			IL_0417: ceq
+			IL_0419: stloc 136
+			IL_041d: ldc.i4.0
+			IL_041e: conv.i
+			IL_041f: stloc 109
+			IL_0423: ldloc 136
+			IL_0427: brtrue IL_09a7
+
+			IL_042c: br IL_0431
+
+			IL_0431: ldstr "Unmanaged memory load: [v966 @ rdi_v19 (UnityEngine.Transform)+1C]"
+			IL_0436: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_043b: ldc.i4.0
+			IL_043c: conv.i
+			IL_043d: ldc.i4 1
+			IL_0442: add
+			IL_0443: pop
+			IL_0444: ldloc 66
+			IL_0448: ldfld native int [UnityEngine.CoreModule]UnityEngine.Object::m_CachedPtr
+			IL_044d: stloc 134
+			IL_0451: ldstr "Unmanaged memory load: [v966 @ rdi_v19 (UnityEngine.Transform)+18]"
+			IL_0456: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_045b: ldc.i4.0
+			IL_045c: conv.i
+			IL_045d: stloc 148
+			IL_0461: br IL_0466
+
+			IL_0466: ldstr "Unmanaged memory load: [v966 @ rdi_v19 (UnityEngine.Transform)+18]"
+			IL_046b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0470: ldc.i4.0
+			IL_0471: conv.i
+			IL_0472: ldstr "Unmanaged memory load: [v1650 @ rdx_v56 (Il2CppClass<UnityEngine.Transform>)+18]"
+			IL_0477: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_047c: ldc.i4.0
+			IL_047d: conv.i
+			IL_047e: clt
+			IL_0480: stloc 70
+			IL_0484: ldloc 70
+			IL_0488: brtrue IL_04bd
+
+			IL_048d: br IL_0492
+
+			IL_0492: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion> WRMY.Lobby.OpeningStageScript::_shakeRot
+			IL_0497: ldloca 42
+			IL_049b: call instance void class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion>::AddWithResize(!0)
+			IL_04a0: nop
+			IL_04a1: ldtoken [mscorlib]System.Collections.IEnumerator
+			IL_04a6: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_04ab: stloc 22
+			IL_04af: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion> WRMY.Lobby.OpeningStageScript::_shakeRot
+			IL_04b4: stloc 148
+			IL_04b8: br IL_0b08
+
+			IL_04bd: ldstr "Unmanaged memory load: [v966 @ rdi_v19 (UnityEngine.Transform)+18]"
+			IL_04c2: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_04c7: ldc.i4.0
+			IL_04c8: conv.i
+			IL_04c9: ldc.i4 1
+			IL_04ce: add
+			IL_04cf: stloc 137
+			IL_04d3: ldloc 137
+			IL_04d7: pop
+			IL_04d8: br IL_04dd
+
+			IL_04dd: ldstr "Unmanaged memory load: [v966 @ rdi_v19 (UnityEngine.Transform)+18]"
+			IL_04e2: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_04e7: ldc.i4.0
+			IL_04e8: conv.i
+			IL_04e9: ldc.i4 2
+			IL_04ee: add
+			IL_04ef: stloc 138
+			IL_04f3: ldloc 138
+			IL_04f7: ldloc 138
+			IL_04fb: add
+			IL_04fc: stloc 72
+			IL_0500: ldloc 135
+			IL_0504: ldfld float32 [UnityEngine.CoreModule]UnityEngine.Quaternion::x
+			IL_0509: pop
+			IL_050a: nop
+			IL_050b: ldtoken [mscorlib]System.Collections.IEnumerator
+			IL_0510: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0515: stloc 22
+			IL_0519: br IL_0b08
+
+			IL_051e: ldloca 23
+			IL_0522: stloc 78
+			IL_0526: ldstr "Method not found @18032B9C0"
+			IL_052b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0530: ldstr "Not implemented instruction: \"psrldq xmm6,8\""
+			IL_0535: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_053a: ldloca 23
+			IL_053e: stloc 84
+			IL_0542: ldloc 79
+			IL_0546: stloc 84
+			IL_054a: ldloc 79
+			IL_054e: ldc.i4 0
+			IL_0553: ceq
+			IL_0555: stloc 85
+			IL_0559: ldloc 85
+			IL_055d: brtrue IL_0576
+
+			IL_0562: br IL_0567
+
+			IL_0567: ldstr "Method not found @180002430"
+			IL_056c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0571: br IL_0576
+
+			IL_0576: br IL_0b51
+
+			IL_057b: ldarg.0
+			IL_057c: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<>1__state'
+			IL_0581: ldc.i4 1
+			IL_0586: ceq
+			IL_0588: ldc.i4.0
+			IL_0589: ceq
+			IL_058b: stloc 13
+			IL_058f: ldloc 13
+			IL_0593: brtrue IL_0999
+
+			IL_0598: br IL_059d
+
+			IL_059d: ldarg.0
+			IL_059e: ldc.i8 4294967295
+			IL_05a7: stfld int32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<>1__state'
+			IL_05ac: call float32 [UnityEngine.CoreModule]UnityEngine.Time::get_unscaledDeltaTime()
+			IL_05b1: stloc 14
+			IL_05b5: ldloc 14
+			IL_05b9: conv.r4
+			IL_05ba: ldarg.0
+			IL_05bb: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_05c0: conv.r4
+			IL_05c1: add
+			IL_05c2: stloc 15
+			IL_05c6: ldarg.0
+			IL_05c7: ldloc 15
+			IL_05cb: stfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_05d0: nop
+			IL_05d1: br IL_0b83
+
+			IL_05d6: ldarg.0
+			IL_05d7: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_05dc: conv.r4
+			IL_05dd: ldarg.0
+			IL_05de: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::seconds
+			IL_05e3: conv.r4
+			IL_05e4: div
+			IL_05e5: stloc 29
+			IL_05e9: ldc.r4 1
+			IL_05ee: conv.r4
+			IL_05ef: ldloc 29
+			IL_05f3: conv.r4
+			IL_05f4: sub
+			IL_05f5: stloc 30
+			IL_05f9: ldloc 30
+			IL_05fd: conv.r4
+			IL_05fe: ldloc 30
+			IL_0602: conv.r4
+			IL_0603: mul
+			IL_0604: stloc 144
+			IL_0608: ldarg.0
+			IL_0609: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_060e: conv.r4
+			IL_060f: ldc.r4 4
+			IL_0614: conv.r4
+			IL_0615: mul
+			IL_0616: stloc 31
+			IL_061a: ldc.r4 1
+			IL_061f: conv.r4
+			IL_0620: ldloc 31
+			IL_0624: conv.r4
+			IL_0625: sub
+			IL_0626: stloc 34
+			IL_062a: ldc.i4 0
+			IL_062f: conv.r4
+			IL_0630: ldloc 34
+			IL_0634: cgt
+			IL_0636: stloc 32
+			IL_063a: ldloc 32
+			IL_063e: brtrue IL_0676
+
+			IL_0643: br IL_0648
+
+			IL_0648: ldloc 34
+			IL_064c: ldc.r4 1
+			IL_0651: cgt
+			IL_0653: ldc.i4.0
+			IL_0654: ceq
+			IL_0656: stloc 33
+			IL_065a: ldloc 33
+			IL_065e: brtrue IL_0ba6
+
+			IL_0663: br IL_0668
+
+			IL_0668: ldc.r4 1
+			IL_066d: stloc 34
+			IL_0671: br IL_0ba6
+
+			IL_0676: ldc.i4 0
+			IL_067b: stloc 34
+			IL_067f: br IL_0ba6
+
+			IL_0684: call valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 [UnityEngine.CoreModule]UnityEngine.Random::get_insideUnitCircle()
+			IL_0689: stloc 37
+			IL_068d: ldloc 37
+			IL_0691: ldarg.0
+			IL_0692: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::strength
+			IL_0697: mul
+			IL_0698: stloc 44
+			IL_069c: ldloc 45
+			IL_06a0: ldarg.0
+			IL_06a1: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::strength
+			IL_06a6: mul
+			IL_06a7: stloc 46
+			IL_06ab: ldloc 44
+			IL_06af: conv.r4
+			IL_06b0: ldloc 144
+			IL_06b4: conv.r4
+			IL_06b5: mul
+			IL_06b6: stloc 51
+			IL_06ba: ldloc 46
+			IL_06be: conv.r4
+			IL_06bf: ldloc 144
+			IL_06c3: conv.r4
+			IL_06c4: mul
+			IL_06c5: stloc 47
+			IL_06c9: ldarg.0
+			IL_06ca: ldloc 51
+			IL_06ce: stfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<offset>5__3'
+			IL_06d3: ldloc 47
+			IL_06d7: pop
+			IL_06d8: ldarg.0
+			IL_06d9: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<maxTilt>5__2'
+			IL_06de: ldstr "Unmanaged memory load: [181F44D70]"
+			IL_06e3: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_06e8: ldc.i4.0
+			IL_06e9: conv.i
+			IL_06ea: xor
+			IL_06eb: stloc 48
+			IL_06ef: ldloc 48
+			IL_06f3: ldarg.0
+			IL_06f4: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<maxTilt>5__2'
+			IL_06f9: call float32 [UnityEngine.CoreModule]UnityEngine.Random::Range(float32, float32)
+			IL_06fe: stloc 49
+			IL_0702: br IL_0707
+
+			IL_0707: ldloc 49
+			IL_070b: conv.r4
+			IL_070c: ldloc 144
+			IL_0710: conv.r4
+			IL_0711: mul
+			IL_0712: stloc 39
+			IL_0716: ldarg.0
+			IL_0717: ldloc 39
+			IL_071b: stfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<tilt>5__4'
+			IL_0720: ldarg.0
+			IL_0721: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_0726: conv.r4
+			IL_0727: ldc.r4 0.033333335
+			IL_072c: conv.r4
+			IL_072d: add
+			IL_072e: stloc 38
+			IL_0732: ldarg.0
+			IL_0733: ldloc 38
+			IL_0737: stfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<next>5__5'
+			IL_073c: br IL_0c99
+
+			IL_0741: ldloc 19
+			IL_0745: ldloc 55
+			IL_0749: ldfld int32 class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform>::_size
+			IL_074e: clt
+			IL_0750: ldc.i4.0
+			IL_0751: ceq
+			IL_0753: stloc 20
+			IL_0757: ldloc 20
+			IL_075b: brtrue IL_0974
+
+			IL_0760: br IL_0765
+
+			IL_0765: br IL_0bf1
+
+			IL_076a: ldsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_076f: ldloc 19
+			IL_0773: call instance !0 class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform>::get_Item(int32)
+			IL_0778: stloc 65
+			IL_077c: br IL_0781
+
+			IL_0781: ldloc 65
+			IL_0785: ldnull
+			IL_0786: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_078b: stloc 74
+			IL_078f: ldloc 74
+			IL_0793: brtrue IL_079d
+
+			IL_0798: br IL_0961
+
+			IL_079d: br IL_0c0f
+
+			IL_07a2: ldstr "Method not found @181027790"
+			IL_07a7: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_07ac: nop
+			IL_07ad: ldloca 91
+			IL_07b1: ldloca 18
+			IL_07b5: call valuetype [UnityEngine.CoreModule]UnityEngine.Vector3 [UnityEngine.CoreModule]UnityEngine.Quaternion::op_Multiply(valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion, valuetype [UnityEngine.CoreModule]UnityEngine.Vector3)
+			IL_07ba: stloc 63
+			IL_07be: br IL_07c3
+
+			IL_07c3: nop
+			IL_07c4: ldloc 65
+			IL_07c8: ldc.i4 0
+			IL_07cd: ceq
+			IL_07cf: stloc 58
+			IL_07d3: ldloc 58
+			IL_07d7: brtrue IL_0a60
+
+			IL_07dc: br IL_07e1
+
+			IL_07e1: ldloc 65
+			IL_07e5: ldloca 17
+			IL_07e9: call instance void [UnityEngine.CoreModule]UnityEngine.Transform::set_localPosition(valuetype [UnityEngine.CoreModule]UnityEngine.Vector3)
+			IL_07ee: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakeScale
+			IL_07f3: ldc.i4 0
+			IL_07f8: ceq
+			IL_07fa: stloc 59
+			IL_07fe: ldloc 59
+			IL_0802: brtrue IL_0a60
+
+			IL_0807: br IL_080c
+
+			IL_080c: ldstr "Method not found @181027790"
+			IL_0811: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0816: nop
+			IL_0817: ldloc 65
+			IL_081b: ldloca 16
+			IL_081f: call instance void [UnityEngine.CoreModule]UnityEngine.Transform::set_localScale(valuetype [UnityEngine.CoreModule]UnityEngine.Vector3)
+			IL_0824: br IL_0829
+
+			IL_0829: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion> WRMY.Lobby.OpeningStageScript::_shakeRot
+			IL_082e: ldc.i4 0
+			IL_0833: ceq
+			IL_0835: stloc 60
+			IL_0839: ldloc 60
+			IL_083d: brtrue IL_0a60
+
+			IL_0842: br IL_0847
+
+			IL_0847: ldstr "Method not found @181007A10"
+			IL_084c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0851: nop
+			IL_0852: nop
+			IL_0853: nop
+			IL_0854: nop
+			IL_0855: nop
+			IL_0856: nop
+			IL_0857: nop
+			IL_0858: ldloc 41
+			IL_085c: conv.r4
+			IL_085d: ldloc 114
+			IL_0861: conv.r4
+			IL_0862: mul
+			IL_0863: stloc 116
+			IL_0867: ldloc 41
+			IL_086b: ldloca 158
+			IL_086f: mul
+			IL_0870: stloc 117
+			IL_0874: ldloc 116
+			IL_0878: conv.r4
+			IL_0879: ldloc 117
+			IL_087d: conv.r4
+			IL_087e: add
+			IL_087f: stloc 118
+			IL_0883: ldloc 43
+			IL_0887: ldfld float32 [UnityEngine.CoreModule]UnityEngine.Quaternion::x
+			IL_088c: conv.r4
+			IL_088d: ldloc 115
+			IL_0891: conv.r4
+			IL_0892: mul
+			IL_0893: stloc 119
+			IL_0897: ldloc 118
+			IL_089b: conv.r4
+			IL_089c: ldloc 119
+			IL_08a0: conv.r4
+			IL_08a1: add
+			IL_08a2: stloc 120
+			IL_08a6: ldloc 41
+			IL_08aa: ldloc 42
+			IL_08ae: mul
+			IL_08af: stloc 121
+			IL_08b3: ldloc 120
+			IL_08b7: conv.r4
+			IL_08b8: ldloc 121
+			IL_08bc: conv.r4
+			IL_08bd: sub
+			IL_08be: stloc 50
+			IL_08c2: ldloc 41
+			IL_08c6: conv.r4
+			IL_08c7: ldloc 114
+			IL_08cb: conv.r4
+			IL_08cc: mul
+			IL_08cd: stloc 122
+			IL_08d1: ldloc 43
+			IL_08d5: ldfld float32 [UnityEngine.CoreModule]UnityEngine.Quaternion::x
+			IL_08da: conv.r4
+			IL_08db: ldloc 42
+			IL_08df: conv.r4
+			IL_08e0: mul
+			IL_08e1: stloc 123
+			IL_08e5: ldloc 122
+			IL_08e9: conv.r4
+			IL_08ea: ldloc 123
+			IL_08ee: conv.r4
+			IL_08ef: sub
+			IL_08f0: stloc 124
+			IL_08f4: ldloc 41
+			IL_08f8: conv.r4
+			IL_08f9: ldloc 115
+			IL_08fd: conv.r4
+			IL_08fe: mul
+			IL_08ff: stloc 52
+			IL_0903: ldloc 124
+			IL_0907: conv.r4
+			IL_0908: ldloc 52
+			IL_090c: conv.r4
+			IL_090d: sub
+			IL_090e: stloc 125
+			IL_0912: ldloc 41
+			IL_0916: ldloca 158
+			IL_091a: mul
+			IL_091b: stloc 53
+			IL_091f: ldloc 125
+			IL_0923: conv.r4
+			IL_0924: ldloc 53
+			IL_0928: conv.r4
+			IL_0929: sub
+			IL_092a: stloc 51
+			IL_092e: ldloc 65
+			IL_0932: ldloca 91
+			IL_0936: call instance void [UnityEngine.CoreModule]UnityEngine.Transform::set_localRotation(valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion)
+			IL_093b: ldloc 41
+			IL_093f: stloc 16
+			IL_0943: ldloc 41
+			IL_0947: stloc 17
+			IL_094b: ldloc 41
+			IL_094f: stloc 91
+			IL_0953: ldloc 41
+			IL_0957: stloc 18
+			IL_095b: nop
+			IL_095c: br IL_0961
+
+			IL_0961: ldloc 19
+			IL_0965: ldc.i4 1
+			IL_096a: add
+			IL_096b: stloc 19
+			IL_096f: br IL_0c2d
+
+			IL_0974: ldarg.0
+			IL_0975: ldnull
+			IL_0976: stfld object WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<>2__current'
+			IL_097b: ldarg.0
+			IL_097c: ldc.i4 1
+			IL_0981: stfld int32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<>1__state'
+			IL_0986: ldc.i4 1
+			IL_098b: stloc 21
+			IL_098f: br IL_0c32
+
+			IL_0994: br IL_0c37
+
+			IL_0999: ldc.i4 0
+			IL_099e: stloc 21
+			IL_09a2: br IL_0c32
+
+			IL_09a7: ldloc 134
+			IL_09ab: stloc 81
+			IL_09af: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_09b4: throw
+
+			IL_09b5: br IL_09ba
+
+			IL_09ba: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_09bf: throw
+
+			IL_09c0: br IL_09c5
+
+			IL_09c5: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_09ca: throw
+
+			IL_09cb: br IL_09d0
+
+			IL_09d0: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_09d5: throw
+
+			IL_09d6: br IL_09db
+
+			IL_09db: nop
+			IL_09dc: ldloc 68
+			IL_09e0: stloc 82
+			IL_09e4: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_09e9: throw
+
+			IL_09ea: br IL_09ef
+
+			IL_09ef: ldloc 82
+			IL_09f3: ldloc 81
+			IL_09f7: call int32 [mscorlib]System.Array::IndexOf<string>(!!0[], !!0)
+			IL_09fc: stloc 83
+			IL_0a00: br IL_0a05
+
+			IL_0a05: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_0a0a: throw
+
+			IL_0a0b: br IL_0a10
+
+			IL_0a10: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_0a15: throw
+
+			IL_0a16: ldloc 148
+			IL_0a1a: throw
+
+			IL_0a1b: br IL_0a20
+
+			IL_0a20: nop
+			IL_0a21: br IL_0a60
+
+			IL_0a26: ldarg.0
+			IL_0a27: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<>1__state'
+			IL_0a2c: ldc.i4 0
+			IL_0a31: ceq
+			IL_0a33: ldc.i4.0
+			IL_0a34: ceq
+			IL_0a36: stloc 11
+			IL_0a3a: ldloc 11
+			IL_0a3e: brtrue IL_057b
+
+			IL_0a43: br IL_003e
+
+			IL_0a48: ldloc 12
+			IL_0a4c: stsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_0a51: newobj instance void class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3>::.ctor()
+			IL_0a56: stloc 28
+			IL_0a5a: nop
+			IL_0a5b: br IL_0061
+
+			IL_0a60: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_0a65: stloc 27
+			IL_0a69: ldloc 27
+			IL_0a6d: ret
+
+			IL_0a6e: ldloc 92
+			IL_0a72: ldloc 92
+			IL_0a76: add
+			IL_0a77: stloc 88
+			IL_0a7b: ldstr "Unmanaged memory load: [v1392 @ r8_v27 (Il2CppMethodInfo)+v1226 @ rax_v135*8]"
+			IL_0a80: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0a85: ldc.i4.0
+			IL_0a86: conv.i
+			IL_0a87: ldtoken [mscorlib]System.Collections.IEnumerator
+			IL_0a8c: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0a91: ceq
+			IL_0a93: stloc 93
+			IL_0a97: ldloc 93
+			IL_0a9b: brtrue IL_01d8
+
+			IL_0aa0: br IL_016f
+
+			IL_0aa5: ldstr "Indirect call: v1293.m_value (System.Int32) (should have been resolved before IL gen)"
+			IL_0aaa: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0aaf: ldtoken [UnityEngine.CoreModule]UnityEngine.Transform
+			IL_0ab4: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0ab9: stloc 102
+			IL_0abd: ldloc 101
+			IL_0ac1: ldc.i4 0
+			IL_0ac6: ceq
+			IL_0ac8: ldc.i4.0
+			IL_0ac9: ceq
+			IL_0acb: stloc 103
+			IL_0acf: ldloc 103
+			IL_0ad3: brtrue IL_0229
+
+			IL_0ad8: br IL_01ce
+
+			IL_0add: ldloc 68
+			IL_0ae1: ldc.i4 0
+			IL_0ae6: ceq
+			IL_0ae8: stloc 111
+			IL_0aec: ldtoken [UnityEngine.CoreModule]UnityEngine.Transform
+			IL_0af1: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0af6: stloc 81
+			IL_0afa: ldloc 111
+			IL_0afe: brtrue IL_09db
+
+			IL_0b03: br IL_02ed
+
+			IL_0b08: ldloc 23
+			IL_0b0c: ldc.i4 0
+			IL_0b11: ceq
+			IL_0b13: stloc 73
+			IL_0b17: ldloc 73
+			IL_0b1b: brtrue IL_0a10
+
+			IL_0b20: br IL_00dc
+
+			IL_0b25: ldsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_0b2a: ldc.i4 0
+			IL_0b2f: ceq
+			IL_0b31: stloc 126
+			IL_0b35: ldc.i4.0
+			IL_0b36: conv.i
+			IL_0b37: stloc 109
+			IL_0b3b: ldloc 112
+			IL_0b3f: stloc 81
+			IL_0b43: ldloc 126
+			IL_0b47: brtrue IL_09d0
+
+			IL_0b4c: br IL_034d
+
+			IL_0b51: ldarg.0
+			IL_0b52: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::strength
+			IL_0b57: conv.r4
+			IL_0b58: ldarg.0
+			IL_0b59: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::strength
+			IL_0b5e: conv.r4
+			IL_0b5f: add
+			IL_0b60: stloc 94
+			IL_0b64: ldloc 94
+			IL_0b68: conv.r4
+			IL_0b69: ldc.r4 45
+			IL_0b6e: conv.r4
+			IL_0b6f: div
+			IL_0b70: stloc 95
+			IL_0b74: ldarg.0
+			IL_0b75: ldloc 95
+			IL_0b79: stfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<maxTilt>5__2'
+			IL_0b7e: br IL_0c47
+
+			IL_0b83: ldarg.0
+			IL_0b84: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::seconds
+			IL_0b89: ldarg.0
+			IL_0b8a: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_0b8f: cgt
+			IL_0b91: ldc.i4.0
+			IL_0b92: ceq
+			IL_0b94: stloc 26
+			IL_0b98: ldloc 26
+			IL_0b9c: brtrue IL_0994
+
+			IL_0ba1: br IL_05d6
+
+			IL_0ba6: nop
+			IL_0ba7: nop
+			IL_0ba8: nop
+			IL_0ba9: nop
+			IL_0baa: ldarg.0
+			IL_0bab: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_0bb0: ldarg.0
+			IL_0bb1: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<next>5__5'
+			IL_0bb6: clt
+			IL_0bb8: stloc 35
+			IL_0bbc: ldloc 35
+			IL_0bc0: brtrue IL_0c99
+
+			IL_0bc5: br IL_0684
+
+			IL_0bca: ldsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_0bcf: stloc 55
+			IL_0bd3: ldsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_0bd8: ldc.i4 0
+			IL_0bdd: ceq
+			IL_0bdf: stloc 56
+			IL_0be3: ldloc 56
+			IL_0be7: brtrue IL_0a60
+
+			IL_0bec: br IL_0741
+
+			IL_0bf1: ldsfld class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.Transform> WRMY.Lobby.OpeningStageScript::_shakeParts
+			IL_0bf6: ldc.i4 0
+			IL_0bfb: ceq
+			IL_0bfd: stloc 61
+			IL_0c01: ldloc 61
+			IL_0c05: brtrue IL_0a60
+
+			IL_0c0a: br IL_076a
+
+			IL_0c0f: ldsfld class [mscorlib]System.Collections.Generic.List`1<valuetype [UnityEngine.CoreModule]UnityEngine.Vector3> WRMY.Lobby.OpeningStageScript::_shakePos
+			IL_0c14: ldc.i4 0
+			IL_0c19: ceq
+			IL_0c1b: stloc 62
+			IL_0c1f: ldloc 62
+			IL_0c23: brtrue IL_0a60
+
+			IL_0c28: br IL_07a2
+
+			IL_0c2d: br IL_0bca
+
+			IL_0c32: ldloc 21
+			IL_0c36: ret
+
+			IL_0c37: ldnull
+			IL_0c38: stsfld class [UnityEngine.CoreModule]UnityEngine.Coroutine WRMY.Lobby.OpeningStageScript::_shake
+			IL_0c3d: call void WRMY.Lobby.OpeningStageScript::StopShake()
+			IL_0c42: br IL_0999
+
+			IL_0c47: ldtoken [UnityEngine.CoreModule]UnityEngine.Vector2
+			IL_0c4c: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0c51: stloc 25
+			IL_0c55: ldstr "Unmanaged memory load: [v370 @ rax_v76 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+			IL_0c5a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0c5f: ldc.i4.0
+			IL_0c60: conv.i
+			IL_0c61: stloc 24
+			IL_0c65: ldarg.0
+			IL_0c66: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 [UnityEngine.CoreModule]UnityEngine.Vector2::zeroVector
+			IL_0c6b: stfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<offset>5__3'
+			IL_0c70: ldstr "Unmanaged memory load: [v346 @ rcx_v69 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+			IL_0c75: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0c7a: ldc.i4.0
+			IL_0c7b: conv.i
+			IL_0c7c: pop
+			IL_0c7d: ldarg.0
+			IL_0c7e: ldc.r4 0.0
+			IL_0c83: stfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<tilt>5__4'
+			IL_0c88: ldarg.0
+			IL_0c89: ldc.r4 0.0
+			IL_0c8e: stfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<t>5__6'
+			IL_0c93: nop
+			IL_0c94: br IL_0b83
+
+			IL_0c99: ldarg.0
+			IL_0c9a: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Shake>d__47'::'<tilt>5__4'
+			IL_0c9f: conv.r4
+			IL_0ca0: ldc.r4 0.017453292
+			IL_0ca5: conv.r4
+			IL_0ca6: mul
+			IL_0ca7: stloc 40
+			IL_0cab: ldloca 149
+			IL_0caf: call valuetype [UnityEngine.CoreModule]UnityEngine.Quaternion [UnityEngine.CoreModule]UnityEngine.Quaternion::Internal_FromEulerRad(valuetype [UnityEngine.CoreModule]UnityEngine.Vector3)
+			IL_0cb4: stloc 43
+			IL_0cb8: ldloc 40
+			IL_0cbc: stloc 52
+			IL_0cc0: ldloc 41
+			IL_0cc4: stloc 53
+			IL_0cc8: ldc.i4 0
+			IL_0ccd: stloc 19
+			IL_0cd1: br IL_0c2d
+
+			IL_0cd6: ldstr "Warning: Method ends with non empty stack (-168), the output could be wrong!"
+			IL_0cdb: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		} // end of method '<Shake>d__47'::MoveNext

@@ -1,0 +1,75 @@
+	.method private hidebysig static 
+		class [mscorlib]System.Collections.IEnumerator FadeWear (
+			class [UnityEngine.UI]UnityEngine.UI.Image img,
+			class [mscorlib]System.Action`1<bool> set,
+			bool on,
+			valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 slide,
+			float32 seconds
+		) cil managed 
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.IteratorStateMachineAttribute::.ctor(class [mscorlib]System.Type) = (
+			01 00 2d 57 52 4d 59 2e 4c 6f 62 62 79 2e 4f 70
+			65 6e 69 6e 67 53 74 61 67 65 53 63 72 69 70 74
+			2b 3c 46 61 64 65 57 65 61 72 3e 64 5f 5f 31 34
+			00 00
+		)
+		// Method begins at RVA 0x1634d0
+		// Header size: 12
+		// Code size: 143 (0x8f)
+		.maxstack 0
+		.locals init (
+			[0] bool,
+			[1] class [mscorlib]System.Action`1<bool>,
+			[2] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+			[3] class [UnityEngine.UI]UnityEngine.UI.Image,
+			[4] class WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14',
+			[5] bool,
+			[6] class [mscorlib]System.NullReferenceException,
+			[7] object,
+			[8] float32
+		)
+
+		IL_0000: br IL_0063
+		// loop start (head: IL_0063)
+			IL_0005: ldloc 4
+			IL_0009: ldarg img
+			IL_000d: stfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14'::img
+			IL_0012: ldloc 4
+			IL_0016: ldarg set
+			IL_001a: stfld class [mscorlib]System.Action`1<bool> WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14'::set
+			IL_001f: br IL_0024
+
+			IL_0024: ldloc 4
+			IL_0028: ldarg slide
+			IL_002c: stfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14'::slide
+			IL_0031: ldloc 4
+			IL_0035: ldarg on
+			IL_0039: stfld bool WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14'::on
+			IL_003e: ldloc 4
+			IL_0042: ldloc 8
+			IL_0046: stfld float32 WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14'::seconds
+			IL_004b: ldloc 7
+			IL_004f: pop
+			IL_0050: ldloc 4
+			IL_0054: ret
+			// loop start (head: IL_0063)
+				IL_0055: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+				IL_005a: stloc 6
+				IL_005e: ldloc 6
+				IL_0062: ret
+
+				IL_0063: ldc.i4 0
+				IL_0068: newobj instance void WRMY.Lobby.OpeningStageScript/'<FadeWear>d__14'::.ctor(int32)
+				IL_006d: stloc 4
+				IL_0071: nop
+				IL_0072: ldloc 4
+				IL_0076: ldc.i4 0
+				IL_007b: ceq
+				IL_007d: stloc 5
+				IL_0081: ldloc 5
+				IL_0085: brtrue IL_0055
+			// end loop
+
+			IL_008a: br IL_0005
+		// end loop
+	} // end of method OpeningStageScript::FadeWear

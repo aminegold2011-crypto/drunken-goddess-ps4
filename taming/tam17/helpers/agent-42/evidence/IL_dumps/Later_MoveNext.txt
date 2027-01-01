@@ -1,0 +1,100 @@
+		.method private final hidebysig newslot virtual 
+			instance bool MoveNext () cil managed 
+		{
+			.override method instance bool [mscorlib]System.Collections.IEnumerator::MoveNext()
+			// Method begins at RVA 0x227acc
+			// Header size: 12
+			// Code size: 227 (0xe3)
+			.maxstack 0
+			.locals init (
+				[0] object,
+				[1] object,
+				[2] object,
+				[3] object,
+				[4] object,
+				[5] object,
+				[6] bool,
+				[7] class [UnityEngine.CoreModule]UnityEngine.WaitForSecondsRealtime,
+				[8] bool,
+				[9] class [mscorlib]System.Action,
+				[10] bool,
+				[11] object,
+				[12] class [mscorlib]System.NullReferenceException,
+				[13] class WRMY.Lobby.OpeningStageScript/'<Later>d__2'
+			)
+
+			IL_0000: br IL_00bb
+			// loop start (head: IL_00bb)
+				IL_0005: ldarg.0
+				IL_0006: ldc.i8 4294967295
+				IL_000f: stfld int32 WRMY.Lobby.OpeningStageScript/'<Later>d__2'::'<>1__state'
+				IL_0014: ldarg.0
+				IL_0015: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Later>d__2'::seconds
+				IL_001a: newobj instance void [UnityEngine.CoreModule]UnityEngine.WaitForSecondsRealtime::.ctor(float32)
+				IL_001f: stloc 7
+				IL_0023: nop
+				IL_0024: br IL_0029
+
+				IL_0029: ldarg.0
+				IL_002a: ldloc 7
+				IL_002e: stfld object WRMY.Lobby.OpeningStageScript/'<Later>d__2'::'<>2__current'
+				IL_0033: ldarg.0
+				IL_0034: ldc.i4 1
+				IL_0039: stfld int32 WRMY.Lobby.OpeningStageScript/'<Later>d__2'::'<>1__state'
+				IL_003e: ldc.i4 1
+				IL_0043: ret
+				// loop start (head: IL_00bb)
+					IL_0044: ldarg.0
+					IL_0045: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Later>d__2'::'<>1__state'
+					IL_004a: ldc.i4 1
+					IL_004f: ceq
+					IL_0051: ldc.i4.0
+					IL_0052: ceq
+					IL_0054: stloc 8
+					IL_0058: ldloc 8
+					IL_005c: brtrue IL_00dd
+
+					IL_0061: br IL_0066
+
+					IL_0066: ldarg.0
+					IL_0067: ldfld class [mscorlib]System.Action WRMY.Lobby.OpeningStageScript/'<Later>d__2'::action
+					IL_006c: stloc 9
+					IL_0070: ldarg.0
+					IL_0071: ldc.i8 4294967295
+					IL_007a: stfld int32 WRMY.Lobby.OpeningStageScript/'<Later>d__2'::'<>1__state'
+					IL_007f: ldarg.0
+					IL_0080: ldfld class [mscorlib]System.Action WRMY.Lobby.OpeningStageScript/'<Later>d__2'::action
+					IL_0085: ldc.i4 0
+					IL_008a: ceq
+					IL_008c: stloc 10
+					IL_0090: ldloc 10
+					IL_0094: brtrue IL_00ad
+
+					IL_0099: br IL_009e
+
+					IL_009e: ldstr "Indirect call: v61.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+					IL_00a3: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+					IL_00a8: br IL_00dd
+
+					IL_00ad: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+					IL_00b2: stloc 12
+					IL_00b6: ldloc 12
+					IL_00ba: ret
+
+					IL_00bb: ldarg.0
+					IL_00bc: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Later>d__2'::'<>1__state'
+					IL_00c1: ldc.i4 0
+					IL_00c6: ceq
+					IL_00c8: ldc.i4.0
+					IL_00c9: ceq
+					IL_00cb: stloc 6
+					IL_00cf: ldloc 6
+					IL_00d3: brtrue IL_0044
+				// end loop
+
+				IL_00d8: br IL_0005
+			// end loop
+
+			IL_00dd: ldc.i4 0
+			IL_00e2: ret
+		} // end of method '<Later>d__2'::MoveNext
