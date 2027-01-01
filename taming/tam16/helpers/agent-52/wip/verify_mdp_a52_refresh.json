@@ -1,0 +1,231 @@
+{
+ "schema": "tam16-override-verification/1",
+ "label": "mdp_a52_refresh",
+ "generated_at_utc": "2027-01-01T16:51:28Z",
+ "generated_by": "agent-52 (tam16 helper) independent verifier",
+ "pass": false,
+ "fail_reasons": [
+  "WRMY/Lobby/MeasureDetailPage.cs: target not clean after: errors=122 markers=0 hard=0"
+ ],
+ "review_items": [
+  "WRMY/Lobby/MeasureDetailPage.cs: HYPOTHESIS labels: 28 (lines [559, 565, 568, 633, 643, 664, 694, 714, 729, 744])"
+ ],
+ "tools": {
+  "verify_override_py_sha256": "457beb57e3fa67326957f0a988fb363aef1fd665cd59b547c0cce4508de6c22b",
+  "compile_real_py": "C:\\taming\\tools\\compile_real.py",
+  "compile_real_py_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+  "csaudit_exe_sha256": "0fbb3b98fc2ba9746bc246a555b2d8350d68272e3a67b84d447ac587516e49ac",
+  "python": "3.12.10",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll"
+ },
+ "inputs": {
+  "raw388_root": "C:\\taming\\raw388",
+  "fixtures_root": "C:\\taming\\parse_fixtures",
+  "fixture_cs_count": 4,
+  "layer_order": [
+   "tam02",
+   "tam09",
+   "tam10",
+   "tam11",
+   "tam12_cand",
+   "tam13"
+  ],
+  "layer_applied_at_before_build": {
+   "tam02": 228,
+   "tam09": 2,
+   "tam10": 12,
+   "tam11": 10,
+   "tam12_cand": 253,
+   "tam13": 26
+  },
+  "refs_dir": "C:\\taming\\unityrefs\\refs2",
+  "refs_dll_count": 271,
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "before_tree_sha256": "c9f8f268c9b4eaad41d802d81f8f25637c7095f6bfe00ecff22cf3c1e5d40203",
+  "after_tree_sha256": "6d08a9fe5b5598ee54ceed1240c6bff594f0b3537ba9fbbf3e8af1bcbf68e6e1",
+  "before_compile_source": "cache:wave3_c9f8f268c9b4eaad_compile.json"
+ },
+ "override_roots": [
+  "C:\\dgps4-a52\\work\\tam16\\cand\\mdp_a52_refresh\\Assets\\Scripts\\Assembly-CSharp"
+ ],
+ "applied_files": [
+  {
+   "rel": "WRMY/Lobby/MeasureDetailPage.cs",
+   "layer": "Assembly-CSharp",
+   "sha256": "d87a3c0ffc49188be8296df4c7d65ca6c24d06bdc3c581aac57d036727240a13",
+   "bytes": 88846
+  }
+ ],
+ "applied_count": 1,
+ "extra_cs_not_in_baseline": [],
+ "expected": [
+  "WRMY/Lobby/MeasureDetailPage.cs"
+ ],
+ "missing_expected": [],
+ "before_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12568,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 22779,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "targets": {
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "applied": true,
+   "sha256": "d87a3c0ffc49188be8296df4c7d65ca6c24d06bdc3c581aac57d036727240a13",
+   "layer": "Assembly-CSharp",
+   "bytes": 88846,
+   "before": {
+    "errors": 403,
+    "markers": 717,
+    "hard_markers": 0
+   },
+   "after": {
+    "errors": 122,
+    "markers": 0,
+    "hard_markers": 0
+   },
+   "delta": {
+    "errors": -281,
+    "markers": -717,
+    "hard_markers": 0
+   },
+   "clean_after": false,
+   "baseline_sha256": "3aa4104bbdb51def8a222adbf44693109b515c44addd7c970c16f1f61223f04e",
+   "structural": {
+    "base_summary": {
+     "types": 3,
+     "methods": 37,
+     "constructors": 2,
+     "properties": 0,
+     "fields": 56,
+     "empty_like_methods": 2,
+     "methods_with_markers": 24,
+     "parse_errors": 0
+    },
+    "candidate_summary": {
+     "types": 3,
+     "methods": 37,
+     "constructors": 2,
+     "properties": 0,
+     "fields": 56,
+     "empty_like_methods": 0,
+     "methods_with_markers": 0,
+     "parse_errors": 0
+    },
+    "base_lines": 4482,
+    "candidate_lines": 2575,
+    "bytes_before": 165655,
+    "bytes_after": 88846,
+    "non_generated_missing": {
+     "types_missing": [],
+     "methods_missing": [],
+     "constructors_missing": [],
+     "properties_missing": [],
+     "fields_missing": []
+    },
+    "generated_missing_counts": {
+     "types_missing_generated": 0,
+     "methods_missing_generated": 0,
+     "fields_missing_generated": 0
+    },
+    "suspicious_tokens": {
+     "ILSpy could not decompile": 0,
+     "Error decompiling": 0,
+     "NotImplementedException": 0,
+     "TODO": 0,
+     "FIXME": 0,
+     "placeholder": 0,
+     "stub": 0
+    },
+    "suspicious_empties": [],
+    "allowed_empties": [],
+    "generated_empty_like_count": 0,
+    "preprocessor": {},
+    "hypothesis_count": 28,
+    "hypothesis_lines_first20": [
+     559,
+     565,
+     568,
+     633,
+     643,
+     664,
+     694,
+     714,
+     729,
+     744,
+     750,
+     760,
+     776,
+     788,
+     796,
+     806,
+     2200,
+     2214,
+     2226,
+     2245
+    ],
+    "types_added": [],
+    "methods_added": [],
+    "fields_added": [],
+    "methods_missing_raw_count": 0,
+    "fields_missing_raw_count": 0,
+    "types_missing_raw_count": 0,
+    "throw_statements": 14,
+    "return_statements": 37,
+    "return_null_or_default": 2
+   },
+   "structural_full_fails": [],
+   "fail_reasons": [
+    "target not clean after: errors=122 markers=0 hard=0"
+   ],
+   "review_items": [
+    "HYPOTHESIS labels: 28 (lines [559, 565, 568, 633, 643, 664, 694, 714, 729, 744])"
+   ]
+  }
+ },
+ "non_target_changes": {},
+ "non_target_improvements": {},
+ "regressions": {
+  "errors": [],
+  "markers": [],
+  "hard_markers": []
+ },
+ "conservation": {
+  "total_error_delta": -281,
+  "sum_target_error_delta": -281,
+  "sum_non_target_error_delta": 0,
+  "error_delta_conserved": true,
+  "total_marker_delta": -717,
+  "sum_target_marker_delta": -717,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ },
+ "compile_before_stdout_tail": null,
+ "compile_after_stdout_tail": "{\"rc\": 1, \"sources\": 388, \"refs\": 271, \"errors\": 12568, \"files_with_errors\": 111, \"files_zero_error\": 277, \"files_zero_error_zero_markers\": 276}\ntop codes: [('CS0030', 6611), ('CS1061', 1461), ('CS0019', 1206), ('CS0266', 754), ('CS0122', 680), ('CS0037', 668), ('CS0029', 289), ('CS0023', 209), ('CS0104', 169), ('CS0117', 138), ('CS1503', 77), ('CS1510', 66)]"
+}

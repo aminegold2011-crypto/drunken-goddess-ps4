@@ -556,402 +556,189 @@ namespace WRMY.Lobby
 			return c;
 		}
 
-		private unsafe void Refresh()
+		// HYPOTHESIS (whole method): Cpp2IL lifted Refresh through a synthetic stack
+		// frame (`obj2` = ldloca 220) and dropped every Text.set_text call ("Indirect
+		// call +5E8"), the DataManager.instance.nowPlayer load ("+28"), PlayerData.age
+		// ("+A0"), PlayerData.currentMonth/currentDay ("+1C"/"+20"), the Rect->Vector2
+		// sizeDelta construction and the pager Color selection (frame-57). The clean
+		// body below restores the guarded Unity code the surviving IL encodes; every
+		// inferred operand is marked inline with its own HYPOTHESIS note.
+		private void Refresh()
 		{
-			object obj2 = default;
-			object obj = (object)(&obj2);
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			UnityEngine.Object instance = DataManager.instance;
-			Font font;
-			if (DataManager.instance != null)
+			// HYPOTHESIS: nowPlayer comes from the lost load DataManager.instance.nowPlayer
+			// (note "[v59 @ rbx_v1 (UnityEngine.Object)+28]"); the null guard on
+			// DataManager.instance matches the lifted op_Inequality.
+			PlayerData nowPlayer = ((DataManager.instance != null) ? DataManager.instance.nowPlayer : null);
+			Font font = ((DataManager.instance != null) ? DataManager.instance.GetCurrentFont() : null);
+			if (font != null && font != _font)
 			{
-				font = (Font)0;
-			}
-			else
-			{
-				font = null;
-			}
-			Font font2;
-			if (DataManager.instance != null)
-			{
-				Font currentFont = DataManager.instance.GetCurrentFont();
-				font2 = currentFont;
-			}
-			else
-			{
-				font2 = null;
-			}
-			if (font2 != null && font2 != _font)
-			{
-				_font = font2;
-				Text[] componentsInChildren = _root.GetComponentsInChildren<Text>(includeInactive: true);
-				_ = 0;
-				Font font3 = null;
-				Font font4 = null;
-				while ((nint)font3 < componentsInChildren.Length)
+				_font = font;
+				Text[] texts = _root.GetComponentsInChildren<Text>(includeInactive: true);
+				for (int i = 0; i < texts.Length; i++)
 				{
-					string text = componentsInChildren[(object)font4].name;
-					if (text != "NameLabel")
+					string name = texts[i].name;
+					if (name != "NameLabel" && name != "DataLabel" && name != "PageText")
 					{
-						string text2 = componentsInChildren[(object)font4].name;
-						if (text2 != "DataLabel")
-						{
-							string text3 = componentsInChildren[(object)font4].name;
-							if (text3 != "PageText")
-							{
-								componentsInChildren[(object)font4].font = font2;
-							}
-						}
+						texts[i].font = font;
 					}
-					font4 = (Font)((nint)0 + (nint)1);
-					font3 = font4;
 				}
 			}
-			bool active = _page == 0;
 			if (_popupUpper != null)
 			{
-				GameObject gameObject = _popupUpper.gameObject;
-				gameObject.SetActive(active);
+				_popupUpper.gameObject.SetActive(_page == 0);
 			}
 			if (_popupLower != null)
 			{
-				GameObject gameObject2 = _popupLower.gameObject;
-				bool flag = _page == 0;
-				bool active2 = !flag;
-				gameObject2.SetActive(active2);
+				_popupLower.gameObject.SetActive(_page != 0);
 			}
-			UnityEngine.Object fileName = _fileName;
-			bool flag2 = _page != 0;
-			string key = "measure.file.lower";
-			if (!flag2)
-			{
-				key = "measure.file.upper";
-			}
-			string text4 = UIText.Get(key);
 			if (_fileName != null)
 			{
-				nint num = (nint)fileName;
+				_fileName.text = UIText.Get((_page != 0) ? "measure.file.lower" : "measure.file.upper");
 			}
 			Sprite sprite;
-			if (_part != Part.BreastLeft)
+			if (_part == Part.BreastLeft)
 			{
-				if (_part == Part.BreastRight)
-				{
-					sprite = zoomBreastRight;
-				}
-				else
-				{
-					sprite = ((_part != Part.Pussy) ? zoomAnal : zoomPussy);
-				}
+				sprite = zoomBreastLeft;
+			}
+			else if (_part == Part.BreastRight)
+			{
+				sprite = zoomBreastRight;
+			}
+			else if (_part == Part.Pussy)
+			{
+				sprite = zoomPussy;
 			}
 			else
 			{
-				sprite = zoomBreastLeft;
+				sprite = zoomAnal;
 			}
 			if (_zoom != null)
 			{
 				_zoom.sprite = sprite;
 				if (_analPulse != null)
 				{
-					AnalPulse analPulse;
-					AnalPulse.Shape shape;
-					if (_part != Part.Anal)
+					if (_part == Part.Anal)
 					{
-						if (_part != Part.Pussy)
-						{
-							goto IL_0504;
-						}
-						analPulse = _analPulse;
-						shape = AnalPulse.Shape.Pussy;
+						_analPulse.Use(AnalPulse.Shape.Anal);
 					}
-					else
+					else if (_part == Part.Pussy)
 					{
-						analPulse = _analPulse;
-						shape = AnalPulse.Shape.Anal;
+						_analPulse.Use(AnalPulse.Shape.Pussy);
 					}
-					analPulse.Use(shape);
-					goto IL_0504;
+					_analPulse.enabled = _part == Part.Anal || _part == Part.Pussy;
 				}
-				goto IL_0579;
+				if (sprite != null)
+				{
+					Rect rect = sprite.rect;
+					// HYPOTHESIS: the lifted IL keeps Sprite.get_rect and
+					// RectTransform.set_sizeDelta but loses the Vector2 value (loc125);
+					// the zoom frame is sized to the sprite's pixel rect.
+					_zoom.rectTransform.sizeDelta = new Vector2(rect.width, rect.height);
+				}
 			}
-			goto IL_05d8;
-			IL_0504:
-			bool flag3;
-			if (_part == Part.Anal)
-			{
-				flag3 = true;
-			}
-			else
-			{
-				object obj3 = _part - 2;
-				bool flag4 = obj3 == null;
-				flag3 = flag4;
-			}
-			_analPulse.enabled = flag3;
-			goto IL_0579;
-			IL_05d8:
-			UnityEngine.Object obj4 = _name;
-			string text5 = UIText.Get("measure.arin");
 			if (_name != null)
 			{
-				nint num2 = (nint)obj4;
+				_name.text = UIText.Get("measure.arin");
 			}
-			UnityEngine.Object age = _age;
-			if ((object)font != null)
-			{
-				Font font5 = (Font)0;
-			}
-			else
-			{
-				Font font5 = null;
-			}
-			int num3 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 119));
-			string text6 = ((int*)num3)->ToString();
-			string text7 = "(" + text6 + ")";
+			// HYPOTHESIS: the PlayerData.age read is lost (note "+A0"); the lifted
+			// null check on nowPlayer falls back to a null slot, reconstructed as 0.
+			int age = ((nowPlayer != null) ? nowPlayer.age : 0);
 			if (_age != null)
 			{
-				nint num4 = (nint)age;
+				_age.text = "(" + age.ToString() + ")";
 			}
-			UnityEngine.Object partName = _partName;
-			string[] partKeys = PartKeys;
-			Part part = _part;
-			string text8 = UIText.Get(partKeys[(int)part]);
 			if (_partName != null)
 			{
-				nint num5 = (nint)partName;
+				_partName.text = UIText.Get(PartKeys[(int)_part]);
 			}
-			bool flag5;
-			if (_page != 0)
+			bool hasSnapshot = false;
+			int month = 0;
+			int day = 0;
+			if (_page == 0)
 			{
-				ref float reference = ref *(float*)null;
-				flag5 = false;
+				// MeasureSnapshot(out int month, out int day, out float boobs, out float nipples)
+				hasSnapshot = EroUnlocks.MeasureSnapshot(out month, out day, out float _, out float _);
 			}
-			else
+			if (!hasSnapshot && nowPlayer != null)
 			{
-				bool flag6 = EroUnlocks.MeasureSnapshot(out System.Runtime.CompilerServices.Unsafe.As<object, int>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 105)), out System.Runtime.CompilerServices.Unsafe.As<object, int>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 101)), out System.Runtime.CompilerServices.Unsafe.As<object, float>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 93)), out System.Runtime.CompilerServices.Unsafe.As<object, float>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 97)));
-				bool flag7 = !flag6;
-				flag5 = flag6;
-				if (!flag7)
+				// HYPOTHESIS: PlayerData.currentMonth (+0x1C) and currentDay (+0x20)
+				// loads are lost in the lifted IL; the null-nowPlayer path leaves both
+				// at 0 (the lifted branch only sets a dead flag).
+				month = nowPlayer.currentMonth;
+				day = nowPlayer.currentDay;
+			}
+			string date = string.Format(UIText.Get("ui.date.month_day"), UIText.Get("ui.month." + month), day);
+			if (_head[0] != null)
+			{
+				_head[0].text = UIText.Get("measure.table.item");
+			}
+			if (_head[1] != null)
+			{
+				_head[1].text = UIText.Get("measure.table.first");
+			}
+			if (_head[2] != null)
+			{
+				_head[2].text = hasSnapshot ? date : (date + " (" + UIText.Get("measure.table.now") + ")");
+			}
+			string[] rows = ((_part == Part.Pussy) ? PussyRows : ((_part != Part.Anal) ? BreastRows : AnalRows));
+			for (int row = 0; row < 4; row++)
+			{
+				Set(_cells[row, 0], (row < rows.Length) ? UIText.Get(rows[row]) : "");
+				if (row < rows.Length)
 				{
-					_ = 0;
-					bool flag8 = false;
-					flag5 = flag6;
-					goto IL_12ac;
-				}
-			}
-			if ((object)font != null)
-			{
-				_ = 0;
-				bool flag8 = false;
-			}
-			else
-			{
-				_ = 1;
-				bool flag8 = true;
-			}
-			goto IL_12ac;
-			IL_12ac:
-			string format = UIText.Get("ui.date.month_day");
-			int num6 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 127));
-			string text9 = ((int*)num6)->ToString();
-			string key2 = "ui.month." + text9;
-			string arg = UIText.Get(key2);
-			object obj5 = (object)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 89));
-			object arg2 = default;
-			string text10 = string.Format(format, arg, arg2);
-			Text[] head = _head;
-			UnityEngine.Object obj6 = head[0];
-			string text11 = UIText.Get("measure.table.item");
-			if (head[0] != null)
-			{
-				nint num7 = (nint)obj6;
-			}
-			Text[] head2 = _head;
-			UnityEngine.Object obj7 = head2[1];
-			string text12 = UIText.Get("measure.table.first");
-			if (head2[1] != null)
-			{
-				nint num8 = (nint)obj7;
-			}
-			Text[] head3 = _head;
-			UnityEngine.Object obj8 = head3[2];
-			string text13 = null;
-			string text14 = text10;
-			if (!flag5)
-			{
-				string text15 = UIText.Get("measure.table.now");
-				string text16 = text10 + " (" + text15 + ")";
-				text13 = ")";
-				text14 = text16;
-			}
-			if (head3[2] != null)
-			{
-				nint num9 = (nint)obj8;
-			}
-			string[] array;
-			if (_part == Part.Pussy)
-			{
-				array = PussyRows;
-			}
-			else
-			{
-				array = ((_part != Part.Anal) ? BreastRows : AnalRows);
-			}
-			Vector2 vector = default;
-			float num10 = (float)vector;
-			int num11 = 0;
-			do
-			{
-				Text[,] cells = _cells;
-				object obj9 = 0;
-				int num12 = num11;
-				object obj10 = (nint)num12 * (nint)0;
-				string s;
-				if (num11 < array.Length)
-				{
-					string text17 = UIText.Get(array[num11]);
-					s = text17;
-				}
-				else
-				{
-					s = "";
-				}
-				Set((Text)0, s);
-				if (num11 < array.Length)
-				{
-					float num13 = Value(_part, num11, now: false, out System.Runtime.CompilerServices.Unsafe.As<object, string>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 81)));
-					num10 = Value(_part, num11, now: true, out System.Runtime.CompilerServices.Unsafe.As<object, string>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 73)));
-					Text[,] cells2 = _cells;
-					object obj11 = 0;
-					int num14 = num11;
-					object obj12 = (nint)num14 * (nint)0;
-					string text18 = Format(num13);
-					string text19 = text18 + (string)0;
-					string s2 = WithSize(_part, num11, num13, text19);
-					Set((Text)0, s2);
-					float num15 = num13 + 0.0001f;
-					string text22;
-					if (num10 > num15)
+					float first = Value(_part, row, false, out string firstUnit);
+					float now = Value(_part, row, true, out string nowUnit);
+					Set(_cells[row, 1], WithSize(_part, row, first, Format(first) + firstUnit));
+					string diff = ((now > first + 0.0001f) ? (" (+" + Format(now - first) + ")") : "");
+					Set(_cells[row, 2], WithSize(_part, row, now, Format(now) + nowUnit) + diff);
+					// HYPOTHESIS: the lifted IL null-checks a cell, branches on
+					// diff.Length > 0 (Pink) / <= 0 (Navy) and loses the set_color call
+					// (+2A8); _cells is Text[4, 3] so the coloured value cell is column 2.
+					if (_cells[row, 2] != null)
 					{
-						float v = num10 - num13;
-						string text20 = Format(v);
-						string text21 = " (+" + text20 + ")";
-						text22 = text21;
-					}
-					else
-					{
-						text22 = "";
-					}
-					Text[,] cells3 = _cells;
-					object obj13 = 0;
-					int num16 = num11;
-					object obj14 = (nint)num16 * (nint)0;
-					string text23 = Format(num10);
-					string text24 = text23 + (string)0;
-					string text25 = WithSize(_part, num11, num10, text24);
-					string s3 = text25 + text22;
-					Set((Text)0, s3);
-					Text[,] cells4 = _cells;
-					object obj15 = 0;
-					int num17 = num11;
-					object obj16 = (nint)num17 * (nint)0;
-					if ((UnityEngine.Object)0 != null)
-					{
-						Text[,] cells5 = _cells;
-						object obj17 = 0;
-						int num18 = num11;
-						object obj18 = (nint)num18 * (nint)0;
-						object obj19 = 0;
-						float num19 = ((text22.Length <= 0) ? ((float)Navy) : ((float)Pink));
-						object obj20 = obj19;
-						object obj21 = (object)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 57));
-						num10 = num19;
+						_cells[row, 2].color = (diff.Length > 0) ? Pink : Navy;
 					}
 				}
 				else
 				{
-					Text[,] cells6 = _cells;
-					object obj22 = 0;
-					int num20 = num11;
-					object obj23 = (nint)num20 * (nint)0;
-					Set((Text)0, "");
-					string cells7 = (string)(object)_cells;
-					int stringLength = cells7.Length;
-					int num21 = num11;
-					object obj24 = (nint)num21 * (nint)0;
-					Set((Text)0, "");
+					Set(_cells[row, 1], "");
+					Set(_cells[row, 2], "");
 				}
-				num11++;
 			}
-			while (num11 < 4);
 			if (_pageText != null)
 			{
-				int num22 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 119));
-				object obj25 = _page + 1;
-				string text26 = ((int*)num22)->ToString();
-				Part[][] pages = Pages;
-				int num23 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 119));
-				_ = pages.Length;
-				string text27 = ((int*)num23)->ToString();
-				string text28 = "PAGE  <color=#D62873>" + text26 + "</color> / " + text27;
-				_pageText.text = text28;
+				_pageText.text = "PAGE  <color=#D62873>" + (_page + 1).ToString() + "</color> / " + Pages.Length.ToString();
 			}
 			if (_pagePrev != null)
 			{
+				// HYPOTHESIS: the lifted IL keeps the _page > 0 guard and the
+				// EroUnlocks.IsUnlocked("measure_lower"/"measure_upper") call (id chosen
+				// by _page - 1 != 0) but both outcomes merge into the lost Color temp
+				// (frame-57). Enabled = Navy (CreateLayout's arrow colour); disabled =
+				// Navy at 30% alpha, matching the project's locked/dimmed visual.
+				bool prevOpen = false;
 				if (_page > 0)
 				{
-					object obj26 = _page - 1;
-					bool flag9 = obj26 != null;
-					string id = "measure_lower";
-					if (!flag9)
-					{
-						id = "measure_upper";
-					}
-					if (!EroUnlocks.IsUnlocked(id))
-					{
-					}
+					string id = ((_page - 1 != 0) ? "measure_lower" : "measure_upper");
+					prevOpen = EroUnlocks.IsUnlocked(id);
 				}
-				Color color = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 57));
-				_pagePrev.color = color;
+				_pagePrev.color = (prevOpen ? Navy : WithAlpha(Navy, 0.3f));
 			}
 			if (_pageNext != null)
 			{
-				Part[][] pages2 = Pages;
-				object obj27 = pages2.Length - 1;
-				if (_page < (nint)obj27)
+				// HYPOTHESIS: same lost Color selection as _pagePrev; guard is
+				// _page < Pages.Length - 1 with id chosen by _page + 1 != 0.
+				bool nextOpen = false;
+				if (_page < Pages.Length - 1)
 				{
-					object obj28 = _page + 1;
-					bool flag10 = obj28 != null;
-					string id2 = "measure_lower";
-					if (!flag10)
-					{
-						id2 = "measure_upper";
-					}
-					if (!EroUnlocks.IsUnlocked(id2))
-					{
-					}
+					string id = ((_page + 1 != 0) ? "measure_lower" : "measure_upper");
+					nextOpen = EroUnlocks.IsUnlocked(id);
 				}
-				Color color2 = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 57));
-				_pageNext.color = color2;
+				_pageNext.color = (nextOpen ? Navy : WithAlpha(Navy, 0.3f));
 			}
 			FitColumns();
 			PlaceLine();
 			Animate();
-			return;
-			IL_0579:
-			if (sprite != null)
-			{
-				RectTransform rectTransform = _zoom.rectTransform;
-				Rect rect = sprite.rect;
-				rectTransform.sizeDelta = vector;
-			}
-			goto IL_05d8;
 		}
 
 		// HYPOTHESIS: the lifted FitColumns IL (Cpp2IL) keeps the guard, the max-right scan,
@@ -2410,708 +2197,188 @@ namespace WRMY.Lobby
 
 		private static Image FindImage(Transform parent, string path)
 		{
-			if ((object)parent != null)
+			// HYPOTHESIS: raw IL dump lines 10168-10243. Cpp2IL emitted the two IL2CPP null
+			// guards as "new NullReferenceException(); return" (IL_0073-0080); the real shape
+			// is an unguarded parent.Find(path) (throws on a null parent) followed by the
+			// Unity transform != null check (op_Inequality) and a null return (IL_0071).
+			Transform transform = parent.Find(path);
+			if (transform != null)
 			{
-				Transform transform = parent.Find(path);
-				if (!(transform != null))
-				{
-					return null;
-				}
-				if ((object)transform != null)
-				{
-					return transform.GetComponent<Image>();
-				}
+				return transform.GetComponent<Image>();
 			}
-			return (Image)(object)new NullReferenceException();
+			return null;
 		}
 
 		private static Text FindText(Transform parent, string path)
 		{
-			if ((object)parent != null)
+			// HYPOTHESIS: raw IL dump lines 10245-10320, same shape as FindImage above
+			// (Component.GetComponent<Text>() at IL_0063, null return at IL_0071).
+			Transform transform = parent.Find(path);
+			if (transform != null)
 			{
-				Transform transform = parent.Find(path);
-				if (!(transform != null))
-				{
-					return null;
-				}
-				if ((object)transform != null)
-				{
-					return transform.GetComponent<Text>();
-				}
+				return transform.GetComponent<Text>();
 			}
-			return (Text)(object)new NullReferenceException();
+			return null;
 		}
 
 		private static void OnClick(Image image, Action action)
 		{
-			// ILSpy could not decompile this member: Error decompiling @06000F4D WRMY.Lobby.MeasureDetailPage.OnClick: Index was outside the bounds of the array.
-			// Please report the exception below,
-			// along with the assembly it came from, at https://github.com/icsharpcode/ILSpy/issues/new
-			// Error decompiling @06000F4D WRMY.Lobby.MeasureDetailPage.OnClick
-			// in assembly "Assembly-CSharp"
-			//  ---> System.IndexOutOfRangeException: Index was outside the bounds of the array.
-			//    at Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException() in offset 5
-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadBlock(ImportedBlock block, CancellationToken cancellationToken) in ILReader.cs:line 523
-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadInstructions(CancellationToken cancellationToken) in ILReader.cs:line 506
-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadIL(MethodDefinitionHandle method, MethodBodyBlock body, GenericContext genericContext, ILFunctionKind kind, CancellationToken cancellationToken) in ILReader.cs:line 726
-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.TransformDelegateConstruction(ILInstruction value, IMethod targetMethod, ILInstruction target, IType delegateType) in DelegateConstruction.cs:line 205
-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.ICSharpCode.Decompiler.IL.Transforms.IILTransform.Run(ILFunction function, ILTransformContext context) in DelegateConstruction.cs:line 62
-			//    at ICSharpCode.Decompiler.IL.ILFunction.RunTransforms(IEnumerable`1 transforms, ILTransformContext context) in ILFunction.cs:line 421
-			//    at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2459
-			// -- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
-			// 
+			// HYPOTHESIS: ILSpy 11 could not decompile this member (delegate-construction
+			// crash), reconstructed from the raw IL dump lines 10322-10419 plus the
+			// compiler-generated display class 78_0 lambda at lines 249-286. The lambda body
+			// was reduced to an unresolved "Indirect jump" (delegate invoke) call on the
+			// captured Action; it is written here as action().
+			if (image != null)
+			{
+				Button button = image.GetComponent<Button>();
+				if (button == null)
+				{
+					button = image.gameObject.AddComponent<Button>();
+				}
+				button.transition = Selectable.Transition.None;
+				button.onClick.AddListener(() => action());
+			}
 		}
 
 		private static void OnEvent(GameObject go, EventTriggerType type, Action action)
 		{
-			// ILSpy could not decompile this member: Error decompiling @06000F4E WRMY.Lobby.MeasureDetailPage.OnEvent: Index was outside the bounds of the array.
-			// Please report the exception below,
-			// along with the assembly it came from, at https://github.com/icsharpcode/ILSpy/issues/new
-			// Error decompiling @06000F4E WRMY.Lobby.MeasureDetailPage.OnEvent
-			// in assembly "Assembly-CSharp"
-			//  ---> System.IndexOutOfRangeException: Index was outside the bounds of the array.
-			//    at Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException() in offset 5
-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadBlock(ImportedBlock block, CancellationToken cancellationToken) in ILReader.cs:line 523
-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadInstructions(CancellationToken cancellationToken) in ILReader.cs:line 506
-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadIL(MethodDefinitionHandle method, MethodBodyBlock body, GenericContext genericContext, ILFunctionKind kind, CancellationToken cancellationToken) in ILReader.cs:line 726
-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.TransformDelegateConstruction(ILInstruction value, IMethod targetMethod, ILInstruction target, IType delegateType) in DelegateConstruction.cs:line 205
-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.ICSharpCode.Decompiler.IL.Transforms.IILTransform.Run(ILFunction function, ILTransformContext context) in DelegateConstruction.cs:line 62
-			//    at ICSharpCode.Decompiler.IL.ILFunction.RunTransforms(IEnumerable`1 transforms, ILTransformContext context) in ILFunction.cs:line 421
-			//    at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2459
-			// -- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
-			// 
+			// HYPOTHESIS: ILSpy 11 could not decompile this member, reconstructed from the
+			// raw IL dump lines 10421-10564 plus display class 79_0 lambda lines 316-355.
+			// The lifted List<Entry>.Add sequence (IL_00af-015f: _version++, _items[_size++]
+			// or AddWithResize) is the inlined EventTrigger.triggers.Add(entry); the lambda
+			// body was an unresolved delegate invoke on the captured Action, written as
+			// action().
+			EventTrigger eventTrigger = go.GetComponent<EventTrigger>();
+			if (eventTrigger == null)
+			{
+				eventTrigger = go.AddComponent<EventTrigger>();
+			}
+			EventTrigger.Entry entry = new EventTrigger.Entry();
+			entry.eventID = type;
+			entry.callback.AddListener(delegate(BaseEventData _)
+			{
+				action();
+			});
+			eventTrigger.triggers.Add(entry);
 		}
 
-		public unsafe RectTransform CreateLayout(Font font)
+		public RectTransform CreateLayout(Font font)
 		{
-			object obj2 = default;
-			object obj = (object)(&obj2);
-			_ = 0;
-			Transform transform = base.transform;
-			bool flag = (object)transform == null;
-			string text = null;
-			Transform transform6;
-			float num4 = default;
-			NullReferenceException ex;
-			Vector2 vector;
-			float num5;
-			float num6;
-			if (!flag)
+			Transform existing = base.transform.Find("Detail");
+			if (existing != null)
 			{
-				Transform transform2 = transform.Find("Detail");
-				nint num;
-				if (!(transform2 == null))
+				return existing as RectTransform;
+			}
+			_font = font;
+			if (circle == null)
+			{
+				circle = MakeSprite(Shape.Circle);
+			}
+			if (ring == null)
+			{
+				ring = MakeSprite(Shape.Ring);
+			}
+			if (triangle == null)
+			{
+				triangle = MakeSprite(Shape.Triangle);
+			}
+			GameObject rootObject = new GameObject("Detail", typeof(RectTransform));
+			RectTransform root = rootObject.transform as RectTransform;
+			root.SetParent(base.transform, false);
+			// HYPOTHESIS: the lifted IL collapses the four root geometry setters onto one
+			// unresolved Vector2 local; top-left pivot/anchors with the 1197x972 frame used
+			// by every child call below matches the Database layout built the same way.
+			root.pivot = new Vector2(0f, 1f);
+			root.anchorMax = new Vector2(0f, 1f);
+			root.anchorMin = new Vector2(0f, 1f);
+			root.sizeDelta = new Vector2(W, H);
+			Transform database = base.transform.Find("Database");
+			Transform xButton = base.transform.Find("XButton");
+			if (database != null)
+			{
+				root.SetSiblingIndex(database.GetSiblingIndex() + 1);
+			}
+			else if (xButton != null)
+			{
+				root.SetSiblingIndex(xButton.GetSiblingIndex());
+			}
+			// HYPOTHESIS: the lifted IL passes four unassigned floats and a bogus (Sprite)N
+			// float where NewImage/NewText expect x, y, w, h and the sprite; names, root W/H,
+			// the 510x765 popup frame (CreateMarker IL) and the serialized sprite field names
+			// survive. Popups are centered in the 1197x972 root.
+			Image popupUpperImage = NewImage("PopupUpper", root, W, H, 598.5f, 486f, 510f, 765f, popupUpper);
+			Image popupLowerImage = NewImage("PopupLower", root, W, H, 598.5f, 486f, 510f, 765f, popupLower);
+			popupLowerImage.gameObject.SetActive(false);
+			for (int i = 0; i < PartIds.Length && i < DefaultSpots.Length; i++)
+			{
+				Image popup = ((i < 2) ? popupUpperImage : popupLowerImage);
+				CreateMarker(popup.rectTransform, PartIds[i], DefaultSpots[i]);
+			}
+			// HYPOTHESIS: the four trailing float literals of each lifted NewText call are
+			// recovered in argument order as x, y, width and font size; the height argument is
+			// lost and is estimated from the font size. TextAnchor arguments are also lost, so
+			// labels use MiddleLeft and the page counter (497..697, root center) MiddleCenter.
+			Text fileName = NewText("FileName", root, W, H, 44f, 139f, 480f, 32f, 25, Navy, TextAnchor.MiddleLeft, "FileName");
+			FitOneLine.Add(fileName, 11);
+			NewImage("Photo", root, W, H, 598.5f, 486f, 510f, 765f, photoLarge);
+			Image lineDiag = NewImage("LineDiag", root, W, H, 598.5f, 486f, 510f, 765f, null);
+			lineDiag.color = Navy;
+			Image lineFlat = NewImage("LineFlat", root, W, H, 598.5f, 486f, 510f, 765f, null);
+			lineFlat.color = Navy;
+			Image zoom = NewImage("Zoom", root, W, H, 296f, 378f, 510f, 765f, zoomBreastLeft);
+			// HYPOTHESIS: Zoom's NewImage rect is lost except the spilling 296/378 literals,
+			// and its following pivot/anchoredPosition setters consume unresolved Vector2
+			// locals; (0.5,0.5) pivot with anchoredPosition (296,378) is inferred.
+			zoom.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+			zoom.rectTransform.anchoredPosition = new Vector2(296f, 378f);
+			Text dataLabel = NewText("DataLabel", root, W, H, 573f, 600f, 200f, 48f, 37, Pink, TextAnchor.MiddleLeft, "DataLabel");
+			// IL sets fontStyle to (FontStyle)1 == FontStyle.Bold.
+			dataLabel.fontStyle = FontStyle.Bold;
+			NewText("PartName", root, W, H, 692f, 600f, 400f, 42f, 33, Navy, TextAnchor.MiddleLeft, "PartName");
+			Image tableImage = NewImage("Table", root, W, H, 598.5f, 486f, 608f, 248f, table);
+			RectTransform tableRect = tableImage.rectTransform;
+			float[] colX = new float[3] { 21f, 217f, 381f };
+			string[] headSamples = new string[3] { "Item", "First", "Now" };
+			for (int i = 0; i < 3; i++)
+			{
+				NewText("Head" + i, tableRect, 608f, 248f, colX[i], 16f, 200f, 30f, 25, Navy, TextAnchor.MiddleLeft, headSamples[i]);
+			}
+			string[] rowSamples = new string[3] { "Size", "37mm", "37mm" };
+			for (int r = 0; r < 4; r++)
+			{
+				float rowY = r * 40f + 74f;
+				// HYPOTHESIS: Place() x/w/h for the row are lost; Col's lifted parent frame
+				// (608x25) supplies the 25 height and full-width 608 rows centered at x=304.
+				RectTransform row = Place("Row" + r, tableRect, 608f, 248f, 304f, rowY, 608f, 25f);
+				for (int c = 0; c < 3; c++)
 				{
-					bool flag2 = (object)transform2 == null;
-					Transform transform3 = null;
-					if (!flag2)
-					{
-						bool flag3 = (object)transform2.GetType() != typeof(RectTransform);
-						transform3 = null;
-						if (!flag3)
-						{
-							transform3 = transform2;
-						}
-						if ((object)transform3 == null)
-						{
-							num = unchecked((nint)null);
-							nint num2 = (nint)typeof(RectTransform);
-							Transform transform4 = transform2;
-							goto IL_1573;
-						}
-					}
-					return (RectTransform)transform3;
-				}
-				_font = font;
-				if (circle == null)
-				{
-					Sprite sprite = MakeSprite(Shape.Circle);
-					circle = sprite;
-				}
-				if (ring == null)
-				{
-					Sprite sprite2 = MakeSprite(Shape.Ring);
-					ring = sprite2;
-				}
-				if (triangle == null)
-				{
-					Sprite sprite3 = MakeSprite(Shape.Triangle);
-					triangle = sprite3;
-				}
-				Type[] array = new Type[1];
-				Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
-				bool flag4 = array == null;
-				num = unchecked((nint)null);
-				text = null;
-				if (!flag4)
-				{
-					if ((object)typeFromHandle != null)
-					{
-						nint num3 = (nint)array;
-						nint num2 = 0;
-						object obj3 = default;
-						bool flag5 = obj3 == null;
-						num = unchecked((nint)null);
-						Transform transform4 = (Transform)(object)typeFromHandle;
-						if (flag5)
-						{
-							goto IL_1573;
-						}
-					}
-					if (array.Length <= 0)
-					{
-						goto IL_1588;
-					}
-					array[0] = typeFromHandle;
-					GameObject gameObject = new GameObject("Detail", array);
-					bool flag6 = (object)gameObject == null;
-					vector = (Vector2)0;
-					num = (nint)array;
-					text = "Detail";
-					if (!flag6)
-					{
-						Transform transform5 = gameObject.transform;
-						bool flag7 = (object)transform5 == null;
-						vector = (Vector2)0;
-						num = (nint)array;
-						if (!flag7)
-						{
-							bool flag8 = (object)transform5.GetType() != typeof(RectTransform);
-							transform6 = null;
-							if (!flag8)
-							{
-								transform6 = transform5;
-							}
-							bool flag9 = (object)transform6 == null;
-							vector = (Vector2)0;
-							num = (nint)array;
-							text = (string)(object)typeof(RectTransform);
-							ex = (NullReferenceException)(object)transform5;
-							if (flag9)
-							{
-								goto IL_1936;
-							}
-							Transform parent = base.transform;
-							transform6.SetParent(parent, worldPositionStays: false);
-							((RectTransform)transform6).pivot = (Vector2)num4;
-							((RectTransform)transform6).anchorMax = (Vector2)num4;
-							((RectTransform)transform6).anchorMin = (Vector2)num4;
-							((RectTransform)transform6).sizeDelta = (Vector2)num4;
-							Transform transform7 = base.transform;
-							bool flag10 = (object)transform7 == null;
-							num5 = num4;
-							num6 = 0.5f;
-							vector = (Vector2)0;
-							num = unchecked((nint)null);
-							text = null;
-							if (!flag10)
-							{
-								Transform transform8 = transform7.Find("Database");
-								Transform transform9 = base.transform;
-								bool flag11 = (object)transform9 == null;
-								num5 = num4;
-								num6 = 0.5f;
-								vector = (Vector2)0;
-								num = unchecked((nint)null);
-								text = null;
-								if (!flag11)
-								{
-									Transform transform10 = transform9.Find("XButton");
-									int siblingIndex2;
-									if (transform8 == null)
-									{
-										bool flag12 = transform10 != null;
-										bool flag13 = !flag12;
-										num = unchecked((nint)null);
-										if (flag13)
-										{
-											goto IL_0520;
-										}
-										bool flag14 = (object)transform10 == null;
-										num5 = num4;
-										num6 = 0.5f;
-										vector = (Vector2)0;
-										num = unchecked((nint)null);
-										text = null;
-										if (flag14)
-										{
-											goto IL_1532;
-										}
-										int siblingIndex = transform10.GetSiblingIndex();
-										siblingIndex2 = siblingIndex;
-									}
-									else
-									{
-										bool flag15 = (object)transform8 == null;
-										num5 = num4;
-										num6 = 0.5f;
-										vector = (Vector2)0;
-										num = unchecked((nint)null);
-										text = null;
-										if (flag15)
-										{
-											goto IL_1532;
-										}
-										int siblingIndex3 = transform8.GetSiblingIndex();
-										siblingIndex2 = siblingIndex3 + 1;
-									}
-									transform6.SetSiblingIndex(siblingIndex2);
-									num = unchecked((nint)null);
-									goto IL_0520;
-								}
-							}
-						}
-						else
-						{
-							Transform transform11 = base.transform;
-							text = null;
-						}
-					}
+					NewText("Col" + c, row, 608f, 25f, colX[c], 0f, 200f, 25f, 25, Navy, TextAnchor.MiddleLeft, rowSamples[c]);
 				}
 			}
-			goto IL_1532;
-			IL_1936:
-			goto IL_1588;
-			IL_1532:
-			ex = new NullReferenceException();
-			goto IL_1936;
-			IL_1573:
-			object obj4 = default;
-			throw obj4;
-			IL_1588:
-			return (RectTransform)(object)new IndexOutOfRangeException();
-			IL_0520:
-			float num7 = default;
-			float num8 = default;
-			float num9 = default;
-			float num10 = default;
-			Image image = NewImage("PopupUpper", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)31f);
-			Image image2 = NewImage("PopupLower", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)31f);
-			bool flag16 = (object)image2 == null;
-			float num11 = 1197f;
-			float num12 = 972f;
-			num5 = num4;
-			num6 = 0.5f;
-			vector = (Vector2)0;
-			text = (string)(object)transform6;
-			if (!flag16)
-			{
-				GameObject gameObject2 = image2.gameObject;
-				bool flag17 = (object)gameObject2 == null;
-				num11 = 1197f;
-				num12 = 972f;
-				num5 = num4;
-				num6 = 0.5f;
-				vector = (Vector2)0;
-				text = null;
-				if (!flag17)
-				{
-					gameObject2.SetActive(value: false);
-					num5 = num4;
-					num6 = 0.5f;
-					vector = (Vector2)0;
-					Transform transform12 = null;
-					nint num = unchecked((nint)null);
-					int num18 = default;
-					int num20 = default;
-					while (true)
-					{
-						text = (string)(object)PartIds;
-						bool flag18 = PartIds == null;
-						num11 = 1197f;
-						num12 = 972f;
-						if (flag18)
-						{
-							break;
-						}
-						Transform transform13 = transform12;
-						if ((nint)transform13 < 0)
-						{
-							Graphic graphic;
-							if ((nint)transform12 < 2)
-							{
-								bool flag19 = (object)image == null;
-								num11 = 1197f;
-								num12 = 972f;
-								if (flag19)
-								{
-									break;
-								}
-								graphic = image;
-							}
-							else
-							{
-								graphic = image2;
-							}
-							RectTransform rectTransform = graphic.rectTransform;
-							text = (string)(object)PartIds;
-							bool flag20 = PartIds == null;
-							num11 = 1197f;
-							num12 = 972f;
-							if (flag20)
-							{
-								break;
-							}
-							Transform transform14 = transform12;
-							if ((nint)transform14 < 0)
-							{
-								Vector2[] defaultSpots = DefaultSpots;
-								bool flag21 = DefaultSpots == null;
-								num11 = 1197f;
-								num12 = 972f;
-								if (flag21)
-								{
-									break;
-								}
-								if ((nint)transform12 < defaultSpots.Length)
-								{
-									num6 = 0f;
-									CreateMarker(rectTransform, (string)0, (Vector2)num4);
-									transform12 = (Transform)(transform12 + 1);
-									num5 = num4;
-									vector = (Vector2)num4;
-									num = 0;
-									continue;
-								}
-							}
-						}
-						else
-						{
-							_ = Navy;
-							Text t = NewText("FileName", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 44, (Color)139f, (TextAnchor)480, (string)25f);
-							FitOneLine fitOneLine = FitOneLine.Add(t, 11);
-							Image image3 = NewImage("Photo", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)911f);
-							Image image4 = NewImage("LineDiag", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, null);
-							nint num13 = (nint)typeof(MeasureDetailPage);
-							bool flag22 = (object)image4 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num5 = 911f;
-							num6 = 253f;
-							num = unchecked((nint)null);
-							text = (string)0;
-							if (flag22)
-							{
-								break;
-							}
-							nint num14 = (nint)image4;
-							num5 = (float)Navy;
-							Color color = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 128));
-							vector = (Vector2)0;
-							num = 0;
-							_ = Navy;
-							image4.color = color;
-							Image image5 = NewImage("LineFlat", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, null);
-							nint num15 = (nint)typeof(MeasureDetailPage);
-							bool flag23 = (object)image5 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num6 = 253f;
-							text = (string)0;
-							if (flag23)
-							{
-								break;
-							}
-							nint num16 = (nint)image5;
-							Color color2 = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 128));
-							vector = (Vector2)0;
-							num = 0;
-							_ = Navy;
-							image5.color = color2;
-							Image image6 = NewImage("Zoom", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)564f);
-							bool flag24 = (object)image6 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num5 = 296f;
-							num6 = 378f;
-							text = (string)(object)transform6;
-							if (flag24)
-							{
-								break;
-							}
-							RectTransform rectTransform2 = image6.rectTransform;
-							bool flag25 = (object)rectTransform2 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num5 = 296f;
-							num6 = 1f;
-							text = null;
-							if (flag25)
-							{
-								break;
-							}
-							rectTransform2.pivot = (Vector2)num4;
-							RectTransform rectTransform3 = image6.rectTransform;
-							bool flag26 = (object)rectTransform3 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num5 = num4;
-							num6 = 190f;
-							num = unchecked((nint)null);
-							text = null;
-							if (flag26)
-							{
-								break;
-							}
-							rectTransform3.anchoredPosition = (Vector2)num4;
-							_ = Pink;
-							Text text2 = NewText("DataLabel", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 573, (Color)600f, (TextAnchor)200, (string)37f);
-							bool flag27 = (object)text2 == null;
-							num11 = 1197f;
-							num12 = 1197f;
-							num5 = 573f;
-							num6 = 190f;
-							num = (nint)transform6;
-							text = "DataLabel";
-							if (flag27)
-							{
-								break;
-							}
-							text2.fontStyle = FontStyle.Bold;
-							_ = Navy;
-							Text text3 = NewText("PartName", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 692, (Color)600f, (TextAnchor)400, (string)33f);
-							Image image7 = NewImage("Table", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)564f);
-							bool flag28 = (object)image7 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num5 = 648f;
-							num6 = 400f;
-							num = (nint)transform6;
-							text = (string)(object)transform6;
-							if (flag28)
-							{
-								break;
-							}
-							RectTransform rectTransform4 = image7.rectTransform;
-							float[] array2 = new float[3] { 21f, 217f, 381f };
-							string[] array3 = new string[3];
-							bool flag29 = array3 == null;
-							num11 = 1197f;
-							num12 = 972f;
-							num5 = 648f;
-							num6 = 400f;
-							num = unchecked((nint)null);
-							text = (string)3;
-							if (flag29)
-							{
-								break;
-							}
-							if (array3.Length > 0)
-							{
-								array3[0] = "Item";
-								if (array3.Length > 1)
-								{
-									array3[1] = "First";
-									if (array3.Length > 2)
-									{
-										array3[2] = "Now";
-										_ = 0;
-										num12 = 972f;
-										num5 = 648f;
-										while (true)
-										{
-											int num17 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 152));
-											string text4 = ((int*)num17)->ToString();
-											string text5 = "Head" + text4;
-											bool flag30 = array2 == null;
-											num11 = 1197f;
-											num6 = 400f;
-											num = unchecked((nint)null);
-											text = text4;
-											if (flag30)
-											{
-												break;
-											}
-											object obj5 = 0;
-											if ((nint)0 < (nint)array2.Length)
-											{
-												if ((nint)0 < (nint)array3.Length)
-												{
-													num5 = (float)Navy;
-													_ = Navy;
-													Text text6 = NewText(text5, rectTransform4, 608f, num7, num8, num9, num10, 248f, (int)array2[obj5], (Color)16f, (TextAnchor)200, (string)25f);
-													object obj6 = (nint)0 + (nint)1;
-													bool flag31 = (nint)obj6 < 3;
-													num12 = 608f;
-													if (flag31)
-													{
-														continue;
-													}
-													RectTransform parent2 = rectTransform4;
-													while (true)
-													{
-														string text7 = num18.ToString();
-														string text8 = "Row" + text7;
-														float num19 = (float)num18 * 40f;
-														num5 = num19 + 74f;
-														RectTransform parent3 = Place(text8, parent2, 608f, 248f, num7, num8, num9, num10);
-														string[] array4 = new string[3];
-														bool flag32 = array4 == null;
-														num11 = 608f;
-														num12 = 248f;
-														num6 = 400f;
-														num = unchecked((nint)null);
-														text = (string)3;
-														if (flag32)
-														{
-															break;
-														}
-														if (array4.Length > 0)
-														{
-															array4[0] = "Size";
-															if (array4.Length > 1)
-															{
-																array4[1] = "37mm";
-																if (array4.Length > 2)
-																{
-																	array4[2] = "37mm";
-																	while (true)
-																	{
-																		string text9 = num20.ToString();
-																		string text10 = "Col" + text9;
-																		if (num20 >= array2.Length || num20 >= array4.Length)
-																		{
-																			break;
-																		}
-																		_ = Navy;
-																		Text text11 = NewText(text10, parent3, 608f, num7, num8, num9, num10, 25f, (int)array2[num20], (Color)0, (TextAnchor)200, (string)25f);
-																		object obj7 = num20 + 1;
-																		if ((nint)obj7 < 3)
-																		{
-																			continue;
-																		}
-																		goto IL_1045;
-																	}
-																}
-															}
-														}
-														goto IL_1588;
-														IL_1045:
-														parent2 = (RectTransform)0;
-														object obj8 = num18 + 1;
-														if ((nint)obj8 >= 4)
-														{
-															_ = Navy;
-															Text text12 = NewText("NameLabel", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 859, (Color)445f, (TextAnchor)300, (string)30f);
-															_ = Pink;
-															Text text13 = NewText("Name", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 604, (Color)461f, (TextAnchor)500, (string)60f);
-															bool flag33 = (object)text13 == null;
-															num11 = 608f;
-															num12 = 1197f;
-															num5 = 461f;
-															num6 = 604f;
-															num = (nint)transform6;
-															text = "Name";
-															if (flag33)
-															{
-																break;
-															}
-															text13.fontStyle = FontStyle.Bold;
-															_ = Navy;
-															Text text14 = NewText("Age", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 1059, (Color)482f, (TextAnchor)100, (string)30f);
-															Image image8 = NewImage("PagePrev", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)462f);
-															bool flag34 = (object)image8 == null;
-															num11 = 1197f;
-															num12 = 972f;
-															num5 = 462f;
-															num6 = 482f;
-															num = (nint)transform6;
-															text = (string)(object)transform6;
-															if (flag34)
-															{
-																break;
-															}
-															RectTransform rectTransform5 = image8.rectTransform;
-															_ = (float)Math.PI;
-															Vector3 vector2 = (Vector3)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 128));
-															Quaternion quaternion = Quaternion.Euler(vector2);
-															bool flag35 = (object)rectTransform5 == null;
-															num11 = 1197f;
-															num12 = 972f;
-															num5 = num4;
-															num6 = (float)Math.PI;
-															num = unchecked((nint)null);
-															text = (string)vector2;
-															if (flag35)
-															{
-																break;
-															}
-															Quaternion localRotation = (Quaternion)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 96));
-															_ = quaternion.x;
-															rectTransform5.localRotation = localRotation;
-															image8.raycastTarget = true;
-															Color color3 = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 96));
-															nint num21 = (nint)image8;
-															num = 0;
-															_ = Navy;
-															image8.color = color3;
-															Image image9 = NewImage("PageNext", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)712f);
-															bool flag36 = (object)image9 == null;
-															num11 = 1197f;
-															num12 = 972f;
-															num5 = 712f;
-															num6 = (float)Math.PI;
-															text = (string)(object)transform6;
-															if (flag36)
-															{
-																break;
-															}
-															nint num22 = (nint)image9;
-															vector = (Vector2)0;
-															image9.raycastTarget = true;
-															Color color4 = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 96));
-															_ = Navy;
-															image9.color = color4;
-															_ = Navy;
-															Text text15 = NewText("PageText", (RectTransform)transform6, 1197f, num7, num8, num9, num10, 972f, 497, (Color)916f, (TextAnchor)200, (string)30f);
-															bool flag37 = (object)text15 == null;
-															num11 = 1197f;
-															num12 = 1197f;
-															num5 = 916f;
-															num6 = 497f;
-															num = (nint)transform6;
-															text = "PageText";
-															if (flag37)
-															{
-																break;
-															}
-															text15.supportRichText = true;
-															Image image10 = NewImage("BackButton", (RectTransform)transform6, 1197f, 972f, num7, num8, num9, num10, (Sprite)18f);
-															bool flag38 = (object)image10 == null;
-															num11 = 1197f;
-															num12 = 972f;
-															num5 = 62f;
-															num6 = 18f;
-															num = unchecked((nint)null);
-															text = (string)(object)transform6;
-															if (flag38)
-															{
-																break;
-															}
-															Color color5 = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 96));
-															_ = 0;
-															image10.color = color5;
-															image10.raycastTarget = true;
-															((GameObject)0).SetActive(value: false);
-															return (RectTransform)transform6;
-														}
-													}
-													break;
-												}
-											}
-											goto IL_1588;
-										}
-										break;
-									}
-								}
-							}
-						}
-						goto IL_1588;
-					}
-				}
-			}
-			goto IL_1532;
+			NewText("NameLabel", root, W, H, 859f, 445f, 300f, 40f, 30, Navy, TextAnchor.MiddleLeft, "NameLabel");
+			Text nameText = NewText("Name", root, W, H, 604f, 461f, 500f, 76f, 60, Pink, TextAnchor.MiddleLeft, "Name");
+			nameText.fontStyle = FontStyle.Bold;
+			NewText("Age", root, W, H, 1059f, 482f, 100f, 40f, 30, Navy, TextAnchor.MiddleLeft, "Age");
+			// HYPOTHESIS: PagePrev/PageNext use the generated triangle sprite; PagePrev is
+			// rotated by Internal_FromEulerRad((0,0,PI)) == 180 degrees; button sizes 40x40,
+			// PageNext y=482 and the BackButton ring sprite/Navy color are inferred (BackButton
+			// color is an unresolved static data load [181F44DC0] in the lifted IL).
+			Image pagePrev = NewImage("PagePrev", root, W, H, 462f, 482f, 40f, 40f, triangle);
+			pagePrev.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+			pagePrev.raycastTarget = true;
+			pagePrev.color = Navy;
+			Image pageNext = NewImage("PageNext", root, W, H, 712f, 482f, 40f, 40f, triangle);
+			pageNext.raycastTarget = true;
+			pageNext.color = Navy;
+			Text pageText = NewText("PageText", root, W, H, 497f, 916f, 200f, 40f, 30, Navy, TextAnchor.MiddleCenter, "1 / 1");
+			pageText.supportRichText = true;
+			Image backButton = NewImage("BackButton", root, W, H, 62f, 18f, 40f, 40f, ring);
+			backButton.color = Navy;
+			backButton.raycastTarget = true;
+			backButton.gameObject.SetActive(false);
+			return root;
 		}
+
 		private void CreateMarker(RectTransform popup, string id, Vector2 spot)
 		{
 			RectTransform rect = Place("Marker_" + id, popup, 510f, 765f, spot.x, spot.y, 0f, 0f);
@@ -3238,9 +2505,12 @@ namespace WRMY.Lobby
 
 		static MeasureDetailPage()
 		{
-			// NOTE: Cpp2IL lifted the Color(..) initializers to default(Color); Pink is
-			// anchored to the #D62873 literal observed in Refresh (PAGE text). Navy/Cream/
-			// RingPink numeric channels are not recoverable from the fake IL - see NOTES.md.
+			// HYPOTHESIS: Cpp2IL lifted all four Color(..) initializers to default(Color)
+			// (field RVA bytes are not in the lifted cctor). Pink is anchored to the
+			// #D62873 literal observed in Refresh (PAGE text, r=0.8392157 g=0.15686275
+			// b=0.4509804). Navy/Cream/RingPink numeric channels are inferred palette
+			// values and are NOT recoverable from the fake IL; see the HYPOTHESIS
+			// ledger in taming/tam16 evidence.
 			Navy = new Color(0.105882354f, 0.13725491f, 0.2509804f, 1f);
 			Pink = new Color(0.8392157f, 0.15686275f, 0.4509804f, 1f);
 			Cream = new Color(0.99607843f, 0.95686275f, 0.8784314f, 1f);
