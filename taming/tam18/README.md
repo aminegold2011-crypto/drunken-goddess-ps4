@@ -28,8 +28,10 @@ full-file overrides or transparent evidence-backed blockers.
 - `evidence/blockers.json` — schema `tam18-blockers/1`: per-file blocker details (marker
   categories, unresolved call addresses, hard notes with line numbers, methods, trial3
   normalization results, helper status).
-- `evidence/roslyn/compile_before.json`, `compile_after.json`, `compile_*.log.gz`,
-  `verification.json` — full-tree before/after compile, conservation and 0-regression proof.
+- `evidence/roslyn/compile_before.json`, `compile_after.json`, `verification.json` —
+  full-tree before/after compile, conservation and 0-regression proof. (`verify_tam18.py`
+  also writes gzip compile logs to its `--out-dir`; those are regenerable and not committed
+  because `ps4-git.py deliver` rejects raw/binary `.gz` assets.)
 - `evidence/manifest.json` — hashes of target baseline files, evidence and tools.
 - `evidence/helpers_status.json` — helper branch audit at delivery.
 - `tools/verify_tam18.py` — wave-3 baseline + tam18 override verifier (adapted from tam13).

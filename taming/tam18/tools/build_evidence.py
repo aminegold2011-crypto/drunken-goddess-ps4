@@ -160,7 +160,7 @@ def main():
         "tools": {},
     }
     for p in sorted(ev.rglob("*")):
-        if p.is_file() and p.name != "manifest.json":
+        if p.is_file() and p.name != "manifest.json" and p.suffix != ".gz":
             manifest["evidence_files"][p.relative_to(ev).as_posix()] = {
                 "bytes": p.stat().st_size, "sha256": sha256_file(p)
             }
