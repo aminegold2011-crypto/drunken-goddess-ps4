@@ -471,7 +471,8 @@ def main() -> int:
             "bytes": p.stat().st_size,
             "lines": txt.splitlines(),
         }
-        shutil.copyfile(p, out / ("port_" + src))
+        # .log is gitignored; use .txt so the log copy is deliverable.
+        shutil.copyfile(p, out / ("port_" + src[:-4] + ".txt"))
 
     (out / "port_startup_evidence.json").write_text(
         json.dumps(port, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
