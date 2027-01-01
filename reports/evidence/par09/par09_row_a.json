@@ -1,0 +1,406 @@
+{
+  "row": "P09-A",
+  "title": "uniform720 movie manifest regeneration vs original media inventory",
+  "verdict": "PASS",
+  "candidate_label": "canonical-v2.1-c1d9a22a",
+  "candidate_uroot": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot",
+  "generated_utc": "2027-01-01T03:12:14Z",
+  "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+  "originals": {
+    "manifest_path": "analysis\\video\\extracted_manifest.json",
+    "manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "count": 85,
+    "total_bytes": 484012981,
+    "total_duration_seconds": 354.18329,
+    "resolutions": {
+      "1320x600": 1,
+      "1920x1080": 18,
+      "2560x1440": 66
+    },
+    "h264_profile_level": {
+      "High@L4.2": 17,
+      "Main@L3.1": 1,
+      "Main@L4.2": 1,
+      "Main@L5.0": 66
+    },
+    "frame_rates": {
+      "24/1": 75,
+      "30/1": 10
+    },
+    "audio_tracks": {
+      "aac LC 48000Hz 2ch": 84,
+      "none": 1
+    },
+    "fresh_extraction_manifest": {
+      "path": "C:\\dgps4-cache\\analysis\\par09_extracted_manifest.json",
+      "present": true,
+      "videos": 85,
+      "diffs_vs_committed": []
+    }
+  },
+  "candidate_manifest": {
+    "path": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\movies\\prepared_movies_manifest.json",
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "generated_utc": "2026-12-31T23:57:58Z",
+    "videos": 85,
+    "output_bytes": 118386369,
+    "pack_digest_recorded": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "payloads_match_manifest": 85,
+    "payloads_faststart": 85,
+    "assets_manifest_identical": true,
+    "eboot_manifest_refs": 6
+  },
+  "regeneration": {
+    "manifest_path": "C:\\dgps4-cache\\analysis\\par09_prepared_manifest.json",
+    "manifest_sha256": "d7d4ddff3828b688d60d30287f173535994b25930da01c3751d2d315943d5954",
+    "manifest_bytes": 180489,
+    "policy": "uniform720",
+    "videos": 85,
+    "output_bytes": 118386369,
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "wall_seconds": 129.739,
+    "summary_escalated": 19,
+    "summary_actions": {
+      "transcode": 85
+    },
+    "verify_checks": {
+      "probe_ok": 85,
+      "faststart_ok": 85,
+      "decode_ok": 85,
+      "frames_ok": 85,
+      "fps_ok": 85,
+      "duration_ok": 85,
+      "audio_ok": 85,
+      "no_ctts_ok": 85
+    },
+    "per_video_record_diffs_vs_candidate": [],
+    "payloads_byte_identical_to_shipped": true,
+    "top_level_differences_vs_shipped": {
+      "generated_utc": {
+        "shipped": "2026-12-31T23:57:58Z",
+        "regen": "2027-01-01T03:05:42Z"
+      },
+      "regen_manifest_sha256": "d7d4ddff3828b688d60d30287f173535994b25930da01c3751d2d315943d5954",
+      "shipped_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "shipped_summary_escalated": 0,
+      "regen_summary_escalated": 19,
+      "shipped_recipe_keys": [
+        "copy",
+        "doc",
+        "policy_action",
+        "policy_uniform720",
+        "regenerated_from",
+        "remux_faststart_args",
+        "transcode_audio_args",
+        "transcode_audio_none_args",
+        "transcode_movflags",
+        "transcode_threads",
+        "transcode_video_args",
+        "transcode_video_filter",
+        "uniform720_escalated_contract"
+      ],
+      "regen_recipe_keys": [
+        "copy",
+        "doc",
+        "policy_action",
+        "policy_uniform720",
+        "remux_faststart_args",
+        "transcode_audio_args",
+        "transcode_audio_none_args",
+        "transcode_movflags",
+        "transcode_threads",
+        "transcode_video_args",
+        "transcode_video_filter"
+      ],
+      "leaf_differences": [
+        {
+          "path": "generated_utc",
+          "shipped": "2026-12-31T23:57:58Z",
+          "regen": "2027-01-01T03:05:42Z"
+        },
+        {
+          "path": "output.out_dir",
+          "shipped": "C:/dgps4-cache/analysis/video_prepared_720",
+          "regen": "C:\\dgps4-cache\\analysis\\video_prepared_720_par09"
+        },
+        {
+          "path": "recipe.regenerated_from",
+          "shipped": "bundle-uniform720-v2 loose movie payloads (85/85) probed with ffprobe/ffmpeg 9.1 + committed analysis/video/extracted_manifest.json input metadata",
+          "regen": "<absent>"
+        },
+        {
+          "path": "recipe.uniform720_escalated_contract",
+          "shipped": "all 85 movies are transcoded by uniform720 policy even when e04 ps4.action is copy/remux_faststart; those policy-mandated overrides are not inconsistency escalations, so summary.escalated=0 as required by validatePreparedMovieManifest",
+          "regen": "<absent>"
+        },
+        {
+          "path": "summary.escalated",
+          "shipped": 0,
+          "regen": 19
+        },
+        {
+          "path": "summary.wall_seconds",
+          "shipped": 14.341,
+          "regen": 129.739
+        }
+      ],
+      "leaf_difference_count": 6
+    },
+    "command": "python tools/ps4/prepare_movies.py --source-manifest analysis/video/extracted_manifest.json --out-dir C:/dgps4-cache/analysis/video_prepared_720_par09 --output-manifest C:/dgps4-cache/analysis/par09_prepared_manifest.json --policy uniform720 --ffmpeg <ffmpeg 9.1> --ffprobe <ffprobe 9.1> --x264-threads 1 --jobs 4"
+  },
+  "in_tree_repo_default": {
+    "path": "analysis/video/prepared_movies_manifest.json",
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "policy": "action",
+    "generated_utc": "2026-12-29T10:55:40Z",
+    "pack_digest": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+    "output_bytes": 376766973,
+    "actions": {
+      "copy": 18,
+      "remux_faststart": 1,
+      "transcode": 66
+    },
+    "stale_vs_candidate": true,
+    "matches_known_stale_1df0c144": true
+  },
+  "mismatches": [
+    {
+      "id": "P09-A-M1",
+      "severity": "tracked-tree-staleness",
+      "summary": "repo analysis/video/prepared_movies_manifest.json is the stale action-policy manifest, not the shipped uniform720 manifest inside the candidate /app0",
+      "in_tree": {
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+        "policy": "action",
+        "pack_digest": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+        "output_bytes": 376766973
+      },
+      "shipped": {
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "policy": "uniform720",
+        "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "output_bytes": 118386369
+      },
+      "action": "regenerate/commit the uniform720 manifest (or point tools at the /app0 manifest) before release"
+    },
+    {
+      "id": "P09-A-M2",
+      "severity": "run-metadata-only",
+      "summary": "fresh regeneration differs from the shipped manifest only in run metadata: generated_utc, summary.wall_seconds, output.out_dir (local regen directory), summary.escalated=19 vs shipped normalized 0, and the shipped manifest's extra recipe keys (regenerated_from, uniform720_escalated_contract); per-video records, payloads and pack_digest are identical",
+      "shipped_escalated": 0,
+      "regen_escalated": 19,
+      "shipped_recipe_keys": [
+        "copy",
+        "doc",
+        "policy_action",
+        "policy_uniform720",
+        "regenerated_from",
+        "remux_faststart_args",
+        "transcode_audio_args",
+        "transcode_audio_none_args",
+        "transcode_movflags",
+        "transcode_threads",
+        "transcode_video_args",
+        "transcode_video_filter",
+        "uniform720_escalated_contract"
+      ],
+      "regen_recipe_keys": [
+        "copy",
+        "doc",
+        "policy_action",
+        "policy_uniform720",
+        "remux_faststart_args",
+        "transcode_audio_args",
+        "transcode_audio_none_args",
+        "transcode_movflags",
+        "transcode_threads",
+        "transcode_video_args",
+        "transcode_video_filter"
+      ],
+      "leaf_diff_paths": [
+        "generated_utc",
+        "output.out_dir",
+        "recipe.regenerated_from",
+        "recipe.uniform720_escalated_contract",
+        "summary.escalated",
+        "summary.wall_seconds"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "originals.committed_manifest_sha256_5a3c8e2b",
+      "ok": true,
+      "detail": "sha256=5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    },
+    {
+      "check": "originals.count_85",
+      "ok": true,
+      "detail": "count=85"
+    },
+    {
+      "check": "originals.total_bytes_484012981",
+      "ok": true,
+      "detail": "bytes=484012981"
+    },
+    {
+      "check": "originals.pak_sha256_5ce71aed",
+      "ok": true,
+      "detail": "path=C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak bytes=592471391 sha256=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    {
+      "check": "originals.extracted_files_exist_85",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "originals.extracted_bytes_match_manifest_85",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "check": "originals.extracted_sha256_match_manifest_85",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "check": "originals.mp4_ftyp_first_box_85",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "check": "originals.fresh_pak_extraction_matches_manifest_85",
+      "ok": true,
+      "detail": "diffs=[]"
+    },
+    {
+      "check": "candidate.manifest_sha256_370f53cf",
+      "ok": true,
+      "detail": "sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "check": "candidate.manifest_schema_policy_uniform720",
+      "ok": true,
+      "detail": "schema=dgps4.prepared-movies.v1 policy=uniform720"
+    },
+    {
+      "check": "candidate.manifest_count_85",
+      "ok": true,
+      "detail": "count=85"
+    },
+    {
+      "check": "candidate.pack_digest_recomputed_matches_recorded",
+      "ok": true,
+      "detail": "recomputed=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa recorded=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "check": "candidate.pack_digest_equals_a670e088",
+      "ok": true,
+      "detail": "pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "check": "candidate.payloads_exist_85",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "candidate.payloads_sha256_match_manifest_85",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "check": "candidate.payloads_bytes_match_manifest_85",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "check": "candidate.payloads_total_bytes_118386369",
+      "ok": true,
+      "detail": "bytes=118386369"
+    },
+    {
+      "check": "candidate.payloads_faststart_moov_before_mdat_85",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "check": "candidate.assets_prepared_manifest_identical_to_movies_manifest",
+      "ok": true,
+      "detail": "assets_sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f movies_sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "check": "candidate.eboot_references_prepared_movies_manifest",
+      "ok": true,
+      "detail": "refs=6 eboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    {
+      "check": "regen.manifest_policy_uniform720_and_count_85",
+      "ok": true,
+      "detail": "policy=uniform720 count=85"
+    },
+    {
+      "check": "regen.pack_digest_equals_candidate",
+      "ok": true,
+      "detail": "regen=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "check": "regen.summary_inputs_outputs_passed_85_failed_0",
+      "ok": true,
+      "detail": "inputs=85 outputs=85 passed=85 failed=0"
+    },
+    {
+      "check": "regen.summary_input_bytes_484012981",
+      "ok": true,
+      "detail": "input_bytes=484012981"
+    },
+    {
+      "check": "regen.summary_output_bytes_118386369",
+      "ok": true,
+      "detail": "output_bytes=118386369"
+    },
+    {
+      "check": "regen.verify_checks_all_85",
+      "ok": true,
+      "detail": "checks={\"probe_ok\":85,\"faststart_ok\":85,\"decode_ok\":85,\"frames_ok\":85,\"fps_ok\":85,\"duration_ok\":85,\"audio_ok\":85,\"no_ctts_ok\":85}"
+    },
+    {
+      "check": "regen.per_video_records_identical_to_candidate_85",
+      "ok": true,
+      "detail": "diff_count=0 first=[]"
+    },
+    {
+      "check": "regen.payload_files_on_disk_match_manifest_85",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "check": "regen.payloads_byte_identical_to_shipped_payloads_85",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "check": "regen.payload_bytes_total_118386369",
+      "ok": true,
+      "detail": "bytes=118386369"
+    },
+    {
+      "check": "regen.videos_identical_records_and_only_run_metadata_differs",
+      "ok": true,
+      "detail": "leaf_diff_paths=['generated_utc', 'output.out_dir', 'recipe.regenerated_from', 'recipe.uniform720_escalated_contract', 'summary.escalated', 'summary.wall_seconds'] unexpected=[]"
+    },
+    {
+      "check": "intree.tracked_manifest_is_known_stale_1df0c144",
+      "ok": true,
+      "detail": "sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab pack=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d output_bytes=376766973"
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0,
+    "failed_checks": []
+  },
+  "tool_wall_seconds": 5.99
+}

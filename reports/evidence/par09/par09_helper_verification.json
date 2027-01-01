@@ -1,0 +1,233 @@
+{
+  "schema": "dgps4.par09.helper-verification.v1",
+  "tool": "tools/ps4/par09/par09_verify_helpers.py",
+  "generated_utc": "2027-01-01T03:25:30Z",
+  "agent30_P09A": {
+    "claims": {
+      "branch": "origin/agent-30/help-par09",
+      "head": "336a36d2f0f886af6b143f320d4abe75fada38bd",
+      "report_sha256": "cea4e30a33244b401dd7e7df034ef0833f3c3f97fb88315d6102752d420797ff",
+      "evidence_sha256": "97c1cf2609902cba758f5ed509b771439434af8fc6c8f72d464eef5f60ae6657",
+      "regen_vs_candidate": true,
+      "generator_pinned_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "canonical_generator_script_sha256": "dc8ee9de3dc7c2e888833d5f585b51fd32377cf8444a009d07df5b978ddd3f65",
+      "evidence_candidate_summary_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    "local_reproduction": {
+      "generator_script": "C:\\dgps4-a4\\work\\par09\\a30_gen_check.py",
+      "generator_script_sha256": "dc8ee9de3dc7c2e888833d5f585b51fd32377cf8444a009d07df5b978ddd3f65",
+      "run_manifest": "C:\\dgps4-a4\\work\\par09\\par09_a30_gen_check.json",
+      "run_bytes": 292016,
+      "run_sha256": "d75f3d5ebbf35adfa3bb6f5ce9b7cfcc1b5a73b8fa62daf210e42978db9c7efa",
+      "run_summary": {
+        "inputs": 85,
+        "outputs": 85,
+        "passed": 85,
+        "failed": 0,
+        "actions": {
+          "transcode": 85
+        },
+        "escalated": 0,
+        "input_bytes": 484012981,
+        "output_bytes": 118386369,
+        "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "wall_seconds": 8.296
+      },
+      "semantic_diff_vs_candidate": [
+        {
+          "path": "/generated_utc",
+          "a": "2027-01-01T03:24:41Z",
+          "b": "2026-12-31T23:57:58Z"
+        },
+        {
+          "path": "/summary/wall_seconds",
+          "a": 8.296,
+          "b": 14.341
+        }
+      ],
+      "semantic_diff_paths": [
+        "/generated_utc",
+        "/summary/wall_seconds"
+      ],
+      "diff_only_run_metadata": true,
+      "pinned_bytes": 292017,
+      "pinned_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "pinned_equals_candidate_bytes": true,
+      "candidate_bytes": 292017,
+      "candidate_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "candidate_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "payload_dir_files": 85
+    },
+    "bundle_v2": {
+      "ref": "origin/agent-30/help-p95",
+      "path": "analysis/bundle_v2/SHA256SUMS",
+      "entries_total": 96,
+      "loose_video_entries": 85,
+      "matched_candidate_outputs": 85,
+      "bad": [],
+      "manifest_json_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    "fragment": {
+      "path": "analysis/video/video_fragment_uniform720.json",
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+      "entries": 85,
+      "entry_keys_sample": [
+        "align",
+        "codec",
+        "format",
+        "meta",
+        "note",
+        "path",
+        "priority",
+        "raw_size",
+        "residency",
+        "sha256",
+        "source",
+        "storage",
+        "type"
+      ],
+      "matched_candidate_outputs": 85,
+      "bad": []
+    }
+  },
+  "agent28_P09D": {
+    "claims": {
+      "branch": "origin/agent-28/help-par09",
+      "head": "c55c6ab518e30379990b81165662f4c996e427cf",
+      "report_sha256": "0fa406e25b4858c62eca9bccbd78eba1195641826d1704f4e66af8a4756c6de4",
+      "verify_pos_verdict": "PASS",
+      "verify_pos_summary": {
+        "checks_total": 9,
+        "checks_passed": 9,
+        "checks_failed": 0,
+        "failed_ids": []
+      },
+      "controls_summary": null,
+      "controls_total": 22,
+      "controls_detected_ok": 22,
+      "source_tree_canary_ok": true,
+      "controls_verdict": "PASS"
+    },
+    "refs": {
+      "origin/main": {
+        "head": "b4908bf559c39cff1bac2c4f7f3b82df94692749",
+        "files": [
+          {
+            "path": "analysis/video/prepared_movies_manifest.json",
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "path": "tools/ps4/build_movie_pack.py",
+            "bytes": 58974,
+            "sha256": "4850047816f9e0e0c3bc3ffe9a4fae588b4ae7087c0564dab0591456f752db4e"
+          }
+        ]
+      },
+      "origin/agent-2/p95": {
+        "head": "a520f1f10b4615923f5560f90e2937974afea171",
+        "files": [
+          {
+            "path": "analysis/video/prepared_movies_manifest.json",
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "path": "tools/ps4/build_movie_pack.py",
+            "bytes": 58974,
+            "sha256": "4850047816f9e0e0c3bc3ffe9a4fae588b4ae7087c0564dab0591456f752db4e"
+          }
+        ]
+      },
+      "origin/agent-30/help-p95": {
+        "head": "c36300114485cf1ad792fda2ec7eca527e2cc92a",
+        "files": [
+          {
+            "path": "analysis/video/prepared_movies_manifest.json",
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          {
+            "path": "tools/ps4/build_movie_pack.py",
+            "bytes": 58974,
+            "sha256": "4850047816f9e0e0c3bc3ffe9a4fae588b4ae7087c0564dab0591456f752db4e"
+          }
+        ]
+      }
+    },
+    "build_movie_pack_layout_reproduction": {
+      "cmd": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools\\ps4\\build_movie_pack.py",
+        "--verify-only",
+        "--policy",
+        "uniform720",
+        "--manifest",
+        "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\movies\\prepared_movies_manifest.json",
+        "--out-dir",
+        "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot",
+        "--fragment",
+        "analysis\\video\\video_fragment_uniform720.json",
+        "--source-manifest",
+        "analysis\\video\\extracted_manifest.json",
+        "--source-dir",
+        "C:\\dgps4-cache\\analysis\\video",
+        "--ffmpeg",
+        "C:\\tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "--ffprobe",
+        "C:\\tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffprobe.exe"
+      ],
+      "rc": 1,
+      "output_tail": [
+        "FAILED: prepared manifest validation found 1 error(s)",
+        "  ERROR: unexpected files in C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\movies: ['prepared_movies_manifest.json']"
+      ],
+      "log": "C:\\dgps4-a4\\work\\par09\\par09_build_movie_pack_verify_staged.txt",
+      "reproduces_agent28_mismatch_m2": true
+    },
+    "owner_stale_negative_control": {
+      "evidence": "reports/evidence/par09/par09_row_d.json",
+      "stale_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "validator_stage_ok": false,
+      "rejected": true,
+      "failures": [
+        "manifest sha256 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab != expected 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "policy action != uniform720",
+        "pack_digest 0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d != a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "payload sha mismatch: [0, 2, 3, 4, 5]",
+        "payload byte mismatch: [0, 2, 3, 4, 5]"
+      ]
+    }
+  },
+  "successor_eboot_pin_comparison": {
+    "cand961_build_info": {
+      "elf_bytes": "9092056",
+      "elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "eboot_bytes": "7382464",
+      "eboot_sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd",
+      "pkg_bytes": "2785411072",
+      "pkg_sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "cand961_pkg_pin_metadata_only": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+    "agent28_successor_284a21a2_header": {
+      "bytes": 2785411072,
+      "sha256": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb"
+    },
+    "agent28_successor_build_info_pins": {
+      "elf_bytes": "9092056",
+      "elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "eboot_bytes": "7382448",
+      "eboot_sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc",
+      "pkg_bytes": "2785411072",
+      "pkg_sha256": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    "same_elf_sha256": true,
+    "eboot_hashes_differ": true,
+    "pkg_hashes_differ": true,
+    "interpretation": "Two distinct OpenH264-ON successor PKG builds over the same ELF 881542f9: cand961 (agent-45 path p93_a19_oh264_pkg, PKG pin 961a4c82, eboot 18424a6a 7,382,464 B) and p95 helper successor 284a21a2 (agent-30, eboot d2c4e5d8 7,382,448 B). Neither PKG binary is staged locally; PKG hashes are metadata/SHA256SUMS pins only."
+  },
+  "wall_seconds": 0.92
+}

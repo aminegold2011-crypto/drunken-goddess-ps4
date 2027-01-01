@@ -1,0 +1,256 @@
+{
+  "row": "P09-D",
+  "title": "staging/PKG movie freshness + stale-manifest negative control",
+  "verdict": "PASS",
+  "candidate_label": "canonical-v2.1-c1d9a22a",
+  "successor_label": "a19-successor-961a4c82",
+  "generated_utc": "2027-01-01T03:12:21Z",
+  "canonical_stage": {
+    "uroot": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot",
+    "manifest_path": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\movies\\prepared_movies_manifest.json",
+    "manifest_exists": true,
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "generated_utc": "2026-12-31T23:57:58Z",
+    "videos": 85,
+    "pack_digest_recorded": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "escalated": 0,
+    "actions": {
+      "transcode": 85
+    },
+    "payloads_present": 85,
+    "payloads_sha_match": 85,
+    "total_payload_bytes": 118386369,
+    "assets_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "assets_manifest_identical": true,
+    "eboot_manifest_refs": 6,
+    "failures": [],
+    "stage_ok": true
+  },
+  "successor_stage": {
+    "uroot": "C:\\dgps4-a4\\work\\p93_a4\\cand961_extract\\uroot",
+    "manifest_path": "C:\\dgps4-a4\\work\\p93_a4\\cand961_extract\\uroot\\movies\\prepared_movies_manifest.json",
+    "manifest_exists": true,
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "generated_utc": "2026-12-31T23:57:58Z",
+    "videos": 85,
+    "pack_digest_recorded": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "escalated": 0,
+    "actions": {
+      "transcode": 85
+    },
+    "payloads_present": 85,
+    "payloads_sha_match": 85,
+    "total_payload_bytes": 118386369,
+    "assets_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "assets_manifest_identical": true,
+    "eboot_manifest_refs": 6,
+    "failures": [],
+    "stage_ok": true
+  },
+  "successor_payloads_identical_to_canonical": true,
+  "fresh_pkg_extraction": {
+    "uroot": "C:\\dgps4-a4\\work\\par09\\pkg_fresh\\uroot",
+    "present": true,
+    "stage_ok": true,
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "payloads_sha_match": 85,
+    "total_payload_bytes": 118386369,
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "payloads_identical_to_canonical": true,
+    "failures": []
+  },
+  "artifacts": {
+    "canonical_pkg": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\canon\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "exists": true,
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pin_match": true
+    },
+    "canonical_elf": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\canon\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "pin_match": true
+    },
+    "canonical_eboot": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\eboot.bin",
+      "exists": true,
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "pin_match": true
+    },
+    "candidate961_pkg": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "exists": false,
+      "metadata_pin_from_SHA256SUMS": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+      "note": "candidate961 PKG binary not staged on this RDP; SHA256SUMS.txt metadata pin 961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb recorded (build dir C:\\dgps4-a4\\work\\p93_a4\\cand961)"
+    },
+    "candidate961_elf": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 9092056,
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "pin_match": true
+    },
+    "candidate961_eboot": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961\\drunken_goddess.eboot.bin",
+      "exists": true,
+      "bytes": 7382464,
+      "sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd",
+      "pin_match": true
+    },
+    "sha256sums": {
+      "canonical": {
+        "path": "C:\\dgps4-a4\\work\\p93_a4\\canon\\SHA256SUMS.txt",
+        "sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+        "pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "eboot": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      },
+      "candidate961": {
+        "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961\\SHA256SUMS.txt",
+        "sha256": "04151bc19c6bc67136f2a043bf2840277b9a37acea675371d39e256c1933984d",
+        "pkg": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+        "elf": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+        "eboot": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+      }
+    }
+  },
+  "negative_control": {
+    "description": "hardlink tree of the candidate /app0 movies but with the stale in-tree manifest (1df0c144..., policy=action) at movies/prepared_movies_manifest.json",
+    "uroot": "C:\\dgps4-a4\\work\\par09\\neg_stale_uroot",
+    "manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "validator_stage_ok": false,
+    "rejected": true,
+    "failures": [
+      "manifest sha256 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab != expected 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "policy action != uniform720",
+      "pack_digest 0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d != a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "payload sha mismatch: [0, 2, 3, 4, 5]",
+      "payload byte mismatch: [0, 2, 3, 4, 5]"
+    ],
+    "policy": "action",
+    "pack_digest_recomputed": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+  },
+  "mismatches": [
+    {
+      "id": "P09-D-M1",
+      "severity": "tracked-tree-staleness",
+      "summary": "the in-tree repo manifest (1df0c144..., action policy) staged as a tree is rejected by the same validator that accepts the candidate /app0 stage; candidate payloads are the uniform720 set",
+      "validator_rejected_stale_tree": true,
+      "stale_failures": [
+        "manifest sha256 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab != expected 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "policy action != uniform720",
+        "pack_digest 0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d != a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "payload sha mismatch: [0, 2, 3, 4, 5]",
+        "payload byte mismatch: [0, 2, 3, 4, 5]"
+      ]
+    },
+    {
+      "id": "P09-D-M2",
+      "severity": "candidate-binary-unavailable-local",
+      "summary": "candidate961 PKG binary (961a4c82...) is not staged on agent-4 RDP; its /app0 stage, ELF and eboot were verified and its PKG pin is checked against the build SHA256SUMS.txt metadata only",
+      "note": "candidate961 PKG binary not staged on this RDP; SHA256SUMS.txt metadata pin 961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb recorded (build dir C:\\dgps4-a4\\work\\p93_a4\\cand961)"
+    }
+  ],
+  "checks": [
+    {
+      "check": "canonical.stage_fresh_uniform720_manifest_payloads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "canonical.stage_manifest_sha256_370f53cf",
+      "ok": true,
+      "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "check": "canonical.stage_payloads_85_match_118386369B",
+      "ok": true,
+      "detail": "matched=85 bytes=118386369"
+    },
+    {
+      "check": "canonical.stage_pack_digest_a670e088",
+      "ok": true,
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "check": "canonical.stage_escalated_0_normalized",
+      "ok": true,
+      "detail": "escalated=0"
+    },
+    {
+      "check": "canonical.assets_video_manifest_identical",
+      "ok": true,
+      "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "check": "canonical.eboot_references_prepared_movies_manifest",
+      "ok": true,
+      "detail": "refs=6"
+    },
+    {
+      "check": "successor.stage_fresh_uniform720_manifest_payloads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "successor.payloads_byte_identical_to_canonical_85",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "check": "canonical.pkg_sha256_c1d9a22a_bytes_2784952320",
+      "ok": true,
+      "detail": "exists=True bytes=2784952320 sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "canonical.elf_sha256_a1b86d9f_bytes_8561560",
+      "ok": true,
+      "detail": "bytes=8561560 sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    {
+      "check": "canonical.eboot_sha256_38ff5b9e_bytes_6904240",
+      "ok": true,
+      "detail": "bytes=6904240 sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    {
+      "check": "fresh_pkg_extract.stage_fresh_and_identical_to_canonical",
+      "ok": true,
+      "detail": "stage_ok=True mismatched=[] failures=[]"
+    },
+    {
+      "check": "candidate961.metadata_pins_in_SHA256SUMS",
+      "ok": true,
+      "detail": "pkg=961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb"
+    },
+    {
+      "check": "candidate961.elf_and_eboot_pins",
+      "ok": true,
+      "detail": "elf=881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d eboot=18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+    },
+    {
+      "check": "negative_control.stale_tree_manifest_is_1df0c144",
+      "ok": true,
+      "detail": "manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "check": "negative_control.validator_rejects_stale_manifest_tree",
+      "ok": true,
+      "detail": "stage_ok=False policy=action failures=['manifest sha256 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab != expected 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 'policy action != uniform720', 'pack_digest 0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d != a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa']"
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "failed_checks": []
+  },
+  "tool_wall_seconds": 6.09
+}

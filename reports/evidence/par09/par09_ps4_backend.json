@@ -1,0 +1,208 @@
+{
+  "row": "P09-C (PS4 decode backend sub-audit)",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "check": "backend.canonical_pkg_sha256_pin_c1d9a22a",
+      "ok": true,
+      "detail": "exists=True bytes=2784952320 sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "backend.canonical_elf_and_eboot_pins",
+      "ok": true,
+      "detail": "elf=a1b86d9f9535428e eboot=38ff5b9ef7352b13"
+    },
+    {
+      "check": "backend.canonical_has_no_compiled_software_decoder",
+      "ok": true,
+      "detail": "eboot_decoder=None elf_decoder=None Wels=0? canonical eboot CWelsDecoder=0"
+    },
+    {
+      "check": "backend.cand961_has_openh264_compiled",
+      "ok": true,
+      "detail": "elf decoder=openh264 CWelsDecoder=45 eboot decoder=openh264 CWelsDecoder=13 backendName=1"
+    },
+    {
+      "check": "backend.both_builds_ffmpeg_hook_off",
+      "ok": true,
+      "detail": "canon_ffmpeg=0 cand_ffmpeg=0"
+    },
+    {
+      "check": "backend.cand961_pkg_pin_from_sha256sums_metadata",
+      "ok": true,
+      "detail": "cand961 PKG binary not staged on this RDP; SHA256SUMS.txt metadata pin 961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb (ELF/eboot binaries verified directly; PKG binary hash not recomputed here)"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "failed_checks": []
+  },
+  "artifact_roles": {
+    "canonical_pkg": "canonical release PKG c1d9a22a (2,784,952,320 B) - hash verified locally by P09-D",
+    "canonical_elf": "built PS4 ELF a1b86d9f staged beside canonical PKG",
+    "canonical_eboot": "extracted /app0-equivalent uroot eboot.bin from canonical PKG (P09-D extract)",
+    "cand961_pkg": "successor candidate PKG 961a4c82 (2,785,411,072 B) - binary not staged on agent-4 RDP",
+    "cand961_elf": "built PS4 ELF 881542f9 beside cand961 PKG",
+    "cand961_eboot": "extracted uroot eboot.bin from cand961 PKG"
+  },
+  "signature_policy": "UNCONDITIONAL_DIAGNOSTIC strings are compiled into ps4_decode_hook.cpp for both ON and OFF builds and are NOT counted as decoder evidence; only ON-only decoder symbols (OpenH264 hook/Wels symbols, FFmpeg hook/avcodec symbols) prove a compiled decoder.",
+  "console_status": {
+    "canonical_release": "PS4 video decode BLOCKED on canonical package c1d9a22a: canonical eboot 38ff5b9e / ELF a1b86d9f contain no compiled software decoder (OpenH264 OFF: 0 Wels symbols/backend; FFmpeg OFF: no hook symbols) and the hardware sceVideodec2/sceAvPlayer paths are disabled in this tree; host_av playback evidence does not transfer to this ELF. PS4 console runtime playback remains PENDING (no PS4 hardware).",
+    "cand961_successor": "Successor extract cand961 (ELF 881542f9 / eboot 18424a6a) includes the OpenH264 v2.6.0 software decode hook (Wels symbols + ps4-openh264-software-decode present) so a software decode backend exists in the binary; PS4 console playback/decode remains PENDING (no PS4 hardware), host-engine playback is verified host-side only. Its PKG binary 961a4c82 is not staged locally; only its SHA256SUMS metadata pin was checked."
+  },
+  "artifacts": {
+    "canonical_pkg": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\canon\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "exists": true,
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "sha256_16": "c1d9a22a29b881b2",
+      "stat_size": 2784952320,
+      "elf_magic": false,
+      "elf_machine": null,
+      "signature_counts": {
+        "ps4-openh264-software-decode": 0,
+        "CWelsDecoder": 0,
+        "WelsRequestMem": 0,
+        "WelsDecodeMbCavlcBSlice": 0,
+        "OpenH264 decode hook: decoder produced only": 0,
+        "ps4-ffmpeg-software-decode": 0,
+        "avcodec_open2": 0,
+        "avcodec_send_packet": 0,
+        "OpenH264 v2.6.0 software decode hook": 0,
+        "DG_VIDEO_ENABLE_OPENH264=OFF": 0,
+        "FFmpeg software decode hook compiled in": 0,
+        "ps4-decode-hook-unresolved": 0,
+        "prepared_movies_manifest.json": 0,
+        "a670e088": 0
+      },
+      "openh264_on_only_present": false,
+      "ffmpeg_on_only_present": false,
+      "software_decoder_compiled": null
+    },
+    "canonical_elf": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\canon\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "sha256_16": "a1b86d9f9535428e",
+      "stat_size": 8561560,
+      "elf_magic": true,
+      "elf_machine": 62,
+      "signature_counts": {
+        "ps4-openh264-software-decode": 0,
+        "CWelsDecoder": 0,
+        "WelsRequestMem": 0,
+        "WelsDecodeMbCavlcBSlice": 0,
+        "OpenH264 decode hook: decoder produced only": 0,
+        "ps4-ffmpeg-software-decode": 0,
+        "avcodec_open2": 0,
+        "avcodec_send_packet": 0,
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+        "FFmpeg software decode hook compiled in": 1,
+        "ps4-decode-hook-unresolved": 1,
+        "prepared_movies_manifest.json": 6,
+        "a670e088": 0
+      },
+      "openh264_on_only_present": false,
+      "ffmpeg_on_only_present": false,
+      "software_decoder_compiled": null
+    },
+    "canonical_eboot": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\eboot.bin",
+      "exists": true,
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "sha256_16": "38ff5b9ef7352b13",
+      "stat_size": 6904240,
+      "elf_magic": false,
+      "elf_machine": null,
+      "signature_counts": {
+        "ps4-openh264-software-decode": 0,
+        "CWelsDecoder": 0,
+        "WelsRequestMem": 0,
+        "WelsDecodeMbCavlcBSlice": 0,
+        "OpenH264 decode hook: decoder produced only": 0,
+        "ps4-ffmpeg-software-decode": 0,
+        "avcodec_open2": 0,
+        "avcodec_send_packet": 0,
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+        "FFmpeg software decode hook compiled in": 1,
+        "ps4-decode-hook-unresolved": 1,
+        "prepared_movies_manifest.json": 6,
+        "a670e088": 0
+      },
+      "openh264_on_only_present": false,
+      "ffmpeg_on_only_present": false,
+      "software_decoder_compiled": null
+    },
+    "cand961_pkg": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "exists": false,
+      "stat_error": "FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\\\dgps4-a4\\\\work\\\\p93_a4\\\\cand961\\\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'"
+    },
+    "cand961_elf": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 9092056,
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "sha256_16": "881542f990d92e11",
+      "stat_size": 9092056,
+      "elf_magic": true,
+      "elf_machine": 62,
+      "signature_counts": {
+        "ps4-openh264-software-decode": 1,
+        "CWelsDecoder": 45,
+        "WelsRequestMem": 5,
+        "WelsDecodeMbCavlcBSlice": 2,
+        "OpenH264 decode hook: decoder produced only": 1,
+        "ps4-ffmpeg-software-decode": 0,
+        "avcodec_open2": 0,
+        "avcodec_send_packet": 0,
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+        "FFmpeg software decode hook compiled in": 1,
+        "ps4-decode-hook-unresolved": 1,
+        "prepared_movies_manifest.json": 6,
+        "a670e088": 0
+      },
+      "openh264_on_only_present": true,
+      "ffmpeg_on_only_present": false,
+      "software_decoder_compiled": "openh264"
+    },
+    "cand961_eboot": {
+      "path": "C:\\dgps4-a4\\work\\p93_a4\\cand961_extract\\uroot\\eboot.bin",
+      "exists": true,
+      "bytes": 7382464,
+      "sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd",
+      "sha256_16": "18424a6ae4c02387",
+      "stat_size": 7382464,
+      "elf_magic": false,
+      "elf_machine": null,
+      "signature_counts": {
+        "ps4-openh264-software-decode": 1,
+        "CWelsDecoder": 13,
+        "WelsRequestMem": 4,
+        "WelsDecodeMbCavlcBSlice": 1,
+        "OpenH264 decode hook: decoder produced only": 1,
+        "ps4-ffmpeg-software-decode": 0,
+        "avcodec_open2": 0,
+        "avcodec_send_packet": 0,
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+        "FFmpeg software decode hook compiled in": 1,
+        "ps4-decode-hook-unresolved": 1,
+        "prepared_movies_manifest.json": 6,
+        "a670e088": 0
+      },
+      "openh264_on_only_present": true,
+      "ffmpeg_on_only_present": false,
+      "software_decoder_compiled": "openh264"
+    }
+  },
+  "generated_utc": "2027-01-01T03:15:31Z"
+}
