@@ -1,0 +1,40 @@
+M1_inf_37=2147483647
+M1_inf_0=2147483647
+M1_inf_neg5=2147483647
+M1_nan_37=37
+M1_neginf_37=37
+M1_negzero_37=0
+M1_rule_null_37=37
+M1_diff0x101_37=55
+M1_diff0x201_37=55
+M1_diff0x100_37=37
+M1_diff0x1ff_37=37
+M4_calc_0x101_xp30=1
+M4_calc_0x100_xp30=2
+M4_calc_0x201_xp33=2
+M4_calc_0x1ff_xp30=2
+M4_cum_0x101_second=33_n=20
+M4_cum_0x100_second=30_n=20
+M4_preview_posinf_lvl_maxlvl_eff_coin_alc=20,20,2147483647,50,34
+M4_preview_0x101_lvl_alc_hand=1,20,2
+M4_get_difficulty_saved0x101=1
+M2_cached_base=15
+M2_cached_progress=22
+M2_cached_progress_neg=0
+M2_cached_cap=12
+M2_cached_cap_neg=0
+M2_cached_progress_cap=12
+M2_cached_overflow=2147483647
+M2_cached_intmaxcap=2147483647
+M2_apply_flag0_f1ec0: flag=1 f1ec=0 f1e8=23 alc=20 lp=2 maxlp=2 trick=1 hand=4 events=[["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,23]]]
+M2_apply_flag1_f1ec0_same: flag=1 f1e8=23 events=[]
+M2_apply_flag0_f1ec1_unchanged: flag=1 f1e8=7 events=[["one_shot_flag_broadcast",true]]
+M2_apply_flag0_f1ec1_changed: flag=1 alc=20 events=[["one_shot_flag_broadcast",true]]
+M2_apply_synthetic_caps: alc=99 trick=5 hand=0 lp=5 maxlp=5 soulcap=3 soulvar=3
+M2_apply_negative_fields: alc=0 trick=0 hand=0 lp=-1 maxlp=-1 soulcap=-4 soulvar=-5
+M3_xp50_flag0_f1ec0: total=50 level=2 lp=0 maxlp=0 alc=16 f1e8=16 eff=50 leveled=1 events=[["effective_xp_changed",50],["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,16]],["level_changed",[1,2]]]
+M3_xp150_flag0_f1ec0: total=150 level=5 lp=1 maxlp=1 alc=19 events=[["effective_xp_changed",150],["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,19]],["lp_changed",[0,1]],["level_changed",[1,5]]]
+M3_early_amount0_run8: run=0 flag=1 events=[["one_shot_flag_broadcast",true]]
+M3_posinf_hard: total=47 eff=2147483647 level=20 events=[["effective_xp_changed",2147483647],["one_shot_flag_broadcast",true],["lp_changed",[0,3]],["level_changed",[1,20]]]
+M3_difficulty_0x101_xp30: total=30 level=1 events=[["effective_xp_changed",30],["one_shot_flag_broadcast",true]]
+M3_xp50_flag1_f1ec0_base5: f1e8=21 events=[["effective_xp_changed",50],["cached_alcohol_changed",[0,21]],["level_changed",[1,2]]]

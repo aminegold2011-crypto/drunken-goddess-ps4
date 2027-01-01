@@ -1,0 +1,1425 @@
+{
+ "schema": "dgps4.fix03.agent27.independent_disasm_audit.v1",
+ "exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000"
+ },
+ "capstone": "5.0.7",
+ "summary": {
+  "checks": 195,
+  "passed": 195,
+  "failed": 0
+ },
+ "semantics": {
+  "M1_effective_total_xp_0x144e07f00": {
+   "multiplier_source": "Hard(lowbyte(difficulty)==1) && rule ? float32[rule+0x40+0x44] : float32[default_mods+0x44]=1.0f",
+   "multiplier_predicate": "if !(mult >= 0.0f) mult = 1.0f  (comiss/jae keeps +inf and -0.0; replaces NaN, negatives, -inf)",
+   "total_clamp": "int32 total_xp at +0x250; if negative -> 0",
+   "product": "double(max(0,total)) * double((float)mult)",
+   "rounding": "roundpd floor -> minsd(., 2147483647.0) [NaN -> INT_MAX] -> maxsd(., 0.0) -> cvttsd2si",
+   "result": "NaN product (e.g. 0 * +inf) => INT_MAX; +inf product => INT_MAX"
+  },
+  "M2_apply_level_row_0x144e05e50": {
+   "steps": [
+    "new_alc = max(0, min(rule? int32[rule+0xf8]: INT_MAX, int32[row+0x10]))",
+    "if state+0x23c != new_alc: state+0x23c = new_alc; if byte[state+0x41a]==0: byte[state+0x41a]=1; broadcast delegate +0xb0 payload byte 1",
+    "if byte[state+0x1ec]==0: new = CalcCachedAlcohol(state, rule); old = int32[state+0x1e8]; if old != new: int32[state+0x1e8]=new; broadcast delegate +0xa0 payload {old,new} (2x int32)",
+    "int32[state+0x248]=int32[row+0x1c]; int32[state+0x244]=int32[row+0x1c]; int32[state+0x278]=max(0,min(5,int32[row+0x14]))",
+    "if byte[state+0x41a]==0: byte[state+0x41a]=1; broadcast delegate +0xb0 payload byte 1",
+    "int32[state+0x234]=max(0,int32[row+0x18]); int32[state+0x264]=int32[row+0x20]; int32[state+0x268]=int32[row+0x24]"
+   ],
+   "broadcasts": "exactly 4 possible call sites: +0xb0 (alc change), +0xa0 (cache change), +0xb0 (after trick store); no alcohol_max_changed event"
+  },
+  "M2_calc_cached_alcohol_0x144e07e80": {
+   "formula": "s64 = int64[state+0x240] + int64[state+0x23c]; progress=0x144e0b870(state) -> if nonnull s64 += int64[progress+0x2b0] + int64[progress+0x248]; cap = rule? int32[rule+0xf8] : INT_MAX; if cap<0 cap=0; return int32(max(0, min(s64, cap)))"
+  },
+  "M3_add_battle_xp_0x144e05570": {
+   "signature": "void AddBattleXP(State* this /*rcx*/, TArray<int32>* sret /*rdx*/, int32 amount /*r8d*/); no difficulty argument",
+   "early": "old_run = int32[state+0x258]; int32[state+0x258]=0; amount<0 -> 0; if amount<=0 || [state+0x2d8]==0: if old_run!=0 && byte[state+0x41a]==0 {+0x41a=1; broadcast +0xb0 byte 1}; return empty TArray",
+   "main": "sum64=s64(s32[state+0x250])+s64(amount); total = sum64 < INT_MAX ? low32(sum64) : INT_MAX; store +0x250; eff=GetEffectiveTotalXP_thunk(state); broadcast +0x158 int32 eff; diff=GetDifficulty(state) (byte al); new=CalcLevelForXP(state, eff, diff)",
+   "levelup": "if new > old_level: old_row=GetLevelRow(old); old_level saved; state+0x24c=new; new_row=GetLevelRow(new); if new_row: old_lp=+0x244, old_max_lp=+0x248; ApplyLevelRow(new_row) [emits +0xb0/+0xa0 here]; lp=max(0,min(new_max_lp, old_lp+max(0,new_max_lp-old_max_lp))); store +0x244; if lp!=old_lp broadcast +0xc0 {old_lp,lp}; if old_row MakeLevelUpParamDiff; broadcast +0x148 {old_level,new_level}",
+   "tail": "if byte[state+0x41a]==0: +0x41a=1; broadcast +0xb0 byte 1 (fires for no-level-up path, or if ApplyLevelRow did not already set the flag)",
+   "order": "+0x158 -> [+0xb0 / +0xa0 from ApplyLevelRow] -> +0xc0 -> +0x148 -> trailing +0xb0 (only if flag still 0)"
+  },
+  "M4_difficulty_uint8": {
+   "functions_using_low_byte": [
+    "GetEffectiveTotalXP_impl 0x144e07f00: movzx ebx,dl; cmp dl,1",
+    "CalcLevelForXP 0x144e07fb0: movzx ebx,r8b; cmp r12b,1",
+    "GetCumulativeXPTable 0x144e0a7b0: movzx esi,r8b; cmp r15b,1",
+    "GetDifficultyPreview 0x144e0abb0: movzx esi,r8b; movzx edx,sil / movzx r8d,sil",
+    "GetDifficulty 0x144e0aad0: movzx eax, byte[state+0x254]",
+    "GetEffectiveTotalXP thunk 0x144e0ad70: mov dl,1 or movzx edx,byte[state+0x254]; jmp impl"
+   ],
+   "rule": "hard iff (difficulty & 0xff) == 1 (AddBattleXP passes GetDifficulty's byte al via movzx r8d,al)"
+  }
+ },
+ "checks": [
+  {
+   "id": "identity.sha256",
+   "ok": true,
+   "why": "original shipping exe sha256",
+   "expect": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "id": "identity.size",
+   "ok": true,
+   "why": "original shipping exe size",
+   "expect": "151393064",
+   "actual": "151393064"
+  },
+  {
+   "id": "identity.image_base",
+   "ok": true,
+   "why": "PE image base",
+   "expect": "0x140000000",
+   "actual": "0x140000000"
+  },
+  {
+   "id": "demo_flag.bytes",
+   "ok": true,
+   "why": "ShippingDemoFlag 0x144480680 is a constant `xor al,al; ret` (always 0)",
+   "expect": "32c0c3",
+   "actual": "32c0c3"
+  },
+  {
+   "id": "rodata.multiplier_fallback_1.0f",
+   "ok": true,
+   "why": "fallback multiplier constant pointed to by 0x144e07f69 is 1.0f",
+   "expect": "0x3f800000",
+   "actual": "0x3f800000"
+  },
+  {
+   "id": "rodata.int_max_double",
+   "ok": true,
+   "why": "minsd constant pointed to by 0x144e07f97 is 2147483647.0",
+   "expect": "2147483647.0",
+   "actual": "2147483647.0"
+  },
+  {
+   "id": "rodata.default_modifiers",
+   "ok": true,
+   "why": "GetDefaultDifficultyModifiers rodata 0x14874f600: 3 zero TArrays then 7x1.0f; XPMultiplier at +0x44 == 1.0f",
+   "expect": "head_zero=True floats=[1.0]*7",
+   "actual": "head_zero=True floats=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"
+  },
+  {
+   "id": "rodata.xp_multiplier_offset_0x44",
+   "ok": true,
+   "why": "XPMultiplier is modifier+0x44 (6th of the 7 floats at +0x30..+0x48), read as [rax+0x44]",
+   "expect": "modifier+0x44=1.0f",
+   "actual": "modifier+0x44=1.0f"
+  },
+  {
+   "id": "M1.eff.movzx_dl",
+   "ok": true,
+   "why": "difficulty argument read as uint8 (dl)",
+   "expect": "movzx ebx, dl @ 0x144e07f17",
+   "actual": "movzx ebx, dl"
+  },
+  {
+   "id": "M1.eff.cmp_dl_1",
+   "ok": true,
+   "why": "Hard test compares only low byte dl against 1",
+   "expect": "cmp dl, 1 @ 0x144e07f28",
+   "actual": "cmp dl, 1"
+  },
+  {
+   "id": "M1.eff.jne_default",
+   "ok": true,
+   "why": "non-Hard goes to GetDefaultDifficultyModifiers",
+   "expect": "jne 0x144e07f3f @ 0x144e07f2b",
+   "actual": "jne 0x144e07f3f"
+  },
+  {
+   "id": "M1.eff.rule_ptr",
+   "ok": true,
+   "why": "rule pointer at state+0x2d0",
+   "expect": "mov rax, qword ptr \\[rdi \\+ 0x2d0\\] @ 0x144e07f2d",
+   "actual": "mov rax, qword ptr [rdi + 0x2d0]"
+  },
+  {
+   "id": "M1.eff.rule_mods_add_0x40",
+   "ok": true,
+   "why": "rule->HardModifiers at rule+0x40 (XPMultiplier = rule+0x84)",
+   "expect": "add rax, 0x40 @ 0x144e07f39",
+   "actual": "add rax, 0x40"
+  },
+  {
+   "id": "M1.eff.call_default_mods",
+   "ok": true,
+   "why": "default modifiers helper 0x144de61c0 when not Hard or rule null",
+   "expect": "call 0x144de61c0 @ 0x144e07f3f",
+   "actual": "call 0x144de61c0"
+  },
+  {
+   "id": "M1.eff.load_xp_multiplier",
+   "ok": true,
+   "why": "loads float32 XPMultiplier from modifiers+0x44",
+   "expect": "movss xmm6, dword ptr \\[rax \\+ 0x44\\] @ 0x144e07f4c",
+   "actual": "movss xmm6, dword ptr [rax + 0x44]"
+  },
+  {
+   "id": "M1.eff.clamp_total_nonneg",
+   "ok": true,
+   "why": "negative total_xp replaced by 0",
+   "expect": "cmovs ebx, esi @ 0x144e07f54",
+   "actual": "cmovs ebx, esi"
+  },
+  {
+   "id": "M1.eff.comiss_mult_zero",
+   "ok": true,
+   "why": "comiss mult, 0.0 (xmm0 zeroed at 0x144e07f61)",
+   "expect": "comiss xmm6, xmm0 @ 0x144e07f64",
+   "actual": "comiss xmm6, xmm0"
+  },
+  {
+   "id": "M1.eff.jae_keep",
+   "ok": true,
+   "why": "jae (CF=0) keeps mult: true for +inf and -0.0; false for NaN and negatives",
+   "expect": "jae 0x144e07f71 @ 0x144e07f67",
+   "actual": "jae 0x144e07f71"
+  },
+  {
+   "id": "M1.eff.replace_only_nan_neg",
+   "ok": true,
+   "why": "only NaN/negative fall through to movss 1.0f",
+   "expect": "movss xmm6, dword ptr \\[rip \\+ 0x1b1e3c7\\] @ 0x144e07f69",
+   "actual": "movss xmm6, dword ptr [rip + 0x1b1e3c7]"
+  },
+  {
+   "id": "M1.eff.fallback_target_is_1.0f",
+   "ok": true,
+   "why": "rip-relative fallback load resolves to 0x146926338 = 1.0f",
+   "expect": "0x146926338",
+   "actual": "0x146926338"
+  },
+  {
+   "id": "M1.eff.mulsd_double",
+   "ok": true,
+   "why": "double(total_clamped) * double(extended float mult)",
+   "expect": "mulsd xmm2, xmm0 @ 0x144e07f8a",
+   "actual": "mulsd xmm2, xmm0"
+  },
+  {
+   "id": "M1.eff.roundpd_floor",
+   "ok": true,
+   "why": "roundpd imm=1 = floor toward -inf",
+   "expect": "roundpd xmm3, xmm2, 1 @ 0x144e07f91",
+   "actual": "roundpd xmm3, xmm2, 1"
+  },
+  {
+   "id": "M1.eff.minsd_intmax",
+   "ok": true,
+   "why": "minsd dst,INT_MAX: NaN in dst yields src=INT_MAX (x86 MIN(S,D) NaN rule)",
+   "expect": "minsd xmm3, qword ptr \\[rip \\+ 0x1b521f1\\] @ 0x144e07f97",
+   "actual": "minsd xmm3, qword ptr [rip + 0x1b521f1]"
+  },
+  {
+   "id": "M1.eff.minsd_target_is_intmax",
+   "ok": true,
+   "why": "minsd constant resolves to 0x14695a190 = 2147483647.0",
+   "expect": "0x14695a190",
+   "actual": "0x14695a190"
+  },
+  {
+   "id": "M1.eff.maxsd_zero",
+   "ok": true,
+   "why": "clamp lower bound to 0.0 (xmm0 is zero)",
+   "expect": "maxsd xmm3, xmm0 @ 0x144e07f9f",
+   "actual": "maxsd xmm3, xmm0"
+  },
+  {
+   "id": "M1.eff.cvttsd2si",
+   "ok": true,
+   "why": "truncate double -> int32",
+   "expect": "cvttsd2si eax, xmm3 @ 0x144e07fa3",
+   "actual": "cvttsd2si eax, xmm3"
+  },
+  {
+   "id": "M1.eff.no_isfinite_branch",
+   "ok": true,
+   "why": "no explicit +inf/-inf equality check: only ordered compare against 0.0 exists",
+   "expect": "no +inf special case",
+   "actual": "comiss xmm6,xmm0 at 0x144e07f64 is the sole float predicate"
+  },
+  {
+   "id": "M1.thunk.demo",
+   "ok": true,
+   "why": "thunk checks ShippingDemoFlag first",
+   "expect": "call 0x144480680 @ 0x144e0ad79",
+   "actual": "call 0x144480680"
+  },
+  {
+   "id": "M1.thunk.rule_count",
+   "ok": true,
+   "why": "rule->GameLevelDatas.Num() at rule+0x120",
+   "expect": "mov ecx, dword ptr \\[rax \\+ 0x120\\] @ 0x144e0ada6",
+   "actual": "mov ecx, dword ptr [rax + 0x120]"
+  },
+  {
+   "id": "M1.thunk.diff_force_hard",
+   "ok": true,
+   "why": "final game level forces diff=1",
+   "expect": "mov dl, 1 @ 0x144e0adb1",
+   "actual": "mov dl, 1"
+  },
+  {
+   "id": "M1.thunk.saved_diff_byte",
+   "ok": true,
+   "why": "otherwise difficulty = zero-extended byte[state+0x254]",
+   "expect": "movzx edx, byte ptr \\[rbx \\+ 0x254\\] @ 0x144e0adbb",
+   "actual": "movzx edx, byte ptr [rbx + 0x254]"
+  },
+  {
+   "id": "M1.thunk.tail_jmp_impl",
+   "ok": true,
+   "why": "tail-jumps to 0x144e07f00 with rcx=state, dl=difficulty",
+   "expect": "jmp 0x144e07f00 @ 0x144e0adca",
+   "actual": "jmp 0x144e07f00"
+  },
+  {
+   "id": "M1.thunk.ignores_incoming_rdx",
+   "ok": true,
+   "why": "no instruction reads incoming rdx before 0x144e0ad82 overwrites dl path; thunk computes difficulty itself",
+   "expect": "incoming rdx unused",
+   "actual": "first edx write at xor dl,dl 0x144e0ad82 / mov dl,1 0x144e0adb1 / movzx edx,byte 0x144e0adbb"
+  },
+  {
+   "id": "M1.thunk.store_saved_diff_rule_count",
+   "ok": true,
+   "why": "final-level condition compares state+0x19c (current_game_level) with rule+0x120",
+   "expect": "cmp dword ptr \\[rbx \\+ 0x19c\\], ecx @ 0x144e0adb3",
+   "actual": "cmp dword ptr [rbx + 0x19c], ecx"
+  },
+  {
+   "id": "M4.calc.movzx_r8b",
+   "ok": true,
+   "why": "difficulty argument read as uint8 (r8b)",
+   "expect": "movzx ebx, r8b @ 0x144e07fc8",
+   "actual": "movzx ebx, r8b"
+  },
+  {
+   "id": "M4.calc.null_table_ret1",
+   "ok": true,
+   "why": "null DataTable returns 1",
+   "expect": "mov eax, 1 @ 0x144e07fce",
+   "actual": "mov eax, 1"
+  },
+  {
+   "id": "M4.calc.max_level_call",
+   "ok": true,
+   "why": "GetMaxPlayerLevel 0x144e0b670",
+   "expect": "call 0x144e0b670 @ 0x144e07ff9",
+   "actual": "call 0x144e0b670"
+  },
+  {
+   "id": "M4.calc.demo",
+   "ok": true,
+   "why": "ShippingDemoFlag",
+   "expect": "call 0x144480680 @ 0x144e08001",
+   "actual": "call 0x144480680"
+  },
+  {
+   "id": "M4.calc.demo_forces_normal",
+   "ok": true,
+   "why": "demo flag nonzero forces difficulty 0",
+   "expect": "cmovne r12d, ecx @ 0x144e08018",
+   "actual": "cmovne r12d, ecx"
+  },
+  {
+   "id": "M4.calc.lowbyte_hard_test",
+   "ok": true,
+   "why": "Hard test compares low byte (r13b=1)",
+   "expect": "cmp r12b, r13b @ 0x144e080b4",
+   "actual": "cmp r12b, r13b"
+  },
+  {
+   "id": "M4.calc.hard_column",
+   "ok": true,
+   "why": "XPToThisLevelHard at row+0xc",
+   "expect": "mov eax, dword ptr \\[rbx \\+ 0xc\\] @ 0x144e080b9",
+   "actual": "mov eax, dword ptr [rbx + 0xc]"
+  },
+  {
+   "id": "M4.calc.hard_negative_fallback",
+   "ok": true,
+   "why": "Hard value used only when >= 0, else falls through to +8",
+   "expect": "jns 0x144e080c3 @ 0x144e080be",
+   "actual": "jns 0x144e080c3"
+  },
+  {
+   "id": "M4.calc.normal_column",
+   "ok": true,
+   "why": "XPToThisLevel at row+8",
+   "expect": "mov eax, dword ptr \\[rbx \\+ 8\\] @ 0x144e080c0",
+   "actual": "mov eax, dword ptr [rbx + 8]"
+  },
+  {
+   "id": "M4.calc.acc_add",
+   "ok": true,
+   "why": "prefix sum in 32-bit esi",
+   "expect": "add esi, eax @ 0x144e080c3",
+   "actual": "add esi, eax"
+  },
+  {
+   "id": "M4.calc.lt_xp",
+   "ok": true,
+   "why": "xp < acc returns level-1 path",
+   "expect": "jl 0x144e080dc @ 0x144e080cc",
+   "actual": "jl 0x144e080dc"
+  },
+  {
+   "id": "M4.calc.ret_min1",
+   "ok": true,
+   "why": "returns i-1 clamped to >= 1 via cmovl eax,r13d at 0x144e080e2",
+   "expect": "lea eax, \\[rdi - 1\\] @ 0x144e080dc",
+   "actual": "lea eax, [rdi - 1]"
+  },
+  {
+   "id": "M4.calc.missing_row_returns_max",
+   "ok": true,
+   "why": "null row exits to 0x144e080e8 (eax=r14d max_level)",
+   "expect": "je 0x144e080e8 @ 0x144e080b2",
+   "actual": "je 0x144e080e8"
+  },
+  {
+   "id": "M4.cum.movzx_r8b",
+   "ok": true,
+   "why": "difficulty argument read as uint8 (r8b)",
+   "expect": "movzx esi, r8b @ 0x144e0a7c4",
+   "actual": "movzx esi, r8b"
+  },
+  {
+   "id": "M4.cum.empty_out",
+   "ok": true,
+   "why": "out TArray zeroed (ptr/num) for null table/empty result",
+   "expect": "mov qword ptr \\[rdx\\], rdi @ 0x144e0a7c8",
+   "actual": "mov qword ptr [rdx], rdi"
+  },
+  {
+   "id": "M4.cum.null_table",
+   "ok": true,
+   "why": "DataTable at state+0x2d8",
+   "expect": "cmp qword ptr \\[rcx \\+ 0x2d8\\], rdi @ 0x144e0a7d5",
+   "actual": "cmp qword ptr [rcx + 0x2d8], rdi"
+  },
+  {
+   "id": "M4.cum.demo",
+   "ok": true,
+   "why": "ShippingDemoFlag",
+   "expect": "call 0x144480680 @ 0x144e0a7e7",
+   "actual": "call 0x144480680"
+  },
+  {
+   "id": "M4.cum.demo_force_normal",
+   "ok": true,
+   "why": "demo flag forces difficulty 0",
+   "expect": "cmovne r15d, edi @ 0x144e0a7f9",
+   "actual": "cmovne r15d, edi"
+  },
+  {
+   "id": "M4.cum.max_level_call",
+   "ok": true,
+   "why": "GetMaxPlayerLevel",
+   "expect": "call 0x144e0b670 @ 0x144e0a7fd",
+   "actual": "call 0x144e0b670"
+  },
+  {
+   "id": "M4.cum.lt1_exit",
+   "ok": true,
+   "why": "max_level < 1 returns empty",
+   "expect": "jl 0x144e0a85d @ 0x144e0a804",
+   "actual": "jl 0x144e0a85d"
+  },
+  {
+   "id": "M4.cum.lowbyte_hard_test",
+   "ok": true,
+   "why": "Hard test compares low byte r15b against 1",
+   "expect": "cmp r15b, 1 @ 0x144e0a815",
+   "actual": "cmp r15b, 1"
+  },
+  {
+   "id": "M4.cum.hard_column",
+   "ok": true,
+   "why": "XPToThisLevelHard at row+0xc",
+   "expect": "mov ecx, dword ptr \\[rax \\+ 0xc\\] @ 0x144e0a81b",
+   "actual": "mov ecx, dword ptr [rax + 0xc]"
+  },
+  {
+   "id": "M4.cum.hard_negative_fallback",
+   "ok": true,
+   "why": "Hard used only when >= 0",
+   "expect": "jns 0x144e0a825 @ 0x144e0a820",
+   "actual": "jns 0x144e0a825"
+  },
+  {
+   "id": "M4.cum.normal_column",
+   "ok": true,
+   "why": "XPToThisLevel at row+8",
+   "expect": "mov ecx, dword ptr \\[rax \\+ 8\\] @ 0x144e0a822",
+   "actual": "mov ecx, dword ptr [rax + 8]"
+  },
+  {
+   "id": "M4.cum.acc_add32",
+   "ok": true,
+   "why": "prefix sum in 32-bit edi",
+   "expect": "add edi, ecx @ 0x144e0a828",
+   "actual": "add edi, ecx"
+  },
+  {
+   "id": "M4.cum.append",
+   "ok": true,
+   "why": "appends prefix sum to output TArray",
+   "expect": "mov dword ptr \\[rax \\+ rcx\\*4\\], edi @ 0x144e0a84e",
+   "actual": "mov dword ptr [rax + rcx*4], edi"
+  },
+  {
+   "id": "M4.preview.movzx_r8b",
+   "ok": true,
+   "why": "difficulty argument read as uint8 (r8b)",
+   "expect": "movzx esi, r8b @ 0x144e0abd0",
+   "actual": "movzx esi, r8b"
+  },
+  {
+   "id": "M4.preview.max_level",
+   "ok": true,
+   "why": "GetMaxPlayerLevel",
+   "expect": "call 0x144e0b670 @ 0x144e0abf1",
+   "actual": "call 0x144e0b670"
+  },
+  {
+   "id": "M4.preview.effective_lowbyte_arg",
+   "ok": true,
+   "why": "zero-extended low byte passed to effective_total_xp_impl",
+   "expect": "movzx edx, sil @ 0x144e0abf6",
+   "actual": "movzx edx, sil"
+  },
+  {
+   "id": "M4.preview.call_effective",
+   "ok": true,
+   "why": "GetEffectiveTotalXP_impl",
+   "expect": "call 0x144e07f00 @ 0x144e0ac00",
+   "actual": "call 0x144e07f00"
+  },
+  {
+   "id": "M4.preview.calc_lowbyte_arg",
+   "ok": true,
+   "why": "zero-extended low byte passed to calc_level_for_xp",
+   "expect": "movzx r8d, sil @ 0x144e0ac1a",
+   "actual": "movzx r8d, sil"
+  },
+  {
+   "id": "M4.preview.call_calc",
+   "ok": true,
+   "why": "CalcLevelForXP",
+   "expect": "call 0x144e07fb0 @ 0x144e0ac23",
+   "actual": "call 0x144e07fb0"
+  },
+  {
+   "id": "M4.preview.raw_lp",
+   "ok": true,
+   "why": "LP raw at row+0x1c -> out[5]",
+   "expect": "mov eax, dword ptr \\[rdx \\+ 0x1c\\] @ 0x144e0ac89",
+   "actual": "mov eax, dword ptr [rdx + 0x1c]"
+  },
+  {
+   "id": "M4.preview.raw_trick",
+   "ok": true,
+   "why": "TrickCount raw at row+0x14 -> out[6] (not clamped to 5)",
+   "expect": "mov eax, dword ptr \\[rdx \\+ 0x14\\] @ 0x144e0ac8f",
+   "actual": "mov eax, dword ptr [rdx + 0x14]"
+  },
+  {
+   "id": "M4.preview.hand_clamp",
+   "ok": true,
+   "why": "HandLimit clamped >= 0",
+   "expect": "cmovs eax, ebp @ 0x144e0ac9f",
+   "actual": "cmovs eax, ebp"
+  },
+  {
+   "id": "M4.preview.alc_cap",
+   "ok": true,
+   "why": "AlcoholMax min(cap,row+0x10) then max(0) at 0x144e0ac80",
+   "expect": "cmp dword ptr \\[rax \\+ 0x10\\], esi @ 0x144e0ac73",
+   "actual": "cmp dword ptr [rax + 0x10], esi"
+  },
+  {
+   "id": "diff.demo1",
+   "ok": true,
+   "why": "ShippingDemoFlag call",
+   "expect": "call 0x144480680 @ 0x144e0aad9",
+   "actual": "call 0x144480680"
+  },
+  {
+   "id": "diff.rule_count",
+   "ok": true,
+   "why": "rule+0x120 game-level count",
+   "expect": "mov ecx, dword ptr \\[rax \\+ 0x120\\] @ 0x144e0aaff",
+   "actual": "mov ecx, dword ptr [rax + 0x120]"
+  },
+  {
+   "id": "diff.count_gt1",
+   "ok": true,
+   "why": "force only when count > 1",
+   "expect": "cmp ecx, 1 @ 0x144e0ab05",
+   "actual": "cmp ecx, 1"
+  },
+  {
+   "id": "diff.final_level_eq",
+   "ok": true,
+   "why": "state+0x19c current_game_level == count",
+   "expect": "cmp dword ptr \\[rbx \\+ 0x19c\\], ecx @ 0x144e0ab0c",
+   "actual": "cmp dword ptr [rbx + 0x19c], ecx"
+  },
+  {
+   "id": "diff.force_hard_ret1",
+   "ok": true,
+   "why": "final level returns 1 (Hard)",
+   "expect": "mov al, 1 @ 0x144e0ab0a",
+   "actual": "mov al, 1"
+  },
+  {
+   "id": "diff.saved_byte",
+   "ok": true,
+   "why": "otherwise returns zero-extended byte[state+0x254]",
+   "expect": "movzx eax, byte ptr \\[rbx \\+ 0x254\\] @ 0x144e0ab14",
+   "actual": "movzx eax, byte ptr [rbx + 0x254]"
+  },
+  {
+   "id": "maxlevel.table_ptr",
+   "ok": true,
+   "why": "DataTable at state+0x2d8",
+   "expect": "mov rcx, qword ptr \\[rcx \\+ 0x2d8\\] @ 0x144e0b684",
+   "actual": "mov rcx, qword ptr [rcx + 0x2d8]"
+  },
+  {
+   "id": "maxlevel.null_is_20",
+   "ok": true,
+   "why": "null table -> 20 rows",
+   "expect": "mov ebx, 0x14 @ 0x144e0b6aa",
+   "actual": "mov ebx, 0x14"
+  },
+  {
+   "id": "maxlevel.row_count",
+   "ok": true,
+   "why": "row count = TArray Num at +8",
+   "expect": "mov ebx, dword ptr \\[rax \\+ 8\\] @ 0x144e0b6a3",
+   "actual": "mov ebx, dword ptr [rax + 8]"
+  },
+  {
+   "id": "maxlevel.min1",
+   "ok": true,
+   "why": "count clamped >= 1",
+   "expect": "cmovl ebx, esi @ 0x144e0b6cc",
+   "actual": "cmovl ebx, esi"
+  },
+  {
+   "id": "maxlevel.override",
+   "ok": true,
+   "why": "MaxPlayerLevelOverride at rule+0x180",
+   "expect": "mov eax, dword ptr \\[rax \\+ 0x180\\] @ 0x144e0b6d4",
+   "actual": "mov eax, dword ptr [rax + 0x180]"
+  },
+  {
+   "id": "maxlevel.override_ge1",
+   "ok": true,
+   "why": "override used only when >= 1",
+   "expect": "cmp eax, esi @ 0x144e0b6da",
+   "actual": "cmp eax, esi"
+  },
+  {
+   "id": "maxlevel.min_override",
+   "ok": true,
+   "why": "returns min(override, count)",
+   "expect": "cmovl eax, ebx @ 0x144e0b6e0",
+   "actual": "cmovl eax, ebx"
+  },
+  {
+   "id": "getrow.lookup_helper",
+   "ok": true,
+   "why": "GetLevelRow 0x144e0b130 resolves rows via FindRow 0x1427da5d0 keyed by FName(level)",
+   "expect": "call 0x1427da5d0",
+   "actual": "call 0x1427da5d0 present"
+  },
+  {
+   "id": "M2.apply.rule_ptr",
+   "ok": true,
+   "why": "rule pointer at state+0x2d0",
+   "expect": "mov rcx, qword ptr \\[rcx \\+ 0x2d0\\] @ 0x144e05e65",
+   "actual": "mov rcx, qword ptr [rcx + 0x2d0]"
+  },
+  {
+   "id": "M2.apply.cap_rule_f8",
+   "ok": true,
+   "why": "cap = rule+0xf8 (MaxAlcoholMax)",
+   "expect": "mov ecx, dword ptr \\[rcx \\+ 0xf8\\] @ 0x144e05e71",
+   "actual": "mov ecx, dword ptr [rcx + 0xf8]"
+  },
+  {
+   "id": "M2.apply.cap_intmax",
+   "ok": true,
+   "why": "cap = INT_MAX when rule null",
+   "expect": "mov ecx, 0x7fffffff @ 0x144e05e79",
+   "actual": "mov ecx, 0x7fffffff"
+  },
+  {
+   "id": "M2.apply.row_alc",
+   "ok": true,
+   "why": "row.AlcoholMax at row+0x10",
+   "expect": "cmp dword ptr \\[rdx \\+ 0x10\\], ecx @ 0x144e05e7e",
+   "actual": "cmp dword ptr [rdx + 0x10], ecx"
+  },
+  {
+   "id": "M2.apply.min_cap",
+   "ok": true,
+   "why": "min(cap, row+0x10)",
+   "expect": "cmovl ecx, dword ptr \\[rdx \\+ 0x10\\] @ 0x144e05e81",
+   "actual": "cmovl ecx, dword ptr [rdx + 0x10]"
+  },
+  {
+   "id": "M2.apply.clamp_ge0",
+   "ok": true,
+   "why": "clamp >= 0 (eax defaults esi=0)",
+   "expect": "cmovg eax, ecx @ 0x144e05e8b",
+   "actual": "cmovg eax, ecx"
+  },
+  {
+   "id": "M2.apply.cmp_state_alc",
+   "ok": true,
+   "why": "compare state.alcohol_max (+0x23c)",
+   "expect": "cmp dword ptr \\[rbx \\+ 0x23c\\], eax @ 0x144e05e8e",
+   "actual": "cmp dword ptr [rbx + 0x23c], eax"
+  },
+  {
+   "id": "M2.apply.store_alc",
+   "ok": true,
+   "why": "store new alcohol_max",
+   "expect": "mov dword ptr \\[rbx \\+ 0x23c\\], eax @ 0x144e05e96",
+   "actual": "mov dword ptr [rbx + 0x23c], eax"
+  },
+  {
+   "id": "M2.apply.flag_check_1",
+   "ok": true,
+   "why": "first one-shot flag check (sil=0)",
+   "expect": "cmp byte ptr \\[rbx \\+ 0x41a\\], sil @ 0x144e05e9c",
+   "actual": "cmp byte ptr [rbx + 0x41a], sil"
+  },
+  {
+   "id": "M2.apply.flag_set_1",
+   "ok": true,
+   "why": "sets flag +0x41a = 1",
+   "expect": "mov byte ptr \\[rbx \\+ 0x41a\\], 1 @ 0x144e05eac",
+   "actual": "mov byte ptr [rbx + 0x41a], 1"
+  },
+  {
+   "id": "M2.apply.b0_delegate_1",
+   "ok": true,
+   "why": "delegate +0xb0 address",
+   "expect": "lea rcx, \\[rbx \\+ 0xb0\\] @ 0x144e05ea5",
+   "actual": "lea rcx, [rbx + 0xb0]"
+  },
+  {
+   "id": "M2.apply.b0_payload_byte1",
+   "ok": true,
+   "why": "payload byte 1",
+   "expect": "mov byte ptr \\[rsp \\+ 0x30\\], 1 @ 0x144e05eb8",
+   "actual": "mov byte ptr [rsp + 0x30], 1"
+  },
+  {
+   "id": "M2.apply.b0_broadcast_1",
+   "ok": true,
+   "why": "broadcast call 0x142302eb0 for +0xb0",
+   "expect": "call 0x142302eb0 @ 0x144e05ebd",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M2.apply.flag1ec_check",
+   "ok": true,
+   "why": "second: check byte +0x1ec (cached-alcohol valid flag)",
+   "expect": "cmp byte ptr \\[rbx \\+ 0x1ec\\], sil @ 0x144e05ec2",
+   "actual": "cmp byte ptr [rbx + 0x1ec], sil"
+  },
+  {
+   "id": "M2.apply.call_calc_cached",
+   "ok": true,
+   "why": "calls CalcCachedAlcohol 0x144e07e80 when +0x1ec == 0",
+   "expect": "call 0x144e07e80 @ 0x144e05ece",
+   "actual": "call 0x144e07e80"
+  },
+  {
+   "id": "M2.apply.load_cached_1e8",
+   "ok": true,
+   "why": "old cached value at +0x1e8",
+   "expect": "mov ecx, dword ptr \\[rbx \\+ 0x1e8\\] @ 0x144e05ed3",
+   "actual": "mov ecx, dword ptr [rbx + 0x1e8]"
+  },
+  {
+   "id": "M2.apply.cmp_cached",
+   "ok": true,
+   "why": "compare old cached with calc result",
+   "expect": "cmp ecx, eax @ 0x144e05ed9",
+   "actual": "cmp ecx, eax"
+  },
+  {
+   "id": "M2.apply.a0_old_payload",
+   "ok": true,
+   "why": "payload[0] = old cached",
+   "expect": "mov dword ptr \\[rsp \\+ 0x30\\], ecx @ 0x144e05edd",
+   "actual": "mov dword ptr [rsp + 0x30], ecx"
+  },
+  {
+   "id": "M2.apply.a0_delegate",
+   "ok": true,
+   "why": "delegate +0xa0 address",
+   "expect": "lea rcx, \\[rbx \\+ 0xa0\\] @ 0x144e05ee6",
+   "actual": "lea rcx, [rbx + 0xa0]"
+  },
+  {
+   "id": "M2.apply.store_cached_1e8",
+   "ok": true,
+   "why": "store new cached at +0x1e8",
+   "expect": "mov dword ptr \\[rbx \\+ 0x1e8\\], eax @ 0x144e05eed",
+   "actual": "mov dword ptr [rbx + 0x1e8], eax"
+  },
+  {
+   "id": "M2.apply.a0_new_payload",
+   "ok": true,
+   "why": "payload[1] = new cached",
+   "expect": "mov dword ptr \\[rsp \\+ 0x34\\], eax @ 0x144e05ef3",
+   "actual": "mov dword ptr [rsp + 0x34], eax"
+  },
+  {
+   "id": "M2.apply.a0_broadcast",
+   "ok": true,
+   "why": "broadcast +0xa0 pair {old,new}",
+   "expect": "call 0x142302eb0 @ 0x144e05ef7",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M2.apply.store_max_lp",
+   "ok": true,
+   "why": "max_lp (+0x248) = row+0x1c",
+   "expect": "mov dword ptr \\[rbx \\+ 0x248\\], eax @ 0x144e05f04",
+   "actual": "mov dword ptr [rbx + 0x248], eax"
+  },
+  {
+   "id": "M2.apply.store_lp",
+   "ok": true,
+   "why": "lp (+0x244) = row+0x1c",
+   "expect": "mov dword ptr \\[rbx \\+ 0x244\\], eax @ 0x144e05f0d",
+   "actual": "mov dword ptr [rbx + 0x244], eax"
+  },
+  {
+   "id": "M2.apply.trick_cap5",
+   "ok": true,
+   "why": "TrickCount at row+0x14, ecx=5 cap at 0x144e05eff",
+   "expect": "cmp dword ptr \\[rdi \\+ 0x14\\], ecx @ 0x144e05f15",
+   "actual": "cmp dword ptr [rdi + 0x14], ecx"
+  },
+  {
+   "id": "M2.apply.trick_clamp_hi",
+   "ok": true,
+   "why": "min(5, trick_count)",
+   "expect": "cmovl ecx, dword ptr \\[rdi \\+ 0x14\\] @ 0x144e05f18",
+   "actual": "cmovl ecx, dword ptr [rdi + 0x14]"
+  },
+  {
+   "id": "M2.apply.trick_clamp_lo",
+   "ok": true,
+   "why": "clamp >= 0",
+   "expect": "cmovg eax, ecx @ 0x144e05f1e",
+   "actual": "cmovg eax, ecx"
+  },
+  {
+   "id": "M2.apply.store_trick",
+   "ok": true,
+   "why": "store trick_count (+0x278)",
+   "expect": "mov dword ptr \\[rbx \\+ 0x278\\], eax @ 0x144e05f21",
+   "actual": "mov dword ptr [rbx + 0x278], eax"
+  },
+  {
+   "id": "M2.apply.flag_check_2",
+   "ok": true,
+   "why": "second +0x41a check after LP/trick stores",
+   "expect": "cmp byte ptr \\[rbx \\+ 0x41a\\], sil @ 0x144e05f27",
+   "actual": "cmp byte ptr [rbx + 0x41a], sil"
+  },
+  {
+   "id": "M2.apply.b0_delegate_2",
+   "ok": true,
+   "why": "delegate +0xb0 again",
+   "expect": "lea rcx, \\[rbx \\+ 0xb0\\] @ 0x144e05f30",
+   "actual": "lea rcx, [rbx + 0xb0]"
+  },
+  {
+   "id": "M2.apply.flag_set_2",
+   "ok": true,
+   "why": "sets flag +0x41a = 1",
+   "expect": "mov byte ptr \\[rbx \\+ 0x41a\\], 1 @ 0x144e05f37",
+   "actual": "mov byte ptr [rbx + 0x41a], 1"
+  },
+  {
+   "id": "M2.apply.b0_payload_byte1_2",
+   "ok": true,
+   "why": "payload byte 1",
+   "expect": "mov byte ptr \\[rsp \\+ 0x30\\], 1 @ 0x144e05f43",
+   "actual": "mov byte ptr [rsp + 0x30], 1"
+  },
+  {
+   "id": "M2.apply.b0_broadcast_2",
+   "ok": true,
+   "why": "second broadcast call +0xb0",
+   "expect": "call 0x142302eb0 @ 0x144e05f48",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M2.apply.hand_row_0x18",
+   "ok": true,
+   "why": "HandLimit at row+0x18",
+   "expect": "mov eax, dword ptr \\[rdi \\+ 0x18\\] @ 0x144e05f4d",
+   "actual": "mov eax, dword ptr [rdi + 0x18]"
+  },
+  {
+   "id": "M2.apply.hand_clamp_ge0",
+   "ok": true,
+   "why": "HandLimit clamped >= 0 (esi=0)",
+   "expect": "cmovs eax, esi @ 0x144e05f52",
+   "actual": "cmovs eax, esi"
+  },
+  {
+   "id": "M2.apply.store_hand",
+   "ok": true,
+   "why": "store hand_limit (+0x234)",
+   "expect": "mov dword ptr \\[rbx \\+ 0x234\\], eax @ 0x144e05f5a",
+   "actual": "mov dword ptr [rbx + 0x234], eax"
+  },
+  {
+   "id": "M2.apply.store_soul_cap",
+   "ok": true,
+   "why": "soul_capacity (+0x264) = row+0x20 (loaded at 0x144e05f60)",
+   "expect": "mov dword ptr \\[rbx \\+ 0x264\\], eax @ 0x144e05f63",
+   "actual": "mov dword ptr [rbx + 0x264], eax"
+  },
+  {
+   "id": "M2.apply.store_soul_var",
+   "ok": true,
+   "why": "soul_variety (+0x268) = row+0x24 (loaded at 0x144e05f69)",
+   "expect": "mov dword ptr \\[rbx \\+ 0x268\\], eax @ 0x144e05f6c",
+   "actual": "mov dword ptr [rbx + 0x268], eax"
+  },
+  {
+   "id": "M2.apply.exact_call_sites",
+   "ok": true,
+   "why": "ApplyLevelRow has exactly 4 calls: +0xb0, CalcCachedAlcohol, +0xa0, +0xb0",
+   "expect": "[(0x144e05ebd,0x142302eb0),(0x144e05ece,0x144e07e80),(0x144e05ef7,0x142302eb0),(0x144e05f48,0x142302eb0)]",
+   "actual": "[('0x144e05ebd', '0x142302eb0'), ('0x144e05ece', '0x144e07e80'), ('0x144e05ef7', '0x142302eb0'), ('0x144e05f48', '0x142302eb0')]"
+  },
+  {
+   "id": "M2.apply.no_alcohol_max_changed_event",
+   "ok": true,
+   "why": "no delegate address is formed from state+0x23c or any other synthetic alcohol_max event: only +0xb0/+0xa0 delegates exist",
+   "expect": "only [rbx + 0xb0] and [rbx + 0xa0]",
+   "actual": "delegate lea targets: ['rcx, [rbx + 0xa0]', 'rcx, [rbx + 0xb0]']"
+  },
+  {
+   "id": "M2.cache.sum_240",
+   "ok": true,
+   "why": "base sum starts with sign-extended int32 state+0x240",
+   "expect": "movsxd rbx, dword ptr \\[rcx \\+ 0x240\\] @ 0x144e07e8a",
+   "actual": "movsxd rbx, dword ptr [rcx + 0x240]"
+  },
+  {
+   "id": "M2.cache.sum_23c",
+   "ok": true,
+   "why": "adds sign-extended alcohol_max state+0x23c",
+   "expect": "movsxd rax, dword ptr \\[rcx \\+ 0x23c\\] @ 0x144e07e94",
+   "actual": "movsxd rax, dword ptr [rcx + 0x23c]"
+  },
+  {
+   "id": "M2.cache.add_23c",
+   "ok": true,
+   "why": "64-bit sum",
+   "expect": "add rbx, rax @ 0x144e07e9b",
+   "actual": "add rbx, rax"
+  },
+  {
+   "id": "M2.cache.call_progress",
+   "ok": true,
+   "why": "optional player-progress term via 0x144e0b870",
+   "expect": "call 0x144e0b870 @ 0x144e07e9e",
+   "actual": "call 0x144e0b870"
+  },
+  {
+   "id": "M2.cache.progress_2b0",
+   "ok": true,
+   "why": "progress+0x2b0",
+   "expect": "movsxd rdx, dword ptr \\[rax \\+ 0x2b0\\] @ 0x144e07ea8",
+   "actual": "movsxd rdx, dword ptr [rax + 0x2b0]"
+  },
+  {
+   "id": "M2.cache.progress_248",
+   "ok": true,
+   "why": "progress+0x248",
+   "expect": "movsxd rax, dword ptr \\[rax \\+ 0x248\\] @ 0x144e07eaf",
+   "actual": "movsxd rax, dword ptr [rax + 0x248]"
+  },
+  {
+   "id": "M2.cache.cap_f8",
+   "ok": true,
+   "why": "cap = rule+0xf8 when rule nonnull",
+   "expect": "mov edx, dword ptr \\[rax \\+ 0xf8\\] @ 0x144e07ec8",
+   "actual": "mov edx, dword ptr [rax + 0xf8]"
+  },
+  {
+   "id": "M2.cache.cap_intmax",
+   "ok": true,
+   "why": "cap = INT_MAX when rule null",
+   "expect": "mov edx, 0x7fffffff @ 0x144e07ed0",
+   "actual": "mov edx, 0x7fffffff"
+  },
+  {
+   "id": "M2.cache.neg_cap_0",
+   "ok": true,
+   "why": "negative cap becomes 0 (rax=0)",
+   "expect": "cmovs rcx, rax @ 0x144e07edc",
+   "actual": "cmovs rcx, rax"
+  },
+  {
+   "id": "M2.cache.min_with_cap",
+   "ok": true,
+   "why": "min(sum, cap)",
+   "expect": "cmovl rcx, rbx @ 0x144e07ee3",
+   "actual": "cmovl rcx, rbx"
+  },
+  {
+   "id": "M2.cache.clamp_ge0",
+   "ok": true,
+   "why": "result = max(0, ...) in eax (low 32 bits)",
+   "expect": "cmovg eax, ecx @ 0x144e07eef",
+   "actual": "cmovg eax, ecx"
+  },
+  {
+   "id": "M3.add.read_run_258",
+   "ok": true,
+   "why": "reads old run_alcohol_consumed (+0x258) into eax before zeroing",
+   "expect": "mov eax, dword ptr \\[rcx \\+ 0x258\\] @ 0x144e0557a",
+   "actual": "mov eax, dword ptr [rcx + 0x258]"
+  },
+  {
+   "id": "M3.add.zero_run_258",
+   "ok": true,
+   "why": "zeroes +0x258 (ebp=0)",
+   "expect": "mov dword ptr \\[rcx \\+ 0x258\\], ebp @ 0x144e05585",
+   "actual": "mov dword ptr [rcx + 0x258], ebp"
+  },
+  {
+   "id": "M3.add.amount_r8d_neg_clamp",
+   "ok": true,
+   "why": "amount (r8d, 3rd native arg) negative -> 0",
+   "expect": "cmovs r8d, ebp @ 0x144e05591",
+   "actual": "cmovs r8d, ebp"
+  },
+  {
+   "id": "M3.add.early_le0",
+   "ok": true,
+   "why": "early exit when amount <= 0",
+   "expect": "jle 0x144e057c7 @ 0x144e05598",
+   "actual": "jle 0x144e057c7"
+  },
+  {
+   "id": "M3.add.early_null_table",
+   "ok": true,
+   "why": "early exit when [state+0x2d8] == 0",
+   "expect": "je 0x144e057c7 @ 0x144e055a5",
+   "actual": "je 0x144e057c7"
+  },
+  {
+   "id": "M3.add.total_signext",
+   "ok": true,
+   "why": "sign-extend int32 total_xp",
+   "expect": "movsxd rdx, dword ptr \\[rcx \\+ 0x250\\] @ 0x144e055ab",
+   "actual": "movsxd rdx, dword ptr [rcx + 0x250]"
+  },
+  {
+   "id": "M3.add.amount_signext",
+   "ok": true,
+   "why": "sign-extend int32 amount",
+   "expect": "movsxd rax, r8d @ 0x144e055b6",
+   "actual": "movsxd rax, r8d"
+  },
+  {
+   "id": "M3.add.sum64",
+   "ok": true,
+   "why": "64-bit sum",
+   "expect": "add rdx, rax @ 0x144e055b9",
+   "actual": "add rdx, rax"
+  },
+  {
+   "id": "M3.add.cmp_intmax",
+   "ok": true,
+   "why": "compare sum with INT_MAX (eax=0x7fffffff at 0x144e055c0)",
+   "expect": "cmp rdx, rax @ 0x144e055c9",
+   "actual": "cmp rdx, rax"
+  },
+  {
+   "id": "M3.add.cmovl_low32",
+   "ok": true,
+   "why": "sum < INT_MAX -> low 32 bits, else INT_MAX",
+   "expect": "cmovl eax, edx @ 0x144e055d0",
+   "actual": "cmovl eax, edx"
+  },
+  {
+   "id": "M3.add.store_total",
+   "ok": true,
+   "why": "store total_xp",
+   "expect": "mov dword ptr \\[rcx \\+ 0x250\\], eax @ 0x144e055d3",
+   "actual": "mov dword ptr [rcx + 0x250], eax"
+  },
+  {
+   "id": "M3.add.call_effective_thunk",
+   "ok": true,
+   "why": "GetEffectiveTotalXP thunk (computes difficulty internally)",
+   "expect": "call 0x144e0ad70 @ 0x144e055d9",
+   "actual": "call 0x144e0ad70"
+  },
+  {
+   "id": "M3.add.eff_payload",
+   "ok": true,
+   "why": "effective xp payload",
+   "expect": "mov dword ptr \\[rsp \\+ 0x90\\], eax @ 0x144e055e5",
+   "actual": "mov dword ptr [rsp + 0x90], eax"
+  },
+  {
+   "id": "M3.add.b158_delegate",
+   "ok": true,
+   "why": "delegate +0x158 (effective_xp_changed)",
+   "expect": "lea rcx, \\[rdi \\+ 0x158\\] @ 0x144e055de",
+   "actual": "lea rcx, [rdi + 0x158]"
+  },
+  {
+   "id": "M3.add.b158_broadcast",
+   "ok": true,
+   "why": "first broadcast is +0x158",
+   "expect": "call 0x142302eb0 @ 0x144e055f6",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M3.add.call_get_difficulty",
+   "ok": true,
+   "why": "GetDifficulty 0x144e0aad0",
+   "expect": "call 0x144e0aad0 @ 0x144e055fe",
+   "actual": "call 0x144e0aad0"
+  },
+  {
+   "id": "M3.add.movzx_diff_al",
+   "ok": true,
+   "why": "difficulty passed as zero-extended byte al",
+   "expect": "movzx r8d, al @ 0x144e05603",
+   "actual": "movzx r8d, al"
+  },
+  {
+   "id": "M3.add.call_calc_level",
+   "ok": true,
+   "why": "CalcLevelForXP(eff, diff)",
+   "expect": "call 0x144e07fb0 @ 0x144e0560c",
+   "actual": "call 0x144e07fb0"
+  },
+  {
+   "id": "M3.add.cmp_level",
+   "ok": true,
+   "why": "new_level > old_level ?",
+   "expect": "cmp eax, edx @ 0x144e05622",
+   "actual": "cmp eax, edx"
+  },
+  {
+   "id": "M3.add.levelup_jle_skip",
+   "ok": true,
+   "why": "no level-up jumps to the trailing +0x41a/+0xb0 check",
+   "expect": "jle 0x144e05765 @ 0x144e05624",
+   "actual": "jle 0x144e05765"
+  },
+  {
+   "id": "M3.add.get_old_row",
+   "ok": true,
+   "why": "GetLevelRow(old_level)",
+   "expect": "call 0x144e0b130 @ 0x144e05632",
+   "actual": "call 0x144e0b130"
+  },
+  {
+   "id": "M3.add.save_old_level",
+   "ok": true,
+   "why": "old level saved for +0x148 payload",
+   "expect": "mov dword ptr \\[rsp \\+ 0x80\\], eax @ 0x144e05645",
+   "actual": "mov dword ptr [rsp + 0x80], eax"
+  },
+  {
+   "id": "M3.add.store_new_level",
+   "ok": true,
+   "why": "state.level = new_level before new row lookup",
+   "expect": "mov dword ptr \\[rdi \\+ 0x24c\\], ebx @ 0x144e0564c",
+   "actual": "mov dword ptr [rdi + 0x24c], ebx"
+  },
+  {
+   "id": "M3.add.get_new_row",
+   "ok": true,
+   "why": "GetLevelRow(new_level)",
+   "expect": "call 0x144e0b130 @ 0x144e05652",
+   "actual": "call 0x144e0b130"
+  },
+  {
+   "id": "M3.add.new_row_null_skip",
+   "ok": true,
+   "why": "null new row skips ApplyLevelRow/LP/param-diff straight to +0x148",
+   "expect": "je 0x144e05731 @ 0x144e0565d",
+   "actual": "je 0x144e05731"
+  },
+  {
+   "id": "M3.add.save_old_lp",
+   "ok": true,
+   "why": "old lp (+0x244) saved before ApplyLevelRow",
+   "expect": "mov dword ptr \\[rsp \\+ 0x90\\], eax @ 0x144e05675",
+   "actual": "mov dword ptr [rsp + 0x90], eax"
+  },
+  {
+   "id": "M3.add.save_old_max_lp",
+   "ok": true,
+   "why": "old max_lp (+0x248) in ebx",
+   "expect": "mov ebx, dword ptr \\[rdi \\+ 0x248\\] @ 0x144e0566c",
+   "actual": "mov ebx, dword ptr [rdi + 0x248]"
+  },
+  {
+   "id": "M3.add.call_apply_level_row",
+   "ok": true,
+   "why": "ApplyLevelRow 0x144e05e50 (emits +0xb0/+0xa0 inside)",
+   "expect": "call 0x144e05e50 @ 0x144e0567c",
+   "actual": "call 0x144e05e50"
+  },
+  {
+   "id": "M3.add.new_max_lp",
+   "ok": true,
+   "why": "new max_lp after ApplyLevelRow",
+   "expect": "mov edx, dword ptr \\[rdi \\+ 0x248\\] @ 0x144e05681",
+   "actual": "mov edx, dword ptr [rdi + 0x248]"
+  },
+  {
+   "id": "M3.add.lp_gain",
+   "ok": true,
+   "why": "new_max_lp - old_max_lp",
+   "expect": "sub eax, ebx @ 0x144e05691",
+   "actual": "sub eax, ebx"
+  },
+  {
+   "id": "M3.add.lp_gain_clamp0",
+   "ok": true,
+   "why": "negative gain -> 0 (r13d=0)",
+   "expect": "cmovs eax, r13d @ 0x144e05693",
+   "actual": "cmovs eax, r13d"
+  },
+  {
+   "id": "M3.add.lp_plus_old",
+   "ok": true,
+   "why": "old_lp + gain",
+   "expect": "add eax, r8d @ 0x144e05697",
+   "actual": "add eax, r8d"
+  },
+  {
+   "id": "M3.add.lp_min_newmax",
+   "ok": true,
+   "why": "min(new_max_lp, old_lp + gain)",
+   "expect": "cmovl edx, eax @ 0x144e0569c",
+   "actual": "cmovl edx, eax"
+  },
+  {
+   "id": "M3.add.lp_clamp0",
+   "ok": true,
+   "why": "max(0, lp)",
+   "expect": "cmovg eax, edx @ 0x144e056a4",
+   "actual": "cmovg eax, edx"
+  },
+  {
+   "id": "M3.add.store_lp",
+   "ok": true,
+   "why": "store state.lp",
+   "expect": "mov dword ptr \\[rdi \\+ 0x244\\], eax @ 0x144e056a7",
+   "actual": "mov dword ptr [rdi + 0x244], eax"
+  },
+  {
+   "id": "M3.add.cmp_lp_changed",
+   "ok": true,
+   "why": "old_lp != new_lp ?",
+   "expect": "cmp r8d, eax @ 0x144e056ad",
+   "actual": "cmp r8d, eax"
+  },
+  {
+   "id": "M3.add.bc0_delegate",
+   "ok": true,
+   "why": "delegate +0xc0 (lp_changed)",
+   "expect": "lea rcx, \\[rdi \\+ 0xc0\\] @ 0x144e056b2",
+   "actual": "lea rcx, [rdi + 0xc0]"
+  },
+  {
+   "id": "M3.add.bc0_broadcast",
+   "ok": true,
+   "why": "+0xc0 broadcast AFTER ApplyLevelRow",
+   "expect": "call 0x142302eb0 @ 0x144e056d0",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M3.add.old_row_check",
+   "ok": true,
+   "why": "old_row != null ?",
+   "expect": "test rbp, rbp @ 0x144e056d5",
+   "actual": "test rbp, rbp"
+  },
+  {
+   "id": "M3.add.call_param_diff",
+   "ok": true,
+   "why": "MakeLevelUpParamDiff(old,new)",
+   "expect": "call 0x144e03bf0 @ 0x144e056e5",
+   "actual": "call 0x144e03bf0"
+  },
+  {
+   "id": "M3.add.level_label_old",
+   "ok": true,
+   "why": "old level from stack",
+   "expect": "mov eax, dword ptr \\[rsp \\+ 0x80\\] @ 0x144e05731",
+   "actual": "mov eax, dword ptr [rsp + 0x80]"
+  },
+  {
+   "id": "M3.add.b148_delegate",
+   "ok": true,
+   "why": "delegate +0x148 (level_changed)",
+   "expect": "lea rcx, \\[rdi \\+ 0x148\\] @ 0x144e05738",
+   "actual": "lea rcx, [rdi + 0x148]"
+  },
+  {
+   "id": "M3.add.new_level_payload",
+   "ok": true,
+   "why": "payload[1] = new level from [rdi+0x24c]",
+   "expect": "mov dword ptr \\[rsp \\+ 0x84\\], eax @ 0x144e05754",
+   "actual": "mov dword ptr [rsp + 0x84], eax"
+  },
+  {
+   "id": "M3.add.b148_broadcast",
+   "ok": true,
+   "why": "+0x148 broadcast after +0xc0",
+   "expect": "call 0x142302eb0 @ 0x144e0575b",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M3.add.end_flag_check",
+   "ok": true,
+   "why": "trailing one-shot +0x41a check (also target of no-level-up path)",
+   "expect": "cmp byte ptr \\[rdi \\+ 0x41a\\], 0 @ 0x144e05765",
+   "actual": "cmp byte ptr [rdi + 0x41a], 0"
+  },
+  {
+   "id": "M3.add.end_flag_skip",
+   "ok": true,
+   "why": "skip +0xb0 when flag already 1",
+   "expect": "jne 0x144e05799 @ 0x144e05774",
+   "actual": "jne 0x144e05799"
+  },
+  {
+   "id": "M3.add.end_b0_delegate",
+   "ok": true,
+   "why": "delegate +0xb0 at end",
+   "expect": "lea rcx, \\[rdi \\+ 0xb0\\] @ 0x144e05776",
+   "actual": "lea rcx, [rdi + 0xb0]"
+  },
+  {
+   "id": "M3.add.end_flag_set",
+   "ok": true,
+   "why": "sets +0x41a = 1",
+   "expect": "mov byte ptr \\[rdi \\+ 0x41a\\], 1 @ 0x144e0577d",
+   "actual": "mov byte ptr [rdi + 0x41a], 1"
+  },
+  {
+   "id": "M3.add.end_b0_broadcast",
+   "ok": true,
+   "why": "end +0xb0 broadcast only when flag was 0 (fires once for no-level-up / when ApplyLevelRow left it 0)",
+   "expect": "call 0x142302eb0 @ 0x144e05794",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M3.add.early_run_check",
+   "ok": true,
+   "why": "early exit: saved run_alcohol_consumed == 0 ?",
+   "expect": "test eax, eax @ 0x144e057c7",
+   "actual": "test eax, eax"
+  },
+  {
+   "id": "M3.add.early_flag_check",
+   "ok": true,
+   "why": "byte +0x41a vs 0",
+   "expect": "cmp byte ptr \\[rcx \\+ 0x41a\\], bpl @ 0x144e057cb",
+   "actual": "cmp byte ptr [rcx + 0x41a], bpl"
+  },
+  {
+   "id": "M3.add.early_flag_set",
+   "ok": true,
+   "why": "sets +0x41a = 1",
+   "expect": "mov byte ptr \\[rcx \\+ 0x41a\\], 1 @ 0x144e057d4",
+   "actual": "mov byte ptr [rcx + 0x41a], 1"
+  },
+  {
+   "id": "M3.add.early_b0_addr",
+   "ok": true,
+   "why": "delegate +0xb0",
+   "expect": "add rcx, 0xb0 @ 0x144e057e3",
+   "actual": "add rcx, 0xb0"
+  },
+  {
+   "id": "M3.add.early_b0_payload",
+   "ok": true,
+   "why": "payload byte 1",
+   "expect": "mov byte ptr \\[rsp \\+ 0x90\\], 1 @ 0x144e057ea",
+   "actual": "mov byte ptr [rsp + 0x90], 1"
+  },
+  {
+   "id": "M3.add.early_b0_broadcast",
+   "ok": true,
+   "why": "early-exit +0xb0 broadcast",
+   "expect": "call 0x142302eb0 @ 0x144e057f2",
+   "actual": "call 0x142302eb0"
+  },
+  {
+   "id": "M3.add.early_zero_result",
+   "ok": true,
+   "why": "early-exit result TArray zeroed (rbp=0)",
+   "expect": "mov qword ptr \\[rsi\\], rbp @ 0x144e057f7",
+   "actual": "mov qword ptr [rsi], rbp"
+  },
+  {
+   "id": "M3.add.exact_broadcast_call_sites",
+   "ok": true,
+   "why": "AddBattleXP has exactly 5 delegate broadcast call sites: +0x158, +0xc0, +0x148, end +0xb0, early +0xb0; none is +0xa0",
+   "expect": "5 sites: 0x144e055f6,0x144e056d0,0x144e0575b,0x144e05794,0x144e057f2",
+   "actual": "[('0x144e055f6', '0x142302eb0'), ('0x144e056d0', '0x142302eb0'), ('0x144e0575b', '0x142302eb0'), ('0x144e05794', '0x142302eb0'), ('0x144e057f2', '0x142302eb0')]"
+  },
+  {
+   "id": "M3.add.no_difficulty_arg",
+   "ok": true,
+   "why": "AddBattleXP has 3 native args (this=rcx, sret TArray*=rdx, amount=r8d); no difficulty argument is read",
+   "expect": "no r9 operands",
+   "actual": "no r9/r9d operands in function"
+  },
+  {
+   "id": "M3.add.order_static",
+   "ok": true,
+   "why": "call order: +0x158 -> ApplyLevelRow (its +0xb0/+0xa0) -> +0xc0 LP -> +0x148 level -> trailing +0xb0 check",
+   "expect": "+0x158 < ApplyLevelRow < +0xc0 < +0x148 < end +0xb0",
+   "actual": "ordered by VA"
+  },
+  {
+   "id": "M3.add.no_0xa0_direct",
+   "ok": true,
+   "why": "AddBattleXP never forms a +0xa0 delegate itself; +0xa0 only comes from ApplyLevelRow (+0x1ec==0 cache change)",
+   "expect": "no +0xa0 in AddBattleXP",
+   "actual": "no +0xa0 delegate address in AddBattleXP"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+fix03 / agent-27 H3 build + C++ libdg_scoring cross-check evidence
+==================================================================
+Date (UTC): 2027-01-01
+Host: Windows RDP agent-27 (C:\dgps4-a27)
+Original shipping exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+exe sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+Baseline commit a520f1f10b4615923f5560f90e2937974afea171
+Fixed candidate agent-37/fix03 commit fa616d3c56a9136029187b50a4b85e1a694a45bb (detached worktree work\fix03_agent27\fixed_cand)
+Helper branch agent-27/help-fix03 base a520f1f1 (evidence-only changes; owner implementation files untouched)
+
+Toolchain
+---------
+g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+cmake version 3.31.6
+ninja 1.13.2
+Python 3.12.10
+unicorn 2.1.4 capstone 5.0.7
+
+Configure + build fixed candidate
+---------------------------------
+cmake -S work\fix03_agent27\fixed_cand -B work\fix03_agent27\h3\cmake_fixed -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release
+cmake --build work\fix03_agent27\h3\cmake_fixed --target dg_scoring_recovered_tests dg_scoring_tests dg_scoring dg_gameplay_data dg_p16_agent47_scoring_facade_tests
+# configure OK, build OK (MinGW g++ 14.2.0, Ninja)
+
+Test executables (run from work\fix03_agent27\h3\cmake_fixed)
+--------------------------------------------------------------
+.\bin\dg_scoring_recovered_tests.exe
+  scoring recovered conformance vectors: 474/474 matched (0 failed)
+  scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
+.\bin\dg_scoring_tests.exe
+  Summary: 17/17 tests passed, 0 failed checks
+.\bin\dg_p16_agent47_scoring_facade_tests.exe
+  Summary: 8/8 tests passed, 0 failed checks
+
+Python validator on fixed tree
+------------------------------
+cd work\fix03_agent27\fixed_cand
+python tools\gameplay\p07_validate.py --exe > reports\evidence\fix03\agent27\p07_validate_exe_fa616d3c_output.txt
+  [data] hashes 5/5 PASS
+  [vectors] 474/474 PASS units=30
+  [dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=474 PASS
+  [constants] 111/111 PASS
+  [exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+  OVERALL PASS
+python tools\gameplay\gen_scoring_recovered_data.py --check
+  ok src\gameplay\scoring_recovered_data.inc sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c
+python tools\gameplay\p07_vectors.py --check
+  rc=0 (no drift)
+
+C++ JSON vector driver (tools/rev/fix03_agent27_cpp_runner_driver.cpp)
+---------------------------------------------------------------------
+g++ -std=c++20 -O2 -I work\fix03_agent27\fixed_cand\src repo\tools\rev\fix03_agent27_cpp_runner_driver.cpp work\fix03_agent27\h3\cmake_fixed\lib\libdg_scoring.a work\fix03_agent27\h3\cmake_fixed\lib\libdg_gameplay_data.a -o work\fix03_agent27\h3\driver_fixed.exe
+driver_fixed.exe sha256: effe654103a802b2fcf9595950c8011779c0f69a3eecce1ecd461711361f2e95 (512444 B)
+
+python tools\rev\fix03_agent27_h3_cpp_crosscheck.py --driver work\fix03_agent27\h3\driver_fixed.exe --ext-results repo\reports\evidence\fix03\agent27\extended_differential_fixed_fa616d3c.json --vectors work\fix03_agent27\fixed_cand\analysis\gameplay\scoring_vectors.json --out repo\reports\evidence\fix03\agent27\h3_cpp_crosscheck_fixed_fa616d3c.json
+  exe-emulation cases: total 248 match 248 mismatch 0
+    effective_total_xp_ext 66/66, calc_level_for_xp_ext 28/28, cumulative_ext 22/22,
+    preview_ext 35/35, get_difficulty_byte 10/10, apply_level_row_matrix 26/26,
+    apply_level_row_realcalc 26/26, calc_cached_alcohol_exe_truth 12/12,
+    add_battle_xp_order 23/23
+  committed vectors JSON via C++ runner: 474/474 match, 0 mismatch
+  (expected values are exe-emulated / committed corpus values; none edited)
+
+Owner C++ probe rebuild
+-----------------------
+g++ -std=c++20 -O2 -I fixed_cand\src fixed_cand\reports\evidence\fix03\cpp_probe_fix03.cpp cmake_fixed\lib\libdg_scoring.a cmake_fixed\lib\libdg_gameplay_data.a -o work\fix03_agent27\h3\cpp_probe_fix03.exe
+run > cpp_probe_fix03_rerun_fa616d3c.txt (2166 B CRLF, raw sha256 a149f243406156d230a629503f855d931dd06d789d854ebd449c05c7deabda24)
+Compare ignoring CR: identical to committed git blob fixed_cand\reports\evidence\fix03\cpp_probe_fix03_output.txt (2126 B LF, sha256 06116bd25598c57074998c33b6c09e9f3fc2218816b10f52a7734a173eb0bfb7); sha256(LF-normalized rerun) = 06116bd25598c57074998c33b6c09e9f3fc2218816b10f52a7734a173eb0bfb7.
+
+Agent-17 pre-fix C++ probe rebuilt against fixed libs
+-----------------------------------------------------
+g++ -std=c++20 -O2 -I fixed_cand\src work\fix03_agent27\a17\reports\evidence\par02\agent17\cpp_probe.cpp cmake_fixed\lib\libdg_scoring.a cmake_fixed\lib\libdg_gameplay_data.a -o work\fix03_agent27\h3\cpp_probe_a17_on_fixed.exe
+Output (cpp_probe_a17_rebuilt_on_fa616d3c.txt):
+  cpp_f32_finite_inf=1.0
+  cpp_floor_clamp_nan=0
+  cpp_effective_inf_37=2147483647
+  cpp_effective_inf_0=2147483647
+  cpp_effective_0x101_37=55
+  cpp_calc_0x101_xp30=1
+  cpp_cum_0x101_n=20_second=33
+  cpp_preview_0x101_lvl_alc_hand=1,15,2
+  cpp_apply_row6_flag=1_events=2
+  cpp_add150_total=150_level=5_lp=1_flag=1_events=[["effective_xp_changed",150]][["one_shot_flag_broadcast",true]][["cached_alcohol_changed",[0,19]]][["lp_changed",[0,1]]][["level_changed",[1,5]]]
+  (pre-fix committed baseline output differs exactly on M1/M2/M4 rows; the old
+   probe's helper prints cpp_f32_finite_inf/cpp_floor_clamp_nan remain as legacy
+   functions, no longer used on the effective XP hot path.)
+
+Evidence file sha256 (lowercase hex)
+------------------------------------
+extended_differential_baseline_a520f1f1.json  4f15f28d85a6b04792357c67d531badea3928c216800178e1bb66583d753c630
+extended_differential_fixed_fa616d3c.json     38bf22154ff0ed23612129d82c16c7f42bd8a6c0164bc203fc50e3f103105708
+h3_cpp_crosscheck_fixed_fa616d3c.json         0fbbdda9fc3aca655ab02dce07fc15a663677f33a14e3a9545d4bd595f08911c
+owner_fix03_probe_reproduced_fa616d3c.json    aee67a3ec61158dc4a6e30488cde30d06da1b111add76e0124cae079e9d0da2e
+independent_disasm_audit.json                 69ae205f50e9638846f0e1553dbba08a962578395cb4ef1a37f2f1c9c1db1111
+p07_validate_exe_fa616d3c_output.txt         f8a9df9be7efe0aa203d3c89faa02e4ec7356af1ec533099961d179c62713968
+fix03_agent27_independent_disasm_audit.py    8dd46621ac30e5f674c8646f6de07934bb96bd24978204732be6dc3f1d3b60eb
+fix03_agent27_extended_differential.py        cb70c9b936267268fdc2fb44238f290c12ae8c33956d7885de7b8360c77213ff
+fix03_agent27_h3_cpp_crosscheck.py            01500ae2084928f791a887762c32391f254cd977e35bce83a4ca1e5fecac9d58
+fix03_agent27_cpp_runner_driver.cpp          a83f2bb4e4e8efa24ff34e708598beee99ccb0b68ae0089e0d7ec307f26cd9f4

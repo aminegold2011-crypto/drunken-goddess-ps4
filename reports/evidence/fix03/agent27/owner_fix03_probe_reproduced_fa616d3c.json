@@ -1,0 +1,6399 @@
+{
+ "static": {
+  "exe": {
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "size": 151393064,
+   "image_base": "0x140000000"
+  },
+  "default_modifiers_rodata_0x14874f600": {
+   "0x30": 1.0,
+   "0x34": 1.0,
+   "0x38": 1.0,
+   "0x3c": 1.0,
+   "0x40": 1.0,
+   "0x44": 1.0,
+   "0x48": 1.0
+  },
+  "descriptor_table_0x14793c9e0": [
+   {
+    "index": 0,
+    "fallback_ptr": 5495835200,
+    "key_ptr": 5495835216,
+    "row_offset": 16,
+    "fallback": "\u9154\u3044\u5ea6\u4e0a\u9650",
+    "key": "SYS_05BTN_MNU_020"
+   },
+   {
+    "index": 1,
+    "fallback_ptr": 5495835256,
+    "key_ptr": 5495835280,
+    "row_offset": 20,
+    "fallback": "\u521d\u671f\u30c8\u30ea\u30c3\u30af\u4f7f\u7528\u53ef\u80fd\u6570",
+    "key": "SYS_05BTN_MNU_022"
+   },
+   {
+    "index": 2,
+    "fallback_ptr": 5495835320,
+    "key_ptr": 5495835336,
+    "row_offset": 24,
+    "fallback": "\u624b\u672d\u4e0a\u9650",
+    "key": "SYS_05BTN_MNU_023"
+   },
+   {
+    "index": 3,
+    "fallback_ptr": 5495835376,
+    "key_ptr": 5495835400,
+    "row_offset": 28,
+    "fallback": "\u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09",
+    "key": "SYS_05BTN_MNU_021"
+   }
+  ],
+  "descriptor_port_compare": [
+   {
+    "index": 0,
+    "field": "AlcoholMax",
+    "row_offset_eq": true,
+    "fallback_eq": true,
+    "key_eq": true,
+    "fallback_va_eq": true,
+    "key_va_eq": true,
+    "all_eq": true
+   },
+   {
+    "index": 1,
+    "field": "TrickCount",
+    "row_offset_eq": true,
+    "fallback_eq": true,
+    "key_eq": true,
+    "fallback_va_eq": true,
+    "key_va_eq": true,
+    "all_eq": true
+   },
+   {
+    "index": 2,
+    "field": "HandLimit",
+    "row_offset_eq": true,
+    "fallback_eq": true,
+    "key_eq": true,
+    "fallback_va_eq": true,
+    "key_va_eq": true,
+    "all_eq": true
+   },
+   {
+    "index": 3,
+    "field": "LP",
+    "row_offset_eq": true,
+    "fallback_eq": true,
+    "key_eq": true,
+    "fallback_va_eq": true,
+    "key_va_eq": true,
+    "all_eq": true
+   }
+  ],
+  "descriptor_order_port": [
+   "AlcoholMax",
+   "TrickCount",
+   "HandLimit",
+   "LP"
+  ],
+  "dt_player_level_keys": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "dt_keys_contiguous_1_20": true,
+  "modifier_float_offsets": {
+   "DrinkRerollCostMultiplier": 52,
+   "FamAlcoholMaxMultiplier": 72,
+   "FamRuleChangeCostMultiplier": 56,
+   "SoulCostMultiplier": 64,
+   "SpecialDrinkRateMultiplier": 48,
+   "TrickUseCoinCostMultiplier": 60,
+   "XPMultiplier": 68
+  }
+ },
+ "summary": {
+  "total": 201,
+  "match": 200,
+  "mismatch": 0,
+  "other": 1
+ },
+ "results": [
+  {
+   "group": "effective_total_xp",
+   "name": "normal_zero",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": 0,
+    "rule": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "normal_37",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": 37,
+    "rule": null
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "normal_neg5",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": -5,
+    "rule": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "normal_intmax",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": 2147483647,
+    "rule": null
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_default_mult1",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": null
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_1.5_39",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 39,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 58,
+   "port_model": 58,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_1.5_40",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 40,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 60,
+   "port_model": 60,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_neg2",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -2.0
+     }
+    }
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_nan",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": NaN
+     }
+    }
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_posinf_37",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    }
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); port f32_finite_nonneg_or_one replaces +inf with 1.0"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_posinf_0",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 0,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    }
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); port f32_finite_nonneg_or_one replaces +inf with 1.0"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_posinf_neg5",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": -5,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    }
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); port f32_finite_nonneg_or_one replaces +inf with 1.0"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_neginf",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -Infinity
+     }
+    }
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_negzero",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -0.0
+     }
+    }
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_2_intmax",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 2147483647,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 2.0
+     }
+    }
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_huge_float",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 3.4e+38
+     }
+    }
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "invalid_enum_7",
+   "inputs": {
+    "difficulty": 7,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "difficulty_0x101_lowbyte",
+   "inputs": {
+    "difficulty": 257,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 55,
+   "port_model": 55,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "difficulty_0x100_lowbyte0",
+   "inputs": {
+    "difficulty": 256,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "difficulty_0x201_lowbyte1",
+   "inputs": {
+    "difficulty": 513,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 55,
+   "port_model": 55,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "difficulty_0x1ff_lowbyte255",
+   "inputs": {
+    "difficulty": 511,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_nan_0",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 0,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": NaN
+     }
+    }
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_neginf_0",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 0,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -Infinity
+     }
+    }
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_neginf_neg5",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": -5,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -Infinity
+     }
+    }
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_negzero_37",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -0.0
+     }
+    }
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_rulenull_total37",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": null
+   },
+   "exe_emulated": 37,
+   "port_model": 37,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "effective_total_xp",
+   "name": "hard_nan_neg5",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": -5,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": NaN
+     }
+    }
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp0",
+   "inputs": {
+    "xp": 0,
+    "difficulty": 0
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp29",
+   "inputs": {
+    "xp": 29,
+    "difficulty": 0
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 0
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp62",
+   "inputs": {
+    "xp": 62,
+    "difficulty": 0
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp63",
+   "inputs": {
+    "xp": 63,
+    "difficulty": 0
+   },
+   "exe_emulated": 3,
+   "port_model": 3,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp100",
+   "inputs": {
+    "xp": 100,
+    "difficulty": 0
+   },
+   "exe_emulated": 4,
+   "port_model": 4,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp1371",
+   "inputs": {
+    "xp": 1371,
+    "difficulty": 0
+   },
+   "exe_emulated": 19,
+   "port_model": 19,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp1372",
+   "inputs": {
+    "xp": 1372,
+    "difficulty": 0
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "normal_boundaries_xp100000",
+   "inputs": {
+    "xp": 100000,
+    "difficulty": 0
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp0",
+   "inputs": {
+    "xp": 0,
+    "difficulty": 1
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp32",
+   "inputs": {
+    "xp": 32,
+    "difficulty": 1
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp33",
+   "inputs": {
+    "xp": 33,
+    "difficulty": 1
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp70",
+   "inputs": {
+    "xp": 70,
+    "difficulty": 1
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp71",
+   "inputs": {
+    "xp": 71,
+    "difficulty": 1
+   },
+   "exe_emulated": 3,
+   "port_model": 3,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp115",
+   "inputs": {
+    "xp": 115,
+    "difficulty": 1
+   },
+   "exe_emulated": 4,
+   "port_model": 4,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp1933",
+   "inputs": {
+    "xp": 1933,
+    "difficulty": 1
+   },
+   "exe_emulated": 19,
+   "port_model": 19,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp1934",
+   "inputs": {
+    "xp": 1934,
+    "difficulty": 1
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "hard_boundaries_xp100000",
+   "inputs": {
+    "xp": 100000,
+    "difficulty": 1
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "override5_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 0,
+    "rule": {
+     "0x180": 5
+    }
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "override5_hard_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 1,
+    "rule": {
+     "0x180": 5
+    }
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "override5_xpbig",
+   "inputs": {
+    "xp": 100000,
+    "difficulty": 0,
+    "rule": {
+     "0x180": 5
+    }
+   },
+   "exe_emulated": 5,
+   "port_model": 5,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "invalid_enum7_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 7,
+    "rule": null
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "difficulty_0x101_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 257,
+    "rule": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "difficulty_0x201_xp33",
+   "inputs": {
+    "xp": 33,
+    "difficulty": 513,
+    "rule": null
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "difficulty_0x1ff_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 511,
+    "rule": null
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "difficulty_0x100_xp30",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 256,
+    "rule": null
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "difficulty_0x301_xp33",
+   "inputs": {
+    "xp": 33,
+    "difficulty": 769,
+    "rule": null
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "rows_null",
+   "inputs": {
+    "rows": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "synthetic_hardneg_xp65",
+   "inputs": {
+    "xp": 65,
+    "row3_hard": -1
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "synthetic_hardneg_xp70",
+   "inputs": {
+    "xp": 70,
+    "row3_hard": -1
+   },
+   "exe_emulated": 3,
+   "port_model": 3,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "calc_level_for_xp",
+   "name": "synthetic_hardneg_xp71",
+   "inputs": {
+    "xp": 71,
+    "row3_hard": -1
+   },
+   "exe_emulated": 3,
+   "port_model": 3,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "real_normal",
+   "inputs": {
+    "difficulty": 0,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "port_model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "real_hard",
+   "inputs": {
+    "difficulty": 1,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "port_model": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "real_invalid7",
+   "inputs": {
+    "difficulty": 7,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "port_model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "real_hard_override5",
+   "inputs": {
+    "difficulty": 1,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    33,
+    71,
+    115,
+    165
+   ],
+   "port_model": [
+    0,
+    33,
+    71,
+    115,
+    165
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "real_override99",
+   "inputs": {
+    "difficulty": 0,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "port_model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "real_override0",
+   "inputs": {
+    "difficulty": 0,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "port_model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "rows_null",
+   "inputs": {
+    "difficulty": 0,
+    "row_count": null
+   },
+   "exe_emulated": [],
+   "port_model": [],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "difficulty_0x101_hard_lowbyte",
+   "inputs": {
+    "difficulty": 257,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "port_model": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "difficulty_0x100_normal_lowbyte0",
+   "inputs": {
+    "difficulty": 256,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "port_model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "difficulty_0x201_hard_lowbyte1",
+   "inputs": {
+    "difficulty": 513,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "port_model": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "difficulty_0x1ff_normal_lowbyte255",
+   "inputs": {
+    "difficulty": 511,
+    "row_count": 20
+   },
+   "exe_emulated": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "port_model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "synthetic_hardneg_row2",
+   "inputs": {
+    "difficulty": 1,
+    "row_count": 5
+   },
+   "exe_emulated": [
+    0,
+    30,
+    68,
+    112,
+    162
+   ],
+   "port_model": [
+    0,
+    30,
+    68,
+    112,
+    162
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "synthetic_row1_xp7",
+   "inputs": {
+    "difficulty": 0,
+    "row_count": 4
+   },
+   "exe_emulated": [
+    7,
+    37,
+    70,
+    107
+   ],
+   "port_model": [
+    7,
+    37,
+    70,
+    107
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "row1 XP nonzero: both emit row1 sum as first element (no hardcoded 0 prefix)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "name": "synthetic_row1_xp9_hard",
+   "inputs": {
+    "difficulty": 1,
+    "row_count": 4
+   },
+   "exe_emulated": [
+    9,
+    42,
+    80,
+    124
+   ],
+   "port_model": [
+    9,
+    42,
+    80,
+    124
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "row1 XP nonzero: both emit row1 sum as first element (no hardcoded 0 prefix)"
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "real20",
+   "inputs": {
+    "rows": 20,
+    "rule": null
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "override5",
+   "inputs": {
+    "rows": 20,
+    "rule": {
+     "0x180": 5
+    }
+   },
+   "exe_emulated": 5,
+   "port_model": 5,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "override99",
+   "inputs": {
+    "rows": 20,
+    "rule": {
+     "0x180": 99
+    }
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "override0",
+   "inputs": {
+    "rows": 20,
+    "rule": {
+     "0x180": 0
+    }
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "override_neg3",
+   "inputs": {
+    "rows": 20,
+    "rule": {
+     "0x180": -3
+    }
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "rows_null",
+   "inputs": {
+    "rows": null,
+    "rule": null
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "rows_null_override5",
+   "inputs": {
+    "rows": null,
+    "rule": {
+     "0x180": 5
+    }
+   },
+   "exe_emulated": 5,
+   "port_model": 5,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_max_player_level",
+   "name": "rows_empty",
+   "inputs": {
+    "rows": 0,
+    "rule": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "level_-1",
+   "inputs": {
+    "level": -1
+   },
+   "exe_emulated": null,
+   "port_model": null,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "level_0",
+   "inputs": {
+    "level": 0
+   },
+   "exe_emulated": null,
+   "port_model": null,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "level_1",
+   "inputs": {
+    "level": 1
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "level_2",
+   "inputs": {
+    "level": 2
+   },
+   "exe_emulated": 2,
+   "port_model": 2,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "level_20",
+   "inputs": {
+    "level": 20
+   },
+   "exe_emulated": 20,
+   "port_model": 20,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "level_21",
+   "inputs": {
+    "level": 21
+   },
+   "exe_emulated": null,
+   "port_model": null,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_level_row",
+   "name": "rows_null",
+   "inputs": {
+    "rows": null
+   },
+   "exe_emulated": null,
+   "port_model": null,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "final_level_forced_hard",
+   "inputs": {
+    "cur": 5,
+    "saved": 0,
+    "rule_0x120": 5
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "not_final_saved_normal",
+   "inputs": {
+    "cur": 3,
+    "saved": 0,
+    "rule_0x120": 5
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "not_final_saved_hard",
+   "inputs": {
+    "cur": 3,
+    "saved": 1,
+    "rule_0x120": 5
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "rule_count1_no_force",
+   "inputs": {
+    "cur": 1,
+    "saved": 0,
+    "rule_0x120": 1
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "rule_count1_saved_hard",
+   "inputs": {
+    "cur": 1,
+    "saved": 1,
+    "rule_0x120": 1
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "rule_count3_cur3_force",
+   "inputs": {
+    "cur": 3,
+    "saved": 0,
+    "rule_0x120": 3
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "final_level_saved_invalid7_forced1",
+   "inputs": {
+    "cur": 5,
+    "saved": 7,
+    "rule_0x120": 5
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "final_level_saved_hard",
+   "inputs": {
+    "cur": 5,
+    "saved": 1,
+    "rule_0x120": 5
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "rule_null_saved_hard",
+   "inputs": {
+    "rule": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty",
+   "name": "demo_build_model_only",
+   "inputs": {
+    "port_demo_build": true
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MODEL_ONLY_PARAM",
+   "note": "shipped ShippingDemoFlag 0x144480680 is constant xor al,al;ret; port demo_build param tests unreachable demo branch"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "start",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": 300,
+     "level": 1,
+     "total_xp": 0
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    1,
+    20,
+    0,
+    300,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "port_model": [
+    1,
+    20,
+    0,
+    300,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "xp100_lvl4",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": 123,
+     "level": 1,
+     "total_xp": 100
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    4,
+    20,
+    100,
+    123,
+    18,
+    1,
+    0,
+    3,
+    3,
+    1,
+    0,
+    1
+   ],
+   "port_model": [
+    4,
+    20,
+    100,
+    123,
+    18,
+    1,
+    0,
+    3,
+    3,
+    1,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "hard_xp33_lvl2",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 33
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    2,
+    20,
+    33,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "port_model": [
+    2,
+    20,
+    33,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "hard_xp32_lvl1",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 32
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    1,
+    20,
+    32,
+    50,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "port_model": [
+    1,
+    20,
+    32,
+    50,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "hard_mult1.5_xp22",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 22
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": [
+    2,
+    20,
+    33,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "port_model": [
+    2,
+    20,
+    33,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "invalid_enum9",
+   "inputs": {
+    "difficulty": 9,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 30
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    2,
+    20,
+    30,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "port_model": [
+    2,
+    20,
+    30,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "override5",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 500
+    },
+    "rule": {
+     "0x180": 5
+    }
+   },
+   "exe_emulated": [
+    5,
+    5,
+    500,
+    50,
+    19,
+    1,
+    0,
+    3,
+    4,
+    1,
+    0,
+    1
+   ],
+   "port_model": [
+    5,
+    5,
+    500,
+    50,
+    19,
+    1,
+    0,
+    3,
+    4,
+    1,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "rows_null",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": 77,
+     "level": 4,
+     "total_xp": 30
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    4,
+    20,
+    30,
+    77,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "port_model": [
+    4,
+    20,
+    30,
+    77,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "coin_neg",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": -5,
+     "level": 1,
+     "total_xp": 0
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    1,
+    20,
+    0,
+    -5,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "port_model": [
+    1,
+    20,
+    0,
+    -5,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "difficulty_0x101",
+   "inputs": {
+    "difficulty": 257,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 30
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    1,
+    20,
+    30,
+    50,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "port_model": [
+    1,
+    20,
+    30,
+    50,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe truncates difficulty to r8b (low byte); port model masks & 0xFF"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "posinf_mult",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 37
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    }
+   },
+   "exe_emulated": [
+    20,
+    20,
+    2147483647,
+    50,
+    34,
+    3,
+    2,
+    7,
+    19,
+    3,
+    2,
+    5
+   ],
+   "port_model": [
+    20,
+    20,
+    2147483647,
+    50,
+    34,
+    3,
+    2,
+    7,
+    19,
+    3,
+    2,
+    5
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "posinf_mult_zero",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 0
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    }
+   },
+   "exe_emulated": [
+    20,
+    20,
+    2147483647,
+    50,
+    34,
+    3,
+    2,
+    7,
+    19,
+    3,
+    2,
+    5
+   ],
+   "port_model": [
+    20,
+    20,
+    2147483647,
+    50,
+    34,
+    3,
+    2,
+    7,
+    19,
+    3,
+    2,
+    5
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "posinf_mult_normal_ignored",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 37
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    }
+   },
+   "exe_emulated": [
+    2,
+    20,
+    37,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "port_model": [
+    2,
+    20,
+    37,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "difficulty_0x201_mult1.5",
+   "inputs": {
+    "difficulty": 513,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 22
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": [
+    2,
+    20,
+    33,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "port_model": [
+    2,
+    20,
+    33,
+    50,
+    16,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe truncates difficulty to r8b (low byte); port model masks & 0xFF"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "difficulty_0x1ff_mult1.5",
+   "inputs": {
+    "difficulty": 511,
+    "state": {
+     "coin": 50,
+     "level": 1,
+     "total_xp": 22
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   },
+   "exe_emulated": [
+    1,
+    20,
+    22,
+    50,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "port_model": [
+    1,
+    20,
+    22,
+    50,
+    15,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "exe truncates difficulty to r8b (low byte); port model masks & 0xFF"
+  },
+  {
+   "group": "get_difficulty_preview",
+   "name": "synthetic_caps",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "coin": 9,
+     "level": 1,
+     "total_xp": 25
+    },
+    "rule": null
+   },
+   "exe_emulated": [
+    2,
+    3,
+    25,
+    9,
+    200,
+    5,
+    9,
+    4,
+    190,
+    3,
+    9,
+    2
+   ],
+   "port_model": [
+    2,
+    3,
+    25,
+    9,
+    200,
+    5,
+    9,
+    4,
+    190,
+    3,
+    9,
+    2
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec0_change_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 23,
+    "alcohol_max_base": 3
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 23,
+    "alcohol_max_base": 3
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec0_change_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      23
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      23
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec0_change_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_change_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 23,
+    "alcohol_max_base": 3
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 23,
+    "alcohol_max_base": 3
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_change_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xa0",
+     [
+      0,
+      23
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0xa0",
+     [
+      0,
+      23
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_change_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_same_cached_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 23,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 23,
+    "alcohol_max_base": 3
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 23,
+    "alcohol_max_base": 3
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_same_cached_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 23,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [],
+   "port_model": [],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_same_cached_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 23,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec1_alc_unchanged_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 7,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 7,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec1_alc_unchanged_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec1_alc_unchanged_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec1_alc_changed_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 7,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 7,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec1_alc_changed_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec1_alc_changed_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec1_alc_changed_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 7,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 7,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec1_alc_changed_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [],
+   "port_model": [],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec1_alc_changed_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 7
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec0_progress_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": [
+     5,
+     7
+    ]
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 35,
+    "alcohol_max_base": 3
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 35,
+    "alcohol_max_base": 3
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec0_progress_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": [
+     5,
+     7
+    ]
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      35
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      35
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag0_f1ec0_progress_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 3
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": [
+     5,
+     7
+    ]
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_progress_cap_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 90
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": [
+     5,
+     7
+    ]
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 99,
+    "alcohol_max_base": 90
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 99,
+    "alcohol_max_base": 90
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_progress_cap_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 90
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": [
+     5,
+     7
+    ]
+   },
+   "exe_emulated": [
+    [
+     "0xa0",
+     [
+      0,
+      99
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0xa0",
+     [
+      0,
+      99
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_flag1_f1ec0_progress_cap_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 90
+    },
+    "row_index": 6,
+    "rule": null,
+    "progress": [
+     5,
+     7
+    ]
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "synthetic_caps_flag1_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 1,
+    "rule": {
+     "0xf8": 99
+    },
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 5,
+    "max_lp": 5,
+    "alcohol_max": 99,
+    "trick_count": 5,
+    "hand_limit": 0,
+    "soul_capacity": 3,
+    "soul_variety": 3,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 5,
+    "max_lp": 5,
+    "alcohol_max": 99,
+    "trick_count": 5,
+    "hand_limit": 0,
+    "soul_capacity": 3,
+    "soul_variety": 3,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "synthetic_caps_flag1_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 1,
+    "rule": {
+     "0xf8": 99
+    },
+    "progress": null
+   },
+   "exe_emulated": [],
+   "port_model": [],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "synthetic_caps_flag1_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 1,
+    "rule": {
+     "0xf8": 99
+    },
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "synthetic_negative_fields_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 1,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": -1,
+    "max_lp": -1,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": -4,
+    "soul_variety": -5,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": -1,
+    "max_lp": -1,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": -4,
+    "soul_variety": -5,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "synthetic_negative_fields_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 1,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "synthetic_negative_fields_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 1,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_rule_cap_negative_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 6,
+    "rule": {
+     "0xf8": -5
+    },
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 0,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 0,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_rule_cap_negative_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 6,
+    "rule": {
+     "0xf8": -5
+    },
+    "progress": null
+   },
+   "exe_emulated": [],
+   "port_model": [],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_rule_cap_negative_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 6,
+    "rule": {
+     "0xf8": -5
+    },
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_rule_null_cap_state",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 6,
+    "rule": "null",
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 2,
+    "max_lp": 2,
+    "alcohol_max": 20,
+    "trick_count": 1,
+    "hand_limit": 4,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_rule_null_cap_events",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 6,
+    "rule": "null",
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row6_rule_null_cap_progress_lookup_calls",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1
+    },
+    "row_index": 6,
+    "rule": "null",
+    "progress": null
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row1_flag0_f1ec0_defaults_state",
+   "inputs": {
+    "state": {},
+    "row_index": 1,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 15,
+    "trick_count": 0,
+    "hand_limit": 2,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 15,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 0,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 15,
+    "trick_count": 0,
+    "hand_limit": 2,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 15,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": ""
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row1_flag0_f1ec0_defaults_events",
+   "inputs": {
+    "state": {},
+    "row_index": 1,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      15
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      15
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "real 0x144e07e80 executed; canonical delegate broadcasts"
+  },
+  {
+   "group": "apply_level_row",
+   "name": "row1_flag0_f1ec0_defaults_progress_lookup_calls",
+   "inputs": {
+    "state": {},
+    "row_index": 1,
+    "rule": null,
+    "progress": null
+   },
+   "exe_emulated": 1,
+   "port_model": 1,
+   "equal": true,
+   "status": "MATCH",
+   "note": "0x144e0b870 called once iff byte[+0x1ec]==0"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "zero",
+   "inputs": {
+    "alcohol_max": 0,
+    "alcohol_max_base": 0,
+    "rule": null,
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "base_plus_alc",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": null,
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 15,
+   "port_model": 15,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "progress_nonzero",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": null,
+    "progress_2b0": 3,
+    "progress_248": 4
+   },
+   "exe_emulated": 22,
+   "port_model": 22,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "progress_negative_floor0",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": null,
+    "progress_2b0": -20,
+    "progress_248": -1
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "cap_clamp",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": {
+     "0xf8": 12
+    },
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 12,
+   "port_model": 12,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "cap_negative_zero",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": {
+     "0xf8": -3
+    },
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 0,
+   "port_model": 0,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "rule_null_sum",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": "null",
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 15,
+   "port_model": 15,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "int_overflow_saturates",
+   "inputs": {
+    "alcohol_max": 2000000000,
+    "alcohol_max_base": 2000000000,
+    "rule": "null",
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "intmax_cap_rule",
+   "inputs": {
+    "alcohol_max": 2000000000,
+    "alcohol_max_base": 2000000000,
+    "rule": {
+     "0xf8": 2147483647
+    },
+    "progress_2b0": 0,
+    "progress_248": 0
+   },
+   "exe_emulated": 2147483647,
+   "port_model": 2147483647,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "calc_cached_alcohol",
+   "name": "progress_cap_clamp",
+   "inputs": {
+    "alcohol_max": 10,
+    "alcohol_max_base": 5,
+    "rule": {
+     "0xf8": 19
+    },
+    "progress_2b0": 3,
+    "progress_248": 4
+   },
+   "exe_emulated": 19,
+   "port_model": 19,
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp50_level2_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp50_level2_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp150_level5_lp_gain_state",
+   "inputs": {
+    "amount": 150,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 150,
+    "level": 5,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 19,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 150,
+    "level": 5,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 19,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp150_level5_lp_gain_broadcast_sequence",
+   "inputs": {
+    "amount": 150,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      150
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      150
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp50_flag_already1_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp50_flag_already1_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "early_amount0_run8_state",
+   "inputs": {
+    "amount": 0,
+    "rule": null,
+    "level": 1,
+    "total": 10,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 10,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 10,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "early_amount0_run8_broadcast_sequence",
+   "inputs": {
+    "amount": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "early_amount_neg5_state",
+   "inputs": {
+    "amount": -5,
+    "rule": null,
+    "level": 1,
+    "total": 10,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 10,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 0,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 10,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 0,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "early_amount_neg5_broadcast_sequence",
+   "inputs": {
+    "amount": -5,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [],
+   "port_model": [],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "huge_xp_saturate_state",
+   "inputs": {
+    "amount": 2000000000,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 2000000000,
+    "level": 20,
+    "coin": 300,
+    "lp": 3,
+    "max_lp": 3,
+    "alcohol_max": 34,
+    "trick_count": 2,
+    "hand_limit": 7,
+    "soul_capacity": 7,
+    "soul_variety": 13,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 2000000000,
+    "level": 20,
+    "coin": 300,
+    "lp": 3,
+    "max_lp": 3,
+    "alcohol_max": 34,
+    "trick_count": 2,
+    "hand_limit": 7,
+    "soul_capacity": 7,
+    "soul_variety": 13,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "huge_xp_saturate_broadcast_sequence",
+   "inputs": {
+    "amount": 2000000000,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      2000000000
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      20
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      2000000000
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      20
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "negative_total_persists_state",
+   "inputs": {
+    "amount": 10,
+    "rule": null,
+    "level": 1,
+    "total": -100,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": -90,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": -90,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "negative_total_persists_broadcast_sequence",
+   "inputs": {
+    "amount": 10,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      0
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      0
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "hard_mult1.5_state",
+   "inputs": {
+    "amount": 10,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    },
+    "level": 1,
+    "total": 39,
+    "saved_diff": 1,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 49,
+    "level": 3,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 17,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 1,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 49,
+    "level": 3,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 17,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 1,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "hard_mult1.5_broadcast_sequence",
+   "inputs": {
+    "amount": 10,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      73
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      73
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      3
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "final_level_forces_hard_state",
+   "inputs": {
+    "amount": 39,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    },
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 39,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 5,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 39,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 5,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "final_level_forces_hard_broadcast_sequence",
+   "inputs": {
+    "amount": 39,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      58
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      58
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "max_level_override5_state",
+   "inputs": {
+    "amount": 100000,
+    "rule": {
+     "0x180": 5
+    },
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 100000,
+    "level": 5,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 19,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 100000,
+    "level": 5,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 19,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "max_level_override5_broadcast_sequence",
+   "inputs": {
+    "amount": 100000,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      100000
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      100000
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "already_higher_level_state",
+   "inputs": {
+    "amount": 10,
+    "rule": null,
+    "level": 3,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 10,
+    "level": 3,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 17,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 10,
+    "level": 3,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 17,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "already_higher_level_broadcast_sequence",
+   "inputs": {
+    "amount": 10,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      10
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      10
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "posinf_mult_hard_state",
+   "inputs": {
+    "amount": 10,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    },
+    "level": 1,
+    "total": 37,
+    "saved_diff": 1,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 47,
+    "level": 20,
+    "coin": 300,
+    "lp": 3,
+    "max_lp": 3,
+    "alcohol_max": 34,
+    "trick_count": 2,
+    "hand_limit": 7,
+    "soul_capacity": 7,
+    "soul_variety": 13,
+    "difficulty": 1,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 47,
+    "level": 20,
+    "coin": 300,
+    "lp": 3,
+    "max_lp": 3,
+    "alcohol_max": 34,
+    "trick_count": 2,
+    "hand_limit": 7,
+    "soul_capacity": 7,
+    "soul_variety": 13,
+    "difficulty": 1,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "posinf_mult_hard_broadcast_sequence",
+   "inputs": {
+    "amount": 10,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      2147483647
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      20
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      2147483647
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      20
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_with_1ec0_a0_extra_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 16,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 16,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_with_1ec0_a0_extra_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      16
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      16
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag0_f1ec0_a0_b0_order_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 16,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 16,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag0_f1ec0_a0_b0_order_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      16
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      16
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag1_f1ec0_cached_same_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 0,
+    "f1e8": 16,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 16,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 16,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag1_f1ec0_cached_same_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 0,
+    "f1e8": 16,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag0_f1ec1_alc_changed_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag0_f1ec1_alc_changed_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 1,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=0"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag1_f1ec0_base5_state",
+   "inputs": {
+    "amount": 50,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 5
+   },
+   "exe_emulated": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 21,
+    "alcohol_max_base": 5
+   },
+   "port_model": {
+    "total_xp": 50,
+    "level": 2,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 21,
+    "alcohol_max_base": 5
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "levelup_flag1_f1ec0_base5_broadcast_sequence",
+   "inputs": {
+    "amount": 50,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 5
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      21
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      50
+     ]
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      21
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp150_flag0_f1ec0_lp_c0_order_state",
+   "inputs": {
+    "amount": 150,
+    "rule": null,
+    "level": 1,
+    "total": 0,
+    "saved_diff": 0,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 150,
+    "level": 5,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 19,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 19,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 150,
+    "level": 5,
+    "coin": 300,
+    "lp": 1,
+    "max_lp": 1,
+    "alcohol_max": 19,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 4,
+    "soul_variety": 7,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 19,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "xp150_flag0_f1ec0_lp_c0_order_broadcast_sequence",
+   "inputs": {
+    "amount": 150,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      150
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      19
+     ]
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      150
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      19
+     ]
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      5
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "posinf_mult_hard_flag0_f1ec0_state",
+   "inputs": {
+    "amount": 10,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": Infinity
+     }
+    },
+    "level": 1,
+    "total": 37,
+    "saved_diff": 1,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": {
+    "total_xp": 47,
+    "level": 20,
+    "coin": 300,
+    "lp": 3,
+    "max_lp": 3,
+    "alcohol_max": 34,
+    "trick_count": 2,
+    "hand_limit": 7,
+    "soul_capacity": 7,
+    "soul_variety": 13,
+    "difficulty": 1,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 34,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 47,
+    "level": 20,
+    "coin": 300,
+    "lp": 3,
+    "max_lp": 3,
+    "alcohol_max": 34,
+    "trick_count": 2,
+    "hand_limit": 7,
+    "soul_capacity": 7,
+    "soul_variety": 13,
+    "difficulty": 1,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 1,
+    "cached_alcohol_flag": 0,
+    "cached_alcohol": 34,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "field-equal={'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "posinf_mult_hard_flag0_f1ec0_broadcast_sequence",
+   "inputs": {
+    "amount": 10,
+    "f1ec": 0,
+    "f1e8": 0,
+    "f240": 0
+   },
+   "exe_emulated": [
+    [
+     "0x158",
+     [
+      2147483647
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      34
+     ]
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      20
+     ]
+    ]
+   ],
+   "port_model": [
+    [
+     "0x158",
+     [
+      2147483647
+     ]
+    ],
+    [
+     "0xb0",
+     1
+    ],
+    [
+     "0xa0",
+     [
+      0,
+      34
+     ]
+    ],
+    [
+     "0xc0",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "0x148",
+     [
+      1,
+      20
+     ]
+    ]
+   ],
+   "equal": true,
+   "status": "MATCH",
+   "note": "progress_lookup_calls=1"
+  },
+  {
+   "group": "add_battle_xp",
+   "name": "rows_null_early_state",
+   "inputs": {
+    "rows": null
+   },
+   "exe_emulated": {
+    "total_xp": 10,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 0,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "port_model": {
+    "total_xp": 10,
+    "level": 1,
+    "coin": 300,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 0,
+    "trick_count": 0,
+    "hand_limit": 0,
+    "soul_capacity": 0,
+    "soul_variety": 0,
+    "difficulty": 0,
+    "current_game_level": 1,
+    "run_alcohol_consumed": 0,
+    "broadcast_flag": 0,
+    "cached_alcohol_flag": 1,
+    "cached_alcohol": 0,
+    "alcohol_max_base": 0
+   },
+   "equal": true,
+   "status": "MATCH",
+   "note": "{'total_xp': True, 'level': True, 'coin': True, 'lp': True, 'max_lp': True, 'alcohol_max': True, 'trick_count': True, 'hand_limit': True, 'soul_capacity': True, 'soul_variety': True, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': True, 'cached_alcohol_flag': True, 'cached_alcohol': True, 'alcohol_max_base': True}"
+  }
+ ]
+}
