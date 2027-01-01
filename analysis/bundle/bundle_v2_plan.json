@@ -1,0 +1,3469 @@
+{
+  "base_main_commit": "3465752bcd2e667b08ffd4f3a5f4b640377ec3fc",
+  "baseline": {
+    "budget_report": {
+      "bytes": 22408,
+      "path": "analysis/bundle/budget_report.json",
+      "sha256": "b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701"
+    },
+    "budget_report_consistency": true,
+    "build_id": "game-bundle-v1",
+    "canonical_entry_order": true,
+    "canonical_pack_order": true,
+    "entry_summary": {
+      "by_codec": {
+        "none": 2171,
+        "zlib": 462
+      },
+      "by_residency": {
+        "ondemand": 2400,
+        "preload": 154,
+        "resident": 6,
+        "stream": 73
+      },
+      "by_type": {
+        "audio": 890,
+        "data": 374,
+        "font": 17,
+        "raw": 89,
+        "texture": 1178,
+        "video": 85
+      }
+    },
+    "fragment_drift": [
+      {
+        "bytes": 843707,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 1101,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/textures/texture_fragment.json",
+        "id": "x01",
+        "matches_v1_lock": true,
+        "sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80",
+        "v1_lock": {
+          "bytes": 843707,
+          "entries_included": 1101,
+          "fragment": "analysis/textures/texture_fragment.json",
+          "sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+        }
+      },
+      {
+        "bytes": 509104,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 890,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/audio/audio_fragment.json",
+        "id": "x02",
+        "matches_v1_lock": true,
+        "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+        "v1_lock": {
+          "bytes": 509104,
+          "entries_included": 890,
+          "fragment": "analysis/audio/audio_fragment.json",
+          "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+        }
+      },
+      {
+        "bytes": 10723,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 17,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/fonts/font_fragment.json",
+        "id": "x03",
+        "matches_v1_lock": true,
+        "sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b",
+        "v1_lock": {
+          "bytes": 10723,
+          "entries_included": 17,
+          "fragment": "analysis/fonts/font_fragment.json",
+          "sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+        }
+      },
+      {
+        "bytes": 824,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 1,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/localization/localization_fragment.json",
+        "id": "x04",
+        "matches_v1_lock": true,
+        "sha256": "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63",
+        "v1_lock": {
+          "bytes": 824,
+          "entries_included": 1,
+          "fragment": "analysis/localization/localization_fragment.json",
+          "sha256": "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63"
+        }
+      },
+      {
+        "bytes": 9607,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 25,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/gameplay/gameplay_fragment.json",
+        "id": "x05",
+        "matches_v1_lock": true,
+        "sha256": "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c",
+        "v1_lock": {
+          "bytes": 9607,
+          "entries_included": 25,
+          "fragment": "analysis/gameplay/gameplay_fragment.json",
+          "sha256": "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c"
+        }
+      },
+      {
+        "bytes": 629,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 2,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/gameplay/story_fragment.json",
+        "id": "x06",
+        "matches_v1_lock": true,
+        "sha256": "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce",
+        "v1_lock": {
+          "bytes": 629,
+          "entries_included": 2,
+          "fragment": "analysis/gameplay/story_fragment.json",
+          "sha256": "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce"
+        }
+      },
+      {
+        "bytes": 713,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 1,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/ui/ui_fragment.json",
+        "id": "x07",
+        "matches_v1_lock": true,
+        "sha256": "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2",
+        "v1_lock": {
+          "bytes": 713,
+          "entries_included": 1,
+          "fragment": "analysis/ui/ui_fragment.json",
+          "sha256": "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2"
+        }
+      },
+      {
+        "bytes": 128186,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 354,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/models/model_fragment.json",
+        "id": "x08",
+        "matches_v1_lock": true,
+        "sha256": "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23",
+        "v1_lock": {
+          "bytes": 128186,
+          "entries_included": 354,
+          "fragment": "analysis/models/model_fragment.json",
+          "sha256": "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23"
+        }
+      },
+      {
+        "bytes": 98510,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 152,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/flipbooks/flipbook_fragment.json",
+        "id": "x09",
+        "matches_v1_lock": true,
+        "sha256": "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6",
+        "v1_lock": {
+          "bytes": 98510,
+          "entries_included": 152,
+          "fragment": "analysis/flipbooks/flipbook_fragment.json",
+          "sha256": "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6"
+        }
+      },
+      {
+        "bytes": 58122,
+        "diff_examples": [],
+        "diff_field_counts": {},
+        "entries": 85,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 0,
+        "fragment": "analysis/video/video_fragment_uniform720.json",
+        "id": "x10",
+        "matches_v1_lock": false,
+        "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+        "v1_lock": {
+          "bytes": 60170,
+          "entries_included": 85,
+          "fragment": "analysis/video/video_fragment_uniform720.json",
+          "sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32"
+        }
+      },
+      {
+        "bytes": 2993,
+        "diff_examples": [
+          {
+            "diffs": {
+              "raw_size": {
+                "current_fragment": 43321,
+                "v1_manifest": 25243
+              },
+              "sha256": {
+                "current_fragment": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+                "v1_manifest": "024c80ae72d6ee0a9e635c255418f9bfc6be3ff97d692f8294008ec2dcbf8f23"
+              },
+              "size": {
+                "current_fragment": 43321,
+                "v1_manifest": 25243
+              }
+            },
+            "path": "data/config/boot_config"
+          },
+          {
+            "diffs": {
+              "raw_size": {
+                "current_fragment": 255568,
+                "v1_manifest": 241039
+              },
+              "sha256": {
+                "current_fragment": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+                "v1_manifest": "921df85c01d7d4668b64dd7e9a536cd2a2bf80943e938363af91b0e05769e520"
+              },
+              "size": {
+                "current_fragment": 255568,
+                "v1_manifest": 241039
+              }
+            },
+            "path": "data/config/input_map"
+          },
+          {
+            "diffs": {
+              "sha256": {
+                "current_fragment": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+                "v1_manifest": "cdc5b9d2d66271606376060c10b17f93948fbc67aaa640feeabaf42084e50d31"
+              },
+              "size": {
+                "current_fragment": 3480,
+                "v1_manifest": 3479
+              }
+            },
+            "path": "data/config/replay_version"
+          },
+          {
+            "diffs": {
+              "raw_size": {
+                "current_fragment": 49914,
+                "v1_manifest": 46310
+              },
+              "sha256": {
+                "current_fragment": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+                "v1_manifest": "569ae5e2b0a7297cbfa765773616a076e0b379bad3adafe72d356b132e63d7c9"
+              },
+              "size": {
+                "current_fragment": 49914,
+                "v1_manifest": 46310
+              }
+            },
+            "path": "data/config/save_schema"
+          }
+        ],
+        "diff_field_counts": {
+          "raw_size": 3,
+          "sha256": 4,
+          "size": 4
+        },
+        "entries": 5,
+        "entries_missing_in_v1_manifest": 0,
+        "entries_with_diffs": 4,
+        "fragment": "analysis/config/config_fragment.json",
+        "id": "x11",
+        "matches_v1_lock": false,
+        "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+        "v1_lock": {
+          "bytes": 2993,
+          "entries_included": 5,
+          "fragment": "analysis/config/config_fragment.json",
+          "sha256": "b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b"
+        }
+      }
+    ],
+    "generated_utc": "2026-01-01T00:00:00Z",
+    "label": "bundle-uniform720-v1",
+    "lock": {
+      "bytes": 21241,
+      "path": "analysis/bundle/bundle_lock.json",
+      "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5"
+    },
+    "lock_consistency": true,
+    "manifest": {
+      "build_id": "game-bundle-v1",
+      "bytes": 1111625,
+      "entries": 2633,
+      "generated_utc": "2026-01-01T00:00:00Z",
+      "loose": 85,
+      "packs": 10,
+      "path": "analysis/bundle/manifest.json",
+      "schema": "dg.asset-manifest/1",
+      "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+    },
+    "pack_layout_check": {
+      "details": [
+        {
+          "entries": 6,
+          "id": "core",
+          "index_size": 427,
+          "manifest_bytes": 915955,
+          "matches": true,
+          "pack_alignment": 16,
+          "recomputed_bytes": 915955
+        },
+        {
+          "entries": 370,
+          "id": "data",
+          "index_size": 31474,
+          "manifest_bytes": 2321633,
+          "matches": true,
+          "pack_alignment": 16,
+          "recomputed_bytes": 2321633
+        },
+        {
+          "entries": 15,
+          "id": "fonts",
+          "index_size": 1094,
+          "manifest_bytes": 41789450,
+          "matches": true,
+          "pack_alignment": 16,
+          "recomputed_bytes": 41789450
+        },
+        {
+          "entries": 131,
+          "id": "ui",
+          "index_size": 13831,
+          "manifest_bytes": 73603712,
+          "matches": true,
+          "pack_alignment": 256,
+          "recomputed_bytes": 73603712
+        },
+        {
+          "entries": 6,
+          "id": "audio",
+          "index_size": 388,
+          "manifest_bytes": 5059540,
+          "matches": true,
+          "pack_alignment": 256,
+          "recomputed_bytes": 5059540
+        },
+        {
+          "entries": 31,
+          "id": "audio_bgm",
+          "index_size": 2032,
+          "manifest_bytes": 566989288,
+          "matches": true,
+          "pack_alignment": 4096,
+          "recomputed_bytes": 566989288
+        },
+        {
+          "entries": 144,
+          "id": "audio_se",
+          "index_size": 10285,
+          "manifest_bytes": 59436256,
+          "matches": true,
+          "pack_alignment": 256,
+          "recomputed_bytes": 59436256
+        },
+        {
+          "entries": 709,
+          "id": "audio_voice",
+          "index_size": 57527,
+          "manifest_bytes": 358782048,
+          "matches": true,
+          "pack_alignment": 4096,
+          "recomputed_bytes": 358782048
+        },
+        {
+          "entries": 1047,
+          "id": "textures",
+          "index_size": 129971,
+          "manifest_bytes": 1064824576,
+          "matches": true,
+          "pack_alignment": 256,
+          "recomputed_bytes": 1064824576
+        },
+        {
+          "entries": 89,
+          "id": "misc",
+          "index_size": 6724,
+          "manifest_bytes": 251166996,
+          "matches": true,
+          "pack_alignment": 16,
+          "recomputed_bytes": 251166996
+        }
+      ],
+      "packs_checked": 10,
+      "packs_matching_recomputed_layout": 10
+    },
+    "packs": [
+      {
+        "bytes": 915955,
+        "entries": 6,
+        "id": "core",
+        "kind": "core",
+        "path": "packs/core.dgpack",
+        "priority": 0,
+        "sha256": "135f795c2a424ddd481f0112b17ff8bbb12eba48b8952f9dde9684c41a872f69",
+        "stored_entries": 6,
+        "zlib_entries": 0
+      },
+      {
+        "bytes": 2321633,
+        "entries": 370,
+        "id": "data",
+        "kind": "data",
+        "path": "packs/data.dgpack",
+        "priority": 32,
+        "sha256": "781c47e4fd890ecb09d5dae7c3986fc3d180277cdf7dbffe47d50d16f1a25cde",
+        "stored_entries": 0,
+        "zlib_entries": 370
+      },
+      {
+        "bytes": 41789450,
+        "entries": 15,
+        "id": "fonts",
+        "kind": "font",
+        "path": "packs/fonts.dgpack",
+        "priority": 32,
+        "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+        "stored_entries": 0,
+        "zlib_entries": 15
+      },
+      {
+        "bytes": 73603712,
+        "entries": 131,
+        "id": "ui",
+        "kind": "ui",
+        "path": "packs/ui.dgpack",
+        "priority": 32,
+        "sha256": "cd13831cfc9902cf9383c89086c4ef50b50a8d3c1a2666efcef4783916fc9aab",
+        "stored_entries": 118,
+        "zlib_entries": 13
+      },
+      {
+        "bytes": 5059540,
+        "entries": 6,
+        "id": "audio",
+        "kind": "audio",
+        "path": "packs/audio.dgpack",
+        "priority": 96,
+        "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+        "stored_entries": 6,
+        "zlib_entries": 0
+      },
+      {
+        "bytes": 566989288,
+        "entries": 31,
+        "id": "audio_bgm",
+        "kind": "audio",
+        "path": "packs/audio_bgm.dgpack",
+        "priority": 96,
+        "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+        "stored_entries": 31,
+        "zlib_entries": 0
+      },
+      {
+        "bytes": 59436256,
+        "entries": 144,
+        "id": "audio_se",
+        "kind": "audio",
+        "path": "packs/audio_se.dgpack",
+        "priority": 96,
+        "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+        "stored_entries": 144,
+        "zlib_entries": 0
+      },
+      {
+        "bytes": 358782048,
+        "entries": 709,
+        "id": "audio_voice",
+        "kind": "audio",
+        "path": "packs/audio_voice.dgpack",
+        "priority": 96,
+        "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+        "stored_entries": 709,
+        "zlib_entries": 0
+      },
+      {
+        "bytes": 1064824576,
+        "entries": 1047,
+        "id": "textures",
+        "kind": "texture",
+        "path": "packs/textures.dgpack",
+        "priority": 128,
+        "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+        "stored_entries": 983,
+        "zlib_entries": 64
+      },
+      {
+        "bytes": 251166996,
+        "entries": 89,
+        "id": "misc",
+        "kind": "misc",
+        "path": "packs/misc.dgpack",
+        "priority": 160,
+        "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+        "stored_entries": 89,
+        "zlib_entries": 0
+      }
+    ],
+    "sha256_index": {
+      "bytes": 15061,
+      "path": "analysis/bundle/sha256_index.json",
+      "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a"
+    },
+    "sha256_index_consistency": true,
+    "sha256_index_file_count": 96,
+    "sha256sums": {
+      "bytes": 8165,
+      "path": "analysis/bundle/SHA256SUMS",
+      "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e"
+    },
+    "sha256sums_consistency": true,
+    "totals": {
+      "budget_bytes": 2684354560,
+      "budget_compliant": true,
+      "entries_loose": 85,
+      "entries_packed": 2548,
+      "entries_total": 2633,
+      "headroom_bytes": 141078737,
+      "loose_bytes": 118386369,
+      "pack_bytes": 2424889454,
+      "packs": 10,
+      "percent_of_budget": 94.7444,
+      "total_bytes": 2543275823
+    },
+    "validator": {
+      "builtin_schema_errors": 0,
+      "command": "python tools/ps4/validate_asset_manifest.py analysis/bundle/manifest.json --no-jsonschema",
+      "jsonschema": "builtin-only (jsonschema package not installed)",
+      "note": "Schema+semantics and metadata/layout consistency are reverified here from committed files; pack payload bytes are not committed on this VM.",
+      "payloads_verified": false,
+      "semantic_errors": 0
+    }
+  },
+  "commands": {
+    "build_v2": "python tools/assets/build_game_bundle.py --out build/assets/bundle_uniform720 --build-id game-bundle-v2 --generated-utc 2026-01-01T00:00:00Z --video-variant uniform720 --fragment-overlay build/assets/v2_overlay --extra-fragment analysis/fonts/font_atlas_fragment.json --check-determinism --json",
+    "emit_overlay": "python tools/assets/bundle_v2_plan.py --emit-overlay build/assets/v2_overlay",
+    "p66_package_full": "python scripts/ps4/package_full.py --mode full --bundle-dir build/assets/bundle_uniform720 --reference-dir analysis/bundle_v2 --elf out/drunken_goddess.elf --out out --shader-dir build/assets/shaders --prepared-movies-manifest build/assets/prepared_movies_manifest.json",
+    "p66_reference_create": "python scripts/ps4/bundle_reference.py create --bundle-dir build/assets/bundle_uniform720 --out analysis/bundle_v2 --label bundle-uniform720-v2 --generated-utc 2026-01-01T00:00:00Z",
+    "p66_reference_verify": "python scripts/ps4/bundle_reference.py verify --reference-dir analysis/bundle_v2",
+    "p66_release_split": "python scripts/ps4/release_split.py split --pkg out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --report out/package-report.json --build-info out/build-info.txt --reproduce out/reproduce.sh --out out/release",
+    "validate_candidate_payloads": "python tools/ps4/validate_asset_manifest.py build/assets/bundle_uniform720/manifest.json --root build/assets/bundle_uniform720 --verify-payloads",
+    "verify_plan": "python tools/assets/bundle_v2_plan.py --check",
+    "verify_v1_manifest": "python tools/ps4/validate_asset_manifest.py analysis/bundle/manifest.json --no-jsonschema",
+    "verify_x13_atlas": "python tools/assets/bake_font_atlas.py --check --json"
+  },
+  "delta": {
+    "additions": [
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 0,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 0 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_000",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "0ace7bae973a706059e715779be3a7d9b3f8938dee08f1f7a6f8e95dc41bcfb6",
+        "source": "atlas/font_atlas_000.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 1,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 1 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_001",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "7f65632d0c183f6d289030448504bb36978b231dc2f1ee855832455bd54e74e2",
+        "source": "atlas/font_atlas_001.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 2,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 2 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_002",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "ebf141b18d1d067ff992c201f3fa250d58a2d069de9b66d62b6a432a7db35ded",
+        "source": "atlas/font_atlas_002.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 3,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 3 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_003",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "f3f848382873fc064c442cb73135a65ac0ce1d309e613edc6057d09a9335901c",
+        "source": "atlas/font_atlas_003.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 4,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 4 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_004",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "4fb23ceb84c39b74598679e6531bc2282cb891255e9d8222f403a2c8c56949b9",
+        "source": "atlas/font_atlas_004.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 5,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 5 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_005",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "b8c81831eddd6dd06568e40468b2b48d2034844e4af7d38c43f5f16f0abf2671",
+        "source": "atlas/font_atlas_005.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 6,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 6 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_006",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "0ab9d2a3424703ae6b36a1d1e7b29671f5c75d1f2ec23c92fa2d27e19133b267",
+        "source": "atlas/font_atlas_006.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 7,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 7 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_007",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "881de87046144d71593cce1144944cd3c8a48f2669c575fafd5c0b9e0f61f2f0",
+        "source": "atlas/font_atlas_007.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 8,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 8 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_008",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "1b4f2597f3269c51371470a97135441377547e1abea661ec8f4ed65ad2714f7a",
+        "source": "atlas/font_atlas_008.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 9,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 9 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_009",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "55c3a48782c234efe8037e7f21afe428ea92de618a8d08ef5f137c1d0d1c3cbf",
+        "source": "atlas/font_atlas_009.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 10,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 10 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_010",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "f85ba9c09ad702056238199358ed86ca1da822695bbbfae25415f27b784fad64",
+        "source": "atlas/font_atlas_010.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 11,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 11 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_011",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "2138fbc8c8ce0f6b0379e14d5cc02536b4353f44a7c5d24a99cb2081f03e085e",
+        "source": "atlas/font_atlas_011.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 12,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 12 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_012",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "946986c812d63a8b8566e9294616586c429afd9a6b01e6e97aa7deb0af3088b6",
+        "source": "atlas/font_atlas_012.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 13,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 13 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_013",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "ebd478548e6ca310e50c60501713e1e7daf357368d22ce31f51a47bd313aa63f",
+        "source": "atlas/font_atlas_013.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 14,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 14 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_014",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "3e4332755f1a3492bbe0985e45fabff80a1ab5e5173a892b15749b4f391cd37d",
+        "source": "atlas/font_atlas_014.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 15,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 15 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_015",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "f5e2920d17cd9d94724014be8a409f5fa147ee3b30ee35b28d92d9c7c3be408a",
+        "source": "atlas/font_atlas_015.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 16,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 16 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_016",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "5bc1aea3b7ad161870c1b8de970751dca8fe012d0378805063f4712ec1e15cb1",
+        "source": "atlas/font_atlas_016.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 17,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 17 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_017",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "6791a7ebe4da839e39532fb0d87286c0f2efe32f5d5a3172b0b7b2fbe903e131",
+        "source": "atlas/font_atlas_017.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 18,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 18 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_018",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "0b3b5f478db9e07d03f63c59409dae62b770f8bee7d15a932ae17dfce998bd93",
+        "source": "atlas/font_atlas_018.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 19,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 19 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_019",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "d0fb6a5c5fd0b9c7e3fe15b87e73999392856fd37d45f82b6ffe306da29da20d",
+        "source": "atlas/font_atlas_019.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 20,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 20 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_020",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "06e650f3c49c0edc4905ba124b314ad9504932c097f0b551d02edb11fca7ca21",
+        "source": "atlas/font_atlas_020.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 21,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 21 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_021",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "150161c6d2e7e79ddc45e7d420d42e720d939cf1f4840ae90bd6d7909818896a",
+        "source": "atlas/font_atlas_021.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 22,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 22 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_022",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "fac22f329afc713e8b1134cd40232a935e951cc997c24cec71450cb95d419eb6",
+        "source": "atlas/font_atlas_022.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 23,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 23 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_023",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "8796e0e880b2d198ca5be3f4fc9ef4395aee6e58a480a14a79d9442d6b113b7a",
+        "source": "atlas/font_atlas_023.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 24,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 24 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_024",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "889281b7c2316f8670fc83be497fa79a3ca326786846c3eff74edc56356d1930",
+        "source": "atlas/font_atlas_024.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 25,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 25 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_025",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "bbbf47a65a549ccc642e7aea8d0ece487cf0023d479da842f9859ddde1b8c897",
+        "source": "atlas/font_atlas_025.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 26,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 26 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_026",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "183e40f1c690b6208ab1b0f7e1086822be7f5ded994cd516e5d232a2b2869f33",
+        "source": "atlas/font_atlas_026.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 27,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 27 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_027",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "cf491c9f9ddbc6ae5bb1c55617eacabba338bd0a955f4a973025a7a4f2804910",
+        "source": "atlas/font_atlas_027.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 28,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 28 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_028",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "96ed78aad7957149e66a7831caa5434c2666fd1e35abe905d8b47836eb00318b",
+        "source": "atlas/font_atlas_028.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 29,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 29 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_029",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "91cecf2873e4cd27da6787f1090c23e0ccf8a9a38d23f4cba2ee5563e2bdf018",
+        "source": "atlas/font_atlas_029.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 30,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 30 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_030",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "e228c8b497e22b7191f8305f46447c811d6deb255f1968ead8a504022b1e0ed1",
+        "source": "atlas/font_atlas_030.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 31,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 31 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_031",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "67f6fc22d693e20021439ba0a327f1d3cdb018c18eb5b6b1141e150dd66a2e65",
+        "source": "atlas/font_atlas_031.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 32,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 32 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_032",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "c7782c1022527e4693572b02d79649e7a7f34d8c6b84db76798512fa4652ce31",
+        "source": "atlas/font_atlas_032.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 33,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 33 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_033",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "48b6e6d11cf020d0fcc761e3e4a85f56416cab49032f771db52198172f4e06c7",
+        "source": "atlas/font_atlas_033.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 34,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 34 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_034",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "6f0be0c4ff6bdb080f213fb48db910e600c5fa8faac80a81bdde9a4b965ee9b8",
+        "source": "atlas/font_atlas_034.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 35,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 35 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_035",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "af3f4e4cc9b38ce72cf579c39ad733efdbe511830040068d892735889c27dc2a",
+        "source": "atlas/font_atlas_035.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 36,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 36 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_036",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "ae1ed5e2e41010dcc7f929cb25547048146ef836d1e3f455a1b44ed03cd77a85",
+        "source": "atlas/font_atlas_036.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 37,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 37 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_037",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "e19f8d13675a9af972095f7a648bae37bbaea2c5cb555782555c541287e3766c",
+        "source": "atlas/font_atlas_037.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 38,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 38 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_038",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "b2bf0dc728da1b0e379e58119aa4d9aa8f862f2325d7fad3eb2799b759ca477d",
+        "source": "atlas/font_atlas_038.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 39,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 39 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_039",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "e9d262b4486e6fd0ce002a8c633b7aff3b96b89ef40511824af00aa287cb270e",
+        "source": "atlas/font_atlas_039.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 40,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 40 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_040",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "8f323d9031d84f913dd599f013c3730d711e1fb061ebdd50e62459f2347ac420",
+        "source": "atlas/font_atlas_040.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 41,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 41 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_041",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "e8c0bb6ba24805e68f83f483d3325737a843346bf014def1ffc5c9d03f7030d6",
+        "source": "atlas/font_atlas_041.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 42,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 42 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_042",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "fbaf1b02117f7fac1d92a40dd51d7930869a3cac43e72d15eeede9715d38a8c2",
+        "source": "atlas/font_atlas_042.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 43,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 43 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_043",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "fc29517afca3324e1cca6574cc750b5a9cb21c343da547cc237ff54d8b3a832d",
+        "source": "atlas/font_atlas_043.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 44,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 44 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_044",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "990dd512058b35f6291ff9833315d7dec0a147782abbd2a0d6dc3639ccf9b06f",
+        "source": "atlas/font_atlas_044.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 45,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 45 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_045",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "9f9e1706068472efb5952cdf3493a0ef881fbe89efa0cd28364a2d6f5042d89d",
+        "source": "atlas/font_atlas_045.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 256,
+        "codec": "zlib",
+        "format": "r8",
+        "fragment_entry_index": 46,
+        "gpu_direct": true,
+        "meta": {
+          "height": 1024,
+          "mip_count": 1,
+          "pitch_bytes": 1024,
+          "pixel_format": "r8",
+          "srgb": false,
+          "width": 1024
+        },
+        "note": "x13 pre-baked font glyph atlas page 46 (r8, 1024x1024, covered by data/ui/font_atlas)",
+        "pack": "ui",
+        "path": "textures/ui/font_atlas/font_atlas_046",
+        "priority": 32,
+        "raw_size": 1048576,
+        "residency": "preload",
+        "sha256": "4be2ede663d5c4b9e0634224c542e1a8c8f3af341ce2a0a86aacdd146732db78",
+        "source": "atlas/font_atlas_046.r8",
+        "storage": "pack",
+        "stored_size": null,
+        "stored_size_bounds": [
+          1,
+          943718
+        ],
+        "type": "texture"
+      },
+      {
+        "align": 16,
+        "codec": "zlib",
+        "format": "json",
+        "fragment_entry_index": 47,
+        "gpu_direct": false,
+        "meta": {
+          "dataset": "font_atlas_manifest",
+          "encoding": "utf-8",
+          "schema": "dg.font-atlas/1"
+        },
+        "note": "x13 dg.font-atlas/1 metrics manifest: pages, per-face/size glyph rects+metrics, line metrics, kerning, missing boxes, replacement codepoints",
+        "offset": 1357664,
+        "pack": "data",
+        "path": "data/ui/font_atlas",
+        "priority": 32,
+        "raw_size": 4096679,
+        "residency": "preload",
+        "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+        "source": "atlas/font_atlas_manifest.json",
+        "storage": "pack",
+        "stored_size": 1071421,
+        "stored_size_bounds": [
+          1071421,
+          1071421
+        ],
+        "type": "data"
+      }
+    ],
+    "blocked": [
+      {
+        "asset_name": "MP_MainGame_Runskill_Video",
+        "bundle_action": "not_added_no_fake_entry",
+        "bundle_fragment": null,
+        "chunk_count": 1,
+        "classes": [
+          "MediaTexture"
+        ],
+        "container_file": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+        "container_id": "d974a3e09175fabc",
+        "converted_file_count": 0,
+        "derived_inventory_match": true,
+        "derived_status": "skipped",
+        "export_class": "UMediaTexture",
+        "id": "p53_missing_media_texture_mp_main_game_runskill_video",
+        "package": "/Game/Bacchus/Art/UI/MainGame/RunSkill/MP_MainGame_Runskill_Video",
+        "package_id": "0a054877787501e2",
+        "package_type": "uasset",
+        "pak_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/MainGame/RunSkill/MP_MainGame_Runskill_Video.uasset",
+        "reason": "Texture inventory marks this MediaTexture skipped with zero converted payloads; no source texture bytes or x01 fragment entry exist to hash or size.",
+        "referenced_by_widget": "/Game/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill",
+        "roles": [
+          "media_texture",
+          "texture"
+        ],
+        "source_task": "p53",
+        "status": "blocked_no_converted_payload",
+        "uasset_bytes": 495,
+        "uasset_sha256": "bd75a5b523a15881d0cad488b0755d91504f8473f3508feb2d3671d4fa7c17f4",
+        "unblock": "Decode/represent the MediaTexture runtime source or converted payload, then add a real texture/data fragment entry with observed size+sha256 and re-run bundle_v2_plan.py."
+      },
+      {
+        "bundle_action": "not_added_no_fake_entries",
+        "classes_present": [
+          "Material",
+          "MaterialInstanceConstant",
+          "PaperSprite",
+          "NiagaraSystem",
+          "MediaTexture",
+          "CBS_ScriptAsset",
+          "BCS_StaffRollDataAsset",
+          "DataTable",
+          "BCS_DrinkDataAsset",
+          "BCS_SkillItemDataAsset",
+          "BCS_TipsDataAsset"
+        ],
+        "count": 32,
+        "id": "p53_non_widget_payloads_without_committed_decoders",
+        "packages": [
+          "/CommonUI/M_UI_HoldProgress",
+          "/CommonUI/M_UI_VirtualPointer",
+          "/Game/Bacchus/Art/PostProcess/PP_RunSkill_Inst",
+          "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite",
+          "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_BurnPBake",
+          "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_UI_BurnFireField",
+          "/Game/Bacchus/Art/Prop/Skill/BurnFX/NS_CardBurnFX",
+          "/Game/Bacchus/Art/Prop/Skill/Material/M_SkillCard",
+          "/Game/Bacchus/Art/Prop/Skill/Material/M_SkillCardBurn",
+          "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_ChromaKeySimple",
+          "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation",
+          "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey",
+          "/Game/Bacchus/Art/UI/Font/MI_FontGlow_Outline",
+          "/Game/Bacchus/Art/UI/Font/MI_FontGlow_Outline_BlackBelt",
+          "/Game/Bacchus/Art/UI/MainGame/RunSkill/MP_MainGame_Runskill_Video",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Pose",
+          "/Game/Bacchus/EventScript/Menu/CS_Menu_Exit",
+          "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll",
+          "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+          "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+          "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+          "/Game/Bacchus/EventScript/Title/CS_Title_Settings",
+          "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+          "/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips",
+          "/Game/Bacchus/Movie/Event/M_EventScript",
+          "/Game/Bacchus/Movie/Logo/MP_Logo_Video_Mat"
+        ],
+        "reason": "p53 records real package hashes/paths but these payload graphs are owned by material/flipbook/data/script decoders and have no converted bundle payloads yet.",
+        "source_task": "p53",
+        "status": "blocked_upstream_decoders",
+        "unblock": "Each owning decoder delivers real converted payloads + fragment entries; then extend delta and re-check the 2.5 GiB budget."
+      },
+      {
+        "bundle_action": "not_added_no_fake_entries",
+        "count": 4,
+        "id": "p53_media_player_runtime_source_binding",
+        "packages": [
+          "/Game/Bacchus/Art/UI/Boot/MP_Boot_Fam",
+          "/Game/Bacchus/Art/UI/MainGame/RunSkill/MP_MainGame_Runskill",
+          "/Game/Bacchus/Movie/Event/MP_EventScript",
+          "/Game/Bacchus/Movie/Logo/MP_Logo"
+        ],
+        "reason": "MediaPlayer packages have empty imports; the played movie source is assigned at runtime. The 85 real uniform720 MP4 payloads are already in v1 and unchanged.",
+        "source_task": "p53",
+        "status": "blocked_runtime_binding",
+        "unblock": "Recover runtime Kismet/widget property assignments and map them to the existing video/movie_XX entries or add missing sources only if real payloads exist."
+      },
+      {
+        "bundle_action": "not_added_no_fragment",
+        "catalog_counts": {
+          "catalog_classes_total": 25,
+          "classes_with_extracted_assets": 24,
+          "extracted_assets": 235,
+          "inventory_bcs_dataasset_assets": 237,
+          "schema_only_assets": 2,
+          "table_rows": 1384,
+          "tables": 3
+        },
+        "id": "p58_dataasset_catalog_extracted_analysis_only",
+        "reason": "The 235 DataAssets and 3 tables exist as extracted analysis JSON under analysis/gameplay/extracted; x05/x06 fragments on main are unchanged and no new dg.asset-fragment/1 was delivered.",
+        "source_task": "p58",
+        "status": "extracted_analysis_json_not_bundle_fragment",
+        "unblock": "If gameplay runtime needs additional serialized assets, the owning task must emit a real committed fragment plus converted payloads/hashes; do not synthesize entries from catalog summaries."
+      },
+      {
+        "audit": "analysis/asset_gap_audit.json",
+        "bundle_action": "already_present_no_delta",
+        "existing_v1_entry": {
+          "codec": "none",
+          "format": "bgra8",
+          "index": 1371,
+          "pack": "textures",
+          "path": "textures/fab/stylizedrenderingsystem/textures/gradients/t_srs_g_nogradient",
+          "raw_size": 4092,
+          "sha256": "aa42d1223310c839aafe27a1ef5709396349d0f6abbe4a4b3c5d991ee293dbb0",
+          "size": 4092,
+          "type": "texture"
+        },
+        "finding": "T_SRS_G_NoGradient is a real shipped texture already present in v1 at entry index 1371.",
+        "id": "p59_audit_no_new_bundle_payloads",
+        "source_task": "p59",
+        "status": "no_new_bundle_payloads",
+        "unblock": "None for bundle v2; runtime material bindings remain a renderer task."
+      },
+      {
+        "budget_impact_warning": "Anchored v2 headroom is 121,164,769 B (95,600,609 B even at the rule-only ui maximum). Any new 3D/material/texture/audio payloads beyond that require a new plan and budget decision; do not silently exceed 2.5 GiB or 2 GiB packs.",
+        "bundle_action": "not_added_until_real_inventory_and_payloads",
+        "id": "p57_scene3d_inventory_pending",
+        "observed": "p57 claimed by agent-30 (progress 5); only origin/claims/p57 visible, no delivered scene3d_inventory.json or extra 3D/material payload fragment.",
+        "source_task": "p57",
+        "status": "pending_upstream_inventory",
+        "unblock": "p57 owner delivers real converted payloads, hashes and fragment entries; p84 owner folds them into a v2.1 delta with measured sizes before p30 final build if materially incomplete."
+      }
+    ],
+    "config_unchanged": [
+      {
+        "codec": "zlib",
+        "pack": "data",
+        "path": "data/config/audio_cues",
+        "raw_size": 416091,
+        "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+        "size": 29159,
+        "source": "data/config/audio_cues.json",
+        "zlib_bytes": 29159
+      }
+    ],
+    "config_zlib_audit": [
+      {
+        "codec_requested": "auto",
+        "eligible_for_zlib": false,
+        "path": "data/config/input_map",
+        "raw_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+        "raw_size": 255568,
+        "resolved_codec": "none",
+        "source": "data/config/input_map.json",
+        "stored_size": 255568,
+        "zlib_bytes": 36641,
+        "zlib_level": 6,
+        "zlib_saves_enough": true
+      },
+      {
+        "codec_requested": "auto",
+        "eligible_for_zlib": true,
+        "path": "data/config/audio_cues",
+        "raw_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+        "raw_size": 416091,
+        "resolved_codec": "zlib",
+        "source": "data/config/audio_cues.json",
+        "stored_size": 29159,
+        "zlib_bytes": 29159,
+        "zlib_level": 6,
+        "zlib_saves_enough": true
+      },
+      {
+        "codec_requested": "auto",
+        "eligible_for_zlib": false,
+        "path": "data/config/boot_config",
+        "raw_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+        "raw_size": 43321,
+        "resolved_codec": "none",
+        "source": "data/config/boot_config.json",
+        "stored_size": 43321,
+        "zlib_bytes": 13278,
+        "zlib_level": 6,
+        "zlib_saves_enough": true
+      },
+      {
+        "codec_requested": "auto",
+        "eligible_for_zlib": false,
+        "path": "data/config/save_schema",
+        "raw_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+        "raw_size": 49914,
+        "resolved_codec": "none",
+        "source": "data/config/save_schema.json",
+        "stored_size": 49914,
+        "zlib_bytes": 7934,
+        "zlib_level": 6,
+        "zlib_saves_enough": true
+      },
+      {
+        "codec_requested": "auto",
+        "eligible_for_zlib": true,
+        "path": "data/config/replay_version",
+        "raw_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+        "raw_size": 13496,
+        "resolved_codec": "zlib",
+        "source": "data/config/replay_version.json",
+        "stored_size": 3480,
+        "zlib_bytes": 3480,
+        "zlib_level": 6,
+        "zlib_saves_enough": true
+      }
+    ],
+    "exclusions": [
+      {
+        "bundle_action": "excluded",
+        "count": 8,
+        "id": "p56_editor_ui_wavs",
+        "names": [
+          "UI_Drop_Item_From_ContentBrowser",
+          "UI_Gizmo_Handle_Clicked",
+          "UI_Object_PickUp",
+          "UI_Object_Snaps_To_Another_Actor",
+          "UI_Object_Snaps_To_Grid",
+          "UI_Scaling_Down",
+          "UI_Scaling_Up",
+          "UI_Selection_Changes"
+        ],
+        "raw_bytes": 1521924,
+        "reason": "Engine VREditor-only WAVs flagged in_game_audio=false; never add to bundle or cue resolution.",
+        "source_task": "p56",
+        "status": "excluded_not_game_audio"
+      },
+      {
+        "bundle_action": "not_used",
+        "id": "x10_action_video_policy",
+        "reason": "v1 and v2 use uniform720 (85 MP4, 118,386,369 B). The alternative action policy is 376,766,973 B and would exceed the 2.5 GiB budget.",
+        "status": "not_selected"
+      }
+    ],
+    "meta_patches": [
+      {
+        "authority": "data/gameplay/audio_metadata.json properties.looping=true",
+        "cue_category": "SE",
+        "cue_id": "EVE_END09_SE_NOISE",
+        "cue_name": "EVE_END09_SE_NOISE",
+        "manifest_bytes_changed": false,
+        "metadata_duration_seconds": 1.9887084,
+        "metadata_looping": true,
+        "new": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": true,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 381832,
+          "residency": "ondemand",
+          "sha256": "2ae3c44948804c2c782d97218a9e4a7b9905c592f881d8de886e19555055168d",
+          "size": 381832
+        },
+        "old": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": false,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 381832,
+          "residency": "ondemand",
+          "sha256": "2ae3c44948804c2c782d97218a9e4a7b9905c592f881d8de886e19555055168d",
+          "size": 381832
+        },
+        "path": "audio/se/eve_end09_se_noise",
+        "payload_bytes_unchanged": true
+      },
+      {
+        "authority": "data/gameplay/audio_metadata.json properties.looping=true",
+        "cue_category": "SE",
+        "cue_id": "Footstep_Outside",
+        "cue_name": "Footstep_Outside",
+        "manifest_bytes_changed": false,
+        "metadata_duration_seconds": 8.34375,
+        "metadata_looping": true,
+        "new": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": true,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 1602000,
+          "residency": "ondemand",
+          "sha256": "00cc199dec5577ef8f8fdeae4c8c747dbd78ece8fb10d7552c64eba343673866",
+          "size": 1602000
+        },
+        "old": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": false,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 1602000,
+          "residency": "ondemand",
+          "sha256": "00cc199dec5577ef8f8fdeae4c8c747dbd78ece8fb10d7552c64eba343673866",
+          "size": 1602000
+        },
+        "path": "audio/se/footstep_outside",
+        "payload_bytes_unchanged": true
+      },
+      {
+        "authority": "data/gameplay/audio_metadata.json properties.looping=true",
+        "cue_category": "SE",
+        "cue_id": "T_PRERENDER_PAINFUL",
+        "cue_name": "T_PRERENDER_PAINFUL",
+        "manifest_bytes_changed": false,
+        "metadata_duration_seconds": 10.033334,
+        "metadata_looping": true,
+        "new": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": true,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 1926400,
+          "residency": "ondemand",
+          "sha256": "3f5ae16d54b4fc9f2c72285fa93b14748af15841ecac1855818fd08b0012add6",
+          "size": 1926400
+        },
+        "old": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": false,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 1926400,
+          "residency": "ondemand",
+          "sha256": "3f5ae16d54b4fc9f2c72285fa93b14748af15841ecac1855818fd08b0012add6",
+          "size": 1926400
+        },
+        "path": "audio/se/t_prerender_painful",
+        "payload_bytes_unchanged": true
+      },
+      {
+        "authority": "data/gameplay/audio_metadata.json properties.looping=true",
+        "cue_category": "SE",
+        "cue_id": "TextType_SOUL",
+        "cue_name": "TextType_SOUL",
+        "manifest_bytes_changed": false,
+        "metadata_duration_seconds": 1.508,
+        "metadata_looping": true,
+        "new": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": true,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 289536,
+          "residency": "ondemand",
+          "sha256": "021e98ba51f199dc2390e18dd8e8b5c66307bb6e8169301b9aeca3fa434dc2a7",
+          "size": 289536
+        },
+        "old": {
+          "align": 256,
+          "codec": "none",
+          "meta.loop": false,
+          "pack": "audio_se",
+          "priority": 64,
+          "raw_size": 289536,
+          "residency": "ondemand",
+          "sha256": "021e98ba51f199dc2390e18dd8e8b5c66307bb6e8169301b9aeca3fa434dc2a7",
+          "size": 289536
+        },
+        "path": "audio/se/texttype_soul",
+        "payload_bytes_unchanged": true
+      }
+    ],
+    "removals": [],
+    "summary": {
+      "additions": 48,
+      "additions_by_pack": {
+        "data": 1,
+        "ui": 47
+      },
+      "additions_by_type": {
+        "data": 1,
+        "texture": 47
+      },
+      "additions_raw_bytes": 53379751,
+      "by_codec_v1": {
+        "none": 2171,
+        "zlib": 462
+      },
+      "by_codec_v2": {
+        "none": 2171,
+        "zlib": 510
+      },
+      "by_type_v1": {
+        "audio": 890,
+        "data": 374,
+        "font": 17,
+        "raw": 89,
+        "texture": 1178,
+        "video": 85
+      },
+      "by_type_v2": {
+        "audio": 890,
+        "data": 375,
+        "font": 17,
+        "raw": 89,
+        "texture": 1225,
+        "video": 85
+      },
+      "entries_exactly_unchanged": 2625,
+      "loose_v1": 85,
+      "loose_v2": 85,
+      "meta_patches": 4,
+      "packed_v1": 2548,
+      "packed_v2": 2596,
+      "removals": 0,
+      "updates": 4,
+      "v1_entries": 2633,
+      "v2_entries": 2681
+    },
+    "updates": [
+      {
+        "changed_fields": [
+          "raw_size",
+          "sha256",
+          "size"
+        ],
+        "new": {
+          "align": 16,
+          "codec": "none",
+          "format": "json",
+          "meta": {
+            "dataset": "boot_config",
+            "encoding": "utf-8",
+            "schema": "dg.config.boot_config/1"
+          },
+          "offset": 496,
+          "pack": "core",
+          "path": "data/config/boot_config",
+          "priority": 0,
+          "raw_size": 43321,
+          "residency": "resident",
+          "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+          "size": 43321,
+          "type": "data"
+        },
+        "old": {
+          "align": 16,
+          "codec": "none",
+          "format": "json",
+          "meta": {
+            "dataset": "boot_config",
+            "encoding": "utf-8",
+            "schema": "dg.config.boot_config/1"
+          },
+          "offset": 496,
+          "pack": "core",
+          "priority": 0,
+          "raw_size": 25243,
+          "residency": "resident",
+          "sha256": "024c80ae72d6ee0a9e635c255418f9bfc6be3ff97d692f8294008ec2dcbf8f23",
+          "size": 25243,
+          "type": "data"
+        },
+        "path": "data/config/boot_config",
+        "source": "data/config/boot_config.json",
+        "source_bytes": 43321,
+        "source_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+        "zlib_candidate_bytes": 13278
+      },
+      {
+        "changed_fields": [
+          "raw_size",
+          "sha256",
+          "size"
+        ],
+        "new": {
+          "align": 16,
+          "codec": "none",
+          "format": "json",
+          "meta": {
+            "dataset": "input_map",
+            "encoding": "utf-8",
+            "schema": "dg.config.input_map/1"
+          },
+          "offset": 43824,
+          "pack": "core",
+          "path": "data/config/input_map",
+          "priority": 12,
+          "raw_size": 255568,
+          "residency": "resident",
+          "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+          "size": 255568,
+          "type": "data"
+        },
+        "old": {
+          "align": 16,
+          "codec": "none",
+          "format": "json",
+          "meta": {
+            "dataset": "input_map",
+            "encoding": "utf-8",
+            "schema": "dg.config.input_map/1"
+          },
+          "offset": 25744,
+          "pack": "core",
+          "priority": 12,
+          "raw_size": 241039,
+          "residency": "resident",
+          "sha256": "921df85c01d7d4668b64dd7e9a536cd2a2bf80943e938363af91b0e05769e520",
+          "size": 241039,
+          "type": "data"
+        },
+        "path": "data/config/input_map",
+        "source": "data/config/input_map.json",
+        "source_bytes": 255568,
+        "source_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+        "zlib_candidate_bytes": 36641
+      },
+      {
+        "changed_fields": [
+          "sha256",
+          "size"
+        ],
+        "new": {
+          "align": 16,
+          "codec": "zlib",
+          "format": "json",
+          "meta": {
+            "dataset": "replay_version",
+            "encoding": "utf-8",
+            "schema": "dg.config.replay_version/1"
+          },
+          "offset": 185696,
+          "pack": "data",
+          "path": "data/config/replay_version",
+          "priority": 96,
+          "raw_size": 13496,
+          "residency": "ondemand",
+          "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+          "size": 3480,
+          "type": "data"
+        },
+        "old": {
+          "align": 16,
+          "codec": "zlib",
+          "format": "json",
+          "meta": {
+            "dataset": "replay_version",
+            "encoding": "utf-8",
+            "schema": "dg.config.replay_version/1"
+          },
+          "offset": 185632,
+          "pack": "data",
+          "priority": 96,
+          "raw_size": 13496,
+          "residency": "ondemand",
+          "sha256": "cdc5b9d2d66271606376060c10b17f93948fbc67aaa640feeabaf42084e50d31",
+          "size": 3479,
+          "type": "data"
+        },
+        "path": "data/config/replay_version",
+        "source": "data/config/replay_version.json",
+        "source_bytes": 13496,
+        "source_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+        "zlib_candidate_bytes": 3480
+      },
+      {
+        "changed_fields": [
+          "raw_size",
+          "sha256",
+          "size"
+        ],
+        "new": {
+          "align": 16,
+          "codec": "none",
+          "format": "json",
+          "meta": {
+            "dataset": "save_schema",
+            "encoding": "utf-8",
+            "schema": "dg.config.save_schema/1"
+          },
+          "offset": 299392,
+          "pack": "core",
+          "path": "data/config/save_schema",
+          "priority": 8,
+          "raw_size": 49914,
+          "residency": "resident",
+          "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+          "size": 49914,
+          "type": "data"
+        },
+        "old": {
+          "align": 16,
+          "codec": "none",
+          "format": "json",
+          "meta": {
+            "dataset": "save_schema",
+            "encoding": "utf-8",
+            "schema": "dg.config.save_schema/1"
+          },
+          "offset": 266784,
+          "pack": "core",
+          "priority": 8,
+          "raw_size": 46310,
+          "residency": "resident",
+          "sha256": "569ae5e2b0a7297cbfa765773616a076e0b379bad3adafe72d356b132e63d7c9",
+          "size": 46310,
+          "type": "data"
+        },
+        "path": "data/config/save_schema",
+        "source": "data/config/save_schema.json",
+        "source_bytes": 49914,
+        "source_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+        "zlib_candidate_bytes": 7934
+      }
+    ],
+    "upstream_evidence": {
+      "p53": {
+        "artifacts": {
+          "analysis/ui/widget_assets_map.json": {
+            "bytes": 782952,
+            "sha256": "6ed5943a80ce3342b50be8bd076da392e0c27f902fc12251d42a7859c1b50b5d"
+          },
+          "reports/tasks/p53.md": {
+            "bytes": 12817,
+            "sha256": "f65ed18bb2fe59357f482544f2d0ab4699712f8ffb9a672522543bb7e0f10c76"
+          }
+        },
+        "branch": "origin/agent-41/p53",
+        "commit": "9dc0cd988774e4a124ab609652f15314f00f2cde"
+      },
+      "p56": {
+        "artifacts": {
+          "analysis/audio/av_asset_inventory.json": {
+            "bytes": 6637542,
+            "sha256": "0f50f4e8d43199420fd17a1173bd0f808bbc391a8cad78c6c379213c7405a15b"
+          },
+          "reports/tasks/p56.md": {
+            "bytes": 11904,
+            "sha256": "67f302a437fb851ecc2cc93beb53d85ed6249c79914d3f024d24b75ab894c3b2"
+          }
+        },
+        "branch": "origin/agent-14/p56",
+        "commit": "7a94c9beb3af6e2d469e20bfcbf6a2b50b784c18"
+      },
+      "p57": {
+        "board": "p57 claimed (agent-30; progress 5)",
+        "branch": "origin/claims/p57 only; no code/report branch or analysis/models/scene3d_inventory.json observed on main",
+        "observed_date": "2026-12-30",
+        "status": "pending_upstream_at_plan_date"
+      },
+      "p58": {
+        "artifacts": {
+          "analysis/gameplay/dataasset_catalog.json": {
+            "bytes": 1936766,
+            "sha256": "c62f6b73bf7d238a6383014b4abccb4d2f9592e51644bfc771baef234ec208bc"
+          },
+          "reports/tasks/p58.md": {
+            "bytes": 14925,
+            "sha256": "f75ea76d7394ce841d469a86e2bdf328315e0120d11c9eceeb2b0b7cb0d3b289"
+          }
+        },
+        "branch": "origin/agent-13/p58",
+        "commit": "483f654031c43e15f09195fca5950dd19c489062"
+      },
+      "p59": {
+        "artifacts": {
+          "analysis/asset_gap_audit.json": {
+            "bytes": 154015,
+            "sha256": "a81b2539bf9ea1fd956b7d316145609bf1f463e574b7d9f83bab68ab640e49ba"
+          },
+          "reports/tasks/p59.md": {
+            "bytes": 19896,
+            "sha256": "43e2856748b8caa3ac837a21980a679c8ac67a917b1c2c7a28cd8875810866de"
+          }
+        },
+        "branch": "origin/agent-40/p59",
+        "commit": "a00be0fe7c7cb6d20faf8072e14f8cfc1cfc15da"
+      },
+      "p66": {
+        "artifacts": {
+          "docs/ps4/packaging.md": {
+            "bytes": 68620,
+            "sha256": "f0d5a40d170ce74fbe6081b1151ba43bf0a505cab8da6cf04aee181b5e8232b7"
+          },
+          "reports/tasks/p66.md": {
+            "bytes": 20364,
+            "sha256": "60adb7a08297654559c5bfc68f5e2dc64a6de3928fa6104dac0dead68310e0ab"
+          },
+          "scripts/ps4/bundle_reference.py": {
+            "bytes": 20939,
+            "sha256": "3f1bb0d92685e89222f382fd87fd65247088dfe80c309c77c2aeaf669dd5a0b1"
+          },
+          "scripts/ps4/package_full.py": {
+            "bytes": 75874,
+            "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de"
+          },
+          "scripts/ps4/release_split.py": {
+            "bytes": 33470,
+            "sha256": "a64e8feba93decf8e94473f0fcaa2e0a010fe5b01302da381e3ed95af2d5cb06"
+          }
+        },
+        "branch": "origin/agent-31/p66",
+        "commit": "3cef87212ba3789496efa2f8ed0afff81c927991"
+      }
+    }
+  },
+  "generator": "tools/assets/bundle_v2_plan.py/1.0",
+  "input_documents": [
+    {
+      "bytes": 32509,
+      "entries": 48,
+      "id": "x13_font_atlas_fragment",
+      "path": "analysis/fonts/font_atlas_fragment.json",
+      "required_cache_payloads": {
+        "count": 48,
+        "declared_source_root": "C:/dgps4-cache/analysis/fonts",
+        "files": [
+          "atlas/font_atlas_000.r8",
+          "atlas/font_atlas_001.r8",
+          "atlas/font_atlas_002.r8",
+          "atlas/font_atlas_003.r8",
+          "atlas/font_atlas_004.r8",
+          "atlas/font_atlas_005.r8",
+          "atlas/font_atlas_006.r8",
+          "atlas/font_atlas_007.r8",
+          "atlas/font_atlas_008.r8",
+          "atlas/font_atlas_009.r8",
+          "atlas/font_atlas_010.r8",
+          "atlas/font_atlas_011.r8",
+          "atlas/font_atlas_012.r8",
+          "atlas/font_atlas_013.r8",
+          "atlas/font_atlas_014.r8",
+          "atlas/font_atlas_015.r8",
+          "atlas/font_atlas_016.r8",
+          "atlas/font_atlas_017.r8",
+          "atlas/font_atlas_018.r8",
+          "atlas/font_atlas_019.r8",
+          "atlas/font_atlas_020.r8",
+          "atlas/font_atlas_021.r8",
+          "atlas/font_atlas_022.r8",
+          "atlas/font_atlas_023.r8",
+          "atlas/font_atlas_024.r8",
+          "atlas/font_atlas_025.r8",
+          "atlas/font_atlas_026.r8",
+          "atlas/font_atlas_027.r8",
+          "atlas/font_atlas_028.r8",
+          "atlas/font_atlas_029.r8",
+          "atlas/font_atlas_030.r8",
+          "atlas/font_atlas_031.r8",
+          "atlas/font_atlas_032.r8",
+          "atlas/font_atlas_033.r8",
+          "atlas/font_atlas_034.r8",
+          "atlas/font_atlas_035.r8",
+          "atlas/font_atlas_036.r8",
+          "atlas/font_atlas_037.r8",
+          "atlas/font_atlas_038.r8",
+          "atlas/font_atlas_039.r8",
+          "atlas/font_atlas_040.r8",
+          "atlas/font_atlas_041.r8",
+          "atlas/font_atlas_042.r8",
+          "atlas/font_atlas_043.r8",
+          "atlas/font_atlas_044.r8",
+          "atlas/font_atlas_045.r8",
+          "atlas/font_atlas_046.r8",
+          "atlas/font_atlas_manifest.json"
+        ],
+        "total_raw_bytes": 53379751
+      },
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8",
+      "source_root": "C:/dgps4-cache/analysis/fonts"
+    },
+    {
+      "bytes": 4096679,
+      "id": "x13_font_atlas_manifest",
+      "path": "analysis/fonts/font_atlas_manifest.json",
+      "schema": "dg.font-atlas/1",
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    {
+      "bytes": 2993,
+      "entries": 5,
+      "id": "x11_config_fragment",
+      "path": "analysis/config/config_fragment.json",
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8"
+    },
+    {
+      "bytes": 509104,
+      "entries": 890,
+      "id": "x02_audio_fragment",
+      "path": "analysis/audio/audio_fragment.json",
+      "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+    },
+    {
+      "bytes": 578734,
+      "cues": 890,
+      "id": "audio_metadata",
+      "looping_true": 37,
+      "path": "data/gameplay/audio_metadata.json",
+      "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 509104,
+      "path": "analysis/audio/audio_fragment.json",
+      "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+    },
+    {
+      "bytes": 8165,
+      "path": "analysis/bundle/SHA256SUMS",
+      "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e"
+    },
+    {
+      "bytes": 22408,
+      "path": "analysis/bundle/budget_report.json",
+      "sha256": "b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701"
+    },
+    {
+      "bytes": 21241,
+      "path": "analysis/bundle/bundle_lock.json",
+      "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5"
+    },
+    {
+      "bytes": 1111625,
+      "path": "analysis/bundle/manifest.json",
+      "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+    },
+    {
+      "bytes": 15061,
+      "path": "analysis/bundle/sha256_index.json",
+      "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a"
+    },
+    {
+      "bytes": 2993,
+      "path": "analysis/config/config_fragment.json",
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8"
+    },
+    {
+      "bytes": 98510,
+      "path": "analysis/flipbooks/flipbook_fragment.json",
+      "sha256": "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6"
+    },
+    {
+      "bytes": 32509,
+      "path": "analysis/fonts/font_atlas_fragment.json",
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+    },
+    {
+      "bytes": 4096679,
+      "path": "analysis/fonts/font_atlas_manifest.json",
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    {
+      "bytes": 10723,
+      "path": "analysis/fonts/font_fragment.json",
+      "sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+    },
+    {
+      "bytes": 9607,
+      "path": "analysis/gameplay/gameplay_fragment.json",
+      "sha256": "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c"
+    },
+    {
+      "bytes": 629,
+      "path": "analysis/gameplay/story_fragment.json",
+      "sha256": "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce"
+    },
+    {
+      "bytes": 824,
+      "path": "analysis/localization/localization_fragment.json",
+      "sha256": "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63"
+    },
+    {
+      "bytes": 128186,
+      "path": "analysis/models/model_fragment.json",
+      "sha256": "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23"
+    },
+    {
+      "bytes": 843707,
+      "path": "analysis/textures/texture_fragment.json",
+      "sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+    },
+    {
+      "bytes": 713,
+      "path": "analysis/ui/ui_fragment.json",
+      "sha256": "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2"
+    },
+    {
+      "bytes": 58122,
+      "path": "analysis/video/video_fragment_uniform720.json",
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972"
+    },
+    {
+      "bytes": 416091,
+      "path": "data/config/audio_cues.json",
+      "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+    },
+    {
+      "bytes": 43321,
+      "path": "data/config/boot_config.json",
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+    },
+    {
+      "bytes": 255568,
+      "path": "data/config/input_map.json",
+      "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+    },
+    {
+      "bytes": 13496,
+      "path": "data/config/replay_version.json",
+      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+    },
+    {
+      "bytes": 49914,
+      "path": "data/config/save_schema.json",
+      "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7"
+    },
+    {
+      "bytes": 578734,
+      "path": "data/gameplay/audio_metadata.json",
+      "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+    },
+    {
+      "bytes": 18474,
+      "path": "docs/ps4/asset_manifest.schema.json",
+      "sha256": "e0c201e26263ef5dd84751d2d6816599b6521ae7f9c4fda260e23e5f7869fabf"
+    },
+    {
+      "bytes": 29849,
+      "path": "docs/ui/font_atlas.md",
+      "sha256": "c2acb4cc1f8a15ae95456bb979ca73d2502b1e871c76ffb34f66ebaaaad797f6"
+    },
+    {
+      "bytes": 76973,
+      "path": "tools/assets/build_game_bundle.py",
+      "sha256": "e6cc47921d46eedce10d207ddc0add4ab5f44f21c73c5d8b6684000cda2899d6"
+    },
+    {
+      "bytes": 61449,
+      "path": "tools/assets/build_manifest.py",
+      "sha256": "d4629477b9be2c5898ce73a668c4e55dfda490a6e8e422b9ffa75202d5b8da60"
+    },
+    {
+      "bytes": 36034,
+      "path": "tools/assets/dgpack.py",
+      "sha256": "d4c72f1632222a19c38741c1c089e6b13257c2dbb78775f1e1fea6a320d0cf4d"
+    },
+    {
+      "bytes": 26693,
+      "path": "tools/ps4/validate_asset_manifest.py",
+      "sha256": "fb2e05fe3e11811230d29e0806913e7a77b633c6d003e1ec363c6e9c09b380a0"
+    }
+  ],
+  "no_release_claim": true,
+  "overlay": {
+    "build_flag": "--fragment-overlay build/assets/v2_overlay",
+    "bytes": 509100,
+    "emit_command": "python tools/assets/bundle_v2_plan.py --emit-overlay build/assets/v2_overlay",
+    "emitted_rel": "analysis/audio/audio_fragment.json",
+    "entry_count": 890,
+    "loop_true_after_patch": 37,
+    "repo_rel": "analysis/audio/audio_fragment.json",
+    "requested_sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+    "serializer": "json.dumps(ensure_ascii=False, indent=2) + '\\n'",
+    "sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e",
+    "source_fragment_unchanged": true
+  },
+  "plan_date": "2026-12-30",
+  "plan_version": 1,
+  "policies": {
+    "alignment_policy": {
+      "audio": 256,
+      "gpu_direct_texture": 256,
+      "linux_block": 4096,
+      "min_entry_alignment": 16,
+      "page_alignment": 4096,
+      "video": 4096
+    },
+    "budget_bytes": 2684354560,
+    "budget_gib": 2.5,
+    "build_id_v2": "game-bundle-v2",
+    "canonical_entry_order": "(priority, residency rank resident/preload/ondemand/stream, type rank texture/audio/video/data/font/shader/raw, path ASCII) ascending",
+    "canonical_pack_order": "(priority, id) ascending",
+    "determinism": "Fixed build_id game-bundle-v2 and generated_utc 2026-01-01T00:00:00Z; --check-determinism rebuild required; metadata hashes are byte-identical only after p30 builds packs from identical cache payloads.",
+    "dgpack_constants": {
+      "entry_record_size": 48,
+      "header_size": 64,
+      "index_header_size": 16
+    },
+    "dgpack_entry_order": "path ASCII ascending within each pack",
+    "generated_utc_v2": "2026-01-01T00:00:00Z",
+    "loose_video_entry_fields": "path,type,format,storage=loose,size,raw_size,codec=none,align=4096,residency=ondemand,priority=128,sha256,meta",
+    "max_pack_bytes": 2147483648,
+    "max_packs": 64,
+    "pack_classification": "resident->core; texture textures/ui|ui->ui else textures; audio audio/bgm->audio_bgm, audio/voice->audio_voice, audio/se->audio_se else audio; data->data; font->fonts; shader->shaders; raw->misc",
+    "split_threshold_bytes": 1610612736,
+    "video_variant": "uniform720",
+    "videos": "Keep all 85 uniform720 loose MP4 entries unchanged from v1 (118,386,369 B total); do not switch to the action video policy.",
+    "zlib_acceptance_rule": "explicit/auto zlib accepted only for eligible residency/type when compressed_len >= 1, compressed_len < raw_size and compressed_len*10 <= raw_size*9 (>=10% saving)",
+    "zlib_level": 6,
+    "zlib_parameters": "zlib.compressobj(6, DEFLATED, wbits=15, memLevel=8, Z_DEFAULT_STRATEGY)"
+  },
+  "prerequisites": {
+    "no_release": "No release, PKG, part count or candidate pack hash is claimed by this plan.",
+    "p30": [
+      "Original cache restored/available (C:/dgps4-cache) with x01-x11 payload roots declared by their fragments.",
+      "x13 cache pages at C:/dgps4-cache/analysis/fonts/atlas/font_atlas_000.r8 .. font_atlas_046.r8 plus atlas/font_atlas_manifest.json byte-identical to the committed metrics manifest; verify with bake_font_atlas.py --check --json.",
+      "Run --emit-overlay build/assets/v2_overlay before build_game_bundle.py.",
+      "Install optional jsonschema Python package if full Draft 2020-12 validation is desired; validator otherwise reports builtin-only."
+    ],
+    "p66": [
+      "p66 branch origin/agent-31/p66 (commit 3cef8721...) must be merged to main so scripts/ps4/bundle_reference.py and release_split.py exist.",
+      "After p30's validated candidate build, run bundle_reference.py create/verify, then package_full.py; commit only the small analysis/bundle_v2 metadata files.",
+      "After package_full.py succeeds, run release_split.py split; default chunk 1,992,294,400 B guarantees every part is strictly < 2,147,483,648 B. Actual part count is recorded by the tool."
+    ]
+  },
+  "projection": {
+    "budget": {
+      "basis": "anchored projection (exact core/data + x13 recorded isolated ui output)",
+      "budget_bytes": 2684354560,
+      "budget_compliant": true,
+      "headroom_bytes": 121164769,
+      "percent_of_budget": 95.4863
+    },
+    "core_data_layouts": {
+      "core": {
+        "bytes_v1": 915955,
+        "bytes_v2": 952163,
+        "delta_bytes": 36208,
+        "entries_v1": 6,
+        "entries_v2": 6,
+        "first_entry_offset_v1": 496,
+        "first_entry_offset_v2": 496,
+        "index_size_v1": 427,
+        "index_size_v2": 427,
+        "pack_alignment": 16
+      },
+      "data": {
+        "bytes_v1": 2321633,
+        "bytes_v2": 3393121,
+        "delta_bytes": 1071488,
+        "entries_v1": 370,
+        "entries_v2": 371,
+        "first_entry_offset_v1": 31552,
+        "first_entry_offset_v2": 31616,
+        "font_atlas_offset": 1357664,
+        "index_size_v1": 31474,
+        "index_size_v2": 31540,
+        "pack_alignment": 16
+      }
+    },
+    "entries": {
+      "added": 48,
+      "removed": 0,
+      "v1_by_codec": {
+        "none": 2171,
+        "zlib": 462
+      },
+      "v1_by_type": {
+        "audio": 890,
+        "data": 374,
+        "font": 17,
+        "raw": 89,
+        "texture": 1178,
+        "video": 85
+      },
+      "v1_loose": 85,
+      "v1_packed": 2548,
+      "v1_total": 2633,
+      "v2_by_codec": {
+        "none": 2171,
+        "zlib": 510
+      },
+      "v2_by_type": {
+        "audio": 890,
+        "data": 375,
+        "font": 17,
+        "raw": 89,
+        "texture": 1225,
+        "video": 85
+      },
+      "v2_loose": 85,
+      "v2_packed": 2596,
+      "v2_total": 2681
+    },
+    "expected_reference_handoff": {
+      "anchored_totals": {
+        "loose_bytes": 118386369,
+        "pack_bytes": 2444803422,
+        "total_bytes": 2563189791
+      },
+      "build_id": "game-bundle-v2",
+      "counts": {
+        "entries": 2681,
+        "loose_entries": 85,
+        "packs": 10
+      },
+      "generated_utc": "2026-01-01T00:00:00Z",
+      "label": "bundle-uniform720-v2",
+      "metadata_files": [
+        "manifest.json",
+        "bundle_lock.json",
+        "sha256_index.json",
+        "SHA256SUMS"
+      ],
+      "note": "Reference metadata is created by p66 bundle_reference.py after p30 builds the candidate; no metadata hash is predicted here. package_full.py requires candidate == reference build_id, metadata hashes, counts and totals.",
+      "reference_dir": "analysis/bundle_v2"
+    },
+    "loose_bytes": {
+      "delta": 0,
+      "v1": 118386369,
+      "v2": 118386369
+    },
+    "pack_bytes": {
+      "delta": 19913968,
+      "v1": 2424889454,
+      "v2_anchored": 2444803422
+    },
+    "packs": [
+      {
+        "basis": "exact: recomputed dgpack layout from committed data/config payloads (codec none, sizes/sha256 verified)",
+        "bytes_v1": 915955,
+        "bytes_v2": 952163,
+        "delta_bytes": 36208,
+        "entries_v1": 6,
+        "entries_v2": 6,
+        "id": "core",
+        "kind": "core",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 0,
+        "sha256_v1": "135f795c2a424ddd481f0112b17ff8bbb12eba48b8952f9dde9684c41a872f69",
+        "sha256_v2": null,
+        "sha256_v2_status": "determined_by_p30_build_not_guessed",
+        "stored_entries_v1": 6,
+        "stored_entries_v2": 6,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 0,
+        "zlib_entries_v2": 0
+      },
+      {
+        "basis": "exact: recomputed dgpack layout from committed config + font_atlas_manifest payloads (zlib level 6 verified)",
+        "bytes_v1": 2321633,
+        "bytes_v2": 3393121,
+        "delta_bytes": 1071488,
+        "entries_v1": 370,
+        "entries_v2": 371,
+        "id": "data",
+        "kind": "data",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 32,
+        "sha256_v1": "781c47e4fd890ecb09d5dae7c3986fc3d180277cdf7dbffe47d50d16f1a25cde",
+        "sha256_v2": null,
+        "sha256_v2_status": "determined_by_p30_build_not_guessed",
+        "stored_entries_v1": 0,
+        "stored_entries_v2": 0,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 370,
+        "zlib_entries_v2": 371
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 41789450,
+        "bytes_v2": 41789450,
+        "delta_bytes": 0,
+        "entries_v1": 15,
+        "entries_v2": 15,
+        "id": "fonts",
+        "kind": "font",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 32,
+        "sha256_v1": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+        "sha256_v2": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 0,
+        "stored_entries_v2": 0,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 15,
+        "zlib_entries_v2": 15
+      },
+      {
+        "basis": "anchored: v1 ui pack + x13 recorded isolated verified builder output (18,806,322 B) and index/padding shift; rule-only bounds also recorded",
+        "bytes_v1": 73603712,
+        "bytes_v2": 92409984,
+        "delta_bytes": 18806272,
+        "entries_v1": 131,
+        "entries_v2": 178,
+        "id": "ui",
+        "kind": "ui",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 32,
+        "sha256_v1": "cd13831cfc9902cf9383c89086c4ef50b50a8d3c1a2666efcef4783916fc9aab",
+        "sha256_v2": null,
+        "sha256_v2_status": "determined_by_p30_build_not_guessed",
+        "stored_entries_v1": 118,
+        "stored_entries_v2": 118,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 13,
+        "zlib_entries_v2": 60
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 5059540,
+        "bytes_v2": 5059540,
+        "delta_bytes": 0,
+        "entries_v1": 6,
+        "entries_v2": 6,
+        "id": "audio",
+        "kind": "audio",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 96,
+        "sha256_v1": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+        "sha256_v2": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 6,
+        "stored_entries_v2": 6,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 0,
+        "zlib_entries_v2": 0
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 566989288,
+        "bytes_v2": 566989288,
+        "delta_bytes": 0,
+        "entries_v1": 31,
+        "entries_v2": 31,
+        "id": "audio_bgm",
+        "kind": "audio",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 96,
+        "sha256_v1": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+        "sha256_v2": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 31,
+        "stored_entries_v2": 31,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 0,
+        "zlib_entries_v2": 0
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 59436256,
+        "bytes_v2": 59436256,
+        "delta_bytes": 0,
+        "entries_v1": 144,
+        "entries_v2": 144,
+        "id": "audio_se",
+        "kind": "audio",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 96,
+        "sha256_v1": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+        "sha256_v2": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 144,
+        "stored_entries_v2": 144,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 0,
+        "zlib_entries_v2": 0
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 358782048,
+        "bytes_v2": 358782048,
+        "delta_bytes": 0,
+        "entries_v1": 709,
+        "entries_v2": 709,
+        "id": "audio_voice",
+        "kind": "audio",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 96,
+        "sha256_v1": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+        "sha256_v2": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 709,
+        "stored_entries_v2": 709,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 0,
+        "zlib_entries_v2": 0
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 1064824576,
+        "bytes_v2": 1064824576,
+        "delta_bytes": 0,
+        "entries_v1": 1047,
+        "entries_v2": 1047,
+        "id": "textures",
+        "kind": "texture",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 128,
+        "sha256_v1": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+        "sha256_v2": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 983,
+        "stored_entries_v2": 983,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 64,
+        "zlib_entries_v2": 64
+      },
+      {
+        "basis": "unchanged from v1 manifest",
+        "bytes_v1": 251166996,
+        "bytes_v2": 251166996,
+        "delta_bytes": 0,
+        "entries_v1": 89,
+        "entries_v2": 89,
+        "id": "misc",
+        "kind": "misc",
+        "layout_rule": "pack_alignment=max(entry.align); index=16+48*n+sum(len(path)); entries packed in path-ASCII order with align_up(offset,max_align)",
+        "priority": 160,
+        "sha256_v1": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+        "sha256_v2": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+        "sha256_v2_status": "unchanged_from_v1",
+        "stored_entries_v1": 89,
+        "stored_entries_v2": 89,
+        "within_2gib": true,
+        "within_split_threshold_1_5gib": true,
+        "zlib_entries_v1": 0,
+        "zlib_entries_v2": 0
+      }
+    ],
+    "rule_only_bounds": {
+      "budget_compliant_at_max": true,
+      "description": "Independent bounds if ui page compressed payloads differed: each R8 page is 1,048,576 B; explicit zlib requires compressed 1..943,718 B with 256-byte alignment between pages. All other pack bytes are exact/unchanged.",
+      "headroom_bytes_min": 95600609,
+      "pack_bytes": [
+        2426013022,
+        2470367582
+      ],
+      "total_bytes": [
+        2544399391,
+        2588753951
+      ],
+      "ui_bytes": [
+        73619584,
+        117974144
+      ]
+    },
+    "split": {
+      "bundle_pack_split": {
+        "largest_pack_v1": {
+          "bytes": 1064824576,
+          "id": "textures"
+        },
+        "largest_pack_v2": {
+          "bytes": 1064824576,
+          "id": "textures"
+        },
+        "max_pack_bytes": 2147483648,
+        "max_packs": 64,
+        "pack_splits_required": false,
+        "planned_pack_count": 10,
+        "policy": "build_manifest.plan_packs splits a pack when estimated stored entry bytes + align + 48 + len(path) + 16 exceed threshold; MAX_PACK_BYTES is the hard schema cap; MAX_PACKS=64.",
+        "split_threshold_bytes": 1610612736,
+        "ui_rule_max_bytes": 117974144
+      },
+      "release_parts": {
+        "bundle_exceeds_single_default_chunk": true,
+        "bundle_total_bytes_anchored": 2563189791,
+        "bundle_total_bytes_rule_max": 2588753951,
+        "default_chunk_bytes": 1992294400,
+        "final_part_count": "not_asserted_here; p30 measures final PKG bytes and release_split.py records the actual part_count (>=2 for this bundle)",
+        "hard_cap_bytes": 2147483648,
+        "hard_cap_margin_bytes": 155189248,
+        "minimum_parts_for_bundle_bytes_alone": 2,
+        "note": "This plan publishes no release and does not claim a final PKG size or part count.",
+        "part_count_formula": "ceil(measured_pkg_bytes / chunk_bytes), with chunk_bytes strictly < 2,147,483,648; earlier parts are chunk_bytes, last is remainder",
+        "tool": "scripts/ps4/release_split.py (p66)",
+        "tool_commit": "3cef87212ba3789496efa2f8ed0afff81c927991",
+        "two_part_capacity_bytes": 3984588800
+      }
+    },
+    "total_bytes": {
+      "delta": 19913968,
+      "v1": 2543275823,
+      "v2_anchored": 2563189791
+    },
+    "ui_projection": {
+      "anchor_explanation": "The 47 R8 page payloads are cache-only and absent from this VM. The verified x13 isolated ui.dgpack output (18,806,322 B) fixes the page block span; because the first page starts at a 256-byte aligned offset in both the isolated and merged packs, the merged block span is identical and only the prefix index shift (3,840 B at first entry) and the final 256-byte boundary rounding are added to the v1 ui pack bytes.",
+      "block_span_from_recorded_isolated_pack": 18802226,
+      "block_span_tail_rounded_to_256": 18802432,
+      "block_start_offset_v2": 60445440,
+      "bytes_v1": 73603712,
+      "entries_v1": 131,
+      "entries_v2": 178,
+      "first_entry_offset_v1": 14080,
+      "first_entry_offset_v2": 17920,
+      "first_inserted_path": "textures/ui/font_atlas/font_atlas_000",
+      "index_size_v1": 13831,
+      "index_size_v2": 17826,
+      "inserted_after": "textures/ui/ending/thumbnail/t_ending_100",
+      "inserted_before": "textures/ui/gamemenu/posemenu",
+      "insertion_index_v1": 111,
+      "isolated_page_compression_ratio_recorded": 0.3814,
+      "isolated_x13_data_pack_bytes_recorded": 1071581,
+      "isolated_x13_data_pack_sha256_recorded": "4870e3ea696c104e0015840346ef8cfdbf6e93b1efcacfd482e48094d5566a0b",
+      "isolated_x13_first_entry_offset": 4096,
+      "isolated_x13_index_size": 4011,
+      "isolated_x13_pack_bytes_recorded": 18806322,
+      "isolated_x13_pack_sha256_recorded": "65c47ecaadcb9d5af529b52528598e8c7a4e37f511d968d3f2e8ffdbe0a71ac1",
+      "last_inserted_path": "textures/ui/font_atlas/font_atlas_046",
+      "pack_alignment": 256,
+      "pack_id": "ui",
+      "prefix_entries_checked": 111,
+      "prefix_first_entry_shift_bytes": 3840,
+      "projected_bytes_anchored": 92409984,
+      "projected_delta_bytes_anchored": 18806272,
+      "rule_only_block_span_bounds": [
+        11777,
+        44366476
+      ],
+      "rule_only_bytes_bounds": [
+        73619584,
+        117974144
+      ],
+      "rule_only_pages_zlib_bounds": [
+        1,
+        943718
+      ]
+    }
+  },
+  "purpose": "Plan and deterministically verify the wave-5 real-port bundle v2 rebuild without fabricating payloads or publishing a release.",
+  "schema": "dg.bundle-v2-plan/1",
+  "status": "PLAN_ONLY_NO_PAYLOAD_BUILD_ON_THIS_VM"
+}

@@ -32,7 +32,10 @@ if(DG_TARGET_PS4)
   target_link_libraries(drunken_goddess PRIVATE dg_ps4_app dg_core)
 else()
   target_sources(drunken_goddess PRIVATE main.cpp)
-  target_link_libraries(drunken_goddess PRIVATE dg_core)
+  # dg_ps4_app provides the shared device marker helpers (p29) used by the
+  # host --console-commands-check / --simulate-fatal paths; dg_runtime_app
+  # drives the real recovered host runtime session in the default run action.
+  target_link_libraries(drunken_goddess PRIVATE dg_core dg_ps4_app dg_runtime_app)
 endif()
 
 if(DG_TARGET_PS4)

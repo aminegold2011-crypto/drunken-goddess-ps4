@@ -1,0 +1,540 @@
+{
+  "tool": "fix06-agent59-original-probe-v1",
+  "exe": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pin": {
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_size": 151393064,
+    "ok": true
+  },
+  "pe": {
+    "section_count": 8,
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": "0x1000",
+        "virtual_size": 110033836,
+        "raw_ptr": "0x600",
+        "raw_size": 110033920
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": "0x68f1000",
+        "virtual_size": 30649836,
+        "raw_ptr": "0x68f0200",
+        "raw_size": 30649856
+      },
+      {
+        "name": ".data",
+        "virtual_address": "0x862c000",
+        "virtual_size": 5535976,
+        "raw_ptr": "0x862b000",
+        "raw_size": 1881600
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": "0x8b74000",
+        "virtual_size": 5503500,
+        "raw_ptr": "0x87f6600",
+        "raw_size": 5504000
+      },
+      {
+        "name": ".msvcjmc",
+        "virtual_address": "0x90b4000",
+        "virtual_size": 8,
+        "raw_ptr": "0x8d36200",
+        "raw_size": 512
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": "0x90b5000",
+        "virtual_size": 381968,
+        "raw_ptr": "0x8d36400",
+        "raw_size": 382464
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": "0x9113000",
+        "virtual_size": 575212,
+        "raw_ptr": "0x8d93a00",
+        "raw_size": 575488
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": "0x91a0000",
+        "virtual_size": 2347544,
+        "raw_ptr": "0x8e20200",
+        "raw_size": 2348032
+      }
+    ]
+  },
+  "expected_present": [
+    {
+      "marker": "BCS_MainGameSubsystem",
+      "expected_rva": "0x78eae42",
+      "expected_va": "0x1478eae42",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126787650,
+          "file_offset_hex": "0x78ea042",
+          "section": ".rdata",
+          "rva": 126791234,
+          "rva_hex": "0x78eae42",
+          "va_hex": "0x1478eae42"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126963808,
+          "file_offset_hex": "0x7915060",
+          "section": ".rdata",
+          "rva": 126967392,
+          "rva_hex": "0x7915e60",
+          "va_hex": "0x147915e60"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "BCS_MainGameStateAbility",
+      "expected_rva": "0x78d41da",
+      "expected_va": "0x1478d41da",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126694362,
+          "file_offset_hex": "0x78d33da",
+          "section": ".rdata",
+          "rva": 126697946,
+          "rva_hex": "0x78d41da",
+          "va_hex": "0x1478d41da"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126962000,
+          "file_offset_hex": "0x7914950",
+          "section": ".rdata",
+          "rva": 126965584,
+          "rva_hex": "0x7915750",
+          "va_hex": "0x147915750"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "BCS_PlayerProgressSubsystem",
+      "expected_rva": "0x78fbed2",
+      "expected_va": "0x1478fbed2",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126857426,
+          "file_offset_hex": "0x78fb0d2",
+          "section": ".rdata",
+          "rva": 126861010,
+          "rva_hex": "0x78fbed2",
+          "va_hex": "0x1478fbed2"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126979536,
+          "file_offset_hex": "0x7918dd0",
+          "section": ".rdata",
+          "rva": 126983120,
+          "rva_hex": "0x7919bd0",
+          "va_hex": "0x147919bd0"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "BCS_SearchModeSubsystem",
+      "expected_rva": "0x78fc8fa",
+      "expected_va": "0x1478fc8fa",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126860026,
+          "file_offset_hex": "0x78fbafa",
+          "section": ".rdata",
+          "rva": 126863610,
+          "rva_hex": "0x78fc8fa",
+          "va_hex": "0x1478fc8fa"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126985888,
+          "file_offset_hex": "0x791a6a0",
+          "section": ".rdata",
+          "rva": 126989472,
+          "rva_hex": "0x791b4a0",
+          "va_hex": "0x14791b4a0"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "BCS_GlassPlacementHandler",
+      "expected_rva": "0x78e3b72",
+      "expected_va": "0x1478e3b72",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126758258,
+          "file_offset_hex": "0x78e2d72",
+          "section": ".rdata",
+          "rva": 126761842,
+          "rva_hex": "0x78e3b72",
+          "va_hex": "0x1478e3b72"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126906912,
+          "file_offset_hex": "0x7907220",
+          "section": ".rdata",
+          "rva": 126910496,
+          "rva_hex": "0x7908020",
+          "va_hex": "0x147908020"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "OpenLevelBySoftObjectPtr",
+      "expected_rva": "0x6f05d80",
+      "expected_va": "0x146f05d80",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "ascii"
+      ],
+      "match_at_expected_rva_encoding": "ascii",
+      "occurrences": [
+        {
+          "encoding": "ascii",
+          "file_offset": 116412288,
+          "file_offset_hex": "0x6f04f80",
+          "section": ".rdata",
+          "rva": 116415872,
+          "rva_hex": "0x6f05d80",
+          "va_hex": "0x146f05d80"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "SearchMode",
+      "expected_rva": "0x7869220",
+      "expected_va": "0x147869220",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "ascii",
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "ascii",
+          "file_offset": 126121294,
+          "file_offset_hex": "0x784754e",
+          "section": ".rdata",
+          "rva": 126124878,
+          "rva_hex": "0x784834e",
+          "va_hex": "0x14784834e"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126122768,
+          "file_offset_hex": "0x7847b10",
+          "section": ".rdata",
+          "rva": 126126352,
+          "rva_hex": "0x7848910",
+          "va_hex": "0x147848910"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126122816,
+          "file_offset_hex": "0x7847b40",
+          "section": ".rdata",
+          "rva": 126126400,
+          "rva_hex": "0x7848940",
+          "va_hex": "0x147848940"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126256160,
+          "file_offset_hex": "0x7868420",
+          "section": ".rdata",
+          "rva": 126259744,
+          "rva_hex": "0x7869220",
+          "va_hex": "0x147869220"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126322446,
+          "file_offset_hex": "0x787870e",
+          "section": ".rdata",
+          "rva": 126326030,
+          "rva_hex": "0x787950e",
+          "va_hex": "0x14787950e"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126371662,
+          "file_offset_hex": "0x788474e",
+          "section": ".rdata",
+          "rva": 126375246,
+          "rva_hex": "0x788554e",
+          "va_hex": "0x14788554e"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126411996,
+          "file_offset_hex": "0x788e4dc",
+          "section": ".rdata",
+          "rva": 126415580,
+          "rva_hex": "0x788f2dc",
+          "va_hex": "0x14788f2dc"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126520592,
+          "file_offset_hex": "0x78a8d10",
+          "section": ".rdata",
+          "rva": 126524176,
+          "rva_hex": "0x78a9b10",
+          "va_hex": "0x1478a9b10"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126547611,
+          "file_offset_hex": "0x78af69b",
+          "section": ".rdata",
+          "rva": 126551195,
+          "rva_hex": "0x78b049b",
+          "va_hex": "0x1478b049b"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126704506,
+          "file_offset_hex": "0x78d5b7a",
+          "section": ".rdata",
+          "rva": 126708090,
+          "rva_hex": "0x78d697a",
+          "va_hex": "0x1478d697a"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "MainGameRule",
+      "expected_rva": "0x78e9a4a",
+      "expected_va": "0x1478e9a4a",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "ascii",
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "ascii",
+          "file_offset": 126537888,
+          "file_offset_hex": "0x78ad0a0",
+          "section": ".rdata",
+          "rva": 126541472,
+          "rva_hex": "0x78adea0",
+          "va_hex": "0x1478adea0"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126537916,
+          "file_offset_hex": "0x78ad0bc",
+          "section": ".rdata",
+          "rva": 126541500,
+          "rva_hex": "0x78adebc",
+          "va_hex": "0x1478adebc"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126776600,
+          "file_offset_hex": "0x78e7518",
+          "section": ".rdata",
+          "rva": 126780184,
+          "rva_hex": "0x78e8318",
+          "va_hex": "0x1478e8318"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126782538,
+          "file_offset_hex": "0x78e8c4a",
+          "section": ".rdata",
+          "rva": 126786122,
+          "rva_hex": "0x78e9a4a",
+          "va_hex": "0x1478e9a4a"
+        },
+        {
+          "encoding": "utf-16le",
+          "file_offset": 126960520,
+          "file_offset_hex": "0x7914388",
+          "section": ".rdata",
+          "rva": 126964104,
+          "rva_hex": "0x7915188",
+          "va_hex": "0x147915188"
+        }
+      ],
+      "present_at_expected_rva": true
+    },
+    {
+      "marker": "GameOver",
+      "expected_rva": "0x693a578",
+      "expected_va": "0x14693a578",
+      "expected_section": ".rdata",
+      "found": true,
+      "matched_encodings": [
+        "ascii",
+        "utf-16le"
+      ],
+      "match_at_expected_rva_encoding": "utf-16le",
+      "occurrences": [
+        {
+          "encoding": "utf-16le",
+          "file_offset": 110335864,
+          "file_offset_hex": "0x6939778",
+          "section": ".rdata",
+          "rva": 110339448,
+          "rva_hex": "0x693a578",
+          "va_hex": "0x14693a578"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126727102,
+          "file_offset_hex": "0x78db3be",
+          "section": ".rdata",
+          "rva": 126730686,
+          "rva_hex": "0x78dc1be",
+          "va_hex": "0x1478dc1be"
+        },
+        {
+          "encoding": "ascii",
+          "file_offset": 126784229,
+          "file_offset_hex": "0x78e92e5",
+          "section": ".rdata",
+          "rva": 126787813,
+          "rva_hex": "0x78ea0e5",
+          "va_hex": "0x1478ea0e5"
+        }
+      ],
+      "present_at_expected_rva": true
+    }
+  ],
+  "blocked_absent": [
+    {
+      "marker": "MemoryScriptRunner",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemoryProgressService",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemoryPresentationService",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemorySearchModeService",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemoryMapNavigationService",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemoryGameMenuService",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemoryBootAssetSource",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MemoryBootSaveStore",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "SyntheticBootMediaPlayer",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "SyntheticBuilder",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "MockConditionProvider",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "run_full_round_scenario",
+      "found": false,
+      "occurrences": []
+    },
+    {
+      "marker": "build_synthetic_screen",
+      "found": false,
+      "occurrences": []
+    }
+  ],
+  "summary": {
+    "expected_present_count": 9,
+    "expected_present_found": 9,
+    "expected_present_at_pinned_rva": 9,
+    "blocked_absent_count": 13,
+    "blocked_absent_clean": 13
+  },
+  "verdict": "PASS",
+  "violations": []
+}

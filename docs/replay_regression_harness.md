@@ -12,7 +12,7 @@ scheduler (`src/avsync/`). It adds:
 * `dg_regression_runner`, a standalone host CLI to list, verify, run and
   update the corpus;
 * a committed deterministic corpus under `tests/replay/golden/`
-  (`manifest.json` + `placeholder_demo.replay.json`);
+  (`manifest.json` + `boot_flow.replay.json`);
 * host unit/CLI tests registered in the root build and host CI inventory;
 * `ShellReplayAdapter`, a thin adapter exposing the replay/regression hooks the
   r11 runtime shell needs.
@@ -28,12 +28,12 @@ mapping. The adapter is only a link-time bridge for the future shell.
 | `src/replay/include/dg/replay/regression.hpp` | Manifest/entry/metric types, parser/serializer, verify/update API, avsync scenario API |
 | `src/replay/src/regression.cpp` | Golden contract implementation, replay/avsync scenario execution, corpus verify/update |
 | `src/replay/include/dg/replay/shell_adapter.hpp` | `ShellReplayAdapter` r11 integration hooks |
-| `src/replay/src/shell_adapter.cpp` | Adapter implementation over r07 `ReplayPlayer` / `record_placeholder_demo` |
+| `src/replay/src/shell_adapter.cpp` | Adapter implementation over r07 `ReplayPlayer` / `record_boot_flow_scenario` |
 | `src/replay/src/regression_main.cpp` | `dg_regression_runner` CLI |
 | `tests/replay/test_regression.cpp` | Host tests for corpus contract, tamper detection, rebaseline, adapter and avsync scenario |
 | `tests/replay/regression_cli_test.cmake` | End-to-end CLI contract test |
 | `tests/replay/golden/manifest.json` | Committed golden corpus manifest (canonical bytes) |
-| `tests/replay/golden/placeholder_demo.replay.json` | Committed r07 canonical JSON replay input |
+| `tests/replay/golden/boot_flow.replay.json` | Committed r07 canonical JSON replay input |
 | `docs/replay_regression_harness.md` | This document |
 
 `dg_replay` links `dg_text` (for the strict JSON manifest reader) and, when
@@ -68,9 +68,9 @@ Entry kinds:
   `frames`, `events`, `ticks`, `events_dispatched`, `transitions`, `renders`,
   `quit`, `stack_empty`.
   * `regenerate` is either absent/empty (static committed replay file) or
-    `"placeholder_demo"`. For `placeholder_demo`, the committed JSON must be
-    byte-identical to `record_placeholder_demo(scenario)` output, the live
-    recording hash must match `expected_hash`, and `update` re-emits it.
+    `"boot_flow"`. For `boot_flow`, the committed JSON must be byte-identical
+    to `record_boot_flow_scenario(scenario)` output, the live recording hash
+    must match `expected_hash`, and `update` re-emits it.
   * Verification also proves the replay header scenario/expected hash match
     the manifest, the trace text SHA-256 matches the computed hash, metrics
     match, and an encode-binary -> decode-binary -> re-encode cycle is
@@ -89,11 +89,12 @@ byte-stable no-op.
 
 ### Committed entries
 
-* `placeholder_demo` (replay, regenerate `placeholder_demo`): the r07
-  placeholder boot -> title -> gameplay scenario (33 variable-dt frames,
-  54 events, 45 ticks, 5 dispatched events, 7 transitions, 27 renders, quit +
-  empty stack). Expected trace hash
-  `9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93`
+* `boot_flow` (replay, regenerate `boot_flow`): the recovered
+  `dg::gameplay::boot::BootFlow` scenario (boot_checks -> loading ->
+  boot_notice -> boot_logo -> language_select -> title -> quit; 69 variable-dt
+  frames, 109 events, 94 ticks, 19 dispatched events, 7 transitions, 62
+  renders, quit + empty stack). Expected trace hash
+  `daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a`
   (SHA-256 of the canonical trace text; also stored in the replay header).
 * `avsync_manual_scheduler` (avsync): deterministic 90-tick r09
   `PresentationScheduler` scenario using `ManualPlatformTimer` and a fixed-step
@@ -128,8 +129,8 @@ Examples (from the repository root; binary is under
 
 ```powershell
 dg_regression_runner verify --manifest tests/replay/golden/manifest.json
-dg_regression_runner verify --manifest tests/replay/golden/manifest.json --only placeholder_demo --verbose --json
-dg_regression_runner run --manifest tests/replay/golden/manifest.json --only placeholder_demo --trace-out demo.trace
+dg_regression_runner verify --manifest tests/replay/golden/manifest.json --only boot_flow --verbose --json
+dg_regression_runner run --manifest tests/replay/golden/manifest.json --only boot_flow --trace-out demo.trace
 dg_regression_runner run --manifest tests/replay/golden/manifest.json --only avsync_manual_scheduler --report-out avsync.report
 ```
 
@@ -145,7 +146,7 @@ When a deliberate scenario or code change changes the expected output, update
 the corpus and commit both files:
 
 ```powershell
-dg_regression_runner emit-replay --out tests/replay/golden/placeholder_demo.replay.json
+dg_regression_runner emit-replay --out tests/replay/golden/boot_flow.replay.json
 dg_regression_runner update --manifest tests/replay/golden/manifest.json
 dg_regression_runner verify --manifest tests/replay/golden/manifest.json
 ```
@@ -172,10 +173,10 @@ dg::replay::ShellReplayAdapter adapter("tests/replay/golden/manifest.json");
 
 // Headless/scripted self-test: no window or platform/audio/video service.
 dg::replay::GoldenVerifySummary summary = adapter.verifyGolden();          // all entries
-// or adapter.verifyGolden("placeholder_demo");
+// or adapter.verifyGolden("boot_flow");
 
-// Record the built-in r07 demo (placeholder boot domain); optional scenario name.
-dg::replay::DemoRecordResult demo = dg::replay::ShellReplayAdapter::recordBuiltinDemo();
+// Record the built-in recovered BootFlow scenario; optional scenario override.
+dg::replay::BootFlowRecordResult demo = dg::replay::ShellReplayAdapter::recordBootFlowScenario();
 
 // Replay on a shell-prepared machine (same queued initial stack, same bridge):
 auto outcome = dg::replay::ShellReplayAdapter::replayOnMachine(data, machine);
@@ -191,9 +192,11 @@ Behavior and constraints:
   standalone runner CLI is not required by the shell.
 * `verifyGolden()` creates no window/backend and works from a headless
   self-test or shell CLI mode. An empty manifest path returns a clear error.
-* `recordBuiltinDemo()` calls r07 `record_placeholder_demo()`; it is intended
-  for the shell's deterministic placeholder mode until shell-specific scenes
-  are recorded through r07 `RecordSession` with the shell's own `InputBridge`.
+* `recordBootFlowScenario()` calls `record_boot_flow_scenario()`; it drives
+  the recovered `dg::gameplay::boot::BootFlow` state machine with the scripted
+  d07 timeline and `boot_flow_input_bridge` (confirm/cancel/navigation edges
+  matching the runtime shell). Shell-specific scenes can be recorded through
+  r07 `RecordSession` with the shell's own `InputBridge`.
 * `replayOnMachine()` validates `data`, attaches a `TraceRecorder` via
   `ReplayPlayer`, restores any previous `StateObserver`, and returns the trace
   hash/metrics/outcome. The caller must queue the identical initial state stack
@@ -222,10 +225,10 @@ tests without the root project.
 
 ## Limitations and non-goals
 
-* The committed replay corpus contains the built-in r07 `placeholder_demo`
-  scenario; game-specific scripted camera/gameplay replays require shell r11
-  or later scene producers to record and add entries (contract is generic for
-  static `input` entries once recorded).
+* The committed replay corpus contains the built-in recovered `boot_flow`
+  BootFlow scenario; game-specific scripted camera/gameplay replays require
+  shell r11 or later scene producers to record and add entries (contract is
+  generic for static `input` entries once recorded).
 * The built-in avsync scenario is a synthetic, file/device-free scheduler
   exercise; it does not decode video or open audio hardware.
 * `dg_regression_runner` and corpus verification perform file I/O and are
@@ -238,6 +241,6 @@ tests without the root project.
   for reviewing behavior changes.
 * Golden hashes lock deterministic behavior of the host runtime modules, not
   original-game visual/audio parity and not PS4 device execution.
-* The r11 shell hook is covered by host tests with a placeholder machine;
-  end-to-end shell integration is validated when r11 lands and links
+* The r11 shell hook is covered by host tests with the recovered BootFlow
+  machine; end-to-end shell integration is validated when r11 lands and links
   `dg_replay`.

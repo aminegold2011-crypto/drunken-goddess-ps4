@@ -344,9 +344,10 @@ const char* phase_name(BootPhase phase) {
 }
 
 // ---------------------------------------------------------------------------
-// Deterministic adapters
+// Deterministic adapters (host-only fixtures; not compiled on PS4)
 // ---------------------------------------------------------------------------
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 MemoryBootAssetSource::MemoryBootAssetSource(const std::vector<std::string>& asset_ids) {
     for (const std::string& asset_id : asset_ids) {
         add_asset(asset_id);
@@ -538,6 +539,7 @@ void SyntheticBootMediaPlayer::stop() {
     status_ = BootMediaStatus::Stopped;
     elapsed_ = 0.0;
 }
+#endif  // !DG_TARGET_PS4
 
 // ---------------------------------------------------------------------------
 // Context helpers
@@ -1361,6 +1363,7 @@ BootFlow::BootFlow(BootConfig config, BootOptions options, BootDependencies depe
     context_->media = std::move(dependencies.media);
     context_->callbacks = std::move(dependencies.callbacks);
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
     // Deterministic synthetic defaults for r01/host runs when the platform
     // adapters have not been bound yet. Real builds replace these in
     // BootDependencies before install().
@@ -1374,6 +1377,11 @@ BootFlow::BootFlow(BootConfig config, BootOptions options, BootDependencies depe
     if (!context_->media) {
         context_->media = std::make_shared<SyntheticBootMediaPlayer>();
     }
+#else
+    // PS4: never synthesize adapters. Unbound dependencies surface at the
+    // state that needs them through BootErrorCode::MissingDependency (Checks
+    // for assets/save_store, Logo for media).
+#endif
 }
 
 void BootFlow::install(dg::core::StateMachine& machine) {

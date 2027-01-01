@@ -126,6 +126,7 @@ SlotData::Kind default_slot_kind(WidgetKind parent_kind)
     }
 }
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class SyntheticBuilder {
 public:
     SyntheticBuilder(ScreenModel* model, std::string* error) : model_(model), error_(error) {}
@@ -532,9 +533,11 @@ private:
     ScreenModel* model_;
     std::string* error_;
 };
+#endif  // !DG_TARGET_PS4
 
 }  // namespace
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 bool build_synthetic_screen(const JsonValue& root, ScreenModel* out, std::string* error)
 {
     if (!out) {
@@ -564,5 +567,6 @@ bool load_synthetic_screen(const std::string& json_text, ScreenModel* out, std::
     }
     return build_synthetic_screen(root, out, error);
 }
+#endif  // !DG_TARGET_PS4
 
 }  // namespace dg::ui

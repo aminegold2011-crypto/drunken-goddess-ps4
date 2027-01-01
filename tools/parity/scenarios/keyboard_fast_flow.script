@@ -1,0 +1,26 @@
+# Synthetic host-runtime keyboard replay script (dg-parity-scenarios v1).
+# Run with --skip-boot-flow --skip-splash: title -> gameplay (score) -> pause ->
+# settings -> pause -> gameplay (score) -> cancel.
+# Keyboard and DS4 ids use the same logical action layer; this script is the
+# keyboard-only counterpart to ds4_boot_to_settings.
+idle 3
+press Enter
+idle 2
+press Enter
+idle 2
+press Escape
+idle 2
+press Down
+idle 2
+press Enter
+idle 2
+press Down
+idle 2
+press Escape
+idle 2
+press Escape
+idle 2
+press Space
+idle 2
+press Backspace
+idle 5

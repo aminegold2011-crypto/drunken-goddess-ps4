@@ -254,7 +254,7 @@ BOARD_REQUIRED_FIELDS = (
     "brief",
     "acceptance",
 )
-BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4"}
+BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4", "taming"}
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
 TASK_REPORT_HEADINGS = (
@@ -267,7 +267,10 @@ TASK_REPORT_HEADINGS = (
 HELPER_REPORT_HEADINGS = ("## Summary", "## Verification")
 _UNCHECKED_RE = re.compile(r"(?m)^\s*-\s*\[ \]\s+")
 _REPORT_HEADING_RE = re.compile(r"(?m)^#{1,3}\s+\S")
-_TASK_ID_RE = re.compile(r"^[a-z][0-9]{2}$")
+# Drunken Goddess tasks use pXX/qXX/etc.; Taming workstream tasks use tamNN.
+_TASK_ID_RE = re.compile(r"^(?:[a-z][0-9]{2}|tam[0-9]{2})$")
+_TAMING_TASK_ID_PREFIX = "tam"
+_TAMING_REPORT_PREFIX = "reports/taming/"
 
 # Wave3 directories that must be visibly covered by the scanner/tests
 # (including runtime/story/gameplay, asset compilers and analysis metadata).
@@ -349,14 +352,18 @@ _D05_PPM_GEN = (
     "(or --backend d04 --out docs/artifacts/d05_sample_text_d04.ppm)"
 )
 _R06_PPM_REASON = (
-    "Deterministic UI extracted-screen runtime golden frame emitted by dg_ui_tests "
+    "Historical UI extracted-screen runtime golden frame emitted by dg_ui_tests "
     "(test r06_extracted_wb_title_renders_deterministic_golden; 960x540 P6, "
     "1,555,215 bytes) from the committed extracted WB_Title layout dataset; "
-    "not an extracted game image."
+    "not an extracted game image. It is the pre-p90 frame rendered with the "
+    "embedded 5x7 bitmap fallback; exact byte comparison was retired because "
+    "current frames use host sfnt fonts whose pixels differ across hosts."
 )
 _R06_PPM_GEN = (
-    "dg_ui_tests --out-dir <build>/ui_test_output (writes r06_title_golden.ppm); "
-    "ctest -R dg_ui_title_golden_match compares it to docs/artifacts/r06_title_golden.ppm"
+    "Historical artifact only (pre-p90 5x7-font frame). dg_ui_tests --out-dir "
+    "<build>/ui_test_output writes a fresh host-font r06_title_golden.ppm whose "
+    "dimensions are checked by ctest -R dg_ui_title_golden_ppm_check; in-process "
+    "repeatability and independent-runtime parity are asserted by the test."
 )
 _MB_SOURCE_GEN = (
     "python tools/assets/check_manifest_builder_fixtures.py --check "
@@ -376,9 +383,11 @@ def _allow(
     generator: str,
     *,
     current: bool = True,
+    history_sha256: Optional[str] = None,
 ) -> Tuple[str, Dict[str, object]]:
     return path, {
         "sha256": sha256,
+        "history_sha256": history_sha256 or sha256,
         "max_bytes": max_bytes,
         "reason": reason,
         "generator": generator,
@@ -505,21 +514,27 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
         ),
         _allow(
             "docs/artifacts/d05_sample_text.ppm",
-            "a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+            "b2f37d8f4989f2f7caa773cbeee5bffb536b60152d388b900bff8849bc4f1aad",
             2000000,
-            _D05_PPM_REASON,
+            _D05_PPM_REASON
+            + " Regenerated in p90 after the embedded 5x7 bitmap fallback was removed;"
+            " the historical blob (pre-p90) is pinned separately for the history scan.",
             _D05_PPM_GEN,
+            history_sha256="a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
         ),
         _allow(
             "docs/artifacts/d05_sample_text_d04.ppm",
-            "a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+            "17cf16205ea2728319b5d4c909ad06a2aaee579e2f363fd61ee2382e83ec6534",
             2000000,
-            _D05_PPM_REASON,
+            _D05_PPM_REASON
+            + " Regenerated in p90 after the embedded 5x7 bitmap fallback was removed;"
+            " the historical blob (pre-p90) is pinned separately for the history scan.",
             _D05_PPM_GEN,
+            history_sha256="a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
         ),
         _allow(
             "docs/artifacts/r06_title_golden.ppm",
-            "02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745",
+            "995cfefb89cb61425880f03413062b89b025ab8371b5e7358c46f3ea55a35228",
             2000000,
             _R06_PPM_REASON,
             _R06_PPM_GEN,
@@ -1082,6 +1097,32 @@ _IOS_POLICY_DOC_PREFIXES = (
     "agent-kit/AGENTS.md",
     "tools/ci/README.md",
 )
+# The Taming Massage Parlor Unity-iOS recompile (tam01-tam11) is an explicitly
+# sanctioned, board-tracked separate workstream (not Drunken Goddess and not the
+# forbidden Drunken Goddess iOS port).  Its docs, text deliverables and board
+# entries legitimately name iOS/Xcode/IPA tooling.
+_TAMING_SCOPE_PREFIXES = (
+    "docs/taming/",
+    "taming/",
+    "reports/taming/",
+)
+_TAMING_BOARD_TASK_RE = re.compile(r'^"id"\s*:\s*"tam[0-9]{2}"')
+_TAMING_BOARD_AREA_RE = re.compile(r'^"area"\s*:\s*"taming"')
+
+
+def _taming_board_line_indexes(text: str) -> set:
+    """Line indexes (0-based) that belong to a Taming board task object."""
+    flags: set = set()
+    in_taming = False
+    for idx, line in enumerate(text.splitlines()):
+        stripped = line.strip()
+        if _TAMING_BOARD_TASK_RE.match(stripped) or _TAMING_BOARD_AREA_RE.match(stripped):
+            in_taming = True
+        elif stripped in ("{", "},", "}"):
+            in_taming = False
+        if in_taming:
+            flags.add(idx)
+    return flags
 
 
 def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
@@ -1089,16 +1130,28 @@ def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
 
     Explicit clean-room prohibition statements (for example "never use the iOS
     port"), C++ ``std::ios``, Unreal platform metadata enum values (``"IOS"``)
-    and third-party platform comments (``Mac/iOS``) are allowed.  Returns
-    ``(rule, line_number)`` pairs without echoing the full line.
+    and third-party platform comments (``Mac/iOS``) are allowed.  Text in the
+    separate Taming workstream scope (``docs/taming/``, ``taming/``,
+    ``reports/taming/``) and Taming task entries in ``board/tasks.json`` is
+    exempt because that sanctioned Unity-iOS recompile is not the forbidden
+    Drunken Goddess iOS port.  Returns ``(rule, line_number)`` pairs without
+    echoing the full line.
     """
     posix_path = path.replace("\\", "/")
     if posix_path in _IOS_SELF_SCAN_EXEMPT or posix_path in _IOS_VENDOR_SCAN_EXEMPT:
         return []
     policy_doc = posix_path.startswith(_IOS_POLICY_DOC_PREFIXES)
+    taming_scope = posix_path.startswith(_TAMING_SCOPE_PREFIXES)
+    taming_board_lines = (
+        _taming_board_line_indexes(text)
+        if posix_path == BOARD_PATH and not taming_scope
+        else set()
+    )
     hits: List[Tuple[str, int]] = []
     lines = text.splitlines()
     for idx, line in enumerate(lines):
+        if taming_scope or idx in taming_board_lines:
+            continue
         low = line.lower()
         if not any(tok in low for tok in _IOS_QUICK_TOKENS):
             continue
@@ -1400,7 +1453,10 @@ def validate_board_and_reports(
                         deps = []
                     dep_records.append((str(tid), list(deps)))
                     report = task.get("report")
-                    expected_report = f"reports/tasks/{tid}.md"
+                    if isinstance(tid, str) and tid.startswith(_TAMING_TASK_ID_PREFIX):
+                        expected_report = f"{_TAMING_REPORT_PREFIX}{tid}.md"
+                    else:
+                        expected_report = f"reports/tasks/{tid}.md"
                     if report != expected_report:
                         result.tree_violations.append(
                             Finding(
@@ -1434,12 +1490,18 @@ def validate_board_and_reports(
         data_by_path[rel].decode("utf-8", "replace")
         for rel in sorted(data_by_path)
         if rel.endswith(".md")
-        and (rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/"))
+        and (
+            rel.startswith("reports/tasks/")
+            or rel.startswith("reports/helpers/")
+            or rel.startswith(_TAMING_REPORT_PREFIX)
+        )
     ]
     for rel in sorted(data_by_path):
         if not rel.startswith("reports/"):
             continue
-        if rel.endswith(".md") and rel.startswith("reports/tasks/"):
+        if rel.endswith(".md") and (
+            rel.startswith("reports/tasks/") or rel.startswith(_TAMING_REPORT_PREFIX)
+        ):
             raw = data_by_path[rel]
             stem = PurePosixPath(rel).stem
             if board_ids and stem not in board_ids:
@@ -1459,7 +1521,9 @@ def validate_board_and_reports(
                 result.tree_violations.append(Finding("report", rel, msg))
             result.helper_reports_checked += 1
         elif not rel.endswith(".md") and (
-            rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/")
+            rel.startswith("reports/tasks/")
+            or rel.startswith("reports/helpers/")
+            or rel.startswith(_TAMING_REPORT_PREFIX)
         ):
             # Non-Markdown attachments (e.g. timing evidence) must be referenced
             # by a sibling Markdown report.
@@ -1741,14 +1805,17 @@ def load_history_blobs(root: Path, ref: str) -> List[Tuple[str, int, str]]:
 # ---------------------------------------------------------------------------
 
 
-def _validate_allowance(path: str, data: bytes, size: int) -> List[str]:
+def _validate_allowance(
+    path: str, data: bytes, size: int, *, history: bool = False
+) -> List[str]:
     entry = ALLOWED_FIXTURES[path]
     problems: List[str] = []
     max_bytes = int(entry["max_bytes"])
     if size > max_bytes:
         problems.append(f"size {size} exceeds allowlist cap {max_bytes}")
     digest = hashlib.sha256(data).hexdigest()
-    expected = str(entry["sha256"])
+    key = "history_sha256" if history else "sha256"
+    expected = str(entry.get(key) or entry["sha256"])
     if digest != expected:
         problems.append(f"sha256 {digest} != pinned {expected}")
     return problems
@@ -1968,7 +2035,7 @@ def audit_history(
                 continue
             sha, size = loc
             data = blob_data.get(sha, b"")
-            problems = _validate_allowance(path, data, size)
+            problems = _validate_allowance(path, data, size, history=True)
             if problems:
                 result.history_violations.append(
                     Finding(

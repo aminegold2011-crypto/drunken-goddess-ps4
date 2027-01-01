@@ -1,0 +1,517 @@
+{
+ "activation_contract": {
+  "activation_cases": 240,
+  "coin_multiplier_cases": 24,
+  "coin_multipliers": {
+   "-1": 1,
+   "0": 1,
+   "1": 2,
+   "10": 1,
+   "11": 1,
+   "12": 1,
+   "13": 1,
+   "14": 1,
+   "15": 1,
+   "16": 1,
+   "17": 1,
+   "18": 1,
+   "19": 1,
+   "2": 3,
+   "20": 1,
+   "21": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 1,
+   "99": 1
+  },
+  "rule_ids": 24
+ },
+ "agent": 1,
+ "baseline_commit": "168298e0f4b349dcbdd6f31104a34a09d2b73638",
+ "catalog_contract": {
+  "catalog_checks": 998,
+  "catalog_mismatch_details": [],
+  "catalog_mismatches": 0,
+  "dossier_checks": 837,
+  "dossier_mismatch_details": [],
+  "dossier_mismatches": 0,
+  "localization_checks": {
+   "derived_key_count": {
+    "actual": 38,
+    "expected": 38
+   },
+   "dossier_entry_count": {
+    "actual": 38,
+    "expected": 38
+   },
+   "dossier_key_count": {
+    "actual": 38,
+    "expected": 38
+   },
+   "dossier_only_preview_keys": {
+    "actual": [
+     "SYS_01RUL_PV_00",
+     "SYS_01RUL_PV_01"
+    ],
+    "expected": [
+     "SYS_01RUL_PV_00",
+     "SYS_01RUL_PV_01"
+    ]
+   },
+   "missing_declared_equals_derived_minus_dossier": {
+    "actual": [
+     "SYS_01RUL_10_00",
+     "SYS_01RUL_10_01"
+    ],
+    "expected": [
+     "SYS_01RUL_10_00",
+     "SYS_01RUL_10_01"
+    ]
+   }
+  },
+  "provenance_checks": {
+   "dossier_levels_present": {
+    "actual": true,
+    "expected": true
+   },
+   "dossier_skills_order_matches": {
+    "actual": true,
+    "expected": true
+   },
+   "suggest_ids_count": {
+    "actual": 18,
+    "expected": 18
+   },
+   "suggest_ids_match_raw_main_ids": {
+    "actual": true,
+    "expected": true
+   },
+   "suggest_ids_raw_serialized": {
+    "actual": false,
+    "expected": false
+   }
+  }
+ },
+ "dataset": {
+  "raw_cutins": 9,
+  "raw_deck_null_slots": 20,
+  "raw_deck_slots": 20,
+  "raw_drinks": 12,
+  "raw_level_combos": 30,
+  "raw_level_items": 51,
+  "raw_levels": 5,
+  "raw_random_pair_combos": 3,
+  "raw_rounds": 111,
+  "raw_skills": 19
+ },
+ "failures": [],
+ "harness": {
+  "catalog_lines": 234,
+  "compiler_version": "clang version 20.1.8",
+  "flags": [
+   "-std=c++17",
+   "-O2",
+   "-ffp-contract=off"
+  ]
+ },
+ "negative_controls": {
+  "blessing_oracle_cap_mutation_detected": {
+   "actual_rows": 20,
+   "detected": true,
+   "mutated_rows": 20
+  },
+  "cpp_dump_rule_mutation_detected": {
+   "details": [
+    "catalog.rule.combo_weight_multipliers[0].multiplier: expected=2.0 actual=3.0"
+   ],
+   "detected": true,
+   "mismatch_count": 1
+  },
+  "cpp_dump_skill_mutation_detected": {
+   "details": [
+    "catalog.skills[5].enabled: expected=True actual=False"
+   ],
+   "detected": true,
+   "mismatch_count": 1
+  },
+  "gauge_oracle_carry_mutation_detected": {
+   "actual_rows": 9,
+   "detected": true,
+   "mutated_rows": 9
+  },
+  "malformed_catalog_dump_rejected": {
+   "detected": true
+  },
+  "model_parity_mutation_detected": {
+   "checks": 1,
+   "detected": true
+  },
+  "pin_mismatch_dossier_fails_closed": {
+   "detected": true,
+   "failures": [
+    "analysis/gameplay/fam_runtime_recovered.json: expected=ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff actual=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
+   ]
+  },
+  "pin_mismatch_raw_fails_closed": {
+   "detected": true,
+   "failures": [
+    "analysis/gameplay/extracted/data/fam_skills.json: expected=0000000000000000000000000000000000000000000000000000000000000000 actual=7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6"
+   ]
+  },
+  "pin_missing_file_fails_closed": {
+   "detected": true,
+   "failures": [
+    "analysis/gameplay/p87_agent1_missing_probe.json: missing file"
+   ]
+  },
+  "raw_oracle_default_field_mutation_detected": {
+   "details": [
+    "catalog.levels[0].reroll_cost_base: expected=11 actual=10"
+   ],
+   "detected": true,
+   "mismatch_count": 1
+  },
+  "raw_oracle_round_mutation_detected": {
+   "details": [
+    "catalog.levels[4].rounds[98].fam_alcohol_max: expected=259 actual=258"
+   ],
+   "detected": true,
+   "mismatch_count": 1
+  },
+  "raw_oracle_skill_mutation_detected": {
+   "details": [
+    "catalog.skills[5].required_fam_alcohol_percent: expected=51 actual=50"
+   ],
+   "detected": true,
+   "mismatch_count": 1
+  },
+  "selector_hard_modifier_ignored_detected": {
+   "detected": true,
+   "first_differential_case": {
+    "hard": [
+     8,
+     0,
+     false,
+     -1
+    ],
+    "rand15_single": 2304,
+    "soft": [
+     2,
+     0,
+     false,
+     -1
+    ]
+   }
+  },
+  "stale_d1_oracle_detected": {
+   "actual_row": [
+    "R",
+    "20",
+    "0",
+    "0"
+   ],
+   "detected": true,
+   "fresh": [
+    20,
+    0,
+    0
+   ],
+   "stale": [
+    20,
+    0,
+    2
+   ]
+  },
+  "state_blessing_mutation_detected": {
+   "detected": true,
+   "tag": "bless/single_cap16/step0_10_7"
+  },
+  "state_gauge_overflow_mutation_detected": {
+   "detected": true,
+   "tag": "gauge/0/init"
+  },
+  "state_selector_rule_mutation_detected": {
+   "detected": true,
+   "tag": "L1/hard0/u0/a0"
+  }
+ },
+ "ok": true,
+ "provenance": {
+  "dossier_defaulted_level_fields": [
+   "DA_GameLevel_01.LevelIndex<-dossier(1)",
+   "DA_GameLevel_01.RerollCostBase<-dossier(10)",
+   "DA_GameLevel_01.FamSkillComboBaseChance<-dossier(0.0)",
+   "DA_GameLevel_01.RandomFamSkillPairCostPercent<-dossier(100)",
+   "DA_GameLevel_02.RandomFamSkillPairCostPercent<-dossier(100)",
+   "DA_GameLevel_03.RandomFamSkillPairCostPercent<-dossier(100)",
+   "DA_GameLevel_04.RandomFamSkillPairCostPercent<-dossier(100)",
+   "DA_GameLevel_05.FamSkillComboBaseChance<-dossier(0.0)",
+   "DA_GameLevel_05.RandomFamSkillPairCostPercent<-dossier(100)"
+  ],
+  "localization": {
+   "derived_key_count": 38,
+   "derived_keys": [
+    "SYS_01RUL_01_00",
+    "SYS_01RUL_01_01",
+    "SYS_01RUL_02_00",
+    "SYS_01RUL_02_01",
+    "SYS_01RUL_03_00",
+    "SYS_01RUL_03_01",
+    "SYS_01RUL_04_00",
+    "SYS_01RUL_04_01",
+    "SYS_01RUL_05_00",
+    "SYS_01RUL_05_01",
+    "SYS_01RUL_06_00",
+    "SYS_01RUL_06_01",
+    "SYS_01RUL_07_00",
+    "SYS_01RUL_07_01",
+    "SYS_01RUL_08_00",
+    "SYS_01RUL_08_01",
+    "SYS_01RUL_09_00",
+    "SYS_01RUL_09_01",
+    "SYS_01RUL_10_00",
+    "SYS_01RUL_10_01",
+    "SYS_01RUL_11_00",
+    "SYS_01RUL_11_01",
+    "SYS_01RUL_12_00",
+    "SYS_01RUL_12_01",
+    "SYS_01RUL_13_00",
+    "SYS_01RUL_13_01",
+    "SYS_01RUL_14_00",
+    "SYS_01RUL_14_01",
+    "SYS_01RUL_15_00",
+    "SYS_01RUL_15_01",
+    "SYS_01RUL_16_00",
+    "SYS_01RUL_16_01",
+    "SYS_01RUL_17_00",
+    "SYS_01RUL_17_01",
+    "SYS_01RUL_18_00",
+    "SYS_01RUL_18_01",
+    "SYS_01RUL_19_00",
+    "SYS_01RUL_19_01"
+   ],
+   "derived_minus_dossier": [
+    "SYS_01RUL_10_00",
+    "SYS_01RUL_10_01"
+   ],
+   "dossier_entry_count": 38,
+   "dossier_key_count": 38,
+   "dossier_minus_derived": [
+    "SYS_01RUL_PV_00",
+    "SYS_01RUL_PV_01"
+   ],
+   "missing_declared": [
+    "SYS_01RUL_10_00",
+    "SYS_01RUL_10_01"
+   ]
+  },
+  "raw_serialized_absent_skill_fields": {
+   "CutInCategory": 3,
+   "RequiredFamAlcoholPercent": 18,
+   "RequiredUnlockedDrinks": 18,
+   "RequiredUnlockedSpecialDrinkCount": 17,
+   "bIsEnabled": 16
+  },
+  "suggest_switch": {
+   "suggest_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "suggest_ids_match_raw_main_ids": true,
+   "suggest_ids_raw_serialized": false,
+   "suggest_ids_source": "dossier(rule_0010.evidence.suggest_switch_fam_skill_ids)"
+  }
+ },
+ "raw_pins": {
+  "files": {
+   "analysis/gameplay/extracted/data/drinks.json": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+   "analysis/gameplay/extracted/data/fam_skill_deck.json": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43",
+   "analysis/gameplay/extracted/data/fam_skills.json": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6",
+   "analysis/gameplay/extracted/data/fam_trick_cutin.json": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2",
+   "analysis/gameplay/extracted/data/game_levels.json": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+   "analysis/gameplay/extracted/data/main_game_rule.json": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+   "analysis/gameplay/fam_runtime_recovered.json": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
+  },
+  "ok": true
+ },
+ "role": "helper",
+ "schema": "dgps4.p87-agent1-state-contract.v1",
+ "scope": {
+  "excluded": [
+   "native exe/Unicorn vector replay (owner helpers a57/a39/a45)",
+   "known native-vs-C++ divergence classification (a57)",
+   "full CMake build/ctest and full session trace execution (owner/a41)"
+  ],
+  "included": [
+   "raw cooked JSON -> dossier -> compiled C++ catalog leaf parity",
+   "compiled C++ stateful contract vs independent Python oracle",
+   "compiled C++ stateful contract vs tools/gameplay/fam_runtime_model.py",
+   "built-in negative controls for every comparator/oracle family",
+   "static pin + presence/absence audit of owner 168298e0 session wiring"
+  ]
+ },
+ "selector_contract": {
+  "cases": 884,
+  "combo_with_partner": 304,
+  "is_combo": 304,
+  "level5_forced_hard_equal": true,
+  "model_parity_cases": 880,
+  "no_eligible": 0,
+  "no_level": 4,
+  "ok": 880,
+  "random_pair_seen": 24
+ },
+ "source_drift": [],
+ "source_pins": {
+  "files": {
+   "src/gameplay/fam_skill_runtime.cpp": "7250f83098609a5bb3d7a7050c66dbadef8b63c9b3e2a6b6441ff5e9bc6b2f3b",
+   "src/gameplay/fam_skill_runtime.h": "309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51",
+   "src/gameplay/fam_skill_runtime_data.inc": "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65",
+   "src/gameplay/p16_agent12_fam_levels_data.inc": "86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816",
+   "src/gameplay/p16_agent12_fam_session.cpp": "a4262d6eac5f417f2431c2ee8b9b60fb26c0d3af15b22f8c0baa87ba0b80fb92",
+   "tests/test_fam_skill_runtime.cpp": "f7c3265b673e52ab68befdbb847007e637c4febfbc53d19dfa2b593a0982f752",
+   "tools/gameplay/fam_runtime_model.py": "3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b"
+  },
+  "ok": true
+ },
+ "state_contract": {
+  "invariant_checks": 3800,
+  "invariant_mismatch_details": [],
+  "invariant_mismatches": 0,
+  "mismatch_details": [],
+  "mismatches": 0,
+  "model_parity_checks": 4948,
+  "model_parity_mismatch_details": [],
+  "model_parity_mismatches": 0,
+  "phases": {
+   "activation_contract": {
+    "mismatches": 0,
+    "rows": 264
+   },
+   "alcohol_max": {
+    "mismatches": 0,
+    "rows": 1257
+   },
+   "blessing_sequences": {
+    "mismatches": 0,
+    "rows": 55
+   },
+   "cost_scaler": {
+    "mismatches": 0,
+    "rows": 156
+   },
+   "gauge_sequences": {
+    "mismatches": 0,
+    "rows": 376
+   },
+   "reroll_sequences": {
+    "mismatches": 0,
+    "rows": 152
+   },
+   "rule_change_cost": {
+    "mismatches": 0,
+    "rows": 2048
+   },
+   "selector_contract": {
+    "mismatches": 0,
+    "rows": 884
+   }
+  },
+  "rows": 5192
+ },
+ "task": "p87",
+ "wiring_audit": {
+  "checks": [
+   {
+    "name": "include_level_state_header",
+    "ok": true
+   },
+   {
+    "name": "refresh_uses_current_fam_alcohol_max",
+    "ok": true
+   },
+   {
+    "name": "hardcoded_fam_alcohol_max_14_removed",
+    "ok": true
+   },
+   {
+    "name": "refresh_uses_round_cost_base",
+    "ok": true
+   },
+   {
+    "name": "refresh_records_round_fam_alcohol_max",
+    "ok": true
+   },
+   {
+    "name": "refresh_called_at_level_and_round_entry",
+    "ok": true
+   },
+   {
+    "name": "sync_baseline_calls_get_reroll_cost_zero",
+    "ok": true
+   },
+   {
+    "name": "handle_reroll_previews_native_cost",
+    "ok": true
+   },
+   {
+    "name": "handle_reroll_commits_native_cache",
+    "ok": true
+   },
+   {
+    "name": "next_reroll_cost_uses_preview",
+    "ok": true
+   },
+   {
+    "name": "difficulty_hard_flag_wired",
+    "ok": true
+   },
+   {
+    "name": "level_state_cpp_in_src_cmake",
+    "ok": true
+   },
+   {
+    "name": "level_state_test_registered_in_ctest",
+    "ok": true
+   },
+   {
+    "name": "root_builds_tests_gameplay",
+    "ok": true
+   }
+  ],
+  "checks_failed": 0,
+  "checks_total": 14,
+  "failures": [],
+  "files": {
+   "CMakeLists.txt": "a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6",
+   "src/gameplay/CMakeLists.txt": "e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6",
+   "src/gameplay/main_game_session.cpp": "fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c",
+   "src/gameplay/main_game_session.h": "e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca",
+   "src/gameplay/p87_agent43_fam_level_state.cpp": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7",
+   "src/gameplay/p87_agent43_fam_level_state.h": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f",
+   "tests/gameplay/CMakeLists.txt": "11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b"
+  },
+  "ok": true,
+  "pins_ok": true
+ }
+}

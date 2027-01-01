@@ -50,19 +50,48 @@ SOURCES = [
 # b10-only literals (see module docstring for provenance)
 # ---------------------------------------------------------------------------
 
+# Recovered U07 modifier descriptors for the 15 IMC_Search mappings.
+# Serialized defaults come from the shipping-exe constructors (pinned in
+# analysis/gameplay/search_rules_recovered.json U07 and the agent-52 raw-PE
+# probe); the only cooked IMC_Search export overrides are Negate_0
+# (bX=false, bZ=false, bY omitted -> default true) and LookSettings_1
+# (Device=Gamepad). Modifier order follows the cooked Mappings list.
+IMC_MODIFIER_DEFAULTS = {
+    "InputModifierDeadZone": {"kind": "DeadZone", "lower": 0.2, "upper": 1.0, "type": 1},
+    "InputModifierScalar": {"kind": "Scalar", "x": 1.0, "y": 1.0, "z": 1.0},
+    "InputModifierSwizzleAxis": {"kind": "SwizzleAxis", "order": 0},
+    "InputModifierNegate": {"kind": "Negate", "bx": True, "by": True, "bz": True},
+    "BCS_InputModifier_LookSettings": {"kind": "LookSettings", "device": 0},
+}
+
+
+def imc_mod(name: str, **overrides):
+    params = dict(IMC_MODIFIER_DEFAULTS[name])
+    params.update(overrides)
+    return (name, params)
+
+
+IMC_DZ = imc_mod("InputModifierDeadZone")
+IMC_SCALAR = imc_mod("InputModifierScalar")
+IMC_SWIZZLE = imc_mod("InputModifierSwizzleAxis")
+IMC_NEGATE = imc_mod("InputModifierNegate")
+IMC_NEGATE_Y_ONLY = imc_mod("InputModifierNegate", bx=False, bz=False)
+IMC_LOOK = imc_mod("BCS_InputModifier_LookSettings")
+IMC_LOOK_GAMEPAD = imc_mod("BCS_InputModifier_LookSettings", device=1)
+
 B10_IMC_SEARCH = [
-    ("IA_Move", "W", ["InputModifierSwizzleAxis"], [], True),
-    ("IA_Move", "S", ["InputModifierSwizzleAxis", "InputModifierNegate"], [], True),
-    ("IA_Move", "A", ["InputModifierNegate"], [], True),
+    ("IA_Move", "W", [IMC_SWIZZLE], [], True),
+    ("IA_Move", "S", [IMC_SWIZZLE, IMC_NEGATE], [], True),
+    ("IA_Move", "A", [IMC_NEGATE], [], True),
     ("IA_Move", "D", [], [], True),
-    ("IA_Move", "Up", ["InputModifierSwizzleAxis"], [], True),
-    ("IA_Move", "Down", ["InputModifierSwizzleAxis", "InputModifierNegate"], [], True),
+    ("IA_Move", "Up", [IMC_SWIZZLE], [], True),
+    ("IA_Move", "Down", [IMC_SWIZZLE, IMC_NEGATE], [], True),
     ("IA_Move", "Right", [], [], True),
-    ("IA_Move", "Left", ["InputModifierNegate"], [], True),
-    ("IA_Move", "Gamepad_Left2D", ["InputModifierDeadZone", "InputModifierScalar"], [], True),
+    ("IA_Move", "Left", [IMC_NEGATE], [], True),
+    ("IA_Move", "Gamepad_Left2D", [IMC_DZ, IMC_SCALAR], [], True),
     ("IA_Interact", "E", [], [], True),
-    ("IA_Look", "Mouse2D", ["BCS_InputModifier_LookSettings"], [], True),
-    ("IA_Look", "Gamepad_Right2D", ["InputModifierNegate", "InputModifierDeadZone", "BCS_InputModifier_LookSettings"], [], True),
+    ("IA_Look", "Mouse2D", [IMC_LOOK], [], True),
+    ("IA_Look", "Gamepad_Right2D", [IMC_NEGATE_Y_ONLY, IMC_DZ, IMC_LOOK_GAMEPAD], [], True),
     ("IA_Interact", "Gamepad_FaceButton_Bottom", [], [], True),
     ("IA_Interact", "SpaceBar", [], [], True),
     ("IA_Interact", "Enter", [], [], True),
@@ -138,14 +167,14 @@ B10_SCRIPT_NAMES = [
 ]
 
 B10_LIMITATIONS = [
-    "BlueprintGeneratedClass Kismet bytecode was not disassembled; only class defaults, component defaults, function names, imports and the referenced Chobi script assets are extracted.",
+    "Search Blueprint K2 extraction is a summary/expression listing only (agent-2: 11 packages, 74 functions, 1,228 expressions; caveat C14); full Kismet VM bytecode is not disassembled/merged, and only class defaults, component defaults, function names, imports and the referenced Chobi script assets are extracted.",
     "CBS_Command_Comment nodes carry no readable text in the cooked export; they are counted per script but omitted from the command tree.",
-    "Data_PlayerSearch is a property bag: its property descriptions are extracted, but serialized float values (MoveSpeed, CameraRotationSpeedRate) are not decoded in the JSON export.",
-    "FText values without a StringTable key (history_type Base/None) are placeholders and stay unresolved as @text:Base:* tokens.",
-    "Referenced EVENT_060/CS_EVENT_060_00 is absent from the cooked export (only CS_EVENT_060_01 exists); runtime behavior for that branch is unverified.",
+    "Data_PlayerSearch is a 502-byte BCS_SearchModeCharacterDataAsset; property-bag floats are recovered from the cooked package as MoveSpeed=280.0f (0x438c0000) and CameraRotationSpeedRate=1.5f (0x3fc00000), while native ctor 0x144dc2450 defaults remain 150/1.0 (U13).",
+    "The sole FText without a StringTable key (history_type Base) in 126 decoded scripts is CS_Search_BarDrink export 31 SetGlassLabel, Base key c4ca4238a0b923820dcc509a6f75849b (MD5 of \"1\") with source_string \"1\"; the literal \"1\" is preserved verbatim as the glass label instead of an @text:Base token (U16).",
+    "CS_EVENT_060_00 is absent from the cooked export (only CS_EVENT_060_01 exists) and is unreachable as shipped: the stool case 0 requires DemoBuild() 0x144480680 whose stub bytes 32 c0 c3 cc return false. T_SRS_G_NoGradient is NOT missing: IoStore package ac42cb88106d1c54 contains a 99-byte 512x1 RGBA8 opaque white PNG (sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e) bound in all 16 texture slots of MI_PP_SRSOutline and MI_PP_SRSOutline_Search.",
     "Map actor placements are only extracted as component RelativeLocation/RelativeRotation values; world-space transforms and gameplay volumes were not simulated.",
     "Dialogue lines are stored as localization keys; English and Japanese strings are resolved in localization.texts, the other 13 languages remain only in the source text tables.",
-    "9 Reward map actors (Gramophone, GramophoneBox, WallMirror, PaintingLeft, PaintingRight, Armor, CounterShelf, FamWallet, ToiletMirror) and all 8 rabbit actors have no dedicated DA_InteractPoint_* DataAsset; rabbits use the shared BP_InteractObject_Rabbit script, while the 9 Reward actors have no dedicated script reference (native/Blueprint handling or decorative). Only WallMirror and ToiletMirror have explicit soul-data fixed-spot links.",
+    "9 Reward map actors (Gramophone, GramophoneBox, WallMirror, PaintingLeft, PaintingRight, Armor, CounterShelf, FamWallet, ToiletMirror) and all 8 rabbit actors have no dedicated DA_InteractPoint_* DataAsset; rabbits use the shared BP_InteractObject_Rabbit script, and the 9 Reward actors use the shared BP_InteractObjectReward Blueprint flow (U18) with no dedicated script reference. Only WallMirror and ToiletMirror have explicit soul-data fixed-spot links.",
 ]
 
 
@@ -562,17 +591,40 @@ def generate() -> str:
         add("  }")
     add("")
 
-    # ---- IMC_Search (b10) ----
-    add("  // ---- IMC_Search (b10: 15 mappings; all InheritSettingsFromAction) ----")
+    # ---- IMC_Search (b10 + recovered U07 modifier parameters) ----
+    add("  // ---- IMC_Search (b10: 15 mappings; all InheritSettingsFromAction; U07 recovered modifier params) ----")
     add("  catalog.input_mappings.clear();")
     for action, key, mods, triggers, inherit in B10_IMC_SEARCH:
         add("  {")
         add("    InputMappingDef m;")
         add(f"    m.action = {cpp_str(action)};")
         add(f"    m.key = {cpp_str(key)};")
-        add(f"    m.modifiers = {cpp_str_list(mods)};")
+        add(f"    m.modifiers = {cpp_str_list([name for name, _ in mods])};")
         add(f"    m.triggers = {cpp_str_list(triggers)};")
         add(f"    m.inherit_settings = {cpp_bool(inherit)};")
+        for _, params in mods:
+            kind = params["kind"]
+            add("    {")
+            add("      InputModifierDef md;")
+            add(f"      md.kind = InputModifierKind::{kind};")
+            if kind == "DeadZone":
+                add(f"      md.dead_zone_lower = {cpp_num(params['lower'])}f;")
+                add(f"      md.dead_zone_upper = {cpp_num(params['upper'])}f;")
+                add(f"      md.dead_zone_type = static_cast<std::uint8_t>({int(params['type'])});")
+            elif kind == "Scalar":
+                add(f"      md.scalar_x = {cpp_num(params['x'])};")
+                add(f"      md.scalar_y = {cpp_num(params['y'])};")
+                add(f"      md.scalar_z = {cpp_num(params['z'])};")
+            elif kind == "SwizzleAxis":
+                add(f"      md.swizzle_order = static_cast<std::uint8_t>({int(params['order'])});")
+            elif kind == "Negate":
+                add(f"      md.negate_x = {cpp_bool(params['bx'])};")
+                add(f"      md.negate_y = {cpp_bool(params['by'])};")
+                add(f"      md.negate_z = {cpp_bool(params['bz'])};")
+            elif kind == "LookSettings":
+                add(f"      md.look_device = static_cast<std::uint8_t>({int(params['device'])});")
+            add("      m.modifier_defs.push_back(md);")
+            add("    }")
         add("    catalog.input_mappings.push_back(m);")
         add("  }")
     add("")
@@ -600,18 +652,20 @@ def generate() -> str:
     add("  catalog.targeting.has_interact_side_filter = true;")
     add("")
 
-    # ---- Player defaults (b10) ----
-    add("  // ---- BP_Player_Search defaults (b10: Data_PlayerSearch floats not decoded) ----")
+    # ---- Player defaults (b10 + recovered Data_PlayerSearch U13) ----
+    add("  // ---- BP_Player_Search defaults + recovered Data_PlayerSearch values (U13) ----")
     add("  catalog.player = PlayerSearchDefaults{};")
     add("  catalog.player.max_walk_speed = 105.0;")
+    add("  catalog.player.move_speed = 280.0;")
+    add("  catalog.player.camera_rotation_speed_rate = 1.5;")
     add("  catalog.player.capsule_half_height = 90.0;")
     add("  catalog.player.camera_relative_z = 65.0;")
     add("  catalog.player.spotlight_outer_cone_angle = 30.0;")
     add("  catalog.player.spotlight_attenuation_radius = 500.0;")
     add("  catalog.player.spotlight_intensity = 0.0;")
     add("  catalog.player.is_won_cdo = true;")
-    add("  catalog.player.data_move_speed_known = false;")
-    add("  catalog.player.data_camera_rotation_speed_rate_known = false;")
+    add("  catalog.player.data_move_speed_known = true;")
+    add("  catalog.player.data_camera_rotation_speed_rate_known = true;")
     add('  catalog.player.ui_class = "WB_SearchMode";')
     add('  catalog.player.data_asset = "Data_PlayerSearch";')
     add("")

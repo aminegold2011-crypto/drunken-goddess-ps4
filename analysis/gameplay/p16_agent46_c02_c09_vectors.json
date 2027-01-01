@@ -1,0 +1,3187 @@
+{
+ "schema": "dgps4.p16_agent46_c02_c09_vectors/1",
+ "generator": "tools/gameplay/p16_agent46_c02_c09_vectors.py",
+ "exe": {
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000"
+ },
+ "sources": [
+  {
+   "ref": "origin/agent-12/help-p41",
+   "commit": "25d658b13f6f51cbaca2f5822dc41fc1afda7d21",
+   "path": "analysis/rev/p41_agent12_c02_vectors.json",
+   "sha256": "aea5f5df43a4b25c95eec0c2f1addb9744214e5ad395a1885592bf091c8c652c"
+  },
+  {
+   "ref": "origin/agent-12/help-p41",
+   "commit": "25d658b13f6f51cbaca2f5822dc41fc1afda7d21",
+   "path": "analysis/rev/p41_agent12_c09_fixedseed.json",
+   "sha256": "e101f63fdee033a9249a6f8e17415a21e8e5bf86c45dcf1094a6c8318e777828"
+  },
+  {
+   "ref": "origin/agent-2/help-p41",
+   "commit": "c8a092d9c2d8d6a11d0fa56e4b2946f6364c4c58",
+   "path": "analysis/rev/p41_agent2_eligibility.json",
+   "sha256": "f811774c7c1aaeca0d72bb472380f2a4c1d9e290f128f9ebb1629547938e857c"
+  }
+ ],
+ "counts": {
+  "agent12_eligibility": 44,
+  "agent2_eligibility": 45,
+  "eligibility_total": 89,
+  "dedup_total": 10,
+  "truth_table": 8,
+  "ucrt_vectors": 4
+ },
+ "c02": {
+  "agent12_eligibility": [
+   {
+    "id": "c02_null_obj",
+    "source": "agent12",
+    "null_object": true,
+    "object": null,
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_disabled",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": false,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_trivial_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_owned_positive_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 1,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_owned_negative_clamped_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_owned_zero_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_unique_flag1_bypass_owned",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 1,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 5,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_unique_flag2_does_not_bypass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 5,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_min_level_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 3,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_min_level_equal_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 2,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_allowed_stages_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [
+      1,
+      3
+     ],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_allowed_stages_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [
+      1,
+      2,
+      3
+     ],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_allowed_stages_empty_skip",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 9,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_min_phase_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 4,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 3,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_min_phase_equal_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 3,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 3,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_need_negative_skip",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": -1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_need_positive_null_progress_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_need_positive_zero_elems_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_need1_one_valid_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_need2_one_valid_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_need2_two_valid_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 22,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_null_elem_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": false,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_elem_disabled_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_elem_flag48_zero_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_elem_flag49_one_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_duplicate_keys_need2_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 77,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 77,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_duplicate_keys_need1_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 77,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 77,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_mixed_filters_unique2_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 1,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 2,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 1,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 3,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     },
+     {
+      "present": true,
+      "drink_id": 4,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_need3_three_valid_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 3
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 5,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 6,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 7,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_key_is_low32_dword_highbits_collide_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 7,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 7,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_key_is_low32_dword_distinct_low_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 7,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 8,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "c02_required_souls_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0xb",
+      "0x16"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {
+      "0xb": 1,
+      "0x16": 2
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_required_souls_missing_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0xb",
+      "0x21"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {
+      "0xb": 1,
+      "0x21": 0
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_required_souls_zero_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0xb"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {
+      "0xb": 0
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_required_souls_negative_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0xb"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {
+      "0xb": -1
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_flag_ptr_null_skip",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_flag_check_false_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x555",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_flag_check_true_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x555",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_flag_check_null_progress_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x555",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_mode_field198_nonzero_reject",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 1,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_challenge_mode_field198_zero_skips_gates_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 99,
+     "stage_list": [
+      7
+     ],
+     "min_phase": 99,
+     "required_soul_ids": [],
+     "required_tip_id": "0x555",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 5
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "c02_challenge_mode_still_checks_required_souls",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 0,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0xb"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {
+      "0xb": 0
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_normal_progress_challenge_false_checks_level",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 99,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 0,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "c02_complex_all_gates_pass",
+    "source": "agent12",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 2,
+     "stage_list": [
+      1,
+      2,
+      3
+     ],
+     "min_phase": 3,
+     "required_soul_ids": [
+      "0xb"
+     ],
+     "required_tip_id": "0x555",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 2,
+     "phase": 3,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {
+      "0xb": 2
+     }
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 11,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 22,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 22,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   }
+  ],
+  "agent2_eligibility": [
+   {
+    "id": "elig_null_soul",
+    "source": "agent2",
+    "null_object": true,
+    "object": null,
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_disabled",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": false,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_unique_category_acquired_rejects_other",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 1,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_unique_category1_bypasses_count",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 1,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 1,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_unique_category0_acquired_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 0,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 1,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_unique_category3_acquired_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 3,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 1,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_unique_missing_map_entry_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_unique_zero_count_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_unique_negative_count_clamped_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_min_level_greater_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 3,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_min_level_equal_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 2,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_allowed_levels_missing_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [
+      1,
+      3
+     ],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_allowed_levels_present_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [
+      1,
+      2,
+      3
+     ],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 2,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_allowed_levels_empty_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 5,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_required_win_count_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 3,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 2,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_required_win_count_equal_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 3,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 3,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_required_win_count_field_0x120_independent",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 1,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_special_req0_progress_null_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_special_req2_progress_null_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_special_req2_zero_drinks_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_special_req2_duplicate_and_null_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": false,
+      "drink_id": 0,
+      "enabled": false,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "elig_special_req2_two_distinct_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "elig_special_filter_disabled_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "elig_special_filter_disabled_ignored_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 70,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "elig_special_filter_non_special_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "elig_special_filter_transform_only_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 2
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 70,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "elig_special_req1_single_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 1
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": true
+   },
+   {
+    "id": "elig_special_req3_two_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 3
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": false
+   },
+   {
+    "id": "elig_required_souls_all_present_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0x3e9",
+      "0x3ea"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {
+      "0x3e9": 1,
+      "0x3ea": 5
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_required_souls_missing_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0x3e9",
+      "0x3ea"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {
+      "0x3e9": 1,
+      "0x3ea": 0
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_required_souls_zero_count_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0x3e9"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {
+      "0x3e9": 0
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_required_souls_negative_count_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0x3e9"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {
+      "0x3e9": -3
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_required_souls_empty_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_tip_zero_progress_null_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_tip_present_nonchallenge_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x1122334455667788",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": true,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_tip_missing_nonchallenge_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x1122334455667788",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_tip_progress_null_nonchallenge_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x1122334455667788",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_challenge_skips_normal_gates_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 99,
+     "stage_list": [
+      1
+     ],
+     "min_phase": 99,
+     "required_soul_ids": [],
+     "required_tip_id": "0x1122334455667788",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 99
+    },
+    "input": {
+     "level": 5,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_challenge_required_souls_missing_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0x3e9"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {
+      "0x3e9": 0
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_challenge_required_souls_present_passes",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [
+      "0x3e9"
+     ],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {
+      "0x3e9": 1
+     }
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_challenge_grant_key_items_nonzero_rejects",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 1,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_nonchallenge_grant_key_items_ignored",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 1,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": false,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": true
+   },
+   {
+    "id": "elig_challenge_uniqueness_still_applies",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 1,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_challenge_enabled_still_applies",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": false,
+     "category": 2,
+     "min_level": 1,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": true,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   },
+   {
+    "id": "elig_null_progress_disables_challenge_path",
+    "source": "agent2",
+    "null_object": false,
+    "object": {
+     "enabled": true,
+     "category": 2,
+     "min_level": 5,
+     "stage_list": [],
+     "min_phase": 0,
+     "required_soul_ids": [],
+     "required_tip_id": "0x0",
+     "grant_key_items_num": 0,
+     "required_unlocked_special_drink_count": 0
+    },
+    "input": {
+     "level": 1,
+     "phase": 0,
+     "progress_present": false,
+     "is_challenge_mode": true,
+     "acquired_value": 0,
+     "flag_satisfied": false,
+     "required_soul_counts": {}
+    },
+    "unlocked_drinks": [],
+    "expected": false
+   }
+  ],
+  "agent2_dedup": [
+   {
+    "id": "dedup_empty",
+    "source": "agent2",
+    "drinks": [],
+    "expected": 0
+   },
+   {
+    "id": "dedup_null_elements",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": false,
+      "drink_id": 0,
+      "enabled": false,
+      "is_special": false,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": false,
+      "drink_id": 0,
+      "enabled": false,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": 0
+   },
+   {
+    "id": "dedup_single_valid",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": 1
+   },
+   {
+    "id": "dedup_two_distinct",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": 2
+   },
+   {
+    "id": "dedup_duplicates",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": 2
+   },
+   {
+    "id": "dedup_filters_all_predicates",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 70,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 80,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "expected": 1
+   },
+   {
+    "id": "dedup_three_valid_distinct",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 70,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": 3
+   },
+   {
+    "id": "dedup_key_zero_valid",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 0,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "expected": 1
+   },
+   {
+    "id": "dedup_same_id_second_filtered",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "expected": 1
+   },
+   {
+    "id": "dedup_empty_after_filter",
+    "source": "agent2",
+    "drinks": [
+     {
+      "present": true,
+      "drink_id": 60,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": false,
+      "drink_id": 0,
+      "enabled": false,
+      "is_special": false,
+      "draw_only_by_transform": false
+     },
+     {
+      "present": true,
+      "drink_id": 80,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "expected": 0
+   }
+  ]
+ },
+ "c09": {
+  "truth_table": [
+   {
+    "deterministic": false,
+    "use_fixed_time_step": false,
+    "fixed_seed": false,
+    "fixed_branch": false,
+    "fixed_flag_byte": 0
+   },
+   {
+    "deterministic": false,
+    "use_fixed_time_step": false,
+    "fixed_seed": true,
+    "fixed_branch": true,
+    "fixed_flag_byte": 1
+   },
+   {
+    "deterministic": false,
+    "use_fixed_time_step": true,
+    "fixed_seed": false,
+    "fixed_branch": false,
+    "fixed_flag_byte": 0
+   },
+   {
+    "deterministic": false,
+    "use_fixed_time_step": true,
+    "fixed_seed": true,
+    "fixed_branch": true,
+    "fixed_flag_byte": 1
+   },
+   {
+    "deterministic": true,
+    "use_fixed_time_step": false,
+    "fixed_seed": false,
+    "fixed_branch": true,
+    "fixed_flag_byte": 1
+   },
+   {
+    "deterministic": true,
+    "use_fixed_time_step": false,
+    "fixed_seed": true,
+    "fixed_branch": true,
+    "fixed_flag_byte": 1
+   },
+   {
+    "deterministic": true,
+    "use_fixed_time_step": true,
+    "fixed_seed": false,
+    "fixed_branch": true,
+    "fixed_flag_byte": 1
+   },
+   {
+    "deterministic": true,
+    "use_fixed_time_step": true,
+    "fixed_seed": true,
+    "fixed_branch": true,
+    "fixed_flag_byte": 1
+   }
+  ],
+  "crt_srand_rand_vectors": [
+   {
+    "seed": 0,
+    "first5": [
+     38,
+     7719,
+     21238,
+     2437,
+     8855
+    ]
+   },
+   {
+    "seed": 1,
+    "first5": [
+     41,
+     18467,
+     6334,
+     26500,
+     19169
+    ]
+   },
+   {
+    "seed": 12345,
+    "first5": [
+     7584,
+     19164,
+     25795,
+     22125,
+     5828
+    ]
+   },
+   {
+    "seed": 3735928559,
+    "first5": [
+     18337,
+     16920,
+     18732,
+     19770,
+     16163
+    ]
+   }
+  ],
+  "lcg_stream": {
+   "multiplier": 196314165,
+   "increment": 907633515,
+   "seed0_first5_states": [
+    907633515,
+    2641306770,
+    4111285669,
+    4143921812,
+    1151390735
+   ]
+  },
+  "shipped_config": {
+   "file_count": 10,
+   "total_bytes": 76084,
+   "terms_searched": [
+    "fixedseed",
+    "deterministic",
+    "usefixedtimestep"
+   ],
+   "terms_found": []
+  },
+  "summary": {
+   "checks_passed": 104,
+   "checks_total": 104,
+   "anchors_total": 70
+  }
+ }
+}

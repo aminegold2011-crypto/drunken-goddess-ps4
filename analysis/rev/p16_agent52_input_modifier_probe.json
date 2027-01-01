@@ -1,0 +1,3855 @@
+{
+ "checks": [
+  {
+   "actual": "151393064:9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "expected": "151393064:9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "id": "exe_identity",
+   "kind": "exe",
+   "note": "original shipping exe size + sha256",
+   "ok": true,
+   "va": "0x0"
+  },
+  {
+   "actual_sha256": "55d42c2d5ca5027e93bf1cb260be5242f81be914c7cbe9630f6f2cda1c4cfdfa",
+   "expected_sha256": "55d42c2d5ca5027e93bf1cb260be5242f81be914c7cbe9630f6f2cda1c4cfdfa",
+   "id": "deadzone_ctor",
+   "kind": "window_hash",
+   "length": 59,
+   "note": "InputModifierDeadZone CDO ctor: Lower=0.2f, Upper=1.0f, Type=1",
+   "ok": true,
+   "va": "0x1444bfe90"
+  },
+  {
+   "actual_sha256": "e02f8627a8461462253aa45d3eea5bf0435802a915e371bbd3fae1bf98327721",
+   "expected_sha256": "e02f8627a8461462253aa45d3eea5bf0435802a915e371bbd3fae1bf98327721",
+   "id": "scalar_ctor",
+   "kind": "window_hash",
+   "length": 65,
+   "note": "InputModifierScalar CDO ctor: X=Y=Z=1.0 double",
+   "ok": true,
+   "va": "0x1444bffe0"
+  },
+  {
+   "actual_sha256": "1574a15a694fea10aac217777dfa221db9b6ee4bca6cd11f1f1b1def4ae0f56c",
+   "expected_sha256": "1574a15a694fea10aac217777dfa221db9b6ee4bca6cd11f1f1b1def4ae0f56c",
+   "id": "negate_ctor",
+   "kind": "window_hash",
+   "length": 51,
+   "note": "InputModifierNegate CDO ctor: bX=bY=bZ=true",
+   "ok": true,
+   "va": "0x1444bff10"
+  },
+  {
+   "actual_sha256": "6639e85c54e1c9e335002199c8ce72a45bed9d21c21537b857cf8a52bb3c0868",
+   "expected_sha256": "6639e85c54e1c9e335002199c8ce72a45bed9d21c21537b857cf8a52bb3c0868",
+   "id": "swizzle_ctor",
+   "kind": "window_hash",
+   "length": 45,
+   "note": "InputModifierSwizzleAxis CDO ctor: Order=0 YXZ",
+   "ok": true,
+   "va": "0x1444c0130"
+  },
+  {
+   "actual_sha256": "17dd33fcd8d92e93d3cfdd96c766515ecb105a2c5f21c25ed843e842bfbef1b2",
+   "expected_sha256": "17dd33fcd8d92e93d3cfdd96c766515ecb105a2c5f21c25ed843e842bfbef1b2",
+   "id": "look_ctor",
+   "kind": "window_hash",
+   "length": 45,
+   "note": "BCS_InputModifier_LookSettings CDO ctor: Device=0 Mouse",
+   "ok": true,
+   "va": "0x144d0ea10"
+  },
+  {
+   "actual_sha256": "d0b2c90d985af169132ef9d09a94c027e9d3aeb793ada2f057bd5690c4ef9c80",
+   "expected_sha256": "d0b2c90d985af169132ef9d09a94c027e9d3aeb793ada2f057bd5690c4ef9c80",
+   "id": "look_registration",
+   "kind": "window_hash",
+   "length": 221,
+   "note": "BCS_InputModifier_LookSettings class registration (class name/module/size 0x30)",
+   "ok": true,
+   "va": "0x144cfdf60"
+  },
+  {
+   "actual_sha256": "99c990782a0746cc696108ceed6115075e0d748c645148a38d0cac647bc6f963",
+   "expected_sha256": "99c990782a0746cc696108ceed6115075e0d748c645148a38d0cac647bc6f963",
+   "id": "deadzone_modify",
+   "kind": "window_hash",
+   "length": 1555,
+   "note": "InputModifierDeadZone::ModifyRawValue pdata window",
+   "ok": true,
+   "va": "0x1444cf350"
+  },
+  {
+   "actual_sha256": "90f92f8c1a6a778f60a98639f04a1d24b74f00d8b759ca514ac3fc7573a5c85f",
+   "expected_sha256": "90f92f8c1a6a778f60a98639f04a1d24b74f00d8b759ca514ac3fc7573a5c85f",
+   "id": "negate_modify",
+   "kind": "window_hash",
+   "length": 117,
+   "note": "InputModifierNegate::ModifyRawValue",
+   "ok": true,
+   "va": "0x1444cfa60"
+  },
+  {
+   "actual_sha256": "201efbc5b56e644444062f2552b37646581f7755da6d8f51566d8df4b4816de2",
+   "expected_sha256": "201efbc5b56e644444062f2552b37646581f7755da6d8f51566d8df4b4816de2",
+   "id": "scalar_modify",
+   "kind": "window_hash",
+   "length": 90,
+   "note": "InputModifierScalar::ModifyRawValue",
+   "ok": true,
+   "va": "0x1444cfd40"
+  },
+  {
+   "actual_sha256": "6b091977be3bed30f3125ebd5a58210d04f1acdd3b45ce8d2d840381d01b980a",
+   "expected_sha256": "6b091977be3bed30f3125ebd5a58210d04f1acdd3b45ce8d2d840381d01b980a",
+   "id": "swizzle_modify",
+   "kind": "window_hash",
+   "length": 256,
+   "note": "InputModifierSwizzleAxis::ModifyRawValue pdata window",
+   "ok": true,
+   "va": "0x1444d0830"
+  },
+  {
+   "actual_sha256": "da05de9004eac2a1f83704b00bcf77bdfab910ee5073f304bb4fea484397aa26",
+   "expected_sha256": "da05de9004eac2a1f83704b00bcf77bdfab910ee5073f304bb4fea484397aa26",
+   "id": "look_modify",
+   "kind": "window_hash",
+   "length": 241,
+   "note": "BCS_InputModifier_LookSettings::ModifyRawValue contiguous 3-fragment total",
+   "ok": true,
+   "va": "0x144dc2b30"
+  },
+  {
+   "actual_sha256": "1afc63775a369bfbc20fc6a9e80d0e74601d1f69cd91522b8e29196fd86aaaa6",
+   "expected_sha256": "1afc63775a369bfbc20fc6a9e80d0e74601d1f69cd91522b8e29196fd86aaaa6",
+   "id": "look_modify_frag0",
+   "kind": "window_hash",
+   "length": 68,
+   "note": "LookSettings ModifyRawValue fragment 0 (settings lookup/null copy/device)",
+   "ok": true,
+   "va": "0x144dc2b30"
+  },
+  {
+   "actual_sha256": "b6c68d94a6302ce0c1445cdd52c4ca1ecb2666e7f8b663d37066c2f83e97bd86",
+   "expected_sha256": "b6c68d94a6302ce0c1445cdd52c4ca1ecb2666e7f8b663d37066c2f83e97bd86",
+   "id": "look_modify_frag1",
+   "kind": "window_hash",
+   "length": 129,
+   "note": "LookSettings ModifyRawValue fragment 1 (sensitivity/invert/scale)",
+   "ok": true,
+   "va": "0x144dc2b74"
+  },
+  {
+   "actual_sha256": "aa7ae771fc13d6736e5b74816b76923163bf7f5cccfd1ecd745f74431c9ffcce",
+   "expected_sha256": "aa7ae771fc13d6736e5b74816b76923163bf7f5cccfd1ecd745f74431c9ffcce",
+   "id": "look_modify_frag2",
+   "kind": "window_hash",
+   "length": 44,
+   "note": "LookSettings ModifyRawValue fragment 2 (tag masking/epilogue)",
+   "ok": true,
+   "va": "0x144dc2bf5"
+  },
+  {
+   "actual_sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+   "expected_sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+   "id": "get_settings",
+   "kind": "window_hash",
+   "length": 79,
+   "note": "LookSettings settings accessor -> BCS_GameUserSettings*",
+   "ok": true,
+   "va": "0x144db7280"
+  },
+  {
+   "actual_sha256": "aa8f742522e569d346018038b68fb5fda104ae89c84711d052eb7a432501fbc1",
+   "expected_sha256": "aa8f742522e569d346018038b68fb5fda104ae89c84711d052eb7a432501fbc1",
+   "id": "look_sensitivity",
+   "kind": "window_hash",
+   "length": 122,
+   "note": "sensitivity index select/load/clamp [1,10] + tail-jump lookup",
+   "ok": true,
+   "va": "0x144db78a0"
+  },
+  {
+   "actual_sha256": "ce8836ad6faa6c58853263f21842e7a83e3188d461cb2b10578f3c3708453134",
+   "expected_sha256": "ce8836ad6faa6c58853263f21842e7a83e3188d461cb2b10578f3c3708453134",
+   "id": "look_lookup",
+   "kind": "window_hash",
+   "length": 56,
+   "note": "TArray<float> lookup (+0xd8/+0xe8), fallback +1.0f for missing slot",
+   "ok": true,
+   "va": "0x144db3e00"
+  },
+  {
+   "actual_sha256": "67ccc9481e98d1d05504a175e05774932cc52e85e9078e9e3ae544f44bec341e",
+   "expected_sha256": "67ccc9481e98d1d05504a175e05774932cc52e85e9078e9e3ae544f44bec341e",
+   "id": "look_invert",
+   "kind": "window_hash",
+   "length": 21,
+   "note": "invert byte getter (+0x1e8 mouse / +0x1e9 gamepad)",
+   "ok": true,
+   "va": "0x144db80a0"
+  },
+  {
+   "actual_sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+   "expected_sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+   "id": "gus_ctor",
+   "kind": "window_hash",
+   "length": 224,
+   "note": "BCS_GameUserSettings CDO ctor (indices 5/5, invert false, no TArray populate)",
+   "ok": true,
+   "va": "0x144d0e3f0"
+  },
+  {
+   "actual_sha256": "7ce2cd7bfd8110c4296590a2e58c9e169f7b0cbd2e5281a8f16346343a51bf78",
+   "expected_sha256": "7ce2cd7bfd8110c4296590a2e58c9e169f7b0cbd2e5281a8f16346343a51bf78",
+   "id": "gus_staticclass",
+   "kind": "window_hash",
+   "length": 225,
+   "note": "BCS_GameUserSettings StaticClass (size 0x208, vtable, /Script/Bacchus)",
+   "ok": true,
+   "va": "0x144d09080"
+  },
+  {
+   "actual_sha256": "2d55a52635d7df9ce26d89402cd9cb28cf63bced62244de33a603a46113d9ef4",
+   "expected_sha256": "2d55a52635d7df9ce26d89402cd9cb28cf63bced62244de33a603a46113d9ef4",
+   "id": "base_ctor",
+   "kind": "window_hash",
+   "length": 233,
+   "note": "BCS_GameUserSettings base ctor (zeroes +0xd8/+0xe0 mouse TArray)",
+   "ok": true,
+   "va": "0x142870310"
+  },
+  {
+   "actual_sha256": "6626811489b34b79b3b9da4bfb06b0137d86f2a94e21b26c28b507c97e7b7861",
+   "expected_sha256": "6626811489b34b79b3b9da4bfb06b0137d86f2a94e21b26c28b507c97e7b7861",
+   "id": "get_look_sens_thunk",
+   "kind": "window_hash",
+   "length": 140,
+   "note": "GetLookSensitivity Blueprint thunk",
+   "ok": true,
+   "va": "0x144d20070"
+  },
+  {
+   "actual_sha256": "e19cdc6abb390930f0d93eea18b9649a9884f36e755f822a57415bb67ff3dee8",
+   "expected_sha256": "e19cdc6abb390930f0d93eea18b9649a9884f36e755f822a57415bb67ff3dee8",
+   "id": "invert_getter_thunk",
+   "kind": "window_hash",
+   "length": 138,
+   "note": "invert getter Blueprint thunk",
+   "ok": true,
+   "va": "0x144d23ae0"
+  },
+  {
+   "actual_sha256": "cc06be3c8dc0fce9cdb053f8f71b027b271f910d0a4974837ac275e620fdb90e",
+   "expected_sha256": "cc06be3c8dc0fce9cdb053f8f71b027b271f910d0a4974837ac275e620fdb90e",
+   "id": "devsettings_singleton",
+   "kind": "window_hash",
+   "length": 221,
+   "note": "static class getter singleton; holds BCS_GameUserSettings* at +0x118",
+   "ok": true,
+   "va": "0x144cec630"
+  },
+  {
+   "actual": "4055488bec4883ec60",
+   "expected": "4055488bec4883ec60",
+   "id": "dz_entry",
+   "kind": "bytes",
+   "note": "DeadZone ModifyRawValue prologue (pdata entry)",
+   "ok": true,
+   "va": "0x1444cf350"
+  },
+  {
+   "actual": "4584c07519",
+   "expected": "4584c07519",
+   "id": "dz_tag_test",
+   "kind": "bytes",
+   "note": "test r8b(tag),r8b; jne non-boolean path",
+   "ok": true,
+   "va": "0x1444cf361"
+  },
+  {
+   "actual": "410f1001",
+   "expected": "410f1001",
+   "id": "dz_tag0_copy",
+   "kind": "bytes",
+   "note": "tag 0: movups xmm0,[r9] 32-byte unchanged copy",
+   "ok": true,
+   "va": "0x1444cf366"
+  },
+  {
+   "actual": "0fb65130",
+   "expected": "0fb65130",
+   "id": "dz_type_load",
+   "kind": "bytes",
+   "note": "movzx edx, byte [rcx+0x30] (DeadZoneType)",
+   "ok": true,
+   "va": "0x1444cf383"
+  },
+  {
+   "actual": "85d20f84ad040000",
+   "expected": "85d20f84ad040000",
+   "id": "dz_dispatch_axial",
+   "kind": "bytes",
+   "note": "test edx,edx; je 0x1444cf85b type 0 Axial",
+   "ok": true,
+   "va": "0x1444cf3a6"
+  },
+  {
+   "actual": "83ea010f8435020000",
+   "expected": "83ea010f8435020000",
+   "id": "dz_dispatch_radial",
+   "kind": "bytes",
+   "note": "sub edx,1; je 0x1444cf5ec type 1 Radial",
+   "ok": true,
+   "va": "0x1444cf3ae"
+  },
+  {
+   "actual": "83fa010f8576050000",
+   "expected": "83fa010f8576050000",
+   "id": "dz_dispatch_unscaled",
+   "kind": "bytes",
+   "note": "cmp edx,1; jne 0x1444cf936 type 2 UnscaledRadial else passthrough",
+   "ok": true,
+   "va": "0x1444cf3b7"
+  },
+  {
+   "actual": "4180f803",
+   "expected": "4180f803",
+   "id": "dz_radial_tag3_test",
+   "kind": "bytes",
+   "note": "cmp r8b,3 (Radial 3D branch)",
+   "ok": true,
+   "va": "0x1444cf5ec"
+  },
+  {
+   "actual": "f30f5ee8",
+   "expected": "f30f5ee8",
+   "id": "dz_axial_divss",
+   "kind": "bytes",
+   "note": "divss xmm5,xmm0 precomputed float 1/(upper-lower)",
+   "ok": true,
+   "va": "0x1444cf88c"
+  },
+  {
+   "actual": "f30f5fd1",
+   "expected": "f30f5fd1",
+   "id": "dz_axial_maxss",
+   "kind": "bytes",
+   "note": "maxss xmm2,xmm1 clamp >= 0",
+   "ok": true,
+   "va": "0x1444cf89e"
+  },
+  {
+   "actual": "f30f59d5",
+   "expected": "f30f59d5",
+   "id": "dz_axial_mulss",
+   "kind": "bytes",
+   "note": "mulss xmm2,xmm5 clamped * reciprocal",
+   "ok": true,
+   "va": "0x1444cf8a2"
+  },
+  {
+   "actual": "f30f5dd7",
+   "expected": "f30f5dd7",
+   "id": "dz_axial_minss",
+   "kind": "bytes",
+   "note": "minss xmm2,xmm7 clamp <= 1",
+   "ok": true,
+   "va": "0x1444cf8a6"
+  },
+  {
+   "actual": "770a",
+   "expected": "770a",
+   "id": "dz_axial_sign_branch",
+   "kind": "bytes",
+   "note": "ja positive; jae zero; else xor sign mask",
+   "ok": true,
+   "va": "0x1444cf8aa"
+  },
+  {
+   "actual": "41c6421803",
+   "expected": "41c6421803",
+   "id": "dz_passthrough_tag3",
+   "kind": "bytes",
+   "note": "type > 2: values copied, tag set to 3",
+   "ok": true,
+   "va": "0x1444cf952"
+  },
+  {
+   "actual": "80792a00",
+   "expected": "80792a00",
+   "id": "neg_bz_cmp",
+   "kind": "bytes",
+   "note": "cmp byte [rcx+0x2a],0 (bZ)",
+   "ok": true,
+   "va": "0x1444cfa64"
+  },
+  {
+   "actual": "f20f10151e694502",
+   "expected": "f20f10151e694502",
+   "id": "neg_plus_one_load",
+   "kind": "bytes",
+   "note": "movsd xmm2,[rip+...] +1.0 double at 0x146926398",
+   "ok": true,
+   "va": "0x1444cfa72"
+  },
+  {
+   "actual": "f20f100d66f74602",
+   "expected": "f20f100d66f74602",
+   "id": "neg_minus_one_load",
+   "kind": "bytes",
+   "note": "movsd xmm1,[rip+...] -1.0 double at 0x14693f1e8",
+   "ok": true,
+   "va": "0x1444cfa7a"
+  },
+  {
+   "actual": "c6421803",
+   "expected": "c6421803",
+   "id": "neg_tag3_store",
+   "kind": "bytes",
+   "note": "mov byte [rdx+0x18],3 (tag 3 always, even tag 0)",
+   "ok": true,
+   "va": "0x1444cfacc"
+  },
+  {
+   "actual": "4180791800",
+   "expected": "4180791800",
+   "id": "scalar_tag0_test",
+   "kind": "bytes",
+   "note": "cmp byte [r9+0x18],0",
+   "ok": true,
+   "va": "0x1444cfd44"
+  },
+  {
+   "actual": "488bc27437",
+   "expected": "488bc27437",
+   "id": "scalar_tag0_je",
+   "kind": "bytes",
+   "note": "mov rax,rdx; je 0x1444cfd85 copy path",
+   "ok": true,
+   "va": "0x1444cfd49"
+  },
+  {
+   "actual": "f20f595138",
+   "expected": "f20f595138",
+   "id": "scalar_scale_z",
+   "kind": "bytes",
+   "note": "mulsd xmm2,[rcx+0x38] scalar z double",
+   "ok": true,
+   "va": "0x1444cfd58"
+  },
+  {
+   "actual": "c6421803",
+   "expected": "c6421803",
+   "id": "scalar_tag3_store",
+   "kind": "bytes",
+   "note": "mov byte [rdx+0x18],3 non-boolean path",
+   "ok": true,
+   "va": "0x1444cfd7c"
+  },
+  {
+   "actual": "410f1001",
+   "expected": "410f1001",
+   "id": "scalar_tag0_copy",
+   "kind": "bytes",
+   "note": "tag 0: 32-byte unchanged copy",
+   "ok": true,
+   "va": "0x1444cfd85"
+  },
+  {
+   "actual": "440fb64128",
+   "expected": "440fb64128",
+   "id": "swizzle_order_load",
+   "kind": "bytes",
+   "note": "movzx r8d, byte [rcx+0x28] (Order)",
+   "ok": true,
+   "va": "0x1444d0838"
+  },
+  {
+   "actual": "4585c00f848d000000",
+   "expected": "4585c00f848d000000",
+   "id": "swizzle_dispatch0",
+   "kind": "bytes",
+   "note": "test r8d,r8d; je 0x1444d08e3 order 0 YXZ",
+   "ok": true,
+   "va": "0x1444d084d"
+  },
+  {
+   "actual": "410fb64918",
+   "expected": "410fb64918",
+   "id": "swizzle_tag_load",
+   "kind": "bytes",
+   "note": "movzx ecx, byte [r9+0x18] tag preserved",
+   "ok": true,
+   "va": "0x1444d08f2"
+  },
+  {
+   "actual": "83f901",
+   "expected": "83f901",
+   "id": "swizzle_mask_cmp1",
+   "kind": "bytes",
+   "note": "cmp ecx,1 (tag 2 clears z only)",
+   "ok": true,
+   "va": "0x1444d0913"
+  },
+  {
+   "actual": "48894208",
+   "expected": "48894208",
+   "id": "swizzle_mask_y0",
+   "kind": "bytes",
+   "note": "mov qword [rdx+8], rax y=0 for tags 0/1",
+   "ok": true,
+   "va": "0x1444d0920"
+  },
+  {
+   "actual": "48894210",
+   "expected": "48894210",
+   "id": "swizzle_mask_z0",
+   "kind": "bytes",
+   "note": "mov qword [rdx+0x10], rax z=0 for tags 0/1/2",
+   "ok": true,
+   "va": "0x1444d0924"
+  },
+  {
+   "actual": "4885c07513",
+   "expected": "4885c07513",
+   "id": "look_null_test",
+   "kind": "bytes",
+   "note": "test rax,rax; jne 0x144dc2b6d non-null settings path",
+   "ok": true,
+   "va": "0x144dc2b55"
+  },
+  {
+   "actual": "0f1007",
+   "expected": "0f1007",
+   "id": "look_null_copy",
+   "kind": "bytes",
+   "note": "null settings: copies 32 bytes unchanged, no tag masking",
+   "ok": true,
+   "va": "0x144dc2b5a"
+  },
+  {
+   "actual": "0fb65528",
+   "expected": "0fb65528",
+   "id": "look_device_load",
+   "kind": "bytes",
+   "note": "movzx edx, byte [rbp+0x28] (Device 0 Mouse 1 Gamepad)",
+   "ok": true,
+   "va": "0x144dc2b6d"
+  },
+  {
+   "actual": "e8224dffff",
+   "expected": "e8224dffff",
+   "id": "look_call_sensitivity",
+   "kind": "bytes",
+   "note": "call 0x144db78a0 sensitivity lookup",
+   "ok": true,
+   "va": "0x144dc2b79"
+  },
+  {
+   "actual": "f30f5ace",
+   "expected": "f30f5ace",
+   "id": "look_cvtss2sd_x",
+   "kind": "bytes",
+   "note": "cvtss2sd xmm1,xmm6 sensitivity f32 -> double",
+   "ok": true,
+   "va": "0x144dc2b93"
+  },
+  {
+   "actual": "f20f59d1",
+   "expected": "f20f59d1",
+   "id": "look_x_mulsd",
+   "kind": "bytes",
+   "note": "mulsd xmm2,xmm1 x' = x * double(sens)",
+   "ok": true,
+   "va": "0x144dc2b97"
+  },
+  {
+   "actual": "e8fa54ffff",
+   "expected": "e8fa54ffff",
+   "id": "look_call_invert",
+   "kind": "bytes",
+   "note": "call 0x144db80a0 invert getter",
+   "ok": true,
+   "va": "0x144dc2ba1"
+  },
+  {
+   "actual": "740a",
+   "expected": "740a",
+   "id": "look_invert_branch",
+   "kind": "bytes",
+   "note": "test al,al; je +0x0a (invert ? -1.0f : +1.0f)",
+   "ok": true,
+   "va": "0x144dc2ba8"
+  },
+  {
+   "actual": "f30f1005deb2b701",
+   "expected": "f30f1005deb2b701",
+   "id": "look_neg_factor",
+   "kind": "bytes",
+   "note": "movss xmm0,[rip+...] -1.0f at 0x14693de90",
+   "ok": true,
+   "va": "0x144dc2baa"
+  },
+  {
+   "actual": "f30f10057c37b601",
+   "expected": "f30f10057c37b601",
+   "id": "look_pos_factor",
+   "kind": "bytes",
+   "note": "movss xmm0,[rip+...] +1.0f at 0x146926338",
+   "ok": true,
+   "va": "0x144dc2bb4"
+  },
+  {
+   "actual": "f30f59c6",
+   "expected": "f30f59c6",
+   "id": "look_factor_mulss",
+   "kind": "bytes",
+   "note": "mulss xmm0,xmm6 factor * sens in float32",
+   "ok": true,
+   "va": "0x144dc2bc8"
+  },
+  {
+   "actual": "884b18",
+   "expected": "884b18",
+   "id": "look_tag_store",
+   "kind": "bytes",
+   "note": "mov byte [rbx+0x18],cl tag = input tag",
+   "ok": true,
+   "va": "0x144dc2bcc"
+  },
+  {
+   "actual": "0f5ac0",
+   "expected": "0f5ac0",
+   "id": "look_y_cvtps2pd",
+   "kind": "bytes",
+   "note": "cvtps2pd xmm0,xmm0 f32 y factor -> double",
+   "ok": true,
+   "va": "0x144dc2bd4"
+  },
+  {
+   "actual": "f20f59c8",
+   "expected": "f20f59c8",
+   "id": "look_y_mulsd",
+   "kind": "bytes",
+   "note": "mulsd xmm1,xmm0 y' = y * double(f32(factor*sens))",
+   "ok": true,
+   "va": "0x144dc2bd7"
+  },
+  {
+   "actual": "85c9",
+   "expected": "85c9",
+   "id": "look_mask_cmp_tag",
+   "kind": "bytes",
+   "note": "test ecx,ecx tag 0 clears y and z",
+   "ok": true,
+   "va": "0x144dc2bf1"
+  },
+  {
+   "actual": "740c",
+   "expected": "740c",
+   "id": "look_mask_tag0",
+   "kind": "bytes",
+   "note": "je 0x144dc2c01 clear y then fallthrough clear z",
+   "ok": true,
+   "va": "0x144dc2bf3"
+  },
+  {
+   "actual": "7407",
+   "expected": "7407",
+   "id": "look_mask_tag1",
+   "kind": "bytes",
+   "note": "sub ecx,1; je 0x144dc2c01 clear y then z",
+   "ok": true,
+   "va": "0x144dc2bf8"
+  },
+  {
+   "actual": "7406",
+   "expected": "7406",
+   "id": "look_mask_tag2",
+   "kind": "bytes",
+   "note": "cmp ecx,1; je 0x144dc2c05 clear z only",
+   "ok": true,
+   "va": "0x144dc2bfd"
+  },
+  {
+   "actual": "48894308",
+   "expected": "48894308",
+   "id": "look_mask_y0",
+   "kind": "bytes",
+   "note": "mov qword [rbx+8], rax y=0",
+   "ok": true,
+   "va": "0x144dc2c01"
+  },
+  {
+   "actual": "48894310",
+   "expected": "48894310",
+   "id": "look_mask_z0",
+   "kind": "bytes",
+   "note": "mov qword [rbx+0x10], rax z=0",
+   "ok": true,
+   "va": "0x144dc2c05"
+  },
+  {
+   "actual": "e8744df3ff",
+   "expected": "e8744df3ff",
+   "id": "sens_call_singleton",
+   "kind": "bytes",
+   "note": "call 0x144cec630 singleton getter",
+   "ok": true,
+   "va": "0x144db78b7"
+  },
+  {
+   "actual": "4883b81801000000",
+   "expected": "4883b81801000000",
+   "id": "sens_ensure_check",
+   "kind": "bytes",
+   "note": "cmp qword [rax+0x118],0 (BCS_GameUserSettings*)",
+   "ok": true,
+   "va": "0x144db78bf"
+  },
+  {
+   "actual": "e83f6d63fc",
+   "expected": "e83f6d63fc",
+   "id": "sens_ensure_call",
+   "kind": "bytes",
+   "note": "call 0x1413ee610 ensure settings object",
+   "ok": true,
+   "va": "0x144db78cc"
+  },
+  {
+   "actual": "488b8b18010000",
+   "expected": "488b8b18010000",
+   "id": "sens_get_gus",
+   "kind": "bytes",
+   "note": "mov rcx,[rbx+0x118] settings object",
+   "ok": true,
+   "va": "0x144db78d1"
+  },
+  {
+   "actual": "4080ff01",
+   "expected": "4080ff01",
+   "id": "sens_device_cmp",
+   "kind": "bytes",
+   "note": "cmp dil,1 device==1 gamepad else mouse",
+   "ok": true,
+   "va": "0x144db78d8"
+  },
+  {
+   "actual": "b8d4010000",
+   "expected": "b8d4010000",
+   "id": "sens_mouse_offset",
+   "kind": "bytes",
+   "note": "mov eax,0x1d4 mouse index offset",
+   "ok": true,
+   "va": "0x144db78dc"
+  },
+  {
+   "actual": "bad8010000",
+   "expected": "bad8010000",
+   "id": "sens_gamepad_offset",
+   "kind": "bytes",
+   "note": "mov edx,0x1d8 gamepad index offset",
+   "ok": true,
+   "va": "0x144db78e7"
+  },
+  {
+   "actual": "b80a000000",
+   "expected": "b80a000000",
+   "id": "sens_clamp10",
+   "kind": "bytes",
+   "note": "mov eax,10 upper clamp bound",
+   "ok": true,
+   "va": "0x144db78ef"
+  },
+  {
+   "actual": "390432",
+   "expected": "390432",
+   "id": "sens_cmp_index",
+   "kind": "bytes",
+   "note": "cmp dword [rdx+rsi],eax index vs 10",
+   "ok": true,
+   "va": "0x144db78f4"
+  },
+  {
+   "actual": "0f4c0432",
+   "expected": "0f4c0432",
+   "id": "sens_cmovl",
+   "kind": "bytes",
+   "note": "cmovl eax,[rdx+rsi] min(index,10)",
+   "ok": true,
+   "va": "0x144db78f7"
+  },
+  {
+   "actual": "413bc0",
+   "expected": "413bc0",
+   "id": "sens_clamp1",
+   "kind": "bytes",
+   "note": "cmp eax,r8d lower bound 1",
+   "ok": true,
+   "va": "0x144db78ff"
+  },
+  {
+   "actual": "440f4fc0",
+   "expected": "440f4fc0",
+   "id": "sens_cmovg",
+   "kind": "bytes",
+   "note": "cmovg r8d,eax max(...,1)",
+   "ok": true,
+   "va": "0x144db7902"
+  },
+  {
+   "actual": "e9e6c4ffff",
+   "expected": "e9e6c4ffff",
+   "id": "sens_tail_jmp",
+   "kind": "bytes",
+   "note": "jmp 0x144db3e00 lookup (tail call)",
+   "ok": true,
+   "va": "0x144db7915"
+  },
+  {
+   "actual": "80fa01",
+   "expected": "80fa01",
+   "id": "lookup_device_cmp",
+   "kind": "bytes",
+   "note": "cmp dl,1 device select",
+   "ok": true,
+   "va": "0x144db3e00"
+  },
+  {
+   "actual": "b8e8000000",
+   "expected": "b8e8000000",
+   "id": "lookup_off_e8",
+   "kind": "bytes",
+   "note": "mov eax,0xe8 gamepad TArray offset",
+   "ok": true,
+   "va": "0x144db3e03"
+  },
+  {
+   "actual": "41b9d8000000",
+   "expected": "41b9d8000000",
+   "id": "lookup_off_d8",
+   "kind": "bytes",
+   "note": "mov r9d,0xd8 mouse TArray offset",
+   "ok": true,
+   "va": "0x144db3e08"
+  },
+  {
+   "actual": "410f45c1",
+   "expected": "410f45c1",
+   "id": "lookup_cmovne",
+   "kind": "bytes",
+   "note": "cmovne eax,r9d",
+   "ok": true,
+   "va": "0x144db3e0e"
+  },
+  {
+   "actual": "418d48ff",
+   "expected": "418d48ff",
+   "id": "lookup_index_minus1",
+   "kind": "bytes",
+   "note": "lea ecx,[r8-1] element index",
+   "ok": true,
+   "va": "0x144db3e15"
+  },
+  {
+   "actual": "3b4808",
+   "expected": "3b4808",
+   "id": "lookup_bounds_hi",
+   "kind": "bytes",
+   "note": "cmp ecx,dword [rax+8] Num check",
+   "ok": true,
+   "va": "0x144db3e1d"
+  },
+  {
+   "actual": "f30f104488fc",
+   "expected": "f30f104488fc",
+   "id": "lookup_load",
+   "kind": "bytes",
+   "note": "movss xmm0,[rax+rcx*4-4] element value",
+   "ok": true,
+   "va": "0x144db3e28"
+  },
+  {
+   "actual": "f30f10050125b701",
+   "expected": "f30f10050125b701",
+   "id": "lookup_fallback_one",
+   "kind": "bytes",
+   "note": "movss xmm0,[rip+...] +1.0f fallback at 0x146926338",
+   "ok": true,
+   "va": "0x144db3e2f"
+  },
+  {
+   "actual": "80fa01",
+   "expected": "80fa01",
+   "id": "invert_cmp",
+   "kind": "bytes",
+   "note": "cmp dl,1",
+   "ok": true,
+   "va": "0x144db80a0"
+  },
+  {
+   "actual": "7508",
+   "expected": "7508",
+   "id": "invert_jne",
+   "kind": "bytes",
+   "note": "jne mouse path",
+   "ok": true,
+   "va": "0x144db80a3"
+  },
+  {
+   "actual": "0fb681e9010000",
+   "expected": "0fb681e9010000",
+   "id": "invert_gamepad",
+   "kind": "bytes",
+   "note": "movzx eax, byte [rcx+0x1e9] gamepad invert",
+   "ok": true,
+   "va": "0x144db80a5"
+  },
+  {
+   "actual": "0fb681e8010000",
+   "expected": "0fb681e8010000",
+   "id": "invert_mouse",
+   "kind": "bytes",
+   "note": "movzx eax, byte [rcx+0x1e8] mouse invert",
+   "ok": true,
+   "va": "0x144db80ad"
+  },
+  {
+   "actual": "e8031fb6fd",
+   "expected": "e8031fb6fd",
+   "id": "gus_ctor_call_base",
+   "kind": "bytes",
+   "note": "call 0x142870310 base ctor",
+   "ok": true,
+   "va": "0x144d0e408"
+  },
+  {
+   "actual": "668983e8010000",
+   "expected": "668983e8010000",
+   "id": "gus_invert_word_init0",
+   "kind": "bytes",
+   "note": "mov word [rbx+0x1e8],ax (ax=0 -> mouse+gamepad invert false)",
+   "ok": true,
+   "va": "0x144d0e44a"
+  },
+  {
+   "actual": "c783d401000005000000",
+   "expected": "c783d401000005000000",
+   "id": "gus_mouse_index5",
+   "kind": "bytes",
+   "note": "mov dword [rbx+0x1d4],5 mouse index",
+   "ok": true,
+   "va": "0x144d0e476"
+  },
+  {
+   "actual": "c783d801000005000000",
+   "expected": "c783d801000005000000",
+   "id": "gus_gamepad_index5",
+   "kind": "bytes",
+   "note": "mov dword [rbx+0x1d8],5 gamepad index",
+   "ok": true,
+   "va": "0x144d0e480"
+  },
+  {
+   "actual": "48c783fc0100000000803f",
+   "expected": "48c783fc0100000000803f",
+   "id": "gus_1fc_1f",
+   "kind": "bytes",
+   "note": "mov qword [rbx+0x1fc],0x3f800000 (1.0f)",
+   "ok": true,
+   "va": "0x144d0e4b8"
+  },
+  {
+   "actual": "4889bbd8000000",
+   "expected": "4889bbd8000000",
+   "id": "base_zero_mouse_ptr",
+   "kind": "bytes",
+   "note": "mov qword [rbx+0xd8],rdi(0) mouse TArray ptr",
+   "ok": true,
+   "va": "0x142870374"
+  },
+  {
+   "actual": "4889bbe0000000",
+   "expected": "4889bbe0000000",
+   "id": "base_zero_mouse_num",
+   "kind": "bytes",
+   "note": "mov qword [rbx+0xe0],rdi(0) mouse TArray Num/Max",
+   "ok": true,
+   "va": "0x14287037b"
+  },
+  {
+   "actual": "c74328cdcc4c3e",
+   "expected": "c74328cdcc4c3e",
+   "id": "deadzone_ctor_lower",
+   "kind": "bytes",
+   "note": "mov dword [rbx+0x28],0x3e4ccccd (0.2f Lower)",
+   "ok": true,
+   "va": "0x1444bfeb0"
+  },
+  {
+   "actual": "c7432c0000803f",
+   "expected": "c7432c0000803f",
+   "id": "deadzone_ctor_upper",
+   "kind": "bytes",
+   "note": "mov dword [rbx+0x2c],0x3f800000 (1.0f Upper)",
+   "ok": true,
+   "va": "0x1444bfeba"
+  },
+  {
+   "actual": "c6433001",
+   "expected": "c6433001",
+   "id": "deadzone_ctor_type1",
+   "kind": "bytes",
+   "note": "mov byte [rbx+0x30],1 (Radial)",
+   "ok": true,
+   "va": "0x1444bfec1"
+  },
+  {
+   "actual": "0f114328",
+   "expected": "0f114328",
+   "id": "scalar_ctor_store_xy",
+   "kind": "bytes",
+   "note": "movups [rbx+0x28],xmm0 defaults x=y=1.0",
+   "ok": true,
+   "va": "0x1444c000a"
+  },
+  {
+   "actual": "f20f114338",
+   "expected": "f20f114338",
+   "id": "scalar_ctor_store_z",
+   "kind": "bytes",
+   "note": "movsd [rbx+0x38],xmm0 default z=1.0",
+   "ok": true,
+   "va": "0x1444c0016"
+  },
+  {
+   "actual": "66c743280101",
+   "expected": "66c743280101",
+   "id": "negate_ctor_flags_xy",
+   "kind": "bytes",
+   "note": "mov word [rbx+0x28],0x101 (bX=1,bY=1)",
+   "ok": true,
+   "va": "0x1444bff30"
+  },
+  {
+   "actual": "c6432a01",
+   "expected": "c6432a01",
+   "id": "negate_ctor_bz_true",
+   "kind": "bytes",
+   "note": "mov byte [rbx+0x2a],1 (bZ=true)",
+   "ok": true,
+   "va": "0x1444bff39"
+  },
+  {
+   "actual": "c6432800",
+   "expected": "c6432800",
+   "id": "swizzle_ctor_order0",
+   "kind": "bytes",
+   "note": "mov byte [rbx+0x28],0 (Order=YXZ)",
+   "ok": true,
+   "va": "0x1444c0150"
+  },
+  {
+   "actual": "c6432800",
+   "expected": "c6432800",
+   "id": "look_ctor_device0",
+   "kind": "bytes",
+   "note": "mov byte [rbx+0x28],0 (Device=Mouse)",
+   "ok": true,
+   "va": "0x144d0ea30"
+  },
+  {
+   "actual": "410fb64840",
+   "expected": "410fb64840",
+   "id": "action_valuetype_read",
+   "kind": "bytes",
+   "note": "movzx ecx, byte [r8+0x40] UInputAction ValueType -> FInputActionValue tag",
+   "ok": true,
+   "va": "0x1444c128b"
+  },
+  {
+   "actual": "0x144db7280",
+   "actual_opcode": "e8",
+   "expected": "0x144db7280",
+   "expected_opcode": "e8",
+   "id": "look_modify_calls_get_settings",
+   "kind": "rel32",
+   "note": "LookSettings ModifyRawValue -> settings accessor",
+   "ok": true,
+   "va": "0x144dc2b4d"
+  },
+  {
+   "actual": "0x144db78a0",
+   "actual_opcode": "e8",
+   "expected": "0x144db78a0",
+   "expected_opcode": "e8",
+   "id": "look_modify_calls_sensitivity",
+   "kind": "rel32",
+   "note": "LookSettings ModifyRawValue -> sensitivity index/lookup",
+   "ok": true,
+   "va": "0x144dc2b79"
+  },
+  {
+   "actual": "0x144db80a0",
+   "actual_opcode": "e8",
+   "expected": "0x144db80a0",
+   "expected_opcode": "e8",
+   "id": "look_modify_calls_invert",
+   "kind": "rel32",
+   "note": "LookSettings ModifyRawValue -> invert getter",
+   "ok": true,
+   "va": "0x144dc2ba1"
+  },
+  {
+   "actual": "0x144cec630",
+   "actual_opcode": "e8",
+   "expected": "0x144cec630",
+   "expected_opcode": "e8",
+   "id": "sens_calls_singleton",
+   "kind": "rel32",
+   "note": "sensitivity helper -> static class singleton",
+   "ok": true,
+   "va": "0x144db78b7"
+  },
+  {
+   "actual": "0x1413ee610",
+   "actual_opcode": "e8",
+   "expected": "0x1413ee610",
+   "expected_opcode": "e8",
+   "id": "sens_calls_ensure",
+   "kind": "rel32",
+   "note": "sensitivity helper -> ensure settings object",
+   "ok": true,
+   "va": "0x144db78cc"
+  },
+  {
+   "actual": "0x142870310",
+   "actual_opcode": "e8",
+   "expected": "0x142870310",
+   "expected_opcode": "e8",
+   "id": "gus_ctor_calls_base",
+   "kind": "rel32",
+   "note": "BCS_GameUserSettings ctor -> base ctor",
+   "ok": true,
+   "va": "0x144d0e408"
+  },
+  {
+   "actual": "0x1414e9bf0",
+   "actual_opcode": "e8",
+   "expected": "0x1414e9bf0",
+   "expected_opcode": "e8",
+   "id": "deadzone_ctor_calls_super",
+   "kind": "rel32",
+   "note": "DeadZone ctor -> UObject base ctor",
+   "ok": true,
+   "va": "0x1444bfea4"
+  },
+  {
+   "actual": "0x1414e9bf0",
+   "actual_opcode": "e8",
+   "expected": "0x1414e9bf0",
+   "expected_opcode": "e8",
+   "id": "scalar_ctor_calls_super",
+   "kind": "rel32",
+   "note": "Scalar ctor -> UObject base ctor",
+   "ok": true,
+   "va": "0x1444bfff4"
+  },
+  {
+   "actual": "0x1414e9bf0",
+   "actual_opcode": "e8",
+   "expected": "0x1414e9bf0",
+   "expected_opcode": "e8",
+   "id": "negate_ctor_calls_super",
+   "kind": "rel32",
+   "note": "Negate ctor -> UObject base ctor",
+   "ok": true,
+   "va": "0x1444bff24"
+  },
+  {
+   "actual": "0x1414e9bf0",
+   "actual_opcode": "e8",
+   "expected": "0x1414e9bf0",
+   "expected_opcode": "e8",
+   "id": "swizzle_ctor_calls_super",
+   "kind": "rel32",
+   "note": "SwizzleAxis ctor -> UObject base ctor",
+   "ok": true,
+   "va": "0x1444c0144"
+  },
+  {
+   "actual": "0x1444c2200",
+   "actual_opcode": "e8",
+   "expected": "0x1444c2200",
+   "expected_opcode": "e8",
+   "id": "look_ctor_calls_super",
+   "kind": "rel32",
+   "note": "LookSettings ctor -> input modifier base ctor",
+   "ok": true,
+   "va": "0x144d0ea24"
+  },
+  {
+   "actual": "0x1430490d0",
+   "actual_opcode": "e8",
+   "expected": "0x1430490d0",
+   "expected_opcode": "e8",
+   "id": "get_settings_calls_0x1430490d0",
+   "kind": "rel32",
+   "note": "settings accessor -> world/subsystem getter",
+   "ok": true,
+   "va": "0x144db7292"
+  },
+  {
+   "actual": "0x144d09080",
+   "actual_opcode": "e8",
+   "expected": "0x144d09080",
+   "expected_opcode": "e8",
+   "id": "get_settings_calls_gameusersettings",
+   "kind": "rel32",
+   "note": "settings accessor -> BCS_GameUserSettings StaticClass",
+   "ok": true,
+   "va": "0x144db72a1"
+  },
+  {
+   "actual": "000000000000f03f",
+   "expected": "000000000000f03f",
+   "id": "const_double_plus_one",
+   "kind": "constant",
+   "length": 8,
+   "note": "double +1.0 used by Negate",
+   "ok": true,
+   "va": "0x146926398"
+  },
+  {
+   "actual": "000000000000f0bf",
+   "expected": "000000000000f0bf",
+   "id": "const_double_minus_one",
+   "kind": "constant",
+   "length": 8,
+   "note": "double -1.0 used by Negate",
+   "ok": true,
+   "va": "0x14693f1e8"
+  },
+  {
+   "actual": "0000803f",
+   "expected": "0000803f",
+   "id": "const_float_plus_one",
+   "kind": "constant",
+   "length": 4,
+   "note": "float +1.0 used by LookSettings positive factor and lookup fallback",
+   "ok": true,
+   "va": "0x146926338"
+  },
+  {
+   "actual": "000080bf",
+   "expected": "000080bf",
+   "id": "const_float_minus_one",
+   "kind": "constant",
+   "length": 4,
+   "note": "float -1.0 used by LookSettings invert factor",
+   "ok": true,
+   "va": "0x14693de90"
+  },
+  {
+   "actual": "000000000000f03f000000000000f03f",
+   "expected": "000000000000f03f000000000000f03f",
+   "id": "const_scalar_ctor_xy",
+   "kind": "constant",
+   "length": 16,
+   "note": "double 1.0,1.0 loaded by Scalar ctor for +0x28/+0x30 (movups [rip+0x416d27e] at 0x1444c0003)",
+   "ok": true,
+   "va": "0x14862d288"
+  },
+  {
+   "actual": "000000000000f03f",
+   "expected": "000000000000f03f",
+   "id": "const_scalar_ctor_z",
+   "kind": "constant",
+   "length": 8,
+   "note": "double 1.0 loaded by Scalar ctor for +0x38 (movsd [rip+0x416d282] at 0x1444c000e)",
+   "ok": true,
+   "va": "0x14862d298"
+  },
+  {
+   "actual": "BCS_InputModifier_LookSettings",
+   "expected": "BCS_InputModifier_LookSettings",
+   "id": "string_looksettings_class",
+   "kind": "string",
+   "note": "UTF-16 class name registered at 0x144cfdf60",
+   "ok": true,
+   "va": "0x14790d608"
+  },
+  {
+   "actual": "BCS_GameUserSettings",
+   "expected": "BCS_GameUserSettings",
+   "id": "string_gameusersettings_class",
+   "kind": "string",
+   "note": "UTF-16 class name for settings owner",
+   "ok": true,
+   "va": "0x1479067e0"
+  },
+  {
+   "actual": "f82946fecf35ab51642897cd6570f75ed747219c63a0fa25f69e457ad7d28ff0",
+   "expected": "f82946fecf35ab51642897cd6570f75ed747219c63a0fa25f69e457ad7d28ff0",
+   "id": "cooked_raw_dump_sha256",
+   "kind": "cooked_asset",
+   "note": "source_batches[0].raw_dump_sha256 of the cooked input-asset dump",
+   "ok": true
+  },
+  {
+   "actual": "asset=/Game/Bacchus/Gameplay/Input/IMC_Search|class=InputMappingContext|primary=2|exports=15",
+   "expected": "asset=/Game/Bacchus/Gameplay/Input/IMC_Search|class=InputMappingContext|primary=2|exports=15",
+   "id": "cooked_imc_search_identity",
+   "kind": "cooked_asset",
+   "note": "cooked IMC_Search asset identity and export count",
+   "ok": true
+  },
+  {
+   "actual": "827e06decc4c0be432c49632f916515d31ea7ba35e1791992fd46cf03d031ac3",
+   "expected": "827e06decc4c0be432c49632f916515d31ea7ba35e1791992fd46cf03d031ac3",
+   "id": "cooked_exports_digest",
+   "kind": "cooked_asset",
+   "note": "sha256 of canonical normalized 15 exports (index/name/class/properties)",
+   "ok": true
+  },
+  {
+   "actual": "0cee87bed71e64ec21786e768fa48602cebbba4b7ed61ffcbbfbd23268ade50c",
+   "expected": "0cee87bed71e64ec21786e768fa48602cebbba4b7ed61ffcbbfbd23268ade50c",
+   "id": "cooked_mappings_digest",
+   "kind": "cooked_asset",
+   "note": "sha256 of canonical 15 mapping entries (action/key/modifiers/triggers/behavior) in serialized order",
+   "ok": true
+  },
+  {
+   "actual": "{\"BCS_InputModifier_LookSettings_0\":[],\"BCS_InputModifier_LookSettings_1\":[{\"name\":\"Device\",\"type\":\"EnumProperty\",\"value\":\"EBCS_LookInputDevice::Gamepad\"}]}",
+   "expected": "{\"BCS_InputModifier_LookSettings_0\":[],\"BCS_InputModifier_LookSettings_1\":[{\"name\":\"Device\",\"type\":\"EnumProperty\",\"value\":\"EBCS_LookInputDevice::Gamepad\"}]}",
+   "id": "cooked_looksettings_devices",
+   "kind": "cooked_asset",
+   "note": "LookSettings_0 has no props (Device Mouse default); LookSettings_1 serializes Device=Gamepad",
+   "ok": true
+  },
+  {
+   "actual": "[{\"name\":\"bX\",\"type\":\"BoolProperty\",\"value\":false},{\"name\":\"bZ\",\"type\":\"BoolProperty\",\"value\":false}]",
+   "expected": "[{\"name\":\"bX\",\"type\":\"BoolProperty\",\"value\":false},{\"name\":\"bZ\",\"type\":\"BoolProperty\",\"value\":false}]",
+   "id": "cooked_negate0_flags",
+   "kind": "cooked_asset",
+   "note": "Negate_0 serializes only bX=false and bZ=false; omitted bY stays CDO default true",
+   "ok": true
+  },
+  {
+   "actual": "[\"BCS_InputModifier_LookSettings_0\",\"InputModifierDeadZone_0\",\"InputModifierDeadZone_1\",\"InputModifierNegate_1\",\"InputModifierNegate_2\",\"InputModifierNegate_3\",\"InputModifierNegate_4\",\"InputModifierScalar_0\",\"InputModifierSwizzleAxis_0\",\"InputModifierSwizzleAxis_1\",\"InputModifierSwizzleAxis_2\",\"InputModifierSwizzleAxis_3\"]",
+   "expected": "[\"BCS_InputModifier_LookSettings_0\",\"InputModifierDeadZone_0\",\"InputModifierDeadZone_1\",\"InputModifierNegate_1\",\"InputModifierNegate_2\",\"InputModifierNegate_3\",\"InputModifierNegate_4\",\"InputModifierScalar_0\",\"InputModifierSwizzleAxis_0\",\"InputModifierSwizzleAxis_1\",\"InputModifierSwizzleAxis_2\",\"InputModifierSwizzleAxis_3\"]",
+   "id": "cooked_remaining_modifiers_default",
+   "kind": "cooked_asset",
+   "note": "remaining 12 IMC_Search modifier exports serialize no properties (CDO defaults)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000000",
+     "000000000000f03f",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000000",
+     "000000000000f03f",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0
+   },
+   "id": "model_imc_W_tag2",
+   "kind": "model_vector",
+   "note": "IMC W: SwizzleAxis Order=0 YXZ maps raw (1,0) to +Y; tag 2 preserved",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000080",
+     "000000000000f0bf",
+     "0000000000000080"
+    ],
+    "tag": 3,
+    "x": -0.0,
+    "y": -1.0,
+    "z": -0.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000080",
+     "000000000000f0bf",
+     "0000000000000080"
+    ],
+    "tag": 3,
+    "x": -0.0,
+    "y": -1.0,
+    "z": -0.0
+   },
+   "id": "model_imc_S_tag2",
+   "kind": "model_vector",
+   "note": "IMC S: Swizzle YXZ masks z (tag 2) then Negate_4 all axes sets tag 3",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f0bf",
+     "0000000000000080",
+     "000000000000d0bf"
+    ],
+    "tag": 3,
+    "x": -1.0,
+    "y": -0.0,
+    "z": -0.25
+   },
+   "expected": {
+    "bits": [
+     "000000000000f0bf",
+     "0000000000000080",
+     "000000000000d0bf"
+    ],
+    "tag": 3,
+    "x": -1.0,
+    "y": -0.0,
+    "z": -0.25
+   },
+   "id": "model_imc_A_tag2",
+   "kind": "model_vector",
+   "note": "IMC A: Negate_1 all axes, tag 3; Negate does not mask z",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "id": "model_imc_D_tag2",
+   "kind": "model_vector",
+   "note": "IMC D: no modifiers, raw Axis2D value passes through",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "35fe49356db0d93f",
+     "35fe49356db0c9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.4013932247544035,
+    "y": -0.20069661237720174,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "35fe49356db0d93f",
+     "35fe49356db0c9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.4013932247544035,
+    "y": -0.20069661237720174,
+    "z": 0.0
+   },
+   "id": "model_imc_leftstick_default",
+   "kind": "model_vector",
+   "note": "IMC Gamepad_Left2D: DeadZone Radial 0.2..1.0 then Scalar 1,1,1",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "35fe49356db0c93f",
+     "35fe49356db0d9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.20069661237720174,
+    "y": -0.4013932247544035,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "35fe49356db0c93f",
+     "35fe49356db0d9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.20069661237720174,
+    "y": -0.4013932247544035,
+    "z": 0.0
+   },
+   "id": "model_imc_rightstick_default",
+   "kind": "model_vector",
+   "note": "IMC Gamepad_Right2D: Negate_0 Y-only, DeadZone Radial, LookSettings gamepad CDO defaults (empty arrays => 1.0f, no invert)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "00000000000010c0",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 3.0,
+    "y": -4.0,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "00000000000010c0",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 3.0,
+    "y": -4.0,
+    "z": 0.0
+   },
+   "id": "model_imc_mouse_default",
+   "kind": "model_vector",
+   "note": "IMC Mouse2D: LookSettings_0 Mouse with CDO defaults (1.0f, no invert), tag 2 masks z",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "model_imc_E_tag0",
+   "kind": "model_vector",
+   "note": "IMC E / IA_Interact: Boolean tag 0, no modifiers (raw tag 0 is IA_Interact ValueType)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000002440",
+     "0000000000003440",
+     "0000000000001840"
+    ],
+    "tag": 3,
+    "x": 10.0,
+    "y": 20.0,
+    "z": 6.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000002440",
+     "0000000000003440",
+     "0000000000001840"
+    ],
+    "tag": 3,
+    "x": 10.0,
+    "y": 20.0,
+    "z": 6.0
+   },
+   "id": "model_look_mouse_configured_testonly",
+   "kind": "model_vector",
+   "note": "NOT a recovered default table: injected 0.5..5.0 fixture, mouse index 10 => 5.0f, mouse invert true => x*5, y*5 (y negative input negated by invert)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "a87ef7e75144d33f",
+     "a87ef7e75144e3bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3010449185658026,
+    "y": -0.6020898371316052,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "a87ef7e75144d33f",
+     "a87ef7e75144e3bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3010449185658026,
+    "y": -0.6020898371316052,
+    "z": 0.0
+   },
+   "id": "model_imc_rightstick_configured_testonly",
+   "kind": "model_vector",
+   "note": "NOT a recovered default table: same injected fixture, gamepad index 3 => 1.5f, no invert; x,y scaled by 1.5",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f43f",
+     "00000000000004c0",
+     "0000000000000e40"
+    ],
+    "tag": 2,
+    "x": 1.25,
+    "y": -2.5,
+    "z": 3.75
+   },
+   "expected": {
+    "bits": [
+     "000000000000f43f",
+     "00000000000004c0",
+     "0000000000000e40"
+    ],
+    "tag": 2,
+    "x": 1.25,
+    "y": -2.5,
+    "z": 3.75
+   },
+   "id": "model_look_null_settings_tag2",
+   "kind": "model_vector",
+   "note": "null settings: 32-byte copy unchanged, NO tag masking",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f83f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 1,
+    "x": 1.5,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f83f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 1,
+    "x": 1.5,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "id": "model_look_default_tag1",
+   "kind": "model_vector",
+   "note": "LookSettings CDO defaults on Axis1D: x scaled by 1.0, tag 1 masks y and z",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "model_look_empty_index0",
+   "kind": "model_vector",
+   "note": "empty CDO arrays with out-of-range index 0: clamp [1,10], missing slot => 1.0f",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "00000000000000c0",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": -2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "00000000000000c0",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": -2.0,
+    "z": 3.0
+   },
+   "id": "model_negate_tag0_to_3",
+   "kind": "model_vector",
+   "note": "Negate_0 bX=false bY=true bZ=false: only y flipped, tag 0 becomes 3",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "model_scalar_tag0_copy",
+   "kind": "model_vector",
+   "note": "Scalar tag 0 copies 32 bytes unchanged (no scaling, tag kept)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "00000000000000c0",
+     "00000000000008c0"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": -2.0,
+    "z": -3.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "00000000000000c0",
+     "00000000000008c0"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": -2.0,
+    "z": -3.0
+   },
+   "id": "model_scalar_tag2_scale",
+   "kind": "model_vector",
+   "note": "Scalar non-zero tag: per-axis double multiply, out.tag forced to 3 (no tag masking)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 0,
+    "x": 3.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 0,
+    "x": 3.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "id": "model_swizzle_tag0_mask",
+   "kind": "model_vector",
+   "note": "SwizzleAxis order 1 ZYX on tag 0: (z,y,x)=(3,2,1), tag 0 masks y,z",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000840",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 3.0,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000840",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 3.0,
+    "z": 0.0
+   },
+   "id": "model_swizzle_tag2_mask",
+   "kind": "model_vector",
+   "note": "SwizzleAxis order 2 XZY on tag 2: (x,z,y)=(1,3,2), tag 2 masks z only",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000040",
+     "0000000000000840",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 2.0,
+    "y": 3.0,
+    "z": 1.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000040",
+     "0000000000000840",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 2.0,
+    "y": 3.0,
+    "z": 1.0
+   },
+   "id": "model_swizzle_order3_tag3",
+   "kind": "model_vector",
+   "note": "SwizzleAxis order 3 YZX on tag 3: all components kept",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "000000000000f03f",
+     "0000000000000040"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": 1.0,
+    "z": 2.0
+   },
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "000000000000f03f",
+     "0000000000000040"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": 1.0,
+    "z": 2.0
+   },
+   "id": "model_swizzle_order4_tag3",
+   "kind": "model_vector",
+   "note": "SwizzleAxis order 4 ZXY on tag 3: all components kept",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "model_swizzle_order5_identity",
+   "kind": "model_vector",
+   "note": "SwizzleAxis order >= 5: identity",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "model_deadzone_tag0_copy",
+   "kind": "model_vector",
+   "note": "DeadZone tag 0 copies 32 bytes unchanged",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000d83f",
+     "000000000000d0bf",
+     "000000000000e83f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.25,
+    "z": 0.75
+   },
+   "expected": {
+    "bits": [
+     "000000000000d83f",
+     "000000000000d0bf",
+     "000000000000e83f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.25,
+    "z": 0.75
+   },
+   "id": "model_deadzone_tag1_radial",
+   "kind": "model_vector",
+   "note": "DeadZone Radial tag 1: scalar X remap (0.5-0.2)/0.8=0.375, y/z preserved, tag 3",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "cccccccccccccc3f",
+     "343333333333d33f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.22499999999999998,
+    "y": 0.30000000000000004,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "cccccccccccccc3f",
+     "343333333333d33f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.22499999999999998,
+    "y": 0.30000000000000004,
+    "z": 0.0
+   },
+   "id": "model_deadzone_tag2_radial_inside",
+   "kind": "model_vector",
+   "note": "DeadZone Radial tag 2: 2D len 0.5, scale (0.5-0.2)/0.8=0.375, dir (0.6,0.8), z=0",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "333333333333e33f",
+     "9a9999999999e93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.6,
+    "y": 0.8,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "333333333333e33f",
+     "9a9999999999e93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.6,
+    "y": 0.8,
+    "z": 0.0
+   },
+   "id": "model_deadzone_tag3_radial_unit",
+   "kind": "model_vector",
+   "note": "DeadZone Radial tag 3: 3D len 1.0, scale clamped 1.0",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000d83f",
+     "000000e0ffffafbf",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.0624999962747097,
+    "z": 1.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000d83f",
+     "000000e0ffffafbf",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.0624999962747097,
+    "z": 1.0
+   },
+   "id": "model_deadzone_axial_type0",
+   "kind": "model_vector",
+   "note": "DeadZone Axial type 0: per-axis float32 remap with reciprocal; z=1.5 clamps to 1.0",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "333333333333d33f",
+     "9a9999999999d93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3,
+    "y": 0.4,
+    "z": 0.0
+   },
+   "expected": {
+    "bits": [
+     "333333333333d33f",
+     "9a9999999999d93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3,
+    "y": 0.4,
+    "z": 0.0
+   },
+   "id": "model_deadzone_unscaled_type2",
+   "kind": "model_vector",
+   "note": "DeadZone UnscaledRadial type 2: len 0.5 >= lower 0.2, scale min(1.0, len)=0.5, dir*len returns input",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "model_deadzone_type3_passthrough",
+   "kind": "model_vector",
+   "note": "DeadZone type > 2: values unchanged, tag forced to 3",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "8d7f524d1b6cf63f",
+     "7380adb2e493e93f"
+    ],
+    "x": 1.4013932247544034,
+    "y": 0.7993033876227983
+   },
+   "components": [
+    {
+     "tag": 2,
+     "x": 0.0,
+     "y": 1.0,
+     "z": 0.0
+    },
+    {
+     "tag": 2,
+     "x": 1.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    {
+     "tag": 3,
+     "x": 0.4013932247544035,
+     "y": -0.20069661237720174,
+     "z": 0.0
+    }
+   ],
+   "expected": {
+    "bits": [
+     "8d7f524d1b6cf63f",
+     "7380adb2e493e93f"
+    ],
+    "x": 1.4013932247544034,
+    "y": 0.7993033876227983
+   },
+   "id": "model_combined_move_w_d_leftstick",
+   "kind": "model_component_sum",
+   "note": "evaluate_controls IA_Move sum: W swizzled (0,1) + D (1,0) + left stick DeadZone/Scalar (0.4013932247544035,-0.20069661237720174)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "e39f54d3069b0940",
+     "e39f54d3069b11c0"
+    ],
+    "x": 3.2006966123772016,
+    "y": -4.401393224754403
+   },
+   "components": [
+    {
+     "tag": 2,
+     "x": 3.0,
+     "y": -4.0,
+     "z": 0.0
+    },
+    {
+     "tag": 3,
+     "x": 0.20069661237720174,
+     "y": -0.4013932247544035,
+     "z": 0.0
+    }
+   ],
+   "expected": {
+    "bits": [
+     "e39f54d3069b0940",
+     "e39f54d3069b11c0"
+    ],
+    "x": 3.2006966123772016,
+    "y": -4.401393224754403
+   },
+   "id": "model_combined_look_mouse_rightstick",
+   "kind": "model_component_sum",
+   "note": "evaluate_controls IA_Look sum: mouse LookSettings (3,-4) + right stick chain (0.20069661237720174,-0.4013932247544035)",
+   "ok": true
+  }
+ ],
+ "exe": {
+  "image_base": "0x140000000",
+  "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064
+ },
+ "generator": "tools/rev/p16_agent52_input_modifier_probe.py",
+ "model_vectors": [
+  {
+   "actual": {
+    "bits": [
+     "0000000000000000",
+     "000000000000f03f",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 0
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000000",
+     "000000000000f03f",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0
+   },
+   "id": "imc_W_tag2",
+   "look_settings": {},
+   "note": "IMC W: SwizzleAxis Order=0 YXZ maps raw (1,0) to +Y; tag 2 preserved",
+   "ok": true,
+   "raw": [
+    1.0,
+    0.0,
+    0.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000080",
+     "000000000000f0bf",
+     "0000000000000080"
+    ],
+    "tag": 3,
+    "x": -0.0,
+    "y": -1.0,
+    "z": -0.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 0
+    },
+    {
+     "kind": "Negate",
+     "x": true,
+     "y": true,
+     "z": true
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000080",
+     "000000000000f0bf",
+     "0000000000000080"
+    ],
+    "tag": 3,
+    "x": -0.0,
+    "y": -1.0,
+    "z": -0.0
+   },
+   "id": "imc_S_tag2",
+   "look_settings": {},
+   "note": "IMC S: Swizzle YXZ masks z (tag 2) then Negate_4 all axes sets tag 3",
+   "ok": true,
+   "raw": [
+    1.0,
+    0.0,
+    0.25,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f0bf",
+     "0000000000000080",
+     "000000000000d0bf"
+    ],
+    "tag": 3,
+    "x": -1.0,
+    "y": -0.0,
+    "z": -0.25
+   },
+   "chain": [
+    {
+     "kind": "Negate",
+     "x": true,
+     "y": true,
+     "z": true
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f0bf",
+     "0000000000000080",
+     "000000000000d0bf"
+    ],
+    "tag": 3,
+    "x": -1.0,
+    "y": -0.0,
+    "z": -0.25
+   },
+   "id": "imc_A_tag2",
+   "look_settings": {},
+   "note": "IMC A: Negate_1 all axes, tag 3; Negate does not mask z",
+   "ok": true,
+   "raw": [
+    1.0,
+    0.0,
+    0.25,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "chain": [],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "id": "imc_D_tag2",
+   "look_settings": {},
+   "note": "IMC D: no modifiers, raw Axis2D value passes through",
+   "ok": true,
+   "raw": [
+    1.0,
+    0.0,
+    0.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "35fe49356db0d93f",
+     "35fe49356db0c9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.4013932247544035,
+    "y": -0.20069661237720174,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone"
+    },
+    {
+     "kind": "Scalar",
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "35fe49356db0d93f",
+     "35fe49356db0c9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.4013932247544035,
+    "y": -0.20069661237720174,
+    "z": 0.0
+   },
+   "id": "imc_leftstick_default",
+   "look_settings": {},
+   "note": "IMC Gamepad_Left2D: DeadZone Radial 0.2..1.0 then Scalar 1,1,1",
+   "ok": true,
+   "raw": [
+    0.5,
+    -0.25,
+    0.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "35fe49356db0c93f",
+     "35fe49356db0d9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.20069661237720174,
+    "y": -0.4013932247544035,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "Negate",
+     "x": false,
+     "y": true,
+     "z": false
+    },
+    {
+     "kind": "DeadZone"
+    },
+    {
+     "device": 1,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "35fe49356db0c93f",
+     "35fe49356db0d9bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.20069661237720174,
+    "y": -0.4013932247544035,
+    "z": 0.0
+   },
+   "id": "imc_rightstick_default",
+   "look_settings": {},
+   "note": "IMC Gamepad_Right2D: Negate_0 Y-only, DeadZone Radial, LookSettings gamepad CDO defaults (empty arrays => 1.0f, no invert)",
+   "ok": true,
+   "raw": [
+    0.25,
+    0.5,
+    0.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "00000000000010c0",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 3.0,
+    "y": -4.0,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "device": 0,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "00000000000010c0",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 3.0,
+    "y": -4.0,
+    "z": 0.0
+   },
+   "id": "imc_mouse_default",
+   "look_settings": {},
+   "note": "IMC Mouse2D: LookSettings_0 Mouse with CDO defaults (1.0f, no invert), tag 2 masks z",
+   "ok": true,
+   "raw": [
+    3.0,
+    -4.0,
+    0.5,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "chain": [],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "imc_E_tag0",
+   "look_settings": {},
+   "note": "IMC E / IA_Interact: Boolean tag 0, no modifiers (raw tag 0 is IA_Interact ValueType)",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    0
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000002440",
+     "0000000000003440",
+     "0000000000001840"
+    ],
+    "tag": 3,
+    "x": 10.0,
+    "y": 20.0,
+    "z": 6.0
+   },
+   "chain": [
+    {
+     "device": 0,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": true,
+   "expected": {
+    "bits": [
+     "0000000000002440",
+     "0000000000003440",
+     "0000000000001840"
+    ],
+    "tag": 3,
+    "x": 10.0,
+    "y": 20.0,
+    "z": 6.0
+   },
+   "id": "look_mouse_configured_testonly",
+   "look_settings": {
+    "available": true,
+    "gamepad_index": 3,
+    "gamepad_invert": false,
+    "gamepad_values": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "mouse_index": 10,
+    "mouse_invert": true,
+    "mouse_values": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ]
+   },
+   "note": "NOT a recovered default table: injected 0.5..5.0 fixture, mouse index 10 => 5.0f, mouse invert true => x*5, y*5 (y negative input negated by invert)",
+   "ok": true,
+   "raw": [
+    2.0,
+    -4.0,
+    6.0,
+    3
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "a87ef7e75144d33f",
+     "a87ef7e75144e3bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3010449185658026,
+    "y": -0.6020898371316052,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "Negate",
+     "x": false,
+     "y": true,
+     "z": false
+    },
+    {
+     "kind": "DeadZone"
+    },
+    {
+     "device": 1,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": true,
+   "expected": {
+    "bits": [
+     "a87ef7e75144d33f",
+     "a87ef7e75144e3bf",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3010449185658026,
+    "y": -0.6020898371316052,
+    "z": 0.0
+   },
+   "id": "imc_rightstick_configured_testonly",
+   "look_settings": {
+    "available": true,
+    "gamepad_index": 3,
+    "gamepad_invert": false,
+    "gamepad_values": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "mouse_index": 10,
+    "mouse_invert": true,
+    "mouse_values": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ]
+   },
+   "note": "NOT a recovered default table: same injected fixture, gamepad index 3 => 1.5f, no invert; x,y scaled by 1.5",
+   "ok": true,
+   "raw": [
+    0.25,
+    0.5,
+    0.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f43f",
+     "00000000000004c0",
+     "0000000000000e40"
+    ],
+    "tag": 2,
+    "x": 1.25,
+    "y": -2.5,
+    "z": 3.75
+   },
+   "chain": [
+    {
+     "device": 0,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f43f",
+     "00000000000004c0",
+     "0000000000000e40"
+    ],
+    "tag": 2,
+    "x": 1.25,
+    "y": -2.5,
+    "z": 3.75
+   },
+   "id": "look_null_settings_tag2",
+   "look_settings": {
+    "available": false
+   },
+   "note": "null settings: 32-byte copy unchanged, NO tag masking",
+   "ok": true,
+   "raw": [
+    1.25,
+    -2.5,
+    3.75,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f83f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 1,
+    "x": 1.5,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "device": 0,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f83f",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 1,
+    "x": 1.5,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "id": "look_default_tag1",
+   "look_settings": {},
+   "note": "LookSettings CDO defaults on Axis1D: x scaled by 1.0, tag 1 masks y and z",
+   "ok": true,
+   "raw": [
+    1.5,
+    -2.0,
+    3.0,
+    1
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "chain": [
+    {
+     "device": 0,
+     "kind": "LookSettings"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "look_empty_index0",
+   "look_settings": {
+    "gamepad_index": 11,
+    "mouse_index": 0
+   },
+   "note": "empty CDO arrays with out-of-range index 0: clamp [1,10], missing slot => 1.0f",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    3
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "00000000000000c0",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": -2.0,
+    "z": 3.0
+   },
+   "chain": [
+    {
+     "kind": "Negate",
+     "x": false,
+     "y": true,
+     "z": false
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "00000000000000c0",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": -2.0,
+    "z": 3.0
+   },
+   "id": "negate_tag0_to_3",
+   "look_settings": {},
+   "note": "Negate_0 bX=false bY=true bZ=false: only y flipped, tag 0 becomes 3",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    0
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "chain": [
+    {
+     "kind": "Scalar",
+     "x": 2.0,
+     "y": 3.0,
+     "z": 4.0
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "scalar_tag0_copy",
+   "look_settings": {},
+   "note": "Scalar tag 0 copies 32 bytes unchanged (no scaling, tag kept)",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    0
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "00000000000000c0",
+     "00000000000008c0"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": -2.0,
+    "z": -3.0
+   },
+   "chain": [
+    {
+     "kind": "Scalar",
+     "x": 2.0,
+     "y": 0.5,
+     "z": -1.0
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "00000000000000c0",
+     "00000000000008c0"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": -2.0,
+    "z": -3.0
+   },
+   "id": "scalar_tag2_scale",
+   "look_settings": {},
+   "note": "Scalar non-zero tag: per-axis double multiply, out.tag forced to 3 (no tag masking)",
+   "ok": true,
+   "raw": [
+    1.5,
+    -4.0,
+    3.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 0,
+    "x": 3.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 1
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "0000000000000000",
+     "0000000000000000"
+    ],
+    "tag": 0,
+    "x": 3.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "id": "swizzle_tag0_mask",
+   "look_settings": {},
+   "note": "SwizzleAxis order 1 ZYX on tag 0: (z,y,x)=(3,2,1), tag 0 masks y,z",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    0
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000840",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 3.0,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 2
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000840",
+     "0000000000000000"
+    ],
+    "tag": 2,
+    "x": 1.0,
+    "y": 3.0,
+    "z": 0.0
+   },
+   "id": "swizzle_tag2_mask",
+   "look_settings": {},
+   "note": "SwizzleAxis order 2 XZY on tag 2: (x,z,y)=(1,3,2), tag 2 masks z only",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000040",
+     "0000000000000840",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 2.0,
+    "y": 3.0,
+    "z": 1.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 3
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000040",
+     "0000000000000840",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 2.0,
+    "y": 3.0,
+    "z": 1.0
+   },
+   "id": "swizzle_order3_tag3",
+   "look_settings": {},
+   "note": "SwizzleAxis order 3 YZX on tag 3: all components kept",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    3
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "0000000000000840",
+     "000000000000f03f",
+     "0000000000000040"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": 1.0,
+    "z": 2.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 4
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "0000000000000840",
+     "000000000000f03f",
+     "0000000000000040"
+    ],
+    "tag": 3,
+    "x": 3.0,
+    "y": 1.0,
+    "z": 2.0
+   },
+   "id": "swizzle_order4_tag3",
+   "look_settings": {},
+   "note": "SwizzleAxis order 4 ZXY on tag 3: all components kept",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    3
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "chain": [
+    {
+     "kind": "SwizzleAxis",
+     "order": 5
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "swizzle_order5_identity",
+   "look_settings": {},
+   "note": "SwizzleAxis order >= 5: identity",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    3
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 0,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "deadzone_tag0_copy",
+   "look_settings": {},
+   "note": "DeadZone tag 0 copies 32 bytes unchanged",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    0
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000d83f",
+     "000000000000d0bf",
+     "000000000000e83f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.25,
+    "z": 0.75
+   },
+   "chain": [
+    {
+     "kind": "DeadZone"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000d83f",
+     "000000000000d0bf",
+     "000000000000e83f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.25,
+    "z": 0.75
+   },
+   "id": "deadzone_tag1_radial",
+   "look_settings": {},
+   "note": "DeadZone Radial tag 1: scalar X remap (0.5-0.2)/0.8=0.375, y/z preserved, tag 3",
+   "ok": true,
+   "raw": [
+    0.5,
+    -0.25,
+    0.75,
+    1
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "cccccccccccccc3f",
+     "343333333333d33f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.22499999999999998,
+    "y": 0.30000000000000004,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "cccccccccccccc3f",
+     "343333333333d33f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.22499999999999998,
+    "y": 0.30000000000000004,
+    "z": 0.0
+   },
+   "id": "deadzone_tag2_radial_inside",
+   "look_settings": {},
+   "note": "DeadZone Radial tag 2: 2D len 0.5, scale (0.5-0.2)/0.8=0.375, dir (0.6,0.8), z=0",
+   "ok": true,
+   "raw": [
+    0.3,
+    0.4,
+    0.5,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "333333333333e33f",
+     "9a9999999999e93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.6,
+    "y": 0.8,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone"
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "333333333333e33f",
+     "9a9999999999e93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.6,
+    "y": 0.8,
+    "z": 0.0
+   },
+   "id": "deadzone_tag3_radial_unit",
+   "look_settings": {},
+   "note": "DeadZone Radial tag 3: 3D len 1.0, scale clamped 1.0",
+   "ok": true,
+   "raw": [
+    0.6,
+    0.8,
+    0.0,
+    3
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000d83f",
+     "000000e0ffffafbf",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.0624999962747097,
+    "z": 1.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone",
+     "type": 0
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000d83f",
+     "000000e0ffffafbf",
+     "000000000000f03f"
+    ],
+    "tag": 3,
+    "x": 0.375,
+    "y": -0.0624999962747097,
+    "z": 1.0
+   },
+   "id": "deadzone_axial_type0",
+   "look_settings": {},
+   "note": "DeadZone Axial type 0: per-axis float32 remap with reciprocal; z=1.5 clamps to 1.0",
+   "ok": true,
+   "raw": [
+    0.5,
+    -0.25,
+    1.5,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "333333333333d33f",
+     "9a9999999999d93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3,
+    "y": 0.4,
+    "z": 0.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone",
+     "type": 2
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "333333333333d33f",
+     "9a9999999999d93f",
+     "0000000000000000"
+    ],
+    "tag": 3,
+    "x": 0.3,
+    "y": 0.4,
+    "z": 0.0
+   },
+   "id": "deadzone_unscaled_type2",
+   "look_settings": {},
+   "note": "DeadZone UnscaledRadial type 2: len 0.5 >= lower 0.2, scale min(1.0, len)=0.5, dir*len returns input",
+   "ok": true,
+   "raw": [
+    0.3,
+    0.4,
+    0.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "chain": [
+    {
+     "kind": "DeadZone",
+     "type": 3
+    }
+   ],
+   "configured_test_only": false,
+   "expected": {
+    "bits": [
+     "000000000000f03f",
+     "0000000000000040",
+     "0000000000000840"
+    ],
+    "tag": 3,
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "id": "deadzone_type3_passthrough",
+   "look_settings": {},
+   "note": "DeadZone type > 2: values unchanged, tag forced to 3",
+   "ok": true,
+   "raw": [
+    1.0,
+    2.0,
+    3.0,
+    2
+   ]
+  },
+  {
+   "actual": {
+    "bits": [
+     "8d7f524d1b6cf63f",
+     "7380adb2e493e93f"
+    ],
+    "x": 1.4013932247544034,
+    "y": 0.7993033876227983
+   },
+   "components": [
+    {
+     "chain": [
+      {
+       "kind": "SwizzleAxis",
+       "order": 0
+      }
+     ],
+     "raw": [
+      1.0,
+      0.0,
+      0.0,
+      2
+     ]
+    },
+    {
+     "chain": [],
+     "raw": [
+      1.0,
+      0.0,
+      0.0,
+      2
+     ]
+    },
+    {
+     "chain": [
+      {
+       "kind": "DeadZone"
+      },
+      {
+       "kind": "Scalar",
+       "x": 1.0,
+       "y": 1.0,
+       "z": 1.0
+      }
+     ],
+     "raw": [
+      0.5,
+      -0.25,
+      0.0,
+      2
+     ]
+    }
+   ],
+   "expected": {
+    "bits": [
+     "8d7f524d1b6cf63f",
+     "7380adb2e493e93f"
+    ],
+    "x": 1.4013932247544034,
+    "y": 0.7993033876227983
+   },
+   "id": "combined_move_w_d_leftstick",
+   "note": "evaluate_controls IA_Move sum: W swizzled (0,1) + D (1,0) + left stick DeadZone/Scalar (0.4013932247544035,-0.20069661237720174)",
+   "ok": true
+  },
+  {
+   "actual": {
+    "bits": [
+     "e39f54d3069b0940",
+     "e39f54d3069b11c0"
+    ],
+    "x": 3.2006966123772016,
+    "y": -4.401393224754403
+   },
+   "components": [
+    {
+     "chain": [
+      {
+       "device": 0,
+       "kind": "LookSettings"
+      }
+     ],
+     "raw": [
+      3.0,
+      -4.0,
+      0.5,
+      2
+     ]
+    },
+    {
+     "chain": [
+      {
+       "kind": "Negate",
+       "x": false,
+       "y": true,
+       "z": false
+      },
+      {
+       "kind": "DeadZone"
+      },
+      {
+       "device": 1,
+       "kind": "LookSettings"
+      }
+     ],
+     "raw": [
+      0.25,
+      0.5,
+      0.0,
+      2
+     ]
+    }
+   ],
+   "expected": {
+    "bits": [
+     "e39f54d3069b0940",
+     "e39f54d3069b11c0"
+    ],
+    "x": 3.2006966123772016,
+    "y": -4.401393224754403
+   },
+   "id": "combined_look_mouse_rightstick",
+   "note": "evaluate_controls IA_Look sum: mouse LookSettings (3,-4) + right stick chain (0.20069661237720174,-0.4013932247544035)",
+   "ok": true
+  }
+ ],
+ "recovered_facts": {
+  "cdo_defaults": {
+   "DeadZone": {
+    "lower": "0.2f @+0x28",
+    "type": "1 Radial @+0x30",
+    "upper": "1.0f @+0x2c"
+   },
+   "LookSettings": {
+    "device": "0 Mouse @+0x28"
+   },
+   "Negate": {
+    "bX": "true @+0x28",
+    "bY": "true @+0x29",
+    "bZ": "true @+0x2a"
+   },
+   "Scalar": {
+    "x": "1.0 double @+0x28",
+    "y": "1.0 double @+0x30",
+    "z": "1.0 double @+0x38"
+   },
+   "SwizzleAxis": {
+    "order": "0 YXZ @+0x28"
+   }
+  },
+  "emulation_corroboration": "During recovery, the original exe ModifyRawValue functions were emulated with Unicorn against the same Python model used here: 25,052 checks (Negate 128, Scalar 64, SwizzleAxis 128, DeadZone 24,480, LookSettings 252 including configured tables and null settings), 0 mismatches. The 30 pinned model vectors below were each reproduced bit-for-bit through the real exe functions for the exact mapping chains (28 single-chain vectors + 2 component-sum expectations from the verified chain outputs). The committed probe is static and does not run Unicorn.",
+  "finputactionvalue_layout": {
+   "call": "ModifyRawValue(rcx=this, rdx=out, r8=delta(unused), r9=in)",
+   "size": 32,
+   "tag": "uint8 ValueType @0x18: 0 Boolean, 1 Axis1D, 2 Axis2D, 3 Axis3D",
+   "x": "double @0x00",
+   "y": "double @0x08",
+   "z": "double @0x10"
+  },
+  "imc_search_action_tags": {
+   "IA_Interact": 0,
+   "IA_Look": 2,
+   "IA_Move": 2,
+   "source": "UInputAction ValueType byte +0x40, read at 0x1444c128b"
+  },
+  "look_settings_state": {
+   "cdo_result": "both arrays empty => default index 5 yields 1.0f and invert false for both devices",
+   "gamepad_index": "int32 @+0x1d8 initialized 5",
+   "gamepad_invert": "uint8 @+0x1e9 initialized false",
+   "gamepad_values": "TArray<float> @+0xe8 (empty at CDO)",
+   "lookup": "0x144db78a0 clamps selected index to [1,10]; 0x144db3e00 returns values[index-1] if present else +1.0f (0x146926338)",
+   "mouse_index": "int32 @+0x1d4 initialized 5",
+   "mouse_invert": "uint8 @+0x1e8 initialized false",
+   "mouse_values": "TArray<float> @+0xd8 (empty at CDO)",
+   "owner": "BCS_GameUserSettings (ctor 0x144d0e3f0, StaticClass 0x144d09080, size 0x208)"
+  },
+  "masking": {
+   "applies_to": "SwizzleAxis (tag preserved) and LookSettings non-null path; DeadZone/Scalar tag 0 copies unchanged; Negate never masks",
+   "tag_0_1": "y=0, z=0",
+   "tag_2": "z=0",
+   "tag_3": "keep all"
+  },
+  "unknowns": [
+   "Runtime population path (config/UI/developer settings) of the sensitivity TArrays at BCS_GameUserSettings +0xd8/+0xe8 was not recovered; the removed 10-entry table from 0x144db1f30 was wrong (that address is an unrelated keybinding class).",
+   "The commit state of the gamepad TArray +0xe8 relies on zero-initialized UObject memory: the base ctor 0x142870310 explicitly zeroes +0xd8/+0xe0 (mouse TArray ptr/Num/Max) but does not write +0xe8.",
+   "All evidence is static PE/cooked-data inspection plus host-side Unicorn emulation and C++ unit tests; no PS4/console execution is claimed."
+  ]
+ },
+ "result": {
+  "by_kind": {
+   "bytes": 91,
+   "constant": 6,
+   "cooked_asset": 7,
+   "exe": 1,
+   "model_component_sum": 2,
+   "model_vector": 28,
+   "rel32": 13,
+   "string": 2,
+   "window_hash": 24
+  },
+  "checks_passed": 174,
+  "checks_total": 174,
+  "failed": [],
+  "pass": true
+ },
+ "schema": "dgps4.p16.agent52.input_modifiers.v1",
+ "windows": [
+  {
+   "actual_sha256": "55d42c2d5ca5027e93bf1cb260be5242f81be914c7cbe9630f6f2cda1c4cfdfa",
+   "expected_sha256": "55d42c2d5ca5027e93bf1cb260be5242f81be914c7cbe9630f6f2cda1c4cfdfa",
+   "id": "deadzone_ctor",
+   "length": 59,
+   "note": "InputModifierDeadZone CDO ctor: Lower=0.2f, Upper=1.0f, Type=1",
+   "va": "0x1444bfe90"
+  },
+  {
+   "actual_sha256": "e02f8627a8461462253aa45d3eea5bf0435802a915e371bbd3fae1bf98327721",
+   "expected_sha256": "e02f8627a8461462253aa45d3eea5bf0435802a915e371bbd3fae1bf98327721",
+   "id": "scalar_ctor",
+   "length": 65,
+   "note": "InputModifierScalar CDO ctor: X=Y=Z=1.0 double",
+   "va": "0x1444bffe0"
+  },
+  {
+   "actual_sha256": "1574a15a694fea10aac217777dfa221db9b6ee4bca6cd11f1f1b1def4ae0f56c",
+   "expected_sha256": "1574a15a694fea10aac217777dfa221db9b6ee4bca6cd11f1f1b1def4ae0f56c",
+   "id": "negate_ctor",
+   "length": 51,
+   "note": "InputModifierNegate CDO ctor: bX=bY=bZ=true",
+   "va": "0x1444bff10"
+  },
+  {
+   "actual_sha256": "6639e85c54e1c9e335002199c8ce72a45bed9d21c21537b857cf8a52bb3c0868",
+   "expected_sha256": "6639e85c54e1c9e335002199c8ce72a45bed9d21c21537b857cf8a52bb3c0868",
+   "id": "swizzle_ctor",
+   "length": 45,
+   "note": "InputModifierSwizzleAxis CDO ctor: Order=0 YXZ",
+   "va": "0x1444c0130"
+  },
+  {
+   "actual_sha256": "17dd33fcd8d92e93d3cfdd96c766515ecb105a2c5f21c25ed843e842bfbef1b2",
+   "expected_sha256": "17dd33fcd8d92e93d3cfdd96c766515ecb105a2c5f21c25ed843e842bfbef1b2",
+   "id": "look_ctor",
+   "length": 45,
+   "note": "BCS_InputModifier_LookSettings CDO ctor: Device=0 Mouse",
+   "va": "0x144d0ea10"
+  },
+  {
+   "actual_sha256": "d0b2c90d985af169132ef9d09a94c027e9d3aeb793ada2f057bd5690c4ef9c80",
+   "expected_sha256": "d0b2c90d985af169132ef9d09a94c027e9d3aeb793ada2f057bd5690c4ef9c80",
+   "id": "look_registration",
+   "length": 221,
+   "note": "BCS_InputModifier_LookSettings class registration (class name/module/size 0x30)",
+   "va": "0x144cfdf60"
+  },
+  {
+   "actual_sha256": "99c990782a0746cc696108ceed6115075e0d748c645148a38d0cac647bc6f963",
+   "expected_sha256": "99c990782a0746cc696108ceed6115075e0d748c645148a38d0cac647bc6f963",
+   "id": "deadzone_modify",
+   "length": 1555,
+   "note": "InputModifierDeadZone::ModifyRawValue pdata window",
+   "va": "0x1444cf350"
+  },
+  {
+   "actual_sha256": "90f92f8c1a6a778f60a98639f04a1d24b74f00d8b759ca514ac3fc7573a5c85f",
+   "expected_sha256": "90f92f8c1a6a778f60a98639f04a1d24b74f00d8b759ca514ac3fc7573a5c85f",
+   "id": "negate_modify",
+   "length": 117,
+   "note": "InputModifierNegate::ModifyRawValue",
+   "va": "0x1444cfa60"
+  },
+  {
+   "actual_sha256": "201efbc5b56e644444062f2552b37646581f7755da6d8f51566d8df4b4816de2",
+   "expected_sha256": "201efbc5b56e644444062f2552b37646581f7755da6d8f51566d8df4b4816de2",
+   "id": "scalar_modify",
+   "length": 90,
+   "note": "InputModifierScalar::ModifyRawValue",
+   "va": "0x1444cfd40"
+  },
+  {
+   "actual_sha256": "6b091977be3bed30f3125ebd5a58210d04f1acdd3b45ce8d2d840381d01b980a",
+   "expected_sha256": "6b091977be3bed30f3125ebd5a58210d04f1acdd3b45ce8d2d840381d01b980a",
+   "id": "swizzle_modify",
+   "length": 256,
+   "note": "InputModifierSwizzleAxis::ModifyRawValue pdata window",
+   "va": "0x1444d0830"
+  },
+  {
+   "actual_sha256": "da05de9004eac2a1f83704b00bcf77bdfab910ee5073f304bb4fea484397aa26",
+   "expected_sha256": "da05de9004eac2a1f83704b00bcf77bdfab910ee5073f304bb4fea484397aa26",
+   "id": "look_modify",
+   "length": 241,
+   "note": "BCS_InputModifier_LookSettings::ModifyRawValue contiguous 3-fragment total",
+   "va": "0x144dc2b30"
+  },
+  {
+   "actual_sha256": "1afc63775a369bfbc20fc6a9e80d0e74601d1f69cd91522b8e29196fd86aaaa6",
+   "expected_sha256": "1afc63775a369bfbc20fc6a9e80d0e74601d1f69cd91522b8e29196fd86aaaa6",
+   "id": "look_modify_frag0",
+   "length": 68,
+   "note": "LookSettings ModifyRawValue fragment 0 (settings lookup/null copy/device)",
+   "va": "0x144dc2b30"
+  },
+  {
+   "actual_sha256": "b6c68d94a6302ce0c1445cdd52c4ca1ecb2666e7f8b663d37066c2f83e97bd86",
+   "expected_sha256": "b6c68d94a6302ce0c1445cdd52c4ca1ecb2666e7f8b663d37066c2f83e97bd86",
+   "id": "look_modify_frag1",
+   "length": 129,
+   "note": "LookSettings ModifyRawValue fragment 1 (sensitivity/invert/scale)",
+   "va": "0x144dc2b74"
+  },
+  {
+   "actual_sha256": "aa7ae771fc13d6736e5b74816b76923163bf7f5cccfd1ecd745f74431c9ffcce",
+   "expected_sha256": "aa7ae771fc13d6736e5b74816b76923163bf7f5cccfd1ecd745f74431c9ffcce",
+   "id": "look_modify_frag2",
+   "length": 44,
+   "note": "LookSettings ModifyRawValue fragment 2 (tag masking/epilogue)",
+   "va": "0x144dc2bf5"
+  },
+  {
+   "actual_sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+   "expected_sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+   "id": "get_settings",
+   "length": 79,
+   "note": "LookSettings settings accessor -> BCS_GameUserSettings*",
+   "va": "0x144db7280"
+  },
+  {
+   "actual_sha256": "aa8f742522e569d346018038b68fb5fda104ae89c84711d052eb7a432501fbc1",
+   "expected_sha256": "aa8f742522e569d346018038b68fb5fda104ae89c84711d052eb7a432501fbc1",
+   "id": "look_sensitivity",
+   "length": 122,
+   "note": "sensitivity index select/load/clamp [1,10] + tail-jump lookup",
+   "va": "0x144db78a0"
+  },
+  {
+   "actual_sha256": "ce8836ad6faa6c58853263f21842e7a83e3188d461cb2b10578f3c3708453134",
+   "expected_sha256": "ce8836ad6faa6c58853263f21842e7a83e3188d461cb2b10578f3c3708453134",
+   "id": "look_lookup",
+   "length": 56,
+   "note": "TArray<float> lookup (+0xd8/+0xe8), fallback +1.0f for missing slot",
+   "va": "0x144db3e00"
+  },
+  {
+   "actual_sha256": "67ccc9481e98d1d05504a175e05774932cc52e85e9078e9e3ae544f44bec341e",
+   "expected_sha256": "67ccc9481e98d1d05504a175e05774932cc52e85e9078e9e3ae544f44bec341e",
+   "id": "look_invert",
+   "length": 21,
+   "note": "invert byte getter (+0x1e8 mouse / +0x1e9 gamepad)",
+   "va": "0x144db80a0"
+  },
+  {
+   "actual_sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+   "expected_sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+   "id": "gus_ctor",
+   "length": 224,
+   "note": "BCS_GameUserSettings CDO ctor (indices 5/5, invert false, no TArray populate)",
+   "va": "0x144d0e3f0"
+  },
+  {
+   "actual_sha256": "7ce2cd7bfd8110c4296590a2e58c9e169f7b0cbd2e5281a8f16346343a51bf78",
+   "expected_sha256": "7ce2cd7bfd8110c4296590a2e58c9e169f7b0cbd2e5281a8f16346343a51bf78",
+   "id": "gus_staticclass",
+   "length": 225,
+   "note": "BCS_GameUserSettings StaticClass (size 0x208, vtable, /Script/Bacchus)",
+   "va": "0x144d09080"
+  },
+  {
+   "actual_sha256": "2d55a52635d7df9ce26d89402cd9cb28cf63bced62244de33a603a46113d9ef4",
+   "expected_sha256": "2d55a52635d7df9ce26d89402cd9cb28cf63bced62244de33a603a46113d9ef4",
+   "id": "base_ctor",
+   "length": 233,
+   "note": "BCS_GameUserSettings base ctor (zeroes +0xd8/+0xe0 mouse TArray)",
+   "va": "0x142870310"
+  },
+  {
+   "actual_sha256": "6626811489b34b79b3b9da4bfb06b0137d86f2a94e21b26c28b507c97e7b7861",
+   "expected_sha256": "6626811489b34b79b3b9da4bfb06b0137d86f2a94e21b26c28b507c97e7b7861",
+   "id": "get_look_sens_thunk",
+   "length": 140,
+   "note": "GetLookSensitivity Blueprint thunk",
+   "va": "0x144d20070"
+  },
+  {
+   "actual_sha256": "e19cdc6abb390930f0d93eea18b9649a9884f36e755f822a57415bb67ff3dee8",
+   "expected_sha256": "e19cdc6abb390930f0d93eea18b9649a9884f36e755f822a57415bb67ff3dee8",
+   "id": "invert_getter_thunk",
+   "length": 138,
+   "note": "invert getter Blueprint thunk",
+   "va": "0x144d23ae0"
+  },
+  {
+   "actual_sha256": "cc06be3c8dc0fce9cdb053f8f71b027b271f910d0a4974837ac275e620fdb90e",
+   "expected_sha256": "cc06be3c8dc0fce9cdb053f8f71b027b271f910d0a4974837ac275e620fdb90e",
+   "id": "devsettings_singleton",
+   "length": 221,
+   "note": "static class getter singleton; holds BCS_GameUserSettings* at +0x118",
+   "va": "0x144cec630"
+  }
+ ]
+}

@@ -40,3 +40,44 @@ jobs:
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/validate-repo.json" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+  wave5-gates:
+    name: Wave-5 RE/host gates (evidence, placeholders, probes, artifacts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Create wave-5 gate venv (PyYAML for workflow policy)
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/wave5-venv"
+          "$RUNNER_TEMP/wave5-venv/bin/python" -m pip install --disable-pip-version-check pyyaml==6.0.2
+
+      - name: Wave-5 gate runner unit tests
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/wave5-venv/bin/python" tools/ci/test_wave5_gates.py
+
+      - name: Run wave-5 gates (stdlib runner; presence-guarded p76/p77/p14 tools)
+        run: |
+          set -uo pipefail
+          "$RUNNER_TEMP/wave5-venv/bin/python" tools/ci/wave5_gates.py run \
+            --profile full \
+            --json-out "$RUNNER_TEMP/wave5-ci.json" \
+            --summary-out "$GITHUB_STEP_SUMMARY"
+          exit $?
+
+      - name: Upload compact wave-5 gate report (JSON, 7-day retention)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wave5-ci-report
+          path: ${{ runner.temp }}/wave5-ci.json
+          retention-days: 7
+          if-no-files-found: warn

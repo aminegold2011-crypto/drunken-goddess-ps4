@@ -760,6 +760,7 @@ std::optional<bool> RuntimeStateConditionProvider::evaluate(
                                     query.properties);
 }
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 std::optional<bool> MockConditionProvider::evaluate(
     const ConditionQuery& query) const {
   const std::string class_name(query.class_name);
@@ -770,6 +771,7 @@ std::optional<bool> MockConditionProvider::evaluate(
   }
   return it->second;
 }
+#endif  // !DG_TARGET_PS4
 
 const std::vector<std::string>& runtime_condition_classes() {
   static const std::vector<std::string> kClasses = {

@@ -1,0 +1,41 @@
+{
+  "tool": "runtime_package_closure",
+  "schema": "dgps4.p93.runtime_package_closure.v1",
+  "config": {"repo_root":"C:/dgps4-a30/work/p93_a13_final/uroot_negctl_missing_3_boot","asset_root":"C:/dgps4-a30/work/p93_a13_final/uroot_negctl_missing_3_boot/assets","movies_manifest":"C:/dgps4-a30/work/p93_a13_final/uroot_negctl_missing_3_boot/movies/prepared_movies_manifest.json","save_root":"C:/dgps4-a30/work/p93_a13_final/save_negctl","language":"en","viewport_width":1920,"viewport_height":1080,"allow_missing_assets":false,"ticks_per_state":2},
+  "initialized": true,
+  "init_error": "",
+  "started": false,
+  "start_error": "boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap",
+  "status_after_init": {"initialized":true,"running":false,"shutdown":false,"boot_slice_ok":false,"boot_reached_title":false,"boot_phase":"","boot_language":"","boot_error":"","boot_ticks":0,"boot_logo_uri":"","ui_loaded":true,"ui_screen_count":18,"ui_scenario_count":28,"ui_rule_count":72,"ui_scenario":"boot","ui_stack_depth":1,"ui_top_asset":"WB_Boot","ui_dispatches":0,"ui_timer_events":0,"font_atlas_loaded":true,"texture_library_open":true,"overlay_real_assets":true,"overlay_callback_frames":0,"overlay_rendered_frames":0,"overlay_draw_calls":0,"story_loaded":true,"story_script_count":126,"story_scripts_run":0,"story_events_routed":0,"story_last_script":"","story_last_error":"","gameplay_round_ran":false,"gameplay_round_ticks":0,"gameplay_visited_states":0,"gameplay_trace_hash":"","search_started":false,"search_active":false,"search_events":0,"search_last_result":"","persistence_ready":true,"persistence_disk":true,"has_game_save":false,"persistence_saves":0,"persistence_loads":1,"save_root":"C:/dgps4-a30/work/p93_a13_final/save_negctl","assets_mounted":true,"asset_entries":2681,"audio_manifest_loaded":true,"audio_cue_count":100,"video_manifest_loaded":true,"video_movie_count":85,"input_ready":true,"frames":0,"elapsed_seconds":0,"last_error":"","notes":[]},
+  "status_final": {"initialized":true,"running":false,"shutdown":false,"boot_slice_ok":false,"boot_reached_title":false,"boot_phase":"error","boot_language":"en","boot_error":"AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap","boot_ticks":1,"boot_logo_uri":"","ui_loaded":true,"ui_screen_count":18,"ui_scenario_count":28,"ui_rule_count":72,"ui_scenario":"boot","ui_stack_depth":1,"ui_top_asset":"WB_Boot","ui_dispatches":0,"ui_timer_events":0,"font_atlas_loaded":true,"texture_library_open":true,"overlay_real_assets":true,"overlay_callback_frames":0,"overlay_rendered_frames":0,"overlay_draw_calls":0,"story_loaded":true,"story_script_count":126,"story_scripts_run":0,"story_events_routed":0,"story_last_script":"","story_last_error":"","gameplay_round_ran":false,"gameplay_round_ticks":0,"gameplay_visited_states":0,"gameplay_trace_hash":"","search_started":false,"search_active":false,"search_events":0,"search_last_result":"","persistence_ready":true,"persistence_disk":true,"has_game_save":false,"persistence_saves":0,"persistence_loads":1,"save_root":"C:/dgps4-a30/work/p93_a13_final/save_negctl","assets_mounted":true,"asset_entries":2681,"audio_manifest_loaded":true,"audio_cue_count":100,"video_manifest_loaded":true,"video_movie_count":85,"input_ready":true,"frames":0,"elapsed_seconds":0,"last_error":"boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap","notes":[]},
+  "stages": [
+  ],
+  "renders": [
+  ],
+  "checks": [
+    {"name":"initialize_ok","ok":true,"detail":""},
+    {"name":"assets_mounted","ok":true,"detail":"entries=2681"},
+    {"name":"font_atlas_loaded","ok":true,"detail":""},
+    {"name":"texture_library_open","ok":true,"detail":""},
+    {"name":"overlay_real_assets","ok":true,"detail":""},
+    {"name":"ui_loaded","ok":true,"detail":"screens=18 scenarios=28 rules=72"},
+    {"name":"story_loaded","ok":true,"detail":"scripts=126"},
+    {"name":"audio_manifest_loaded","ok":true,"detail":"cues=100"},
+    {"name":"video_manifest_loaded","ok":true,"detail":"movies=85"},
+    {"name":"persistence_ready","ok":true,"detail":""},
+    {"name":"input_ready","ok":true,"detail":""},
+    {"name":"init_notes_empty","ok":true,"detail":"notes=0"},
+    {"name":"init_last_error_empty","ok":true,"detail":""},
+    {"name":"start_ok","ok":false,"detail":"boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap"},
+    {"name":"final_last_error_empty","ok":false,"detail":"boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap"},
+    {"name":"overlay_rendered_all_ticks","ok":false,"detail":"rendered=0 callbacks=0"},
+    {"name":"gameplay_round_ran","ok":false,"detail":"trace_hash="},
+    {"name":"gameplay_trace_hash_len","ok":false,"detail":""},
+    {"name":"search_result_win","ok":false,"detail":""},
+    {"name":"story_and_gameplay_state","ok":true,"detail":""}
+  ],
+  "ppm_written": 0,
+  "checks_total": 20,
+  "checks_passed": 14,
+  "passed": false
+}
