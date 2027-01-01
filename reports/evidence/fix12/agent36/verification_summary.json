@@ -1,0 +1,67 @@
+{
+  "after": {
+    "anchor_probe_cli": "status pass, exe sha256 9c657b78..., 7/7 anchors match, model+corpus pass",
+    "anchor_probe_tests": "Ran 6 tests OK (0.178s)",
+    "full_parity_suite": "Ran 335 tests OK (skipped=4, 91.763s), rc=0",
+    "gate_allow_coverage_gaps": "PARITY GATE PASS, entries total=3 gate_passed=3 gate_failed=0, fam 77/76/0 mismatches, scoring 169/168/0, search 75/74/0",
+    "p16_agent38_host": "Ran 7 tests OK (50.334s)",
+    "p16_agent38_parity": "Ran 11 tests OK (1.010s)",
+    "strict_gate": "exit 1 expected: synthetic-only corpus, coverage gaps boot/title/menu/save/load/settings",
+    "validate_repo_quick": {
+      "command": "python tools/ci/validate_repo.py --quick --json-out <tmp>/validate_quick_a36.json",
+      "failed_checks": [
+        "json-files (2 pre-existing BOM JSON errors)",
+        "asset-pipeline-gate",
+        "asset-pipeline-unittest",
+        "repo-hygiene-tests",
+        "repo-hygiene-audit",
+        "ui-recovery-validate (untouched screen_trees.json determinism)",
+        "placeholder-gate (stale baseline in untouched src/)"
+      ],
+      "slice_passed_checks": [
+        "py-compile (465 files)",
+        "markdown-reports",
+        "parity-trace-unittest (19 tests OK, 1 skipped)",
+        "parity-harness-tests (335 tests OK, 4 skipped)",
+        "parity-gate (9 entries, 6 gate_passed, 0 gate_failed)"
+      ],
+      "slice_related_failures": "none; audit_repo hits on slice paths = 0 after normalizing parity_full_suite_a36.txt to LF (1 line-ending hit found and fixed)",
+      "summary": "28 passed, 7 failed, 10 skipped (45 checks, 380.8s), RESULT: FAIL"
+    }
+  },
+  "base_commit": "68e0ff0e",
+  "base_failures": {
+    "tests.parity.test_p16_agent38_host": "1/7 failed (test_fam_binding_when_recovered_runtime_is_merged)",
+    "tests.parity.test_p16_agent38_parity": "3/11 failed (replay hash 159be268 vs stale 0a69921f; gate rc=1 gate_passed=1 gate_failed=2; regen KeyError coins)"
+  },
+  "blocked_not_claimed": [
+    "live original runtime capture (corpus remains synthetic, not original capture)",
+    "console/PS4 run",
+    "p16_agent38 coverage gaps remain by design"
+  ],
+  "original_exe": {
+    "anchors": 7,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "ported_fix_source": "origin/agent-29/help-fix06 cd072adf (7 p16_agent38 files only; fix06 U11 oracle/vector changes excluded)",
+  "refreshed_pins": {
+    "fam_flow": {
+      "bytes": 11299,
+      "records": 77,
+      "sha256": "159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d"
+    },
+    "manifest_sha256": "15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d",
+    "scoring_flow": {
+      "bytes": 19664,
+      "records": 169,
+      "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652"
+    },
+    "search_flow": {
+      "bytes": 10755,
+      "records": 75,
+      "sha256": "71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892"
+    }
+  },
+  "slice": "p16_agent38 synthetic parity corpus drift on fix12 candidate tree"
+}

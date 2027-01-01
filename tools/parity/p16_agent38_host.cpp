@@ -1635,25 +1635,70 @@ struct ChallengeAdvanceResult {
 ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
                                                 const ChallengeData& data,
                                                 int rounds, int cost_arg) {
+  // Mirrors recovered native_advance_challenge_rounds (0x144e13590): every
+  // gate is checked before any mutation, and failure returns al=0 with a
+  // diagnostic reason. 0x144e1364f compares (int64)(win+1) + N <= required.
   ChallengeAdvanceResult result;
+  result.coins = player.coins;
+  result.win_count = player.win_count;
+  result.touched_41a = player.touched_41a;
+  if (data.max_level <= 1) {
+    result.reason = "max_level_le_1";
+    return result;
+  }
+  if (player.level != data.max_level) {
+    result.reason = "not_max_level";
+    return result;
+  }
   const auto rec_it = data.records.find(data.max_level);
   if (rec_it == data.records.end()) {
-    result.reason = "cost_mismatch";
-    result.coins = player.coins;
-    result.win_count = player.win_count;
+    result.reason = "record_missing";
     return result;
   }
-  const int cost = skip_option_cost(rec_it->second, rounds);
+  const ChallengeRecord& record = rec_it->second;
+  if (!record.enabled) {
+    result.reason = "disabled";
+    return result;
+  }
+  const int cost = skip_option_cost(record, rounds);
   if (cost < 0 || cost != cost_arg) {
     result.reason = "cost_mismatch";
-    result.coins = player.coins;
-    result.win_count = player.win_count;
     return result;
   }
-  player.coins -= cost;
+  const std::uint32_t win_plus_one_bits =
+      static_cast<std::uint32_t>(player.win_count) + 1u;
+  int win_plus_one = 0;
+  std::memcpy(&win_plus_one, &win_plus_one_bits, sizeof(win_plus_one));
+  if (win_plus_one < 1) {
+    result.reason = "win_plus_one_nonpositive";
+    return result;
+  }
+  if (rounds <= 0) {
+    result.reason = "nonpositive_rounds";
+    return result;
+  }
+  if (cost_arg < 0) {
+    result.reason = "negative_cost";
+    return result;
+  }
+  if (player.coins < cost_arg) {
+    result.reason = "insufficient_coins";
+    return result;
+  }
+  if (record.required_wins <= 0) {
+    result.reason = "required_wins_nonpositive";
+    return result;
+  }
+  if (static_cast<long long>(win_plus_one) + static_cast<long long>(rounds) >
+      static_cast<long long>(record.required_wins)) {
+    result.reason = "exceeds_required_wins";
+    return result;
+  }
+  player.coins -= cost_arg;
   player.win_count += rounds;
   player.touched_41a = 1;
   result.ok = true;
+  result.reason.clear();
   result.coins = player.coins;
   result.win_count = player.win_count;
   result.touched_41a = player.touched_41a;
@@ -2148,6 +2193,8 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
              {"coins", challenge_player.coins},
              {"win_count", challenge_player.win_count}});
 
+    const int before_first_coins = challenge_player.coins;
+    const int before_first_win = challenge_player.win_count;
     const ChallengeAdvanceResult skip_first =
         advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
     if (skip_first.ok) ++challenge_advances;
@@ -2155,14 +2202,19 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
             {{"case", "skip_5"},
              {"ok", skip_first.ok},
              {"reason", skip_first.reason},
-             {"coins", skip_first.coins},
-             {"win_count", skip_first.win_count},
+             {"coins", challenge_player.coins},
+             {"win_count", challenge_player.win_count},
              {"touched_41a", skip_first.touched_41a}});
-    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
-    b.score("challenge_win_count", challenge_player.win_count, 5,
-            "challenge_skip_5");
+    if (skip_first.ok) {
+      b.score("coin", challenge_player.coins,
+              challenge_player.coins - before_first_coins, "challenge_skip_5");
+      b.score("challenge_win_count", challenge_player.win_count,
+              challenge_player.win_count - before_first_win, "challenge_skip_5");
+    }
 
     b.advance_tick();
+    const int before_second_coins = challenge_player.coins;
+    const int before_second_win = challenge_player.win_count;
     const ChallengeAdvanceResult skip_second =
         advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
     if (skip_second.ok) ++challenge_advances;
@@ -2170,12 +2222,16 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
             {{"case", "skip_5_second"},
              {"ok", skip_second.ok},
              {"reason", skip_second.reason},
-             {"coins", skip_second.coins},
-             {"win_count", skip_second.win_count},
+             {"coins", challenge_player.coins},
+             {"win_count", challenge_player.win_count},
              {"touched_41a", skip_second.touched_41a}});
-    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
-    b.score("challenge_win_count", challenge_player.win_count, 5,
-            "challenge_skip_5");
+    if (skip_second.ok) {
+      b.score("coin", challenge_player.coins,
+              challenge_player.coins - before_second_coins, "challenge_skip_5");
+      b.score("challenge_win_count", challenge_player.win_count,
+              challenge_player.win_count - before_second_win,
+              "challenge_skip_5");
+    }
 
     std::map<std::string, Scalar> counters;
     counters["soul_acquisitions"] = soul_acquisitions;
