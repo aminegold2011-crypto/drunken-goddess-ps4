@@ -1050,7 +1050,7 @@ DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     SessionRig rig(runner);
-    rig.session.enter_ending(rig.machine, 1);
+    rig.session.enter_state(rig.machine, StateIndex::Ending_01);
     rig.step();
     const SessionContext& ctx = rig.ctx();
 
@@ -1163,7 +1163,7 @@ DG_TEST(fix12_f7_ending_02_story_runner_matches_memory_runner) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     SessionRig rig(runner);
-    rig.session.enter_ending(rig.machine, 2);
+    rig.session.enter_state(rig.machine, StateIndex::Ending_02);
     rig.step();
     const SessionContext& ctx = rig.ctx();
 
@@ -1341,7 +1341,9 @@ DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
         SessionRig rig(runner);
         rig.progress->set_lp(1);
         if (c.ending_id >= 0) {
-            rig.session.enter_ending(rig.machine, c.ending_id);
+            rig.session.enter_state(rig.machine,
+                                    c.ending_id == 1 ? StateIndex::Ending_01
+                                                     : StateIndex::Ending_02);
         } else {
             rig.session.enter_state(rig.machine, StateIndex::GameOver);
         }
@@ -1374,7 +1376,7 @@ DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
         auto runner = std::make_shared<StoryScriptRunner>(library);
         SessionRig rig(runner);
         rig.progress->set_lp(1);
-        rig.session.enter_ending(rig.machine, 1);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
         rig.step();
         rig.push(session_events::kGameOverRetry);
         rig.step();
@@ -1382,7 +1384,7 @@ DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
         rig.session.enter_state(rig.machine, StateIndex::Start);
         rig.step(140);
         DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
-        rig.session.enter_ending(rig.machine, 1);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
         rig.step();
         DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 2);
         DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
