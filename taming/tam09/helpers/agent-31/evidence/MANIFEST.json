@@ -1,0 +1,85 @@
+{
+  "task": "tam09",
+  "agent": 31,
+  "role": "helper",
+  "branch": "agent-31/help-tam09",
+  "target": "Lobby/DateSkip/CalendarGridUI.cs",
+  "override_paths": [
+    "taming/tam09/helpers/agent-31/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/CalendarGridUI.cs",
+    "taming/overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/CalendarGridUI.cs"
+  ],
+  "override_sha256": "5d6c785ab2a5dc0fde1311ae101da6c7a1054895e526bd614fea3e0a35f8e220",
+  "override_bytes": 14992,
+  "override_lines": 522,
+  "baseline_file": {
+    "bytes": 71129,
+    "lines": 1974,
+    "marker_breakdown": {
+      "//IL_": 311,
+      "NoteDecompilerIssue_calls": 138,
+      "Method_not_found_at": 27
+    }
+  },
+  "before": {
+    "errors": 290,
+    "markers": 476,
+    "global_errors": 13968,
+    "global_markers": 27540,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "after": {
+    "errors": 0,
+    "markers": 0,
+    "global_errors": 13678,
+    "global_markers": 27064,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+  },
+  "other_files_changed": {
+    "errors": 0,
+    "markers": 0
+  },
+  "compile": {
+    "tool": "taming/tam09/tools/compile_real.py (copy at C:\\taming\\tools\\compile_real.py)",
+    "csc_chosen": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "csc_version": "4.14.0-3.26064.1 (450493a9)",
+    "dotnet_cli_version": "11.0.101",
+    "python": "3.12.10",
+    "flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- -nowarn:CS0436,CS0618,CS0649,CS0169,CS0414,CS0219,CS0162,CS0168,CS1998,CS0108,CS0109,CS0114,CS0660,CS0661,CS0472,CS0252,CS0253,CS1701,CS1702",
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (167 refs incl. real Unsafe 19,256 B)",
+    "baseline_src": "C:\\taming\\base31tree (pristine copy of raw388 C:\\taming\\combined, 388 .cs)",
+    "after_src": "C:\\taming\\work31 (raw388 with only Lobby/DateSkip/CalendarGridUI.cs replaced)",
+    "baseline_cmd": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\base31tree --log C:\\taming\\base31r.log --json C:\\taming\\base31r.json --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "after_cmd": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work31 --log C:\\taming\\work31.log --json C:\\taming\\work31.json --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll"
+  },
+  "evidence_files": {
+    "after_compile.json": {
+      "sha256": "e070ce50ce0a5609c1fbbc4c4a208048605e5535e28af76b43272a5b9bf6d22d",
+      "bytes": 19975
+    },
+    "after_target_errors.txt": {
+      "sha256": "e2f55d90e77cb1974f09588c72af9d0d7330a56c1f91f42580a50f933865fec8",
+      "bytes": 102
+    },
+    "before_compile.json": {
+      "sha256": "bf95c92dbddeadffdab17071deb067e49b2f10d754e50df1621540ee8cdceca8",
+      "bytes": 20021
+    },
+    "before_target_errors.txt": {
+      "sha256": "7b0f02214a071a18fb2dd23140f85e83e81ef94fe7d0c78c8ff3416e9d685849",
+      "bytes": 42778
+    },
+    "compile_summary.json": {
+      "sha256": "19d80a7b846ae30af2ebc1acdaa92e2f63f06f135bad77c07ee3d0b6aca4378e",
+      "bytes": 782
+    }
+  },
+  "notes": {
+    "path": "taming/tam09/helpers/agent-31/NOTES.md",
+    "sha256": "1b17c79d066153242c825b4463ce26feac5cf188cb8b4f950722deced2fbd41d",
+    "bytes": 17114
+  }
+}
