@@ -1,0 +1,746 @@
+{
+  "schema": "dgps4.par13.agent35.blocker-closure-vs-original/1",
+  "generated_utc": "2027-01-01T03:12:38Z",
+  "auditor": "agent-35 helper par13 row P13-D (blocker closure vs original)",
+  "candidate_pins": {
+    "p95_owner_tip": "origin/agent-2/p95 @ 2c594d427ecd8ce812937b0572227aa940326d69",
+    "p95_refresh_components_tree": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "p93_final": "origin/agent-51/p93 @ d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "canonical_pkg": {
+      "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "original_exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    }
+  },
+  "verdict": {
+    "release_posture": "BLOCKED / NOT RELEASE_READY",
+    "closure_vs_original": "NOT_BACKED_BY_ORIGINAL_COMPARISON",
+    "original_parity_status": "ORIGINAL_PARITY_GAP",
+    "original_parity_summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings'].",
+    "summary": "0 of 15 prior p85 blocker closures are backed by a passing original-vs-port comparison. Media input provenance is real (85/85 originals, 21/21 checks) and the original exe/data cross-review passes 14 checks but carries 2 real gameplay-logic WARNs; the actual port-vs-original parity comparison is ORIGINAL_PARITY_GAP (0/6 exact, 0/6 runtime, 0/6 semantic, 0 port screenshots vs 66 original). Remaining closures are packaging, tooling, tree-presence, scan-only or documentation reconciliations; 0/12 console gates PASS and the refreshed release gate is BLOCKED with 19 blockers.",
+    "p85_closures": {
+      "total": 15,
+      "CLOSED": 5,
+      "PARTIAL": 8,
+      "OPEN": 2,
+      "closed_claims_original_backed": 0,
+      "closed_claims_passing_original_comparison": 0
+    },
+    "p95_refreshed_gate": {
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "blockers": 19,
+      "components_total": 14,
+      "components_status_counts": {
+        "PASS": 5,
+        "FAIL": 4,
+        "BLOCKED": 5
+      },
+      "components_backed_by_original_comparison": 0
+    },
+    "checks_total": 30,
+    "checks_passed": 30,
+    "checks_failed": []
+  },
+  "original_comparison_inventory": [
+    {
+      "name": "original_exe_live_hash",
+      "command": "Get-FileHash PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe -Algorithm SHA256",
+      "result": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 151393064 B (original cache present on RDP; also re-hashed by p95_agent1 crossreview exe.identity)",
+      "proves": "Original shipping exe identity only (not behavior parity)."
+    },
+    {
+      "name": "p95_agent1_original_crossreview_rerun",
+      "command": "python tools/gameplay/p95_agent1_original_crossreview.py --root . --exe C:\\dgps4-cache\\original\\...exe --json-out <out>",
+      "result": "rc=0 verdict=PASS 14 PASS / 2 WARN / 0 FAIL / 16 checks; matches committed analysis/release_gate/p95_agent1/original_crossreview.json counts. Real exe reads: identity 9c657b78..., 8/8 real-body sha256 pins, 5/5 entry16 pins, CDO default reroll base VA 0x144de68a8 bytes c743500a000000. Cooked/dossier comparisons read candidate extracted data + candidate dossier/runtime (pinned index 1163b513..., census bd61f6a7..., fresh compile semantics 0 diffs); 8/8 recovered session call sites present.",
+      "proves": "Recovered data/runtime mostly matches pinned extracted-original datasets; two real WARN wiring gaps remain (M5). Not a full gameplay parity pass."
+    },
+    {
+      "name": "original_golden_corpus_check",
+      "command": "python tools/parity/import_original_capture.py check",
+      "result": "rc=0 RESULT PASS; 3 originals byte-exact: p02.full_flow 178 rec sha 703e8191... (32 shots), p49.boot_title 32 rec sha 9a75b14c... (13 shots), p49.late_flow 106 rec sha 48f97e1d... (21 shots); total 66 curated original shots; manifest sha accc66b5... with 9 entries (3 original gate=false + 6 synthetic).",
+      "proves": "Reference original capture corpus exists and is reproducible from committed transcriptions; it is loaded-only and not yet compared successfully against the port."
+    },
+    {
+      "name": "p89_port_compare_rerun",
+      "command": "python tools/parity_audit/p89_port_compare.py --repo-root . --host-binary <fresh dg_runtime.exe> --replays-dir <work> --traces-dir <work> --out <out>",
+      "result": "rc=0 verdict ORIGINAL_PARITY_GAP: 0/6 exact, 0/6 runtime, 0/6 semantic, 0 port screenshots vs 66 original; port screens boot/title/gameplay only; 8 screens missing; render_backend=null; audio_missing_assets=2; p02 truncated 300,000 ms vs 3,532,767 ms capture.",
+      "proves": "Actual original-vs-port comparison is attempted and fails (real mismatch evidence, not packaging)."
+    },
+    {
+      "name": "original_media_provenance_rerun",
+      "command": "python compare_original_game.py --repo-root <candidate> --original-hashes <agent-22 table> --uniform720-manifest <374...> --boot-config <candidate data/config/boot_config.json> --out <out>",
+      "result": "rc=0 AGENT17_ORIGINAL_COMPARE_PASS checks=21/21 originals=85 bytes=484012981 uniform720 in=85/85 out=85/85 pack_digest=a670e0887376326a; boot pins f65d1295/f393fbe3/a706f8b9 verified; boot_config logos mapped to original logo inputs.",
+      "proves": "Original movie inputs and pins are real and match (source provenance); outputs checked for transcode invariants only, not playback/frame parity. Manifest came from helper branch agent-12/help-p93 because both tips track stale 1df0c144."
+    },
+    {
+      "name": "p93_host_runtime_closure_cited",
+      "command": "cited: reports/evidence/p93/agent13/closure_a44.json + closure_negctl_missing3.json + staging_boot_cases.json (origin/agent-51/p93 @ d8d0a25f; not independently re-extracted by P13-D)",
+      "result": "closure_a44 50/50 checks PASS on extracted package uroot (18 UI screens, 126 scripts, 85 movies, boot reaches title ticks=2482); negative control minus 3 boot pins 14/20 with AssetMissing Boot.umap; staging cases show missing-pin failures. Host asset-load closure only; no comparison against original captures.",
+      "proves": "Crash-fix asset/pin structure on extracted package (host); not original-vs-port parity. Console run still PENDING."
+    }
+  ],
+  "prior_p85_blocker_closure_matrix": [
+    {
+      "id": "P85-B01",
+      "component": "release_artifacts",
+      "prior_blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "CLOSED",
+      "closure_type": "packaging/artifact",
+      "closure_basis": "Canonical single-file v2.1 PKG c1d9a22a (ELF a1b86d9f, eboot 38ff5b9e) is verified in p93 final evidence (agent-17/agent-12/agent-27); p95 owner tip 2c594d42 still carries stale p93 metadata (be81fbd2/50899a05) and the live gate still BLOCKS release_artifacts/p30_release (no published final-runtime PKG re-verified in refresh; 0/12 console).",
+      "original_vs_port_comparison_backed": "PARTIAL_MEDIA_PROVENANCE_ONLY",
+      "original_evidence": "Agent-17 original compare (rerun 21/21 PASS) proves 85/85 original movie inputs (484,012,981 B) match the uniform720 manifest and 3 boot pins are byte-exact; it does not compare the new ELF's runtime behavior or rendered frames against the original game. Tag provenance gap remains (35e15dee not descendant of declared source 5ad3c14a).",
+      "remaining_gap": "Owner tip inconsistent with canonical artifact evidence; publication/console verification absent; tag does not reproduce artifact; no original-vs-port runtime/frame comparison of the repacked ELF.",
+      "severity": "HIGH",
+      "fix": "Merge p93 final d8d0a25f into the owner candidate (or rebuild on it), re-run release_gate on that exact tree, attach canonical PKG to the release, move tag to a descendant of the declared source, and add original-vs-port capture comparison for the new ELF."
+    },
+    {
+      "id": "P85-B02",
+      "component": "release_artifacts",
+      "prior_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "status_at_candidate": "OPEN",
+      "agent17_prior_claim": "OPEN",
+      "closure_type": "hardware-evidence",
+      "closure_basis": "No PS4 console exists in the fleet; release_truth_gate rerun rc=3 with 0 PASS / 12 PENDING / 0 FAIL and 0 real console evidence; release_gate 0/12 console gates.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Console evidence cannot be produced by any original-vs-port host comparison.",
+      "remaining_gap": "0/12 console hardware sign-off gates PASS.",
+      "severity": "BLOCKER",
+      "fix": "Run canonical c1d9a22a on physical PS4 hardware, capture boot/render/audio/saves/pad/console_command/fatal/cleanup/evidence/evaluation evidence and evaluate with device_run.py."
+    },
+    {
+      "id": "P85-B03",
+      "component": "parity_original",
+      "prior_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "parity-evidence-attempt",
+      "closure_basis": "3 source=original golden traces are now committed (p02.full_flow 178 rec/32 shots, p49.boot_title 32 rec/13 shots, p49.late_flow 106 rec/21 shots; import_original_capture.py check rc=0) but all three are gate=false reference-only transcriptions. The only passing gate entries are 6 synthetic harness vectors. p89 port compare rerun: ORIGINAL_PARITY_GAP, exact 0/6, runtime 0/6, semantic 0/6, 0 port screenshots vs 66 original curated shots, port replays reach only boot/title/gameplay with render_backend=null.",
+      "original_vs_port_comparison_backed": "PARTIAL_ORIGINAL_CAPTURE_CORPUS_NO_PORT_MATCH",
+      "original_evidence": "Original corpus exists and is real (WARP capture transcriptions, 66 curated original shots), and port replays are compared against it; every comparison fails and port emits 0 screenshots and 0 of the 8 non-boot/title/gameplay screens.",
+      "remaining_gap": "No passing original-vs-port trace or screenshot comparison; port parity emitter/screenshot path missing; replay tick cap truncates p02 (300,000 ms vs 3,532,767 ms capture).",
+      "severity": "BLOCKER",
+      "fix": "Implement a dg_runtime parity trace/screenshot emitter with real render/audio backend; raise/remove replay tick cap for p02; reach menu/bar_round/search/result/load/settings/pause/cutscene states; diff state+screenshots vs original goldens until gateable entries pass."
+    },
+    {
+      "id": "P85-B04",
+      "component": "parity_original",
+      "prior_blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "status_at_candidate": "CLOSED",
+      "agent17_prior_claim": "CLOSED",
+      "closure_type": "tooling/enabler",
+      "closure_basis": "tools/parity/run_parity.py and tools/parity/goldens/manifest.json are present on 2c594d42 (9 entries: 3 original loaded-only + 6 synthetic); parity gate runs with coverage_ok=True; original cache is present on this RDP and the original exe hash matches.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Tooling availability is not comparison evidence; the gate passes only because 6 synthetic fixtures pass while 3 originals are loaded-only.",
+      "remaining_gap": "",
+      "severity": "INFO",
+      "fix": "None for tooling; use the tooling to close B03/B15."
+    },
+    {
+      "id": "P85-B05",
+      "component": "no_placeholder",
+      "prior_blocker": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "status_at_candidate": "CLOSED",
+      "agent17_prior_claim": "CLOSED",
+      "closure_type": "scan/gate",
+      "closure_basis": "check_wave5_no_placeholders.py --strict rerun rc=0 PASS: 0 blockers, 0 warnings, 0 findings, 0/10 rules triggered, 292 files scanned; matches owner refresh and release_gate no_placeholder PASS.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Static scan only. The W5-VIDEO-DECODE-STUB-FALLBACK rule matches only 3 literal stub identifiers (ps4-decode-hook-stub, Ps4DecodeHookStub, ps4-decode-hook-unavailable) and therefore misses the real DG_VIDEO_ENABLE_OPENH264=OFF null decode hook in canonical ELF a1b86d9f (see p93 GAP-1).",
+      "remaining_gap": "Scan-green but runtime-incomplete: final ELF ships with movie decode hook unavailable (OPENH264=OFF); no original-vs-port video frame/playback parity.",
+      "severity": "HIGH",
+      "fix": "Extend the scanner to flag DG_VIDEO_ENABLE_OPENH264=OFF for release builds and runtime null decode hook availability; ship an OPENH264=ON ELF only after fresh verification or document/disable video on PS4 explicitly."
+    },
+    {
+      "id": "P85-B06",
+      "component": "p28_runtime",
+      "prior_blocker": "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+      "status_at_candidate": "CLOSED",
+      "agent17_prior_claim": "CLOSED",
+      "closure_type": "administrative/report+tree",
+      "closure_basis": "reports/tasks/p28.md is present on 2c594d42; p28 runtime audit generated 2027-01-01T01:48:26Z and live gate p28_runtime shows 5/6 checks ok (only console entry token check fails, tracked in B07).",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Completion of a report/WIP task is not original comparison evidence.",
+      "remaining_gap": "",
+      "severity": "INFO",
+      "fix": "None for report presence."
+    },
+    {
+      "id": "P85-B07",
+      "component": "p28_runtime",
+      "prior_blocker": "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "source-wiring/gate",
+      "closure_basis": "Live release_gate rerun rc=2: p28_runtime BLOCKED because ps4_entry.cpp is missing console-commands-check / simulate-fatal tokens; owner p28_runtime_audit.json status=BLOCKED, agent16 entry audit absent.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "No original-vs-port runtime entry compare exists; this blocker is an entry-wiring token check.",
+      "remaining_gap": "Entry console command support still blocked in gate.",
+      "severity": "MEDIUM",
+      "fix": "Wire real console-commands-check/simulate-fatal paths in src/ps4_app/ps4_entry.cpp and re-run p28 audit + release_gate."
+    },
+    {
+      "id": "P85-B08",
+      "component": "p28_runtime",
+      "prior_blocker": "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "status_at_candidate": "CLOSED",
+      "agent17_prior_claim": "CLOSED",
+      "closure_type": "tree-presence",
+      "closure_basis": "p28 recovered runtime module sources (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are present in candidate tree 2c594d42; no longer branch-only.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Tree presence only; no comparison of module behavior against original exe was performed for this closure.",
+      "remaining_gap": "",
+      "severity": "INFO",
+      "fix": "None for presence; behavioral parity is covered by parity tracks (currently ORIGINAL_PARITY_GAP)."
+    },
+    {
+      "id": "P85-B09",
+      "component": "p28_runtime",
+      "prior_blocker": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "status_at_candidate": "CLOSED",
+      "agent17_prior_claim": "CLOSED",
+      "closure_type": "tree-presence+host-tests",
+      "closure_basis": "src/ps4_app/runtime_engine.h/.cpp and docs/ps4/runtime_entry_v2.md are present; fresh clean host build rc=0 (658 steps) and CTest 198/198 PASS on 2c594d42 (independent rerun).",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Host build/self-tests prove compilation/wiring, not behavior parity with the original game.",
+      "remaining_gap": "",
+      "severity": "INFO",
+      "fix": "None for integration; parity remains separately blocked."
+    },
+    {
+      "id": "P85-B10",
+      "component": "p30_release",
+      "prior_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "packaging/artifact",
+      "closure_basis": "Canonical v2.1 PKG c1d9a22a exists (p93 final d8d0a25f; p30 release verifier 160/160 in committed evidence; live download 64/64 in agent-59 evidence cited by p93 report) but the live gate on 2c594d42 still BLOCKS release_artifacts and p30_release; owner tip carries stale p93 metadata; p95 refresh did not re-verify a published final-runtime PKG; repo default manifest on both p95 and p93 tips is stale 1df0c144; ELF a1b86d9f is OPENH264=OFF; p16 delta 7fbce423 absent; tag provenance gap.",
+      "original_vs_port_comparison_backed": "PARTIAL_MEDIA_PROVENANCE_ONLY",
+      "original_evidence": "Original movie inputs 85/85 and boot pins match (agent-17 rerun 21/21); no original-vs-port runtime, gameplay, video-decode or frame comparison of the packaged ELF.",
+      "remaining_gap": "0/12 console; canonical artifact not on p95 owner tip; stale tracked manifest; OPENH264=OFF; missing p16 delta; tag not descending from declared source; refresh did not verify PKG.",
+      "severity": "BLOCKER",
+      "fix": "Build/package from the exact evidenced tip with the uniform720 manifest 370f53cf committed as default, OPENH264=ON (or explicit video-disabled scope), p16 delta merged, correct tag provenance, published PKG re-verification and console testing."
+    },
+    {
+      "id": "P85-B11",
+      "component": "p30_release",
+      "prior_blocker": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "tooling/packaging",
+      "closure_basis": "p30 tooling/verifier is present and works on candidate/p93 branch (reference verify 37/37 in refresh; single-file release verifier 160/160 cited on p93 final); still not merged to main and p95 refresh reports p30_release BLOCKED.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Packaging tooling only.",
+      "remaining_gap": "Unmerged into main; final artifact not re-verified in refresh.",
+      "severity": "MEDIUM",
+      "fix": "Merge the p30 single-file verifier/metadata to the canonical integration branch/main and re-run on the exact shipped artifact."
+    },
+    {
+      "id": "P85-B12",
+      "component": "docs_claims",
+      "prior_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "status_at_candidate": "OPEN",
+      "agent17_prior_claim": "OPEN",
+      "closure_type": "hardware-evidence",
+      "closure_basis": "Same as B02: truth gate rerun rc=3, 0 PASS / 12 PENDING / 0 FAIL; release_gate docs_claims blocker HARDWARE_PENDING and 0/12 console gates.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "No console hardware evidence exists in the fleet.",
+      "remaining_gap": "0/12 console gates PASS.",
+      "severity": "BLOCKER",
+      "fix": "Same as B02: real PS4 hardware run and device_run.py evaluation."
+    },
+    {
+      "id": "P85-B13",
+      "component": "docs_claims",
+      "prior_blocker": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "docs-reconciliation",
+      "closure_basis": "Live gate docs_claims BLOCKED with 6 blockers (0/12 console; WAVE5_NOT_ON_TREE on audited 4bf6eac; OPEN_GAPS_ON_MAIN 66 items/11 partial; HARDWARE_PENDING; parity criterion unmet; doc_audit wave5_deliverables_merged_on_tree=false); verify_p29 rerun rc=1 FAIL (3 stale doc lines at release_signoff.md:57/78, runtime_constraints.md:10, STALE-16 pending).",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Documentation reconciliation only.",
+      "remaining_gap": "Wave-5 docs/register not merged to main; p29 stale doc text.",
+      "severity": "MEDIUM",
+      "fix": "Land wave-5 docs/register on main, fix stale p29 text, re-run verify_p29 and release_gate docs_claims."
+    },
+    {
+      "id": "P85-B14",
+      "component": "docs_claims",
+      "prior_blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "docs-reconciliation",
+      "closure_basis": "analysis/release_gaps.json still registers 66 placeholder/unknown items and 11 partial subsystems (live gate OPEN_GAPS_ON_MAIN); no reduction to hardware-PENDING-only remainder.",
+      "original_vs_port_comparison_backed": "NONE",
+      "original_evidence": "Register reconciliation only.",
+      "remaining_gap": "66 open/partial gap register items remain.",
+      "severity": "MEDIUM",
+      "fix": "Close or reclassify the 66 register items with real evidence; keep only hardware-PENDING items after console runs."
+    },
+    {
+      "id": "P85-B15",
+      "component": "docs_claims",
+      "prior_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "status_at_candidate": "PARTIAL",
+      "agent17_prior_claim": "PARTIAL",
+      "closure_type": "parity-evidence-attempt",
+      "closure_basis": "No-placeholder half is scan-PASS (0 findings/292 files) but misses OPENH264=OFF; parity half is BLOCKED: release_gate parity_original BLOCKED, p89 rerun ORIGINAL_PARITY_GAP (0/6 exact, 0/6 runtime, 0/6 semantic, 0 port screenshots vs 66 original; 8 screens absent; render_backend=null; audio_missing_assets=2).",
+      "original_vs_port_comparison_backed": "FAILED_ORIGINAL_PARITY_DEMONSTRATED",
+      "original_evidence": "This is the one component where real original-vs-port comparison is attempted every gate run, and it fails.",
+      "remaining_gap": "Original-vs-port parity not demonstrated; only 6 synthetic gate vectors pass.",
+      "severity": "BLOCKER",
+      "fix": "Close the p89 parity gaps (B03) and make no-placeholder scan cover the OPENH264=OFF runtime gap; re-run release_gate until parity_original and no_placeholder are truthfully PASS."
+    }
+  ],
+  "p95_refreshed_release_gate_components": [
+    {
+      "id": "evidence_integrity",
+      "status": "PASS",
+      "blockers": [],
+      "summary": "evidence hashes verified (44 file(s), anchored=True)",
+      "original_vs_port_comparison_backed": "NONE (hash integrity only)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "host_build_tests",
+      "status": "FAIL",
+      "blockers": [
+        "p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+        "validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']"
+      ],
+      "summary": "Fresh host Release build (g++/Ninja/CMake): build rc=0 steps=658; ctest 198/198 passed failed=0 rc=0; p34 python 46/47; agent51 live-release 17/17; agent56 bundle 11/11; p34_compare hash_match=True.",
+      "original_vs_port_comparison_backed": "NONE (build/pytest/validate_repo engineering gate)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "release_artifacts",
+      "status": "BLOCKED",
+      "blockers": [
+        "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)"
+      ],
+      "summary": "Released artifacts were NOT re-downloaded/verified by this refresh; host-local p30 reference metadata verify rc=0 ok=True 37/37. Published final-runtime PKG v2.1 evidence absent -> BLOCKED (fail-closed).",
+      "original_vs_port_comparison_backed": "NONE (artifact/console gate; media provenance is not runtime parity)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "parity_original",
+      "status": "BLOCKED",
+      "blockers": [
+        "parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+        "original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)"
+      ],
+      "summary": "Parity audit on candidate tree: tool_present=True manifest_present=True entries=9 original=3 synthetic=6 gate={\"rc\": 1, \"pass\": false, \"coverage_ok\": true, \"require_original\": true, \"gate_entries_passed\": 6, \"gate_entries_failed\": 0, \"host_smoke_ok\": false, \"entries_total\": 9, \"notes\": [\"synthetic entries are clearly labelled harness unit vectors, not game evidence\"]} port_vs_original_reports=1.",
+      "original_vs_port_comparison_backed": "ATTEMPTED_AND_BLOCKED (real original comparison fails with ORIGINAL_PARITY_GAP)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "no_placeholder",
+      "status": "PASS",
+      "blockers": [],
+      "summary": "tools/ci/check_wave5_no_placeholders.py --strict: rc=0 status=PASS findings=0 blockers=0 warnings=0 rules=0 files=292.",
+      "original_vs_port_comparison_backed": "NONE (static scan; misses OPENH264=OFF null decode hook)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "device_evaluator_machinery",
+      "status": "PASS",
+      "blockers": [],
+      "summary": "Device evaluator machinery refreshed: selftest 116/116 rc=0; agent16 negatives ok=True 44/44 gaps_found=0; release_gate selftest rc=0; agent41 rc=0 {'selftest_checks': 3, 'selftest_passed': 3, 'contract_checks': 51, 'contract_passed': 51, 'contract_failed': 0, 'hardening_probes': 11, 'hardening_gaps_open': 0, 'strict_hardened': False, 'result': 'CONTRACT_OK', 'hardening_verdict': 'HARDENED_OK'}; agent35 rc=0; agent26 36/39 rc=2 hardening_gaps_open=[]; agent58 44/46 rc=1. Advisories: agent26 contract 36/39 failed_ids=['signoff_status_paragraph_honest_pending', 'hardware_evidence_inventory_zero_real_runs', 'packaged_entry_missing_console_gate_markers']; agent58 audit 44/46 failed_ids=['signoff_required_truth_statements_present', 'signoff_zero_real_console_evidence_inventory']",
+      "original_vs_port_comparison_backed": "NONE (evaluator selftests/machinery)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "signoff_truth",
+      "status": "PASS",
+      "blockers": [],
+      "summary": "Fresh release_truth_gate.py --with-device-selftest: rc=3 status=pending exit_code=3 gates pass=0 pending=12 fail=0 truth_errors=0 static_marker_all_full=True static_marker_all_covered=True. agent58 12-gate truth audit: checks={\"total\": 4, \"passed\": 2, \"failed\": [\"signoff_required_truth_statements_present\", \"signoff_zero_real_console_evidence_inventory\"]} verdict={\"truthful_pending\": false, \"release_signoff_allowed\": false, \"hardware_gates_pass\": 0, \"hardware_gates_pending\": 12, \"hardware_gates_fail\": 0, \"real_console_evidence_found\": true, \"summary\": \"ALL 12 HARDWARE GATES PENDING - no physical PS4 console evidence; table, record placeholders and statements.",
+      "original_vs_port_comparison_backed": "NONE (truthfulness/pending-state check)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "release_pipeline",
+      "status": "PASS",
+      "blockers": [],
+      "summary": "Host-side packaging pipeline preflight refreshed: files present/hashed=5; bundle_reference verify rc=0 ok=True; tests={'bundle_reference_tests': True, 'release_split_tests': True}; p30 ref ok=True. Real full-mode final-runtime repack not executed here (tracked under release_artifacts/p30_release).",
+      "original_vs_port_comparison_backed": "NONE (host packaging preflight)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "p28_runtime",
+      "status": "BLOCKED",
+      "blockers": [
+        "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+      ],
+      "summary": "p28 runtime source audit on candidate tree: 5/6 built-in checks ok; agent16 entry audit=absent; blockers=1.",
+      "original_vs_port_comparison_backed": "NONE (console entry token/source audit)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "p29_device_markers",
+      "status": "FAIL",
+      "blockers": [
+        "verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}"
+      ],
+      "summary": "Fresh verify_p29.py --ref HEAD: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}.",
+      "original_vs_port_comparison_backed": "NONE (doc/marker hygiene)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "p30_release",
+      "status": "BLOCKED",
+      "blockers": [
+        "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)"
+      ],
+      "summary": "Local reference verification rc=0 ok=True 37/37; published final-runtime artifact evidence not re-verified by this refresh -> BLOCKED.",
+      "original_vs_port_comparison_backed": "NONE (release artifact/console gate)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "p31_hardware_attempt",
+      "status": "FAIL",
+      "blockers": [
+        "verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]"
+      ],
+      "summary": "Fresh verify_p31.py --ref HEAD --skip-hardware-probe: rc=2 verdict=FAILED gates_found=12 gate_counts={'PENDING': 12} errors=1 warnings=2 hardware_status=PENDING_NO_CONSOLE_EVIDENCE.",
+      "original_vs_port_comparison_backed": "NONE (added-test timeout; console PENDING)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "p34_performance",
+      "status": "FAIL",
+      "blockers": [
+        "p34 python tests not OK rc=1 failures=1 errors=0"
+      ],
+      "summary": "Fresh p34_compare.py recheck rc=0 hash_match=True (generated sha256=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e, committed sha256=c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e); p34 python tests 46/47 ok=False. PS4 console FPS/frame/memory metrics remain hardware-PENDING.",
+      "original_vs_port_comparison_backed": "NONE (p34 evidence source-hash mismatch; console metrics PENDING)",
+      "backed_by_original_comparison": false
+    },
+    {
+      "id": "docs_claims",
+      "status": "BLOCKED",
+      "blockers": [
+        "0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+        "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+        "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+        "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+        "original-vs-port parity criterion unmet",
+        "doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+      ],
+      "summary": "Docs/claims refreshed: doc_audit_agent8 rc=0 checks={\"all_audited_docs_present\": true, \"all_markdown_links_resolve\": true, \"device_testing_on_console_all_pending\": true, \"gap_register_internally_consistent\": true, \"no_unresolved_64hex_hashes\": true, \"register_artifacts_all_match\": true, \"signoff_12_gates_all_pending_consistent\": true, \"wave5_deliverables_merged_on_tree\": false}; reconcile_release_gaps_agent11 rc=0 json_parsed=True; console gates {\"pass\": 0, \"pending\": 12, \"fail\": 0}; blockers=6.",
+      "original_vs_port_comparison_backed": "NONE (docs reconciliation + parity-criterion blocker)",
+      "backed_by_original_comparison": false
+    }
+  ],
+  "p95_refreshed_gate_blockers": [
+    "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+    "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']",
+    "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+    "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+    "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+    "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+    "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+    "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+    "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+    "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+    "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+    "[p31_hardware_attempt] verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]",
+    "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+    "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+    "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+    "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+    "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+    "[docs_claims] original-vs-port parity criterion unmet",
+    "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+  ],
+  "p93_residual_gaps": [
+    {
+      "id": "GAP-1",
+      "status": "OPEN",
+      "title": "Final ELF a1b86d9f built with DG_VIDEO_ENABLE_OPENH264=OFF (null decode hook)",
+      "evidence": "p93 report Residual gap #1 and closure ledger GAP-1 (agent-27): openh264_off_marker present, WelsCreateDecoder tokens=0, null decode hook error present; source src/video/CMakeLists.txt option default OFF, src/video/ps4_decode_hook.cpp renders off/unavailable, src/runtime/video_service.cpp reports 'PS4 decode hook factory returned null'. ON variant 8A3B199B (9,092,056 B) not embedded.",
+      "original_comparison": "NONE: no decoded video frame/playback comparison vs original; 85/85 movie provenance only checks input hashes/transcode invariants.",
+      "fix": "Ship OPENH264=ON ELF (or explicitly scope video out) after fresh artifact verification; add decoded-frame parity checks vs original movies."
+    },
+    {
+      "id": "GAP-2",
+      "status": "OPEN",
+      "title": "p16 post-closure delta 7fbce423 absent from canonical source 5ad3c14a",
+      "evidence": "closure ledger GAP-2: search_native_rules.{h,cpp} absent from canonical source; search_collection blob differs from agent-28/help-p16 b713d4ef (p16 delta commit 7fbce423 exists in repo, merges U10 overflow fix per exe 0x144e08170 and U11/U18/U19 search rules).",
+      "original_comparison": "NONE: original-exe-derived search rule fixes exist on the p16 branch but are not in the shipped ELF's source tree.",
+      "fix": "Rebuild from a source tree containing 7fbce423 / b713d4ef and re-run p16 original parity checks (agent-6 1284-check evidence)."
+    },
+    {
+      "id": "CR-4 / console gates",
+      "status": "OPEN",
+      "title": "Physical PS4 console boot/crash verification pending; 0/12 gates",
+      "evidence": "p93 closure ledger CR-4 OPEN with console_evidence=[]; release_truth_gate rerun rc=3 12/12 PENDING; release_gate 0/12 PASS.",
+      "original_comparison": "NONE (hardware evidence).",
+      "fix": "Run canonical or successor PKG on physical PS4 and record 12 gate evidence artifacts."
+    },
+    {
+      "id": "GAP-4",
+      "status": "OPEN",
+      "title": "Repo default movie manifest stale (1df0c144) on p95 and p93 tips",
+      "evidence": "analysis/video/prepared_movies_manifest.json on origin/agent-2/p95 and origin/agent-51/p93 is 165,744 B sha 1df0c144 (action policy); shipped canonical manifest 370f53cf (292,017 B, uniform720) exists only in package payload and on helper branch origin/agent-12/help-p93 (extracted and hashed for the original-compare rerun).",
+      "original_comparison": "PARTIAL: the canonical uniform720 manifest matches 85/85 original inputs (rerun 21/21), but a rebuild from either tip would embed the stale action-policy manifest.",
+      "fix": "Commit 370f53cf uniform720 manifest as the tracked default on the release branch/tag and add a build-time pin check."
+    },
+    {
+      "id": "PROV-1",
+      "status": "OPEN",
+      "title": "Artifact/tag provenance gap and stale p93 metadata on p95 owner tip",
+      "evidence": "Declared ELF source 5ad3c14a; tag ps4-fake-pkg-v2.1 = 35e15dee is not a descendant (merge-base a8fc9f2a; 1,512 paths differ; tag tree lacks tools/ps4/release_gate) per agent-12/agent-17/closure ledger. On origin/agent-2/p95 @ 2c594d42, reports/evidence/p93/{verify_p30_release_v21_artifact.json,final_elf_build_info.json,release_metadata/*} still pin withdrawn split artifact 50899a05 / bad ELF be81fbd2, not canonical c1d9a22a/a1b86d9f; canonical evidence is on origin/agent-51/p93 @ d8d0a25f.",
+      "original_comparison": "NONE (provenance).",
+      "fix": "Re-cut or move the release tag to a descendant of the declared source, merge p93 final evidence into the owner candidate, and re-publish canonical artifact metadata/PKG."
+    },
+    {
+      "id": "HOST-ONLY",
+      "status": "NOTE",
+      "title": "p93 host runtime closure (50/50) and boot slice are host asset-load checks, not original-vs-port comparison",
+      "evidence": "agent-13 closure_a44.json: 50/50 checks PASS on extracted package uroot (18 UI screens, 126 story scripts, 85 movies, boot reaches title ticks=2482); negative control minus 3 boot pins fails 14/20 with AssetMissing Boot.umap. p95 owner boot-slice positive/negative similarly host-level. These verify crash-fix asset/pin structure in extracted package (cited evidence; not independently re-extracted by P13-D).",
+      "original_comparison": "NONE: rendered frames are self-rendered hashes (fnv1a64) with no comparison against original game captures.",
+      "fix": "Keep as crash-closure evidence only; do not count as parity. Pair with original capture comparison and console test."
+    }
+  ],
+  "mismatches_bugs": [
+    {
+      "id": "M1",
+      "severity": "HIGH",
+      "title": "p95 refresh ran parity gate with the test binary dg_runtime_app_tests.exe instead of dg_runtime.exe",
+      "evidence": "refresh_run_agent4.json parity_gate step argv --host-binary ...\\p95_build_a2\\bin\\dg_runtime_app_tests.exe rc=1; parity_gate_agent4.json host_smoke={'error':'dg_runtime did not write the requested trace file','ticks':24}. Negative-control rerun with build-host\\bin\\dg_runtime_app_tests.exe reproduces exact error/rc=1. With freshly built dg_runtime.exe (sha256 42d75e571851d35ee5203bd1ee1348d4ecfb721d98ebe19c34dbf7041dfbf42a) the gate exits 0 PASS twice: host-smoke PASS ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d deterministic=True.",
+      "fix": "Refresh command must pass the dg_runtime executable (not the test executable); release_gate parity_original remains BLOCKED by the second blocker (ORIGINAL_PARITY_GAP)."
+    },
+    {
+      "id": "M2",
+      "severity": "HIGH",
+      "title": "Top-level analysis/release_gate/final_verdict.json on p95 tip is stale p85 verdict; p95 report claims it was refreshed and promises an absent gate-results section",
+      "evidence": "final_verdict.json sha256 8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304, schema dgps4.p85.release-gate-verdict.v1, generated 2026-12-30T15:41:38Z, tree head df88f5dd/branch agent-2/p85, 15 blockers; refreshed components.json generated 2027-01-01T01:17:33Z on tree 4bf6eace/agent-2/p95 has 13 components and 19 blockers; live gate rerun on 2c594d42 gives BLOCKED 19 blockers (14 components: 5 PASS/4 FAIL/5 BLOCKED). reports/tasks/p95.md has headings Summary/Findings/Changes/Verification/Handoff/Next steps only and no gate-results section.",
+      "fix": "Replace final_verdict.json with the live rerun output for the actual tip (my rerun evidence sha256 recorded in evidence/rerun_release_gate.json), append exact commands/exit codes/19-blocker table to p95.md, update release_signoff links."
+    },
+    {
+      "id": "M3",
+      "severity": "HIGH",
+      "title": "p95 owner tip carries stale p93 artifact evidence (withdrawn ELF be81fbd2 / split 50899a05) while canonical evidence lives only on p93 final",
+      "evidence": "origin/agent-2/p95 @ 2c594d42: reports/evidence/p93/verify_p30_release_v21_artifact.json sha256 727998171806058635907e0085917931d0a7a7d551c8050ab786e44fa77b403b (contains be81fbd2 x5, 50899a05 x22, no c1d9a22a/a1b86d9f); final_elf_build_info.json pins ELF be81fbd2 (8,424,520 B); release_metadata/build-info.txt & release-manifest.json & SHA256SUMS.txt pin 50899a05/be81fbd2. origin/agent-51/p93 @ d8d0a25f: verify_p30_release_v21_artifact.json sha256 624cb67f8d2c..., counts 160/160 PASS, canonical c1d9a22a/a1b86d9f; release_metadata/build-info.txt sha256 2f973fc0...; reports/tasks/p93.md present.",
+      "fix": "Merge p93 final d8d0a25f (or re-commit canonical metadata) on the owner candidate before claiming a final candidate; re-run release_gate and artifact verification on that merged tree."
+    },
+    {
+      "id": "M4",
+      "severity": "HIGH",
+      "title": "Strict no-placeholder PASS misses the real OPENH264=OFF null decode hook in the canonical ELF",
+      "evidence": "check_wave5_no_placeholders.py --strict rc=0 PASS (0 findings, 292 files) and W5-VIDEO-DECODE-STUB-FALLBACK patterns are only ps4-decode-hook-stub / Ps4DecodeHookStub / ps4-decode-hook-unavailable; source src/video/CMakeLists.txt defines option DG_VIDEO_ENABLE_OPENH264 default OFF; src/video/ps4_decode_hook.cpp returns 'DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in'; src/runtime/video_service.cpp error 'video preload failed: PS4 decode hook factory returned null'; p93 GAP-1 documents ELF a1b86d9f has WelsCreateDecoder tokens=0 and null hook error; p93 report states movie playback is not functional in the package (ON variant 8A3B199B not adopted).",
+      "fix": "Extend no-placeholder/readiness gate to check release CMake options and linked decode hook availability; either adopt a verified OPENH264=ON ELF or explicitly scope out PS4 video playback and record it as an open gap rather than scan-green."
+    },
+    {
+      "id": "M5",
+      "severity": "HIGH",
+      "title": "Two original-logic WARNs in p95_agent1 crossreview are real original-vs-port wiring gaps not tracked as gate blockers",
+      "evidence": "Rerun of tools/gameplay/p95_agent1_original_crossreview.py rc=0 verdict PASS 14 PASS/2 WARN/0 FAIL. WARN code.level_advance_and_rule_change_cost_wiring: ctx.game_level_index writes in main_game_session.cpp=0 (stays 1; levels 2-5 reroll bases/skill tables/alcohol caps/level-5 modifiers unreachable; PayFamRuleChangeCost never called; counts check_level_advance=0, pay_fam_rule_change_cost=0). WARN code.reroll_cost_rule_multiplier_layer: handle_reroll stacks fam_session_spend_cost (MultiplyCostCoin) after native GetRerollCost; ctx.price_scale never written from active_fam_rule_id (stays 1.0), native writer of +0x39c not proven, nonexistent scale composition differs by intermediate floor.",
+      "fix": "Wire recovered level-advance and rule-change-cost APIs into main_game_session/playthrough per p87/scoring recovered call sites; prove native priceScale (+0x39c) composition from original exe or replace the layered multiply with the exact original order; add differential checks against original exe probes."
+    },
+    {
+      "id": "M6",
+      "severity": "BLOCKER",
+      "title": "Original-vs-port parity remains an explicit gap: 0/6 exact, 0/6 runtime, 0/6 semantic, 0 port screenshots vs 66 original shots",
+      "evidence": "p89_port_compare.py rerun rc=0 output verdict ORIGINAL_PARITY_GAP, summary matches committed file: 2 port replays (60 records each), 3 source=original goldens (gate=false loaded-only), exact-profile diffs 0/6, runtime-profile 0/6, semantic 0/6, port screenshots 0 vs original 66 curated shots; port replays only screens boot/title/gameplay; summary render_backend='null', assets_status='none', audio_missing_assets=2; 8 original screens absent (bar_round, cutscene, load, menu, pause, result, search, settings); replay tick cap 1,000,000 truncates p02 (300,000 ms probe vs 3,532,767 ms original capture).",
+      "fix": "Add parity emitter/screenshot capture to dg_runtime using real render/audio backend, remove replay cap for p02, reach all original screens, and iterate diffs against original goldens; gate must treat originals as gateable references once emitter exists."
+    },
+    {
+      "id": "M7",
+      "severity": "MEDIUM",
+      "title": "Media provenance 85/85 is real but is not gameplay/video playback parity; canonical manifest is not on either release tip",
+      "evidence": "compare_original_game.py (agent-17) rerun rc=0 AGENT17_ORIGINAL_COMPARE_PASS checks=21/21 originals=85 bytes=484012981 uniform720 in=85/85 out=85/85 pack_digest=a670e0887376326a; manifest used is origin/agent-12/help-p93 reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json (292,017 B sha256 370f53cf...). Both origin/agent-2/p95 and origin/agent-51/p93 track analysis/video/prepared_movies_manifest.json = 165,744 B sha256 1df0c144... (action policy). Outputs only checked for transcode invariants (1280x720 High@L4.0, frames/duration, pack digest), not decoded frames/audio vs original.",
+      "fix": "Commit 370f53cf as the tracked default manifest + build pin; add frame/audio decode parity checks (or console playback evidence) against original movies; keep input-provenance as a separate evidence line from parity."
+    },
+    {
+      "id": "M8",
+      "severity": "MEDIUM",
+      "title": "Fresh-build gate reruns differ from p95 refresh on two engineering checks (p28/p29/p34/p31 still failing truthfully)",
+      "evidence": "Independent reruns on 2c594d42: clean Release build rc=0 658 steps, CTest 198/198 PASS; p34 Python suite 46/47 (FAIL test_source_hash_matches_current_source 80db1c7b vs 7179a4b9 in software_backend.cpp); verify_p29 rc=1 FAIL (PASS 5/FAIL 1: 3 stale doc lines release_signoff.md:57/78, runtime_constraints.md:10 + STALE-16 pending); parity gate with correct binary PASS; truth gate rc=3 12/12 PENDING 0 errors; strict placeholders PASS 0/292.",
+      "fix": "Fix stale p34 evidence source hash, stale p29 doc lines, p31 added-tests timeout, and validate_repo --quick failures; never report gate PASS without re-running on the exact tree and correct binaries."
+    }
+  ],
+  "checks": [
+    {
+      "id": "original_crossreview_rerun",
+      "ok": true,
+      "detail": "verdict=PASS counts={\"fail\": 0, \"pass\": 14, \"total\": 16, \"warn\": 2}"
+    },
+    {
+      "id": "original_exe_identity_in_crossreview",
+      "ok": true,
+      "detail": "size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "id": "original_crossreview_matches_committed_counts",
+      "ok": true,
+      "detail": "committed=PASS/{\"fail\": 0, \"pass\": 14, \"total\": 16, \"warn\": 2} rerun=PASS/{\"fail\": 0, \"pass\": 14, \"total\": 16, \"warn\": 2}"
+    },
+    {
+      "id": "original_crossreview_two_warns_present",
+      "ok": true,
+      "detail": "WARN ids: code.level_advance_and_rule_change_cost_wiring, code.reroll_cost_rule_multiplier_layer"
+    },
+    {
+      "id": "original_compare_rerun_21_21",
+      "ok": true,
+      "detail": "verdict=PASS passed=21/21 bad=[]"
+    },
+    {
+      "id": "original_compare_85_originals_bytes",
+      "ok": true,
+      "detail": "count=85 bytes=484012981"
+    },
+    {
+      "id": "original_compare_uniform720_pin",
+      "ok": true,
+      "detail": "uniform720 manifest sha256 370f53cf... (292017 B) confirmed by rerun"
+    },
+    {
+      "id": "original_compare_inputs_outputs_85",
+      "ok": true,
+      "detail": "pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "p89_rerun_original_parity_gap",
+      "ok": true,
+      "detail": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings']."
+    },
+    {
+      "id": "p89_rerun_port_replays_null_backend_no_shots",
+      "ok": true,
+      "detail": "2 replay traces 60 records each; screens boot/title/gameplay; render_backend=null; audio_missing_assets=2"
+    },
+    {
+      "id": "p89_rerun_missing_8_screens",
+      "ok": true,
+      "detail": "missing_port_screens=['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings']"
+    },
+    {
+      "id": "p89_rerun_matches_committed_verdict_summary",
+      "ok": true,
+      "detail": "rerun summary/verdict identical to committed analysis/parity/p89_port_vs_original.json"
+    },
+    {
+      "id": "p89_rerun_two_ticks_truncated",
+      "ok": true,
+      "detail": "Replay tick cap (runner validator ticks<=1000000) prevents tick-faithful replay of the 3,532,767 ms p02.full_flow capture; current p02 probe is truncated to 300,000 ms and covers only the first two ENTER inputs."
+    },
+    {
+      "id": "parity_gate_clean_build_pass",
+      "ok": true,
+      "detail": "pass=True host_smoke={\"deterministic\": true, \"error\": null, \"final_screen\": \"gameplay\", \"mismatches\": 0, \"name\": \"host-smoke\", \"pass\": true, \"records\": 41, \"screens\": [\"boot\", \"title\", \"gameplay\"], \"sha256\": \"dd7b82dbc982 entries=9 gate_passed=6 loaded_only=3"
+    },
+    {
+      "id": "parity_gate_originals_loaded_only_gate_false",
+      "ok": true,
+      "detail": "3 source=original entries are gate=false status=loaded (not replayed/compared)"
+    },
+    {
+      "id": "wrong_binary_reproduces_owner_parity_failure",
+      "ok": true,
+      "detail": "owner refresh used host-binary=dg_runtime_app_tests.exe rc=1; wrong-bin rerun rc=False error=dg_runtime did not write the requested trace file"
+    },
+    {
+      "id": "release_gate_rerun_blocked_19_blockers",
+      "ok": true,
+      "detail": "status=BLOCKED exit=2 blockers=19 components=14 PASS=5 FAIL=4 BLOCKED=5"
+    },
+    {
+      "id": "release_gate_rerun_console_0_of_12",
+      "ok": true,
+      "detail": "console_gates status=PENDING pass=0 pending=12 fail=0"
+    },
+    {
+      "id": "release_gate_rerun_blockers_match_committed_components",
+      "ok": true,
+      "detail": "rerun=19 committed=19 multiset_equal=True"
+    },
+    {
+      "id": "parity_original_component_blocked",
+      "ok": true,
+      "detail": "parity_original status=BLOCKED"
+    },
+    {
+      "id": "truth_gate_rerun_pending_12_12",
+      "ok": true,
+      "detail": "status=pending exit=3 doc_counts={\"pass\": 0, \"pending\": 12, \"fail\": 0, \"unknown\": 0} verified_passes=0 truth_errors=0"
+    },
+    {
+      "id": "placeholders_rerun_pass_zero_findings",
+      "ok": true,
+      "detail": "summary={\"strict\": true, \"status\": \"PASS\", \"rules\": 10, \"rules_triggered\": 0, \"blockers\": 0, \"warnings\": 0, \"findings\": 0, \"files_scanned\": 292}"
+    },
+    {
+      "id": "placeholder_scanner_blind_to_openh264_off",
+      "ok": true,
+      "detail": "patterns=['BackendKind::Ps4Gcm', 'ps4-decode-hook-stub', '\\\\bPs4DecodeHookStub\\\\b', 'ps4-decode-hook-unavailable', '\\\\bGnmStubRenderer\\\\b', '\\\\bVulkanStubRenderer\\\\b'] mentions_openh264=False"
+    },
+    {
+      "id": "stale_final_verdict_vs_refreshed_components",
+      "ok": true,
+      "detail": "final_verdict: dgps4.p85.release-gate-verdict.v1 head=df88f5dd branch=agent-2/p85 blockers=15; components: 13 components 19 blockers head=4bf6eace"
+    },
+    {
+      "id": "p95_report_missing_gate_results_section",
+      "ok": true,
+      "detail": "mentions_section=True has_heading=False headings=['# p95 \u2014 Final release-gate rerun & truthful signoff refresh', '## Summary', '## Findings', '### Candidate integration and data/test refresh', '### User crash root cause (interim TEST-ONLY package `6c411665...`)', '### Open blockers / limits (truthful)', '## Changes', '## Verification', '## Handoff / Next steps']"
+    },
+    {
+      "id": "p95_tip_p93_evidence_stale",
+      "ok": true,
+      "detail": "verify_p30 tokens={'c1d9a22a': 0, 'a1b86d9f': 0, 'be81fbd2': 5, '50899a05': 22, 'd6942f9a': 0} final_elf_build_info tokens={'c1d9a22a': 0, 'a1b86d9f': 0, 'be81fbd2': 1, '50899a05': 0, 'd6942f9a': 1} p93_report_present=False"
+    },
+    {
+      "id": "default_manifest_stale_vs_canonical",
+      "ok": true,
+      "detail": "tracked manifest=165744 B sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab policy=action vs canonical uniform720 370f53cf 292017 B"
+    },
+    {
+      "id": "openh264_off_null_decode_hook",
+      "ok": true,
+      "detail": "option_default=OFF off_message=True null_hook_error=True"
+    },
+    {
+      "id": "session_level_and_rule_cost_wiring_gaps",
+      "ok": true,
+      "detail": "game_level_index occ=7 ctx_writes=0 field_copies=3 ctx_price_scale_writes=0 check_level_advance=0 pay_fam_rule_change_cost=0"
+    },
+    {
+      "id": "original_exe_live_identity_if_present",
+      "ok": true,
+      "detail": "present=True bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    }
+  ],
+  "rerun_evidence_hashes": {
+    "sha256": {
+      "original_crossreview": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab",
+      "original_compare": "c8481e83678fba44a30ff1a1e9240de613d8487057960c442733530ee70d662e",
+      "p89": "74c8d9b145bd87fea9dc9f119b80f2a4465679192dcf68eaf7a000f4fd05157c",
+      "parity_gate": "391d5b3f20b0bdcf8267c7f6656e9452e08625a6dd1f658a59b65d1cce94062e",
+      "parity_gate_wrongbin": "4df624e2fa46c2ae8feba14e6f9337810eef8cab6189a85206e598eee2c69f30",
+      "release_gate": "f73024e18c30b1ed55818269c919f8e68eba04b392a663426b14ab41ea1db994",
+      "truth_gate": "81f7f6dbab11845c0713dcc6f8856c8de7d2ff398020b69c6ce52cd5dad371cf",
+      "placeholders": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52"
+    },
+    "original_exe_live": {
+      "present": true,
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "expected_bytes": 151393064,
+      "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "identity_ok": true
+    },
+    "candidate_facts_snapshot_sha256": "e765e45363edcba1bc9ed7bc086cbde1c2a8f7768301ae1cd31c515f7f3a33eb"
+  }
+}

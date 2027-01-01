@@ -1,0 +1,622 @@
+{
+  "candidate_ref": "origin/agent-2/p95 @ 2c594d42 (pin)",
+  "candidate_root": "C:\\dgps4-a35\\work\\par13d\\cand-p95",
+  "components": {
+    "blockers": [
+      {
+        "blockers": [
+          "p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+          "validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']"
+        ],
+        "component": "host_build_tests",
+        "status": "FAIL"
+      },
+      {
+        "blockers": [
+          "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+          "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)"
+        ],
+        "component": "release_artifacts",
+        "status": "BLOCKED"
+      },
+      {
+        "blockers": [
+          "parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+          "original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)"
+        ],
+        "component": "parity_original",
+        "status": "BLOCKED"
+      },
+      {
+        "blockers": [],
+        "component": "no_placeholder",
+        "status": "PASS"
+      },
+      {
+        "blockers": [],
+        "component": "device_evaluator_machinery",
+        "status": "PASS"
+      },
+      {
+        "blockers": [],
+        "component": "signoff_truth",
+        "status": "PASS"
+      },
+      {
+        "blockers": [],
+        "component": "release_pipeline",
+        "status": "PASS"
+      },
+      {
+        "blockers": [
+          "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+        ],
+        "component": "p28_runtime",
+        "status": "BLOCKED"
+      },
+      {
+        "blockers": [
+          "verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}"
+        ],
+        "component": "p29_device_markers",
+        "status": "FAIL"
+      },
+      {
+        "blockers": [
+          "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+          "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+          "v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)"
+        ],
+        "component": "p30_release",
+        "status": "BLOCKED"
+      },
+      {
+        "blockers": [
+          "verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]"
+        ],
+        "component": "p31_hardware_attempt",
+        "status": "FAIL"
+      },
+      {
+        "blockers": [
+          "p34 python tests not OK rc=1 failures=1 errors=0"
+        ],
+        "component": "p34_performance",
+        "status": "FAIL"
+      },
+      {
+        "blockers": [
+          "0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+          "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+          "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+          "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+          "original-vs-port parity criterion unmet",
+          "doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+        ],
+        "component": "docs_claims",
+        "status": "BLOCKED"
+      }
+    ],
+    "blockers_total": 19,
+    "bytes": 50792,
+    "candidate_tree": {
+      "branch": "agent-2/p95",
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49"
+    },
+    "components_count": 13,
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "present": true,
+    "schema_field": "dgps4.p85.release-gate-components.v1",
+    "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+    "statuses": {
+      "device_evaluator_machinery": "PASS",
+      "docs_claims": "BLOCKED",
+      "host_build_tests": "FAIL",
+      "no_placeholder": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "FAIL",
+      "p34_performance": "FAIL",
+      "parity_original": "BLOCKED",
+      "release_artifacts": "BLOCKED",
+      "release_pipeline": "PASS",
+      "signoff_truth": "PASS"
+    },
+    "tree_label": "p95-owner-4bf6eace"
+  },
+  "default_movie_manifest": {
+    "bytes": 165744,
+    "policy": "action",
+    "present": true,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "summary_keys": [
+      "actions",
+      "checks",
+      "escalated",
+      "failed",
+      "input_audio_tracks",
+      "input_bytes",
+      "input_duration_seconds",
+      "inputs",
+      "output_bytes",
+      "output_duration_seconds",
+      "output_ratio",
+      "output_resolutions"
+    ]
+  },
+  "encoder_parity_evidence": {
+    "analysis_parity_dir_exists": true,
+    "p20_original_goldens": {
+      "bytes": 26274,
+      "present": true,
+      "sha256": "8efa80afc9fbb01bee46e9291c3494a83575fd2280abe35c12abed5b4a6d4a13"
+    }
+  },
+  "final_verdict": {
+    "blockers_count": 15,
+    "bytes": 25856,
+    "components_count": 14,
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "present": true,
+    "schema_field": "dgps4.p85.release-gate-verdict.v1",
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "status": "BLOCKED",
+    "tree": {
+      "branch": "agent-2/p85",
+      "dirty": false,
+      "error": "",
+      "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "label": "agent-2/p85 final candidate"
+    }
+  },
+  "openh264": {
+    "decode_hook_has_off_message": true,
+    "openh264_hook_exists": true,
+    "openh264_hook_wels_token": true,
+    "option_default": "OFF",
+    "option_text": "\"Compile the self-contained OpenH264 software video decode hook\" OFF",
+    "video_service_null_hook_error": true
+  },
+  "original_crossreview_committed": {
+    "bytes": 6124,
+    "counts": {
+      "fail": 0,
+      "pass": 14,
+      "total": 16,
+      "warn": 2
+    },
+    "present": true,
+    "sha256": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab",
+    "verdict": "PASS"
+  },
+  "original_exe_live": {
+    "bytes": 151393064,
+    "expected_bytes": 151393064,
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "identity_ok": true,
+    "present": true,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "p28_entry": {
+    "has_console_commands_check": false,
+    "has_simulate_fatal": true,
+    "present": true,
+    "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8"
+  },
+  "p89_committed": {
+    "bytes": 32542,
+    "coverage_gaps": {
+      "missing_port_screens": [
+        "bar_round",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings"
+      ],
+      "missing_screens_breakdown": [
+        "bar_round",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings"
+      ],
+      "original_screens_union": [
+        "bar_round",
+        "boot",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "original_screenshot_records": 66,
+      "port_only_screens": [
+        "gameplay"
+      ],
+      "port_screens_union": [
+        "boot",
+        "gameplay",
+        "title"
+      ],
+      "port_screenshot_records": 0
+    },
+    "exact_failed": 6,
+    "exact_passed": 0,
+    "originals": [
+      {
+        "gate": false,
+        "id": "p02.full_flow",
+        "records": 178,
+        "screenshot_records": 32
+      },
+      {
+        "gate": false,
+        "id": "p49.boot_title",
+        "records": 32,
+        "screenshot_records": 13
+      },
+      {
+        "gate": false,
+        "id": "p49.late_flow",
+        "records": 106,
+        "screenshot_records": 21
+      }
+    ],
+    "port_replays": [
+      {
+        "id": "p89.port.p49_boot_title",
+        "records": 60,
+        "screenshot_records": 0,
+        "state_screens_observed": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "summary": {
+          "assets_status": "none",
+          "audio_missing_assets": 2,
+          "boot_title_reached": 1,
+          "boot_trace_entries": 28,
+          "entered_gameplay": 1,
+          "final_screen": "gameplay",
+          "render_backend": "null",
+          "result": "ok",
+          "tick": 102399
+        },
+        "ticks_requested": 102399
+      },
+      {
+        "id": "p89.port.p02_full_flow",
+        "records": 60,
+        "screenshot_records": 0,
+        "state_screens_observed": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "summary": {
+          "assets_status": "none",
+          "audio_missing_assets": 2,
+          "boot_title_reached": 1,
+          "boot_trace_entries": 28,
+          "entered_gameplay": 1,
+          "final_screen": "gameplay",
+          "render_backend": "null",
+          "result": "ok",
+          "tick": 300000
+        },
+        "ticks_requested": 300000
+      }
+    ],
+    "present": true,
+    "runtime_failed": 6,
+    "runtime_passed": 0,
+    "semantic_matches": 0,
+    "semantic_pairs": 6,
+    "sha256": "0cbb0cdf12518bde22791439728853e2bb62b3e38630b33edb8c57cbda659b22",
+    "summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings'].",
+    "verdict": "ORIGINAL_PARITY_GAP"
+  },
+  "p89_gate_report_committed": {
+    "bytes": 14155,
+    "entries_total": 9,
+    "gate_entries_failed": 0,
+    "gate_entries_passed": 6,
+    "host_smoke": {
+      "deterministic": true,
+      "error": null,
+      "final_screen": "gameplay",
+      "mismatches": 0,
+      "name": "host-smoke",
+      "pass": true,
+      "records": 41,
+      "screens": [
+        "boot",
+        "title",
+        "gameplay"
+      ],
+      "sha256": "dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d",
+      "summary_counters": {
+        "assets_status": "none",
+        "audio_bgm_started": 0,
+        "audio_blocks": 24,
+        "audio_bus_bgm": 1.0,
+        "audio_bus_master": 1.0,
+        "audio_bus_sfx": 1.0,
+        "audio_bus_ui": 1.0,
+        "audio_bus_voice": 1.0,
+        "audio_cue_requests": 3,
+        "audio_frames": 19200,
+        "audio_last_cue": "se/ClickButton",
+        "audio_last_status": "AssetUnavailable",
+        "audio_manifest": "loaded",
+        "audio_missing_assets": 3,
+        "audio_nonzero_blocks": 0,
+        "audio_one_shots": 0,
+        "audio_peak": 0.0,
+        "audio_voice_started": 0,
+        "audio_voices_finished": 0,
+        "audio_voices_started": 0,
+        "boot_active_language": "en",
+        "boot_error": "None",
+        "boot_error_detail": "-",
+        "boot_flow_persisted": 0,
+        "boot_phase": "Title",
+        "boot_save_writes": 0,
+        "boot_title_reached": 1,
+        "boot_trace_entries": 12,
+        "boot_trace_hash": "3cb53e914d94b2c1",
+        "cancels": 0,
+        "config_assets": "none",
+        "config_backend": "null",
+        "config_boot_flow": 1,
+        "config_data": "localization",
+        "config_dt": 0.016666667,
+        "config_framebuffer": "off",
+        "config_height": 90,
+        "config_save": "memory",
+        "config_script_frames": 16,
+        "config_skip_boot_flow": 1,
+        "config_strict_assets": 0,
+        "config_system_language": "-",
+        "config_ticks": 24,
+        "config_video_manifest": "none",
+        "config_width": 160,
+        "config_windowed": 0,
+        "confirms": 1,
+        "entered_gameplay": 1,
+        "final_stack": "gameplay",
+        "final_state": "gameplay",
+        "gameplay_ticks": 19,
+        "last_title_action": "NewGame",
+        "last_ui_event": "gameplay_confirm",
+        "opened_pause": 0,
+        "opened_settings": 0,
+        "pause_opens": 0,
+        "quit": 0,
+        "render_backend": "null",
+        "render_draw_calls": 1143,
+        "render_framebuffer_height": 0,
+        "render_framebuffer_sha256": "-",
+        "render_framebuffer_width": 0,
+        "render_frames": 24,
+        "render_height": 90,
+        "render_scene_frames": 24,
+        "render_triangles": 2286,
+        "render_width": 160,
+        "render_window_active": 0,
+        "render_window_events": 0,
+        "render_window_resizes": 0,
+        "render_windowed": 0,
+        "save_kind": "memory",
+        "save_last_detail": "-",
+        "save_loads": 1,
+        "save_refused_newer": 0,
+        "save_saves": 0,
+        "save_settings_found": 0,
+        "save_settings_parse_ok": 0,
+        "save_settings_recovered": 0,
+        "save_settings_unknown": 0,
+        "save_settings_written": 0,
+        "save_system_present": 0,
+        "save_system_version": 0,
+        "score": 10,
+        "settings_opens": 0,
+        "ticks_requested": 24,
+        "ticks_run": 24,
+        "title_actions": 1,
+        "video_checked": 0,
+        "video_ok": 0,
+        "video_sha256": "-",
+        "video_videos": 0
+      },
+      "ticks": 24
+    },
+    "host_smoke_ok": true,
+    "loaded_by_source": {
+      "original": 3,
+      "synthetic": 6
+    },
+    "loaded_only": 3,
+    "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "pass": true,
+    "present": true,
+    "sha256": "391d5b3f20b0bdcf8267c7f6656e9452e08625a6dd1f658a59b65d1cce94062e"
+  },
+  "p93_evidence_on_tip": {
+    "reports/evidence/p93/final_elf_build_info.json": {
+      "bytes": 3283,
+      "present": true,
+      "sha256": "18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f",
+      "tokens": {
+        "50899a05": 0,
+        "a1b86d9f": 0,
+        "be81fbd2": 1,
+        "c1d9a22a": 0,
+        "d6942f9a": 1
+      }
+    },
+    "reports/evidence/p93/release_metadata/SHA256SUMS.txt": {
+      "bytes": 800,
+      "present": true,
+      "sha256": "9b165837a715deb6ad5b834e53ced21ca2d8b543b81d958d71254e2c5baa207f",
+      "tokens": {
+        "50899a05": 1,
+        "a1b86d9f": 0,
+        "be81fbd2": 0,
+        "c1d9a22a": 0,
+        "d6942f9a": 0
+      }
+    },
+    "reports/evidence/p93/release_metadata/build-info.txt": {
+      "bytes": 2547,
+      "present": true,
+      "sha256": "41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3",
+      "tokens": {
+        "50899a05": 2,
+        "a1b86d9f": 0,
+        "be81fbd2": 1,
+        "c1d9a22a": 0,
+        "d6942f9a": 0
+      }
+    },
+    "reports/evidence/p93/release_metadata/release-manifest.json": {
+      "bytes": 1758,
+      "present": true,
+      "sha256": "38375f7563c86f2c5de0715c1067ed9fad58942e01831c0cce5f0a72bbf8a30d",
+      "tokens": {
+        "50899a05": 1,
+        "a1b86d9f": 0,
+        "be81fbd2": 0,
+        "c1d9a22a": 0,
+        "d6942f9a": 0
+      }
+    },
+    "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+      "bytes": 37734,
+      "present": true,
+      "sha256": "727998171806058635907e0085917931d0a7a7d551c8050ab786e44fa77b403b",
+      "tokens": {
+        "50899a05": 22,
+        "a1b86d9f": 0,
+        "be81fbd2": 5,
+        "c1d9a22a": 0,
+        "d6942f9a": 0
+      }
+    },
+    "reports/tasks/p93.md": {
+      "present": false
+    }
+  },
+  "p95_report": {
+    "bytes": 9759,
+    "claims_final_verdict_refreshed": false,
+    "has_gate_results_heading": false,
+    "headings": [
+      "# p95 \u2014 Final release-gate rerun & truthful signoff refresh",
+      "## Summary",
+      "## Findings",
+      "### Candidate integration and data/test refresh",
+      "### User crash root cause (interim TEST-ONLY package `6c411665...`)",
+      "### Open blockers / limits (truthful)",
+      "## Changes",
+      "## Verification",
+      "## Handoff / Next steps"
+    ],
+    "lines": 167,
+    "mentions_gate_results_section": true,
+    "present": true,
+    "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595"
+  },
+  "parity_gate_agent4": {
+    "bytes": 11096,
+    "entries_total": 9,
+    "gate_entries_failed": 0,
+    "gate_entries_passed": 6,
+    "host_smoke": {
+      "error": "dg_runtime did not write the requested trace file",
+      "name": "host-smoke",
+      "pass": false,
+      "ticks": 24
+    },
+    "host_smoke_ok": false,
+    "loaded_by_source": {
+      "original": 3,
+      "synthetic": 6
+    },
+    "loaded_only": 3,
+    "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "pass": false,
+    "present": true,
+    "sha256": "4df624e2fa46c2ae8feba14e6f9337810eef8cab6189a85206e598eee2c69f30"
+  },
+  "placeholder_scanner": {
+    "sha256": "910d193ea77498c2a10c1d87b32fdb544f3e083b6df2ea240d56787a6f376d8a",
+    "video_rule_mentions_decode_hook_factory": false,
+    "video_rule_mentions_openh264": false,
+    "video_rule_patterns": [
+      "BackendKind::Ps4Gcm",
+      "ps4-decode-hook-stub",
+      "\\bPs4DecodeHookStub\\b",
+      "ps4-decode-hook-unavailable",
+      "\\bGnmStubRenderer\\b",
+      "\\bVulkanStubRenderer\\b"
+    ]
+  },
+  "refresh_run": {
+    "bytes": 21836,
+    "host_build": {
+      "rc": 0,
+      "stdout_tail": "== configure ==\n-- The CXX compiler identification is GNU 14.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: C:/mingw64/bin/c++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- dg_video: FF..."
+    },
+    "parity_gate_step": {
+      "host_binary": "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_build_a2\\bin\\dg_runtime_app_tests.exe",
+      "host_binary_basename": "dg_runtime_app_tests.exe",
+      "rc": 1,
+      "stdout_tail": "PARITY GATE FAIL\n  manifest: tools/parity/goldens/manifest.json sha256=accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400\n  entries: total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}\n  coverage_ok=True coverage_gaps=[]\n  require_original=True ori..."
+    },
+    "present": true,
+    "sha256": "42ac4b9c6c9de5f76dda5b6e8ba1a7426c0590aba513a3d26251abaa2f6201b1",
+    "steps_count": 29,
+    "tree": {
+      "branch": "agent-2/p95",
+      "dirty_at_start": false,
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "tree_label": "p95-owner-4bf6eace"
+    }
+  },
+  "schema": "dgps4.par13.agent35.candidate-facts/1",
+  "session_wiring": {
+    "check_level_advance_calls": 0,
+    "ctx_game_level_index_writes": 0,
+    "ctx_price_scale_writes": 0,
+    "fam_session_spend_cost_calls": 3,
+    "game_level_index_field_writes": 3,
+    "game_level_index_occurrences": 7,
+    "pay_fam_rule_change_cost_calls": 0,
+    "pay_fam_rule_change_cost_text_mentions": 1,
+    "price_scale_occurrences": 2,
+    "sha256": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f"
+  },
+  "video_inventory": {
+    "bytes": 491557,
+    "present": true,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "schema": "dgps4.p93.agent17-original-compare/1",
+  "checks": [
+    {
+      "name": "original.count_85",
+      "ok": true,
+      "detail": 85
+    },
+    {
+      "name": "original.bytes_484012981",
+      "ok": true,
+      "detail": 484012981
+    },
+    {
+      "name": "pin.blueprint_probe.json.sha256",
+      "ok": true,
+      "detail": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "expected": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      }
+    },
+    {
+      "name": "pin.title.json.sha256",
+      "ok": true,
+      "detail": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "expected": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      }
+    },
+    {
+      "name": "pin.video_inventory.json.sha256",
+      "ok": true,
+      "detail": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "expected": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    },
+    {
+      "name": "blueprint.Boot.umap",
+      "ok": true,
+      "detail": {
+        "asset": "Bacchus/Maps/Boot.umap",
+        "package": "/Game/Bacchus/Maps/Boot",
+        "generated_class": "Boot_C",
+        "parent": "LevelScriptActor",
+        "export_count": 23,
+        "function_count": 11,
+        "script_expressions": 163
+      }
+    },
+    {
+      "name": "blueprint.BP_GameMode_Boot",
+      "ok": true,
+      "detail": {
+        "asset": "Bacchus/Gameplay/System/BP_GameMode_Boot.uasset",
+        "package": "/Game/Bacchus/Gameplay/System/BP_GameMode_Boot",
+        "generated_class": "BP_GameMode_Boot_C",
+        "parent": "BCS_GameModeBase",
+        "export_count": 5,
+        "function_count": 0,
+        "script_expressions": 0
+      }
+    },
+    {
+      "name": "blueprint.BP_PlayerController_Boot",
+      "ok": true,
+      "detail": {
+        "asset": "Bacchus/Gameplay/System/BP_PlayerController_Boot.uasset",
+        "package": "/Game/Bacchus/Gameplay/System/BP_PlayerController_Boot",
+        "generated_class": "BP_PlayerController_Boot_C",
+        "parent": "BCS_PlayerController",
+        "export_count": 23,
+        "function_count": 14,
+        "script_expressions": 84
+      }
+    },
+    {
+      "name": "title.assets_4",
+      "ok": true,
+      "detail": [
+        "CS_Title_Continue",
+        "CS_Title_Exit",
+        "CS_Title_NewGame",
+        "CS_Title_Settings"
+      ]
+    },
+    {
+      "name": "title.class_CBS_ScriptAsset",
+      "ok": true,
+      "detail": [
+        "CBS_ScriptAsset",
+        "CBS_ScriptAsset",
+        "CBS_ScriptAsset",
+        "CBS_ScriptAsset"
+      ]
+    },
+    {
+      "name": "title.NewGame.objects_2",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "inventory.records_vs_originals_85",
+      "ok": true,
+      "detail": {
+        "matched": 85,
+        "bad": []
+      }
+    },
+    {
+      "name": "inventory.summary_total_bytes",
+      "ok": true,
+      "detail": 484012981
+    },
+    {
+      "name": "inventory.movie_count",
+      "ok": true,
+      "detail": 85
+    },
+    {
+      "name": "uniform720.file_sha_370f53cf",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      }
+    },
+    {
+      "name": "uniform720.policy",
+      "ok": true,
+      "detail": "uniform720"
+    },
+    {
+      "name": "uniform720.inputs_vs_originals_85",
+      "ok": true,
+      "detail": {
+        "matched": 85,
+        "videos": 85,
+        "bad": []
+      }
+    },
+    {
+      "name": "uniform720.outputs_transcode_invariants_85",
+      "ok": true,
+      "detail": {
+        "matched": 85,
+        "bad": []
+      }
+    },
+    {
+      "name": "uniform720.summary",
+      "ok": true,
+      "detail": {
+        "inputs": 85,
+        "outputs": 85,
+        "passed": 85,
+        "failed": 0,
+        "output_bytes": 118386369,
+        "output_resolutions": {
+          "1280x720": 85
+        },
+        "output_video_profiles": {
+          "High@L4.0": 85
+        }
+      }
+    },
+    {
+      "name": "uniform720.pack_digest",
+      "ok": true,
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "name": "boot_config.logo_movies_mapped",
+      "ok": true,
+      "detail": {
+        "EN": {
+          "boot_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "filename": "T_PRERENDER_OP_EN.mp4",
+          "boot_config_media": {
+            "bytes": 83715183,
+            "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+          },
+          "manifest_index": 68,
+          "output_bytes": 20567661,
+          "output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+          "original_bytes": 83715183,
+          "original_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+          "boot_media_matches_original": true,
+          "manifest_input_matches_original": true,
+          "output_relpath": "movies/movie_68.mp4"
+        },
+        "JP": {
+          "boot_uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+          "filename": "T_PRERENDER_OP_JP.mp4",
+          "boot_config_media": {
+            "bytes": 83685215,
+            "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"
+          },
+          "manifest_index": 69,
+          "output_bytes": 20693764,
+          "output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+          "original_bytes": 83685215,
+          "original_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+          "boot_media_matches_original": true,
+          "manifest_input_matches_original": true,
+          "output_relpath": "movies/movie_69.mp4"
+        },
+        "SC": {
+          "boot_uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+          "filename": "T_PRERENDER_OP_SC.mp4",
+          "boot_config_media": {
+            "bytes": 53918832,
+            "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"
+          },
+          "manifest_index": 70,
+          "output_bytes": 20171956,
+          "output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+          "original_bytes": 53918832,
+          "original_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+          "boot_media_matches_original": true,
+          "manifest_input_matches_original": true,
+          "output_relpath": "movies/movie_70.mp4"
+        }
+      }
+    }
+  ],
+  "bad": [],
+  "original_movies": {
+    "files": 85,
+    "bytes": 484012981
+  },
+  "blueprint_probe": {
+    "packages_scanned": 4201,
+    "packages_ok": 4201,
+    "entries": 275
+  },
+  "title": {
+    "CS_Title_Continue": {
+      "asset": "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+      "className": "CBS_ScriptAsset",
+      "exportIndex": 11,
+      "objects": 11
+    },
+    "CS_Title_Exit": {
+      "asset": "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+      "className": "CBS_ScriptAsset",
+      "exportIndex": 13,
+      "objects": 13
+    },
+    "CS_Title_NewGame": {
+      "asset": "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+      "className": "CBS_ScriptAsset",
+      "exportIndex": 2,
+      "objects": 2
+    },
+    "CS_Title_Settings": {
+      "asset": "/Game/Bacchus/EventScript/Title/CS_Title_Settings",
+      "className": "CBS_ScriptAsset",
+      "exportIndex": 12,
+      "objects": 12
+    }
+  },
+  "video_inventory": {
+    "summary": {
+      "movie_count": 85,
+      "total_bytes": 484012981,
+      "total_duration_seconds": 354.18329,
+      "total_video_frames": 8811
+    },
+    "matched_originals": 85
+  },
+  "uniform720": {
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017,
+    "input_resolutions": {
+      "1320x600": 1,
+      "1920x1080": 18,
+      "2560x1440": 66
+    },
+    "output_resolutions": {
+      "1280x720": 85
+    },
+    "output_bytes": 118386369,
+    "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "inputs_matched_originals": 85,
+    "outputs_ok": 85
+  },
+  "boot_config_logos": {
+    "EN": {
+      "boot_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "filename": "T_PRERENDER_OP_EN.mp4",
+      "boot_config_media": {
+        "bytes": 83715183,
+        "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+      },
+      "manifest_index": 68,
+      "output_bytes": 20567661,
+      "output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+      "original_bytes": 83715183,
+      "original_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "boot_media_matches_original": true,
+      "manifest_input_matches_original": true,
+      "output_relpath": "movies/movie_68.mp4"
+    },
+    "JP": {
+      "boot_uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+      "filename": "T_PRERENDER_OP_JP.mp4",
+      "boot_config_media": {
+        "bytes": 83685215,
+        "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"
+      },
+      "manifest_index": 69,
+      "output_bytes": 20693764,
+      "output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+      "original_bytes": 83685215,
+      "original_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "boot_media_matches_original": true,
+      "manifest_input_matches_original": true,
+      "output_relpath": "movies/movie_69.mp4"
+    },
+    "SC": {
+      "boot_uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+      "filename": "T_PRERENDER_OP_SC.mp4",
+      "boot_config_media": {
+        "bytes": 53918832,
+        "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"
+      },
+      "manifest_index": 70,
+      "output_bytes": 20171956,
+      "output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+      "original_bytes": 53918832,
+      "original_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "boot_media_matches_original": true,
+      "manifest_input_matches_original": true,
+      "output_relpath": "movies/movie_70.mp4"
+    }
+  },
+  "passed": 21,
+  "total": 21,
+  "verdict": "PASS"
+}
