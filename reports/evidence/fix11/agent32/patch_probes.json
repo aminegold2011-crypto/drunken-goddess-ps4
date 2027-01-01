@@ -1,0 +1,44 @@
+{
+  "probes": {
+    "plan_extra_file_with_lock": {
+      "extra_file": {
+        "error": "--packaging-lock is fail-closed and rejects additive inputs: --extra-file",
+        "rejected": true
+      },
+      "extra_file_list": {
+        "error": "--packaging-lock is fail-closed and rejects additive inputs: --extra-file-list",
+        "rejected": true
+      },
+      "lock_exists": true,
+      "shader_dir": {
+        "error": "--packaging-lock is fail-closed and rejects additive inputs: --shader-dir",
+        "rejected": true
+      }
+    },
+    "wrapper_prepared_manifest_with_lock": {
+      "cmd": [
+        "C:\\Program Files\\Git\\bin\\bash.exe",
+        "-c",
+        "cd 'D:/fix11/fix11_patch_wt' && PS4_PACKAGE_MODE=full PS4_PACKAGE_DRY_RUN=1 PS4_BUNDLE_DIR='D:/fix11/bundle_v2' PS4_PREPARED_MOVIES_MANIFEST='analysis/video/prepared_movies_manifest.json' bash scripts/ps4/ci/build-ps4-full-package.sh"
+      ],
+      "rc": 1,
+      "stderr": "[ps4-full-package] ERROR: declared-lock mode rejects additive inputs (PS4_PREPARED_MOVIES_MANIFEST); the committed packaging lock defines every staged file\n",
+      "stdout": ""
+    },
+    "wrapper_shader_dir_with_lock": {
+      "cmd": [
+        "C:\\Program Files\\Git\\bin\\bash.exe",
+        "-c",
+        "cd 'D:/fix11/fix11_patch_wt' && PS4_PACKAGE_MODE=full PS4_PACKAGE_DRY_RUN=1 PS4_BUNDLE_DIR='D:/fix11/bundle_v2' PS4_SHADER_DIR='analysis/packaging/shaders/gnm' bash scripts/ps4/ci/build-ps4-full-package.sh"
+      ],
+      "rc": 1,
+      "stderr": "[ps4-full-package] ERROR: declared-lock mode rejects additive inputs (PS4_SHADER_DIR); the committed packaging lock defines every staged file\n",
+      "stdout": ""
+    },
+    "write_reproduce_lock_additive": {
+      "error": "write_reproduce.py: declared packaging lock is fail-closed and cannot be combined with additive --shader-dir/--prepared-movies-manifest/--extra-file inputs",
+      "rejected": true
+    }
+  },
+  "repo": "D:\\fix11\\fix11_patch_wt"
+}

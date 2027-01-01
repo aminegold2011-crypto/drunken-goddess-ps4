@@ -1,0 +1,447 @@
+diff --git a/scripts/ps4/ci/build-ps4-full-package.sh b/scripts/ps4/ci/build-ps4-full-package.sh
+index d35a3182..5eb65913 100644
+--- a/scripts/ps4/ci/build-ps4-full-package.sh
++++ b/scripts/ps4/ci/build-ps4-full-package.sh
+@@ -187,6 +187,16 @@ fi
+ if [[ -n "$EXTRA_FILE_LIST" && ! -f "$EXTRA_FILE_LIST" ]]; then
+     die "PS4_EXTRA_FILE_LIST='$EXTRA_FILE_LIST' not found"
+ fi
++if [[ "$MODE" == full && -f "$PACKAGING_LOCK" ]]; then
++    additive_envs=()
++    [[ -n "$SHADER_DIR" ]] && additive_envs+=("PS4_SHADER_DIR")
++    [[ -n "$PREPARED_MANIFEST" ]] && additive_envs+=("PS4_PREPARED_MOVIES_MANIFEST")
++    [[ -n "$EXTRA_FILE_LIST" ]] && additive_envs+=("PS4_EXTRA_FILE_LIST")
++    [[ ${#EXTRA_HOSTS[@]} -gt 0 ]] && additive_envs+=("PS4_EXTRA_FILES")
++    if [[ ${#additive_envs[@]} -gt 0 ]]; then
++        die "declared-lock mode rejects additive inputs (${additive_envs[*]}); the committed packaging lock defines every staged file"
++    fi
++fi
+ if [[ "$MODE" == full ]]; then
+     [[ -n "$BUNDLE_DIR" ]] || die "PS4_PACKAGE_MODE=full requires PS4_BUNDLE_DIR=<x12 bundle dir>"
+     [[ -d "$BUNDLE_DIR" ]] || die "PS4_BUNDLE_DIR='$BUNDLE_DIR' is not a directory"
+diff --git a/scripts/ps4/ci/write_reproduce.py b/scripts/ps4/ci/write_reproduce.py
+index 1134f7f0..42382ad6 100644
+--- a/scripts/ps4/ci/write_reproduce.py
++++ b/scripts/ps4/ci/write_reproduce.py
+@@ -155,6 +155,15 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str)
+             if len(parts) != 2 or not parts[0] or not parts[1]:
+                 raise SystemExit(f"--extra-file-list bad line: {raw!r}")
+             extra_files.append((parts[0], parts[1]))
++    if lock_path and (
++        getattr(args, "shader_dir", None)
++        or getattr(args, "prepared_movies_manifest", None)
++        or extra_files
++    ):
++        raise SystemExit(
++            "write_reproduce.py: declared packaging lock is fail-closed and cannot be "
++            "combined with additive --shader-dir/--prepared-movies-manifest/--extra-file inputs"
++        )
+     lines: list[str] = []
+     add = lines.append
+ 
+diff --git a/scripts/ps4/package_full.py b/scripts/ps4/package_full.py
+index 2ae0781d..fe7e6e56 100644
+--- a/scripts/ps4/package_full.py
++++ b/scripts/ps4/package_full.py
+@@ -977,6 +977,22 @@ def plan_extra_files(args: argparse.Namespace) -> list[dict]:
+     if lock_raw:
+         if getattr(args, "mode", None) == "fixture":
+             raise PackageError("--packaging-lock is only valid in full mode")
++        # Declared-lock mode is fail-closed: the committed lock is the complete
++        # list of staged inputs.  Mixing ambient additive inputs (shader dir or
++        # extra files) with the lock would stage bytes outside the lock while
++        # leaving the lock summary/verified flag unchanged.
++        additive: list[str] = []
++        if getattr(args, "shader_dir", None):
++            additive.append("--shader-dir")
++        if getattr(args, "extra_file", None):
++            additive.append("--extra-file")
++        if getattr(args, "extra_file_list", None):
++            additive.append("--extra-file-list")
++        if additive:
++            raise PackageError(
++                "--packaging-lock is fail-closed and rejects additive inputs: "
++                + ", ".join(additive)
++            )
+         lock_path = Path(lock_raw).expanduser().resolve()
+         lock_repo_root = (
+             Path(args.lock_repo_root).expanduser().resolve()
+diff --git a/tests/ps4/test_bundle_reference.py b/tests/ps4/test_bundle_reference.py
+index 5eb275de..50866bc4 100644
+--- a/tests/ps4/test_bundle_reference.py
++++ b/tests/ps4/test_bundle_reference.py
+@@ -934,11 +934,24 @@ class PackagingLockTests(unittest.TestCase):
+         self.assertTrue(all("origin" in r for r in records))
+         summary = getattr(args, "_packaging_lock_summary")
+         self.assertEqual(summary["lock_sha256"], hashlib.sha256(self.lock_path.read_bytes()).hexdigest())
+-        # additive extra colliding with a locked path is rejected
++        # declared-lock mode is fail-closed: additive extras are rejected whether
++        # they collide with a locked path or introduce undeclared bytes.
+         args.extra_file = [[str(self.repo / "data" / "table.bin"), "data/table.bin"]]
+         with self.assertRaises(pf.PackageError) as ctx:
+             pf.plan_extra_files(args)
+-        self.assertIn("duplicate staged path", str(ctx.exception))
++        self.assertIn("rejects additive inputs", str(ctx.exception))
++        extra_host = self.tmp / "undeclared.bin"
++        extra_host.write_bytes(b"undeclared")
++        args.extra_file = [[str(extra_host), "assets/undeclared.bin"]]
++        with self.assertRaises(pf.PackageError) as ctx:
++            pf.plan_extra_files(args)
++        self.assertIn("rejects additive inputs", str(ctx.exception))
++        args.extra_file = None
++        args.shader_dir = str(self.repo / "analysis" / "packaging" / "shaders" / "gnm")
++        with self.assertRaises(pf.PackageError) as ctx:
++            pf.plan_extra_files(args)
++        self.assertIn("--shader-dir", str(ctx.exception))
++        args.shader_dir = None
+         # fixture mode never accepts a lock
+         fixture_args = argparse.Namespace(
+             mode="fixture", bundle_dir=None, packaging_lock=str(self.lock_path),
+diff --git a/tests/ps4/test_p30_release_verifier.py b/tests/ps4/test_p30_release_verifier.py
+index d75a3d49..63fc8e81 100644
+--- a/tests/ps4/test_p30_release_verifier.py
++++ b/tests/ps4/test_p30_release_verifier.py
+@@ -358,6 +358,77 @@ class P30Fixture:
+                    f"sha256={self.pkg_sha}")
+         write_sums(self.release_dir / "SHA256SUMS.txt", entries, full_comment=comment)
+ 
++
++    def enable_declared_lock(self) -> dict:
++        """Add a consistent declared packaging-lock summary to report + build-info."""
++        report = self.load_report()
++        extras = report["staging"]["extras"]
++        for rec in extras:
++            rec.setdefault("kind", "extra")
++            rec.setdefault("origin", "inputs")
++        prep = report["staging"]["files"][0]
++        lock = {
++            "schema": "dg.ps4-packaging-lock/1",
++            "label": "dg-release-inputs-v2",
++            "lock_path": "analysis/packaging/release_inputs.lock.json",
++            "lock_bytes": 1234,
++            "lock_sha256": "d" * 64,
++            "verified": True,
++            "counts": {
++                "extras": len(extras),
++                "shaders": 0,
++                "origin_repo": sum(1 for r in extras if r.get("origin") == "repo"),
++                "origin_bundle": sum(1 for r in extras if r.get("origin") == "bundle"),
++                "origin_inputs": sum(1 for r in extras if r.get("origin") == "inputs"),
++                "total_staged": len(extras),
++            },
++            "totals": {
++                "extras_bytes": sum(r["bytes"] for r in extras),
++                "shaders_bytes": 0,
++                "total_bytes": sum(r["bytes"] for r in extras),
++            },
++            "prepared_movies_manifest": {
++                "repo_path": prep["path"],
++                "bytes": prep["bytes"],
++                "sha256": prep["sha256"],
++                "stage_paths": [prep["path"]],
++            },
++            "shader_manifest": {
++                "repo_path": "shaders/gnm/shader-manifest.json",
++                "bytes": 10,
++                "sha256": "c" * 64,
++            },
++        }
++        report["staging"]["packaging_lock"] = lock
++        self.report = report
++        write_json(self.release_dir / "package-report.json", report)
++        new_report_sha = sha((self.release_dir / "package-report.json").read_bytes())
++        bi = self.release_dir / "build-info.txt"
++        lines = []
++        for line in bi.read_text(encoding="utf-8").splitlines():
++            if line.startswith("pkg_report_sha256="):
++                line = f"pkg_report_sha256={new_report_sha}"
++            lines.append(line)
++        lines += [
++            "packaging_lock=analysis/packaging/release_inputs.lock.json",
++            f"packaging_lock_sha256={'d' * 64}",
++            "packaging_lock_bytes=1234",
++            "packaging_inputs_verified=true",
++            f"packaging_inputs_total_staged={len(extras)}",
++            f"packaging_input_origin_repo={lock['counts']['origin_repo']}",
++            f"packaging_input_origin_bundle={lock['counts']['origin_bundle']}",
++            f"packaging_input_origin_inputs={lock['counts']['origin_inputs']}",
++            f"packaging_inputs_total_bytes={sum(r['bytes'] for r in extras)}",
++            f"prepared_movies_manifest_sha256={lock['prepared_movies_manifest']['sha256']}",
++            f"shader_manifest_sha256={lock['shader_manifest']['sha256']}",
++            f"extra_file_count={len(extras)}",
++            "render_ps4_gnm=ON",
++            "video_enable_openh264=ON",
++        ]
++        bi.write_text("\n".join(lines) + "\n", encoding="utf-8")
++        self.resign_release()
++        return lock
++
+     def load_report(self) -> dict:
+         return json.loads((self.release_dir / "package-report.json").read_text(encoding="utf-8"))
+ 
+@@ -909,17 +980,7 @@ class P30VerifierTests(unittest.TestCase):
+         self.assertFail(self.fx.verify(), "build_info.repo_commit_at_build")
+ 
+     def test_provenance_declared_lock_missing_in_reproduce_fails(self) -> None:
+-        path = self.fx.release_dir / "build-info.txt"
+-        text = path.read_text(encoding="utf-8") + (
+-            "packaging_lock=analysis/packaging/release_inputs.lock.json\n"
+-            f"packaging_lock_sha256={'a' * 64}\n"
+-            "packaging_inputs_verified=true\n"
+-            "packaging_input_origin_inputs=47\n"
+-            "render_ps4_gnm=ON\n"
+-            "video_enable_openh264=ON\n"
+-        )
+-        path.write_text(text, encoding="utf-8")
+-        self.fx.resign_release()
++        self.fx.enable_declared_lock()
+         result = self.fx.verify()
+         self.assertFail(result, "provenance.reproduce_packaging_lock")
+         self.assertFail(result, "provenance.reproduce_inputs_root")
+@@ -927,17 +988,7 @@ class P30VerifierTests(unittest.TestCase):
+         self.assertFail(result, "provenance.reproduce_openh264")
+ 
+     def test_provenance_declared_lock_exports_pass(self) -> None:
+-        bi = self.fx.release_dir / "build-info.txt"
+-        bi.write_text(
+-            bi.read_text(encoding="utf-8")
+-            + "packaging_lock=analysis/packaging/release_inputs.lock.json\n"
+-            + f"packaging_lock_sha256={'b' * 64}\n"
+-            + "packaging_inputs_verified=true\n"
+-            + "packaging_input_origin_inputs=47\n"
+-            + "render_ps4_gnm=ON\n"
+-            + "video_enable_openh264=ON\n",
+-            encoding="utf-8",
+-        )
++        self.fx.enable_declared_lock()
+         rep = self.fx.release_dir / "reproduce.sh"
+         rep.write_text(
+             rep.read_text(encoding="utf-8")
+@@ -969,5 +1020,66 @@ class P30VerifierTests(unittest.TestCase):
+         self.assertFail(self.fx.verify_single(single), "provenance.repo_commit_match")
+ 
+ 
++    def test_packaging_lock_report_counts_mismatch_fails(self) -> None:
++        self.fx.enable_declared_lock()
++        report = self.fx.load_report()
++        report["staging"]["packaging_lock"]["counts"]["total_staged"] = 999
++        self.fx.report = report
++        write_json(self.fx.release_dir / "package-report.json", report)
++        new_sha = sha((self.fx.release_dir / "package-report.json").read_bytes())
++        bi = self.fx.release_dir / "build-info.txt"
++        lines = [f"pkg_report_sha256={new_sha}" if l.startswith("pkg_report_sha256=") else l
++                 for l in bi.read_text(encoding="utf-8").splitlines()]
++        bi.write_text("\n".join(lines) + "\n", encoding="utf-8")
++        self.fx.resign_release()
++        self.assertFail(self.fx.verify(), "report.staging.packaging_lock.counts")
++
++    def test_packaging_lock_build_info_sha_mismatch_fails(self) -> None:
++        self.fx.enable_declared_lock()
++        bi = self.fx.release_dir / "build-info.txt"
++        bi.write_text(bi.read_text(encoding="utf-8").replace(
++            "packaging_lock_sha256=" + "d" * 64, "packaging_lock_sha256=" + "e" * 64),
++            encoding="utf-8")
++        self.fx.resign_release()
++        self.assertFail(self.fx.verify(), "build_info.packaging_lock.match")
++
++    def test_packaging_lock_build_info_without_report_lock_fails(self) -> None:
++        bi = self.fx.release_dir / "build-info.txt"
++        bi.write_text(bi.read_text(encoding="utf-8")
++            + "packaging_lock=analysis/packaging/release_inputs.lock.json\n"
++            + "packaging_lock_sha256=" + "b" * 64 + "\n"
++            + "packaging_inputs_verified=true\n", encoding="utf-8")
++        self.fx.resign_release()
++        self.assertFail(self.fx.verify(), "build_info.packaging_lock.report")
++
++    def test_packaging_lock_additive_extra_fails_report_crosscheck(self) -> None:
++        self.fx.enable_declared_lock()
++        report = self.fx.load_report()
++        rec = {"path": "assets/undeclared.bin", "bytes": 1, "sha256": sha(b"x")}
++        report["staging"]["extras"].append(dict(rec, kind="extra", origin="inputs"))
++        report["staging"]["files"].append(dict(rec, kind="extra"))
++        report["staging"]["extra_asset_file_count"] = len(report["staging"]["extras"])
++        report["staging"]["extra_asset_total_bytes"] += 1
++        report["staging"]["file_count"] += 1
++        report["staging"]["total_bytes"] += 1
++        report["extra_asset_file_count"] = len(report["staging"]["extras"])
++        report["extra_asset_total_bytes"] += 1
++        self.fx.report = report
++        write_json(self.fx.release_dir / "package-report.json", report)
++        new_sha = sha((self.fx.release_dir / "package-report.json").read_bytes())
++        bi = self.fx.release_dir / "build-info.txt"
++        lines = [f"pkg_report_sha256={new_sha}" if l.startswith("pkg_report_sha256=") else l
++                 for l in bi.read_text(encoding="utf-8").splitlines()]
++        lines = [l for l in lines if not l.startswith("extra_file_count=")]
++        lines.append(f"extra_file_count={len(report['staging']['extras'])}")
++        lines.append(f"extra_asset_file_count={len(report['staging']['extras'])}")
++        lines.append(f"extra_asset_total_bytes={report['staging']['extra_asset_total_bytes']}")
++        bi.write_text("\n".join(lines) + "\n", encoding="utf-8")
++        self.fx.resign_release()
++        result = self.fx.verify()
++        self.assertFail(result, "report.staging.packaging_lock.counts")
++        self.assertFail(result, "build_info.extra_file_count.match_lock")
++
++
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)
+diff --git a/tools/ps4/release_gate/verify_p30_release.py b/tools/ps4/release_gate/verify_p30_release.py
+index 42a2af60..b275bcca 100644
+--- a/tools/ps4/release_gate/verify_p30_release.py
++++ b/tools/ps4/release_gate/verify_p30_release.py
+@@ -46,6 +46,7 @@ REPORT_SCHEMA = "dg.ps4-package-report/1"
+ REFERENCE_SCHEMA = "dg.ps4-bundle-reference/1"
+ MANIFEST_SCHEMA = "dg.asset-manifest/1"
+ LOCK_SCHEMA = "dg.game-bundle-lock/1"
++PACKAGING_LOCK_SCHEMA = "dg.ps4-packaging-lock/1"
+ RESULT_SCHEMA = "dg.ps4-p30-verification-result/1"
+ 
+ PKG_MAGIC_HEX = "7f434e54"
+@@ -488,6 +489,88 @@ def _validate_package_report(
+             and report.get("extra_asset_total_bytes") == extra_sum,
+             f"extras={len(extras)} count={staging.get('extra_asset_file_count')!r} sum={extra_sum} total={staging.get('extra_asset_total_bytes')!r}")
+ 
++    # Declared packaging-input lock (fix11): validate the report's lock summary
++    # and cross-check it against the staged extras; build-info is cross-checked
++    # later in _validate_build_info.  A report with no lock summary is allowed
++    # only for non-lock fixtures/builds; build-info lock claims without a report
++    # lock summary are rejected in _validate_build_info.
++    out["packaging_lock"] = None
++    raw_lock = staging.get("packaging_lock")
++    if raw_lock is not None:
++        lock = raw_lock if isinstance(raw_lock, dict) else {}
++        lock_counts = lock.get("counts") if isinstance(lock.get("counts"), dict) else {}
++        lock_totals = lock.get("totals") if isinstance(lock.get("totals"), dict) else {}
++        prep = lock.get("prepared_movies_manifest") if isinstance(lock.get("prepared_movies_manifest"), dict) else {}
++        shm = lock.get("shader_manifest") if isinstance(lock.get("shader_manifest"), dict) else {}
++        count_keys = ("extras", "shaders", "origin_repo", "origin_bundle", "origin_inputs", "total_staged")
++        total_keys = ("extras_bytes", "shaders_bytes", "total_bytes")
++        shader_extras = [rec for rec in extras if isinstance(rec, dict) and rec.get("kind") == "shader"]
++        non_shader_extras = [rec for rec in extras if isinstance(rec, dict) and rec.get("kind") != "shader"]
++        origin_counts = {
++            "origin_repo": sum(1 for rec in non_shader_extras if rec.get("origin") == "repo"),
++            "origin_bundle": sum(1 for rec in non_shader_extras if rec.get("origin") == "bundle"),
++            "origin_inputs": sum(1 for rec in non_shader_extras if rec.get("origin") == "inputs"),
++        }
++        shader_bytes = sum(rec.get("bytes", 0) for rec in shader_extras if _is_int(rec.get("bytes")))
++        non_shader_bytes = sum(rec.get("bytes", 0) for rec in non_shader_extras if _is_int(rec.get("bytes")))
++        v.check("report.staging.packaging_lock.fields",
++                lock.get("schema") == PACKAGING_LOCK_SCHEMA
++                and isinstance(lock.get("label"), str) and bool(lock.get("label"))
++                and _is_safe_rel_path(lock.get("lock_path"))
++                and _is_int(lock.get("lock_bytes")) and lock.get("lock_bytes", 0) > 0
++                and _is_hash(lock.get("lock_sha256"))
++                and lock.get("verified") is True,
++                f"lock={ {k: lock.get(k) for k in ('schema', 'label', 'lock_path', 'lock_bytes', 'lock_sha256', 'verified')} }")
++        v.check("report.staging.packaging_lock.counts",
++                all(_is_int(lock_counts.get(k)) for k in count_keys)
++                and lock_counts["total_staged"] == lock_counts["extras"] + lock_counts["shaders"]
++                and lock_counts["extras"] == lock_counts["origin_repo"] + lock_counts["origin_bundle"] + lock_counts["origin_inputs"]
++                and lock_counts["total_staged"] == len(extras)
++                and lock_counts["shaders"] == len(shader_extras)
++                and lock_counts["extras"] == len(non_shader_extras)
++                and all(lock_counts[k] == origin_counts[k] for k in origin_counts),
++                f"counts={lock_counts!r} extras={len(extras)} shaders={len(shader_extras)} origins={origin_counts!r}")
++        v.check("report.staging.packaging_lock.totals",
++                all(_is_int(lock_totals.get(k)) for k in total_keys)
++                and lock_totals["extras_bytes"] + lock_totals["shaders_bytes"] == lock_totals["total_bytes"]
++                and lock_totals["total_bytes"] == extra_sum
++                and lock_totals["extras_bytes"] == non_shader_bytes
++                and lock_totals["shaders_bytes"] == shader_bytes,
++                f"totals={lock_totals!r} extra_sum={extra_sum} extras_bytes={non_shader_bytes} shader_bytes={shader_bytes}")
++        staged_by_path = {
++            rec.get("path"): rec for rec in staged_files if isinstance(rec, dict)
++        }
++        lock_manifest_ok = (
++            isinstance(prep.get("repo_path"), str) and _is_safe_rel_path(prep.get("repo_path"))
++            and _is_int(prep.get("bytes")) and prep.get("bytes", 0) > 0
++            and _is_hash(prep.get("sha256"))
++            and isinstance(prep.get("stage_paths"), list) and bool(prep.get("stage_paths"))
++            and all(isinstance(p, str) and _is_safe_rel_path(p) for p in prep.get("stage_paths"))
++            and prep.get("repo_path") in prep.get("stage_paths")
++            and all(
++                staged_by_path.get(p, {}).get("sha256") == prep.get("sha256")
++                and staged_by_path.get(p, {}).get("bytes") == prep.get("bytes")
++                for p in prep.get("stage_paths")
++            )
++        )
++        v.check("report.staging.packaging_lock.prepared_movies_manifest",
++                lock_manifest_ok, f"prepared_movies_manifest={prep!r}")
++        v.check("report.staging.packaging_lock.shader_manifest",
++                isinstance(shm.get("repo_path"), str) and _is_safe_rel_path(shm.get("repo_path"))
++                and _is_int(shm.get("bytes")) and shm.get("bytes", 0) > 0
++                and _is_hash(shm.get("sha256")),
++                f"shader_manifest={shm!r}")
++        out["packaging_lock"] = {
++            "lock_path": lock.get("lock_path"),
++            "lock_sha256": lock.get("lock_sha256"),
++            "lock_bytes": lock.get("lock_bytes"),
++            "verified": lock.get("verified"),
++            "counts": {k: lock_counts.get(k) for k in count_keys},
++            "totals": {k: lock_totals.get(k) for k in total_keys},
++            "prepared_movies_manifest_sha256": prep.get("sha256"),
++            "shader_manifest_sha256": shm.get("sha256"),
++        }
++
+     # Package section and validation counters.
+     report_pkg = report.get("package") if isinstance(report.get("package"), dict) else {}
+     v.check("report.package.identity",
+@@ -665,15 +748,54 @@ def _validate_build_info(
+         v.check("build_info.repo_tree_dirty",
+                 values.get("repo_tree_dirty") in ("0", "false", "False"),
+                 f"got {values.get('repo_tree_dirty')!r}, expected 0/false")
+-    if "packaging_lock_sha256" in values:
++    lock_summary = report_summary.get("packaging_lock") if isinstance(report_summary.get("packaging_lock"), dict) else None
++    if "packaging_lock_sha256" in values or lock_summary is not None:
+         lock_sha = values.get("packaging_lock_sha256") or ""
+         v.check("build_info.packaging_lock_sha256",
+                 bool(re.match(r"^[0-9a-f]{64}$", lock_sha)),
+                 f"got {lock_sha!r}, expected 64-hex lock digest")
+-        if "packaging_inputs_verified" in values:
+-            v.check("build_info.packaging_inputs_verified",
+-                    values.get("packaging_inputs_verified") == "true",
+-                    f"got {values.get('packaging_inputs_verified')!r}, expected 'true'")
++        v.check("build_info.packaging_inputs_verified",
++                values.get("packaging_inputs_verified") == "true",
++                f"got {values.get('packaging_inputs_verified')!r}, expected 'true'")
++        if lock_summary is None:
++            v.check("build_info.packaging_lock.report", False,
++                    "build-info declares packaging lock fields but package-report.json has no staging.packaging_lock")
++        else:
++            required = (
++                "packaging_lock", "packaging_lock_sha256", "packaging_lock_bytes",
++                "packaging_inputs_verified", "packaging_inputs_total_staged",
++                "packaging_input_origin_repo", "packaging_input_origin_bundle",
++                "packaging_input_origin_inputs", "packaging_inputs_total_bytes",
++            )
++            missing = [key for key in required if key not in values]
++            v.check("build_info.packaging_lock.present", not missing, f"missing {missing}")
++            v.check("build_info.packaging_lock.match",
++                    values.get("packaging_lock") == lock_summary.get("lock_path")
++                    and values.get("packaging_lock_sha256") == lock_summary.get("lock_sha256")
++                    and values.get("packaging_lock_bytes") == str(lock_summary.get("lock_bytes")),
++                    f"build-info lock={values.get('packaging_lock')!r}/{values.get('packaging_lock_sha256')!r}/{values.get('packaging_lock_bytes')!r}, "
++                    f"report lock={lock_summary.get('lock_path')!r}/{lock_summary.get('lock_sha256')!r}/{lock_summary.get('lock_bytes')!r}")
++            lc = lock_summary.get("counts", {})
++            lt = lock_summary.get("totals", {})
++            v.check("build_info.packaging_inputs.counts",
++                    values.get("packaging_inputs_total_staged") == str(lc.get("total_staged"))
++                    and values.get("packaging_input_origin_repo") == str(lc.get("origin_repo"))
++                    and values.get("packaging_input_origin_bundle") == str(lc.get("origin_bundle"))
++                    and values.get("packaging_input_origin_inputs") == str(lc.get("origin_inputs"))
++                    and values.get("packaging_inputs_total_bytes") == str(lt.get("total_bytes")),
++                    f"build-info counts={ {k: values.get(k) for k in required[4:]} }, report counts={lc!r} totals={lt!r}")
++            if lock_summary.get("prepared_movies_manifest_sha256"):
++                v.check("build_info.prepared_movies_manifest_sha256.match",
++                        values.get("prepared_movies_manifest_sha256") == lock_summary.get("prepared_movies_manifest_sha256"),
++                        f"got {values.get('prepared_movies_manifest_sha256')!r}, report {lock_summary.get('prepared_movies_manifest_sha256')!r}")
++            if lock_summary.get("shader_manifest_sha256"):
++                v.check("build_info.shader_manifest_sha256.match",
++                        values.get("shader_manifest_sha256") == lock_summary.get("shader_manifest_sha256"),
++                        f"got {values.get('shader_manifest_sha256')!r}, report {lock_summary.get('shader_manifest_sha256')!r}")
++            if "extra_file_count" in values:
++                v.check("build_info.extra_file_count.match_lock",
++                        values.get("extra_file_count") == str(lc.get("total_staged")),
++                        f"got {values.get('extra_file_count')!r}, lock total_staged={lc.get('total_staged')!r}")
+     if "bundle_reference_verified" in report_ref:
+         v.check("build_info.bundle_reference_label.match_ref",
+                 values.get("bundle_reference_label") == report_ref.get("reference_label"),

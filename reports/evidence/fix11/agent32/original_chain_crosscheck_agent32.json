@@ -1,0 +1,42 @@
+{
+  "bundle_lock_vs_prepared_manifest": {
+    "bundle_records": 85,
+    "bundle_total_bytes": 118386369,
+    "lock_count_matches_prepared_manifest": true,
+    "records_with_sha_and_bytes_in_prepared_manifest": 85
+  },
+  "extracted_manifest": {
+    "committed_blob_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "owner_file_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "source_pak_bytes": 592471391,
+    "source_pak_matches_original": true,
+    "source_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "summary_file_count": 85,
+    "summary_total_bytes": 484012981
+  },
+  "local_original_cache_present": false,
+  "lock_origin_counts": {
+    "extras": 314,
+    "origin_bundle": 85,
+    "origin_inputs": 47,
+    "origin_repo": 182,
+    "shaders": 7,
+    "total_staged": 321
+  },
+  "prepared_manifest": {
+    "committed_blob_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "committed_matches_lock": true,
+    "lock_prepared_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "source_manifest_matches_extracted_git": true,
+    "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+  },
+  "remote_agent5_original_cache": {
+    "exe_bytes": 151393064,
+    "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "hash_command": "ssh agent-5 certutil -hashfile <path> SHA256",
+    "pak_bytes": 592471391,
+    "pak_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  }
+}

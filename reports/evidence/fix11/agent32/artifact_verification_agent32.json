@@ -1,0 +1,335 @@
+{
+  "declared_build_commit": "a780bf3f77d9eee62f098e61fd3b30e3cee55ae6",
+  "local_owner_artifact_copies": {
+    "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+      "bytes": 2785411072,
+      "matches_owner_declared": true,
+      "sha256": "5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e"
+    },
+    "build-info.txt": {
+      "bytes": 3759,
+      "matches_owner_declared": true,
+      "sha256": "a21dc0f89cb88dec5379172248e3d501143dda0181aa1b3d5a6fcccb89319f45"
+    },
+    "drunken_goddess.eboot.bin": {
+      "bytes": 7382432,
+      "matches_owner_declared": true,
+      "sha256": "c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f"
+    },
+    "drunken_goddess.elf": {
+      "bytes": 9092056,
+      "matches_owner_declared": true,
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+    },
+    "drunken_goddess.oelf": {
+      "bytes": 9329944,
+      "matches_owner_declared": true,
+      "sha256": "d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591"
+    },
+    "package-report.json": {
+      "bytes": 283462,
+      "matches_owner_declared": true,
+      "sha256": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb"
+    },
+    "reproduce.sh": {
+      "bytes": 5498,
+      "matches_owner_declared": true,
+      "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+    }
+  },
+  "owner_branch": "origin/agent-5/fix11",
+  "owner_committed_evidence_file_hashes": {
+    "build-info.txt": {
+      "bytes": 3759,
+      "sha256": "a21dc0f89cb88dec5379172248e3d501143dda0181aa1b3d5a6fcccb89319f45"
+    },
+    "build.log": {
+      "bytes": 60359,
+      "sha256": "82b3191e68d1c8aeae1197862753045f7b05470cdf89fd3fa2df2eeb619a47d1"
+    },
+    "host_path_scan.json": {
+      "bytes": 4877,
+      "sha256": "933262a068a6e867d84b3c5275b576d2ee969e5f471ba672570e6f652c048ed4"
+    },
+    "lock_tamper_negative.log": {
+      "bytes": 554,
+      "sha256": "0688ec6641dd1e51381e0937c3901848006ae6ff38e49d89a4345b4467233c91"
+    },
+    "lock_verify.json": {
+      "bytes": 1158,
+      "sha256": "ebc13feec84a5cb064aef70b3eaea87425beba549a09eb156f7513a04a3ccece"
+    },
+    "negative_controls_summary.json": {
+      "bytes": 1569,
+      "sha256": "77624aad277be1875c1a63400dc7f584e720dd81c5158e55854308b37d83391a"
+    },
+    "out_successor_SHA256SUMS.txt": {
+      "bytes": 1650,
+      "sha256": "3b7fddb808e8dcea3801a8094c09a1c40c1eee768fddf920efbafbe5cfd7a32d"
+    },
+    "package-report.json": {
+      "bytes": 283462,
+      "sha256": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb"
+    },
+    "release-manifest.json": {
+      "bytes": 788,
+      "sha256": "3a803523abf09073b207ce9b0a0285c0d1121e05421ea60bd5e53c34e8d2adc9"
+    },
+    "release_SHA256SUMS.txt": {
+      "bytes": 646,
+      "sha256": "fee117819c95b3085580adabc0dee16f47fcc25f0b86267cd93625ae6341fe22"
+    },
+    "reproduce.sh": {
+      "bytes": 5498,
+      "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+    },
+    "verify_fix11_successor.json": {
+      "bytes": 40727,
+      "sha256": "209dd422cf09f68ec30517498d5109ad28fcd2a609a3a95cd797f45898c8d95b"
+    },
+    "verify_fix11_successor.log": {
+      "bytes": 76,
+      "sha256": "881f75c3c83b6b34caa0808f8ce8d05886db6fea35e0e0262145d81915cbae7f"
+    },
+    "wrapper_neg_commit.log": {
+      "bytes": 153,
+      "sha256": "cfc6c70fd9035816dfbde4a50b06ea8958dff7f13cfe32f2b57309e9f3e827b5"
+    },
+    "wrapper_neg_dirty.log": {
+      "bytes": 226,
+      "sha256": "7895930c5142f8f70e5f82054ad205f0c8ac1dfe7b3e39bbee14e0bcc6a71755"
+    }
+  },
+  "owner_host_path_scan_summary": {
+    "binaries": {
+      "drunken_goddess.eboot.bin": {
+        "bytes": 7382432,
+        "drive_abs_path_matches": 3,
+        "note": "the 3 drive_abs_path_matches are loose-regex false positives, not host paths: 2 x86 code byte sequences (46 3a 5c) and the literal asset:// in OpenH264 hook text; there are no D:/fix11, C:/dgps4, /d/fix11 or dgps4-a* host tokens; the only ELF-name string is the bare relative name drunken_goddess.elf.",
+        "relative_elf_name_refs": 1,
+        "sha256": "c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f",
+        "tokens": {}
+      },
+      "drunken_goddess.elf": {
+        "bytes": 9092056,
+        "drive_abs_path_matches": 3,
+        "note": "the 3 drive_abs_path_matches are loose-regex false positives, not host paths: 2 x86 code byte sequences (46 3a 5c) and the literal asset:// in OpenH264 hook text; there are no D:/fix11, C:/dgps4, /d/fix11 or dgps4-a* host tokens; the only ELF-name string is the bare relative name drunken_goddess.elf.",
+        "relative_elf_name_refs": 0,
+        "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+        "tokens": {}
+      },
+      "drunken_goddess.oelf": {
+        "bytes": 9329944,
+        "drive_abs_path_matches": 3,
+        "note": "the 3 drive_abs_path_matches are loose-regex false positives, not host paths: 2 x86 code byte sequences (46 3a 5c) and the literal asset:// in OpenH264 hook text; there are no D:/fix11, C:/dgps4, /d/fix11 or dgps4-a* host tokens; the only ELF-name string is the bare relative name drunken_goddess.elf.",
+        "relative_elf_name_refs": 1,
+        "sha256": "d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591",
+        "tokens": {}
+      }
+    },
+    "build_info_note": "build-info.txt intentionally records build-time env host dirs (toolchain_root/opengnm_library/openh264_library/bundle_dir); it is release metadata outside the PKG and reproduce.sh carries no host paths.",
+    "host_path_regex": "(?<![A-Za-z0-9])[A-Za-z]:[\\\\/]|(?<![A-Za-z0-9])/(?:Users|home)/[A-Za-z0-9_.-]+",
+    "reproduce_sh": {
+      "bytes": 5498,
+      "host_path_matches_active_lines": 0,
+      "host_path_matches_all_lines": 0,
+      "repo_commit_pin": "a780bf3f77d9eee62f098e61fd3b30e3cee55ae6",
+      "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+    },
+    "schema": "dg.fix11.host_path_scan/1",
+    "staged_repo_text_metadata": {
+      "by_repo_file": {
+        "analysis/fonts/font_atlas_fragment.json": 1,
+        "analysis/fonts/font_fragment.json": 1,
+        "analysis/fonts/font_inventory.json": 79,
+        "analysis/gameplay/blueprint_probe.json": 1,
+        "analysis/ui/inputs/p44/ui_nav_rules.json": 2,
+        "analysis/video/prepared_movies_manifest.json": 1,
+        "analysis/video/video_inventory.json": 91,
+        "data/config/save_schema.json": 1,
+        "data/gameplay/diagnostics.json": 2
+      },
+      "staged_payload_tokens": 181,
+      "staged_payloads": 11,
+      "staged_payloads_detail": [
+        {
+          "repo_path": "analysis/fonts/font_atlas_fragment.json",
+          "stage_path": "analysis/fonts/font_atlas_fragment.json",
+          "tokens": 1
+        },
+        {
+          "repo_path": "analysis/fonts/font_fragment.json",
+          "stage_path": "analysis/fonts/font_fragment.json",
+          "tokens": 1
+        },
+        {
+          "repo_path": "analysis/fonts/font_inventory.json",
+          "stage_path": "analysis/fonts/font_inventory.json",
+          "tokens": 79
+        },
+        {
+          "repo_path": "analysis/gameplay/blueprint_probe.json",
+          "stage_path": "analysis/gameplay/blueprint_probe.json",
+          "tokens": 1
+        },
+        {
+          "repo_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "stage_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "tokens": 2
+        },
+        {
+          "repo_path": "analysis/video/prepared_movies_manifest.json",
+          "stage_path": "analysis/video/prepared_movies_manifest.json",
+          "tokens": 1
+        },
+        {
+          "repo_path": "analysis/video/video_inventory.json",
+          "stage_path": "analysis/video/video_inventory.json",
+          "tokens": 91
+        },
+        {
+          "repo_path": "analysis/video/prepared_movies_manifest.json",
+          "stage_path": "assets/prepared_movies_manifest.json",
+          "tokens": 1
+        },
+        {
+          "repo_path": "data/config/save_schema.json",
+          "stage_path": "data/config/save_schema.json",
+          "tokens": 1
+        },
+        {
+          "repo_path": "data/gameplay/diagnostics.json",
+          "stage_path": "data/gameplay/diagnostics.json",
+          "tokens": 2
+        },
+        {
+          "repo_path": "analysis/video/prepared_movies_manifest.json",
+          "stage_path": "movies/prepared_movies_manifest.json",
+          "tokens": 1
+        }
+      ],
+      "unique_repo_files": 9,
+      "unique_repo_tokens": 179
+    }
+  },
+  "owner_lock_verify": {
+    "counts": {
+      "extras": 314,
+      "origin_bundle": 85,
+      "origin_inputs": 47,
+      "origin_repo": 182,
+      "shaders": 7,
+      "total_staged": 321
+    },
+    "extra_list_out": null,
+    "inputs_root_used": true,
+    "label": "dg-release-inputs-v2",
+    "lock_bytes": 90327,
+    "lock_path": "analysis/packaging/release_inputs.lock.json",
+    "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+    "prepared_movies_manifest": {
+      "bytes": 292017,
+      "repo_path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "stage_paths": [
+        "analysis/video/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "movies/prepared_movies_manifest.json"
+      ]
+    },
+    "schema": "dg.ps4-packaging-lock/1",
+    "shader_manifest": {
+      "bytes": 2954,
+      "repo_path": "analysis/packaging/shaders/gnm/shader-manifest.json",
+      "sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+    },
+    "totals": {
+      "extras_bytes": 191386894,
+      "shaders_bytes": 2052,
+      "total_bytes": 191388946
+    },
+    "verified": true
+  },
+  "owner_negative_controls_summary": [
+    {
+      "case": "dirty_tree",
+      "counts": {
+        "failed": 1,
+        "passed": 154,
+        "total": 155
+      },
+      "failed_checks": [
+        "build_info.repo_tree_dirty"
+      ],
+      "rc": 1,
+      "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "report_sha_is_pkg_sha",
+      "counts": {
+        "failed": 1,
+        "passed": 154,
+        "total": 155
+      },
+      "failed_checks": [
+        "build_info.pkg_report_sha256.match"
+      ],
+      "rc": 1,
+      "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "reproduce_host_path",
+      "counts": {
+        "failed": 1,
+        "passed": 154,
+        "total": 155
+      },
+      "failed_checks": [
+        "reproduce.no_build_host_paths"
+      ],
+      "rc": 1,
+      "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "reproduce_commit_mismatch",
+      "counts": {
+        "failed": 2,
+        "passed": 152,
+        "total": 154
+      },
+      "failed_checks": [
+        "reproduce.repo_commit_recorded",
+        "provenance.reproduce_repo_commit"
+      ],
+      "rc": 1,
+      "tail": "[p30-verify] FAIL mode=release checks=152/154 failed=2 errors=2 warnings=0",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "inputs_not_verified",
+      "counts": {
+        "failed": 1,
+        "passed": 154,
+        "total": 155
+      },
+      "failed_checks": [
+        "build_info.packaging_inputs_verified"
+      ],
+      "rc": 1,
+      "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0",
+      "verdict": "FAIL"
+    }
+  ],
+  "owner_tip_commit": "ec68a10c1d819a7841c9c7c6bad70a597103c5b6",
+  "owner_verify_fix11_successor_summary": {
+    "check_count": 171,
+    "errors": [],
+    "ok": true,
+    "passed": 171,
+    "release_dir": "D:\\fix11\\release_stage_single",
+    "verdict": "PASS"
+  }
+}

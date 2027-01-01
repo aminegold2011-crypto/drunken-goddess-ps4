@@ -1,0 +1,143 @@
+{
+  "findings": {
+    "additive_extra_with_lock": {
+      "accepted": true,
+      "additive_has_origin": [
+        null
+      ],
+      "additive_paths": [
+        "assets/undeclared.bin"
+      ],
+      "collision_control_rejected": true,
+      "lock_summary_still_reports": 7,
+      "lock_summary_verified": true,
+      "lock_total_staged": 7,
+      "note": "lock verified true; additive extra staged outside lock and inflates report extra counts",
+      "plan_records": 8,
+      "report_counts_derive_from_len_records": true,
+      "staged_additive_exists": true,
+      "staged_additive_record": [
+        {
+          "bytes": 27,
+          "kind": "extra",
+          "method": "copy",
+          "path": "assets/undeclared.bin",
+          "sha256": "21a0dc0ac15858a7abf14c8717f6a24dc07969bc0f9c4ea7e2004dc3d9dd1449",
+          "source": "C:\\Users\\RDP\\AppData\\Local\\Temp\\dgps4-packaging-lock-y328dq73\\undeclared.bin"
+        }
+      ],
+      "staged_additive_sha256": "21a0dc0ac15858a7abf14c8717f6a24dc07969bc0f9c4ea7e2004dc3d9dd1449",
+      "staged_records": 8,
+      "staging_methods": {
+        "copy": 8,
+        "hardlink": 0
+      },
+      "wrapper_static": {
+        "extra_env_passed": true,
+        "lock_arg_added": true,
+        "no_lock_mode_guard": true,
+        "prepared_passed": true,
+        "shader_dir_passed": true
+      }
+    },
+    "committed_lock_all_inputs": {
+      "counts": {
+        "extras": 314,
+        "origin_bundle": 85,
+        "origin_inputs": 47,
+        "origin_repo": 182,
+        "shaders": 7,
+        "total_staged": 321
+      },
+      "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+      "totals": {
+        "extras_bytes": 191386894,
+        "shaders_bytes": 2052,
+        "total_bytes": 191388946
+      },
+      "verified": true
+    },
+    "committed_lock_repo_entries": {
+      "atlas_fragment_checked": 47,
+      "atlas_fragment_ok": 47,
+      "bad": [],
+      "counts": {
+        "extras": 314,
+        "origin_bundle": 85,
+        "origin_inputs": 47,
+        "origin_repo": 182,
+        "shaders": 7,
+        "total_staged": 321
+      },
+      "lock_bytes": 90327,
+      "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+      "prepared_manifest_ok": true,
+      "repo_origin_bad": 0,
+      "repo_origin_ok": 182,
+      "shader_files_bad": 0,
+      "shader_files_ok": 7,
+      "shader_manifest_ok": true
+    },
+    "reproduce_portability": {
+      "active_host_lines": [],
+      "additive_extra_file_dropped": true,
+      "additive_prepared_manifest_dropped": true,
+      "additive_shader_dir_dropped": true,
+      "exports_packaging_lock": true,
+      "host_tokens_in_whole_script": {
+        "C:/": false,
+        "C:\\": false,
+        "dgps4-a30": false
+      },
+      "no_extra_files_when_lock": true,
+      "note": "render_script silently drops shader_dir/prepared_movies_manifest/extra_file when packaging_lock is set (inputs passed to render_script in this probe)",
+      "observed_counts_recorded_as_comments": {
+        "extra_asset_file_count": true
+      },
+      "repo_commit_comment_matches_verifier_regex": true,
+      "requires_inputs_root": true
+    },
+    "verifier_lock_provenance": {
+      "build_info_omits_verified_report_false": {
+        "errors": [],
+        "ok": true,
+        "verdict": "PASS"
+      },
+      "build_info_sha_ne_report_sha": {
+        "build_info_lock_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "errors": [],
+        "ok": true,
+        "report_lock_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "verdict": "PASS"
+      },
+      "consistent_fixture_ok": true,
+      "consistent_fixture_verdict": "PASS",
+      "control_bi_verified_false": {
+        "errors": [
+          "build_info.packaging_inputs_verified"
+        ],
+        "ok": false
+      },
+      "report_lock_tampered_vs_build_info": {
+        "errors": [],
+        "ok": true,
+        "report_lock": {
+          "counts": {
+            "extras": 999,
+            "origin_bundle": 85,
+            "origin_inputs": 47,
+            "origin_repo": 182,
+            "shaders": 7,
+            "total_staged": 999
+          },
+          "lock_path": "analysis/packaging/other.lock.json",
+          "lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "verified": false
+        },
+        "report_staging_extras": 1,
+        "verdict": "PASS"
+      }
+    }
+  },
+  "owner_root": "C:\\dgps4-a32\\work\\fix11-32\\owner"
+}

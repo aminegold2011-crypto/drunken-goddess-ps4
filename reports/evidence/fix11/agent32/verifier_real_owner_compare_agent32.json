@@ -1,0 +1,33 @@
+{
+  "added_checks": [
+    "build_info.extra_file_count.match_lock",
+    "build_info.packaging_inputs.counts",
+    "build_info.packaging_lock.match",
+    "build_info.packaging_lock.present",
+    "build_info.prepared_movies_manifest_sha256.match",
+    "build_info.shader_manifest_sha256.match",
+    "report.staging.packaging_lock.counts",
+    "report.staging.packaging_lock.fields",
+    "report.staging.packaging_lock.prepared_movies_manifest",
+    "report.staging.packaging_lock.shader_manifest",
+    "report.staging.packaging_lock.totals"
+  ],
+  "owner_verifier": {
+    "checks": 112,
+    "failed": 0,
+    "failed_checks": [],
+    "ok": true,
+    "passed": 112,
+    "verdict": "PASS"
+  },
+  "patched_verifier": {
+    "checks": 123,
+    "failed": 0,
+    "failed_checks": [],
+    "ok": true,
+    "passed": 123,
+    "verdict": "PASS"
+  },
+  "release_dir_contents": "owner PKG 5cbfb73b (hardlink) + owner package-report.json fc5b75a7 + build-info.txt a21dc0f8 + reproduce.sh 147eaa87 + release-manifest.json 3a803523 + SHA256SUMS.txt (from owner committed evidence)",
+  "release_dir_reconstructed": "C:\\dgps4-a32\\work\\fix11-32\\release_owner_real"
+}

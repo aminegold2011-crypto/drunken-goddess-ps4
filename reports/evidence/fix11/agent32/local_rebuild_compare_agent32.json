@@ -1,0 +1,288 @@
+{
+  "build_command": "bash C:\\dgps4-a32\\work\\fix11-32\\run_build32.sh (calls scripts/ps4/ci/build-ps4-full-package.sh in D:\\fix11\\clean_wt, full mode, GNM ON, OpenH264 ON, PS4_BUNDLE_DIR=D:/fix11/bundle_v2, PS4_INPUTS_ROOT=D:/fix11/a22/runtime_inputs)",
+  "build_info_diff": {
+    "pkg_report_sha256": [
+      "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb",
+      "721d8ca9d44ced09a6900e64b14c07f1675127319d421aa320c7aac1f7ce2095"
+    ],
+    "pkg_sha256": [
+      "5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e",
+      "cd8f7f02c3a4a78d48e2668666049c73731c2dcdc664822deeec9b4f7fc29586"
+    ]
+  },
+  "declared_commit": "a780bf3f77d9eee62f098e61fd3b30e3cee55ae6",
+  "extras_equal": true,
+  "independent_rebuild": {
+    "byte_identical_outputs": [
+      "drunken_goddess.elf",
+      "drunken_goddess.eboot.bin",
+      "drunken_goddess.oelf"
+    ],
+    "files": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+        "bytes": 2785411072,
+        "sha256": "cd8f7f02c3a4a78d48e2668666049c73731c2dcdc664822deeec9b4f7fc29586"
+      },
+      "build-info.txt": {
+        "bytes": 3759,
+        "sha256": "99843c4495b43e3ec960740e587ab168bdd6fbaf099cc642fd02c3ccd312ee97"
+      },
+      "drunken_goddess.eboot.bin": {
+        "bytes": 7382432,
+        "sha256": "c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f"
+      },
+      "drunken_goddess.elf": {
+        "bytes": 9092056,
+        "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+      },
+      "drunken_goddess.oelf": {
+        "bytes": 9329944,
+        "sha256": "d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591"
+      },
+      "package-report.json": {
+        "bytes": 283484,
+        "sha256": "721d8ca9d44ced09a6900e64b14c07f1675127319d421aa320c7aac1f7ce2095"
+      },
+      "reproduce.sh": {
+        "bytes": 5498,
+        "sha256": "00561f45ace01c99f958842856bea7a893ddac3af76dfa7f960ac7f05ca03372"
+      }
+    },
+    "matches_owner": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": false,
+      "build-info.txt": false,
+      "drunken_goddess.eboot.bin": true,
+      "drunken_goddess.elf": true,
+      "drunken_goddess.oelf": true,
+      "package-report.json": false,
+      "reproduce.sh": false
+    },
+    "non_byte_identical_metadata_outputs": {
+      "build-info.txt": "differs only in pkg_report_sha256 and pkg_sha256",
+      "package-report.json": "differs only in host paths, generated_utc, package gp4/pkg hashes and log hashes",
+      "pkg": "differs due to host-path/timestamp metadata embedded by PkgTool (gp4/SFO); payloads identical",
+      "reproduce.sh": "differs only in generated_utc/observed report time and observed/replay pkg sha256"
+    }
+  },
+  "lock_summary": {
+    "counts": {
+      "extras": 314,
+      "origin_bundle": 85,
+      "origin_inputs": 47,
+      "origin_repo": 182,
+      "shaders": 7,
+      "total_staged": 321
+    },
+    "label": "dg-release-inputs-v2",
+    "lock_bytes": 90327,
+    "lock_path": "analysis/packaging/release_inputs.lock.json",
+    "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+    "prepared_movies_manifest": {
+      "bytes": 292017,
+      "repo_path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "stage_paths": [
+        "analysis/video/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "movies/prepared_movies_manifest.json"
+      ]
+    },
+    "schema": "dg.ps4-packaging-lock/1",
+    "shader_manifest": {
+      "bytes": 2954,
+      "repo_path": "analysis/packaging/shaders/gnm/shader-manifest.json",
+      "sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+    },
+    "totals": {
+      "extras_bytes": 191386894,
+      "shaders_bytes": 2052,
+      "total_bytes": 191388946
+    },
+    "verified": true
+  },
+  "owner_declared_hashes": {
+    "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": "5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e",
+    "build-info.txt": "a21dc0f89cb88dec5379172248e3d501143dda0181aa1b3d5a6fcccb89319f45",
+    "drunken_goddess.eboot.bin": "c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f",
+    "drunken_goddess.elf": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+    "drunken_goddess.oelf": "d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591",
+    "package-report.json": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb",
+    "reproduce.sh": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+  },
+  "owner_local_artifact_check": {
+    "files": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+        "bytes": 2785411072,
+        "sha256": "5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e"
+      },
+      "build-info.txt": {
+        "bytes": 3759,
+        "sha256": "a21dc0f89cb88dec5379172248e3d501143dda0181aa1b3d5a6fcccb89319f45"
+      },
+      "drunken_goddess.eboot.bin": {
+        "bytes": 7382432,
+        "sha256": "c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f"
+      },
+      "drunken_goddess.elf": {
+        "bytes": 9092056,
+        "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+      },
+      "drunken_goddess.oelf": {
+        "bytes": 9329944,
+        "sha256": "d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591"
+      },
+      "package-report.json": {
+        "bytes": 283462,
+        "sha256": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb"
+      },
+      "reproduce.sh": {
+        "bytes": 5498,
+        "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+      }
+    },
+    "matches_declared": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": true,
+      "build-info.txt": true,
+      "drunken_goddess.eboot.bin": true,
+      "drunken_goddess.elf": true,
+      "drunken_goddess.oelf": true,
+      "package-report.json": true,
+      "reproduce.sh": true
+    }
+  },
+  "packaging_lock_equal": true,
+  "rebuild_package_report_validation": {
+    "dry_run": false,
+    "mode": "full",
+    "pkg_extract": {
+      "checked_files": 421,
+      "exit_code": 0,
+      "extract_dir": null,
+      "extract_removed": true,
+      "log": "pkg-extract.log",
+      "log_sha256": "c16e832c2ce83fd1ee7bebd2f93df3b8d9e67dc31cc92c8db46784d8a616d686",
+      "matched_files": 421,
+      "mismatches": [],
+      "root": "uroot"
+    },
+    "pkg_listentries": {
+      "entries": 14,
+      "has_icon0_png": true,
+      "has_param_sfo": true,
+      "log": "pkg-listentries.txt",
+      "log_sha256": "80257e7a1467b4d721c70ddeabf43c36b2b4702cd2e33209070dd766af697ee2"
+    },
+    "pkg_validate": {
+      "exit_code": 0,
+      "fail_checks": 0,
+      "log": "full-package.pkg-build.txt",
+      "log_sha256": "85b00f0ebe1e5f2e3c9646ea02f0380320fdf1f3923adba0f39b7e4a37076ab7",
+      "ok_checks": 28,
+      "ok_types": {
+        "Hash": 25,
+        "Limit": 1,
+        "Signature": 2
+      }
+    },
+    "status": "ok"
+  },
+  "report_diff_paths": [
+    [
+      "/app/eboot/path",
+      "DIFF"
+    ],
+    [
+      "/app/elf/path",
+      "DIFF"
+    ],
+    [
+      "/generated_utc",
+      "DIFF"
+    ],
+    [
+      "/package/gp4/path",
+      "DIFF"
+    ],
+    [
+      "/package/gp4/sha256",
+      "DIFF"
+    ],
+    [
+      "/package/path",
+      "DIFF"
+    ],
+    [
+      "/package/pkg_validate/log_sha256",
+      "DIFF"
+    ],
+    [
+      "/package/sha256",
+      "DIFF"
+    ],
+    [
+      "/staging/files[0]/source",
+      "DIFF"
+    ],
+    [
+      "/staging/staging_dir",
+      "DIFF"
+    ],
+    [
+      "/validation/pkg_extract/log_sha256",
+      "DIFF"
+    ],
+    [
+      "/validation/pkg_validate/log_sha256",
+      "DIFF"
+    ]
+  ],
+  "reproduce_diff_lines": [
+    {
+      "owner": "# generated_utc=2027-01-01T05:26:00Z",
+      "rebuild": "# generated_utc=2027-01-01T05:53:15Z"
+    },
+    {
+      "owner": "# observed.report_generated_utc=2027-01-01T05:24:15Z",
+      "rebuild": "# observed.report_generated_utc=2027-01-01T05:50:46Z"
+    },
+    {
+      "owner": "# observed.pkg_sha256=5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e",
+      "rebuild": "# observed.pkg_sha256=cd8f7f02c3a4a78d48e2668666049c73731c2dcdc664822deeec9b4f7fc29586"
+    },
+    {
+      "owner": "# replay-compare pkg_sha256: 5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e",
+      "rebuild": "# replay-compare pkg_sha256: cd8f7f02c3a4a78d48e2668666049c73731c2dcdc664822deeec9b4f7fc29586"
+    }
+  ],
+  "sha256sums_diff_names": [
+    "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "build-info.txt",
+    "cmake-build.log",
+    "cmake-configure.log",
+    "full-package.pkg-build.txt",
+    "icon.log",
+    "package-full.log",
+    "package-report.json",
+    "pkg-extract.log",
+    "pkg.gp4",
+    "reproduce.sh"
+  ],
+  "sha256sums_same_names": [
+    "create-fself.log",
+    "drunken_goddess.eboot.bin",
+    "drunken_goddess.elf",
+    "drunken_goddess.oelf",
+    "drunken_goddess.oelf-header.txt",
+    "drunken_goddess.readelf-header.txt",
+    "manifest-validator.log",
+    "pkg-listentries.txt"
+  ],
+  "staged_files": {
+    "hash_or_byte_diffs": 0,
+    "owner_count": 423,
+    "rebuild_count": 423,
+    "same_paths": true
+  },
+  "worktree": "D:\\fix11\\clean_wt",
+  "worktree_clean": true
+}
