@@ -1,12 +1,81 @@
-# fix12 - agent-40 helper report (Round 3: F2/BustBartender bIsRecoverCoinFlip gate evidence + a25 0bec5b2a cross-review; Round 2: F6 verification + producer-side writer probe)
+# fix12 - agent-40 helper report (Round 4: IsFamOverkill player-busted gate probe + independent verification of final tree e4803e4d5; Round 3: F2/BustBartender bIsRecoverCoinFlip gate evidence + a25 0bec5b2a cross-review; Round 2: F6 verification + producer-side writer probe)
 
 ## Summary
 
-Helper on task `fix12` (par03 session/result/script mismatches). Two additive
-helper rounds are recorded in this report; both make **no production C++ change**
-and commit only derived evidence/tools/tests/report text.
+Helper on task `fix12` (par03 session/result/script mismatches). Four additive
+helper rounds are recorded in this report; all make **no production C++ change**
+and commit only derived evidence/tools/tests/report text. Round 4 additionally
+merges the owner's final tree `origin/agent-20/fix12 @ e4803e4d5` into
+`agent-40/help-fix12` so the delivered helper branch carries that final tree
+plus additive agent-40 artifacts.
 
-**Round 3 (current): F2 / BustBartender `bIsRecoverCoinFlip` gate evidence and
+**Round 4 (current): IsFamOverkill player-busted (`byte[+0x120]`) gate -
+original-exe pin, live A/B over-award reproduction, and independent
+verification of the final owner tree `e4803e4d5` (source tree `168120a5`).**
+
+1. **Original-exe semantics pinned independently.** New deterministic stdlib
+   tool `tools/parity/fix12_agent40_isfamoverkill_exe_probe.py` disassembles
+   with Capstone (optional dependency, present here) the original Shipping exe
+   functions `IsFamOverkill 0x144df26b0` (219 B), `IsBusted 0x144cf8d30` and
+   `CalcVictoryCoinReward 0x144ded2b0` (308 B), verifies 20 instruction
+   anchors and all 4 direct callers of `IsFamOverkill` in `.text`, and passes
+   **32/32 checks**. It proves the recovered gate: overkill is true only when
+   Fam excess alcohol `>= max(int[rule+0xec], 1)` (rule default 10) **and**
+   the Player DrinkerStatus `byte[+0x120]` is 0 (`0x144df273c
+   cmp byte ptr [rdx+0x120],0`; `0x144df2763 test dl,dl; jne 0x144df2779`).
+   `CalcVictoryCoinReward` calls it at `0x144ded350` and skips the
+   `max(0,int[rule+0xf0] default 5) * excess` bonus when false (`je
+   0x144ded3a1`). Derived evidence JSON `isfamoverkill_exe_probe.json` (18,595 B,
+   LF, sha256 `325f3f21d4b888ac8b9d1c010fd7a88dda7cd19ad073dd011ef5829bf61ff885`)
+   + 9 parity unittests.
+2. **Live over-award reproduced on owner tree `af2ddd78`, fixed on both the
+   parallel review commit `9480e9de` (agent-21) and the integrated final tree
+   `e4803e4d5` (agent-16 `d899995c1`).** My independent host runtime probe
+   `isfamoverkill_bustboth_probe.cpp` (compiled against fresh Release builds'
+   real `dg_gameplay_session` libraries) drives `Cheer`: on `af2ddd78`
+   BustBoth-A (player 10/14+drink40 -> 19/14; Fam 12/6+drink40 -> 21/6; excess
+   15) yields `overkill=true excess=15 base=155 coins=155` (illegal +5*15
+   bonus; original base is 2*(19+21)=80) -> `MISMATCH_ORIGINAL (fails=1)`.
+   Control BustBartender-B (player 1/14, Fam 17/6, excess 11) is 91 on
+   baseline and both fixes. On final tree `e4803e4d5` the same probe yields
+   BustBoth-A `overkill=false excess=0 base=80 coins=80` and BustBartender-B
+   `overkill=true excess=11 base=91 coins=91` -> `MATCH_ORIGINAL (fails=0)`.
+   Agent-21's own `overkill_player_busted_probe.cpp`, recompiled by me against
+   the final build, gives **23/23 PASS, 0 FAIL**.
+3. **Independent verification of final owner head `e4803e4d5` (source tree
+   `168120a5`) from a fresh detached worktree and fresh Release Ninja build
+   (675 targets, exit 0).** All owner final-report headline claims reproduced:
+   `ctest` **206/206 passed** (29.32 s); `dg_gameplay_session_tests.exe`
+   **71/71**; `fix12_pin_consistency_audit.py` **PASS, 54 checked, 0
+   stale/missing** (10 advisory legacy literals, same class as before);
+   par03 boundary **171/171 + 7/7 defect probes (`BOUNDARY_PASS`)**; par03 exe
+   audit **216/216**; `p07_validate.py` **PASS** (476/476 vectors, 111/111
+   constants, 30/30 dossier); parity `python -m unittest discover` **Ran 410
+   tests, OK (skipped=4)**; a16 audit 40/40; a28 45/45; a37 growth-widget
+   59/59; a49 72/72; a57 8/8; duplicate DG guard PASS (144 files, 466 tests,
+   0 duplicates); lifecycle probe **61/61**; p20 trace 770 records / 106,429 B
+   sha256 `a079ce1b...` validate+check-golden+run_parity PASS, determinism 3
+   runs identical, agent-31 acceptance 2 runs PASS, `dg_playthrough` twice
+   identical, a47 scoring flow 79/79. No owner claim mismatched.
+4. **Merge/delivery hygiene.** Merged `e4803e4d5` into
+   `agent-40/help-fix12` as a normal merge commit; all 6 conflicts
+   (`src/gameplay/main_game_session.cpp`, `src/gameplay/scoring.cpp`,
+   `tests/event_runtime/test_event_router.cpp`,
+   `tests/scoring_ui/test_scoring_ui.cpp`,
+   `tools/gameplay/fix12a_agent28_abort_callback_audit.py`,
+   `tools/parity/README.md`) resolved by taking the final-tree version and
+   re-adding only my `tools/parity/README.md` row. `git diff e4803e4d5` is
+   empty for `src/**`, `tests/gameplay`, `tests/event_runtime`,
+   `tests/scoring_ui`, `tests/ps4_app`, `CMakeLists.txt`, and only additive
+   files (my report/evidence/tools/tests + agent-21 evidence/report carried
+   from Round 3 base) differ. No force-push; only
+   `agent-40/help-fix12` modified.
+5. **Residuals unchanged and explicit:** PS4 hardware/console parity PENDING
+   (0/12, no console run here); `B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`,
+   `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` remain BLOCKED; all Round 4
+   evidence is static original-exe disassembly + host runtime.
+
+**Round 3 (previous): F2 / BustBartender `bIsRecoverCoinFlip` gate evidence and
 cross-review of agent-25's `0bec5b2a`.**
 
 1. **Found the missing writer of the `BustBartender @6117` gate.** A
@@ -73,7 +142,144 @@ probe and post-reset outcome table** (based on `origin/agent-22/help-fix12` @
 
 ## Findings
 
-### Round 3 (current) - F2/BustBartender `bIsRecoverCoinFlip` gate (original Kismet evidence)
+### Round 4 (current) - IsFamOverkill player-busted gate and final tree `e4803e4d5`
+
+Original cache verified: exe
+`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+151,393,064 B sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+ImageBase `0x140000000`.
+
+**1. Why the owner final changed during review.** When Round 4 started,
+`origin/agent-20/fix12` was at `af2ddd78`; while I was verifying, owner a20
+pushed a new final head `e4803e4d5` (`git log --oneline af2ddd78..e4803e4d5`
+shows a16 `d899995c1` player-busted fix, a14 `09c15c506`/`f10484ec7`, a6
+`f836e2513`, a37 `508a1489`/`168120a5f` growth-widget wiring, a49 `74d26195a`,
+a2 `6044f36c8`, a28 pins `7b226b2d2`, a23 probe `bcf7e3ac5`, evidence
+`3df1cfeec`, report `e4803e4d5`). Agent-21's parallel preview commit
+`9480e9de` is **not** an ancestor of `e4803e4d5`; the integrated fix is
+agent-16's `d899995c1`, which implements the same semantics (verified by source
+inspection and live probe below). I therefore keep my A/B of `af2ddd78` vs
+`9480e9de` as background evidence and independently verified the actual final
+tree `e4803e4d5` from scratch.
+
+**2. Original-exe proofs (`tools/parity/fix12_agent40_isfamoverkill_exe_probe.py`).**
+Command:
+`python -X utf8 tools\parity\fix12_agent40_isfamoverkill_exe_probe.py --out reports\evidence\fix12\agent-40\isfamoverkill_exe_probe.json`
+-> `fix12 agent-40 IsFamOverkill original-exe probe: 32/32 checks passed`
+(`is_fam_overkill=0x144df26b0 size=219 anchors=20 callers=4`). Pinned facts
+(Capstone, verified against raw bytes):
+- `IsFamOverkill 0x144df26b0`: `0x144df26f5 call GetExcessAlcohol 0x144daa4d0`
+  on Fam status `[subsys+0xb8]->+0x340`; `0x144df270d..0x144df2724` margin =
+  `max(int[rule+0xec], 1)` (rule null default 10); `0x144df273c cmp byte ptr
+  [rdx+0x120],0` on Player status `[subsys+0xb0]->+0x340`;
+  `0x144df2745 mov dl,1` when non-zero; `0x144df275f cmp esi,eax; jl false`
+  (excess < margin); `0x144df2763 test dl,dl; jne 0x144df2779` -> false;
+  `0x144df2767 mov al,1`. So **busted player (`byte[+0x120] != 0`) disables
+  Fam overkill**.
+- `IsBusted 0x144cf8d30` reads `byte ptr [rcx+0x120]` at `0x144cf8d45` (leaf
+  thunk, no `.pdata` entry).
+- `CalcVictoryCoinReward 0x144ded2b0` calls `IsFamOverkill` at `0x144ded350`
+  (`0x144ded355 test al,al; je 0x144ded3a1` skips bonus); base =
+  `(fam[+0x124]+player[+0x124])*mult` default 2, bonus =
+  `max(0,int[rule+0xf0] default 5) * excess`.
+- Exactly 4 direct callers of `IsFamOverkill` in `.text`: `0x144d2398e`
+  (in `0x144d23970` thunk), `0x144d9156e` (in `0x144d91550` wrapper),
+  `0x144ded350` (`CalcVictoryCoinReward`), `0x144df7f66` (in `0x144df7ef0`
+  composite predicate).
+- Evidence JSON 18,595 B sha256
+  `325f3f21d4b888ac8b9d1c010fd7a88dda7cd19ad073dd011ef5829bf61ff885`
+  (regenerated after updating `port_mapping` to name `9480e9de` (a21),
+  `d899995c1` (a16) and final source tree `168120a5`); unittest file
+  `tests/parity/test_fix12_agent40_isfamoverkill_probe.py` (9 tests) pins it
+  and re-runs the live exe to byte-identical output.
+
+**3. Confirmed OPEN bug on `af2ddd78` (reproduced live).** Probe source
+`reports/evidence/fix12/agent-40/isfamoverkill_bustboth_probe.cpp` compiled by
+`compile_probe.py` against each tree's headers + `build-*/lib/*.a`:
+- `af2ddd78` (baseline): `[BustBoth-A] outcome=BustBoth player=19/14 fam=21/6
+  excess=15 score=40 coin_delta=155 coin=160` with trace `overkill=true
+  excess=15 margin=10`, `victory_coin|BustBoth|base=155 coins=155`,
+  `add_coin|BustBoth|amount=155 coin=5->160`, `overkill_ok=0 base_ok=0`,
+  `a40_bustboth_probe: MISMATCH_ORIGINAL (fails=1)`. `[BustBartender-B]` is
+  `overkill=true excess=11 base=91 coins=91 coin=5->96` (matches original
+  2*(1+17)+5*11 = 91).
+- `9480e9de` (agent-21 preview): BustBoth-A `overkill=false excess=0 base=80
+  coins=80`, BustBartender-B 91, `MATCH_ORIGINAL (fails=0)`.
+- `e4803e4d5` (final, fresh `build-final`): identical
+  `MATCH_ORIGINAL (fails=0)`; BustBoth trace shows `overkill=false` with
+  `excess=15 margin=10` reported for audit but overkill false because
+  `isBustedPlayer=true`, and `victory_coin|BustBoth|base=80 coins=80`; coin
+  5->85.
+- Agent-21's probe `overkill_player_busted_probe.cpp` recompiled against
+  `wt-final`/`build-final` -> `23/23 PASS, 0 FAIL`.
+Thus `base=(19+21)*2=80`, `bonus=0` vs erroneous `80+5*15=155` on baseline;
+control case 91 unchanged.
+
+**4. Independent verification of final tree `e4803e4d5` (`wt-final` detached
+@ `e4803e4d5`, `build-final`).** Fresh configure + `ninja -C build-final -j 4`
+-> exit 0, 675 targets. Full evidence snapshot in
+`reports/evidence/fix12/agent-40/final_tree_verification.txt` (6,514 B,
+sha256 `3fe56e4e7d3652e6e14f7a0b30bbbc5388f455bec84abaea5d6cefa6a1e3292f`):
+- `ctest`: `100% tests passed, 0 tests failed out of 206`, 29.32 s.
+- `dg_gameplay_session_tests.exe`: `Summary: 71/71 tests passed, 0 failed
+  checks`.
+- `fix12_pin_consistency_audit.py --repo-root wt-final --build-dir
+  build-final`: `verdict=PASS`, `pins: 54 checked, 0 stale/missing`; r15
+  full_round hashes unchanged (`84d8b725fc947348` seed 20261229,
+  `e8295db5d337a882` seed 12345); p20 trace `records=770 body=768 bytes=106429
+  sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`;
+  10 advisory legacy pin literals remain outside refreshed files (same
+  informational list as owner evidence: docs/parity_playthrough.md:26,
+  test_fix12_agent20_r23_bridge.cpp, test/tool pin audit legacy literals).
+- `par03_boundary_audit.py`: `vectors=171 checks=178 boundary=171/171 pass
+  (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS` (M1/M2/M3/M6
+  1 each, M5 3).
+- `par03_independent_exe_audit.py`: `checks=216 passed=216 failed=0
+  verdict=PASS`.
+- `tools/gameplay/p07_validate.py`: `[data] hashes 5/5 PASS`, `[vectors]
+  476/476 PASS units=30`, `[dossier] items 30/30 ... PASS`, `[constants]
+  111/111 PASS`, `OVERALL PASS`.
+- helper audits on `wt-final`: a16 `40/40 checks passed, 0 failed`; a28
+  `45/45 checks passed`; a37 `59/59 checks passed, 0 failed`; a49 `72/72
+  checks passed` `VERDICT: PASS`; a57 overkill exe audit `checks=8 passed=8
+  failed=0 verdict=PASS`; `check_duplicate_dg_tests.py` -> `files_scanned=144
+  total_tests=466 distinct_names=466 duplicates=0 RESULT PASS`.
+- p20/playthrough: `p20_trace_tool.py validate` PASS (770 records, 106,429 B,
+  sha256 `a079ce1b...`); `check-golden` PASS; `run_parity.py validate` VALID
+  (770 records, same sha256); `dg_playthrough.exe --repo-root wt-final` run
+  twice -> `ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+  sha256=a079ce1b...`; `p20_trace_tool.py determinism` -> `PASS determinism
+  runs=3 identical=true`; `p20_agent31_acceptance.py run --runs 2` -> PASS,
+  traces identical (`a079ce1b...`, 106,429 B); `p20_agent47_scoring_flow_audit.py`
+  -> `checks passed: 79/79`, `RESULT: PASS (p86 scoring/result transitions
+  conform)`.
+- parity python unittest discover on `wt-final`: `Ran 410 tests in 399.743s`,
+  `OK (skipped=4)`.
+- lifecycle probe (`tools/gameplay/fix12_lifecycle_probe/run_probe.ps1
+  -BuildDir build-final -CandidateRoot wt-final`): summary
+  `{"checks":61,"passed":61,"failed":0}`.
+- Docs count grep: `docs/parity_playthrough.md` now says 770 records / 768
+  body / 596 events / 106,429 B, consistent with traces.
+
+**5. Owner final-report claim reproduction.** Reproduced exactly: final source
+tree identity `168120a5` = commit `508a14892` tree (verified via `git rev-parse
+508a14892^{tree}` / `git show -s`), ctest 206/206, session 71/71, pins 54/0,
+parity unittest 410 OK, lifecycle 61/61, a37 growth-widget wiring (new
+`src/gameplay/growth_widget_state.h`, `main_game_session.cpp` handling
+`ShowGrowthScreen`/`ShowGrowthScreenLeftOnly`/`ShowLevelUp`, event_router
+payload text keys, runtime_engine routing; a37 tool 59/59 and
+`gameplay.fix12_agent37_growth_widget` in ctest), a16 audit 40/40, a49 72/72,
+a28 45/45, duplicate guard PASS, docs counts fixed. No owner claim tested here
+contradicted the tree.
+
+**6. Residuals (unchanged, not claimed fixed).** PS4 hardware/console parity
+remains PENDING (0/12) - no console run on this host; `B_RUNTIME_CAPTURE`
+(live original runtime captures), `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`,
+`B_SHOW_GROWTH_LEFT` remain BLOCKED. All Round 4 verification is host
+Release build + static original-exe disassembly.
+
+### Round 3 (previous) - F2/BustBartender `bIsRecoverCoinFlip` gate (original Kismet evidence)
 
 Original cache verified: exe
 `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
@@ -439,7 +645,52 @@ clean state. No production C++ change was needed.
 
 ## Changes
 
-- **Round 3 (current):**
+- **Round 4 (current):**
+  - `tools/parity/fix12_agent40_isfamoverkill_exe_probe.py` (new; 21,616 B,
+    sha256 `4177a115da14117011d419387e2ae111d37371201ab0d02b9ddd91f028c63d58`):
+    deterministic stdlib (+ optional Capstone when installed) original-exe
+    probe for `IsFamOverkill 0x144df26b0` / `IsBusted 0x144cf8d30` /
+    `CalcVictoryCoinReward 0x144ded2b0`; verifies exe sha256/size/ImageBase,
+    20 instruction anchors, 4 direct callers, `port_mapping` to a21 `9480e9de`
+    and final-tree a16 `d899995c1` / source tree `168120a5`; 32/32 checks;
+    CLI `--exe`, `--out` (LF JSON).
+  - `tests/parity/test_fix12_agent40_isfamoverkill_probe.py` (new; 6,123 B,
+    sha256 `6cb46e10f96c0cda30f246289c2fce763f2f8b1f5f5ce1d7a3ba307409d8f3db`):
+    9 stdlib unittest cases (evidence sha256 pin `325f3f21...`, all checks
+    pass, anchors, four call sites, `CalcVictoryCoinReward` gate, recovered
+    semantics wording, final-tree mapping, metadata, live exe re-run producing
+    byte-identical JSON).
+  - `reports/evidence/fix12/agent-40/isfamoverkill_exe_probe.json` (18,595 B,
+    LF, sha256 `325f3f21d4b888ac8b9d1c010fd7a88dda7cd19ad073dd011ef5829bf61ff885`):
+    derived Capstone/PE evidence.
+  - `reports/evidence/fix12/agent-40/isfamoverkill_bustboth_probe.cpp` (3,290
+    B, sha256 `7e5a9aa50ddf85c53409b7e78edd3143b0b47dbe64d86d644a490afe46df291e`):
+    independent host runtime probe (BustBoth-A / BustBartender-B scenarios).
+  - `reports/evidence/fix12/agent-40/isfamoverkill_probe_on_baseline_af2ddd78.txt`
+    (1,005 B LF, sha256 `459a091dd150134af37f8ad87794496de603b38890a9c7d8eb3f7a95387f6118`),
+    `isfamoverkill_probe_on_candidate_9480e9de.txt` (996 B LF, sha256
+    `ac8c0b211a221862d7ba743acee6fee3ae9d44d7f780d2632dc00af0b61cb6bb`),
+    `isfamoverkill_probe_on_final_168120a5.txt` (996 B LF, identical sha256
+    `ac8c0b21...`): probe outputs on baseline / a21 preview / final tree.
+  - `reports/evidence/fix12/agent-40/final_tree_verification.txt` (6,514 B,
+    sha256 `3fe56e4e7d3652e6e14f7a0b30bbbc5388f455bec84abaea5d6cefa6a1e3292f`):
+    consolidated independent verification log summary on `wt-final` /
+    `build-final`.
+  - `reports/evidence/fix12/agent-40/README_isfamoverkill.md` (5,752 B,
+    sha256 `1cfaed18c17e36475399ca6d887f1b0888d4391b3800ffb556049536b8a29999`),
+    `agent21_overkill_probe_on_candidate_9480e9de.txt` (1,979 B LF, sha256
+    `d229913d1704963c9bcd977b719304bf9683c73dd629290ceab126f62e23bd92`),
+    `agent57_overkill_exe_audit_run_by_a40.txt` (542 B LF, sha256
+    `313eb0dc71fb52e155b6823eeb2fd621d33dc70e8add6edf3e5232c38e925860`).
+  - `tools/parity/README.md`: adds row for
+    `fix12_agent40_isfamoverkill_exe_probe.py` (line 21).
+  - Normal merge commit of `origin/agent-20/fix12 @ e4803e4d5` into
+    `agent-40/help-fix12` (conflicts resolved to final-tree versions; no
+    production/test/CMake change relative to `e4803e4d5`).
+  - `reports/helpers/fix12-agent-40.md`: this report.
+  - No production `src/**` or CMake change; no original game bytes committed.
+
+- **Round 3 (previous):**
   - `tools/parity/fix12_agent40_recover_coinflip_probe.py` (new; 15980 B,
     sha256 `b842076836259598987c1acc81015df2234fba8880f79f110cca6eec6657db7c`):
     deterministic stdlib digest/verifier for the committed probes + scan,
@@ -506,7 +757,77 @@ clean state. No production C++ change was needed.
 
 ## Verification
 
-### Round 3 verification (current)
+### Round 4 verification (current)
+
+All commands run on host Windows from
+`C:\dgps4-a40\work\fix12-final-a40\wt-final` (detached @ `e4803e4d5`) and
+`build-final` (MinGW-w64 g++ 14.2.0, CMake 3.31.6, Ninja, Python 3.12.10,
+capstone 5.0.7, pefile 2024.8.26), log copies under
+`work\fix12-final-a40\ev_final\` and consolidated in
+`reports/evidence/fix12/agent-40/final_tree_verification.txt`.
+
+1. **Original cache/exe pin** - exe 151,393,064 B sha256
+   `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+   ImageBase `0x140000000`; verified by the probe and par03 exe audit.
+2. **Fresh build of final tree** - detached worktree
+   `git worktree add --detach wt-final e4803e4d5`; configure
+   `cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ...` exit 0; `ninja -C
+   build-final -j 4` -> `BUILD_FINAL_EXIT=0`, 675 targets.
+3. **`ctest`** - `ctest --test-dir build-final --output-on-failure -j 4` ->
+   `100% tests passed, 0 tests failed out of 206`, 29.32 s.
+4. **Session tests** - `build-final\bin\dg_gameplay_session_tests.exe` ->
+   `Summary: 71/71 tests passed, 0 failed checks`.
+5. **Pin audit** -
+   `python -X utf8 tools\parity\fix12_pin_consistency_audit.py --repo-root
+   wt-final --build-dir build-final` -> `verdict=PASS`, `pins: 54 checked, 0
+   stale/missing`, r15/p20 artifacts OK, 10 advisory legacy literals.
+6. **Scoring audits** - `par03_boundary_audit.py --vectors
+   analysis/parity/par03_boundary_vectors.json --harness
+   build-final\bin\dg_p16_agent5_scoring_conformance.exe` ->
+   `boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 verdict=BOUNDARY_PASS`;
+   `par03_independent_exe_audit.py --exe <orig> --candidate-root wt-final
+   --data-dir analysis\gameplay\extracted\data` -> `checks=216 passed=216
+   failed=0 verdict=PASS`; `tools\gameplay\p07_validate.py` -> `OVERALL PASS`
+   (hashes 5/5, vectors 476/476, dossier 30/30, constants 111/111).
+7. **Helper audit tools on final tree** - a16 `40/40`, a28 `45/45`, a37
+   `59/59`, a49 `72/72` (`VERDICT: PASS`), a57 `8/8` (`verdict=PASS`),
+   duplicate DG test guard PASS (144 files / 466 tests / 0 duplicates).
+8. **Original-exe IsFamOverkill probe** -
+   `python -X utf8 tools\parity\fix12_agent40_isfamoverkill_exe_probe.py --out
+   reports\evidence\fix12\agent-40\isfamoverkill_exe_probe.json` ->
+   `32/32 checks passed`, `is_fam_overkill=0x144df26b0 size=219 anchors=20
+   callers=4`; `python -X utf8 -m unittest
+   tests.parity.test_fix12_agent40_isfamoverkill_probe` -> `Ran 9 tests in
+   1.413s OK` (on merged `wt-branch`; includes live exe re-run).
+9. **Live host runtime probe against build-final libs** -
+   `python compile_probe.py wt-final build-final probe\a40_probe_final.exe
+   probe\a40_bustboth_probe.cpp` -> `COMPILE_EXIT=0`; run ->
+   `overkill_expected=0 base_expected=80 overkill_ok=1 base_ok=1`,
+   `overkill_expected=1 base_expected=91 overkill_ok=1 base_ok=1`,
+   `a40_bustboth_probe: MATCH_ORIGINAL (fails=0)`. Baseline `af2ddd78` build:
+   `MISMATCH_ORIGINAL (fails=1)` with 155/160 (see Findings). Agent-21 probe
+   recompiled against final build: `23/23 PASS, 0 FAIL`.
+10. **p20 / playthrough** - `p20_trace_tool.py validate` PASS, `check-golden`
+    PASS, `run_parity.py validate` VALID (770 records, 106,429 B sha256
+    `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`);
+    `dg_playthrough.exe --repo-root wt-final` twice identical; determinism 3
+    runs identical; agent-31 acceptance 2 runs PASS; a47 scoring flow 79/79.
+11. **Parity unittest** - `python -X utf8 -m unittest discover -s tests\parity
+    -p "test_*.py"` on `wt-final` -> `Ran 410 tests in 399.743s`, `OK
+    (skipped=4)`.
+12. **Lifecycle probe** - `powershell -File
+    tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 -BuildDir build-final
+    -CandidateRoot wt-final -OutJson ev_final\lifecycle_final.json` -> build
+    and run exit 0, summary `{"checks":61,"passed":61,"failed":0}`.
+13. **Merge check** - `git diff e4803e4d5 -- src tests/gameplay
+    tests/event_runtime tests/scoring_ui tests/ps4_app CMakeLists.txt` -> 0
+    lines; `git diff --stat e4803e4d5` shows only additive files + my report
+    update.
+14. **Not verified / blocked** - no PS4 hardware/console run (PENDING 0/12);
+    no live original runtime capture (`B_RUNTIME_CAPTURE`); `B_BP_BYTECODE`,
+    `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` remain BLOCKED.
+
+### Round 3 verification (previous round)
 
 All commands run on host Windows from `C:\dgps4-a40\repo` / `C:\dgps4-a40`
 (MinGW-w64 g++ 14.2.0, CMake + Ninja, .NET SDK 11.0.101, CUE4Parse
@@ -616,7 +937,30 @@ probe itself uses stdlib only, Capstone optional).
 
 ## Handoff / Next steps
 
-### Round 3 handoff (current)
+### Round 4 handoff (current)
+
+- **Owner a20 / integrator (fix12):** `origin/agent-40/help-fix12` now contains
+  final tree `e4803e4d5` plus additive agent-40 Round 4 artifacts (report,
+  evidence, exe probe tool, parity unittest, README row). Production/test/tool
+  diff vs `e4803e4d5` is empty; it is safe to fast-forward/merge the additive
+  deliverables or cherry-pick the Round 4 commit. The IsFamOverkill
+  player-busted gate is verified fixed on the final tree by original-exe
+  disassembly (32/32), live host probe (BustBoth 80 vs baseline 155, control 91)
+  and agent-21 probe (23/23).
+- **Remaining for `fix12 done`:** PS4 console evidence is still 0/12 PENDING;
+  `B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`,
+  `B_SHOW_GROWTH_LEFT` remain BLOCKED residuals (documented in owner report).
+  No code defect was found in `e4803e4d5` during Round 4.
+- **Re-run commands:** `python -X utf8
+  tools\parity\fix12_agent40_isfamoverkill_exe_probe.py --out
+  reports\evidence\fix12\agent-40\isfamoverkill_exe_probe.json` and `python -X
+  utf8 -m unittest tests.parity.test_fix12_agent40_isfamoverkill_probe -v`;
+  `python compile_probe.py wt-final build-final probe\a40_probe_final.exe
+  probe\a40_bustboth_probe.cpp` then run `probe\a40_probe_final.exe`.
+- **Branch state:** `agent-40/help-fix12` = merge of `e4803e4d5`; no
+  production source changed; no force-push; only the helper branch modified.
+
+### Round 3 handoff (previous round)
 
 - **Owner agent-31 / a25 / a30 / a4 (F2 fix guidance):** in
   `BustBartenderState`, gate the `WB_CoinFlip` `show_widget` + `coin_flip_ui`

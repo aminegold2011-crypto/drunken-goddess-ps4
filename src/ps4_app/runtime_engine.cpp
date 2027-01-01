@@ -839,6 +839,19 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
       // (instead of the events being stored only as per-execution data).
       if (event_router && story_state) {
+        // fix12 helper agent-2 r4: RuntimeSaveService lives on the shared
+        // EventRouter for the whole engine session, so new_endings_recorded()
+        // is a lifetime counter. Snapshot it before routing THIS launch's
+        // script events so gameplay_endings_recorded is a per-launch delta
+        // (consistent with the other per-launch gameplay_* status fields).
+        // A retry/new round in the same process re-dispatches achieve_ending
+        // for an id already in the profile; original AchieveEnding impl
+        // 0x144e051a0 dedup-skips it, so this launch records 0 new endings and
+        // the lifetime read would wrongly repeat/grow the count.
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        const int endings_recorded_before =
+            runtime_save != nullptr ? runtime_save->new_endings_recorded() : 0;
         const dg::gameplay::session::StoryEventRouteSummary routed =
             dg::gameplay::session::route_script_events(
                 script_runner->executions(), *event_router);
@@ -849,11 +862,9 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         // (repeated achieve_ending ids / ids already in the loaded save are
         // not counted again; routed.count_kind("achieve_ending") is the raw
         // dispatched event count).
-        const dg::event_runtime::RuntimeSaveService* runtime_save =
-            event_router->runtime_save();
         status.gameplay_endings_recorded =
             runtime_save != nullptr
-                ? runtime_save->new_endings_recorded()
+                ? runtime_save->new_endings_recorded() - endings_recorded_before
                 : routed.count_kind("achieve_ending");
         status.gameplay_ending_shows = routed.count_kind("show_ending");
         status.gameplay_ending_hides = routed.count_kind("hide_ending");
@@ -881,6 +892,25 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_board_visible = board.visible;
         status.gameplay_board_last_show_speed = board.last_show_board_speed;
         status.gameplay_board_last_hide_speed = board.last_hide_board_speed;
+        // fix12 helper agent-37: expose the routed decoded growth-widget
+        // command state (ShowGrowthScreen 0x144d86f30 /
+        // ShowGrowthScreenLeftOnly +0x2e8 0x144d872c0 / ShowLevelUp
+        // 0x144d890b0) applied over RuntimeState.presentation.growth_widget.
+        const auto& growth = story_state->presentation.growth_widget;
+        status.gameplay_growth_widget_commands = growth.total_commands();
+        status.gameplay_growth_screen_commands =
+            growth.show_growth_screen_commands;
+        status.gameplay_growth_screen_left_only_commands =
+            growth.show_growth_screen_left_only_commands;
+        status.gameplay_show_level_up_commands = growth.show_level_up_commands;
+        status.gameplay_growth_widget_is_level_up_only =
+            growth.is_level_up_only;
+        status.gameplay_growth_widget_command = growth.command_name;
+        status.gameplay_growth_widget_retry_override_key =
+            growth.retry_override_key;
+        status.gameplay_growth_widget_retry_hidden = growth.retry_hidden;
+        status.gameplay_growth_widget_retry_text_key =
+            growth.resolve_retry_text_key();
       }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
@@ -926,12 +956,21 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       }
       // RuntimeHooks::persist_profile -> PersistenceService::save_profile
       // -> profile.sav; returns true (no-op) when persistence is disabled,
-      // sets status.last_error and returns false on a save failure.
-      (void)search_runtime->persist();
+      // sets status.last_error and returns false on a save failure. The
+      // in-memory mirror above is updated either way, but only report the
+      // write-back as persisted (and truthful persisted_* fields) when the
+      // save actually succeeded; a failed save fails launch_gameplay just
+      // like begin_new_game's profile save.
+      const bool persisted = search_runtime->persist();
       if (persistence) {
         status.has_game_save = persistence->has_game_save();
       }
-      status.gameplay_progress_written_back = true;
+      status.gameplay_progress_written_back = persisted;
+      if (!persisted) {
+        return fail(error, status.last_error.empty()
+                               ? std::string("gameplay profile persist failed")
+                               : status.last_error);
+      }
       status.gameplay_persisted_has_won_against_fam =
           merged.has_won_against_fam;
       status.gameplay_persisted_achieved_ending_count =

@@ -26,9 +26,9 @@
   },
   "candidate": {
     "binary": {
-      "bytes": 6731930,
+      "bytes": 6735081,
       "path": "dg_playthrough.exe",
-      "sha256": "f50b9464d8bbe4797939db5e2033441cc0f9f1603111c56552e4f242f101b6b2"
+      "sha256": "0c65a4866dcf40dcf3c8e3f3fa91be38591549d33a6fe7647f179ae02d0bda3d"
     },
     "docs_keywords": {
       "docs_bytes": 25861,
@@ -124,17 +124,25 @@
       }
     },
     "git": {
-      "branch": "a20-merge-tmp",
-      "head": "7e1e29a8057f14bf63f2df046b074f54c45f0cb0",
+      "branch": "agent-20/fix12",
+      "head": "168120a5f6b9ec46497091e4d248b481722fbfdc",
       "status_porcelain": [
-        "M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M analysis/parity/p20_agent9_host_integration.json",
-        " D reports/evidence/fix12/agent-20/pytest_parity.txt",
-        "?? reports/evidence/fix12/agent-20/ctest.txt",
-        "?? reports/evidence/fix12/agent-20/head_sha.txt",
-        "?? reports/evidence/fix12/agent-20/p20_av_cue_table_check.txt",
-        "?? reports/evidence/fix12/agent-20/p20_determinism.txt",
-        "?? reports/evidence/fix12/agent-20/session_tests.txt"
+        "M analysis/parity/p20_agent9_host_integration.json",
+        " M reports/evidence/fix12/agent-20/ctest.txt",
+        " M reports/evidence/fix12/agent-20/p20_agent31_acceptance.txt",
+        " M reports/evidence/fix12/agent-20/p20_agent47_scoring_flow_audit.json",
+        " M reports/evidence/fix12/agent-20/p20_agent47_scoring_flow_audit.txt",
+        " M reports/evidence/fix12/agent-20/p20_agent9_host_integration.txt",
+        " M reports/evidence/fix12/agent-20/p20_check_golden.txt",
+        " M reports/evidence/fix12/agent-20/p20_determinism.txt",
+        " M reports/evidence/fix12/agent-20/p20_trace_validate.txt",
+        " M reports/evidence/fix12/agent-20/p20_validate.txt",
+        " M reports/evidence/fix12/agent-20/par03_boundary_audit.json",
+        " M reports/evidence/fix12/agent-20/par03_boundary_audit.txt",
+        " M reports/evidence/fix12/agent-20/par03_independent_exe_audit.json",
+        " M reports/evidence/fix12/agent-20/par03_independent_exe_audit.txt",
+        " M reports/evidence/fix12/agent-20/pin_audit_verify.txt",
+        " M reports/evidence/fix12/agent-20/session_tests.txt"
       ]
     },
     "golden_manifest": {
@@ -187,7 +195,7 @@
       "docs": {
         "bytes": 25861,
         "path": "docs/parity_playthrough.md",
-        "sha256": "4a8023f19adf640f09bdeb8e2953f719d0db78b8ad20be0f30aa8c3bad904719"
+        "sha256": "6f77a4a84dc7af373871ec224bd97f8b4d0c1b27a3978ae118060f72b679e777"
       },
       "golden_manifest": {
         "bytes": 10278,

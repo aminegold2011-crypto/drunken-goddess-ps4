@@ -47,6 +47,7 @@
 #include "core/event.h"
 #include "core/state_machine.h"
 #include "gameplay/bar_rules.h"
+#include "gameplay/growth_widget_state.h"
 #include "gameplay/retry_save_state.h"
 #include "gameplay/scoring.h"
 
@@ -453,12 +454,17 @@ public:
     // restores the two BCS_SaveGame-persisted progress fields loaded from a
     // save into this session:
     //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original
-    //     MarkFamWon 0x144e0d530 tests/updates that save byte and returns true
-    //     only on 0->1, so a Continue from a save with bFamWon=true must see
-    //     fam_won()==true before the next T26 (CS_Battle_Win, not
-    //     CS_EVENT_010_00). Continue (PrepareNormalContinueFromTitle) never
-    //     clears the byte; New Game / Retry reset 0x144e106f0 clears it
-    //     (start_new_game_with_difficulty / reset_progress_for_new_game).
+    //     MarkFamWon 0x144e0d530 tests/updates that save byte (via save
+    //     pointer [this+0x3d8]) and returns true only on 0->1, so a Continue
+    //     from a save with bFamWon=true must see fam_won()==true before the
+    //     next T26 (CS_Battle_Win, not CS_EVENT_010_00). Continue
+    //     (PrepareNormalContinueFromTitle) never clears the byte. New Game
+    //     and Retry's ClearedToNewGame rebuild DeleteOldSave 0x144e11540 and
+    //     recreate the save (default false); Retry's retry-restore branches
+    //     (PendingToken1b0 / ConsumedContinue / RestoredLastBattle early
+    //     returns in 0x144e106f0) preserve save+0x1b8 and the progress
+    //     baseline; the Challenge tail 0x144e0e970 sets save+0x1b8=1 at
+    //     0x144e0ea8a (fix12 helper a49 audit).
     //   * AchievedEndingIDs [save+0x168] -> snapshot_.achieved_endings with
     //     order-preserving dedupe (AchieveEnding 0x144e051a0 appends only when
     //     absent; the arrays survive New Game / Retry reset 0x144e106f0).
@@ -889,7 +895,19 @@ struct SessionContext {
     // Finish Update entry 4367 -> Delay(0.2) @4400 -> entry 1650: true ->
     // NotifyGrowthFinished @1684 with NO WB_Choise/choice UI; false ->
     // ShowChoiseUI @1695.
+    // fix12 P03-C: this is the GA_MainGameState_GameOver-instance flag; the
+    // command-created WB_GameOver_C widgets configured by ShowGrowthScreen /
+    // ShowGrowthScreenLeftOnly / ShowLevelUp live in ctx.growth_widget below
+    // and never write this field.
     bool growth_is_level_up_only = false;
+    // fix12 P03-C: decoded growth-widget commands applied from the
+    // StoryScriptRunner event stream (show_growth_screen 0x144d86f30 /
+    // show_growth_screen_left_only virtual slot +0x2e8 0x144d872c0 /
+    // show_level_up 0x144d890b0). Each command creates a fresh WB_GameOver_C,
+    // so fields never carry over between commands; retry text resolution uses
+    // ResolveRetryButtonText 0x144e65ec0 (hidden -> "", override -> override,
+    // else SYS_05BTN_TTL_000). See gameplay/growth_widget_state.h.
+    GrowthWidgetState growth_widget;
     // F5 host seam: the port's growth simulation is synchronous, so the
     // original SkipButton-available window (ResetSkip @1082/SetSkipAvailable
     // (true) @1114 -> OnFinishUpdate @4367) would have zero length. When
@@ -967,6 +985,13 @@ struct SessionContext {
     //   hide_ending    -> hide_widget WB_Ending
     //   fade_in/out    -> presentation->start_camera_fade(duration)
     //   set_bgm_volume -> presentation->set_bgm_volume(volume)
+    // fix12 P03-C growth-widget commands:
+    //   show_growth_screen           -> growth_widget.apply_show_growth_screen(
+    //                                   retry_text_key)
+    //   show_growth_screen_left_only -> growth_widget.apply_show_growth_screen_left_only()
+    //   show_level_up                -> growth_widget.apply_show_level_up()
+    // (fresh WB_GameOver_C per command; no trace rows and no GameOver-state
+    // flag writes so existing full-round trace pins stay identical).
     // Only applies to StoryScriptRunner (MemoryScriptRunner/RecordingRunner
     // stand-ins emit no decoded events); consumed-index tracking makes it
     // idempotent across synchronous callbacks, pump() and nested run_script.

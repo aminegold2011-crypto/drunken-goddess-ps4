@@ -271,8 +271,6 @@ struct OverkillUiResult {
 // >= max(1, Rule.OverkillAlcoholMargin) with CDO margin 10,
 // player_status.byte_0x120 == 0) and resolves SYS_05BTN_ING_070. The default
 // path and hooks.overkill_predicate both report resolved=true.
-// player_busted mirrors the live player DrinkerStatus byte[+0x120] tested by
-// original IsFamOverkill 0x144df26b0 (a busted player returns false).
 // WB_OverkillBonus has no extracted widget tree (0 widgets in
 // analysis/ui/layouts), so no ScreenRuntime binding is attempted; the recovered
 // ctor/CDO layout, brush and 4 native children are exposed in the result.

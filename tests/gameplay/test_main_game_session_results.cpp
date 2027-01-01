@@ -2029,75 +2029,6 @@ DG_TEST(p86_recovered_victory_coin_default_in_session) {
     }
 }
 
-DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus) {
-    // Original IsFamOverkill 0x144df26b0 returns false when the live player
-    // DrinkerStatus byte[+0x120] is set (0x144df273c cmp byte ptr [rdx+0x120],0
-    // -> dl=1 -> 0x144df2763 test dl,dl; jne false). In BustBoth/BustPlayer
-    // the player is busted, so CalcVictoryCoinReward 0x144ded2b0 (call
-    // IsFamOverkill @0x144ded350, GetExcessAlcohol @0x144ded367) does not add
-    // Rule.OverkillCoinPerAlcohol(5) * excess.
-    {
-        // Both bust: player 8/14 + drink 40 -> 17/14; Fam 8/6 + drink 40 ->
-        // 17/6 (excess 11 >= margin 10). The pre-fix port recorded
-        // overkill=true excess=11 and paid 2*34 + 5*11 = 123 coins; the
-        // original pays base 2*34 = 68.
-        Rig rig;
-        rig.progress->set_coin(5);
-        rig.ctx().active_fam_rule_id = 0;
-        rig.ctx().has_miser_soul = false;
-        rig.ctx().player_intoxication = 8;
-        rig.ctx().fam_intoxication = 8;
-        rig.ctx().player_drink_id = 40;
-        rig.ctx().fam_drink_id = 40;
-        rig.enter(StateIndex::Cheer);
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
-        DG_CHECK(ctx.last_player_busted);
-        DG_CHECK(ctx.last_fam_busted);
-        DG_CHECK_EQ(ctx.player_intoxication, 17);
-        DG_CHECK_EQ(ctx.fam_intoxication, 17);
-        DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
-        DG_CHECK_EQ(ctx.overkill_excess, 0);
-        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
-                           "player=17/14 fam=17/6 excess=11 margin=10 "
-                           "overkill=false alcohol_score=34"));
-        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
-                           "base=68 coins=68 resolved=true"));
-        DG_CHECK(trace_has(ctx, "add_coin", "BustBoth",
-                           "amount=68 coin=5->73"));
-        DG_CHECK_EQ(rig.progress->coin(), 73);
-        DG_CHECK_EQ(ctx.last_coin_delta, 68);
-    }
-    {
-        // Control: Fam overflow 11 with a safe player (player 1/14, Fam 17/6
-        // -> BustBartender). player_busted=false keeps overkill=true:
-        // 2*(1+17) + 5*11 = 36 + 55 = 91 coins.
-        Rig rig;
-        rig.progress->set_coin(5);
-        rig.ctx().active_fam_rule_id = 0;
-        rig.ctx().has_miser_soul = false;
-        rig.ctx().player_intoxication = 0;
-        rig.ctx().player_alcohol_max = 14;
-        rig.ctx().fam_intoxication = 8;
-        rig.ctx().fam_alcohol_max = 6;
-        rig.ctx().player_drink_id = 10;
-        rig.ctx().fam_drink_id = 40;
-        rig.enter(StateIndex::Cheer);
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBartender"));
-        DG_CHECK(!ctx.last_player_busted);
-        DG_CHECK(ctx.last_fam_busted);
-        DG_CHECK_EQ(ctx.overkill_excess, 11);
-        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
-                           "player=1/14 fam=17/6 excess=11 margin=10 "
-                           "overkill=true alcohol_score=18"));
-        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
-                           "base=91 coins=91 resolved=true"));
-        DG_CHECK_EQ(ctx.last_coin_delta, 91);
-        DG_CHECK_EQ(rig.progress->coin(), 96);
-    }
-}
-
 DG_TEST(fix12_cheer_overkill_wiring_states_hooks_and_observer) {
     // Safe round: overkill is evaluated every Cheer even when nobody busts.
     {
@@ -3447,5 +3378,234 @@ DG_TEST(fix12a_result_script_command_order_matches_decoded) {
         DG_CHECK(flow == expected_flow);
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    }
+}
+
+DG_TEST(fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player) {
+    // fix12a agent-16: original IsFamOverkill 0x144df26b0 requires
+    // playerStatus.byte[+0x120] == 0 (0x144df273c cmp byte ptr [rdx+0x120], 0;
+    // 0x144df2745 mov dl,1; 0x144df2763 test dl,dl; jne -> false), and
+    // CalcVictoryCoinReward 0x144ded2b0 calls it at 0x144ded350 before adding
+    // Rule.OverkillCoinPerAlcohol(+0xf0, CDO 5) * GetExcessAlcohol(Fam).
+    // A Cheer where both Player and Fam bust (T22 BustBoth -> T27 CS_Battle_Draw
+    // -> AddCoinBattleWin) therefore excludes the overkill term even when Fam
+    // overflow >= Rule.OverkillAlcoholMargin(+0xec, CDO 10), because the live
+    // Player status byte is already 1 (busted). Bar-rule vector V128
+    // (target_busted=true) expects false.
+    Rig rig({}, false);  // deferred MemoryScriptRunner: async waits for pump
+    rig.progress->set_coin(0);
+    rig.ctx().active_fam_rule_id = 0;
+    rig.ctx().has_miser_soul = false;
+    // Rule 0 drink 10 adds +1 to both actors (see p86 tests above):
+    // Player 14/14 + 1 = 15/14 (busted); Fam 15/6 + 1 = 16/6 (overflow 10).
+    rig.ctx().player_intoxication = 14;
+    rig.ctx().player_alcohol_max = 14;
+    rig.ctx().fam_intoxication = 15;
+    rig.ctx().fam_alcohol_max = 6;
+    rig.ctx().player_drink_id = 10;
+    rig.ctx().fam_drink_id = 10;
+    rig.enter(StateIndex::Cheer);
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+    DG_CHECK(ctx.last_player_busted);
+    DG_CHECK(ctx.last_fam_busted);
+    DG_CHECK(ctx.last_bust_outcome == "BustBoth");
+    // Original: overkill=false because player status is busted => excess 0.
+    DG_CHECK_EQ(ctx.overkill_excess, 0);
+    DG_CHECK_EQ(ctx.battle_alcohol_score, 31);
+    DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                       "player=15/14 fam=16/6 excess=10 margin=10 overkill=false "
+                       "alcohol_score=31"));
+    DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                       "isBustedPlayer=true isBustedBartender=true"));
+    // Deferred CS_Battle_Draw: nothing awarded until the script body runs.
+    DG_CHECK(!trace_has(ctx, "victory_coin", "BustBoth"));
+    DG_CHECK_EQ(rig.progress->coin(), 0);
+    rig.session.pump(rig.machine);
+    rig.step();
+    const SessionContext& done = rig.ctx();
+    // Base = recovered level multiplier 2 * alcohol_score 31 = 62; no +5*10.
+    // Pre-fix this was base=112 (2*31 + 5*10) and coin 112.
+    DG_CHECK(trace_has(done, "victory_coin", "BustBoth",
+                       "base=62 coins=62 resolved=true unresolved="));
+    DG_CHECK(!trace_has(done, "victory_coin", "BustBoth", "base=112"));
+    DG_CHECK(trace_has(done, "add_coin", "BustBoth",
+                       "amount=62 coin=0->62"));
+    DG_CHECK_EQ(rig.progress->coin(), 62);
+    DG_CHECK_EQ(done.last_coin_delta, 62);
+    DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
+    DG_CHECK(trace_has(done, "restart_main_game", "BustBoth"));
+}
+
+DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline) {
+    // fix12 helper a49: ResetProgressForNewGame 0x144e106f0 early-returns for
+    // Blocked / PendingToken1b0 / ConsumedContinue / RestoredLastBattle
+    // before the ClearedToNewGame rebuild at 0x144e10ca9. Those branches and
+    // the rejected Challenge guard (+0x419 -> 0x144e0eb34 xor al,al; ret)
+    // must leave the progress baseline, fam_won (save+0x1b8),
+    // run_alcohol_consumed and reset_count untouched. Only ClearedToNewGame
+    // and a successful Challenge tail (0x144e0ea8a save+0x1b8=1) rebuild.
+    auto seed_progress = [](Rig& rig) {
+        rig.progress->set_lp(5);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.progress->set_run_alcohol_consumed(4);
+        DG_CHECK(rig.progress->mark_fam_won());
+    };
+    {
+        // RestoredLastBattle (RetryFromLastBattleOnRetry +0x1b4=1).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        rig.step();
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
+                           "K[40] @1252 lp=5"));
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "Ending_01",
+                           "branch=RestoredLastBattle returned=true"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+    }
+    {
+        // ConsumedContinue (RetryFromSearchOnRetry +0x1b6=1).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=ConsumedContinue returned=true"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                        std::string("From=Continue?"));
+        }
+    }
+    {
+        // PendingToken1b0 (dword[+0x1b0] != 0).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.ctx().retry_state->dword_1b0 = 7;
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=PendingToken1b0 returned=true"));
+    }
+    {
+        // Blocked (+0x418) -> returned=false; no progress change.
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->flag_418 = true;
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=Blocked returned=false"));
+    }
+    {
+        // Challenge + guard +0x419 -> 0x144e0eb34 returns false; no rebuild.
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_challenge_flag_3f0 = 1;
+        rig.ctx().retry_state->flag_419 = true;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=Challenge returned=false"));
+    }
+    {
+        // Successful Challenge tail (0x144e0e970): rebuild + save+0x1b8=1
+        // (0x144e0ea8a), so fam_won is true after the reset.
+        Rig rig;
+        seed_progress(rig);
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.ctx().retry_challenge_flag_3f0 = 1;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=Challenge returned=true"));
+    }
+    {
+        // ClearedToNewGame (engaged, +0x1b4==0, +0x1b6==0, no token):
+        // new-game rebuild runs and clears fam_won (fresh save default).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_search_on_retry(false);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=ClearedToNewGame returned=true"));
     }
 }

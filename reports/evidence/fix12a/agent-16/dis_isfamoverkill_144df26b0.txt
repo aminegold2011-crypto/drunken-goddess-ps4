@@ -1,0 +1,65 @@
+; Original shipping exe IsFamOverkill 0x144df26b0
+; exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+; sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+; image base: 0x140000000
+000144df26b0: 48895c2408               mov qword ptr [rsp + 8], rbx
+000144df26b5: 4889742410               mov qword ptr [rsp + 0x10], rsi
+000144df26ba: 57                       push rdi
+000144df26bb: 4883ec20                 sub rsp, 0x20
+000144df26bf: 488b99b8000000           mov rbx, qword ptr [rcx + 0xb8]
+000144df26c6: 33f6                     xor esi, esi
+000144df26c8: 488bf9                   mov rdi, rcx
+000144df26cb: 4885db                   test rbx, rbx
+000144df26ce: 742e                     je 0x144df26fe
+000144df26d0: 403835e962b203           cmp byte ptr [rip + 0x3b262e9], sil
+000144df26d7: 488b9b40030000           mov rbx, qword ptr [rbx + 0x340]
+000144df26de: 740d                     je 0x144df26ed
+000144df26e0: 4885db                   test rbx, rbx
+000144df26e3: 741c                     je 0x144df2701
+000144df26e5: 488bcb                   mov rcx, rbx
+000144df26e8: e8b37b62fc               call 0x14141a2a0
+000144df26ed: 4885db                   test rbx, rbx
+000144df26f0: 740f                     je 0x144df2701
+000144df26f2: 488bcb                   mov rcx, rbx
+000144df26f5: e8d67dfbff               call 0x144daa4d0
+000144df26fa: 8bf0                     mov esi, eax
+000144df26fc: eb03                     jmp 0x144df2701
+000144df26fe: 488bde                   mov rbx, rsi
+000144df2701: 488b87d0020000           mov rax, qword ptr [rdi + 0x2d0]
+000144df2708: 4885c0                   test rax, rax
+000144df270b: 7412                     je 0x144df271f
+000144df270d: 8b80ec000000             mov eax, dword ptr [rax + 0xec]
+000144df2713: b901000000               mov ecx, 1
+000144df2718: 3bc1                     cmp eax, ecx
+000144df271a: 0f4cc1                   cmovl eax, ecx
+000144df271d: eb05                     jmp 0x144df2724
+000144df271f: b80a000000               mov eax, 0xa
+000144df2724: 488b8fb0000000           mov rcx, qword ptr [rdi + 0xb0]
+000144df272b: 4885c9                   test rcx, rcx
+000144df272e: 7419                     je 0x144df2749
+000144df2730: 488b9140030000           mov rdx, qword ptr [rcx + 0x340]
+000144df2737: 4885d2                   test rdx, rdx
+000144df273a: 740d                     je 0x144df2749
+000144df273c: 80ba2001000000           cmp byte ptr [rdx + 0x120], 0
+000144df2743: 7404                     je 0x144df2749
+000144df2745: b201                     mov dl, 1
+000144df2747: eb02                     jmp 0x144df274b
+000144df2749: 32d2                     xor dl, dl
+000144df274b: 4885db                   test rbx, rbx
+000144df274e: 7429                     je 0x144df2779
+000144df2750: 4885c9                   test rcx, rcx
+000144df2753: 7424                     je 0x144df2779
+000144df2755: 4883b94003000000         cmp qword ptr [rcx + 0x340], 0
+000144df275d: 741a                     je 0x144df2779
+000144df275f: 3bf0                     cmp esi, eax
+000144df2761: 7c16                     jl 0x144df2779
+000144df2763: 84d2                     test dl, dl
+000144df2765: 7512                     jne 0x144df2779
+000144df2767: b001                     mov al, 1
+000144df2769: 488b5c2430               mov rbx, qword ptr [rsp + 0x30]
+000144df276e: 488b742438               mov rsi, qword ptr [rsp + 0x38]
+000144df2773: 4883c420                 add rsp, 0x20
+000144df2777: 5f                       pop rdi
+000144df2778: c3                       ret 
+000144df2779: 488b5c2430               mov rbx, qword ptr [rsp + 0x30]
+000144df277e: 32c0                     xor al, al

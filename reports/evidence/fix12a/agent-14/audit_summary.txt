@@ -1,0 +1,58 @@
+fix12a helper agent-14 evidence summary
+=======================================
+Repo branch: agent-14/help-fix12a
+Base: origin/agent-25/fix12a @ 9157966291f13a73a4b940cebc49c86167b22dfd
+Code commit: 5c0b84ec (int32 ending token round-trip + persist-failure truthfulness)
+Build: C:\dgps4-a14\work\build14 (Ninja, Release, MinGW g++ 14.2.0, CMake 3.31.6)
+Original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+Original exe sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (matches expected)
+
+1. Owner final head 91579662 baseline (before my fixes)
+   cmake/ninja build: 80 incremental targets, BUILD_EXIT=0 (completed 673-target Release build)
+   ctest --test-dir work\build14 --output-on-failure -j 4: EXIT=0, 205/205 passed (ctest_final.log)
+   python tools/parity/fix12a_agent52_polarity_bridge_audit.py --repo-root . --original-root C:\dgps4-cache\original
+     checked=42 passed=42 failed=0 -> PASS (a52_polarity_bridge.*)
+   python tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe <orig exe>
+     checked=36 passed=36 failed=0 skipped=0 -> PASS (a53_polarity.*)
+   python tools/gameplay/fix12a_agent56_restart_audit.py --exe <orig exe> --repo . --json
+     passed=26/26, EXIT=0 (a56_restart.json)
+   python tools/parity/fix12_script_command_spec.py --repo . --exe <orig exe> --quiet
+     PASS: 81 script checks, 7 exe checks (spec.txt)
+   python tools/parity/fix12_condition_default_probe.py --repo . --exe <orig exe> --json-out ...
+     PASS: 11/11 offline checks, 7/7 exe checks (condition.txt, condition.json)
+   python tools/parity/fix12_agent6_coin_flow_order_audit.py --repo . --quiet --json ...
+     PASS: 93/93 checks (a6_coin_order.*)
+   python tools/parity/fix12a_agent19_result_command_audit.py --repo . --json-out ...
+     PASS: 1 result-script run, 7 checks, 0 mismatches, trace hash 84d8b725fc947348 (a19_result_command.*)
+   python tools/gameplay/fix12a_agent28_abort_callback_audit.py --json ...
+     EXIT=0 (a28_abort.*)
+   python tools/parity/fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir work\build14 --out ...
+     pass=1 checks=26/26 skipped=0 errors=0 (a9_save_load.*)
+   python tools/parity/fix12_pin_consistency_audit.py --repo-root . --build-dir work\build14 --json-out ...
+     verdict=PASS, pins 40 checked, 0 stale/missing; r15 598/153/84d8b725fc947348,
+     seed12345 598/e8295db5d337a882, p20 770/768/106429/a079ce1b... (pin_consistency.*)
+   python tools/parity/fix12_agent57_overkill_branch_audit.py --json-out ...
+     EXIT=0 PASS (a57_overkill.*)
+
+2. A/B bridge test (tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp)
+   Old source (owner 91579662 + only new test): EXIT=1, 10 failed checks (bridge_ab_old.txt):
+     6 int32 ending-token checks (invalid_ending_tokens 5 vs 2, export/reload/bridge lists drop -5, 2000000000, 2147483647)
+     4 persist-failure checks (!launched, !gameplay_progress_written_back, persisted_achieved_ending_count 0, error text)
+   Fixed source: EXIT=0 "dg_fix12_agent9_saved_progress_bridge_tests: all passed" (bridge_ab_fixed.txt)
+
+3. Final tree after fixes (commit 5c0b84ec)
+   ninja build EXIT=0; ctest 205/205 passed (ctest_final.log)
+   a52 audit (updated semantics) 42/42 PASS; a9 audit 26/26 PASS; pin 40/0 PASS;
+   a53 36/36, a56 26/26, spec 81+7, condition 11+7, a6 93/93, a19 7/0, a28 exit 0, a57 PASS
+
+4. OPEN residual on owner final head: a16 IsFamOverkill player-busted (+0x120) gate
+   On owner 91579662 scoring.cpp:1887 & 2152 still hardcode status_obj["byte_0x120"]=0
+   (original IsFamOverkill 0x144df26b0 checks cmp byte ptr [rdx+0x120],0 on player status).
+   python <a16 audit from 1a51af47> --exe <orig exe> --repo repo --json on unfixed tree:
+     passed=26 failed=14 (a16_overkill_busted_owner_head.json)
+   a16 branch origin/agent-16/help-fix12a @ 1a51af47: git apply --check on my tree EXIT=0.
+   Combined local test (my 5c0b84ec + a16 1a51af47 applied, not committed by me):
+     ninja build EXIT=0; ctest 205/205 (ctest_combined_a14_a16.log);
+     bridge test all passed (combined_bridge_test.txt);
+     a16 audit passed=40 failed=0 (a16_overkill_busted_combined.json);
+     a52 42/42 (combined_a52.txt); pin audit PASS 40/0.

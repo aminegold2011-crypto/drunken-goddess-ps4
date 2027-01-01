@@ -1,0 +1,91 @@
+fix12 agent-40 Round 4: independent verification of final owner tree
+========================================================================
+
+owner branch origin/agent-20/fix12 head : e4803e4d575538a8bf11ecc4c0193ae2850bd9c5
+final source tree (report claim)        : 508a14892488d57702706581ccea5fb8484d1be0
+worktree                                 : C:\dgps4-a40\work\fix12-final-a40\wt-final @ HEAD
+build dir                                : C:\dgps4-a40\work\fix12-final-a40\build-final (fresh configure + ninja -j 4, exit 0, 675 targets)
+original exe                             : 151393064 B sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+[ctest]
+  100% tests passed, 0 tests failed out of 206
+  Total Test time (real) =  29.32 sec
+
+[dg_gameplay_session_tests.exe]
+  Summary: 71/71 tests passed, 0 failed checks
+
+[fix12_pin_consistency_audit.py --repo-root wt-final --build-dir build-final]
+  fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a40\work\fix12-final-a40\wt-final build=C:\dgps4-a40\work\fix12-final-a40\build-final
+  r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+  r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+  p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+  artifact analysis/gameplay/r15_full_round_trace.txt: OK
+  artifact analysis/parity/p20_full_playthrough.trace.jsonl: OK
+  artifact analysis/parity/p20_trace_golden.json: OK
+  pins: 54 checked, 0 stale/missing
+
+[par03_boundary_audit.py]
+  vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+  defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
+
+[par03_independent_exe_audit.py]
+  checks=216 passed=216 failed=0 verdict=PASS
+
+[tools/gameplay/p07_validate.py]
+  [data]     hashes 5/5 PASS
+  [vectors]  476/476 PASS units=30
+  [dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+  [constants] 111/111 PASS
+  OVERALL PASS
+
+[helper audits on wt-final]
+  a16 overkill-busted audit : Summary: 40/40 checks passed, 0 failed
+  a28 abort-callback audit  : fix12a agent-28 abort callback audit: 45/45 checks passed
+  a37 growth-widget audit   : summary: 59/59 checks passed, 0 failed
+  a49 retry-branch audit    : 72/72 checks passed; VERDICT: PASS
+  a57 overkill exe audit    : checks=8 passed=8 failed=0 verdict=PASS
+  duplicate DG guards       : RESULT PASS (exit 0)
+
+[p20 / playthrough]
+  validate        : PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+  check-golden    : PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+  run_parity      : VALID trace=analysis/parity/p20_full_playthrough.trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+  dg_playthrough1 : ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a40\work\fix12-final-a40\ev_final\pt_run1.trace.jsonl
+  dg_playthrough2 : ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a40\work\fix12-final-a40\ev_final\pt_run2.trace.jsonl
+  determinism     : PASS determinism runs=3 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+  agent31 accept  : PASS (p20 acceptance run, 2 runs) | traces: identical=True sha256=['a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77', 'a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77'] bytes=[106429, 106429]
+  agent47 scoring : checks passed: 79/79 | RESULT: PASS (p86 scoring/result transitions conform)
+
+[agent-40 independent runtime probes on build-final libs]
+  a40_bustboth_probe:
+    [BustBoth-A] outcome=BustBoth player=19/14 fam=21/6 excess=0 score=40 coin_delta=80 coin=85
+      trace t=1 overkill|Cheer|player=19/14 fam=21/6 excess=15 margin=10 overkill=false alcohol_score=40
+      trace t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+      trace t=1 victory_coin|BustBoth|base=80 coins=80 resolved=true unresolved=
+      trace t=1 add_coin|BustBoth|amount=80 coin=5->85
+      RESULT overkill_expected=0 base_expected=80 overkill_ok=1 base_ok=1
+    [BustBartender-B] outcome=BustBartender player=1/14 fam=17/6 excess=11 score=18 coin_delta=91 coin=96
+      trace t=1 overkill|Cheer|player=1/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=18
+      trace t=1 busted_select|Cheer|isBustedPlayer=false isBustedBartender=true
+      trace t=1 victory_coin|BustBartender|base=91 coins=91 resolved=true unresolved=
+      trace t=1 add_coin|BustBartender|amount=91 coin=5->96
+      RESULT overkill_expected=1 base_expected=91 overkill_ok=1 base_ok=1
+    a40_bustboth_probe: MATCH_ORIGINAL (fails=0)
+  agent-21 overkill_player_busted_probe (recompiled by agent-40):
+    PASS bridge apply_fam_overkill(player_busted=true) -> false
+    PASS bridge apply_fam_overkill(player_busted=false) -> true
+    overkill_player_busted_probe: 23/23 PASS, 0 FAIL
+
+[parity python unittest on wt-final]
+  ----------------------------------------------------------------------
+  Ran 410 tests in 399.743s
+  
+  OK (skipped=4)
+
+[lifecycle probe (tool/gameplay/fix12_lifecycle_probe/run_probe.ps1)]
+  {"checks":61,"passed":61,"failed":0}
+
+[residuals]
+  PS4 hardware/console parity: PENDING (0/12); no console run on this host.
+  B_RUNTIME_CAPTURE / B_RETRY_OPTION_BYTES / B_SHOW_GROWTH_LEFT / B_BP_BYTECODE
+  live-capture items remain BLOCKED; all evidence here is static original-exe + host.

@@ -358,15 +358,10 @@ struct VictoryCoinInput {
   int game_level_index = 1;
   int player_level = 1;
   int overkill_excess = 0;
+  bool player_busted = false; // live playerStatus.byte[+0x120] (1 when busted)
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
-  // Player DrinkerStatus.busted (byte[+0x120] != 0, IsBusted 0x144cf8d30).
-  // Original CalcVictoryCoinReward 0x144ded2b0 -> IsFamOverkill 0x144df26b0
-  // loads the live player status and returns false whenever this flag is set
-  // (BustBoth / BustPlayer), suppressing the +OverkillCoinPerAlcohol * excess
-  // bonus. Recovered from the original shipping executable.
-  bool player_busted = false;
 };
 
 struct LevelProgress {
@@ -910,10 +905,6 @@ struct OverkillEvaluation {
   std::vector<ScoringEvent> events;
 };
 
-// player_busted mirrors the original live player DrinkerStatus byte[+0x120]
-// (IsFamOverkill 0x144df26b0: 0x144df273c cmp byte ptr [rdx+0x120], 0;
-// je ...; mov dl,1; ... 0x144df2763 test dl,dl; jne return false). When true
-// the original predicate returns false even if Fam excess >= margin.
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
                                      const ScoringHooks& hooks = ScoringHooks{},
                                      bool player_busted = false);

@@ -1083,7 +1083,7 @@ DG_TEST(overkill_is_data_only_because_widget_tree_is_empty)
     const auto boundary_false = sui::bind_overkill(binder, 109, 100);
     DG_CHECK(!boundary_false.evaluation.overkill);
     DG_CHECK_EQ(boundary_false.evaluation.excess, 9);
-    // Original IsFamOverkill 0x144df26b0 rejects a busted player
+    // fix12a agent-16: IsFamOverkill 0x144df26b0 rejects a busted player
     // (playerStatus.byte[+0x120] != 0) even at excess 20 >= margin 10.
     const auto busted_player = sui::bind_overkill(binder, 120, 100, {}, true);
     DG_CHECK(!busted_player.evaluation.overkill);

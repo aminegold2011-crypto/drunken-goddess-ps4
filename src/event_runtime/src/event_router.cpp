@@ -61,6 +61,28 @@ std::string payload_string(const Json& payload, std::string_view key) {
   return std::string();
 }
 
+// FText payload extraction: the typed command handler emits both
+// "<field>_key" (StringTableEntry key) and "<field>" (raw FText struct); fall
+// back to the struct's "key" member when only the struct is present.
+std::string payload_text_key(const Json& payload, std::string_view key_field,
+                             std::string_view struct_field) {
+  const std::string direct = payload_string(payload, key_field);
+  if (!direct.empty()) {
+    return direct;
+  }
+  if (!payload.is_object()) {
+    return std::string();
+  }
+  const Json* value = payload.find(struct_field);
+  if (value != nullptr && value->is_object()) {
+    const Json* key = value->find("key");
+    if (key != nullptr && key->is_string()) {
+      return key->as_string();
+    }
+  }
+  return std::string();
+}
+
 bool payload_number(const Json& payload, std::string_view key, double* out) {
   if (!payload.is_object() || out == nullptr) {
     return false;
@@ -351,6 +373,24 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
+  } else if (event.kind == "show_growth_screen") {
+    // BCS_ChobiCommand_ShowGrowthScreen Execute 0x144d86f30: fresh
+    // WB_GameOver_C (CreateWidget 0x143dc77f0) with IsLevelUpOnly (+0x328) = 0,
+    // RetryText override (+0x330) = decoded RetryText key (all 8 decoded
+    // exports carry SYS_05BTN_END_020) and hide byte (+0x340) = 0.
+    state_.presentation.growth_widget.apply_show_growth_screen(
+        payload_text_key(payload, "retry_text_key", "retry_text"));
+  } else if (event.kind == "show_growth_screen_left_only") {
+    // BCS_ChobiCommand_ShowGrowthScreenLeftOnly overrides the fresh-widget
+    // configuration virtual slot (+0x2e8 -> 0x144d872c0): IsLevelUpOnly = 0,
+    // empty retry override, hide byte +0x340 = 1; no inheritance from a
+    // previous growth command.
+    state_.presentation.growth_widget.apply_show_growth_screen_left_only();
+  } else if (event.kind == "show_level_up") {
+    // BCS_ChobiCommand_ShowLevelUp Execute 0x144d890b0: fresh WB_GameOver_C
+    // with IsLevelUpOnly = 1, empty retry override, hide byte = 0; binds
+    // OnGrowthFinished (0x144d89400) which opens WB_LevelUpOk.
+    state_.presentation.growth_widget.apply_show_level_up();
   } else if (event.kind == "tilt_board") {
     // BCS_ChobiCommand_TiltBoard Execute 0x144d74c60: cmd byte +0x98 (Reset)
     // chooses actor effect 0x144e42f40 (Reset=true) or 0x144e428b0
