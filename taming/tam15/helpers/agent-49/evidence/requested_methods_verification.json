@@ -1,0 +1,502 @@
+{
+ "task": "tam15",
+ "auditor": "agent-49",
+ "role": "helper",
+ "description": "Owner-requested verification of PickLanguage, Slide::GetImages, DemoShowcase::.ctor, ButtonFx::Update and Build against recovered Assembly-CSharp IL, raw baseline, fresh ILSpy11 decompile and a18 override.",
+ "inputs": {
+  "il_filtered_sha256": "77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83",
+  "il_full_dump_sha256": "1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7",
+  "dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+  "a18_sha256": "bdfe1ff8ecebfd5fdf65ef8cbcd6659cc7719b358d037d2962f77516a6ead262",
+  "a18_bytes": 53265,
+  "baseline_sha256": "b9141298f24ddd2d5600375809a34b1a0b1f55a5e1e5630e46f13ff1d981e2fe",
+  "ilspy_sha256": "a4f1530d92b50f65778a4941e22de19111d059604ff0cf08eeb50b0d9cdb1421",
+  "a49_labelled": {
+   "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+   "bytes": 54429,
+   "lines": 1923,
+   "hypothesis_count": 17
+  }
+ },
+ "checks_summary": {
+  "total": 49,
+  "pass": 49,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "IL: int[3] newarr (ldc.i4 3; newarr Int32)",
+   "ok": true,
+   "detail": "IL lines 4041-4260"
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "IL: UIText::get_Language() called exactly once",
+   "ok": true,
+   "detail": "count=1"
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "IL: order[0]=UIText.Language, order[1]=2, order[2]=1 (3 stelem contexts)",
+   "ok": true,
+   "detail": "stelem contexts=3; IL lines 4041-4260"
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "IL: images null/empty guard (ldarg images; ldlen; ldc.i4 0; ceq)",
+   "ok": true,
+   "detail": "first ins=['br IL_01f4', 'ldarg images', 'ldlen', 'conv.i4', 'ldc.i4 0', 'ceq']"
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "a18: int[] order = new int[3]; order[0]=UIText.Language; order[1]=2; order[2]=1",
+   "ok": true,
+   "detail": "a18 L1270-1295"
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "a18: first loop index bounds+null check and second fallback loop with return null",
+   "ok": true,
+   "detail": "a18 L1270-1295"
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "check": "a18: 0 active markers / 0 HYPOTHESIS labels (logic IL-confirmed)",
+   "ok": true,
+   "detail": "a18 L1270-1295"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "IL: new List<Sprite>() + exactly 2 PickLanguage(Sprite[]) calls + 2 List<Sprite>.Add",
+   "ok": true,
+   "detail": "new_list=True PickLanguage=2 Add=2"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "IL: Slide::morePoses loaded and null-checked (ldnull; op_Inequality)",
+   "ok": true,
+   "detail": "morePoses loads=1"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "IL: 1 unresolved call @18101C140 (inlined GetEnumerator) + 1 unmanaged load [v221]",
+   "ok": true,
+   "detail": "unresolved=True unmanaged=True"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "IL: unmanaged load immediately feeds one PickLanguage call (line gap <= 6)",
+   "ok": true,
+   "detail": "PickLanguage lines=[136, 187] unmanaged load line=132"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "a18: List<Sprite> list = new List<Sprite>(); PickLanguage(images); morePoses != null; foreach (Shot morePose in morePoses)",
+   "ok": true,
+   "detail": "a18 L31-54"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "a18: morePose != null guard + PickLanguage(morePose.images) + two list.Add + return list",
+   "ok": true,
+   "detail": "a18 L31-54"
+  },
+  {
+   "method": "Slide::GetImages",
+   "check": "a18: Shot has Sprite[] images as the only Sprite[] member (morePose.images forced)",
+   "ok": true,
+   "detail": "Slide::images is Sprite[]; Shot::images is Sprite[]"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL: 15 ldstr in order (8 ui.demo keys, 3 link labels, 3 urls, Scenes/StartMenu)",
+   "ok": true,
+   "detail": "IL ldstr count=15"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "a18 ctor: 8 ui.demo keys present in IL order",
+   "ok": true,
+   "detail": "a18 L1831-1914"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "a18 ctor: 3 links (Patreon, Ci-en, X) + urls + titleSceneName",
+   "ok": true,
+   "detail": "links/urls/titleSceneName"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL: 4x (ldc.i4 5; newarr Sprite) + 4x stfld Shot::images",
+   "ok": true,
+   "detail": "newarr=4 stfld=4"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "a18 ctor: 4x images = new Sprite[5]",
+   "ok": true,
+   "detail": "count=4"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: fadeSeconds = 0.5f",
+   "ok": true,
+   "detail": "IL line 12703, immediate ['ldc.r4 0.5']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: poseSeconds = 3.5f",
+   "ok": true,
+   "detail": "IL line 12706, immediate ['ldc.r4 3.5']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: poseFadeSeconds = 0.8f",
+   "ok": true,
+   "detail": "IL line 12709, immediate ['ldc.r4 0.8']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: chapterHoldSeconds = 2.5f",
+   "ok": true,
+   "detail": "IL line 12742, immediate ['ldc.r4 2.5']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: chapterFadeSeconds = 0.8f",
+   "ok": true,
+   "detail": "IL line 12745, immediate ['ldc.r4 0.8']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: requestedShot = -1 (ldc.i8 4294967295 -1)",
+   "ok": true,
+   "detail": "IL line 12748, immediate ['ldc.i8 4294967295']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: showOnLoadAfterChoice = true (ldc.i4 1)",
+   "ok": true,
+   "detail": "IL line 12700, ['ldc.i4 1']"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: backgroundColor = Color32(14, 11, 10, 255) (0xFF0A0B0E)",
+   "ok": true,
+   "detail": "IL stfld line 12714, ldc.i8 4278848270 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: frameColor = Color32(232, 210, 174, 255) (0xFFAED2E8)",
+   "ok": true,
+   "detail": "IL stfld line 12719, ldc.i8 4289647336 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: textColor = Color32(243, 232, 216, 255) (0xFFD8E8F3)",
+   "ok": true,
+   "detail": "IL stfld line 12724, ldc.i8 4292405491 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: subTextColor = Color32(185, 169, 150, 255) (0xFF96A9B9)",
+   "ok": true,
+   "detail": "IL stfld line 12729, ldc.i8 4288063929 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: sColor = Color32(241, 82, 98, 255) (0xFF6252F1)",
+   "ok": true,
+   "detail": "IL stfld line 12734, ldc.i8 4284633841 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: mColor = Color32(55, 112, 208, 255) (0xFFD07037)",
+   "ok": true,
+   "detail": "IL stfld line 12739, ldc.i8 4291850295 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL+a18: chapterColor = Color32(230, 194, 110, 255) (0xFF6EC2E6)",
+   "ok": true,
+   "detail": "IL stfld line 12751, ldc.i8 4285448934 present=True"
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "check": "IL: 0 NoteDecompilerIssue notes in .ctor; a18 0 markers / 0 HYPOTHESIS",
+   "ok": true,
+   "detail": "note_counts={}"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "IL: types/fields used (hovering, pressing, k, fill, label, localScale, Transform, unscaledDeltaTime, Vector3.one)",
+   "ok": true,
+   "detail": "IL lines 479-846"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "IL constants: ldc.r4 7 (k step), 18 (press step), 3 (smoothstep), 1, -1, 0 present",
+   "ok": true,
+   "detail": "ldc.r4 counts={'ldc.r4 1': 6, 'ldc.r4 -1': 1, 'ldc.r4 7': 1, 'ldc.r4 3': 1, 'ldc.r4 18': 1}"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "IL: Graphic::set_color called exactly twice (fill + label)",
+   "ok": true,
+   "detail": "count=2"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "IL erasure confirmed: Mathf::Abs / Mathf::Clamp01 / Mathf::Sign / Color::Lerp / ldc.r4 0.04 / ButtonFx::hoverScale absent",
+   "ok": true,
+   "detail": "notes={'unmanaged_load': 1, 'stack_or_operand_warning': 1}"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "a18 Update: Mathf.Abs + Mathf.Sign step toward target with unscaledDeltaTime * 7f",
+   "ok": true,
+   "detail": "a18 L135-162"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "a18 Update: smoothstep k*k*(3f-2f*k) + Mathf.Clamp01 + press step dt*18 + 0.04f shrink",
+   "ok": true,
+   "detail": "a18 L135-162"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "a18 Update: hoverScale multiplier + Vector3.one * localScale + 2x Color.Lerp targets",
+   "ok": true,
+   "detail": "a18 L135-162"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "a18 source has HYPOTHESIS labels for this inferred tween formula (NEW FINDING: untagged in a18)",
+   "ok": true,
+   "detail": "a18 L135-162 HYPOTHESIS count=0"
+  },
+  {
+   "method": "ButtonFx::Update",
+   "check": "a49 labelled copy adds exactly 1 HYPOTHESIS label on ButtonFx.Update",
+   "ok": true,
+   "detail": "a49 labelled lines [137]"
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "check": "IL: RVA 0x16084 / 12,922 B / 34 NoteDecompilerIssue (9 unresolved + 25 unmanaged)",
+   "ok": true,
+   "detail": "notes={'unresolved_call': 9, 'unmanaged_load': 25}"
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "check": "IL: GetTypeFromHandle=73, SetParent=8, Stretch=8, NewText=7, NewImage=5, NewRow=2, SetActive=3",
+   "ok": true,
+   "detail": "call counts match a18 audit"
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "check": "IL constants: 0.585, 0.245, 0.165, 0.33, 0.42, -4",
+   "ok": true,
+   "detail": "constants present"
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "check": "IL: 20 stfld sites to 19 distinct DemoShowcase fields (zoomRoot stored twice); no surviving call site to Build (call count 0)",
+   "ok": true,
+   "detail": "field stores=20 distinct=19 zoomRoot=2"
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "check": "a18 Build: 0 markers, 3 in-method HYPOTHESIS labels (4th is block comment before method)",
+   "ok": true,
+   "detail": "a18 L1603-1742 HYPOTHESIS=3"
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "check": "a18: Build() called lazily from PlayRoutine state 0 (HYPOTHESIS)",
+   "ok": true,
+   "detail": "Build(); call present in a18"
+  }
+ ],
+ "methods": [
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "rva": "0x1482c",
+   "code_size": 600,
+   "dump_lines": "4041-4260",
+   "a18_lines": "1270-1295",
+   "a18_hypothesis_labels": 0,
+   "labelled_hypothesis_labels": 0,
+   "status": "IL_CONFIRMED",
+   "il_confirmed": [
+    "int[] order = new int[3]; order[0]=UIText.Language; order[1]=2; order[2]=1 (stelem IL lines)",
+    "images null/empty guard; first loop returns images[order[i]] when in range and non-null",
+    "fallback loop returns first non-null images[j]; else return null"
+   ],
+   "inferred_lost": [
+    "only a trailing Cpp2IL stack warning; no logic loss"
+   ]
+  },
+  {
+   "method": "Slide::GetImages",
+   "rva": "0x1b4cb4",
+   "code_size": 398,
+   "dump_lines": "55-218",
+   "a18_lines": "31-54",
+   "a18_hypothesis_labels": 0,
+   "labelled_hypothesis_labels": 0,
+   "status": "IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL",
+   "il_confirmed": [
+    "List<Sprite> list = new List<Sprite>(); sprite = PickLanguage(images); if (sprite != null) list.Add(sprite)",
+    "if (morePoses != null) foreach (Shot morePose in morePoses) [raw baseline: if (obj != null)] -> PickLanguage(...) -> if != null list.Add",
+    "List<Shot>.Enumerator Dispose + MoveNext loop plumbing; unresolved @18101C140 is the inlined GetEnumerator"
+   ],
+   "inferred_lost": [
+    "unmanaged load [v221 @ stack_-30+10] replaces the morePose.images argument; a18 fills morePose.images - forced by Shot's only Sprite[] field (Shot::images); raw baseline L52 shows PickLanguage((Sprite[])0)"
+   ]
+  },
+  {
+   "method": "DemoShowcase::.ctor",
+   "rva": "0x1a2d8",
+   "code_size": 2718,
+   "dump_lines": "11936-12798",
+   "a18_lines": "1831-1914",
+   "a18_hypothesis_labels": 0,
+   "labelled_hypothesis_labels": 0,
+   "status": "IL_CONFIRMED",
+   "il_confirmed": [
+    "8 ui.demo.* static slide keys, 3 link labels/urls, titleSceneName Scenes/StartMenu (15 ldstr in order)",
+    "4x Sprite[5] Shot::images; fadeSeconds 0.5, poseSeconds 3.5, poseFadeSeconds 0.8, chapterHoldSeconds 2.5, chapterFadeSeconds 0.8",
+    "showOnLoadAfterChoice true; requestedShot -1 (ldc.i8 4294967295)",
+    "7 packed Color32 constants match a18 ctor values exactly (bg/frame/text/subText/s/m/chapter)"
+   ],
+   "inferred_lost": []
+  },
+  {
+   "method": "ButtonFx::Update",
+   "rva": "0x1b4fbc",
+   "code_size": 916,
+   "dump_lines": "479-846",
+   "a18_lines": "135-162",
+   "a18_hypothesis_labels": 0,
+   "labelled_hypothesis_labels": 1,
+   "status": "PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18",
+   "il_confirmed": [
+    "fields hovering/pressing/k/fill/label read/written; Transform localScale get+set; Time.unscaledDeltaTime calls",
+    "ldc.r4 constants 7, 18, 3, 1, -1, 0; Vector3::one; Graphic::set_color x2"
+   ],
+   "inferred_lost": [
+    "Mathf.Abs, Mathf.Sign, Mathf.Clamp01, Color.Lerp calls, 0.04f press factor and hoverScale multiplier are absent from the lifted IL",
+    "a18's tween formula (Clamp01 step bounds, 0.04f shrink, 1+(hoverScale-1)*num4, Color.Lerp targets) is inferred; untagged in a18, HYPOTHESIS-labelled in a49's copy"
+   ]
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "rva": "0x16084",
+   "code_size": 12922,
+   "dump_lines": "6493-10498",
+   "a18_lines": "1603-1742",
+   "a18_hypothesis_labels": 3,
+   "labelled_hypothesis_labels": 4,
+   "status": "PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE",
+   "il_confirmed": [
+    "20 GameObject names, 73 GetTypeFromHandle, call counts (SetParent 8, Stretch 8, NewText 7, NewImage 5, NewRow 2, SetActive 3)",
+    "20 stfld sites covering 19 distinct DemoShowcase fields (zoomRoot stored twice); constants 0.585, 0.245, 0.165, 0.33, 0.42, -4; sortingOrder 500; CanvasScaler/AspectRatioFitter enums"
+   ],
+   "inferred_lost": [
+    "stack arguments of NewText/NewImage/NewRow/Stretch erased in lifted pseudo-IL -> layout geometry/font/alignment HYPOTHESIS",
+    "Build has no surviving call site -> lazy call from PlayRoutine state 0 HYPOTHESIS"
+   ]
+  }
+ ],
+ "new_findings": [
+  "ButtonFx::Update (IL lines 479-846, RVA 0x1b4fbc, 916 B) is a 7th inferred-semantics site not tagged HYPOTHESIS in a18 source: lifted IL keeps the fields/constants (hovering/pressing/k, dt*7, dt*18, smoothstep k*k*(3-2k), Vector3.one, localScale, 2x Graphic.set_color) but loses Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets. a18 fills these with an inferred tween; blocker kind reclassified isolated_il_note -> partial_il_loss (blocker counts now partial 6 / isolated 17 / body_lost 2 / pseudo 1).",
+  "a49 labelled copy adds exactly one HYPOTHESIS comment on ButtonFx::Update (17 labels total; 54,429 B, 1,923 lines, sha256 1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1); same compile 0 errors / 0 markers and 12,256/110/278/276 totals, 0 regressions.",
+  "PickLanguage, Slide::GetImages and DemoShowcase::.ctor are IL-confirmed (no missing labels needed): ctor also matches all 7 packed Color32 constants (backgroundColor 0xFF0A0B0E, frameColor 0xFFAED2E8, textColor 0xFFD8E8F3, subTextColor 0xFF96A9B9, sColor 0xFF6252F1, mColor 0xFFD07037, chapterColor 0xFF6EC2E6).",
+  "Fake-pass scan clean: 0 TODO/FIXME/NotImplemented/placeholder/HACK/unsafe/Cpp2IL///IL_/NoteDecompilerIssue/Method not found @ in a18; all 7 NotSupportedException throws are compiler-generated IEnumerator.Reset() bodies; the single `return null;` is PickLanguage's IL-confirmed fallback; 20 explicit `throw new NullReferenceException()` vs 13 in raw baseline are Cpp2IL null-check expansions, not placeholders."
+ ],
+ "placeholder_fake_pass_scan": {
+  "TODO": 0,
+  "FIXME": 0,
+  "NotImplemented": 0,
+  "placeholder": 0,
+  "HACK": 0,
+  "unsafe": 0,
+  "Cpp2IL": 0,
+  "//IL_": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0,
+  "NotSupportedException_count": 7,
+  "NotSupportedException_lines": [
+   304,
+   396,
+   615,
+   719,
+   861,
+   1048,
+   1163
+  ],
+  "all_NotSupportedException_inside_IEnumerator_Reset": true,
+  "NotSupportedException_enclosing": [
+   [
+    304,
+    "void IEnumerator.Reset()"
+   ],
+   [
+    396,
+    "void IEnumerator.Reset()"
+   ],
+   [
+    615,
+    "void IEnumerator.Reset()"
+   ],
+   [
+    719,
+    "void IEnumerator.Reset()"
+   ],
+   [
+    861,
+    "void IEnumerator.Reset()"
+   ],
+   [
+    1048,
+    "void IEnumerator.Reset()"
+   ],
+   [
+    1163,
+    "void IEnumerator.Reset()"
+   ]
+  ],
+  "throw_new_NullReferenceException": 20,
+  "baseline_throw_new_NullReferenceException": 13,
+  "return_null_lines": [
+   [
+    1294,
+    "return null;"
+   ]
+  ],
+  "missing_hypothesis_labels_in_a18": 7,
+  "a49_labelled_hypothesis_count": 17,
+  "a49_labelled_hypothesis_lines": [
+   137,
+   452,
+   463,
+   473,
+   771,
+   940,
+   1020,
+   1117,
+   1447,
+   1455,
+   1474,
+   1530,
+   1542,
+   1603,
+   1688,
+   1730,
+   1737
+  ],
+  "a49_labelled_sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1"
+ }
+}

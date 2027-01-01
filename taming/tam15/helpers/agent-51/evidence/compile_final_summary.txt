@@ -1,0 +1,30 @@
+tam15 helper agent-51 — FacePartTransitions.cs compile evidence
+==============================================================
+Compiler: dotnet SDK 10.0.405 Roslyn csc.dll
+  C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll
+  sha256 74086c14eeabdd5d9ab7e071c39b2a83ce05e8d232a1aab95009ab56f50412cf
+Refs: 271 DLLs (unityrefs/refs2 + real Unsafe)
+Real System.Runtime.CompilerServices.Unsafe.dll
+  sha256 01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9
+
+Command:
+  python tools13/compile_real.py --src final_src --log final.log --json final.json --refs "C:\dgps4-a51\work\tam15\unityrefs\refs2" --real-unsafe "C:\dgps4-a51\work\tam15\System.Runtime.CompilerServices.Unsafe.dll"
+
+Harness stdout (final tree = canonical wave-3 baseline + delivered FacePartTransitions.cs):
+  {"rc": 1, "sources": 388, "refs": 271, "errors": 12426, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+  top codes: [('CS0030', 6626), ('CS1061', 1295), ('CS0019', 1225), ('CS0266', 744), ('CS0122', 680), ('CS0037', 651), ('CS0029', 281), ('CS0023', 209), ('CS0104', 169), ('CS0117', 147), ('CS1503', 77), ('CS1510', 67)]
+
+Canonical baseline (vevidence/compile_after.json, compiled with the same harness):
+  errors 12849, files_with_errors 111, files_zero_error 277, files_zero_error_zero_markers 275, markers_total 23496
+  FacePartTransitions.cs: 423 errors / 446 markers
+
+After (delivered override):
+  errors 12426, files_with_errors 110, files_zero_error 278, files_zero_error_zero_markers 276, markers_total 23050
+  FacePartTransitions.cs: 0 errors / 0 markers
+  Delta: -423 errors, -446 markers; changed files: only FacePartTransitions.cs; error/marker regressions: none
+
+Delivered file:
+  taming/tam15/helpers/agent-51/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs
+  28396 B, 0 lines, sha256 24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee
+  markers: //IL_ 0, NoteDecompilerIssue 0, Method not found @ 0
+  HYPOTHESIS: 15 labels; IL-confirmed: 10 labels

@@ -1,0 +1,71 @@
+DemoShowcase IL evidence verification (agent-49, tam15) against local dump
+DLL sha256 7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9 bytes 3726848
+full dump sha256 1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7 bytes 27212913
+filtered class IL LF sha256 77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83 bytes 385550
+summary: {'total': 65, 'pass': 65, 'fail': 0}
+
+[PASS] full IL dump size 27,212,913 B and sha256 1ad39138... :: size=27212913 sha256=1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7
+[PASS] filtered class IL (LF, trailing newline stripped) 385,550 B sha256 77eb0560... :: LF bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83; CRLF local copy bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83
+[PASS] Build RVA 0x16084, code 12922 B, dump lines 6493-10498, 3321 IL lines :: rva=0x16084 code=12922 lines=6493-10498 il_lines=3321
+[PASS] PlayRoutine.MoveNext RVA 0x1b5a30, code 118 B, lines 1850-1906 :: rva=0x1b5a30 code=118 lines=1850-1906 il_lines=30
+[PASS] ShowChapter.MoveNext RVA 0x1b5eb4, code 106 B, lines 2509-2564 :: rva=0x1b5eb4 code=106 lines=2509-2564 il_lines=26
+[PASS] Build ldstr GameObject names in IL order (unique) :: unique=['DemoShowcase', 'Card', 'Content', 'Sub', 'Links', 'Chapter', 'Label', 'ChapterLine', 'Title', 'Slide', 'CaptureArea', 'View', 'Zoom', 'Accent', 'Caption', 'Dots', 'ClickHint', 'Frame', 'Capture', 'CaptureNext'] raw_count=30
+[PASS] Build call count Type::GetTypeFromHandle == 73 :: got=73
+[PASS] Build call count Transform::SetParent == 8 :: got=8
+[PASS] Build call count DemoShowcase::Stretch == 8 :: got=8
+[PASS] Build call count DemoShowcase::NewText == 7 :: got=7
+[PASS] Build call count DemoShowcase::NewImage == 5 :: got=5
+[PASS] Build call count DemoShowcase::NewRow == 2 :: got=2
+[PASS] Build call count RoundedSprite::Apply == 1 :: got=1
+[PASS] Build call count Canvas::get_isRootCanvas == 1 :: got=1
+[PASS] Build call count Canvas::set_overrideSorting == 1 :: got=1
+[PASS] Build call count Canvas::set_sortingOrder == 1 :: got=1
+[PASS] Build call count Canvas::set_renderMode == 1 :: got=1
+[PASS] Build call count CanvasScaler::set_referenceResolution == 1 :: got=1
+[PASS] Build call count AspectRatioFitter::set_aspectMode == 1 :: got=1
+[PASS] Build call count AspectRatioFitter::set_aspectRatio == 1 :: got=1
+[PASS] Build call count RectTransform::set_pivot == 1 :: got=1
+[PASS] Build call count Text::set_fontStyle == 1 :: got=1
+[PASS] Build call count RectTransform::set_offsetMin == 1 :: got=1
+[PASS] Build call count RectTransform::set_offsetMax == 1 :: got=1
+[PASS] Build call count RectTransform::set_sizeDelta == 2 :: got=2
+[PASS] Build call count GameObject::SetActive == 3 :: got=3
+[PASS] Build call count CanvasGroup::set_blocksRaycasts == 3 :: got=3
+[PASS] Build call count CanvasGroup::set_interactable == 3 :: got=3
+[PASS] Build call count Graphic::set_color == 2 :: got=2
+[PASS] Build call count newobj GameObject == 8 :: got=8
+[PASS] Build has 34 NoteDecompilerIssue sites :: got=34 categories={'unresolved_call': 9, 'unmanaged_load': 25}
+[PASS] Build stfld assigns all 19 DemoShowcase fields :: stfld_demo_fields=['cardContent', 'cardGroup', 'cardSub', 'cardTitle', 'chapterGroup', 'chapterLabel', 'chapterLine', 'chapterName', 'clickHint', 'dotRow', 'linkRow', 'rootGroup', 'slideAccent', 'slideCaption', 'slideGroup', 'slideImage', 'slideImageNext', 'slideTitle', 'zoomRoot'] missing=[]
+[PASS] Build contains IL literal `ldc.r4 1.7777778` :: present
+[PASS] Build contains IL literal `ldc.r4 0.585` :: present
+[PASS] Build contains IL literal `ldc.i4 500` :: present
+[PASS] Build contains IL literal `ldc.r4 1080` :: present
+[PASS] Build contains IL literal `ldc.r4 0.245` :: present
+[PASS] Build contains IL literal `ldc.r4 0.165` :: present
+[PASS] Build contains IL literal `ldc.r4 0.33` :: present
+[PASS] Build contains IL literal `ldc.r4 0.42` :: present
+[PASS] Build contains IL literal `ldc.r4 -4` :: present
+[PASS] Build IL Canvas::set_renderMode with ldc.i4 0 (ScreenSpaceOverlay) :: matched
+[PASS] Build IL Canvas::set_overrideSorting with ldc.i4 1 :: matched
+[PASS] Build IL Canvas::set_sortingOrder with ldc.i4 500 :: matched
+[PASS] Build IL CanvasScaler m_UiScaleMode = 1 (ScaleWithScreenSize) :: matched
+[PASS] Build IL CanvasScaler m_ScreenMatchMode = 1 (Expand) :: matched
+[PASS] Build IL AspectRatioFitter::set_aspectMode with ldc.i4 3 (FitInParent) :: matched
+[PASS] Build IL AspectRatioFitter::set_aspectRatio 1.7777778 :: matched
+[PASS] Build IL Text::set_fontStyle with ldc.i4 1 (Bold) :: matched
+[PASS] Build IL RoundedSprite::Apply(..., 8f) call site :: matched
+[PASS] Build IL CanvasScaler::set_referenceResolution call site :: matched
+[PASS] Build IL AddComponent<CanvasScaler> in fallback branch :: matched
+[PASS] Build IL AddComponent<GraphicRaycaster> in fallback branch :: matched
+[PASS] Build IL FindObjectsByType<Canvas> call site :: matched
+[PASS] Build IL Canvas::get_isRootCanvas call site :: matched
+[PASS] Build IL same-scene check via get_scene :: matched
+[PASS] Build has no surviving call site (only def/end) :: sites=[(10498, '} // end of method DemoShowcase::Build')]
+[PASS] .ctor IL strings == the same 8 ui.demo.* static keys (set equality; IL order s_normal, s1, m_normal, m1) :: IL order=['ui.demo.s_normal.title', 'ui.demo.s_normal.caption', 'ui.demo.s1.title', 'ui.demo.s1.caption', 'ui.demo.m_normal.title', 'ui.demo.m_normal.caption', 'ui.demo.m1.title', 'ui.demo.m1.caption']
+[PASS] PlayRoutine.MoveNext stub has unmanaged load + indirect jump notes :: notes=['Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]', 'Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)', 'Unmanaged memory load: [v47 @ stack_8_v2+10]', 'Unmanaged memory load: [v47 @ stack_8_v2+10]']
+[PASS] PlayRoutine.MoveNext state-range check ldc.i4 11 / cgt :: 
+[PASS] ShowChapter.MoveNext state-range check ldc.i4 8 / cgt :: 
+[PASS] ShowChapter.MoveNext stub has unmanaged load + indirect jump notes :: notes=['Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]', 'Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)']
+[PASS] PlayRoutine.MoveNext 30 IL lines :: got=30
+[PASS] ShowChapter.MoveNext 26 IL lines :: got=26
+[PASS] Awake 12 B, Start 409 B, Play 129 B :: DemoShowcase::Awake=12; DemoShowcase::Start=409; DemoShowcase::Play=129

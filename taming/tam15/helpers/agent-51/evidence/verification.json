@@ -1,0 +1,81 @@
+{
+ "task": "tam15",
+ "helper": "agent-51",
+ "target": "FacePartTransitions.cs",
+ "canonical_baseline_source": "vevidence/compile_after.json (wave-3 merged baseline after tam13)",
+ "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll (sha256 74086c14eeabdd5d9ab7e071c39b2a83ce05e8d232a1aab95009ab56f50412cf)",
+ "refs": {
+  "count": 271,
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9"
+ },
+ "sources": 388,
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "target_errors": 423,
+  "target_markers": 446
+ },
+ "after": {
+  "errors": 12426,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23050,
+  "target_errors": 0,
+  "target_markers": 0
+ },
+ "delta": {
+  "errors": -423,
+  "markers": -446,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "target_errors": -423,
+  "target_markers": -446
+ },
+ "conservation": {
+  "files_compared": 388,
+  "changed_files": [
+   {
+    "file": "FacePartTransitions.cs",
+    "errors_before": 423,
+    "errors_after": 0,
+    "markers_before": 446,
+    "markers_after": 0
+   }
+  ],
+  "error_regressions": [],
+  "marker_regressions": [],
+  "exact_single_file_delta": true
+ },
+ "override": {
+  "path": "taming/tam15/helpers/agent-51/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+  "bytes": 28396,
+  "lines": 1051,
+  "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "hypothesis_labels": 15,
+  "il_confirmed_labels": 10
+ },
+ "a29_prior_override": {
+  "sha256": "5a4ceb0a9c4400b1822591cd38f96effc961272a9de634efebd931c4058abab0",
+  "bytes": 22125,
+  "note": "prior tam08 helper agent-29 reconstruction audited and amended (null-guard corrections + HYPOTHESIS labels)"
+ },
+ "raw388_baseline": {
+  "path": "raw388/FacePartTransitions.cs",
+  "bytes": 109412,
+  "lines": 3457,
+  "sha256": "1b28ef042e2a2bb99b96e833eadd453244dfabc51db685313fb56d5b814f0683",
+  "errors": 423,
+  "markers": 446
+ },
+ "compile_command": "python tools13/compile_real.py --src final_src --log final.log --json final.json --refs C:\\dgps4-a51\\work\\tam15\\unityrefs\\refs2 --real-unsafe C:\\dgps4-a51\\work\\tam15\\System.Runtime.CompilerServices.Unsafe.dll"
+}

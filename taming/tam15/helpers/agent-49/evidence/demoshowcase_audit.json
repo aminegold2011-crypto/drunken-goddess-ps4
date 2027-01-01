@@ -1,0 +1,1880 @@
+{
+ "task": "tam15 helper agent-49 - DemoShowcase reconstructability audit",
+ "auditor": "agent-49",
+ "candidate": {
+  "origin": "origin/agent-18/help-tam13 @ 523ff0f2 (taming/overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs, identical copy under taming/tam13/helpers/agent-18/)",
+  "path_local": "C:\\dgps4-a49\\work\\tam15\\a18\\DemoShowcase.cs",
+  "bytes": 53265,
+  "lines": 1915,
+  "sha256": "bdfe1ff8ecebfd5fdf65ef8cbcd6659cc7719b358d037d2962f77516a6ead262",
+  "markers": 0,
+  "safety_scans": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0,
+   "unsafe": 0,
+   "Cpp2IL": 0,
+   "HYPOTHESIS": 8
+  },
+  "hypothesis_sites": [
+   {
+    "line": 451,
+    "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
+   },
+   {
+    "line": 462,
+    "text": "// Call order, page order and the lock seconds below are inferred and remain HYPOTHESIS."
+   },
+   {
+    "line": 472,
+    "text": "// HYPOTHESIS: Build() has no surviving call site in the recovered IL (its body is"
+   },
+   {
+    "line": 770,
+    "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
+   },
+   {
+    "line": 1595,
+    "text": "// HYPOTHESIS: the lifted pseudo-IL erased the stack arguments of every NewText/NewImage/"
+   },
+   {
+    "line": 1680,
+    "text": "// HYPOTHESIS layout: the line stretches across the centre; sizeDelta uses the recovered"
+   },
+   {
+    "line": 1722,
+    "text": "// HYPOTHESIS: the recovered IL shows two stacked capture Images with the second one"
+   },
+   {
+    "line": 1729,
+    "text": "// HYPOTHESIS layout: small vertical accent bar left of the slide title; the lifted IL"
+   }
+  ],
+  "hypothesis_count": 8,
+  "compile": "0 errors / 0 active markers on canonical wave-3 baseline; 0 regressions in other 387 files"
+ },
+ "baseline_raw_cpp2il": {
+  "path": "C:\\dgps4-a49\\work\\tam15\\baseline\\DemoShowcase.cs",
+  "bytes": 138228,
+  "sha256": "b9141298f24ddd2d5600375809a34b1a0b1f55a5e1e5630e46f13ff1d981e2fe",
+  "errors": 593,
+  "markers": 679
+ },
+ "fresh_ilspy11": {
+  "path": "C:\\taming\\ilspy_all\\DemoShowcase.cs",
+  "bytes": 158666,
+  "sha256": "a4f1530d92b50f65778a4941e22de19111d059604ff0cf08eeb50b0d9cdb1421",
+  "errors": 18,
+  "markers": 766
+ },
+ "tam08_wip": {
+  "path": "C:\\dgps4-a49\\work\\tam15\\a18\\tam08_wip_DemoShowcase.cs",
+  "bytes": 89056,
+  "sha256": "351ac731f164f8d683c2dc5f37038914e06b662a2e28b3fe3f156e421f6523ed",
+  "methods_with_markers": [
+   {
+    "type": "DemoShowcase/_003CPlayRoutine_003Ed__53",
+    "name": "MoveNext",
+    "lines": "450-463",
+    "markers": 4
+   },
+   {
+    "type": "DemoShowcase/_003CShowChapter_003Ed__55",
+    "name": "MoveNext",
+    "lines": "633-649",
+    "markers": 2
+   },
+   {
+    "type": "DemoShowcase",
+    "name": "Build",
+    "lines": "1372-2795",
+    "markers": 43
+   }
+  ],
+  "markers_total": 49
+ },
+ "il": {
+  "source": "C:\\taming\\_xfer\\DemoShowcase.class.il.txt (filtered from Assembly-CSharp.full.il.txt)",
+  "full_dump_bytes": 27212913,
+  "full_dump_sha256": "1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7",
+  "filtered_class_il_lf_bytes": 385550,
+  "filtered_class_il_lf_sha256": "77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83",
+  "dll_variant": {
+   "bytes": 3726848,
+   "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+  },
+  "method_count": 92,
+  "total_il_lines": 8458,
+  "total_note_sites": 142,
+  "note_categories": {
+   "unresolved_call": 55,
+   "unmanaged_load": 59,
+   "stack_or_operand_warning": 21,
+   "indirect_jump": 3,
+   "invalid_instruction": 2,
+   "indirect_call": 2
+  },
+  "methods_with_notes": 26
+ },
+ "compile_delta": {
+  "baseline": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "candidate_a18": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12256,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "delta": {
+   "errors": -593,
+   "files_with_errors": -1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1
+  },
+  "changed_error_files": {
+   "DemoShowcase.cs": [
+    593,
+    0
+   ]
+  },
+  "changed_marker_files": {
+   "DemoShowcase.cs": [
+    679,
+    0
+   ]
+  },
+  "error_regressions": {},
+  "marker_regressions": {},
+  "demo_errors": [
+   593,
+   0
+  ],
+  "demo_markers": [
+   679,
+   0
+  ]
+ },
+ "alternative_fresh_ilspy_compile": {
+  "description": "fresh ILSpy11 decompile (C:\\taming\\ilspy_all\\DemoShowcase.cs) dropped into canonical baseline",
+  "totals": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 18,
+   "files_with_errors": 1,
+   "files_zero_error": 387,
+   "files_zero_error_zero_markers": 275
+  },
+  "demo_errors": 18,
+  "demo_markers": 766,
+  "error_codes": null,
+  "note": "18 errors are ALL CS1525 invalid expression term 'ref' from ILSpy '(T)(ref x)' artifacts; fixing those 18 sites would reach 0 errors but 766 active markers remain (591 //IL_ + 120 NoteDecompilerIssue + 55 Method not found @)."
+ },
+ "a18_methods_vs_il": [
+  {
+   "cs_type": "DemoShowcase/Slide",
+   "cs_method": "GetImage",
+   "cs_lines": "26-29",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "Slide::GetImage",
+   "il_rva": "0x1b4c94",
+   "il_code_size": 20,
+   "il_dump_lines": "35-53",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/Slide",
+   "cs_method": "GetImages",
+   "cs_lines": "31-54",
+   "cs_lines_count": 24,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "Slide::GetImages",
+   "il_rva": "0x1b4cb4",
+   "il_code_size": 398,
+   "il_dump_lines": "55-218",
+   "il_note_count": 3,
+   "il_note_categories": {
+    "unresolved_call": 1,
+    "unmanaged_load": 1,
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase/Slide",
+   "cs_method": "Slide",
+   "cs_lines": "56-60",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/Shot",
+   "cs_method": "Shot",
+   "cs_lines": "68-71",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/ButtonFx",
+   "cs_method": "Setup",
+   "cs_lines": "104-113",
+   "cs_lines_count": 10,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "ButtonFx::Setup",
+   "il_rva": "0x1b4efc",
+   "il_code_size": 81,
+   "il_dump_lines": "350-401",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/ButtonFx",
+   "cs_method": "OnPointerEnter",
+   "cs_lines": "115-118",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "ButtonFx::OnPointerEnter",
+   "il_rva": "0x1b4f5c",
+   "il_code_size": 12,
+   "il_dump_lines": "403-420",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/ButtonFx",
+   "cs_method": "OnPointerExit",
+   "cs_lines": "120-123",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "ButtonFx::OnPointerExit",
+   "il_rva": "0x1b4f74",
+   "il_code_size": 12,
+   "il_dump_lines": "422-439",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/ButtonFx",
+   "cs_method": "OnPointerDown",
+   "cs_lines": "125-128",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "ButtonFx::OnPointerDown",
+   "il_rva": "0x1b4f8c",
+   "il_code_size": 12,
+   "il_dump_lines": "441-458",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/ButtonFx",
+   "cs_method": "OnPointerUp",
+   "cs_lines": "130-133",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "ButtonFx::OnPointerUp",
+   "il_rva": "0x1b4fa4",
+   "il_code_size": 12,
+   "il_dump_lines": "460-477",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/ButtonFx",
+   "cs_method": "Update",
+   "cs_lines": "135-162",
+   "cs_lines_count": 28,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "ButtonFx::Update",
+   "il_rva": "0x1b4fbc",
+   "il_code_size": 916,
+   "il_dump_lines": "479-846",
+   "il_note_count": 2,
+   "il_note_categories": {
+    "unmanaged_load": 1,
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase/_003C_003Ec__DisplayClass64_0",
+   "cs_method": "_003CShowCard_003Eb__0",
+   "cs_lines": "170-173",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CFade_003Ed__57",
+   "cs_method": "_003CFade_003Ed__57",
+   "cs_lines": "214-218",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CFade_003Ed__57",
+   "cs_method": "MoveNext",
+   "cs_lines": "225-293",
+   "cs_lines_count": 69,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "'<Fade>d__57'::MoveNext",
+   "il_rva": "0x1b5468",
+   "il_code_size": 650,
+   "il_dump_lines": "1096-1345",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/_003CHoldOrClick_003Ed__54",
+   "cs_method": "_003CHoldOrClick_003Ed__54",
+   "cs_lines": "338-342",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CHoldOrClick_003Ed__54",
+   "cs_method": "MoveNext",
+   "cs_lines": "349-385",
+   "cs_lines_count": 37,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "'<HoldOrClick>d__54'::MoveNext",
+   "il_rva": "0x1b5798",
+   "il_code_size": 368,
+   "il_dump_lines": "1501-1638",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/_003CPlayRoutine_003Ed__53",
+   "cs_method": "_003CPlayRoutine_003Ed__53",
+   "cs_lines": "438-441",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CPlayRoutine_003Ed__53",
+   "cs_method": "MoveNext",
+   "cs_lines": "449-598",
+   "cs_lines_count": 150,
+   "markers": 0,
+   "hypothesis": 3,
+   "il_match": "'<PlayRoutine>d__53'::MoveNext",
+   "il_rva": "0x1b5a30",
+   "il_code_size": 118,
+   "il_dump_lines": "1850-1906",
+   "il_note_count": 4,
+   "il_note_categories": {
+    "unmanaged_load": 3,
+    "indirect_jump": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase/_003CPlayRoutine_003Ed__53",
+   "cs_method": "_003C_003Em__Finally1",
+   "cs_lines": "606-610",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CScaleLine_003Ed__56",
+   "cs_method": "_003CScaleLine_003Ed__56",
+   "cs_lines": "655-659",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CScaleLine_003Ed__56",
+   "cs_method": "MoveNext",
+   "cs_lines": "666-708",
+   "cs_lines_count": 43,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "'<ScaleLine>d__56'::MoveNext",
+   "il_rva": "0x1b5b84",
+   "il_code_size": 652,
+   "il_dump_lines": "2091-2351",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase/_003CShowChapter_003Ed__55",
+   "cs_method": "_003CShowChapter_003Ed__55",
+   "cs_lines": "757-761",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CShowChapter_003Ed__55",
+   "cs_method": "MoveNext",
+   "cs_lines": "768-850",
+   "cs_lines_count": 83,
+   "markers": 0,
+   "hypothesis": 1,
+   "il_match": "'<ShowChapter>d__55'::MoveNext",
+   "il_rva": "0x1b5eb4",
+   "il_code_size": 106,
+   "il_dump_lines": "2509-2564",
+   "il_note_count": 2,
+   "il_note_categories": {
+    "unmanaged_load": 1,
+    "indirect_jump": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase/_003CShowShots_003Ed__58",
+   "cs_method": "_003CShowShots_003Ed__58",
+   "cs_lines": "905-909",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CShowShots_003Ed__58",
+   "cs_method": "MoveNext",
+   "cs_lines": "916-1037",
+   "cs_lines_count": 122,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "'<ShowShots>d__58'::MoveNext",
+   "il_rva": "0x1b5fc4",
+   "il_code_size": 1749,
+   "il_dump_lines": "2725-3325",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "unresolved_call": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase/_003CWaitClick_003Ed__63",
+   "cs_method": "_003CWaitClick_003Ed__63",
+   "cs_lines": "1090-1094",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  },
+  {
+   "cs_type": "DemoShowcase/_003CWaitClick_003Ed__63",
+   "cs_method": "MoveNext",
+   "cs_lines": "1101-1152",
+   "cs_lines_count": 52,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "'<WaitClick>d__63'::MoveNext",
+   "il_rva": "0x1b6740",
+   "il_code_size": 746,
+   "il_dump_lines": "3485-3751",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "unresolved_call": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "PickLanguage",
+   "cs_lines": "1266-1266",
+   "cs_lines_count": 1,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::PickLanguage",
+   "il_rva": "0x1482c",
+   "il_code_size": 600,
+   "il_dump_lines": "4041-4260",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "PickLanguage",
+   "cs_lines": "1268-1268",
+   "cs_lines_count": 1,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::PickLanguage",
+   "il_rva": "0x1482c",
+   "il_code_size": 600,
+   "il_dump_lines": "4041-4260",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "PickLanguage",
+   "cs_lines": "1270-1295",
+   "cs_lines_count": 26,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::PickLanguage",
+   "il_rva": "0x1482c",
+   "il_code_size": 600,
+   "il_dump_lines": "4041-4260",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Awake",
+   "cs_lines": "1297-1300",
+   "cs_lines_count": 4,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::Awake",
+   "il_rva": "0x14abc",
+   "il_code_size": 12,
+   "il_dump_lines": "4304-4321",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "OnDestroy",
+   "cs_lines": "1302-1308",
+   "cs_lines_count": 7,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::OnDestroy",
+   "il_rva": "0x14ad4",
+   "il_code_size": 72,
+   "il_dump_lines": "4323-4365",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Start",
+   "cs_lines": "1310-1332",
+   "cs_lines_count": 23,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::Start",
+   "il_rva": "0x14b28",
+   "il_code_size": 409,
+   "il_dump_lines": "4367-4522",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Play",
+   "cs_lines": "1334-1345",
+   "cs_lines_count": 12,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::Play",
+   "il_rva": "0x14cd0",
+   "il_code_size": 129,
+   "il_dump_lines": "4524-4583",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "PlayRoutine",
+   "cs_lines": "1348-1356",
+   "cs_lines_count": 9,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::PlayRoutine",
+   "il_rva": "0x14d60",
+   "il_code_size": 80,
+   "il_dump_lines": "4585-4630",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "HoldOrClick",
+   "cs_lines": "1359-1365",
+   "cs_lines_count": 7,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::HoldOrClick",
+   "il_rva": "0x14dbc",
+   "il_code_size": 52,
+   "il_dump_lines": "4632-4665",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "ShowChapter",
+   "cs_lines": "1368-1374",
+   "cs_lines_count": 7,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::ShowChapter",
+   "il_rva": "0x14dfc",
+   "il_code_size": 54,
+   "il_dump_lines": "4667-4701",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "ScaleLine",
+   "cs_lines": "1377-1386",
+   "cs_lines_count": 10,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::ScaleLine",
+   "il_rva": "0x14e40",
+   "il_code_size": 96,
+   "il_dump_lines": "4703-4754",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Fade",
+   "cs_lines": "1389-1398",
+   "cs_lines_count": 10,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::Fade",
+   "il_rva": "0x14eac",
+   "il_code_size": 93,
+   "il_dump_lines": "4756-4806",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "ShowShots",
+   "cs_lines": "1401-1408",
+   "cs_lines_count": 8,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::ShowShots",
+   "il_rva": "0x14f18",
+   "il_code_size": 67,
+   "il_dump_lines": "4808-4848",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "ClickedOutside",
+   "cs_lines": "1410-1439",
+   "cs_lines_count": 30,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::ClickedOutside",
+   "il_rva": "0x14f68",
+   "il_code_size": 487,
+   "il_dump_lines": "4850-5035",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Breathing",
+   "cs_lines": "1441-1447",
+   "cs_lines_count": 7,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::Breathing",
+   "il_rva": "0x1515c",
+   "il_code_size": 44,
+   "il_dump_lines": "5037-5072",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "unresolved_call": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "SetDots",
+   "cs_lines": "1449-1481",
+   "cs_lines_count": 33,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::SetDots",
+   "il_rva": "0x15194",
+   "il_code_size": 1423,
+   "il_dump_lines": "5074-5597",
+   "il_note_count": 18,
+   "il_note_categories": {
+    "unresolved_call": 5,
+    "unmanaged_load": 10,
+    "invalid_instruction": 1,
+    "indirect_call": 1,
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "WaitClick",
+   "cs_lines": "1484-1493",
+   "cs_lines_count": 10,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::WaitClick",
+   "il_rva": "0x15730",
+   "il_code_size": 98,
+   "il_dump_lines": "5599-5652",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "ShowCard",
+   "cs_lines": "1495-1538",
+   "cs_lines_count": 44,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::ShowCard",
+   "il_rva": "0x157a0",
+   "il_code_size": 1628,
+   "il_dump_lines": "5654-6249",
+   "il_note_count": 21,
+   "il_note_categories": {
+    "unresolved_call": 6,
+    "unmanaged_load": 12,
+    "invalid_instruction": 1,
+    "indirect_call": 1,
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "ShowSlide",
+   "cs_lines": "1540-1558",
+   "cs_lines_count": 19,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::ShowSlide",
+   "il_rva": "0x15e08",
+   "il_code_size": 491,
+   "il_dump_lines": "6251-6434",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "GoToTitle",
+   "cs_lines": "1560-1571",
+   "cs_lines_count": 12,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::GoToTitle",
+   "il_rva": "0x16000",
+   "il_code_size": 119,
+   "il_dump_lines": "6436-6491",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Build",
+   "cs_lines": "1603-1742",
+   "cs_lines_count": 140,
+   "markers": 0,
+   "hypothesis": 3,
+   "il_match": "DemoShowcase::Build",
+   "il_rva": "0x16084",
+   "il_code_size": 12922,
+   "il_dump_lines": "6493-10498",
+   "il_note_count": 34,
+   "il_note_categories": {
+    "unresolved_call": 9,
+    "unmanaged_load": 25
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "NewRow",
+   "cs_lines": "1744-1758",
+   "cs_lines_count": 15,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::NewRow",
+   "il_rva": "0x1930c",
+   "il_code_size": 1083,
+   "il_dump_lines": "10500-10872",
+   "il_note_count": 7,
+   "il_note_categories": {
+    "unmanaged_load": 2,
+    "unresolved_call": 5
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "NewTextButton",
+   "cs_lines": "1760-1775",
+   "cs_lines_count": 16,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::NewTextButton",
+   "il_rva": "0x19754",
+   "il_code_size": 570,
+   "il_dump_lines": "10874-11077",
+   "il_note_count": 1,
+   "il_note_categories": {
+    "stack_or_operand_warning": 1
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "NewText",
+   "cs_lines": "1777-1793",
+   "cs_lines_count": 17,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::NewText",
+   "il_rva": "0x1999c",
+   "il_code_size": 1105,
+   "il_dump_lines": "11079-11464",
+   "il_note_count": 7,
+   "il_note_categories": {
+    "unmanaged_load": 2,
+    "unresolved_call": 5
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "NewImage",
+   "cs_lines": "1795-1805",
+   "cs_lines_count": 11,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::NewImage",
+   "il_rva": "0x19dfc",
+   "il_code_size": 1012,
+   "il_dump_lines": "11466-11822",
+   "il_note_count": 7,
+   "il_note_categories": {
+    "unmanaged_load": 2,
+    "unresolved_call": 5
+   }
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "SetFont",
+   "cs_lines": "1807-1815",
+   "cs_lines_count": 9,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::SetFont",
+   "il_rva": "0x1a1fc",
+   "il_code_size": 96,
+   "il_dump_lines": "11824-11873",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "Stretch",
+   "cs_lines": "1817-1823",
+   "cs_lines_count": 7,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::Stretch",
+   "il_rva": "0x1a268",
+   "il_code_size": 68,
+   "il_dump_lines": "11875-11912",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "WithAlpha",
+   "cs_lines": "1825-1829",
+   "cs_lines_count": 5,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": "DemoShowcase::WithAlpha",
+   "il_rva": "0x1a2b8",
+   "il_code_size": 18,
+   "il_dump_lines": "11914-11934",
+   "il_note_count": 0,
+   "il_note_categories": {}
+  },
+  {
+   "cs_type": "DemoShowcase",
+   "cs_method": "DemoShowcase",
+   "cs_lines": "1831-1914",
+   "cs_lines_count": 84,
+   "markers": 0,
+   "hypothesis": 0,
+   "il_match": null,
+   "il_rva": null,
+   "il_code_size": null,
+   "il_dump_lines": null,
+   "il_note_count": null,
+   "il_note_categories": null
+  }
+ ],
+ "inferred_semantics_inherited_from_tam08_not_hypothesis_labelled": [
+  {
+   "item": "Breathing(t): IL keeps t*3 and a lost Mathf.Sin call (Method not found @1803B1560); alpha pulse 0.5+0.5*sin(t*3) inferred (tam08 patch 5).",
+   "a18_lines": [
+    1441,
+    1447
+   ],
+   "a18_hypothesis_label": false,
+   "a18_comment": "L1443-1444 says 'inferred and flagged in the report' (tam08 report), not a HYPOTHESIS tag",
+   "verified": "IL line 5037-5072 has unresolved_call @1803B1560 (Mathf.Sin); 0 markers in a18 because the lost call is replaced by the inferred formula."
+  },
+  {
+   "item": "WaitClick.MoveNext / ShowShots.MoveNext initial clickHint color: IL set_color reads uninitialized local; WithAlpha(textColor, 0f) inferred.",
+   "a18_lines": [
+    939,
+    1114
+   ],
+   "a18_hypothesis_label": false,
+   "verified": "a18 L939 and L1114 use WithAlpha(demoShowcase.textColor, 0f); no HYPOTHESIS tag."
+  },
+  {
+   "item": "ShowShots.MoveNext pose crossfade: IL set_color reads lost Color local; WithAlpha(Color.white, Clamp01(t/poseFadeSeconds)) inferred.",
+   "a18_lines": [
+    1018
+   ],
+   "a18_hypothesis_label": false,
+   "verified": "a18 L1018; no HYPOTHESIS tag."
+  },
+  {
+   "item": "SetDots normal/hover colors: Color locals uninitialized in lifted IL; mapped to textColor / subTextColor.",
+   "a18_lines": [
+    1469,
+    1470
+   ],
+   "a18_hypothesis_label": false,
+   "verified": "a18 L1469-1470; no HYPOTHESIS tag."
+  },
+  {
+   "item": "ShowCard ending link button colors: Color locals uninitialized in lifted IL; mapped to textColor / Color.white.",
+   "a18_lines": [
+    1535
+   ],
+   "a18_hypothesis_label": false,
+   "verified": "a18 L1535; no HYPOTHESIS tag."
+  },
+  {
+   "item": "SetDots / ShowCard link iteration loops rebuilt as foreach/for after lifted IL loop corruption.",
+   "a18_lines": [
+    1451,
+    1466,
+    1524
+   ],
+   "a18_hypothesis_label": false,
+   "verified": "a18 L1451 foreach (Transform child in dotRow), L1466 for (i < shots.Count), L1524 foreach (Link link in links)."
+  },
+  {
+   "item": "ButtonFx.Update hover/press tween: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; a18's tween formula is inferred (owner-requested verification, a49 round 2).",
+   "a18_lines": [
+    135,
+    162
+   ],
+   "a18_hypothesis_label": false,
+   "a18_comment": "no comment or HYPOTHESIS tag in a18; HYPOTHESIS-labelled in a49 labelled copy",
+   "verified": "IL ButtonFx::Update lines 479-846: Mathf::Abs=0, Mathf::Clamp01=0, Mathf::Sign=0, Color::Lerp=0, ldc.r4 0.04=0, hoverScale=0; skeleton fields/constants/dt*7/dt*18/smoothstep/Vector3.one/localScale/2x Graphic::set_color survive."
+  },
+  {
+   "item": "tam08 report prose claims SetDots label was reconstructed as U+25CF bullet, but committed code uses \"?\".",
+   "a18_lines": [
+    1475
+   ],
+   "a18_hypothesis_label": false,
+   "verified": "IL SetDots line 5574 is ldstr \"?\"; baseline raw L1716, tam08 WIP L1274, a18 L1475 all use \"?\". tam08 report prose is stale/inaccurate; code is IL-consistent."
+  }
+ ],
+ "wip_to_a18_diff": {
+  "diff_stat": {
+   "wip_lines": 2968,
+   "a18_lines": 1915,
+   "hunks": [
+    {
+     "op": "delete",
+     "wip_lines": [
+      6,
+      6
+     ],
+     "a18_lines": [
+      6,
+      5
+     ],
+     "wip_removed": 1,
+     "a18_added": 0,
+     "a18_enclosing_method": "<outside method>"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      452,
+      455
+     ],
+     "a18_lines": [
+      451,
+      464
+     ],
+     "wip_removed": 4,
+     "a18_added": 14,
+     "a18_enclosing_method": "DemoShowcase/_003CPlayRoutine_003Ed__53::MoveNext [449-598]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      457,
+      460
+     ],
+     "a18_lines": [
+      466,
+      466
+     ],
+     "wip_removed": 4,
+     "a18_added": 1,
+     "a18_enclosing_method": "DemoShowcase/_003CPlayRoutine_003Ed__53::MoveNext [449-598]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      462,
+      462
+     ],
+     "a18_lines": [
+      468,
+      597
+     ],
+     "wip_removed": 1,
+     "a18_added": 130,
+     "a18_enclosing_method": "DemoShowcase/_003CPlayRoutine_003Ed__53::MoveNext [449-598]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      635,
+      635
+     ],
+     "a18_lines": [
+      770,
+      781
+     ],
+     "wip_removed": 1,
+     "a18_added": 12,
+     "a18_enclosing_method": "DemoShowcase/_003CShowChapter_003Ed__55::MoveNext [768-850]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      637,
+      646
+     ],
+     "a18_lines": [
+      783,
+      783
+     ],
+     "wip_removed": 10,
+     "a18_added": 1,
+     "a18_enclosing_method": "DemoShowcase/_003CShowChapter_003Ed__55::MoveNext [768-850]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      648,
+      648
+     ],
+     "a18_lines": [
+      785,
+      849
+     ],
+     "wip_removed": 1,
+     "a18_added": 65,
+     "a18_enclosing_method": "DemoShowcase/_003CShowChapter_003Ed__55::MoveNext [768-850]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      1372,
+      1372
+     ],
+     "a18_lines": [
+      1573,
+      1603
+     ],
+     "wip_removed": 1,
+     "a18_added": 31,
+     "a18_enclosing_method": "<outside method>"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      1374,
+      1386
+     ],
+     "a18_lines": [
+      1605,
+      1607
+     ],
+     "wip_removed": 13,
+     "a18_added": 3,
+     "a18_enclosing_method": "DemoShowcase::Build [1603-1742]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      1388,
+      1394
+     ],
+     "a18_lines": [
+      1609,
+      1610
+     ],
+     "wip_removed": 7,
+     "a18_added": 2,
+     "a18_enclosing_method": "DemoShowcase::Build [1603-1742]"
+    },
+    {
+     "op": "delete",
+     "wip_lines": [
+      1396,
+      2651
+     ],
+     "a18_lines": [
+      1612,
+      1611
+     ],
+     "wip_removed": 1256,
+     "a18_added": 0,
+     "a18_enclosing_method": "DemoShowcase::Build [1603-1742]"
+    },
+    {
+     "op": "delete",
+     "wip_lines": [
+      2653,
+      2791
+     ],
+     "a18_lines": [
+      1613,
+      1612
+     ],
+     "wip_removed": 139,
+     "a18_added": 0,
+     "a18_enclosing_method": "DemoShowcase::Build [1603-1742]"
+    },
+    {
+     "op": "insert",
+     "wip_lines": [
+      2793,
+      2792
+     ],
+     "a18_lines": [
+      1614,
+      1625
+     ],
+     "wip_removed": 0,
+     "a18_added": 12,
+     "a18_enclosing_method": "DemoShowcase::Build [1603-1742]"
+    },
+    {
+     "op": "replace",
+     "wip_lines": [
+      2794,
+      2794
+     ],
+     "a18_lines": [
+      1627,
+      1741
+     ],
+     "wip_removed": 1,
+     "a18_added": 115,
+     "a18_enclosing_method": "DemoShowcase::Build [1603-1742]"
+    }
+   ],
+   "removed": 1439,
+   "added": 386
+  },
+  "using_Cpp2ILInjected_removed": true,
+  "methods_touched": [
+   "DemoShowcase/_003CPlayRoutine_003Ed__53::MoveNext [449-598]",
+   "DemoShowcase/_003CShowChapter_003Ed__55::MoveNext [768-850]",
+   "DemoShowcase::Build [1603-1742]"
+  ],
+  "only_three_damaged_methods_touched": true,
+  "note": "All other a18 methods are byte-identical to tam08 WIP (which had 0 errors and 0 markers outside Build + 2 MoveNext, but carried the inferred semantics listed above)."
+ },
+ "fidelity_verdict": {
+  "compile_clean_0err_0markers": true,
+  "canonical_baseline_delta": "DemoShowcase 593->0 errors, 679->0 markers, 0 regressions in other files",
+  "il_proven_share": "all non-Build methods except PlayRoutine.MoveNext and ShowChapter.MoveNext are preserved from tam08 WIP (IL-derived structure); Build's object graph, strings, calls, field stores, constants and enum args are IL-confirmed (53/61 evidence checks; failures in first pass were auditor script/parser defects, all resolved).",
+  "hypothesis_share": "Build() layout geometry/arguments (stack arguments erased in pseudo-IL), Build lazy call site, PlayRoutine.MoveNext flow (11 states), ShowChapter.MoveNext flow (8 states), plus 7 inferred semantics in non-Build methods that are NOT tagged HYPOTHESIS in a18 source: 6 tam08-flagged (Breathing pulse, click-hint initial color, ShowShots crossfade, SetDots/ShowCard colors, loop rebuilds) and ButtonFx.Update hover/press tween (found by owner-requested verification).",
+  "faithful_verdict": "CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased, and ButtonFx.Update tween formula is inferred. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 7 inferred semantics (a49 delivers a labelled copy with 17 labels), and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.",
+  "unverified_text_keys": [
+   "ui.demo.end.title",
+   "ui.demo.end.sub",
+   "ui.demo.outro.title",
+   "ui.demo.outro.sub",
+   "ui.demo.click_title",
+   "ui.chapter.label",
+   "ui.chapter.1"
+  ],
+  "text_keys_note": "ui.demo.click is present in the recovered DLL string table; the 7 keys above are NOT found in the UTF-16LE DLL scan and are only claimed as prior-session Taming UITexts evidence in a18's report (not re-verifiable locally)."
+ },
+ "il_evidence_verification": [
+  {
+   "claim": "full IL dump size 27,212,913 B and sha256 1ad39138...",
+   "status": "PASS",
+   "detail": "size=27212913 sha256=1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7"
+  },
+  {
+   "claim": "filtered class IL (LF, trailing newline stripped) 385,550 B sha256 77eb0560...",
+   "status": "PASS",
+   "detail": "LF bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83; CRLF local copy bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83"
+  },
+  {
+   "claim": "Build RVA 0x16084, code 12922 B, dump lines 6493-10498, 3321 IL lines",
+   "status": "PASS",
+   "detail": "rva=0x16084 code=12922 lines=6493-10498 il_lines=3321"
+  },
+  {
+   "claim": "PlayRoutine.MoveNext RVA 0x1b5a30, code 118 B, lines 1850-1906",
+   "status": "PASS",
+   "detail": "rva=0x1b5a30 code=118 lines=1850-1906 il_lines=30"
+  },
+  {
+   "claim": "ShowChapter.MoveNext RVA 0x1b5eb4, code 106 B, lines 2509-2564",
+   "status": "PASS",
+   "detail": "rva=0x1b5eb4 code=106 lines=2509-2564 il_lines=26"
+  },
+  {
+   "claim": "Build ldstr GameObject names in IL order (unique)",
+   "status": "PASS",
+   "detail": "unique=['DemoShowcase', 'Card', 'Content', 'Sub', 'Links', 'Chapter', 'Label', 'ChapterLine', 'Title', 'Slide', 'CaptureArea', 'View', 'Zoom', 'Accent', 'Caption', 'Dots', 'ClickHint', 'Frame', 'Capture', 'CaptureNext'] raw_count=30"
+  },
+  {
+   "claim": "Build call count Type::GetTypeFromHandle == 73",
+   "status": "PASS",
+   "detail": "got=73"
+  },
+  {
+   "claim": "Build call count Transform::SetParent == 8",
+   "status": "PASS",
+   "detail": "got=8"
+  },
+  {
+   "claim": "Build call count DemoShowcase::Stretch == 8",
+   "status": "PASS",
+   "detail": "got=8"
+  },
+  {
+   "claim": "Build call count DemoShowcase::NewText == 7",
+   "status": "PASS",
+   "detail": "got=7"
+  },
+  {
+   "claim": "Build call count DemoShowcase::NewImage == 5",
+   "status": "PASS",
+   "detail": "got=5"
+  },
+  {
+   "claim": "Build call count DemoShowcase::NewRow == 2",
+   "status": "PASS",
+   "detail": "got=2"
+  },
+  {
+   "claim": "Build call count RoundedSprite::Apply == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count Canvas::get_isRootCanvas == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count Canvas::set_overrideSorting == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count Canvas::set_sortingOrder == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count Canvas::set_renderMode == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count CanvasScaler::set_referenceResolution == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count AspectRatioFitter::set_aspectMode == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count AspectRatioFitter::set_aspectRatio == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count RectTransform::set_pivot == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count Text::set_fontStyle == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count RectTransform::set_offsetMin == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count RectTransform::set_offsetMax == 1",
+   "status": "PASS",
+   "detail": "got=1"
+  },
+  {
+   "claim": "Build call count RectTransform::set_sizeDelta == 2",
+   "status": "PASS",
+   "detail": "got=2"
+  },
+  {
+   "claim": "Build call count GameObject::SetActive == 3",
+   "status": "PASS",
+   "detail": "got=3"
+  },
+  {
+   "claim": "Build call count CanvasGroup::set_blocksRaycasts == 3",
+   "status": "PASS",
+   "detail": "got=3"
+  },
+  {
+   "claim": "Build call count CanvasGroup::set_interactable == 3",
+   "status": "PASS",
+   "detail": "got=3"
+  },
+  {
+   "claim": "Build call count Graphic::set_color == 2",
+   "status": "PASS",
+   "detail": "got=2"
+  },
+  {
+   "claim": "Build call count newobj GameObject == 8",
+   "status": "PASS",
+   "detail": "got=8"
+  },
+  {
+   "claim": "Build has 34 NoteDecompilerIssue sites",
+   "status": "PASS",
+   "detail": "got=34 categories={'unresolved_call': 9, 'unmanaged_load': 25}"
+  },
+  {
+   "claim": "Build stfld assigns all 19 DemoShowcase fields",
+   "status": "PASS",
+   "detail": "stfld_demo_fields=['cardContent', 'cardGroup', 'cardSub', 'cardTitle', 'chapterGroup', 'chapterLabel', 'chapterLine', 'chapterName', 'clickHint', 'dotRow', 'linkRow', 'rootGroup', 'slideAccent', 'slideCaption', 'slideGroup', 'slideImage', 'slideImageNext', 'slideTitle', 'zoomRoot'] missing=[]"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 1.7777778`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 0.585`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.i4 500`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 1080`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 0.245`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 0.165`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 0.33`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 0.42`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build contains IL literal `ldc.r4 -4`",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "claim": "Build IL Canvas::set_renderMode with ldc.i4 0 (ScreenSpaceOverlay)",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL Canvas::set_overrideSorting with ldc.i4 1",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL Canvas::set_sortingOrder with ldc.i4 500",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL CanvasScaler m_UiScaleMode = 1 (ScaleWithScreenSize)",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL CanvasScaler m_ScreenMatchMode = 1 (Expand)",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL AspectRatioFitter::set_aspectMode with ldc.i4 3 (FitInParent)",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL AspectRatioFitter::set_aspectRatio 1.7777778",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL Text::set_fontStyle with ldc.i4 1 (Bold)",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL RoundedSprite::Apply(..., 8f) call site",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL CanvasScaler::set_referenceResolution call site",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL AddComponent<CanvasScaler> in fallback branch",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL AddComponent<GraphicRaycaster> in fallback branch",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL FindObjectsByType<Canvas> call site",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL Canvas::get_isRootCanvas call site",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build IL same-scene check via get_scene",
+   "status": "PASS",
+   "detail": "matched"
+  },
+  {
+   "claim": "Build has no surviving call site (only def/end)",
+   "status": "PASS",
+   "detail": "sites=[(10498, '} // end of method DemoShowcase::Build')]"
+  },
+  {
+   "claim": ".ctor IL strings == the same 8 ui.demo.* static keys (set equality; IL order s_normal, s1, m_normal, m1)",
+   "status": "PASS",
+   "detail": "IL order=['ui.demo.s_normal.title', 'ui.demo.s_normal.caption', 'ui.demo.s1.title', 'ui.demo.s1.caption', 'ui.demo.m_normal.title', 'ui.demo.m_normal.caption', 'ui.demo.m1.title', 'ui.demo.m1.caption']"
+  },
+  {
+   "claim": "PlayRoutine.MoveNext stub has unmanaged load + indirect jump notes",
+   "status": "PASS",
+   "detail": "notes=['Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]', 'Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)', 'Unmanaged memory load: [v47 @ stack_8_v2+10]', 'Unmanaged memory load: [v47 @ stack_8_v2+10]']"
+  },
+  {
+   "claim": "PlayRoutine.MoveNext state-range check ldc.i4 11 / cgt",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "claim": "ShowChapter.MoveNext state-range check ldc.i4 8 / cgt",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "claim": "ShowChapter.MoveNext stub has unmanaged load + indirect jump notes",
+   "status": "PASS",
+   "detail": "notes=['Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]', 'Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)']"
+  },
+  {
+   "claim": "PlayRoutine.MoveNext 30 IL lines",
+   "status": "PASS",
+   "detail": "got=30"
+  },
+  {
+   "claim": "ShowChapter.MoveNext 26 IL lines",
+   "status": "PASS",
+   "detail": "got=26"
+  },
+  {
+   "claim": "Awake 12 B, Start 409 B, Play 129 B",
+   "status": "PASS",
+   "detail": "DemoShowcase::Awake=12; DemoShowcase::Start=409; DemoShowcase::Play=129"
+  }
+ ],
+ "il_evidence_summary": {
+  "total": 65,
+  "pass": 65,
+  "fail": 0
+ },
+ "requested_methods_verification": {
+  "json": "analysis/requested_methods_verification.json",
+  "markdown": "analysis/requested_methods_verification.md",
+  "checks": {
+   "total": 49,
+   "pass": 49,
+   "fail": 0
+  },
+  "methods": [
+   {
+    "method": "DemoShowcase::PickLanguage",
+    "status": "IL_CONFIRMED",
+    "a18_lines": "1270-1295",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 0
+   },
+   {
+    "method": "Slide::GetImages",
+    "status": "IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL",
+    "a18_lines": "31-54",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 0
+   },
+   {
+    "method": "DemoShowcase::.ctor",
+    "status": "IL_CONFIRMED",
+    "a18_lines": "1831-1914",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 0
+   },
+   {
+    "method": "ButtonFx::Update",
+    "status": "PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18",
+    "a18_lines": "135-162",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 1
+   },
+   {
+    "method": "DemoShowcase::Build",
+    "status": "PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE",
+    "a18_lines": "1603-1742",
+    "a18_hypothesis_labels": 3,
+    "labelled_hypothesis_labels": 4
+   }
+  ],
+  "new_finding": "ButtonFx::Update (IL lines 479-846, RVA 0x1b4fbc, 916 B) is a 7th inferred-semantics site not tagged HYPOTHESIS in a18 source: lifted IL keeps the fields/constants (hovering/pressing/k, dt*7, dt*18, smoothstep k*k*(3-2k), Vector3.one, localScale, 2x Graphic.set_color) but loses Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets. a18 fills these with an inferred tween; blocker kind reclassified isolated_il_note -> partial_il_loss (blocker counts now partial 6 / isolated 17 / body_lost 2 / pseudo 1).",
+  "method_status": {
+   "DemoShowcase::PickLanguage": "IL_CONFIRMED",
+   "Slide::GetImages": "IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL",
+   "DemoShowcase::.ctor": "IL_CONFIRMED",
+   "ButtonFx::Update": "PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18",
+   "DemoShowcase::Build": "PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE"
+  }
+ },
+ "candidate_labelled_by_a49": {
+  "description": "agent-18 DemoShowcase.cs override + agent-49 HYPOTHESIS comment labelling only (no logic change); all 7 untagged inferred-semantics sites (6 tam08-inherited + ButtonFx.Update) now tagged in source, 17 HYPOTHESIS labels total",
+  "path_local": "C:\\dgps4-a49\\work\\tam15\\a49_labeled\\DemoShowcase.cs",
+  "bytes": 54429,
+  "lines": 1923,
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "markers": 0,
+  "hypothesis_count": 17,
+  "safety_scans": {
+   "unsafe": 0,
+   "Cpp2IL": 0
+  },
+  "compile": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12256,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "demo_errors": [
+   593,
+   0
+  ],
+  "demo_markers": [
+   679,
+   0
+  ],
+  "changed_error_files": {
+   "DemoShowcase.cs": [
+    593,
+    0
+   ]
+  },
+  "changed_marker_files": {
+   "DemoShowcase.cs": [
+    679,
+    0
+   ]
+  },
+  "error_regressions": {},
+  "marker_regressions": {},
+  "tree_diff_vs_baseline": "only DemoShowcase.cs",
+  "hypothesis_sites": [
+   {
+    "line": 137,
+    "text": "// HYPOTHESIS: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; only fields hovering/pressing/k, dt*7, dt*18, k*k*(3-2k), Vector3.one, localScale and 2x Graphic.set_color survive in IL, so the tween formula below is inferred."
+   },
+   {
+    "line": 452,
+    "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
+   },
+   {
+    "line": 463,
+    "text": "// Call order, page order and the lock seconds below are inferred and remain HYPOTHESIS."
+   },
+   {
+    "line": 473,
+    "text": "// HYPOTHESIS: Build() has no surviving call site in the recovered IL (its body is"
+   },
+   {
+    "line": 771,
+    "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
+   },
+   {
+    "line": 940,
+    "text": "// HYPOTHESIS: lifted IL reads an uninitialized Color local for this initial clickHint set_color; WithAlpha(textColor, 0f) inferred."
+   },
+   {
+    "line": 1020,
+    "text": "// HYPOTHESIS: lifted IL reads a lost Color local for this pose crossfade; WithAlpha(Color.white, Clamp01(t/poseFadeSeconds)) inferred."
+   },
+   {
+    "line": 1117,
+    "text": "// HYPOTHESIS: lifted IL reads an uninitialized Color local for this initial clickHint set_color; WithAlpha(textColor, 0f) inferred."
+   },
+   {
+    "line": 1447,
+    "text": "// HYPOTHESIS: IL keeps t*3 but the Mathf.Sin result was lost (@1803B1560);"
+   },
+   {
+    "line": 1455,
+    "text": "// HYPOTHESIS: lifted IL loop enumerators were corrupted; rebuilt as foreach over Transform and for over shots.Count."
+   },
+   {
+    "line": 1474,
+    "text": "// HYPOTHESIS: normal/hover Color locals are uninitialized in lifted IL; mapped from textColor/subTextColor."
+   },
+   {
+    "line": 1530,
+    "text": "// HYPOTHESIS: lifted IL link iteration loop was corrupted; rebuilt as foreach over links."
+   },
+   {
+    "line": 1542,
+    "text": "// HYPOTHESIS: link button Color locals are uninitialized in lifted IL; mapped to textColor / Color.white."
+   },
+   {
+    "line": 1603,
+    "text": "// HYPOTHESIS: the lifted pseudo-IL erased the stack arguments of every NewText/NewImage/"
+   },
+   {
+    "line": 1688,
+    "text": "// HYPOTHESIS layout: the line stretches across the centre; sizeDelta uses the recovered"
+   },
+   {
+    "line": 1730,
+    "text": "// HYPOTHESIS: the recovered IL shows two stacked capture Images with the second one"
+   },
+   {
+    "line": 1737,
+    "text": "// HYPOTHESIS layout: small vertical accent bar left of the slide title; the lifted IL"
+   }
+  ]
+ },
+ "verification_provenance": {
+  "harness": "compile_real.py (Roslyn csc via dotnet SDK 11.0.101, 271 UnityEngine/Unity refs from C:\\taming\\unityrefs\\refs2, System.Runtime.CompilerServices.Unsafe.dll real ref)",
+  "workdir": "C:\\dgps4-a49\\work\\tam15",
+  "command_baseline": "python C:\\taming\\compile_real.py --src baseline --log logs\\baseline.log --json logs\\baseline.json",
+  "command_a18": "python C:\\taming\\compile_real.py --src cand_a18 --log logs\\a18.log --json logs\\a18.json",
+  "command_a49_labelled": "python C:\\taming\\compile_real.py --src cand_a49_labeled --log logs\\a49_labeled.log --json logs\\a49_labeled.json",
+  "baseline_tree_manifest": {
+   "files": 388,
+   "manifest_sha256": "7592800b57f02d96260f815d9c3756df85343f7f12d18343a380317f04c68301",
+   "demo": "DemoShowcase.cs:b9141298f24ddd2d5600375809a34b1a0b1f55a5e1e5630e46f13ff1d981e2fe:138228"
+  },
+  "cand_a18_tree_manifest": {
+   "files": 388,
+   "manifest_sha256": "2ba856d5f9068ebfc704016acd61717eab23086a4a0d4965e969ae23ef29fb1e",
+   "demo": "DemoShowcase.cs:bdfe1ff8ecebfd5fdf65ef8cbcd6659cc7719b358d037d2962f77516a6ead262:53265"
+  },
+  "cand_a49_labeled_tree_manifest": {
+   "files": 388,
+   "manifest_sha256": "bda028e479e295b270f46b6b261bb166b1c8a9447e65d882dd008f23efeb2fde",
+   "demo": "DemoShowcase.cs:1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1:54429"
+  },
+  "baseline_marker_total": 23496,
+  "a18_marker_total": 22817,
+  "logs": {
+   "baseline.json": {
+    "sha256": "9b253f3f14bb4d3a4cef12949b2c27e05774024f925dddb4aa23b1914e0ae4d2",
+    "bytes": 20146
+   },
+   "baseline.log": {
+    "sha256": "5920096966a1d12c97101908badab115334809f6355ab45288c44afa09780bd4",
+    "bytes": 2011648
+   },
+   "a18.json": {
+    "sha256": "98629aacc431ebc4cfcb8b94fb89435094365e6067e2c0ceb0112489c7b0bb18",
+    "bytes": 20107
+   },
+   "a18.log": {
+    "sha256": "4a3c5d50c393ec6daafa9b40afd6f3912a1a2f32f40524c6c2a35b16ec5c135a",
+    "bytes": 1926893
+   },
+   "a49_labeled.json": {
+    "sha256": "8936b5f55723100f8d1a7a6af9a1459e593e42aa428d10588db8dc870351f00f",
+    "bytes": 20987
+   },
+   "a49_labeled.log": {
+    "sha256": "df2486b9b139bbf5d14246340fa759c2cd0c22ae1c397d7a98313e35da37124d",
+    "bytes": 2032261
+   },
+   "ilspy.json": {
+    "sha256": "a02c8ec593d60f32c9db6f06612f2d84ecf9c8455c8ba14f14423df59395ccb4",
+    "bytes": 14413
+   },
+   "ilspy.log": {
+    "sha256": "24f542d09c1b1cef4ec8c5232965eb449c3dbe8a131e57dfd53b5dd07ecf892a",
+    "bytes": 1556
+   }
+  },
+  "baseline_reproduction": "matches canonical wave-3 baseline reported by tam13 owner a59 and helper a32: 12,849 errors / 111 files with errors / 23,496 markers / 275 zero-error+0-marker / 388 sources / 271 refs",
+  "il_dump_command": "C:\\taming\\ilspycmd\\ilspycmd.cmd -il C:\\taming\\GameAssemblies\\Assembly-CSharp.dll > C:\\taming\\_xfer\\Assembly-CSharp.full.il.txt",
+  "il_dll": {
+   "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+   "bytes": 3726848,
+   "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+  },
+  "tools": {
+   "ilspycmd": "11.3.0.10298",
+   "python": "3.12.10",
+   "dotnet_sdk": "11.0.101"
+  }
+ }
+}

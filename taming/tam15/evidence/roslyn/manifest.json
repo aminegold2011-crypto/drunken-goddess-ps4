@@ -1,0 +1,155 @@
+{
+  "task": "tam15",
+  "title": "Taming wave-3 cluster A: DemoShowcase.cs, LockerMiniGame/ChangingRoomManager.cs, FacePartTransitions.cs",
+  "baseline": "wave-3 clean merged baseline after tam13 (raw388 + tam02 + tam09 + tam10 + tam11 + tam12 overrides + tam13 26 clean overrides): 12,849 errors / 111 files with errors / 277 zero-error / 275 zero-error+0-marker / 23,496 markers / 0 hard markers; 388 sources, 271 refs",
+  "compiler": {
+    "dotnet_sdk": "11.0.101",
+    "roslyn_csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+    "roslyn_csc_sha256": "92fb38c7fb870452872733c4a52e99bc8541a31645db47966b3f7d3533c78cb5",
+    "sources": 388,
+    "refs": 271,
+    "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+    "compile_tool": "taming/tam15/tools/compile_real.py (copied from canonical agent-59/tam13; flags -nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize-)",
+    "compile_command": "python taming/tam15/tools/compile_real.py --src <tree> --log <log> --json <json>"
+  },
+  "overrides": [
+    {
+      "path": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+      "bytes": 54429,
+      "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+      "lines": 1923,
+      "provenance": "agent-49 helper candidate a49-hypothesis-labelled (origin/agent-49/help-tam15 @ 15395da15a95dafdc30ebfa0cda61d7f13d6f386)"
+    },
+    {
+      "path": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+      "bytes": 28396,
+      "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+      "lines": 1051,
+      "provenance": "agent-51 helper override (origin/agent-51/help-tam15 @ 69778a2cc19b72e5c2af082e6c71031770a1b1eb)"
+    },
+    {
+      "path": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+      "bytes": 45617,
+      "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+      "lines": 1884,
+      "provenance": "tam08 helper agent-21 override (origin/agent-21/help-tam08 @ bda320832220ed26c68189f3d6b85f134b213173) + 10 HYPOTHESIS comment labels added by agent-49"
+    }
+  ],
+  "result": {
+    "full_tree_after": {
+      "errors": 11377,
+      "files_with_errors": 108,
+      "files_zero_error": 280,
+      "files_zero_error_zero_markers": 278,
+      "sources": 388,
+      "refs": 271
+    },
+    "target_deltas": {
+      "DemoShowcase.cs": {
+        "errors": [
+          593,
+          0
+        ],
+        "markers": [
+          679,
+          0
+        ]
+      },
+      "FacePartTransitions.cs": {
+        "errors": [
+          423,
+          0
+        ],
+        "markers": [
+          446,
+          0
+        ]
+      },
+      "LockerMiniGame/ChangingRoomManager.cs": {
+        "errors": [
+          456,
+          0
+        ],
+        "markers": [
+          825,
+          0
+        ]
+      }
+    },
+    "error_regressions": 0,
+    "marker_regressions": 0
+  },
+  "evidence_files": [
+    {
+      "path": "taming/tam15/evidence/prior-tam08-agent-21/compile_after_tam08.json",
+      "bytes": 19398,
+      "sha256": "5298470fb80190c36df2f1acd7210879ea2d744fe1cfad531ab642980981691b"
+    },
+    {
+      "path": "taming/tam15/evidence/prior-tam08-agent-21/compile_before_tam08.json",
+      "bytes": 19448,
+      "sha256": "5ff824cb5f50d9c14d27bbcb6ee86aa8a88ec60d7498f67c42cf6a3a9a7b1f2a"
+    },
+    {
+      "path": "taming/tam15/evidence/prior-tam08-agent-21/hypothesis_labels_added.diff",
+      "bytes": 3297,
+      "sha256": "334ab59063866a6a219892393454b654878724d5b0588b7d42beea63a0a734db"
+    },
+    {
+      "path": "taming/tam15/evidence/prior-tam08-agent-21/MANIFEST_from_tam08.json",
+      "bytes": 4912,
+      "sha256": "1b2b42232dadb7e204263bb4726a4d1671ff82c3a78e3aea74a5dab4ddc8e443"
+    },
+    {
+      "path": "taming/tam15/evidence/prior-tam08-agent-21/NOTES.md",
+      "bytes": 12317,
+      "sha256": "666c210337f405b1c6a633e86e6d1ff3c7a44bbf1df3c698df5bc4395db912aa"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/blockers.json",
+      "bytes": 19482,
+      "sha256": "e28ea5bd206f140528bf256463ca9cf6213aa9c7e4dac87bf766e80df630f080"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/compile_after.json",
+      "bytes": 19889,
+      "sha256": "a48b3f9f9b35897a33ee7294d086509d2db0f7969dabf95dda07bdb4ed51957f"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/compile_before.json",
+      "bytes": 19601,
+      "sha256": "365fffd5c8d6af97916644ad8969d4130609faf6517c6a6193e9a37515f175a9"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/single/ChangingRoomManager_only.json",
+      "bytes": 19650,
+      "sha256": "e992506ba9ffe3a65cfedde51a25647510d7bb7deff5e462299ef131c8ebca2c"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/single/DemoShowcase_only.json",
+      "bytes": 19453,
+      "sha256": "9ded34a5da08e76b951f7129d02d1c8b67fe9873118ade6448f11faea3c3f0bd"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/single/FacePartTransitions_only.json",
+      "bytes": 19446,
+      "sha256": "eecf5c0b8500db72dcbbc2b3ad74f79952df2581d7f52d1e35090139eec6e8b5"
+    },
+    {
+      "path": "taming/tam15/evidence/roslyn/verification.json",
+      "bytes": 10805,
+      "sha256": "d723a72afe08b6d7245b735b0134d441abff5f4f40006bb57459afd8c69b8ea3"
+    }
+  ],
+  "tools": [
+    {
+      "path": "taming/tam15/tools/compile_real.py",
+      "sha256": "38ed3708ecbd36385b5fa8b54abca2ab835bda8675a71d4ef384465b8fa0d3d9"
+    }
+  ],
+  "helper_bundles": {
+    "agent-49": "taming/tam15/helpers/agent-49 (from origin/agent-49/help-tam15 @ 15395da15a95dafdc30ebfa0cda61d7f13d6f386)",
+    "agent-51": "taming/tam15/helpers/agent-51 (from origin/agent-51/help-tam15 @ 69778a2cc19b72e5c2af082e6c71031770a1b1eb)",
+    "agent-21-prior": "taming/tam15/evidence/prior-tam08-agent-21 (from origin/agent-21/help-tam08 @ bda320832220ed26c68189f3d6b85f134b213173)"
+  }
+}

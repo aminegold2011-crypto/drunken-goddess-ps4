@@ -1,0 +1,62 @@
+--- a21-original/taming/tam08/helpers/agent-21/.../ChangingRoomManager.cs
++++ tam15-override/.../ChangingRoomManager.cs
+@@ -526,4 +526,5 @@
+ 		private void ReadGameData(out RoomPhase startPhase, out int pantySeed)
+ 		{
++			// HYPOTHESIS: PlayerData field offsets were mapped from lifted native-offset notes; pantySeed = daysSinceArinArrived * 7919 + 17 and the DataManager-null test branch are inferred (medium confidence).
+ 			if (DataManager.instance != null)
+ 			{
+@@ -607,4 +608,5 @@
+ 		    }
+ 		    _deltas[0] = closedDelta;
++		    // HYPOTHESIS: lifted IL loads an unmanaged Vector2Int component then adds 1; inclusive max Random.Range(x, y + 1) is inferred.
+ 		    _deltas[1] = UnityEngine.Random.Range(delta50.x, delta50.y + 1);
+ 		    _deltas[2] = UnityEngine.Random.Range(delta70.x, delta70.y + 1);
+@@ -644,4 +646,5 @@
+ 		private IEnumerator PeekRoutine()
+ 		{
++			// HYPOTHESIS: original <PeekRoutine>d__137::MoveNext IL body is a lost ~101-byte stub (state bound <=7); this yield flow is inferred from surviving fields, tooltips and state range.
+ 			if (_state != State.Select || _selected < 0)
+ 			{
+@@ -833,4 +836,5 @@
+ 		private IEnumerator OpenTurn(int size)
+ 		{
++			// HYPOTHESIS: original <OpenTurn>d__144::MoveNext body is a lost ~101-byte stub (state bound <=8); per-90-degree knob stepping and the EaseOut/SetHole/sfxKnob sequence are inferred.
+ 			int step = 0;
+ 			while (step < size)
+@@ -891,4 +895,5 @@
+ 		private void SetUpExtendButton()
+ 		{
++			// HYPOTHESIS: lifted IL zeroed/bogus Vector2 layout literals and stack values; the half-split offsets, pivot compensation and Mathf.RoundToInt are inferred (0.72f ratio and pointer lambdas are IL-backed).
+ 			if (!extendButton || !extendLabel)
+ 			{
+@@ -990,4 +995,5 @@
+ 		private IEnumerator ExtraNakedAction(int step)
+ 		{
++			// HYPOTHESIS: original <ExtraNakedAction>d__150::MoveNext body is a lost ~101-byte stub (state bound <=11); the hold sequence nakedStand -> nakedLook1 -> nakedLook2 -> extraEndHold/SitOnChair is inferred.
+ 			float turn = Mathf.Max(0.05f, lookTurnSeconds);
+ 			ShowOnly(nakedStand);
+@@ -1023,4 +1029,5 @@
+ 		private IEnumerator SitOnChair()
+ 		{
++			// HYPOTHESIS: original <SitOnChair>d__153::MoveNext body is a lost ~101-byte stub (state bound <=8); delay, pose-1/pose-2 frame steps and SitHintLog kickoff are inferred from SitPose tooltips and the eye/mouth arrays.
+ 			float delay = Mathf.Max(0f, sitDelay);
+ 			float t = 0f;
+@@ -1445,4 +1452,5 @@
+ 			}
+ 			HideArin();
++			// HYPOTHESIS: the original switch (turn.phase) was lowered to an unresolved indirect jump in lifted IL; the case bodies mapped from the image arrays are inferred.
+ 			switch (turn.phase)
+ 			{
+@@ -1638,4 +1646,5 @@
+ 					if ((bool)componentInChildren2)
+ 					{
++					// HYPOTHESIS: lifted IL lost the Text Color literals; selected Color.white and unselected alpha 0.6 are inferred.
+ 						componentInChildren2.color = (i == _selected) ? Color.white : new Color(1f, 1f, 1f, 0.6f);
+ 					}
+@@ -1838,4 +1847,5 @@
+ 		public ChangingRoomManager()
+ 		{
++			// HYPOTHESIS: lifted IL ctor keeps only the first Vector2Int components (15, 40); second components 25/50 (delta50 field initializer, delta70 here) are inferred; blinkInterval (2.5f,5f) is IL-backed.
+ 			blinkTime = 0.12f;
+ 			delta70 = new Vector2Int(40, 50);

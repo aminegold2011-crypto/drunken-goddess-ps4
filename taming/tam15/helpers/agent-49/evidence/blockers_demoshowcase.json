@@ -1,0 +1,1538 @@
+{
+ "task": "tam15",
+ "file": "DemoShowcase.cs",
+ "auditor": "agent-49",
+ "dll_variant": {
+  "bytes": 3726848,
+  "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+ },
+ "full_dump_sha256": "1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7",
+ "filtered_class_il_lf_sha256": "77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83",
+ "il_method_count": 92,
+ "il_note_totals": {
+  "unresolved_call": 55,
+  "unmanaged_load": 59,
+  "stack_or_operand_warning": 21,
+  "indirect_jump": 3,
+  "invalid_instruction": 2,
+  "indirect_call": 2
+ },
+ "blockers": [
+  {
+   "method": "Slide::GetImages",
+   "rva": "0x1b4cb4",
+   "code_size": 398,
+   "dump_lines": "55-218",
+   "full_dump_lines": "42759-42922",
+   "il_lines": 105,
+   "note_count": 3,
+   "note_counts": {
+    "unresolved_call": 1,
+    "unmanaged_load": 1,
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 119,
+     "full_line": 42823,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "line": 133,
+     "full_line": 42837,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v221 @ stack_-30+10]"
+    },
+    {
+     "line": 217,
+     "full_line": 42921,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-68), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase/Slide",
+     "cs_method": "GetImages",
+     "cs_lines": "31-54",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 3
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 1, 'unmanaged_load': 1, 'stack_or_operand_warning': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "Slide::.ctor",
+   "rva": "0x1b4e50",
+   "code_size": 78,
+   "dump_lines": "220-259",
+   "full_dump_lines": "42924-42963",
+   "il_lines": 19,
+   "note_count": 1,
+   "note_counts": {
+    "unresolved_call": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 246,
+     "full_line": 42950,
+     "category": "unresolved_call",
+     "message": "Method not found @1803F2F90"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "Shot::.ctor",
+   "rva": "0x1b4eac",
+   "code_size": 45,
+   "dump_lines": "270-299",
+   "full_dump_lines": "42974-43003",
+   "il_lines": 11,
+   "note_count": 1,
+   "note_counts": {
+    "unresolved_call": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 296,
+     "full_line": 43000,
+     "category": "unresolved_call",
+     "message": "Method not found @1803F2F90"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "ButtonFx::Update",
+   "rva": "0x1b4fbc",
+   "code_size": 916,
+   "dump_lines": "479-846",
+   "full_dump_lines": "43183-43550",
+   "il_lines": 263,
+   "note_count": 2,
+   "note_counts": {
+    "unmanaged_load": 1,
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - pseudo-IL loses Mathf.Abs/Clamp01/Sign, the 0.04f press-shrink factor, the hoverScale multiplier and Color.Lerp targets; a18 completes them with an inferred hover/press tween",
+   "notes": [
+    {
+     "line": 736,
+     "full_line": 43440,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [181F44CD0]"
+    },
+    {
+     "line": 845,
+     "full_line": 43549,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-B0), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase/ButtonFx",
+     "cs_method": "Update",
+     "cs_lines": "135-162",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 2
+    }
+   ],
+   "a18_resolution": "a18 completes the erased IL branches with an inferred hover/press tween: Mathf.Clamp01 step bounds, 0.04f press shrink, 1+(hoverScale-1)*num4 scale multiplier and Color.Lerp(fillNormal/fillHover/textNormal/textHover, num4) target colors; the skeleton (fields hovering/pressing/k, dt*7, dt*18, smoothstep k*k*(3-2k), Vector3.one, localScale, 2x Graphic.set_color) is IL-confirmed. The tween formula is untagged inference in a18; HYPOTHESIS-labelled in the a49 labelled copy."
+  },
+  {
+   "method": "'<>c__DisplayClass69_0'::'<NewTextButton>b__0'",
+   "rva": "0x1b53fc",
+   "code_size": 64,
+   "dump_lines": "995-1032",
+   "full_dump_lines": "43699-43736",
+   "il_lines": 15,
+   "note_count": 1,
+   "note_counts": {
+    "indirect_jump": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 1031,
+     "full_line": 43735,
+     "category": "indirect_jump",
+     "message": "Indirect jump: v12 @ rax_v2 (System.IntPtr) (should have been resolved before IL gen)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'indirect_jump': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<Fade>d__57'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b5714",
+   "code_size": 66,
+   "dump_lines": "1367-1411",
+   "full_dump_lines": "44071-44115",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 1392,
+     "full_line": 44096,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 1399,
+     "full_line": 44103,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 1408,
+     "full_line": 44112,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 1410,
+     "full_line": 44114,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<HoldOrClick>d__54'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b5928",
+   "code_size": 66,
+   "dump_lines": "1660-1704",
+   "full_dump_lines": "44364-44408",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 1685,
+     "full_line": 44389,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 1692,
+     "full_line": 44396,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 1701,
+     "full_line": 44405,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 1703,
+     "full_line": 44407,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<PlayRoutine>d__53'::MoveNext",
+   "rva": "0x1b5a30",
+   "code_size": 118,
+   "dump_lines": "1850-1906",
+   "full_dump_lines": "44554-44610",
+   "il_lines": 30,
+   "note_count": 4,
+   "note_counts": {
+    "unmanaged_load": 3,
+    "indirect_jump": 1
+   },
+   "blocker_kind": "body_lost_stub",
+   "fidelity": "NO - only state range (<=11), fields and method references survive; body flow/timings/text keys are HYPOTHESIS",
+   "notes": [
+    {
+     "line": 1875,
+     "full_line": 44579,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]"
+    },
+    {
+     "line": 1882,
+     "full_line": 44586,
+     "category": "indirect_jump",
+     "message": "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1887,
+     "full_line": 44591,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v47 @ stack_8_v2+10]"
+    },
+    {
+     "line": 1892,
+     "full_line": 44596,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v47 @ stack_8_v2+10]"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase/_003CPlayRoutine_003Ed__53",
+     "cs_method": "MoveNext",
+     "cs_lines": "449-598",
+     "markers": 0,
+     "hypothesis_labels": 3,
+     "il_notes": 4
+    }
+   ],
+   "a18_resolution": "a18 invents a replacement state-machine flow from surviving fields/state range/method references; labelled HYPOTHESIS in source; behavior UNVERIFIED."
+  },
+  {
+   "method": "'<PlayRoutine>d__53'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b5b00",
+   "code_size": 66,
+   "dump_lines": "1954-1998",
+   "full_dump_lines": "44658-44702",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 1979,
+     "full_line": 44683,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 1986,
+     "full_line": 44690,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 1995,
+     "full_line": 44699,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 1997,
+     "full_line": 44701,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<ScaleLine>d__56'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b5e30",
+   "code_size": 66,
+   "dump_lines": "2373-2417",
+   "full_dump_lines": "45077-45121",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 2398,
+     "full_line": 45102,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 2405,
+     "full_line": 45109,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 2414,
+     "full_line": 45118,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 2416,
+     "full_line": 45120,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<ShowChapter>d__55'::MoveNext",
+   "rva": "0x1b5eb4",
+   "code_size": 106,
+   "dump_lines": "2509-2564",
+   "full_dump_lines": "45213-45268",
+   "il_lines": 26,
+   "note_count": 2,
+   "note_counts": {
+    "unmanaged_load": 1,
+    "indirect_jump": 1
+   },
+   "blocker_kind": "body_lost_stub",
+   "fidelity": "NO - only state range (<=8), fields and method references survive; body flow/timings/chapter label are HYPOTHESIS",
+   "notes": [
+    {
+     "line": 2536,
+     "full_line": 45240,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 2543,
+     "full_line": 45247,
+     "category": "indirect_jump",
+     "message": "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase/_003CShowChapter_003Ed__55",
+     "cs_method": "MoveNext",
+     "cs_lines": "768-850",
+     "markers": 0,
+     "hypothesis_labels": 1,
+     "il_notes": 2
+    }
+   ],
+   "a18_resolution": "a18 invents a replacement state-machine flow from surviving fields/state range/method references; labelled HYPOTHESIS in source; behavior UNVERIFIED."
+  },
+  {
+   "method": "'<ShowChapter>d__55'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b5f40",
+   "code_size": 66,
+   "dump_lines": "2586-2630",
+   "full_dump_lines": "45290-45334",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 2611,
+     "full_line": 45315,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 2618,
+     "full_line": 45322,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 2627,
+     "full_line": 45331,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 2629,
+     "full_line": 45333,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<ShowShots>d__58'::MoveNext",
+   "rva": "0x1b5fc4",
+   "code_size": 1749,
+   "dump_lines": "2725-3325",
+   "full_dump_lines": "45429-46029",
+   "il_lines": 454,
+   "note_count": 1,
+   "note_counts": {
+    "unresolved_call": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 2894,
+     "full_line": 45598,
+     "category": "unresolved_call",
+     "message": "Method not found @1803B1560"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase/_003CShowShots_003Ed__58",
+     "cs_method": "MoveNext",
+     "cs_lines": "916-1037",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<ShowShots>d__58'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b66bc",
+   "code_size": 66,
+   "dump_lines": "3347-3391",
+   "full_dump_lines": "46051-46095",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 3372,
+     "full_line": 46076,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 3379,
+     "full_line": 46083,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 3388,
+     "full_line": 46092,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 3390,
+     "full_line": 46094,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<WaitClick>d__63'::MoveNext",
+   "rva": "0x1b6740",
+   "code_size": 746,
+   "dump_lines": "3485-3751",
+   "full_dump_lines": "46189-46455",
+   "il_lines": 194,
+   "note_count": 1,
+   "note_counts": {
+    "unresolved_call": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 3695,
+     "full_line": 46399,
+     "category": "unresolved_call",
+     "message": "Method not found @1803B1560"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase/_003CWaitClick_003Ed__63",
+     "cs_method": "MoveNext",
+     "cs_lines": "1101-1152",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "'<WaitClick>d__63'::System.Collections.IEnumerator.Reset",
+   "rva": "0x1b6a4c",
+   "code_size": 66,
+   "dump_lines": "3773-3817",
+   "full_dump_lines": "46477-46521",
+   "il_lines": 16,
+   "note_count": 4,
+   "note_counts": {
+    "unresolved_call": 2,
+    "stack_or_operand_warning": 2
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 3798,
+     "full_line": 46502,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 3805,
+     "full_line": 46509,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C750"
+    },
+    {
+     "line": 3814,
+     "full_line": 46518,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    },
+    {
+     "line": 3816,
+     "full_line": 46520,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: 'this' local not found (operand: rcx)"
+    }
+   ],
+   "a18_counterpart": [],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 2, 'stack_or_operand_warning': 2}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "DemoShowcase::PickLanguage",
+   "rva": "0x1482c",
+   "code_size": 600,
+   "dump_lines": "4041-4260",
+   "full_dump_lines": "46745-46964",
+   "il_lines": 156,
+   "note_count": 1,
+   "note_counts": {
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 4259,
+     "full_line": 46963,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "PickLanguage",
+     "cs_lines": "1266-1266",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    },
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "PickLanguage",
+     "cs_lines": "1268-1268",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    },
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "PickLanguage",
+     "cs_lines": "1270-1295",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'stack_or_operand_warning': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "DemoShowcase::Start",
+   "rva": "0x14b28",
+   "code_size": 409,
+   "dump_lines": "4367-4522",
+   "full_dump_lines": "47071-47226",
+   "il_lines": 103,
+   "note_count": 1,
+   "note_counts": {
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 4521,
+     "full_line": 47225,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "Start",
+     "cs_lines": "1310-1332",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'stack_or_operand_warning': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "DemoShowcase::Breathing",
+   "rva": "0x1515c",
+   "code_size": 44,
+   "dump_lines": "5037-5072",
+   "full_dump_lines": "47741-47776",
+   "il_lines": 13,
+   "note_count": 1,
+   "note_counts": {
+    "unresolved_call": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 5066,
+     "full_line": 47770,
+     "category": "unresolved_call",
+     "message": "Method not found @1803B1560"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "Breathing",
+     "cs_lines": "1441-1447",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unresolved_call': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "DemoShowcase::SetDots",
+   "rva": "0x15194",
+   "code_size": 1423,
+   "dump_lines": "5074-5597",
+   "full_dump_lines": "47778-48301",
+   "il_lines": 378,
+   "note_count": 18,
+   "note_counts": {
+    "unresolved_call": 5,
+    "unmanaged_load": 10,
+    "invalid_instruction": 1,
+    "indirect_call": 1,
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method",
+   "notes": [
+    {
+     "line": 5183,
+     "full_line": 47887,
+     "category": "unresolved_call",
+     "message": "Method not found @180002430"
+    },
+    {
+     "line": 5208,
+     "full_line": 47912,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v296 @ r10_v5+12E]"
+    },
+    {
+     "line": 5221,
+     "full_line": 47925,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v296 @ r10_v5+B0]"
+    },
+    {
+     "line": 5235,
+     "full_line": 47939,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v296 @ r10_v5+12E]"
+    },
+    {
+     "line": 5246,
+     "full_line": 47950,
+     "category": "unresolved_call",
+     "message": "Method not found @180335080"
+    },
+    {
+     "line": 5260,
+     "full_line": 47964,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v579 @ r8_v15 (Il2CppClass<UnityEngine.Transform>)+8+v572 @ rcx_v40*8]"
+    },
+    {
+     "line": 5283,
+     "full_line": 47987,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v598 @ rdx_v24 (Il2CppClass<UnityEngine.Transform>)+130]"
+    },
+    {
+     "line": 5288,
+     "full_line": 47992,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v624 @ r8_v16 (Il2CppClass<UnityEngine.Transform>)+130]"
+    },
+    {
+     "line": 5292,
+     "full_line": 47996,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v598 @ rdx_v24 (Il2CppClass<UnityEngine.Transform>)+130]"
+    },
+    {
+     "line": 5306,
+     "full_line": 48010,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v624 @ r8_v16 (Il2CppClass<UnityEngine.Transform>)+C8]"
+    },
+    {
+     "line": 5311,
+     "full_line": 48015,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v655 @ rax_v47+FFFFFFF8+v611 @ rax_v46*8]"
+    },
+    {
+     "line": 5362,
+     "full_line": 48066,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5364,
+     "full_line": 48068,
+     "category": "invalid_instruction",
+     "message": "Not implemented instruction: \\\"psrldq xmm6,8\\\""
+    },
+    {
+     "line": 5379,
+     "full_line": 48083,
+     "category": "unresolved_call",
+     "message": "Method not found @180002430"
+    },
+    {
+     "line": 5504,
+     "full_line": 48208,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 5528,
+     "full_line": 48232,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v579 @ r8_v15 (Il2CppClass<UnityEngine.Transform>)+v536 @ rax_v58*8]"
+    },
+    {
+     "line": 5541,
+     "full_line": 48245,
+     "category": "indirect_call",
+     "message": "Indirect call: [v580 @ rdx_v22] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5596,
+     "full_line": 48300,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-D0), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "SetDots",
+     "cs_lines": "1449-1481",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 18
+    }
+   ],
+   "a18_resolution": "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. Its IL notes ({'unresolved_call': 5, 'unmanaged_load': 10, 'invalid_instruction': 1, 'indirect_call': 1, 'stack_or_operand_warning': 1}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
+  },
+  {
+   "method": "DemoShowcase::ShowCard",
+   "rva": "0x157a0",
+   "code_size": 1628,
+   "dump_lines": "5654-6249",
+   "full_dump_lines": "48358-48953",
+   "il_lines": 423,
+   "note_count": 21,
+   "note_counts": {
+    "unresolved_call": 6,
+    "unmanaged_load": 12,
+    "invalid_instruction": 1,
+    "indirect_call": 1,
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method",
+   "notes": [
+    {
+     "line": 5864,
+     "full_line": 48568,
+     "category": "unresolved_call",
+     "message": "Method not found @180002430"
+    },
+    {
+     "line": 5889,
+     "full_line": 48593,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v518 @ r10_v7+12E]"
+    },
+    {
+     "line": 5902,
+     "full_line": 48606,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v518 @ r10_v7+B0]"
+    },
+    {
+     "line": 5916,
+     "full_line": 48620,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v518 @ r10_v7+12E]"
+    },
+    {
+     "line": 5927,
+     "full_line": 48631,
+     "category": "unresolved_call",
+     "message": "Method not found @180335080"
+    },
+    {
+     "line": 5941,
+     "full_line": 48645,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v823 @ r8_v28 (Il2CppClass<UnityEngine.Transform>)+8+v816 @ rcx_v58*8]"
+    },
+    {
+     "line": 5964,
+     "full_line": 48668,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v842 @ rdx_v42 (Il2CppClass<UnityEngine.Transform>)+130]"
+    },
+    {
+     "line": 5969,
+     "full_line": 48673,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v868 @ r8_v29 (Il2CppClass<UnityEngine.Transform>)+130]"
+    },
+    {
+     "line": 5973,
+     "full_line": 48677,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v842 @ rdx_v42 (Il2CppClass<UnityEngine.Transform>)+130]"
+    },
+    {
+     "line": 5987,
+     "full_line": 48691,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v868 @ r8_v29 (Il2CppClass<UnityEngine.Transform>)+C8]"
+    },
+    {
+     "line": 5992,
+     "full_line": 48696,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v900 @ rax_v68+FFFFFFF8+v855 @ rax_v67*8]"
+    },
+    {
+     "line": 6043,
+     "full_line": 48747,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 6045,
+     "full_line": 48749,
+     "category": "invalid_instruction",
+     "message": "Not implemented instruction: \\\"psrldq xmm6,8\\\""
+    },
+    {
+     "line": 6060,
+     "full_line": 48764,
+     "category": "unresolved_call",
+     "message": "Method not found @180002430"
+    },
+    {
+     "line": 6084,
+     "full_line": 48788,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "line": 6113,
+     "full_line": 48817,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v955 @ stack_-98+18]"
+    },
+    {
+     "line": 6139,
+     "full_line": 48843,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v955 @ stack_-98+10]"
+    },
+    {
+     "line": 6160,
+     "full_line": 48864,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 6197,
+     "full_line": 48901,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v823 @ r8_v28 (Il2CppClass<UnityEngine.Transform>)+v780 @ rax_v79*8]"
+    },
+    {
+     "line": 6210,
+     "full_line": 48914,
+     "category": "indirect_call",
+     "message": "Indirect call: [v824 @ rdx_v40] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 6248,
+     "full_line": 48952,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "ShowCard",
+     "cs_lines": "1495-1538",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 21
+    }
+   ],
+   "a18_resolution": "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. Its IL notes ({'unresolved_call': 6, 'unmanaged_load': 12, 'invalid_instruction': 1, 'indirect_call': 1, 'stack_or_operand_warning': 1}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
+  },
+  {
+   "method": "DemoShowcase::Build",
+   "rva": "0x16084",
+   "code_size": 12922,
+   "dump_lines": "6493-10498",
+   "full_dump_lines": "49197-53202",
+   "il_lines": 3321,
+   "note_count": 34,
+   "note_counts": {
+    "unresolved_call": 9,
+    "unmanaged_load": 25
+   },
+   "blocker_kind": "pseudo_il_stack_arg_damage",
+   "fidelity": "structure/strings/calls/fields/constants recoverable; stack-erased arguments need HYPOTHESIS layout values",
+   "notes": [
+    {
+     "line": 6938,
+     "full_line": 49642,
+     "category": "unresolved_call",
+     "message": "Method not found @181B8AB00"
+    },
+    {
+     "line": 7031,
+     "full_line": 49735,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7047,
+     "full_line": 49751,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7104,
+     "full_line": 49808,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1923 @ rdx_v247 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7169,
+     "full_line": 49873,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v2143 @ rdx_v245 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7338,
+     "full_line": 50042,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2A8]"
+    },
+    {
+     "line": 7343,
+     "full_line": 50047,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2B0]"
+    },
+    {
+     "line": 7482,
+     "full_line": 50186,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3247 @ rdx_v238 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7551,
+     "full_line": 50255,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3288 @ rdx_v236 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7748,
+     "full_line": 50452,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3386 @ rdx_v234 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 7954,
+     "full_line": 50658,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3547 @ rdx_v232 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 8039,
+     "full_line": 50743,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3575 @ rdx_v230 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 8436,
+     "full_line": 51140,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3734 @ rdx_v228 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 8517,
+     "full_line": 51221,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3762 @ rdx_v226 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 8742,
+     "full_line": 51446,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3860 @ rdx_v224 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 9003,
+     "full_line": 51707,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3977 @ rdx_v222 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 9088,
+     "full_line": 51792,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4005 @ rdx_v220 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 9173,
+     "full_line": 51877,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4033 @ rdx_v218 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 9353,
+     "full_line": 52057,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [181F44AA0]"
+    },
+    {
+     "line": 9358,
+     "full_line": 52062,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [181F44AA0]"
+    },
+    {
+     "line": 9363,
+     "full_line": 52067,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2A8]"
+    },
+    {
+     "line": 9368,
+     "full_line": 52072,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2B0]"
+    },
+    {
+     "line": 9419,
+     "full_line": 52123,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]"
+    },
+    {
+     "line": 9437,
+     "full_line": 52141,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]"
+    },
+    {
+     "line": 10255,
+     "full_line": 52959,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10288,
+     "full_line": 52992,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10329,
+     "full_line": 53033,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10346,
+     "full_line": 53050,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10363,
+     "full_line": 53067,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10405,
+     "full_line": 53109,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10422,
+     "full_line": 53126,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10427,
+     "full_line": 53131,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    },
+    {
+     "line": 10441,
+     "full_line": 53145,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [181F44CC0]"
+    },
+    {
+     "line": 10459,
+     "full_line": 53163,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [181F44CC0]"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "Build",
+     "cs_lines": "1603-1742",
+     "markers": 0,
+     "hypothesis_labels": 3,
+     "il_notes": 34
+    }
+   ],
+   "a18_resolution": "a18 rebuilds Build() with 4 HYPOTHESIS sites; structure/strings/calls/fields/constants IL-confirmed; layout arguments inferred."
+  },
+  {
+   "method": "DemoShowcase::NewRow",
+   "rva": "0x1930c",
+   "code_size": 1083,
+   "dump_lines": "10500-10872",
+   "full_dump_lines": "53204-53576",
+   "il_lines": 271,
+   "note_count": 7,
+   "note_counts": {
+    "unmanaged_load": 2,
+    "unresolved_call": 5
+   },
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method",
+   "notes": [
+    {
+     "line": 10596,
+     "full_line": 53300,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v164 @ rdx_v28 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 10601,
+     "full_line": 53305,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 10652,
+     "full_line": 53356,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v330 @ rdx_v26 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 10657,
+     "full_line": 53361,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 10824,
+     "full_line": 53528,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C370"
+    },
+    {
+     "line": 10841,
+     "full_line": 53545,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C370"
+    },
+    {
+     "line": 10869,
+     "full_line": 53573,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "NewRow",
+     "cs_lines": "1744-1758",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 7
+    }
+   ],
+   "a18_resolution": "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. Its IL notes ({'unmanaged_load': 2, 'unresolved_call': 5}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
+  },
+  {
+   "method": "DemoShowcase::NewTextButton",
+   "rva": "0x19754",
+   "code_size": 570,
+   "dump_lines": "10874-11077",
+   "full_dump_lines": "53578-53781",
+   "il_lines": 135,
+   "note_count": 1,
+   "note_counts": {
+    "stack_or_operand_warning": 1
+   },
+   "blocker_kind": "isolated_il_note",
+   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "notes": [
+    {
+     "line": 11076,
+     "full_line": 53780,
+     "category": "stack_or_operand_warning",
+     "message": "Warning: Method ends with non empty stack (-80), the output could be wrong!"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "NewTextButton",
+     "cs_lines": "1760-1775",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 1
+    }
+   ],
+   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'stack_or_operand_warning': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+  },
+  {
+   "method": "DemoShowcase::NewText",
+   "rva": "0x1999c",
+   "code_size": 1105,
+   "dump_lines": "11079-11464",
+   "full_dump_lines": "53783-54168",
+   "il_lines": 277,
+   "note_count": 7,
+   "note_counts": {
+    "unmanaged_load": 2,
+    "unresolved_call": 5
+   },
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method",
+   "notes": [
+    {
+     "line": 11182,
+     "full_line": 53886,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v162 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 11187,
+     "full_line": 53891,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 11238,
+     "full_line": 53942,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v329 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 11243,
+     "full_line": 53947,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 11416,
+     "full_line": 54120,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C370"
+    },
+    {
+     "line": 11433,
+     "full_line": 54137,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C370"
+    },
+    {
+     "line": 11461,
+     "full_line": 54165,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "NewText",
+     "cs_lines": "1777-1793",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 7
+    }
+   ],
+   "a18_resolution": "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. Its IL notes ({'unmanaged_load': 2, 'unresolved_call': 5}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
+  },
+  {
+   "method": "DemoShowcase::NewImage",
+   "rva": "0x19dfc",
+   "code_size": 1012,
+   "dump_lines": "11466-11822",
+   "full_dump_lines": "54170-54526",
+   "il_lines": 256,
+   "note_count": 7,
+   "note_counts": {
+    "unmanaged_load": 2,
+    "unresolved_call": 5
+   },
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method",
+   "notes": [
+    {
+     "line": 11564,
+     "full_line": 54268,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v162 @ rdx_v25 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 11569,
+     "full_line": 54273,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 11620,
+     "full_line": 54324,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v329 @ rdx_v23 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 11625,
+     "full_line": 54329,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "line": 11774,
+     "full_line": 54478,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C370"
+    },
+    {
+     "line": 11791,
+     "full_line": 54495,
+     "category": "unresolved_call",
+     "message": "Method not found @18032C370"
+    },
+    {
+     "line": 11819,
+     "full_line": 54523,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    }
+   ],
+   "a18_counterpart": [
+    {
+     "cs_type": "DemoShowcase",
+     "cs_method": "NewImage",
+     "cs_lines": "1795-1805",
+     "markers": 0,
+     "hypothesis_labels": 0,
+     "il_notes": 7
+    }
+   ],
+   "a18_resolution": "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. Its IL notes ({'unmanaged_load': 2, 'unresolved_call': 5}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
+  }
+ ],
+ "a49_labelled_candidate": {
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "hypothesis_count": 17,
+  "compile": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12256,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  }
+ }
+}

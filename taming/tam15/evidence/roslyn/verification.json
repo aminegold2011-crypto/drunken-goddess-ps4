@@ -1,0 +1,348 @@
+{
+  "task": "tam15",
+  "generated_by": "taming/tam15/tools/verify_tam15.py",
+  "description": "Owner verification of the three tam15 clean 0-error / 0-active-marker full-file overrides on the wave-3 merged Taming baseline (raw388 + tam02/tam09/tam10/tam11/tam12/tam13 overrides, 388 sources, 271 refs).",
+  "compiler": {
+    "dotnet_sdk": "11.0.101",
+    "roslyn_csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+    "roslyn_csc_sha256": "92fb38c7fb870452872733c4a52e99bc8541a31645db47966b3f7d3533c78cb5",
+    "sources": 388,
+    "refs": 271,
+    "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+    "compile_tool": "taming/tam15/tools/compile_real.py (copied from canonical agent-59/tam13; flags -nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize-)",
+    "compile_command": "python taming/tam15/tools/compile_real.py --src <tree> --log <log> --json <json>"
+  },
+  "baseline": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "sources": 388,
+    "refs": 271
+  },
+  "after_all_three": {
+    "errors": 11377,
+    "files_with_errors": 108,
+    "files_zero_error": 280,
+    "files_zero_error_zero_markers": 278,
+    "sources": 388,
+    "refs": 271
+  },
+  "markers_total": {
+    "before": 23496,
+    "after": 21546
+  },
+  "delta": {
+    "errors": -1472,
+    "markers": -1950,
+    "files_with_errors": -3,
+    "files_zero_error": 3,
+    "files_zero_error_zero_markers": 3
+  },
+  "targets": [
+    {
+      "file": "DemoShowcase.cs",
+      "override": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+      "override_bytes": 54429,
+      "override_lines": 1923,
+      "override_sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+      "provenance": "agent-49 helper candidate a49-hypothesis-labelled (origin/agent-49/help-tam15 @ 15395da15a95dafdc30ebfa0cda61d7f13d6f386)",
+      "before_errors": 593,
+      "before_markers": 679,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delta_errors": -593,
+      "delta_markers": -679,
+      "markers_zero": true,
+      "errors_zero": true,
+      "hypothesis_labels": 17,
+      "hypothesis_labels_expected": 17,
+      "il_confirmed_labels": 0,
+      "il_confirmed_labels_expected": 0,
+      "scan": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0,
+        "ILSpy could not": 0,
+        "Cpp2IL": 0,
+        "TODO": 0,
+        "FIXME": 0,
+        "NotImplemented": 0,
+        "placeholder": 0,
+        "NotSupportedException": 7,
+        "unsafe": 0,
+        "HYPOTHESIS": 17,
+        "IL-confirmed": 0
+      },
+      "crlf": 0,
+      "bom": false,
+      "single_compile": {
+        "json": "evidence/roslyn/single/DemoShowcase_only.json",
+        "summary": {
+          "errors": 12256,
+          "files_with_errors": 110,
+          "files_zero_error": 278,
+          "files_zero_error_zero_markers": 276,
+          "sources": 388,
+          "refs": 271
+        },
+        "markers_total_after": 22817,
+        "changed_files": [
+          {
+            "file": "DemoShowcase.cs",
+            "errors_before": 593,
+            "errors_after": 0,
+            "markers_before": 679,
+            "markers_after": 0
+          }
+        ],
+        "error_regressions": [],
+        "marker_regressions": [],
+        "exact_single_file_delta": true,
+        "target_errors_after": 0,
+        "target_markers_after": 0
+      }
+    },
+    {
+      "file": "FacePartTransitions.cs",
+      "override": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+      "override_bytes": 28396,
+      "override_lines": 1051,
+      "override_sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+      "provenance": "agent-51 helper override (origin/agent-51/help-tam15 @ 69778a2cc19b72e5c2af082e6c71031770a1b1eb)",
+      "before_errors": 423,
+      "before_markers": 446,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delta_errors": -423,
+      "delta_markers": -446,
+      "markers_zero": true,
+      "errors_zero": true,
+      "hypothesis_labels": 15,
+      "hypothesis_labels_expected": 15,
+      "il_confirmed_labels": 10,
+      "il_confirmed_labels_expected": 10,
+      "scan": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0,
+        "ILSpy could not": 0,
+        "Cpp2IL": 0,
+        "TODO": 0,
+        "FIXME": 0,
+        "NotImplemented": 0,
+        "placeholder": 0,
+        "NotSupportedException": 0,
+        "unsafe": 0,
+        "HYPOTHESIS": 15,
+        "IL-confirmed": 10
+      },
+      "crlf": 0,
+      "bom": false,
+      "single_compile": {
+        "json": "evidence/roslyn/single/FacePartTransitions_only.json",
+        "summary": {
+          "errors": 12426,
+          "files_with_errors": 110,
+          "files_zero_error": 278,
+          "files_zero_error_zero_markers": 276,
+          "sources": 388,
+          "refs": 271
+        },
+        "markers_total_after": 23050,
+        "changed_files": [
+          {
+            "file": "FacePartTransitions.cs",
+            "errors_before": 423,
+            "errors_after": 0,
+            "markers_before": 446,
+            "markers_after": 0
+          }
+        ],
+        "error_regressions": [],
+        "marker_regressions": [],
+        "exact_single_file_delta": true,
+        "target_errors_after": 0,
+        "target_markers_after": 0
+      }
+    },
+    {
+      "file": "LockerMiniGame/ChangingRoomManager.cs",
+      "override": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+      "override_bytes": 45617,
+      "override_lines": 1884,
+      "override_sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+      "provenance": "tam08 helper agent-21 override (origin/agent-21/help-tam08 @ bda320832220ed26c68189f3d6b85f134b213173) + 10 HYPOTHESIS comment labels added by agent-49",
+      "before_errors": 456,
+      "before_markers": 825,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delta_errors": -456,
+      "delta_markers": -825,
+      "markers_zero": true,
+      "errors_zero": true,
+      "hypothesis_labels": 10,
+      "hypothesis_labels_expected": 10,
+      "il_confirmed_labels": 0,
+      "il_confirmed_labels_expected": 0,
+      "scan": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0,
+        "ILSpy could not": 0,
+        "Cpp2IL": 0,
+        "TODO": 0,
+        "FIXME": 0,
+        "NotImplemented": 0,
+        "placeholder": 0,
+        "NotSupportedException": 0,
+        "unsafe": 0,
+        "HYPOTHESIS": 10,
+        "IL-confirmed": 0
+      },
+      "crlf": 0,
+      "bom": false,
+      "single_compile": {
+        "json": "evidence/roslyn/single/ChangingRoomManager_only.json",
+        "summary": {
+          "errors": 12393,
+          "files_with_errors": 110,
+          "files_zero_error": 278,
+          "files_zero_error_zero_markers": 276,
+          "sources": 388,
+          "refs": 271
+        },
+        "markers_total_after": 22671,
+        "changed_files": [
+          {
+            "file": "LockerMiniGame/ChangingRoomManager.cs",
+            "errors_before": 456,
+            "errors_after": 0,
+            "markers_before": 825,
+            "markers_after": 0
+          }
+        ],
+        "error_regressions": [],
+        "marker_regressions": [],
+        "exact_single_file_delta": true,
+        "target_errors_after": 0,
+        "target_markers_after": 0
+      }
+    }
+  ],
+  "conservation": {
+    "files_compared": 388,
+    "changed_files": [
+      {
+        "file": "DemoShowcase.cs",
+        "errors_before": 593,
+        "errors_after": 0,
+        "markers_before": 679,
+        "markers_after": 0
+      },
+      {
+        "file": "FacePartTransitions.cs",
+        "errors_before": 423,
+        "errors_after": 0,
+        "markers_before": 446,
+        "markers_after": 0
+      },
+      {
+        "file": "LockerMiniGame/ChangingRoomManager.cs",
+        "errors_before": 456,
+        "errors_after": 0,
+        "markers_before": 825,
+        "markers_after": 0
+      }
+    ],
+    "error_regressions": [],
+    "marker_regressions": [],
+    "exact_three_file_delta": true,
+    "sum_target_error_delta": -1472,
+    "total_error_delta": -1472,
+    "sum_target_marker_delta": -1950,
+    "total_marker_delta": -1950,
+    "error_delta_matches": true,
+    "marker_delta_matches": true
+  },
+  "single_file_overrides": {
+    "DemoShowcase.cs": {
+      "json": "evidence/roslyn/single/DemoShowcase_only.json",
+      "summary": {
+        "errors": 12256,
+        "files_with_errors": 110,
+        "files_zero_error": 278,
+        "files_zero_error_zero_markers": 276,
+        "sources": 388,
+        "refs": 271
+      },
+      "markers_total_after": 22817,
+      "changed_files": [
+        {
+          "file": "DemoShowcase.cs",
+          "errors_before": 593,
+          "errors_after": 0,
+          "markers_before": 679,
+          "markers_after": 0
+        }
+      ],
+      "error_regressions": [],
+      "marker_regressions": [],
+      "exact_single_file_delta": true,
+      "target_errors_after": 0,
+      "target_markers_after": 0
+    },
+    "FacePartTransitions.cs": {
+      "json": "evidence/roslyn/single/FacePartTransitions_only.json",
+      "summary": {
+        "errors": 12426,
+        "files_with_errors": 110,
+        "files_zero_error": 278,
+        "files_zero_error_zero_markers": 276,
+        "sources": 388,
+        "refs": 271
+      },
+      "markers_total_after": 23050,
+      "changed_files": [
+        {
+          "file": "FacePartTransitions.cs",
+          "errors_before": 423,
+          "errors_after": 0,
+          "markers_before": 446,
+          "markers_after": 0
+        }
+      ],
+      "error_regressions": [],
+      "marker_regressions": [],
+      "exact_single_file_delta": true,
+      "target_errors_after": 0,
+      "target_markers_after": 0
+    },
+    "LockerMiniGame/ChangingRoomManager.cs": {
+      "json": "evidence/roslyn/single/ChangingRoomManager_only.json",
+      "summary": {
+        "errors": 12393,
+        "files_with_errors": 110,
+        "files_zero_error": 278,
+        "files_zero_error_zero_markers": 276,
+        "sources": 388,
+        "refs": 271
+      },
+      "markers_total_after": 22671,
+      "changed_files": [
+        {
+          "file": "LockerMiniGame/ChangingRoomManager.cs",
+          "errors_before": 456,
+          "errors_after": 0,
+          "markers_before": 825,
+          "markers_after": 0
+        }
+      ],
+      "error_regressions": [],
+      "marker_regressions": [],
+      "exact_single_file_delta": true,
+      "target_errors_after": 0,
+      "target_markers_after": 0
+    }
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "task": "tam15",
+  "note": "Every inferred block is labelled '// HYPOTHESIS:' in the override source. No inferred logic is presented as IL-proven; no stub/placeholder/not-implemented markers remain (0 active markers in all three files).",
+  "summary": {
+    "DemoShowcase.cs": {
+      "il_method_count": 92,
+      "blockers": 26,
+      "blocker_kinds": {
+        "body_lost_stub": 2,
+        "isolated_il_note": 17,
+        "partial_il_loss": 6,
+        "pseudo_il_stack_arg_damage": 1
+      },
+      "hypothesis_labels": 17,
+      "il_evidence_checks": "65/65 PASS",
+      "requested_methods_checks": "49/49 PASS",
+      "requested_method_statuses": [
+        {
+          "method": "DemoShowcase::PickLanguage",
+          "status": "IL_CONFIRMED"
+        },
+        {
+          "method": "Slide::GetImages",
+          "status": "IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL"
+        },
+        {
+          "method": "DemoShowcase::.ctor",
+          "status": "IL_CONFIRMED"
+        },
+        {
+          "method": "ButtonFx::Update",
+          "status": "PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18"
+        },
+        {
+          "method": "DemoShowcase::Build",
+          "status": "PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE"
+        }
+      ],
+      "details": "helpers/agent-49/evidence/blockers_demoshowcase.json; helpers/agent-49/evidence/demoshowcase_method_audit.md; helpers/agent-49/evidence/requested_methods_verification.md"
+    },
+    "FacePartTransitions.cs": {
+      "il_methods": 41,
+      "il_instructions_total": 7805,
+      "note_sites_total": 168,
+      "categories_total": {
+        "unresolved_call": 19,
+        "unmanaged_load": 139,
+        "stack_warning": 8,
+        "not_implemented": 2
+      },
+      "methods_with_notes": 21,
+      "note_free_methods": 20,
+      "hypothesis_labels": 15,
+      "il_confirmed_labels": 10,
+      "details": "helpers/agent-51/evidence/blockers.json; helpers/agent-51/evidence/facepart_method_audit.md; helpers/agent-51/evidence/per_method_audit.json"
+    },
+    "LockerMiniGame/ChangingRoomManager.cs": {
+      "hypothesis_labels": 10,
+      "origin": "tam08 helper agent-21 override (tam08 baseline: 422 errors / 825 markers -> 0/0) + 10 HYPOTHESIS comment labels added by agent-49; wave-3 fresh compile: 456 errors / 825 markers -> 0/0",
+      "blocker_summary": {
+        "lost_iterator_MoveNext_stubs": 4,
+        "unresolved_indirect_jump_switch": 1,
+        "lost_layout_or_color_constants": 2,
+        "struct_ctor_second_component_inference": 1,
+        "rng_inclusive_max_inference": 1,
+        "native_offset_field_mapping_formula_inference": 1
+      },
+      "details": "evidence/prior-tam08-agent-21/NOTES.md; evidence/prior-tam08-agent-21/hypothesis_labels_added.diff"
+    }
+  },
+  "hypothesis_labels_in_overrides": {
+    "DemoShowcase.cs": [
+      {
+        "line": 137,
+        "text": "// HYPOTHESIS: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; only fields hovering/pressing/k, dt*7, dt*18, k*k*(3-2k), Vector3.one, localScale and 2x Graphic.set_color survive in IL, so the tween formula below is inferred."
+      },
+      {
+        "line": 452,
+        "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
+      },
+      {
+        "line": 463,
+        "text": "// Call order, page order and the lock seconds below are inferred and remain HYPOTHESIS."
+      },
+      {
+        "line": 473,
+        "text": "// HYPOTHESIS: Build() has no surviving call site in the recovered IL (its body is"
+      },
+      {
+        "line": 771,
+        "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
+      },
+      {
+        "line": 940,
+        "text": "// HYPOTHESIS: lifted IL reads an uninitialized Color local for this initial clickHint set_color; WithAlpha(textColor, 0f) inferred."
+      },
+      {
+        "line": 1020,
+        "text": "// HYPOTHESIS: lifted IL reads a lost Color local for this pose crossfade; WithAlpha(Color.white, Clamp01(t/poseFadeSeconds)) inferred."
+      },
+      {
+        "line": 1117,
+        "text": "// HYPOTHESIS: lifted IL reads an uninitialized Color local for this initial clickHint set_color; WithAlpha(textColor, 0f) inferred."
+      },
+      {
+        "line": 1447,
+        "text": "// HYPOTHESIS: IL keeps t*3 but the Mathf.Sin result was lost (@1803B1560);"
+      },
+      {
+        "line": 1455,
+        "text": "// HYPOTHESIS: lifted IL loop enumerators were corrupted; rebuilt as foreach over Transform and for over shots.Count."
+      },
+      {
+        "line": 1474,
+        "text": "// HYPOTHESIS: normal/hover Color locals are uninitialized in lifted IL; mapped from textColor/subTextColor."
+      },
+      {
+        "line": 1530,
+        "text": "// HYPOTHESIS: lifted IL link iteration loop was corrupted; rebuilt as foreach over links."
+      },
+      {
+        "line": 1542,
+        "text": "// HYPOTHESIS: link button Color locals are uninitialized in lifted IL; mapped to textColor / Color.white."
+      },
+      {
+        "line": 1603,
+        "text": "// HYPOTHESIS: the lifted pseudo-IL erased the stack arguments of every NewText/NewImage/"
+      },
+      {
+        "line": 1688,
+        "text": "// HYPOTHESIS layout: the line stretches across the centre; sizeDelta uses the recovered"
+      },
+      {
+        "line": 1730,
+        "text": "// HYPOTHESIS: the recovered IL shows two stacked capture Images with the second one"
+      },
+      {
+        "line": 1737,
+        "text": "// HYPOTHESIS layout: small vertical accent bar left of the slide title; the lifted IL"
+      }
+    ],
+    "FacePartTransitions.cs": [
+      {
+        "line": 91,
+        "text": "// HYPOTHESIS: the recovered IL only tests over for null and then reads"
+      },
+      {
+        "line": 136,
+        "text": "// HYPOTHESIS: IL loss in the eye-detail collection. The IL confirms the"
+      },
+      {
+        "line": 271,
+        "text": "// HYPOTHESIS: the recovered IL has no null-return branch here; both animation"
+      },
+      {
+        "line": 366,
+        "text": "// HYPOTHESIS: the slotIndex load is lost in the IL (the FirstKey and"
+      },
+      {
+        "line": 369,
+        "text": "// decompile. HYPOTHESIS: the shown comparison is reconstructed from lost"
+      },
+      {
+        "line": 421,
+        "text": "// HYPOTHESIS: IL loss on the vertex path. The recovered IL loads vertex data"
+      },
+      {
+        "line": 439,
+        "text": "// HYPOTHESIS: the IL confirms slot.Deform.Resize(len) followed by Array.Copy"
+      },
+      {
+        "line": 449,
+        "text": "// HYPOTHESIS: the IL shows one unimplemented jump-table/indirect branch marker"
+      },
+      {
+        "line": 543,
+        "text": "// HYPOTHESIS: IL loss on the pendingShape copy. The IL confirms the Clear,"
+      },
+      {
+        "line": 616,
+        "text": "// HYPOTHESIS: the recovered IL confirms the realDeform null test, the"
+      },
+      {
+        "line": 742,
+        "text": "// HYPOTHESIS: IL loss on the eye/IsTransitioning test. The recovered IL"
+      },
+      {
+        "line": 820,
+        "text": "// HYPOTHESIS: IL loss at the realDeform save. The IL confirms the"
+      },
+      {
+        "line": 949,
+        "text": "// revision's null guard is removed to match. HYPOTHESIS: the loop body is"
+      },
+      {
+        "line": 1007,
+        "text": "// animation/Timelines null guard is removed to match. HYPOTHESIS: the field"
+      },
+      {
+        "line": 1029,
+        "text": "// HYPOTHESIS: the returned element is inferred. The recovered IL loses the"
+      }
+    ],
+    "LockerMiniGame/ChangingRoomManager.cs": [
+      {
+        "line": 528,
+        "text": "// HYPOTHESIS: PlayerData field offsets were mapped from lifted native-offset notes; pantySeed = daysSinceArinArrived * 7919 + 17 and the DataManager-null test branch are inferred (medium confidence)."
+      },
+      {
+        "line": 610,
+        "text": "// HYPOTHESIS: lifted IL loads an unmanaged Vector2Int component then adds 1; inclusive max Random.Range(x, y + 1) is inferred."
+      },
+      {
+        "line": 648,
+        "text": "// HYPOTHESIS: original <PeekRoutine>d__137::MoveNext IL body is a lost ~101-byte stub (state bound <=7); this yield flow is inferred from surviving fields, tooltips and state range."
+      },
+      {
+        "line": 838,
+        "text": "// HYPOTHESIS: original <OpenTurn>d__144::MoveNext body is a lost ~101-byte stub (state bound <=8); per-90-degree knob stepping and the EaseOut/SetHole/sfxKnob sequence are inferred."
+      },
+      {
+        "line": 897,
+        "text": "// HYPOTHESIS: lifted IL zeroed/bogus Vector2 layout literals and stack values; the half-split offsets, pivot compensation and Mathf.RoundToInt are inferred (0.72f ratio and pointer lambdas are IL-backed)."
+      },
+      {
+        "line": 997,
+        "text": "// HYPOTHESIS: original <ExtraNakedAction>d__150::MoveNext body is a lost ~101-byte stub (state bound <=11); the hold sequence nakedStand -> nakedLook1 -> nakedLook2 -> extraEndHold/SitOnChair is inferred."
+      },
+      {
+        "line": 1031,
+        "text": "// HYPOTHESIS: original <SitOnChair>d__153::MoveNext body is a lost ~101-byte stub (state bound <=8); delay, pose-1/pose-2 frame steps and SitHintLog kickoff are inferred from SitPose tooltips and the eye/mouth arrays."
+      },
+      {
+        "line": 1454,
+        "text": "// HYPOTHESIS: the original switch (turn.phase) was lowered to an unresolved indirect jump in lifted IL; the case bodies mapped from the image arrays are inferred."
+      },
+      {
+        "line": 1648,
+        "text": "// HYPOTHESIS: lifted IL lost the Text Color literals; selected Color.white and unselected alpha 0.6 are inferred."
+      },
+      {
+        "line": 1849,
+        "text": "// HYPOTHESIS: lifted IL ctor keeps only the first Vector2Int components (15, 40); second components 25/50 (delta50 field initializer, delta70 here) are inferred; blinkInterval (2.5f,5f) is IL-backed."
+      }
+    ]
+  },
+  "demoshowcase_blockers_by_method": [
+    {
+      "method": "Slide::GetImages",
+      "rva": "0x1b4cb4",
+      "code_size": 398,
+      "note_count": 3,
+      "note_counts": {
+        "unresolved_call": 1,
+        "unmanaged_load": 1,
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "Slide::.ctor",
+      "rva": "0x1b4e50",
+      "code_size": 78,
+      "note_count": 1,
+      "note_counts": {
+        "unresolved_call": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "Shot::.ctor",
+      "rva": "0x1b4eac",
+      "code_size": 45,
+      "note_count": 1,
+      "note_counts": {
+        "unresolved_call": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "ButtonFx::Update",
+      "rva": "0x1b4fbc",
+      "code_size": 916,
+      "note_count": 2,
+      "note_counts": {
+        "unmanaged_load": 1,
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "partial_il_loss",
+      "fidelity": "PARTIAL - pseudo-IL loses Mathf.Abs/Clamp01/Sign, the 0.04f press-shrink factor, the hoverScale multiplier and Color.Lerp targets; a18 completes them with an inferred hover/press tween"
+    },
+    {
+      "method": "'<>c__DisplayClass69_0'::'<NewTextButton>b__0'",
+      "rva": "0x1b53fc",
+      "code_size": 64,
+      "note_count": 1,
+      "note_counts": {
+        "indirect_jump": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<Fade>d__57'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b5714",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<HoldOrClick>d__54'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b5928",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<PlayRoutine>d__53'::MoveNext",
+      "rva": "0x1b5a30",
+      "code_size": 118,
+      "note_count": 4,
+      "note_counts": {
+        "unmanaged_load": 3,
+        "indirect_jump": 1
+      },
+      "blocker_kind": "body_lost_stub",
+      "fidelity": "NO - only state range (<=11), fields and method references survive; body flow/timings/text keys are HYPOTHESIS"
+    },
+    {
+      "method": "'<PlayRoutine>d__53'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b5b00",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<ScaleLine>d__56'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b5e30",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<ShowChapter>d__55'::MoveNext",
+      "rva": "0x1b5eb4",
+      "code_size": 106,
+      "note_count": 2,
+      "note_counts": {
+        "unmanaged_load": 1,
+        "indirect_jump": 1
+      },
+      "blocker_kind": "body_lost_stub",
+      "fidelity": "NO - only state range (<=8), fields and method references survive; body flow/timings/chapter label are HYPOTHESIS"
+    },
+    {
+      "method": "'<ShowChapter>d__55'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b5f40",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<ShowShots>d__58'::MoveNext",
+      "rva": "0x1b5fc4",
+      "code_size": 1749,
+      "note_count": 1,
+      "note_counts": {
+        "unresolved_call": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<ShowShots>d__58'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b66bc",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<WaitClick>d__63'::MoveNext",
+      "rva": "0x1b6740",
+      "code_size": 746,
+      "note_count": 1,
+      "note_counts": {
+        "unresolved_call": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "'<WaitClick>d__63'::System.Collections.IEnumerator.Reset",
+      "rva": "0x1b6a4c",
+      "code_size": 66,
+      "note_count": 4,
+      "note_counts": {
+        "unresolved_call": 2,
+        "stack_or_operand_warning": 2
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "DemoShowcase::PickLanguage",
+      "rva": "0x1482c",
+      "code_size": 600,
+      "note_count": 1,
+      "note_counts": {
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "DemoShowcase::Start",
+      "rva": "0x14b28",
+      "code_size": 409,
+      "note_count": 1,
+      "note_counts": {
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "DemoShowcase::Breathing",
+      "rva": "0x1515c",
+      "code_size": 44,
+      "note_count": 1,
+      "note_counts": {
+        "unresolved_call": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "DemoShowcase::SetDots",
+      "rva": "0x15194",
+      "code_size": 1423,
+      "note_count": 18,
+      "note_counts": {
+        "unresolved_call": 5,
+        "unmanaged_load": 10,
+        "invalid_instruction": 1,
+        "indirect_call": 1,
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "partial_il_loss",
+      "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method"
+    },
+    {
+      "method": "DemoShowcase::ShowCard",
+      "rva": "0x157a0",
+      "code_size": 1628,
+      "note_count": 21,
+      "note_counts": {
+        "unresolved_call": 6,
+        "unmanaged_load": 12,
+        "invalid_instruction": 1,
+        "indirect_call": 1,
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "partial_il_loss",
+      "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method"
+    },
+    {
+      "method": "DemoShowcase::Build",
+      "rva": "0x16084",
+      "code_size": 12922,
+      "note_count": 34,
+      "note_counts": {
+        "unresolved_call": 9,
+        "unmanaged_load": 25
+      },
+      "blocker_kind": "pseudo_il_stack_arg_damage",
+      "fidelity": "structure/strings/calls/fields/constants recoverable; stack-erased arguments need HYPOTHESIS layout values"
+    },
+    {
+      "method": "DemoShowcase::NewRow",
+      "rva": "0x1930c",
+      "code_size": 1083,
+      "note_count": 7,
+      "note_counts": {
+        "unmanaged_load": 2,
+        "unresolved_call": 5
+      },
+      "blocker_kind": "partial_il_loss",
+      "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method"
+    },
+    {
+      "method": "DemoShowcase::NewTextButton",
+      "rva": "0x19754",
+      "code_size": 570,
+      "note_count": 1,
+      "note_counts": {
+        "stack_or_operand_warning": 1
+      },
+      "blocker_kind": "isolated_il_note",
+      "fidelity": "minor - isolated unresolved call/unmanaged load note"
+    },
+    {
+      "method": "DemoShowcase::NewText",
+      "rva": "0x1999c",
+      "code_size": 1105,
+      "note_count": 7,
+      "note_counts": {
+        "unmanaged_load": 2,
+        "unresolved_call": 5
+      },
+      "blocker_kind": "partial_il_loss",
+      "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method"
+    },
+    {
+      "method": "DemoShowcase::NewImage",
+      "rva": "0x19dfc",
+      "code_size": 1012,
+      "note_count": 7,
+      "note_counts": {
+        "unmanaged_load": 2,
+        "unresolved_call": 5
+      },
+      "blocker_kind": "partial_il_loss",
+      "fidelity": "PARTIAL - IL notes present; a18 override must be checked method-by-method"
+    }
+  ]
+}
