@@ -1,0 +1,684 @@
+{
+  "schema": "dgps4.p95.agent22.merge_candidate_evidence/3",
+  "generated_utc": "2027-01-01T02:45:14Z",
+  "inputs": {
+    "owner_p95_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "owner_p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "main_at_slice_start": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+    "tag_ps4_fake_pkg_v2_1": "35e15dee",
+    "merge_commit": "07703f4e40b39704dd3208cbb33dabf0b5e9e9ba",
+    "merge_parents": [
+      "2c594d427ecd8ce812937b0572227aa940326d69",
+      "d8d0a25f634d0058f6997891dc3a73ffde1f6945"
+    ],
+    "merge_base_2c594d42_d8d0a25f": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "merge_conflict_only": ".gitattributes (union: p95 analysis/rev/p15_agent52_q3_scan.json -text + p93 reports/evidence/p93/release_metadata/** -text)",
+    "remerge_note": "First merge (4bf6eace + d8d0a25f = f576856d) was evicted with the RDP replacement (local-only commit not on a branch). Re-merged current owner tip 2c594d42 + d8d0a25f = 07703f4e. Tracked content diff vs the first clean merge is exactly 4bf6eace..2c594d42: 59 files = 55 under analysis/release_gate/final/** (19 added, 10 removed, 26 modified) + 4 added under analysis/release_gate/p95_owner/** = 0 build-relevant files (src/ tests/ cmake/ include/ CMakeLists.txt scripts/ data/ analysis/gameplay/ analysis/video/prepared_movies_manifest.json identical).",
+    "remerge_diff_vs_first_merge": {
+      "total": 59,
+      "final_added": 19,
+      "final_deleted": 10,
+      "final_modified": 26,
+      "p95_owner_added": 4,
+      "other": []
+    },
+    "proposed_patch_applies_to_clean_merge_wt_new": true,
+    "proposed_patch_stat": " 1 file changed, 22 insertions(+), 3 deletions(-)",
+    "ancestry": {
+      "tag35_is_ancestor_of_5ad3c14a": false,
+      "tag35_is_ancestor_of_p95tip_2c594d42": false,
+      "tag35_is_ancestor_of_merge_07703f4e": true,
+      "tag35_is_ancestor_of_p93tip_d8d0a25f": true
+    },
+    "src_cmake_diff_5ad3c14a_to_merge": "",
+    "package_full_diff_5ad3c14a_to_merge": ""
+  },
+  "clean_tree_canonical_build_attempt": {
+    "worktree": "work/p95/wt_merge_new @ 07703f4e + uncommitted package_full patch (+22/-3, git dirty files=1); build script records BUILD_HEAD=07703f4e... and reproduce.sh repo_commit_at_build=07703f4e...",
+    "without_package_full_patch": {
+      "worktree": "work/p95/wt_new @ 07703f4e (clean, git status 0 lines)",
+      "rc": 1,
+      "error": "package_full.py: error: unrecognized arguments: --extra-file-list C:/dgps4-a22/work/p93/extras_local_313.tsv; full package build failed: failed(exit=2)",
+      "log": "work/p95/logs/build_merge_canon_nopatch_check.log; work/p95/out_merge_clean_nopatch/package-full.log",
+      "reproduce_repo_commit_at_build": "07703f4e40b39704dd3208cbb33dabf0b5e9e9ba"
+    },
+    "with_uncommitted_package_full_patch": {
+      "patch": "reports/evidence/p95/agent22/proposed_package_full_extra_file_list.patch",
+      "patch_sha256": "3e18c481ea9a1c7541f9ef4c262776b46a868221c876efd09e78c04be29b7426",
+      "patch_stat": "scripts/ps4/package_full.py +22/-3; applies cleanly to clean merge tree (git apply --check rc0)",
+      "rc": 0,
+      "artifacts": {
+        "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+          "bytes": 2784952320,
+          "sha256": "46b3c41e9e9244a0d358e132a6084a53989a85e0f37a284ef0bf682f2dd2aa0e"
+        },
+        "package-report.json": {
+          "bytes": 271968,
+          "sha256": "9fad0c3d442cb2d280b2c6330697c601d0b6b3f56e6f50ad7086027104f8ec14"
+        },
+        "pkg.gp4": {
+          "bytes": 53818,
+          "sha256": "a4dcaacc89ce0bcfaac0d79bdb4f9abbc1c21a15e495aae179ccd03913c05879"
+        },
+        "reproduce.sh": {
+          "bytes": 96040,
+          "sha256": "92a009b182631e03a00f454ddbd895351deb09cd2e0ac9b3c83523b12c050566"
+        },
+        "build-info.txt": {
+          "bytes": 2725,
+          "sha256": "009061a0799f16f24ac322f8eee60ad7d480812ec31d268f8d323dd49231b9c0"
+        },
+        "SHA256SUMS.txt": {
+          "bytes": 1482,
+          "sha256": "73580fbe0b8e35620d4c44f492f452e974a19ec6588aafe10af9d2c50ae17683"
+        },
+        "drunken_goddess.elf": {
+          "bytes": 8561560,
+          "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+        },
+        "drunken_goddess.eboot.bin": {
+          "bytes": 6904240,
+          "sha256": "6f12f7335c921db00c45c2c886be473fe3de2a124f268c5dd31960b42e528aac"
+        },
+        "drunken_goddess.oelf": {
+          "bytes": 8797320,
+          "sha256": "802a290379886b953f43d4b568d0f3c3947fa6bb1bc37a1b7e181433fba5732f"
+        }
+      },
+      "reproduce_repo_commit_at_build": "07703f4e40b39704dd3208cbb33dabf0b5e9e9ba",
+      "staging": {
+        "assets": 96,
+        "extras": 321,
+        "files": 423,
+        "total_bytes": 2762861862,
+        "canonical_vs_rebuild_content_diff": [
+          "eboot.bin"
+        ],
+        "assets_list_equal": true,
+        "extras_list_equal_ignoring_source_method": true,
+        "gp4_sizes": [
+          53818,
+          53818
+        ],
+        "gp4_equal_after_volume_ts_norm": true,
+        "canonical_volume_ts": "2027-01-01 00:27:40",
+        "rebuild_volume_ts": "2027-01-01 02:36:43"
+      },
+      "extract": {
+        "canonical_files": 422,
+        "rebuild_files": 422,
+        "only_canon": [],
+        "only_rebuild": [],
+        "content_diff": [
+          {
+            "path": "eboot.bin",
+            "canonical": [
+              6904240,
+              "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+            ],
+            "rebuild": [
+              6904240,
+              "6f12f7335c921db00c45c2c886be473fe3de2a124f268c5dd31960b42e528aac"
+            ]
+          }
+        ],
+        "boot_pins": {
+          "analysis/gameplay/blueprint_probe.json": {
+            "bytes": 119926,
+            "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+          },
+          "analysis/gameplay/extracted/event_scripts/title.json": {
+            "bytes": 8457,
+            "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+          },
+          "analysis/video/video_inventory.json": {
+            "bytes": 491557,
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+          }
+        },
+        "uniform720_manifests": {
+          "assets/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "movies/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "stale_1df0c144_occurrences": [],
+        "shaders_sb": [
+          "assets/shaders/clear.frag.sb",
+          "assets/shaders/dg_2d.frag.sb",
+          "assets/shaders/dg_2d.vert.sb",
+          "assets/shaders/dg_scene3d.frag.sb",
+          "assets/shaders/dg_scene3d.vert.sb",
+          "assets/shaders/tri_static.frag.sb",
+          "assets/shaders/tri_static.vert.sb"
+        ]
+      },
+      "boot_slice": {
+        "positive_rc": 0,
+        "positive_summary": {
+          "ok": true,
+          "reached_title": true,
+          "final_phase": "title",
+          "ticks": 2482,
+          "error": "",
+          "trace_hash": "f476557f2ade1144",
+          "trace_lines": 35,
+          "assets_total": 12,
+          "assets_loaded": 12
+        },
+        "negative_control_files": 419,
+        "negative_control_rc": 1,
+        "negative_control_summary": {
+          "ok": false,
+          "reached_title": false,
+          "final_phase": "error",
+          "ticks": 1,
+          "error": "AssetMissing: missing asset: Boot.umap",
+          "trace_hash": "8aa089cfd8f274bd",
+          "trace_lines": 9,
+          "assets_total": 12,
+          "assets_loaded": 0
+        }
+      },
+      "original_compare": {
+        "extract_vs_staging": {
+          "extract_files": 422,
+          "extract_total_bytes": 2762823233,
+          "matched_staged": 421,
+          "mismatched": 0,
+          "not_in_staging": 1,
+          "staging_files": 423
+        },
+        "boot_pins_matches": {
+          "analysis/gameplay/blueprint_probe.json": true,
+          "analysis/gameplay/extracted/event_scripts/title.json": true,
+          "analysis/video/video_inventory.json": true
+        },
+        "video_inventory": {
+          "inventory_movies": 85,
+          "fresh_original": 85,
+          "matched": 85,
+          "mismatches": [],
+          "total_bytes": 484012981,
+          "fresh_total_bytes": 484012981
+        },
+        "movies": {
+          "prepared_videos": 85,
+          "orig_fresh_files_hashed": 85,
+          "orig_matches_manifest_input": 85,
+          "bundle_matches_manifest_output": 85,
+          "extract_assets_video_matches": 85,
+          "extract_movies_matches": 85,
+          "ffprobe_checked": 85,
+          "ffprobe_1280x720_high_l40": 85,
+          "ffprobe_fail": 0,
+          "faststart_ok": 85,
+          "mismatches": 0,
+          "input_bytes": 484012981,
+          "output_bytes": 118386369
+        },
+        "elf_scan": {
+          "name": "drunken_goddess.elf",
+          "bytes": 8561560,
+          "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+          "app0_shader_tokens": 1,
+          "host_program_files": 0,
+          "host_c_git_program": 0,
+          "c_slash_colon_occurrences": 0,
+          "mangled_git_app0": 0
+        },
+        "eboot_scan": {
+          "name": "drunken_goddess.eboot.bin",
+          "bytes": 6904240,
+          "sha256": "6f12f7335c921db00c45c2c886be473fe3de2a124f268c5dd31960b42e528aac",
+          "app0_shader_tokens": 1,
+          "host_program_files": 0,
+          "host_c_git_program": 0,
+          "c_slash_colon_occurrences": 1,
+          "mangled_git_app0": 0
+        },
+        "eboot_elf_embed": {
+          "primary_load_seg_0x634000_present": true,
+          "secondary_load_seg_0x24000_present": true,
+          "embedded_elf_header_at_0x120_ident": true
+        }
+      },
+      "elf_rebuilt_from_merge_source": {
+        "src_head": "07703f4e40b39704dd3208cbb33dabf0b5e9e9ba (ELF inside out_merge_canon; wt_merge_new has only scripts/ps4/package_full.py uncommitted, no C/C++ source changes vs clean merge)",
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "elf_bytes": 8561560,
+        "matches_canonical_a1b86d9f": true,
+        "independent_first_merge_elf_rebuild": {
+          "src_head": "f576856d36596bacc0f1fa42ef7b260f95bd96b9 (first clean merge; src/tests/CMakeLists/cmake/include byte-identical to 07703f4e)",
+          "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+          "elf_bytes": 8561560,
+          "matches_canonical_a1b86d9f": true
+        }
+      }
+    }
+  },
+  "default_repo_build_fail_open": {
+    "worktree": "work/p95/wt_clean @ first clean merge f576856d (build-relevant content identical to 07703f4e: only analysis/release_gate/final/** + analysis/release_gate/p95_owner/** evidence files differ; script byte-identical)",
+    "env": "PS4_PACKAGE_MODE=full PS4_SPLIT_RELEASE=0 PS4_BUNDLE_DIR=bundle_v2 PS4_ELF=canonical_a1b86d9f PS4_SHADER_DIR=shaders/sb; UNSET PS4_PREPARED_MOVIES_MANIFEST PS4_EXTRA_FILE_LIST PS4_EXTRA_FILES",
+    "rc": 0,
+    "status": "ok",
+    "pkg_validate": 28,
+    "pkg_validate_fail": 0,
+    "artifact_hashes": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+        "bytes": 2578579456,
+        "sha256": "bc0201fa1d06fe7bc4612d3665588a2011485ebf50dd8977badc947d4dca9cc4",
+        "source": "SHA256SUMS.txt (file >100MB omitted by RDP checkpoint restore)"
+      },
+      "package-report.json": {
+        "bytes": 81031,
+        "sha256": "16aa59bd95f2552c48721ef9a20bb1ac59d581d7acd62987fbe883b8694c4d8e",
+        "source": "file"
+      },
+      "pkg.gp4": {
+        "bytes": 10515,
+        "sha256": "54304ec36950f2b954b4405ca35cf228e53d5a13412eca1496c574d8513a6fc8",
+        "source": "file"
+      },
+      "build-info.txt": {
+        "bytes": 2476,
+        "sha256": "e4c0d15f57dd21454f4e49c6a84a9eba8e6192cb0ccd3e1288855d85a87f5e05",
+        "source": "file"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 1482,
+        "sha256": "01cd4cd66594bf5ca1f49cb7d6d092561c5b6b6d5c5cdd59003c56752281c093",
+        "source": "file"
+      },
+      "reproduce.sh": {
+        "bytes": 4814,
+        "sha256": "f84536266aa817d0207c16a1dba7104831955fc06407713487bdc3a71a76ae08",
+        "source": "file"
+      },
+      "drunken_goddess.eboot.bin": {
+        "bytes": 6904240,
+        "sha256": "764cc49777f4deb4a98b2731be6fc80a0a4ea680aabc493080c566f5dd0a2853",
+        "source": "file"
+      },
+      "drunken_goddess.elf": {
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "source": "file"
+      }
+    },
+    "staging_counts": {
+      "asset_file_count": 96,
+      "extra_asset_file_count": 7,
+      "file_count": 109,
+      "total_bytes": 2571474968,
+      "top_level": {
+        "assets": 103,
+        "eboot.bin": 1,
+        "sce_module": 2,
+        "sce_sys": 3
+      },
+      "shaders_sb": [
+        "assets/shaders/clear.frag.sb",
+        "assets/shaders/dg_2d.frag.sb",
+        "assets/shaders/dg_2d.vert.sb",
+        "assets/shaders/dg_scene3d.frag.sb",
+        "assets/shaders/dg_scene3d.vert.sb",
+        "assets/shaders/tri_static.frag.sb",
+        "assets/shaders/tri_static.vert.sb"
+      ],
+      "has_boot_pins": {
+        "analysis/gameplay/blueprint_probe.json": false,
+        "analysis/gameplay/extracted/event_scripts/title.json": false,
+        "analysis/video/video_inventory.json": false
+      },
+      "has_uniform720_manifests": {
+        "assets/prepared_movies_manifest.json": false,
+        "analysis/video/prepared_movies_manifest.json": false,
+        "movies/prepared_movies_manifest.json": false
+      },
+      "prepared_movies_manifest": "none"
+    },
+    "boot_slice": {
+      "rc": 1,
+      "summary": {
+        "ok": false,
+        "reached_title": false,
+        "final_phase": "",
+        "ticks": 0,
+        "error": "boot config: load data/config/boot_config.json: cannot open file: C:/dgps4-a22/work/p95/default_extract/uroot/data/config/boot_config.json",
+        "trace_hash": "cbf29ce484222325",
+        "trace_lines": 0,
+        "assets_total": 0,
+        "assets_loaded": 0
+      }
+    }
+  },
+  "gates_clean_merge_committed_bundle": {
+    "release_gate": {
+      "cmd": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out <work>/gate_new/release_gate_clean_committed.json --tree-label agent22-merge-clean-07703f4e --quiet",
+      "rc": 2,
+      "verdict": {
+        "status": "BLOCKED",
+        "exit_code": 2,
+        "release_ready": false,
+        "host_checks_passed": false
+      },
+      "tree": {
+        "head": "07703f4e40b39704dd3208cbb33dabf0b5e9e9ba",
+        "branch": "HEAD",
+        "dirty": false,
+        "error": "",
+        "label": "agent22-merge-clean-07703f4e"
+      },
+      "generated_utc": "2027-01-01T02:20:46Z",
+      "components": [
+        {
+          "id": "evidence_integrity",
+          "status": "PASS",
+          "blockers": 0
+        },
+        {
+          "id": "host_build_tests",
+          "status": "FAIL",
+          "blockers": 2
+        },
+        {
+          "id": "release_artifacts",
+          "status": "BLOCKED",
+          "blockers": 2
+        },
+        {
+          "id": "parity_original",
+          "status": "BLOCKED",
+          "blockers": 2
+        },
+        {
+          "id": "no_placeholder",
+          "status": "PASS",
+          "blockers": 0
+        },
+        {
+          "id": "device_evaluator_machinery",
+          "status": "PASS",
+          "blockers": 0
+        },
+        {
+          "id": "signoff_truth",
+          "status": "PASS",
+          "blockers": 0
+        },
+        {
+          "id": "release_pipeline",
+          "status": "PASS",
+          "blockers": 0
+        },
+        {
+          "id": "p28_runtime",
+          "status": "BLOCKED",
+          "blockers": 1
+        },
+        {
+          "id": "p29_device_markers",
+          "status": "FAIL",
+          "blockers": 1
+        },
+        {
+          "id": "p30_release",
+          "status": "BLOCKED",
+          "blockers": 3
+        },
+        {
+          "id": "p31_hardware_attempt",
+          "status": "FAIL",
+          "blockers": 1
+        },
+        {
+          "id": "p34_performance",
+          "status": "FAIL",
+          "blockers": 1
+        },
+        {
+          "id": "docs_claims",
+          "status": "BLOCKED",
+          "blockers": 6
+        }
+      ],
+      "blockers": [
+        "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+        "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']",
+        "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+        "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+        "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+        "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+        "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+        "[p31_hardware_attempt] verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]",
+        "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+        "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+        "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+        "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+        "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+        "[docs_claims] original-vs-port parity criterion unmet",
+        "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+      ],
+      "console_gates": {
+        "status": "PENDING",
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0
+      },
+      "committed_bundle_state": {
+        "components_json_generated_utc": "2027-01-01T01:17:33Z",
+        "components_json_tree_label": "p95-owner-4bf6eace",
+        "components_json_candidate_tree": {
+          "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+          "branch": "agent-2/p95"
+        },
+        "components_json_evidence_files": 44,
+        "evidence_manifest_file_count": 44,
+        "final_verdict_generated_utc": "2026-12-30T15:41:38Z",
+        "final_verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+        "final_verdict_verdict": "BLOCKED",
+        "final_verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+        "note": "2c594d42 refreshed analysis/release_gate/final/components.json + evidence_manifest.json (candidate 4bf6eace, 2027-01-01T01:17:33Z, 44 files) but top-level analysis/release_gate/final_verdict.json is STILL the stale p85 file 8f615b4d generated 2026-12-30T15:41:38Z with tree.head df88f5dd, contradicting reports/tasks/p95.md ('final_verdict.json refreshed from the exact release gate run')."
+      }
+    },
+    "truth_gate": {
+      "cmd": "python tools/ci/release_truth_gate.py --root . --json --out <work>/gate_new/truth_gate_clean.json",
+      "rc": 3,
+      "verdict": {
+        "status": "pending",
+        "exit_code": 3,
+        "release_ready": false,
+        "release_signed_off": false,
+        "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+        "truth_error_count": 0,
+        "doc_counts": {
+          "pass": 0,
+          "pending": 12,
+          "fail": 0,
+          "unknown": 0
+        },
+        "verified_passes": 0,
+        "pending_rows": 12,
+        "doc_fail_rows": 0,
+        "static_marker_all_full": true,
+        "static_marker_all_covered": true,
+        "static_marker_missing": []
+      },
+      "truth_errors": 0,
+      "warnings": 0,
+      "doc_counts": {
+        "pass": 0,
+        "pending": 12,
+        "fail": 0,
+        "unknown": 0
+      },
+      "gates_pending": 12
+    },
+    "placeholders_strict": {
+      "cmd": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <work>/gate_new/placeholders_clean.json",
+      "rc": 0,
+      "status": "PASS",
+      "strict": true,
+      "files_scanned": 292,
+      "findings": 0,
+      "blockers": 0,
+      "warnings": 0,
+      "rules": 10,
+      "rules_triggered": 0
+    },
+    "verify_p30_reference": {
+      "cmd": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <work>/gate_new/p30_ref.json",
+      "rc": 0,
+      "ok": true,
+      "mode": "reference",
+      "checks": 37,
+      "errors": 0
+    },
+    "host_build_ctest": {
+      "configure": "cmake -S wt_clean -B host_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON (GNU 14.2.0, CMake 3.31.6, Ninja 1.13.2, Python 3.12.10); source content build-relevant identical to 07703f4e (post-RDP-resume incremental rebuild 655 ninja steps rc0; log work/p95/logs/host_build_resume.log)",
+      "build_rc": 0,
+      "ctest_rc": 0,
+      "ctest": {
+        "percent": 100,
+        "failed": 0,
+        "total": 198,
+        "passed": 198,
+        "tail": [
+          "195/198 Test  #35: log.stream_sink ..................................................   Passed    0.02 sec",
+          "196/198 Test  #61: executable.help ..................................................   Passed    0.02 sec",
+          "197/198 Test  #62: executable.self_test .............................................   Passed    0.01 sec",
+          "198/198 Test #190: dg_runtime_cli_version ...........................................   Passed    0.01 sec",
+          "",
+          "100% tests passed, 0 tests failed out of 198",
+          "",
+          "Label Time Summary:",
+          "platform    =   3.44 sec*proc (7 tests)",
+          "unit        =   3.44 sec*proc (7 tests)",
+          "",
+          "Total Test time (real) =  40.27 sec"
+        ]
+      },
+      "ctest_command": "ctest --test-dir host_build --output-on-failure -j 4 (rerun; log work/p95/logs/host_ctest_rerun_j4.log)",
+      "first_ctest_run": {
+        "rc": 8,
+        "ctest": {
+          "percent": 99,
+          "failed": 1,
+          "total": 198,
+          "passed": 197,
+          "tail": [
+            "",
+            "99% tests passed, 1 tests failed out of 198",
+            "",
+            "Label Time Summary:",
+            "platform    =   3.58 sec*proc (7 tests)",
+            "unit        =   3.58 sec*proc (7 tests)",
+            "",
+            "Total Test time (real) =  48.84 sec",
+            "",
+            "The following tests FAILED:",
+            "\t 24 - dg_ui_tests (Failed)",
+            "Errors while running CTest"
+          ]
+        },
+        "failure_lines": [
+          "[ FAIL ] d04 adapter: TextRenderer end-to-end through the d04 software backend",
+          "C:/dgps4-a22/work/p95/wt_clean/src/ui/tests/test_d04_render_sink.cpp:268: CHECK failed: renderer.saveScreenshot(ppm, dg::render::ImageFormat::Auto, &error)",
+          "dg_ui_tests: passed=121 failed=1 skipped=0 total=122",
+          "24 - dg_ui_tests (Failed)"
+        ],
+        "note": "First parallel ctest run coincided with the canonical PKG build/extract I/O; only subtest d04 adapter TextRenderer end-to-end failed at test_d04_render_sink.cpp:268 writing d05_unit_d04.ppm. Rerunning dg_ui_tests alone passed 122/122, and the full ctest -j 4 rerun passed 198/198 rc0 (40.27 s)."
+      }
+    }
+  },
+  "merged_tree_vs_canonical_payload": {
+    "canonical_pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 (2,784,952,320 B)",
+    "canonical_uroot_files_current_local": 422,
+    "note_local_extract": "RDP checkpoint restore omitted files >~100MB from the local canonical extract (4 packs: audio_bgm/audio_voice/textures/misc). Those 4 packs were re-fetched from agent-30 bundle_v2, sha256-verified against manifest.json (10/10 packs OK), and hardlinked back into work/p93/canon_pkg_extract/uroot/assets/packs so the canonical extract is again 422 files / 2,762,823,233 B; the new rebuild extract (422 files / same bytes) matches it on 421 files with only eboot.bin differing. audit_tree_vs_canon.py output is computed against the restored 422-file canonical extract.",
+    "identical": 154,
+    "mismatched": 26,
+    "missing": 240,
+    "generated": 2,
+    "mismatched_by_top": {
+      "analysis": 1,
+      "data": 25
+    },
+    "missing_by_top": {
+      "analysis": 47,
+      "assets": 104,
+      "movies": 86,
+      "sce_module": 2,
+      "sce_sys": 1
+    },
+    "mismatched_paths": [
+      "analysis/video/prepared_movies_manifest.json",
+      "data/gameplay/asset_census.json",
+      "data/gameplay/audio_metadata.json",
+      "data/gameplay/bar_rules.json",
+      "data/gameplay/chobi_assets.json",
+      "data/gameplay/config.json",
+      "data/gameplay/curves.json",
+      "data/gameplay/decks.json",
+      "data/gameplay/diagnostics.json",
+      "data/gameplay/drinks.json",
+      "data/gameplay/fam_animations.json",
+      "data/gameplay/fam_mouth_table.json",
+      "data/gameplay/fam_rules.json",
+      "data/gameplay/index.json",
+      "data/gameplay/level_looks.json",
+      "data/gameplay/levels.json",
+      "data/gameplay/localization_keys.json",
+      "data/gameplay/nega_pulse.json",
+      "data/gameplay/scoring.json",
+      "data/gameplay/script_metadata.json",
+      "data/gameplay/search_mode.json",
+      "data/gameplay/skill_items.json",
+      "data/gameplay/souls.json",
+      "data/gameplay/text.json",
+      "data/gameplay/tips.json",
+      "data/gameplay/ui_metadata.json"
+    ],
+    "tracked_manifest": {
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "bytes": 165744,
+      "canonical_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "canonical_bytes": 292017
+    },
+    "extras_inputs": {
+      "rows": 313,
+      "runtime_inputs_external": 223,
+      "bundle_v2_video_external": 85,
+      "uniform720_manifest_external": 2,
+      "wt_src_tree_copies": 3,
+      "staged_paths_present_in_merged_tree": 180,
+      "identical_to_tree": 154,
+      "different_from_tree": 26
+    },
+    "p93_release_metadata_provenance": {
+      "reproduce_repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "reproduce_dgps4_a30_path_references": 636,
+      "tag35_is_ancestor_of_declared_source_5ad3c14a": false,
+      "prepared_manifest_at_build": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+      "extra_file_list_at_build": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv"
+    }
+  },
+  "truthful_verdict": {
+    "release_ready": false,
+    "status": "BLOCKED",
+    "reason": "0/12 PS4 console gates PENDING (no hardware); clean merged tree cannot build canonical PKG without uncommitted package_full --extra-file-list patch (rc1); default build fails open to green-validated crash-class 109-file PKG (no boot pins/manifest/data); release_gate on clean 07703f4e with refreshed bundle rc2 BLOCKED 19 blockers (host_build_tests FAIL p34 46/47 + validate_repo 6 unexpected, p29 FAIL, p31 timeout FAIL, p34 FAIL, p28/p30/release_artifacts/parity_original/docs_claims BLOCKED); top-level committed final_verdict.json still stale p85 8f615b4d/tree df88f5dd despite p95.md claiming it refreshed; main/tag provenance, p16 delta absent, OpenH264 OFF, stale tracked manifest 1df0c144 and 25 data-pin drifts remain."
+  }
+}

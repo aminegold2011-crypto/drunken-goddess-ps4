@@ -1,0 +1,57 @@
+diff --git a/scripts/ps4/package_full.py b/scripts/ps4/package_full.py
+index fb33f1ba..44abb806 100644
+--- a/scripts/ps4/package_full.py
++++ b/scripts/ps4/package_full.py
+@@ -115,7 +115,7 @@ REFERENCE_SCHEMA = "dg.ps4-bundle-reference/1"
+ 
+ # Wave-5 extra staged files (GNM shaders, prepared movie manifest, ...).
+ EXTRA_STAGE_PATH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
+-ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/")
++ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/", "analysis/", "data/")
+ APP_STAGE_PATHS = {
+     "eboot.bin",
+     "sce_sys/param.sfo",
+@@ -952,7 +952,7 @@ def _validate_extra_stage_path(stage_rel: str, *, what: str) -> str:
+         raise PackageError(f"{what} staged path has unsafe segments: {stage_rel!r}")
+     if not rel.startswith(ALLOWED_EXTRA_STAGE_PREFIXES):
+         raise PackageError(
+-            f"{what} staged path must be under assets/ or movies/ (got {rel!r})"
++            f"{what} staged path must be under assets/, movies/, analysis/ or data/ (got {rel!r})"
+         )
+     if rel in APP_STAGE_PATHS:
+         raise PackageError(f"{what} staged path collides with a fixed app file: {rel!r}")
+@@ -994,7 +994,22 @@ def plan_extra_files(args: argparse.Namespace) -> list[dict]:
+                 }
+             )
+ 
+-    for pair in getattr(args, "extra_file", None) or []:
++    extra_pairs = list(getattr(args, "extra_file", None) or [])
++    extra_list = getattr(args, "extra_file_list", None)
++    if extra_list:
++        list_path = Path(extra_list).expanduser().resolve()
++        if not list_path.is_file():
++            raise PackageError(f"--extra-file-list not found: {list_path}")
++        for lineno, raw in enumerate(list_path.read_text(encoding="utf-8").splitlines(), 1):
++            if not raw.strip() or raw.lstrip().startswith("#"):
++                continue
++            parts = raw.split("\t")
++            if len(parts) != 2 or not parts[0] or not parts[1]:
++                raise PackageError(
++                    f"--extra-file-list {list_path}:{lineno}: expected HOST<TAB>STAGE_REL"
++                )
++            extra_pairs.append((parts[0], parts[1]))
++    for pair in extra_pairs:
+         host_raw, stage_raw = pair
+         rel = _validate_extra_stage_path(stage_raw, what="--extra-file")
+         if rel in seen:
+@@ -1636,6 +1651,10 @@ def build_parser() -> argparse.ArgumentParser:
+         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None,
+         help="additional non-bundle file staged at assets/... or movies/... (repeatable)",
+     )
++    parser.add_argument(
++        "--extra-file-list", default=None, metavar="TSV",
++        help="interim: TSV file with HOST<TAB>STAGE_REL lines appended to --extra-file",
++    )
+     parser.add_argument("--out", required=True, help="artifact output dir (PKG, report, logs, GP4)")
+     parser.add_argument(
+         "--work-dir", default=None,
