@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-56",
   "branch": "agent-56/session-log",
-  "latest": "20270101T035150Z-sesd30b4",
-  "updated_at": "2027-01-01T03:51:51Z",
+  "latest": "20270101T042621Z-sesd309e",
+  "updated_at": "2027-01-01T04:26:22Z",
   "seasons": [
     {
       "id": "20261231T134208Z-sesd33a9",
@@ -116,6 +116,20 @@
       "json": "history/20270101T035150Z-sesd30b4.json",
       "md_bytes": 721728,
       "json_bytes": 764783
+    },
+    {
+      "id": "20270101T042621Z-sesd309e",
+      "archived_at": "2027-01-01T04:26:21Z",
+      "session_id": "ses_d309e3ad8ffewHmvIHaWDyWwa8",
+      "title": "fix01 boot flow startup parity",
+      "reason": "free_limit_replace",
+      "run_id": "53080275949",
+      "session_updated": "2027-01-01T04:26:18Z",
+      "message_count": 139,
+      "md": "history/20270101T042621Z-sesd309e.md",
+      "json": "history/20270101T042621Z-sesd309e.json",
+      "md_bytes": 1419084,
+      "json_bytes": 1501787
     }
   ]
 }
