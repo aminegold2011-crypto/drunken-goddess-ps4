@@ -1,0 +1,15 @@
+ .../gameplay/p16_agent6_search_parity_results.json |   78 +
+ analysis/rev/p16_agent15_search_provenance.json    | 1548 ++++++++++++++++++++
+ src/gameplay/CMakeLists.txt                        |   13 +
+ src/gameplay/search_collection.cpp                 |   24 +-
+ src/gameplay/search_native_rules.cpp               |  229 +++
+ src/gameplay/search_native_rules.h                 |  182 +++
+ tests/gameplay/CMakeLists.txt                      |   48 +
+ tests/gameplay/p16_agent6_search_parity_probe.cpp  |  877 +++++++++++
+ .../test_p16_agent20_search_native_overflow.cpp    |  203 +++
+ .../test_p16_agent23_search_native_rules.cpp       |  575 ++++++++
+ tools/gameplay/p16_agent6_parity_flows.py          |  498 +++++++
+ tools/gameplay/p16_agent6_parity_model.py          |  937 ++++++++++++
+ tools/gameplay/p16_agent6_search_parity.py         | 1017 +++++++++++++
+ tools/rev/p16_agent15_search_provenance_probe.py   |  636 ++++++++
+ 14 files changed, 6862 insertions(+), 3 deletions(-)

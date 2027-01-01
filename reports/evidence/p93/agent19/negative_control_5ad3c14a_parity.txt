@@ -1,0 +1,24 @@
+probe: dg_p16_agent6_search_parity_probe.exe sha256=1cf1d4f84f96d16c944220c7bfe652ccedeb34ce67221a00a2c76104df5a3f9e
+inputs: sha256=7db13c19cf635c7f587ea08d0ad64a7b5a64d84d75bd56acfd4fdb93d9000ba9
+output: sha256=ba3c4cead74942cc483bd4f5083e1320cfb9414ddb65d3432dbf158e317c9135
+  catalog_challenge: PASS items=6 mismatches=0
+  flows: PASS items=185 mismatches=0
+  placement: PASS items=28 mismatches=0
+  u02_draw: PASS items=20 mismatches=0
+  u06_bool_writes: PASS items=4 mismatches=0
+  u06_player_writes: PASS items=2 mismatches=0
+  u06_propertyless: PASS items=1 mismatches=0
+  u10_advances: PASS items=33 mismatches=0
+  u10_can_advance: FAIL items=35 mismatches=5
+  u10_lookup_costs: PASS items=13 mismatches=0
+  u10_skip_costs: PASS items=17 mismatches=0
+  u17_compare: PASS items=100 mismatches=0
+  u17_conds: PASS items=840 mismatches=0
+MISMATCHES:
+  {"actual": true, "expected": false, "path": "u10_can_advance[12].result", "reason": "value_mismatch"}
+  {"actual": true, "expected": false, "path": "u10_can_advance[13].result", "reason": "value_mismatch"}
+  {"actual": true, "expected": false, "path": "u10_can_advance[14].result", "reason": "value_mismatch"}
+  {"actual": true, "expected": false, "path": "u10_can_advance[15].result", "reason": "value_mismatch"}
+  {"actual": true, "expected": false, "path": "u10_can_advance[16].result", "reason": "value_mismatch"}
+total_items=1284 mismatches=5
+RESULT: FAIL

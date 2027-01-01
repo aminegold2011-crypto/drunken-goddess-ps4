@@ -1,0 +1,91 @@
+{
+  "boot_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "checks": {
+    "seven_shaders": true,
+    "three_boot_pins_exact": true,
+    "three_manifest_copies_370f53cf_292017": true,
+    "uroot_422_files": true
+  },
+  "manifests": [
+    {
+      "bytes": 292017,
+      "path": "assets/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "bytes": 292017,
+      "path": "movies/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "bytes": 292017,
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    }
+  ],
+  "result": "PASS",
+  "root_files": [
+    "eboot.bin"
+  ],
+  "shader_count": 7,
+  "shaders": [
+    {
+      "bytes": 240,
+      "name": "clear.frag.sb",
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+    },
+    {
+      "bytes": 340,
+      "name": "dg_2d.frag.sb",
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+    },
+    {
+      "bytes": 228,
+      "name": "dg_2d.vert.sb",
+      "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+    },
+    {
+      "bytes": 384,
+      "name": "dg_scene3d.frag.sb",
+      "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+    },
+    {
+      "bytes": 308,
+      "name": "dg_scene3d.vert.sb",
+      "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+    },
+    {
+      "bytes": 248,
+      "name": "tri_static.frag.sb",
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+    },
+    {
+      "bytes": 304,
+      "name": "tri_static.vert.sb",
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+    }
+  ],
+  "top_dirs": {
+    "analysis": 184,
+    "assets": 104,
+    "data": 43,
+    "movies": 86,
+    "sce_module": 2,
+    "sce_sys": 2
+  },
+  "total_files": 422,
+  "uroot": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\work\\package-work\\extract\\uroot"
+}

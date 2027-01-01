@@ -1,0 +1,82 @@
+# agent-19 p93 merged-tree search verification matrix (tree 7fbce423 = 5ad3c14a + b713d4ef)
+# host build: work/build-canon MinGW g++ Release, 201/201 ctest PASS
+
+=== p06 oracle ===
+CHECK OK: analysis/gameplay/p06_search_rules_vectors.json sha256=f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868
+evidence: PASS pins=12 facts_groups=13
+vectors: 281 total by_u={"U01": 7, "U02": 32, "U03": 2, "U04": 21, "U05": 5, "U06": 4, "U08": 24, "U09": 21, "U10": 26, "U11": 5, "U12": 5, "U13": 23, "U14": 7, "U15": 10, "U16": 10, "U17": 35, "U18": 16, "U19": 6, "U20": 9, "U21": 13}
+RESULT: PASS
+
+=== p06 exe probe ===
+exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000
+checks 128/128 passed; failed=0
+
+=== gen_search_collection_data ===
+ok: src\gameplay\search_collection_data.inc is up to date (134499 bytes)
+
+=== agent-50 conformance ===
+[source-anchors] PASS 12 host-source anchors
+[native-vectors] PASS 40/40
+[summary] native_vectors=40/40 divergence_cases=12 host_conformance_checks=10 source_anchors=12 failures=0
+
+=== agent-28 exe probe ===
+exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000
+checks 81/81 passed; failed=0
+
+=== agent-15 exe probe ===
+checks 144/144 passed; failed=0
+rand sites=251 (game=171); srand sites=['0x14132d52e', '0x144468878']
+
+=== agent-29 strict conformance ===
+[provenance] vectors=88 passed=88 anchors=40/40 p06_oracle=65 match/8 divergence
+[compare] compared=88 matched=88 (stub_coincidence=0) known_open=0 unexpected=0 parse_errors=0 skipped_no_api=0
+[result] PASS (STRICT)
+
+=== agent-51 conformance ===
+[PASS] harness: {"by_group": {"acquire": {"fail": 0, "pass": 45}, "build": {"fail": 0, "pass": 10}, "can_resume_from_save": {"fail": 0, "pass": 10}, "clear_search_count": {"fail": 0, "pass": 8}, "draw": {"fail": 0, "pass": 37}, "eligibility": {"fail": 0, "pass": 43}, "on_update_alcohol": {"fail": 0, "pass": 18}, "reduce_search_count": {"fail": 0, "pass": 10}, "required_coin": {"fail": 0, "pass": 19}}, "by_origin": {"extra_agent51": {"fail": 0, "pass": 160}, "native_agent50": {"fail": 0, "pass": 40}}, "failed": 0, "harness": "C:\\dgps4-a19\\work\\build-canon\\bin\\dg_p16_agent51_search_conformance.exe", "harness_exit_code": 0, "passed": 200, "total": 200}
+RESULT: PASS
+
+=== agent-53 count conformance ===
+[compare] compared=15 matched=15 unexpected=0 parse_errors=0
+[result] PASS (15/15 count vectors exact)
+
+=== agent-6 parity (merged tree) ===
+output: sha256=20c3e0b45e672634c29c2384b4a0b8ba62d08054f9f8dc4c4d671abccef64521
+  catalog_challenge: PASS items=6 mismatches=0
+  flows: PASS items=185 mismatches=0
+  placement: PASS items=28 mismatches=0
+  u02_draw: PASS items=20 mismatches=0
+  u06_bool_writes: PASS items=4 mismatches=0
+  u06_player_writes: PASS items=2 mismatches=0
+  u06_propertyless: PASS items=1 mismatches=0
+  u10_advances: PASS items=33 mismatches=0
+  u10_can_advance: PASS items=35 mismatches=0
+  u10_lookup_costs: PASS items=13 mismatches=0
+  u10_skip_costs: PASS items=17 mismatches=0
+  u17_compare: PASS items=100 mismatches=0
+  u17_conds: PASS items=840 mismatches=0
+total_items=1284 mismatches=0
+RESULT: PASS
+
+=== agent-20 overflow tests binary ===
+[  OK  ] p16_agent20_can_advance_intmax_edges
+[ RUN  ] p16_agent20_can_advance_agrees_with_advance_matrix
+[  OK  ] p16_agent20_can_advance_agrees_with_advance_matrix
+Summary: 2/2 tests passed, 0 failed checks
+
+=== agent-23 native rules tests binary ===
+[  OK  ] p16_agent23_u18_extra_edges
+[ RUN  ] p16_agent23_u19_extra_edges
+[  OK  ] p16_agent23_u19_extra_edges
+Summary: 4/4 tests passed, 0 failed checks
+
+=== agent-19 U10 exe probe ===
+U10 exe probe: 39/39 checks passed; prefix divergences=['win_i32_max_minus1_i64_sum', 'i32_sum_wrap_old_pass_exe_fail', 'rounds_i32_max_i64_sum']; result=PASS
+
+=== agent-57 cleanroom audit ===
+MOVED FAM-RT-FALLBACK-02: src/gameplay/fam_runtime.h:571 -> 603
+MOVED FAM-RT-RECON-03: src/gameplay/fam_runtime.h:671 -> 703
+MOVED MODEL-DISABLED-2: src/gameplay/data/model.h:109 -> 113
+MOVED MODEL-DISABLED-3: src/gameplay/data/model.h:386 -> 390
+new unclassified generic markers: 0
+drift items: 219

@@ -1,0 +1,29 @@
+{
+  "bytes": 8561560,
+  "checks": {
+    "elf64_le": true,
+    "em_x86_64": true,
+    "exactly_one_clean_shader_token": true,
+    "no_mangled_shader": true,
+    "zero_host_tokens": true
+  },
+  "clean_shader_offsets": [
+    5528005
+  ],
+  "e_machine": 62,
+  "host_token_hits": {},
+  "mangled_shader_offset": null,
+  "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a19_canon.elf",
+  "result": "PASS",
+  "schema": "p93_agent19_elf_token_scan_v1",
+  "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3",
+  "shader_occurrences": [
+    {
+      "after": 0,
+      "before": 0,
+      "nul_wrapped": true,
+      "offset": 5528005
+    }
+  ],
+  "shader_occurrences_total": 1
+}

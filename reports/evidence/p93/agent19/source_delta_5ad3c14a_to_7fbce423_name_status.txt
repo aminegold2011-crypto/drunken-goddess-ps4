@@ -1,0 +1,8 @@
+M	src/gameplay/CMakeLists.txt
+M	src/gameplay/search_collection.cpp
+A	src/gameplay/search_native_rules.cpp
+A	src/gameplay/search_native_rules.h
+M	tests/gameplay/CMakeLists.txt
+A	tests/gameplay/p16_agent6_search_parity_probe.cpp
+A	tests/gameplay/test_p16_agent20_search_native_overflow.cpp
+A	tests/gameplay/test_p16_agent23_search_native_rules.cpp

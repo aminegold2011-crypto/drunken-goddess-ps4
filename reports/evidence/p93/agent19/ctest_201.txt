@@ -1,0 +1,412 @@
+Internal ctest changing into directory: C:/dgps4-a19/work/build-canon
+Test project C:/dgps4-a19/work/build-canon
+        Start  24: dg_ui_tests
+        Start 191: dg_runtime_app_tests
+        Start 176: dg_boot_slice_tests
+        Start 174: dg_persistence_tests
+        Start 164: loc_ui_runtime
+        Start 178: dg_boot_harness_tests
+        Start 175: dg_settings_ui_tests
+        Start  93: dg_story_tests.all
+  1/201 Test #175: dg_settings_ui_tests .............................................   Passed    5.15 sec
+        Start 160: dg_event_runtime_tests.all
+  2/201 Test #178: dg_boot_harness_tests ............................................   Passed    8.07 sec
+        Start  89: story.bundle_rejects_missing_and_malformed_scripts
+  3/201 Test  #93: dg_story_tests.all ...............................................   Passed    9.11 sec
+  4/201 Test #164: loc_ui_runtime ...................................................   Passed    9.12 sec
+        Start  10: dgpack_python_tests
+        Start 170: dg_regression_cli_e2e
+  5/201 Test #174: dg_persistence_tests .............................................   Passed    9.39 sec
+        Start  20: dg_save_tests
+  6/201 Test #176: dg_boot_slice_tests ..............................................   Passed   11.00 sec
+        Start 167: dg_replay_cli_e2e
+  7/201 Test #160: dg_event_runtime_tests.all .......................................   Passed    6.49 sec
+  8/201 Test  #20: dg_save_tests ....................................................   Passed    2.26 sec
+        Start  21: dg_save_tests_ps4sim
+        Start 144: gameplay.scoring_ui
+  9/201 Test  #24: dg_ui_tests ......................................................   Passed   12.14 sec
+        Start  25: dg_ui_render_sample
+ 10/201 Test  #25: dg_ui_render_sample ..............................................   Passed    0.70 sec
+        Start  28: dg_ui_render_sample_d04
+ 11/201 Test  #28: dg_ui_render_sample_d04 ..........................................   Passed    0.22 sec
+ 12/201 Test  #89: story.bundle_rejects_missing_and_malformed_scripts ...............   Passed    4.98 sec
+        Start 187: dg_ps4_runtime_engine_tests
+        Start  88: story.bundle_verifies_packaged_scripts
+ 13/201 Test  #21: dg_save_tests_ps4sim .............................................   Passed    1.40 sec
+        Start 201: dg_p20_edge_flows_tests
+ 14/201 Test #144: gameplay.scoring_ui ..............................................   Passed    2.71 sec
+        Start 186: dg_ps4_runtime_real_flow_tests
+ 15/201 Test  #10: dgpack_python_tests ..............................................   Passed    5.48 sec
+        Start  66: executable.telemetry_verify
+ 16/201 Test  #88: story.bundle_verifies_packaged_scripts ...........................   Passed    1.85 sec
+ 17/201 Test #187: dg_ps4_runtime_engine_tests ......................................   Passed    1.85 sec
+        Start 189: dg_ps4_runtime_entry_flow_tests
+        Start  68: executable.headless_telemetry_verify
+ 18/201 Test #201: dg_p20_edge_flows_tests ..........................................   Passed    2.06 sec
+        Start 194: dg_runtime_cli_self_test
+ 19/201 Test #186: dg_ps4_runtime_real_flow_tests ...................................   Passed    1.25 sec
+        Start 151: event_runtime.harness
+ 20/201 Test #189: dg_ps4_runtime_entry_flow_tests ..................................   Passed    0.86 sec
+        Start 199: dg_playthrough_tests
+ 21/201 Test #194: dg_runtime_cli_self_test .........................................   Passed    1.07 sec
+        Start 181: boot_harness_cli_returning_player_golden
+ 22/201 Test #151: event_runtime.harness ............................................   Passed    0.70 sec
+        Start 150: event_runtime.vm
+ 23/201 Test #181: boot_harness_cli_returning_player_golden .........................   Passed    0.63 sec
+        Start 154: event_runtime.p17_agent29_vectors
+ 24/201 Test #199: dg_playthrough_tests .............................................   Passed    1.12 sec
+        Start 153: event_runtime.recovered_vm_agent29
+ 25/201 Test #150: event_runtime.vm .................................................   Passed    0.78 sec
+        Start 156: event_runtime.p17_agent38
+ 26/201 Test #153: event_runtime.recovered_vm_agent29 ...............................   Passed    0.36 sec
+ 27/201 Test  #66: executable.telemetry_verify ......................................   Passed    2.63 sec
+        Start 108: dg_vertical_slice_tests
+        Start 188: dg_ps4_entry_real_flow_tests
+ 28/201 Test #167: dg_replay_cli_e2e ................................................   Passed    6.26 sec
+        Start 165: loc_ui_audit_check
+ 29/201 Test  #68: executable.headless_telemetry_verify .............................   Passed    2.55 sec
+ 30/201 Test #154: event_runtime.p17_agent29_vectors ................................   Passed    0.64 sec
+        Start 197: dg_runtime_parity_trace_python_tests
+        Start   4: dg_test_thread
+ 31/201 Test #108: dg_vertical_slice_tests ..........................................   Passed    1.13 sec
+        Start 152: event_runtime.recovered_core
+ 32/201 Test #197: dg_runtime_parity_trace_python_tests .............................   Passed    0.93 sec
+ 33/201 Test #188: dg_ps4_entry_real_flow_tests .....................................   Passed    1.14 sec
+        Start  91: story_bundle_cli.json
+        Start 179: boot_harness_cli_first_run_golden
+ 34/201 Test #191: dg_runtime_app_tests .............................................   Passed   18.60 sec
+ 35/201 Test #156: event_runtime.p17_agent38 ........................................   Passed    1.48 sec
+ 36/201 Test #152: event_runtime.recovered_core .....................................   Passed    0.21 sec
+        Start   7: dg_test_platform
+        Start 109: vertical_slice_cli_golden
+        Start 136: gameplay.p16_agent6_search_parity
+ 37/201 Test  #91: story_bundle_cli.json ............................................   Passed    0.44 sec
+ 38/201 Test #109: vertical_slice_cli_golden ........................................   Passed    0.23 sec
+        Start 137: gameplay.p16_agent45_signed_number
+        Start 195: dg_runtime_cli_replay_golden
+ 39/201 Test #179: boot_harness_cli_first_run_golden ................................   Passed    0.45 sec
+        Start 196: dg_runtime_cli_bad_flag
+ 40/201 Test #136: gameplay.p16_agent6_search_parity ................................   Passed    0.27 sec
+        Start 200: dg_playthrough_cli
+ 41/201 Test #195: dg_runtime_cli_replay_golden .....................................   Passed    0.04 sec
+        Start 135: gameplay.p16_agent53_count_drinks_conformance
+ 42/201 Test #196: dg_runtime_cli_bad_flag ..........................................   Passed    0.04 sec
+        Start 180: boot_harness_cli_replay_boot_flow_golden
+ 43/201 Test #165: loc_ui_audit_check ...............................................   Passed    1.90 sec
+        Start   3: dg_test_timer
+ 44/201 Test   #7: dg_test_platform .................................................   Passed    0.59 sec
+        Start  97: dg_fam_integration_tests
+ 45/201 Test #135: gameplay.p16_agent53_count_drinks_conformance ....................   Passed    0.43 sec
+        Start  95: dg_bar_runtime_tests
+ 46/201 Test   #4: dg_test_thread ...................................................   Passed    1.89 sec
+        Start   6: dg_test_window
+ 47/201 Test #137: gameplay.p16_agent45_signed_number ...............................   Passed    0.54 sec
+        Start   2: dg_test_file
+ 48/201 Test #180: boot_harness_cli_replay_boot_flow_golden .........................   Passed    0.51 sec
+        Start 183: dg_device_markers_tests
+ 49/201 Test #170: dg_regression_cli_e2e ............................................   Passed   10.27 sec
+        Start   5: dg_test_library
+ 50/201 Test   #2: dg_test_file .....................................................   Passed    0.03 sec
+        Start  13: asset_registry_cpp_tests
+ 51/201 Test #200: dg_playthrough_cli ...............................................   Passed    0.54 sec
+        Start  92: story_bundle_cli.script_id
+ 52/201 Test   #5: dg_test_library ..................................................   Passed    0.02 sec
+        Start 198: dg_perf_tests
+ 53/201 Test   #6: dg_test_window ...................................................   Passed    0.07 sec
+        Start 158: event_runtime.harness_cli_full
+ 54/201 Test #198: dg_perf_tests ....................................................   Passed    0.02 sec
+        Start 104: dg_video_tests
+ 55/201 Test   #3: dg_test_timer ....................................................   Passed    0.36 sec
+        Start 111: vertical_slice_cli_null_audio
+ 56/201 Test #183: dg_device_markers_tests ..........................................   Passed    0.19 sec
+        Start  90: story_bundle_cli.default
+ 57/201 Test  #92: story_bundle_cli.script_id .......................................   Passed    0.28 sec
+        Start 133: gameplay.p16_agent51_search_conformance
+ 58/201 Test  #95: dg_bar_runtime_tests .............................................   Passed    0.58 sec
+ 59/201 Test #158: event_runtime.harness_cli_full ...................................   Passed    0.46 sec
+        Start 112: gameplay.json
+        Start 134: gameplay.p16_agent29_search_exe_conformance
+ 60/201 Test #111: vertical_slice_cli_null_audio ....................................   Passed    0.36 sec
+        Start 177: boot_slice_cli_golden
+ 61/201 Test  #97: dg_fam_integration_tests .........................................   Passed    0.72 sec
+        Start  27: dg_ui_title_golden_ppm_check
+ 62/201 Test  #13: asset_registry_cpp_tests .........................................   Passed    0.62 sec
+        Start 132: gameplay.p16_agent5_scoring_conformance
+ 63/201 Test #104: dg_video_tests ...................................................   Passed    0.58 sec
+        Start  94: dg_bar_rules_tests
+ 64/201 Test #112: gameplay.json ....................................................   Passed    0.14 sec
+        Start 168: dg_regression_tests
+ 65/201 Test #133: gameplay.p16_agent51_search_conformance ..........................   Passed    0.47 sec
+ 66/201 Test  #27: dg_ui_title_golden_ppm_check .....................................   Passed    0.26 sec
+        Start  63: executable.default_run
+        Start 106: dg_runtime_tests
+ 67/201 Test  #94: dg_bar_rules_tests ...............................................   Passed    0.15 sec
+        Start  98: gameplay.p16_agent59_fam_conformance
+ 68/201 Test #168: dg_regression_tests ..............................................   Passed    0.19 sec
+        Start 173: dg_ps4_probe_tests
+ 69/201 Test  #98: gameplay.p16_agent59_fam_conformance .............................   Passed    0.07 sec
+        Start 159: event_runtime.recovered_cbs_control
+ 70/201 Test #134: gameplay.p16_agent29_search_exe_conformance ......................   Passed    0.43 sec
+        Start 166: dg_replay_tests
+ 71/201 Test  #90: story_bundle_cli.default .........................................   Passed    0.75 sec
+ 72/201 Test #177: boot_slice_cli_golden ............................................   Passed    0.43 sec
+        Start 169: dg_regression_runner_verify
+        Start 138: gameplay.p16_agent20_p89_search_trace
+ 73/201 Test #132: gameplay.p16_agent5_scoring_conformance ..........................   Passed    0.36 sec
+        Start 103: software_backend_parity_host
+ 74/201 Test #166: dg_replay_tests ..................................................   Passed    0.09 sec
+        Start 110: vertical_slice_cli_null_backend
+ 75/201 Test #169: dg_regression_runner_verify ......................................   Passed    0.12 sec
+ 76/201 Test #159: event_runtime.recovered_cbs_control ..............................   Passed    0.20 sec
+ 77/201 Test #103: software_backend_parity_host .....................................   Passed    0.07 sec
+        Start  17: dg_ps4_audio_runtime_tests
+        Start 105: dg_video_ps4_tests
+        Start 155: event_runtime.p17_agent24_bp
+ 78/201 Test #173: dg_ps4_probe_tests ...............................................   Passed    0.26 sec
+        Start 107: dg_ps4_video_presentation_tests
+ 79/201 Test #105: dg_video_ps4_tests ...............................................   Passed    0.02 sec
+        Start 113: gameplay.loader
+ 80/201 Test #107: dg_ps4_video_presentation_tests ..................................   Passed    0.05 sec
+        Start   1: dg_test_paths
+ 81/201 Test  #63: executable.default_run ...........................................   Passed    0.37 sec
+ 82/201 Test #110: vertical_slice_cli_null_backend ..................................   Passed    0.13 sec
+        Start  99: dg_input_tests
+        Start 100: renderer_host
+ 83/201 Test   #1: dg_test_paths ....................................................   Passed    0.10 sec
+        Start 192: dg_runtime_cli_help
+ 84/201 Test #155: event_runtime.p17_agent24_bp .....................................   Passed    0.17 sec
+        Start  19: dg_audio_service_tests
+ 85/201 Test #106: dg_runtime_tests .................................................   Passed    0.48 sec
+        Start 193: dg_runtime_cli_version
+ 86/201 Test  #99: dg_input_tests ...................................................   Passed    0.12 sec
+        Start 139: gameplay.p16_agent32_fam_exe_conformance
+ 87/201 Test #100: renderer_host ....................................................   Passed    0.08 sec
+        Start  14: asset_registry_fixture_validator
+ 88/201 Test #193: dg_runtime_cli_version ...........................................   Passed    0.04 sec
+        Start 127: gameplay.search_runtime
+ 89/201 Test #192: dg_runtime_cli_help ..............................................   Passed    0.06 sec
+        Start  96: dg_fam_runtime_tests
+ 90/201 Test #139: gameplay.p16_agent32_fam_exe_conformance .........................   Passed    0.04 sec
+        Start 140: gameplay.session_controller
+ 91/201 Test #138: gameplay.p16_agent20_p89_search_trace ............................   Passed    0.32 sec
+        Start 101: ps4_gnm_backend_host
+ 92/201 Test #101: ps4_gnm_backend_host .............................................   Passed    0.05 sec
+ 93/201 Test #113: gameplay.loader ..................................................   Passed    0.27 sec
+        Start  12: dgpack_cli_list_fixture
+        Start 147: gameplay.scoring_ui_p16_agent29
+ 94/201 Test #140: gameplay.session_controller ......................................   Passed    0.07 sec
+        Start  86: story.decoded_library_smoke_executes_all_scripts
+ 95/201 Test  #96: dg_fam_runtime_tests .............................................   Passed    0.09 sec
+        Start  11: dgpack_cli_verify_fixture
+ 96/201 Test  #17: dg_ps4_audio_runtime_tests .......................................   Passed    0.47 sec
+        Start 148: event_runtime.conditions
+ 97/201 Test #127: gameplay.search_runtime ..........................................   Passed    0.24 sec
+ 98/201 Test  #11: dgpack_cli_verify_fixture ........................................   Passed    0.15 sec
+ 99/201 Test #147: gameplay.scoring_ui_p16_agent29 ..................................   Passed    0.16 sec
+        Start 145: gameplay.scoring_ui_recovered
+        Start 146: gameplay.scoring_ui_p16_agent7_crosscheck
+        Start 157: event_runtime.harness_cli_smoke
+100/201 Test  #14: asset_registry_fixture_validator .................................   Passed    0.27 sec
+        Start 149: event_runtime.router
+101/201 Test #146: gameplay.scoring_ui_p16_agent7_crosscheck ........................   Passed    0.02 sec
+        Start 114: gameplay.rules
+102/201 Test  #86: story.decoded_library_smoke_executes_all_scripts .................   Passed    0.19 sec
+103/201 Test #145: gameplay.scoring_ui_recovered ....................................   Passed    0.03 sec
+        Start 190: dg_ps4_window_fallback_tests
+        Start  85: story.typed_command_waits_unknown_generic_and_real_wait_export
+104/201 Test #148: event_runtime.conditions .........................................   Passed    0.05 sec
+        Start 171: dg_avsync_tests
+105/201 Test  #12: dgpack_cli_list_fixture ..........................................   Passed    0.22 sec
+        Start   9: dgpack_cpp_tests
+106/201 Test #149: event_runtime.router .............................................   Passed    0.03 sec
+        Start  59: dg_tests.all
+107/201 Test #190: dg_ps4_window_fallback_tests .....................................   Passed    0.02 sec
+        Start  71: story.script_library_parses_decoded_library
+108/201 Test #171: dg_avsync_tests ..................................................   Passed    0.11 sec
+        Start  81: story.all_decoded_classes_dispatch_coverage
+109/201 Test  #85: story.typed_command_waits_unknown_generic_and_real_wait_export ...   Passed    0.12 sec
+110/201 Test   #9: dgpack_cpp_tests .................................................   Passed    0.10 sec
+111/201 Test #114: gameplay.rules ...................................................   Passed    0.13 sec
+        Start 118: gameplay.search_p06_vectors
+        Start 130: gameplay.scoring_recovered
+        Start 115: gameplay.menu_flow
+112/201 Test #157: event_runtime.harness_cli_smoke ..................................   Passed    0.18 sec
+113/201 Test #115: gameplay.menu_flow ...............................................   Passed    0.02 sec
+        Start 184: dg_replay_runtime_input_tests
+        Start 119: gameplay.search_p16_agent46_vectors
+114/201 Test  #59: dg_tests.all .....................................................   Passed    0.14 sec
+115/201 Test #118: gameplay.search_p06_vectors ......................................   Passed    0.04 sec
+        Start  18: dg_audio_cue_tests
+        Start 129: gameplay.scoring
+116/201 Test #184: dg_replay_runtime_input_tests ....................................   Passed    0.04 sec
+        Start 131: gameplay.p16_agent47_scoring_facade
+117/201 Test #130: gameplay.scoring_recovered .......................................   Passed    0.07 sec
+        Start 117: gameplay.search_collection
+118/201 Test #129: gameplay.scoring .................................................   Passed    0.04 sec
+119/201 Test #119: gameplay.search_p16_agent46_vectors ..............................   Passed    0.04 sec
+        Start 120: gameplay.p16_agent17_search_catalog
+        Start 172: dg_host_av_tests
+120/201 Test #117: gameplay.search_collection .......................................   Passed    0.02 sec
+        Start   8: dgpack_cpp_probe_fixture
+121/201 Test #120: gameplay.p16_agent17_search_catalog ..............................   Passed    0.02 sec
+        Start  84: story.typed_commands_replay_decoded_exports_per_class
+122/201 Test #131: gameplay.p16_agent47_scoring_facade ..............................   Passed    0.04 sec
+123/201 Test  #71: story.script_library_parses_decoded_library ......................   Passed    0.20 sec
+124/201 Test  #81: story.all_decoded_classes_dispatch_coverage ......................   Passed    0.11 sec
+        Start 121: gameplay.p16_agent20_can_advance_overflow
+        Start  70: dg_boot_sequence_tests
+        Start 161: event_bcs_state.recovered
+125/201 Test   #8: dgpack_cpp_probe_fixture .........................................   Passed    0.02 sec
+        Start 162: event_bcs_state.all
+126/201 Test #172: dg_host_av_tests .................................................   Passed    0.03 sec
+        Start 124: gameplay.search_p16_agent2_placement
+127/201 Test #121: gameplay.p16_agent20_can_advance_overflow ........................   Passed    0.02 sec
+        Start  26: dg_ui_sample_ppm_check
+128/201 Test  #70: dg_boot_sequence_tests ...........................................   Passed    0.05 sec
+        Start 123: gameplay.p16_agent53_count_drinks_tests
+129/201 Test  #18: dg_audio_cue_tests ...............................................   Passed    0.13 sec
+        Start  29: dg_ui_sample_d04_ppm_check
+130/201 Test #161: event_bcs_state.recovered ........................................   Passed    0.07 sec
+        Start 122: gameplay.p16_agent23_search_native_rules
+131/201 Test #162: event_bcs_state.all ..............................................   Passed    0.07 sec
+132/201 Test #124: gameplay.search_p16_agent2_placement .............................   Passed    0.07 sec
+        Start  87: story.determinism_same_seed
+        Start 102: ps4_video_presenter_host
+133/201 Test  #26: dg_ui_sample_ppm_check ...........................................   Passed    0.07 sec
+        Start  15: dg_audio_tests
+134/201 Test #123: gameplay.p16_agent53_count_drinks_tests ..........................   Passed    0.04 sec
+        Start  67: headless_loop.smoke
+135/201 Test  #87: story.determinism_same_seed ......................................   Passed    0.01 sec
+136/201 Test #122: gameplay.p16_agent23_search_native_rules .........................   Passed    0.02 sec
+        Start  65: executable.telemetry_demo
+        Start  53: telemetry.fatal_handler_and_flush
+137/201 Test  #84: story.typed_commands_replay_decoded_exports_per_class ............   Passed    0.12 sec
+        Start 125: gameplay.p16_agent39_level_data_tests
+138/201 Test  #67: headless_loop.smoke ..............................................   Passed    0.02 sec
+        Start 163: text_runtime
+139/201 Test #102: ps4_video_presenter_host .........................................   Passed    0.03 sec
+        Start  55: app_telemetry.initialize_attaches_logger_and_echo
+140/201 Test  #65: executable.telemetry_demo ........................................   Passed    0.02 sec
+        Start 126: gameplay.p16_owner_recovered_placement_integration
+141/201 Test  #53: telemetry.fatal_handler_and_flush ................................   Passed    0.02 sec
+        Start  22: dg_save_bcs_tests
+142/201 Test #126: gameplay.p16_owner_recovered_placement_integration ...............   Passed    0.01 sec
+        Start  80: story.command_events_and_generic_dispatch
+143/201 Test  #55: app_telemetry.initialize_attaches_logger_and_echo ................   Passed    0.02 sec
+144/201 Test  #29: dg_ui_sample_d04_ppm_check .......................................   Passed    0.08 sec
+145/201 Test #125: gameplay.p16_agent39_level_data_tests ............................   Passed    0.03 sec
+146/201 Test  #15: dg_audio_tests ...................................................   Passed    0.05 sec
+        Start  52: telemetry.thread_safety
+        Start 141: gameplay.p16_agent12_fam_session
+        Start 116: gameplay.native_script_effects
+        Start  64: executable.unknown_option
+147/201 Test  #80: story.command_events_and_generic_dispatch ........................   Passed    0.02 sec
+148/201 Test  #22: dg_save_bcs_tests ................................................   Passed    0.03 sec
+        Start  16: dg_ps4_audio_out_tests
+        Start  69: dg_core_state_tests
+149/201 Test #141: gameplay.p16_agent12_fam_session .................................   Passed    0.02 sec
+        Start 142: gameplay.p16_agent37_fam_session
+150/201 Test #116: gameplay.native_script_effects ...................................   Passed    0.02 sec
+151/201 Test #163: text_runtime .....................................................   Passed    0.05 sec
+152/201 Test  #19: dg_audio_service_tests ...........................................   Passed    0.74 sec
+153/201 Test  #52: telemetry.thread_safety ..........................................   Passed    0.03 sec
+154/201 Test  #64: executable.unknown_option ........................................   Passed    0.02 sec
+        Start  62: executable.self_test
+        Start  23: dg_save_bcs_tests_ps4sim
+        Start 143: gameplay.p87_agent43_level_state_tests
+        Start  82: story.typed_command_catalog_and_descriptor_table
+        Start  50: telemetry.log_file_crash_safe
+155/201 Test  #69: dg_core_state_tests ..............................................   Passed    0.03 sec
+156/201 Test  #16: dg_ps4_audio_out_tests ...........................................   Passed    0.03 sec
+157/201 Test #142: gameplay.p16_agent37_fam_session .................................   Passed    0.02 sec
+158/201 Test  #62: executable.self_test .............................................   Passed    0.02 sec
+        Start  79: story.conditions_core_and_chobi
+        Start  56: app_telemetry.disabled_is_noop
+        Start  74: story.run_script_nested_and_missing
+        Start  72: story.control_flow_if_switch
+159/201 Test  #23: dg_save_bcs_tests_ps4sim .........................................   Passed    0.03 sec
+        Start  73: story.random_weighted_and_uniform_deterministic
+160/201 Test  #82: story.typed_command_catalog_and_descriptor_table .................   Passed    0.03 sec
+161/201 Test #143: gameplay.p87_agent43_level_state_tests ...........................   Passed    0.03 sec
+162/201 Test  #50: telemetry.log_file_crash_safe ....................................   Passed    0.03 sec
+163/201 Test  #79: story.conditions_core_and_chobi ..................................   Passed    0.02 sec
+164/201 Test  #56: app_telemetry.disabled_is_noop ...................................   Passed    0.02 sec
+165/201 Test  #74: story.run_script_nested_and_missing ..............................   Passed    0.01 sec
+        Start 128: gameplay.search_p16_agent28_rebind
+        Start  39: cli.log_options
+        Start  58: app_telemetry.frame_memory_and_log_forwarders
+        Start  60: executable.version
+        Start  83: story.typed_commands_synthetic_per_class
+        Start  31: version.build_metadata
+166/201 Test  #72: story.control_flow_if_switch .....................................   Passed    0.03 sec
+        Start  42: cli.usage_text
+167/201 Test  #73: story.random_weighted_and_uniform_deterministic ..................   Passed    0.03 sec
+168/201 Test #128: gameplay.search_p16_agent28_rebind ...............................   Passed    0.02 sec
+169/201 Test  #39: cli.log_options ..................................................   Passed    0.02 sec
+170/201 Test  #58: app_telemetry.frame_memory_and_log_forwarders ....................   Passed    0.02 sec
+171/201 Test  #60: executable.version ...............................................   Passed    0.02 sec
+        Start  76: story.waits_timer_and_advance
+        Start  77: story.choice_and_result_index
+        Start  61: executable.help
+        Start  40: cli.telemetry_options
+        Start  57: app_telemetry.fatal_handler_conflict_and_crash_record
+172/201 Test  #31: version.build_metadata ...........................................   Passed    0.03 sec
+        Start  75: story.jump_and_label
+173/201 Test  #42: cli.usage_text ...................................................   Passed    0.03 sec
+174/201 Test  #83: story.typed_commands_synthetic_per_class .........................   Passed    0.03 sec
+175/201 Test  #76: story.waits_timer_and_advance ....................................   Passed    0.02 sec
+176/201 Test  #77: story.choice_and_result_index ....................................   Passed    0.02 sec
+177/201 Test  #61: executable.help ..................................................   Passed    0.02 sec
+178/201 Test  #40: cli.telemetry_options ............................................   Passed    0.01 sec
+        Start  45: telemetry.milestone_clock_and_format
+        Start  51: telemetry.logger_hook_and_echo
+        Start  34: log.logger_filtering_and_sinks
+        Start  33: log.timestamp_and_record_format
+        Start  38: cli.actions
+        Start  41: cli.errors_and_passthrough
+179/201 Test  #57: app_telemetry.fatal_handler_conflict_and_crash_record ............   Passed    0.03 sec
+        Start  35: log.stream_sink
+180/201 Test  #75: story.jump_and_label .............................................   Passed    0.03 sec
+181/201 Test  #45: telemetry.milestone_clock_and_format .............................   Passed    0.02 sec
+182/201 Test  #51: telemetry.logger_hook_and_echo ...................................   Passed    0.02 sec
+183/201 Test  #34: log.logger_filtering_and_sinks ...................................   Passed    0.02 sec
+184/201 Test  #33: log.timestamp_and_record_format ..................................   Passed    0.02 sec
+185/201 Test  #38: cli.actions ......................................................   Passed    0.01 sec
+        Start  49: telemetry.ring_buffer_rollover
+        Start  32: log.level_names_and_parsing
+        Start  47: telemetry.frame_stats_and_percentiles
+        Start  36: log.default_logger_roundtrip
+        Start  78: story.wait_event_external
+        Start  44: telemetry.milestone_names_and_budgets
+186/201 Test  #41: cli.errors_and_passthrough .......................................   Passed    0.03 sec
+        Start  54: telemetry.default_path_and_summary
+187/201 Test  #35: log.stream_sink ..................................................   Passed    0.03 sec
+188/201 Test  #49: telemetry.ring_buffer_rollover ...................................   Passed    0.02 sec
+189/201 Test  #32: log.level_names_and_parsing ......................................   Passed    0.02 sec
+190/201 Test  #47: telemetry.frame_stats_and_percentiles ............................   Passed    0.02 sec
+191/201 Test  #36: log.default_logger_roundtrip .....................................   Passed    0.02 sec
+192/201 Test  #78: story.wait_event_external ........................................   Passed    0.01 sec
+        Start  37: cli.defaults
+        Start  30: version.format_and_parse
+        Start  48: telemetry.memory_counters_and_peaks
+        Start  43: selftest.builtin_checks_pass
+        Start 182: dg_ps4_app_tests
+        Start 185: dg_ps4_state_telemetry_tests
+193/201 Test  #44: telemetry.milestone_names_and_budgets ............................   Passed    0.03 sec
+        Start  46: telemetry.milestone_delta_matches_t_ms
+194/201 Test  #54: telemetry.default_path_and_summary ...............................   Passed    0.03 sec
+195/201 Test  #37: cli.defaults .....................................................   Passed    0.02 sec
+196/201 Test  #30: version.format_and_parse .........................................   Passed    0.02 sec
+197/201 Test  #48: telemetry.memory_counters_and_peaks ..............................   Passed    0.02 sec
+198/201 Test  #43: selftest.builtin_checks_pass .....................................   Passed    0.02 sec
+199/201 Test #182: dg_ps4_app_tests .................................................   Passed    0.01 sec
+200/201 Test #185: dg_ps4_state_telemetry_tests .....................................   Passed    0.01 sec
+201/201 Test  #46: telemetry.milestone_delta_matches_t_ms ...........................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 201
+
+Label Time Summary:
+platform    =   3.06 sec*proc (7 tests)
+unit        =   3.06 sec*proc (7 tests)
+
+Total Test time (real) =  21.60 sec
