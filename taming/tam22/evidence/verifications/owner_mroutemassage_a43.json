@@ -1,0 +1,43 @@
+{
+ "name": "owner_mroutemassage_a43",
+ "targets": [
+  {
+   "path": "MRouteMassage.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\MRouteMassage.cs",
+   "override_sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+   "baseline_file_sha256": "9127113162927a5428c883a14a603fb84f39c8da3d3fb9b12e2959810790c467",
+   "baseline_file_markers": 195,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 18128,
+   "before_errors": 84,
+   "after_errors": 0,
+   "before_markers": 195,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -84,
+   "markers_delta": -195
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12765,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23301,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
