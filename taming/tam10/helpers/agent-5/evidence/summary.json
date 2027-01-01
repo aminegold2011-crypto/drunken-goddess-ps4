@@ -1,0 +1,30 @@
+{
+  "compile_baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13137,
+    "files_with_errors": 129,
+    "files_zero_error": 259,
+    "files_zero_error_zero_markers": 237
+  },
+  "compile_candidate": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13137,
+    "files_with_errors": 129,
+    "files_zero_error": 259,
+    "files_zero_error_zero_markers": 237
+  },
+  "action_order_manager_baseline": {
+    "errors": 10,
+    "markers": 49
+  },
+  "action_order_manager_candidate": {
+    "errors": 10,
+    "markers": 49
+  },
+  "errors_equal": true,
+  "markers_equal": true
+}

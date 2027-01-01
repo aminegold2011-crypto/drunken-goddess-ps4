@@ -1,0 +1,20 @@
+Compile command: python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\sub_a5 --log C:\taming\sub_a5.log --json C:\taming\sub_a5.json
+Summary: rc=1 sources=388 refs=167 errors=13137 files_with_errors=129 files_zero_error=259 files_zero_error_zero_markers=237
+ActionOrderManager.cs per_file_errors=10 per_file_markers=49
+Baseline (C:\taming\work): errors=13137 files_with_errors=129 zero_error=259 zero_error_zero_markers=237; ActionOrderManager.cs 10/49
+Per-file errors identical: True; per-file markers identical: True
+
+All ActionOrderManager.cs compiler diagnostics in candidate log (13 lines, all lines < 1964, outside helper slice):
+C:\taming\sub_a5\ActionOrderManager.cs(1018,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\sub_a5\ActionOrderManager.cs(451,19): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\sub_a5\ActionOrderManager.cs(457,19): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\sub_a5\ActionOrderManager.cs(528,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\sub_a5\ActionOrderManager.cs(174,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\sub_a5\ActionOrderManager.cs(177,21): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\sub_a5\ActionOrderManager.cs(190,62): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')
+C:\taming\sub_a5\ActionOrderManager.cs(190,53): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\sub_a5\ActionOrderManager.cs(225,58): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')
+C:\taming\sub_a5\ActionOrderManager.cs(225,49): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\sub_a5\ActionOrderManager.cs(228,38): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')
+C:\taming\sub_a5\ActionOrderManager.cs(228,29): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\sub_a5\ActionOrderManager.cs(340,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'

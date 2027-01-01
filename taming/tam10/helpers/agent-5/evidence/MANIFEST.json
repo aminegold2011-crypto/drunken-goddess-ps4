@@ -1,0 +1,61 @@
+{
+  "task": "tam10",
+  "helper": "agent-5",
+  "owner": "agent-9",
+  "branch": "agent-5/help-tam10",
+  "base_commit": "c51e213",
+  "file": "taming/tam10/helpers/agent-5/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+  "file_sha256": "fd996536d2e81eca4666b5ba97cc285330179990284a9119707fb2e25153b628",
+  "file_bytes": 60642,
+  "baseline_work_file_sha256": "EB4E7EBA13AE6ADAC04B7F63660B2B4CC96E537F6DC203B94943175163BB2695",
+  "baseline_work_file_bytes": 58840,
+  "slice": "TryEnterSMNow, EnterSMNowRoutine, EndSession, EndSessionRoutine, ClearSelection, ResetSelectionState, ClearOrderTexts, RefreshJumpColors, CreateSlotLevel, CanReorder, SlotIndexAt, GetOrderLabel, ShowDropTarget, MoveSelected, UpdateButtonStates, ctor",
+  "slice_lines_work_baseline": "1964-2289",
+  "slice_lines_candidate": "1964-2298",
+  "before": {
+    "tree_errors": 13137,
+    "tree_files_with_errors": 129,
+    "tree_files_zero_error": 259,
+    "tree_files_zero_error_zero_markers": 237,
+    "file_errors": 10,
+    "file_markers": 49,
+    "slice_errors": 0,
+    "slice_markers": 0
+  },
+  "after": {
+    "tree_errors": 13137,
+    "tree_files_with_errors": 129,
+    "tree_files_zero_error": 259,
+    "tree_files_zero_error_zero_markers": 237,
+    "file_errors": 10,
+    "file_markers": 49,
+    "slice_errors": 0,
+    "slice_markers": 0
+  },
+  "files_changed_vs_work_baseline": [
+    "ActionOrderManager.cs"
+  ],
+  "il_ground_truth": {
+    "file": "C:/taming/il/ActionOrderManager.il.txt",
+    "sha256": "0827a271d64969d6118f74b8361911c775139fb54c04dd3583abba1799ac4b80",
+    "bytes": 407535
+  },
+  "ilspy_decomp": {
+    "file": "C:/taming/decomp/ActionOrderManager.ilspy.cs",
+    "sha256": "62e94ab4326743d9843bdbd04c28a88a2ee87045b8b3520c2b6ec900c8a9aeec",
+    "bytes": 122092
+  },
+  "evidence": [
+    "before.json",
+    "after.json",
+    "summary.json",
+    "compile_excerpt.txt",
+    "NOTES.md",
+    "MANIFEST.json"
+  ],
+  "out_of_scope_errors_unchanged": 10,
+  "hypotheses": [
+    "RefreshJumpColors: orderTextColors[i] index inferred from parallel init site IL_02c9-032c; element load elided at IL_01e5-0202",
+    "CreateSlotLevel: 5 Vector2 literals at IL_0352/0364/0371/0383/03a2 and Color at IL_04cc / Vector2 at IL_04d9 are unassigned IL locals; code values labelled HYPOTHESES"
+  ]
+}
