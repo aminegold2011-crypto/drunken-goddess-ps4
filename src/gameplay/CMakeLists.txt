@@ -181,5 +181,11 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
     target_link_libraries(dg_gameplay_session_trace PRIVATE dg_gameplay_session dg_warnings)
     target_compile_definitions(dg_gameplay_session_trace PRIVATE
       "DG_GAMEPLAY_STORY_BUNDLE=\"${CMAKE_SOURCE_DIR}/analysis/gameplay/story_bundle.json\"")
+    if(DG_BUILD_TESTS)
+      # P93-12: malformed --seed values must be rejected instead of coerced.
+      add_test(NAME dg_gameplay_session_trace_bad_seed
+        COMMAND dg_gameplay_session_trace full_round --seed abc)
+      set_tests_properties(dg_gameplay_session_trace_bad_seed PROPERTIES WILL_FAIL TRUE)
+    endif()
   endif()
 endif()

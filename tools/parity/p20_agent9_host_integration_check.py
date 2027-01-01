@@ -25,11 +25,29 @@ modules / committed datasets rather than being a fabricated trace:
   * save/load integrity: trace digests/sizes equal the files actually written
     and the load digests match the save digests; the file magic is recorded
     honestly (clean-room DGRS vs recovered original GVAS);
+  * save codec reload (P93-12): the committed independent Python codec
+    (tools/gameplay/bcs_save_codec.py) re-parses the C++-written GameData.sav /
+    SystemData.sav byte-exact (generic + typed roundtrip, zero unknown
+    fields) and its decoded values match the playthrough save_load_verified
+    event (coins/levels/lists/culture/volume);
+  * CLI / launch-argument contract (P93-12): --help/usage surfaces and
+    required options, unknown-argument and missing-value rejection, invalid
+    --seed rejection, seeded determinism, relative-path/cwd independence of
+    the trace and save files, --trace/--summary custom targets, and
+    --no-reset-save preserving an existing save dir vs the default reset;
   * module linkage: the built dg_playthrough.exe links the recovered libraries
     (boot harness, gameplay session, search runtime, scoring UI, persistence,
     UI, scoring, save) and not the clean-room runtime shell.
 
-This tool only reads the repository and runs the two host binaries into a
+Evidence is emitted path-free and deterministic: every known host path
+(repo, work dir, build dir, executables) is replaced with a stable token
+(<repo>, <work>, <build_dir>, <playthrough_exe>, <boot_harness_cli>,
+<trace_tool>) and the `portable_evidence` check fails if any Windows drive
+path, POSIX home path or /Users/ home remains anywhere in the JSON. Running
+the same tree on two different machines/directories therefore produces
+byte-identical evidence.
+
+This tool only reads the repository and runs the host binaries into a
 caller-provided work directory; it never edits owner files. Exit code 0 means
 all integration checks passed (recorded gaps are reported separately).
 """
@@ -47,7 +65,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SCHEMA = "dgps4.p20-agent9-host-integration/1"
+SCHEMA = "dgps4.p20-agent9-host-integration/2"
 REQUIRED_SCREENS = [
     "boot",
     "title",
@@ -73,6 +91,32 @@ REQUIRED_LIBS = [
 ]
 FORBIDDEN_LIBS = ["libdg_runtime.a"]
 TRICK_LIST_FOCUS = "PauseRoot/MainContent/MenuButtons/TrickListButton"
+PLAYTHROUGH_OPTIONS = (
+    "--repo-root",
+    "--out",
+    "--save-dir",
+    "--trace",
+    "--summary",
+    "--seed",
+    "--no-reset-save",
+    "--help",
+)
+BOOT_HARNESS_OPTIONS = (
+    "--repo-root",
+    "--output-dir",
+    "--scenario",
+    "--fresh",
+    "--save-dir",
+)
+INVALID_SEED_VALUES = ("abc", "12x", "-1", "", "18446744073709551616")
+PATH_TOKEN_NAMES = (
+    "repo",
+    "work",
+    "build_dir",
+    "playthrough_exe",
+    "boot_harness_cli",
+    "trace_tool",
+)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -742,7 +786,7 @@ def check_linkage(build_dir: Path, exe_path: Path) -> dict[str, Any]:
     }
 
 
-def source_state(repo: Path) -> dict[str, Any]:
+def source_state(repo: Path, exclude: tuple[str, ...] = ()) -> dict[str, Any]:
     state: dict[str, Any] = {"head": None, "dirty": [], "file_sha256": {}}
     try:
         r = subprocess.run(
@@ -762,7 +806,18 @@ def source_state(repo: Path) -> dict[str, Any]:
             timeout=30,
         )
         if r.returncode == 0:
-            state["dirty"] = [ln for ln in r.stdout.splitlines() if ln.strip()]
+            dirty: list[str] = []
+            for ln in r.stdout.splitlines():
+                if not ln.strip():
+                    continue
+                path_part = ln[3:].strip() if len(ln) > 3 else ln.strip()
+                if " -> " in path_part:
+                    path_part = path_part.split(" -> ", 1)[1]
+                path_part = path_part.strip('"').replace("\\", "/")
+                if path_part in exclude:
+                    continue
+                dirty.append(ln)
+            state["dirty"] = dirty
     except Exception as exc:  # pragma: no cover - git optional
         state["error"] = str(exc)
     for rel in (
@@ -780,12 +835,466 @@ def source_state(repo: Path) -> dict[str, Any]:
     return state
 
 
+def _path_regex(path_str: str) -> str:
+    parts = re.split(r"[\\/]+", path_str)
+    return r"[\\/]+".join(re.escape(p) for p in parts if p)
+
+
+def sanitize_evidence(obj: Any, path_tokens: list[tuple[str, str]]) -> Any:
+    """Recursively replace known host path prefixes with stable tokens.
+
+    ``path_tokens`` must be ordered longest path first so nested paths win.
+    Windows/POSIX separators inside the matched prefix and the directly
+    following path tail are normalised to ``/`` so Linux and Windows runs of
+    the same tree produce identical evidence text.
+    """
+    tokens = list(path_tokens)
+
+    def fix(text: str) -> str:
+        out = text
+        for path_str, token in tokens:
+            if not path_str:
+                continue
+            flags = re.IGNORECASE if os.name == "nt" else 0
+            out = re.sub(_path_regex(path_str), lambda _m, t=token: t, out, flags=flags)
+        for name in PATH_TOKEN_NAMES:
+            tok = f"<{name}>"
+            if tok not in out:
+                continue
+            pat = re.compile(re.escape(tok) + r"([^\s\"'`,;)\]]*)")
+            out = pat.sub(lambda m: tok + m.group(1).replace("\\", "/"), out)
+        return out
+
+    def walk(value: Any) -> Any:
+        if isinstance(value, str):
+            return fix(value)
+        if isinstance(value, list):
+            return [walk(v) for v in value]
+        if isinstance(value, dict):
+            return {k: walk(v) for k, v in value.items()}
+        return value
+
+    return walk(obj)
+
+
+_HOST_PATH_PATTERNS = (
+    ("windows_drive_path", re.compile(r"(?i)(?<![A-Za-z0-9])[A-Za-z]:[\\/]")),
+    ("windows_user_home", re.compile(r"(?i)[\\/]Users[\\/][^\\/\s\"']+")),
+    ("posix_home_path", re.compile(r"(?<![A-Za-z0-9._-])/(?:home|Users|tmp|var|workspace|opt|root)/")),
+)
+
+
+def find_host_path_leaks(text: str) -> list[dict[str, str]]:
+    """Return every host-path-looking substring remaining in evidence text."""
+    leaks: list[dict[str, str]] = []
+    for kind, pat in _HOST_PATH_PATTERNS:
+        for m in pat.finditer(text):
+            start = max(0, m.start() - 30)
+            end = min(len(text), m.end() + 50)
+            leaks.append({"kind": kind, "context": text[start:end]})
+    return leaks
+
+
+def check_cli_contract(
+    playthrough_exe: Path, boot_exe: Path, repo: Path, work: Path
+) -> dict[str, Any]:
+    """P93-12 launch-argument contract + seeded/path-independent runs."""
+    errors: list[str] = []
+    cases: dict[str, dict[str, Any]] = {}
+
+    def record(name: str, res: dict[str, Any], ok: bool, detail: str = "") -> None:
+        cases[name] = {
+            "returncode": res["returncode"],
+            "ok": ok,
+            "detail": detail,
+            "stdout": res["stdout"].strip(),
+            "stderr": res["stderr"].strip(),
+        }
+        if not ok:
+            errors.append(f"cli.{name}: {detail or 'failed'}")
+
+    pt_help = run_cmd([str(playthrough_exe), "--help"], cwd=work)
+    missing_opts = [o for o in PLAYTHROUGH_OPTIONS if o not in pt_help["stdout"]]
+    record("playthrough_help", pt_help,
+           pt_help["returncode"] == 0 and not missing_opts,
+           f"missing options in usage: {missing_opts}" if missing_opts else "")
+
+    pt_unknown = run_cmd([str(playthrough_exe), "--definitely-not-a-flag"], cwd=work)
+    record("playthrough_unknown_arg", pt_unknown,
+           pt_unknown["returncode"] != 0
+           and "unknown argument" in (pt_unknown["stdout"] + pt_unknown["stderr"])
+           and "usage:" in (pt_unknown["stdout"] + pt_unknown["stderr"]),
+           "unknown argument must exit non-zero with usage")
+
+    pt_missing = run_cmd([str(playthrough_exe), "--seed"], cwd=work)
+    record("playthrough_seed_missing_value", pt_missing,
+           pt_missing["returncode"] != 0
+           and "requires a value" in (pt_missing["stdout"] + pt_missing["stderr"]),
+           "missing --seed value must exit non-zero")
+
+    bad_seed_results: dict[str, int] = {}
+    for bad in INVALID_SEED_VALUES:
+        res = run_cmd(
+            [str(playthrough_exe), "--repo-root", str(repo),
+             "--out", str(work / "cli_bad_seed"), "--seed", bad],
+            cwd=work,
+        )
+        bad_seed_results[repr(bad)] = res["returncode"]
+        record(f"playthrough_seed_invalid{'_empty' if bad == '' else '_' + re.sub(r'[^A-Za-z0-9]+', '_', bad).strip('_')}",
+               res, res["returncode"] != 0,
+               f"--seed {bad!r} must be rejected as non-numeric, got rc={res['returncode']}")
+
+    bh_help = run_cmd([str(boot_exe), "--help"], cwd=work)
+    bh_missing = [o for o in BOOT_HARNESS_OPTIONS if o not in bh_help["stdout"]]
+    record("boot_harness_help", bh_help,
+           bh_help["returncode"] == 0 and not bh_missing,
+           f"missing options in usage: {bh_missing}" if bh_missing else "")
+    bh_unknown = run_cmd([str(boot_exe), "--definitely-not-a-flag"], cwd=work)
+    record("boot_harness_unknown_arg", bh_unknown,
+           bh_unknown["returncode"] != 0
+           and "unknown" in (bh_unknown["stdout"] + bh_unknown["stderr"]).lower(),
+           "unknown boot harness argument must exit non-zero")
+
+    # Seeded path/cwd independence: run A uses absolute paths from `work`,
+    # run B uses relative paths from `work`; both must emit identical traces
+    # and identical save bytes; `--trace` must honour a custom target.
+    seed = "12345"
+    abs_out = work / "cli_seed_abs"
+    rel_out_name = "cli_seed_rel"
+    abs_trace = abs_out / "custom_trace.jsonl"
+    abs_summary = abs_out / "custom_summary.json"
+    run_a = run_cmd(
+        [
+            str(playthrough_exe),
+            "--repo-root", str(repo),
+            "--out", str(abs_out),
+            "--trace", str(abs_trace),
+            "--summary", str(abs_summary),
+            "--seed", seed,
+        ],
+        cwd=work,
+    )
+    # Note: the executable itself stays absolute because Windows CreateProcess
+    # does not resolve a relative argv[0] against subprocess cwd=; the
+    # --repo-root and --out launch arguments are relative to `work`.
+    rel_repo = os.path.relpath(repo, work)
+    run_b = run_cmd(
+        [
+            str(playthrough_exe),
+            "--repo-root", rel_repo,
+            "--out", rel_out_name,
+            "--seed", seed,
+        ],
+        cwd=work,
+    )
+    rel_out = work / rel_out_name
+    seed_errors_before = len(errors)
+    seed_determinism: dict[str, Any] = {
+        "seed": seed,
+        "run_a_returncode": run_a["returncode"],
+        "run_b_returncode": run_b["returncode"],
+        "run_a_stdout": run_a["stdout"].strip(),
+        "run_b_stdout": run_b["stdout"].strip(),
+    }
+    if run_a["returncode"] != 0 or run_b["returncode"] != 0:
+        errors.append(
+            f"cli.seeded_runs: run_a rc={run_a['returncode']} run_b rc={run_b['returncode']}: "
+            f"{run_a['stderr'].strip()[:160]} {run_b['stderr'].strip()[:160]}"
+        )
+    else:
+        a_trace = abs_trace
+        b_trace = rel_out / "trace.jsonl"
+        if not a_trace.is_file():
+            errors.append("cli.custom_trace: --trace target was not written")
+        if (abs_out / "trace.jsonl").exists():
+            errors.append("cli.custom_trace: default out/trace.jsonl written despite --trace")
+        if not abs_summary.is_file():
+            errors.append("cli.custom_summary: --summary target was not written")
+        if not b_trace.is_file():
+            errors.append("cli.seeded_runs: relative --out did not produce trace.jsonl")
+        sha_a = sha256_file(a_trace) if a_trace.is_file() else (None, 0)
+        sha_b = sha256_file(b_trace) if b_trace.is_file() else (None, 0)
+        seed_determinism.update(
+            {
+                "trace_sha256": sha_a[0],
+                "trace_bytes": sha_a[1],
+                "trace_equal": sha_a == sha_b and sha_a[0] is not None,
+            }
+        )
+        if sha_a != sha_b or sha_a[0] is None:
+            errors.append("cli.seeded_runs: relative/absolute path runs differ")
+        save_equal: dict[str, bool] = {}
+        for rel in (
+            "save_state/GameData.sav",
+            "save_state/SystemData.sav",
+            "save_state/GameUserSettings.ini",
+        ):
+            p_a, p_b = abs_out / rel, rel_out / rel
+            same = p_a.is_file() and p_b.is_file() and p_a.read_bytes() == p_b.read_bytes()
+            save_equal[rel] = same
+            if not same:
+                errors.append(f"cli.seeded_runs: {rel} differs between relative/absolute runs")
+        seed_determinism["save_files_identical"] = save_equal
+        seed_summary = load_json(abs_summary) if abs_summary.is_file() else {}
+        seed_determinism["records"] = seed_summary.get("records")
+        seed_determinism["sha256"] = seed_summary.get("sha256")
+        if seed_summary.get("sha256") != sha_a[0]:
+            errors.append("cli.seeded_runs: custom summary sha256 != trace file sha256")
+    seed_determinism["ok"] = len(errors) == seed_errors_before
+    cases["seeded_path_independence"] = seed_determinism
+
+    # --no-reset-save must preserve an existing save dir; default must reset it.
+    reset_root = work / "cli_reset"
+    save_root = reset_root / "save_state"
+    save_root.mkdir(parents=True, exist_ok=True)
+    sentinel_keep = save_root / "sentinel_keep.txt"
+    sentinel_keep.write_text("keep\n", encoding="utf-8")
+    run_c = run_cmd(
+        [
+            str(playthrough_exe),
+            "--repo-root", str(repo),
+            "--out", str(reset_root / "out_keep"),
+            "--save-dir", str(save_root),
+            "--no-reset-save",
+            "--seed", seed,
+        ],
+        cwd=work,
+    )
+    keep_preserved = sentinel_keep.is_file() and run_c["returncode"] == 0
+    cases["no_reset_save"] = {
+        "returncode": run_c["returncode"],
+        "sentinel_preserved": sentinel_keep.is_file(),
+        "ok": keep_preserved,
+        "stdout": run_c["stdout"].strip(),
+        "stderr": run_c["stderr"].strip(),
+    }
+    if not keep_preserved:
+        errors.append("cli.no_reset_save: existing save dir sentinel was not preserved")
+    keep_save_bytes = {
+        f: (save_root / f).read_bytes()
+        for f in ("GameData.sav", "SystemData.sav", "GameUserSettings.ini")
+        if (save_root / f).is_file()
+    }
+    sentinel_removed = save_root / "sentinel_remove.txt"
+    sentinel_removed.write_text("remove\n", encoding="utf-8")
+    run_d = run_cmd(
+        [
+            str(playthrough_exe),
+            "--repo-root", str(repo),
+            "--out", str(reset_root / "out_reset"),
+            "--save-dir", str(save_root),
+            "--seed", seed,
+        ],
+        cwd=work,
+    )
+    reset_ok = (
+        run_d["returncode"] == 0
+        and not sentinel_removed.exists()
+        and (save_root / "GameData.sav").is_file()
+    )
+    cases["default_reset_save"] = {
+        "returncode": run_d["returncode"],
+        "sentinel_removed": not sentinel_removed.exists(),
+        "ok": reset_ok,
+        "stdout": run_d["stdout"].strip(),
+        "stderr": run_d["stderr"].strip(),
+    }
+    if not reset_ok:
+        errors.append("cli.default_reset_save: default run did not reset the save dir")
+    if run_c["returncode"] == 0 and run_d["returncode"] == 0:
+        same_saves = all(
+            f in keep_save_bytes
+            and (save_root / f).is_file()
+            and keep_save_bytes[f] == (save_root / f).read_bytes()
+            for f in ("GameData.sav", "SystemData.sav", "GameUserSettings.ini")
+        )
+        cases["no_reset_save"]["saves_identical_to_default_run"] = same_saves
+        if not same_saves:
+            errors.append("cli.no_reset_save: save bytes differ from default-reset run")
+
+    return {
+        "pass": not errors,
+        "errors": errors,
+        "cases": cases,
+        "invalid_seed_returncodes": bad_seed_results,
+    }
+
+
+def check_save_codec(
+    run_dir: Path, records: list[dict[str, Any]], repo: Path
+) -> dict[str, Any]:
+    """P93-12 independent Python codec reload of the C++-written save files."""
+    codec = repo / "tools" / "gameplay" / "bcs_save_codec.py"
+    if not codec.is_file():
+        return {
+            "pass": None,
+            "skipped": True,
+            "reason": "tools/gameplay/bcs_save_codec.py not present in this tree",
+        }
+    errors: list[str] = []
+    save_root = run_dir / "save_state"
+    verified = next(
+        (
+            r for r in body_records(records)
+            if r.get("type") == "event" and r.get("name") == "save_load_verified"
+        ),
+        None,
+    )
+    expected = (verified or {}).get("data") or {}
+    if not expected:
+        errors.append("missing save_load_verified event data in trace")
+    files: dict[str, Any] = {}
+    for slot, name, class_name in (
+        ("GameData", "GameData.sav", "/Script/Bacchus.BCS_SaveGame"),
+        ("SystemData", "SystemData.sav", "/Script/Bacchus.BCS_SystemSaveGame"),
+    ):
+        path = save_root / name
+        if not path.is_file():
+            errors.append(f"save file missing: {name}")
+            continue
+        rt = run_cmd([sys.executable, str(codec), "roundtrip", str(path)], cwd=repo)
+        out = rt["stdout"]
+        roundtrip_ok = (
+            rt["returncode"] == 0
+            and "ROUNDTRIP_OK" in out
+            and "TYPED_ROUNDTRIP_OK" in out
+            and f"class={class_name}" in out
+            and "unknown=0" in out
+        )
+        if not roundtrip_ok:
+            errors.append(f"{name}: codec roundtrip failed rc={rt['returncode']}")
+        valid = run_cmd([sys.executable, str(codec), "validate", str(path)], cwd=repo)
+        values: dict[str, Any] = {}
+        parsed: dict[str, Any] = {}
+        if valid["returncode"] == 0:
+            try:
+                parsed = json.loads(valid["stdout"])
+                values = parsed.get("values") or {}
+            except json.JSONDecodeError as exc:
+                errors.append(f"{name}: codec validate output is not JSON: {exc}")
+        else:
+            errors.append(f"{name}: codec validate failed rc={valid['returncode']}")
+        if values:
+            if values.get("SaveDataVersion") != expected.get("save_data_version"):
+                errors.append(
+                    f"{name}: SaveDataVersion={values.get('SaveDataVersion')!r} != trace "
+                    f"{expected.get('save_data_version')!r}"
+                )
+            if slot == "GameData":
+                if values.get("Coins") != expected.get("coins"):
+                    errors.append(f"{name}: Coins={values.get('Coins')!r} != trace {expected.get('coins')!r}")
+                if values.get("GameLevel") != expected.get("game_level"):
+                    errors.append(f"{name}: GameLevel={values.get('GameLevel')!r} != trace")
+                if values.get("PlayerLevel") != expected.get("player_level"):
+                    errors.append(f"{name}: PlayerLevel={values.get('PlayerLevel')!r} != trace")
+                if len(values.get("UnlockedDrinkIDs") or []) != expected.get("unlocked_drinks"):
+                    errors.append("GameData: len(UnlockedDrinkIDs) != trace unlocked_drinks")
+                if len(values.get("AcquiredSoulCounts") or []) != expected.get("acquired_souls"):
+                    errors.append("GameData: len(AcquiredSoulCounts) != trace acquired_souls")
+                if values.get("bHasAcquiredRabbitMemo") != expected.get("has_acquired_rabbit_memo"):
+                    errors.append("GameData: bHasAcquiredRabbitMemo != trace")
+            if slot == "SystemData" and values.get("CultureName") != expected.get("culture_name"):
+                errors.append(
+                    f"SystemData: CultureName={values.get('CultureName')!r} != trace {expected.get('culture_name')!r}"
+                )
+        files[slot] = {
+            "roundtrip_ok": roundtrip_ok,
+            "roundtrip_stdout": out.strip(),
+            "validate_returncode": valid["returncode"],
+            "save_data_version": values.get("SaveDataVersion"),
+            "coins": values.get("Coins"),
+            "game_level": values.get("GameLevel"),
+            "player_level": values.get("PlayerLevel"),
+            "culture_name": values.get("CultureName"),
+            "unknown_fields": parsed.get("unknown_fields") if valid["returncode"] == 0 and values else None,
+        }
+    settings_path = save_root / "GameUserSettings.ini"
+    if settings_path.is_file():
+        text = settings_path.read_text(encoding="utf-8", errors="replace")
+        expected_master = expected.get("sound_volume_master")
+        ini_ok = (
+            "[/Script/Bacchus.BCS_GameUserSettings]" in text
+            and expected_master is not None
+            and f"SoundVolumeMaster={expected_master}" in text.replace("\r\n", "\n")
+        )
+        if not ini_ok:
+            errors.append("GameUserSettings.ini section or SoundVolumeMaster != trace")
+        files["settings"] = {
+            "ini_section": "[/Script/Bacchus.BCS_GameUserSettings]" in text,
+            "sound_volume_master_match": f"SoundVolumeMaster={expected_master}" in text,
+        }
+    else:
+        errors.append("save file missing: GameUserSettings.ini")
+    return {
+        "pass": not errors,
+        "errors": errors,
+        "codec": "<repo>/tools/gameplay/bcs_save_codec.py",
+        "codec_sha256": sha256_file(codec)[0],
+        "files": files,
+    }
+
+
+def exclude_paths_for(args: argparse.Namespace, repo: Path) -> tuple[str, ...]:
+    """Repo-relative path(s) the checker itself writes (--out) are not dirty."""
+    out = getattr(args, "out", None)
+    if not out:
+        return ()
+    try:
+        return (Path(out).resolve().relative_to(repo.resolve()).as_posix(),)
+    except ValueError:
+        return ()
+
+
+def path_tokens_for(
+    args: argparse.Namespace,
+    repo: Path,
+    work: Path,
+    playthrough_exe: Path,
+    boot_exe: Path,
+    build_dir: Path | None,
+) -> list[tuple[str, str]]:
+    trace_tool = (
+        Path(args.trace_tool).resolve()
+        if getattr(args, "trace_tool", None)
+        else repo / "tools" / "parity" / "p20_trace_tool.py"
+    )
+    pairs = [
+        (str(repo), "<repo>"),
+        (str(work), "<work>"),
+        (str(playthrough_exe), "<playthrough_exe>"),
+        (str(boot_exe), "<boot_harness_cli>"),
+        (str(trace_tool), "<trace_tool>"),
+        (str(build_dir), "<build_dir>") if build_dir is not None else ("", ""),
+    ]
+    return sorted([p for p in pairs if p[0]], key=lambda kv: len(kv[0]), reverse=True)
+
+
+def finalize_evidence(
+    evidence: dict[str, Any], path_tokens: list[tuple[str, str]]
+) -> dict[str, Any]:
+    """Make evidence path-free/deterministic and compute the final pass flag."""
+    sanitized = sanitize_evidence(evidence, path_tokens)
+    scan_text = json.dumps(sanitized, sort_keys=True, ensure_ascii=True)
+    leaks = find_host_path_leaks(scan_text)
+    checks = sanitized.setdefault("checks", {})
+    checks["portable_evidence"] = {"pass": not leaks, "leaks": leaks}
+    sanitized["portability"] = {
+        "path_free": not leaks,
+        "tokens": sorted(t for _, t in path_tokens),
+    }
+    sanitized["pass"] = all(
+        c.get("pass") is True for c in checks.values() if c.get("pass") is not None
+    )
+    return sanitized
+
+
 def run_check(args: argparse.Namespace) -> dict[str, Any]:
     repo = Path(args.repo).resolve()
     work = Path(args.work_dir).resolve()
     playthrough_exe = Path(args.playthrough_exe).resolve()
     boot_exe = Path(args.boot_harness_exe).resolve()
     build_dir = Path(args.build_dir).resolve() if args.build_dir else None
+    path_tokens = path_tokens_for(args, repo, work, playthrough_exe, boot_exe, build_dir)
     evidence: dict[str, Any] = {
         "schema": SCHEMA,
         "tool": "tools/parity/p20_agent9_host_integration_check.py",
@@ -796,7 +1305,7 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
             "boot_harness_cli": str(boot_exe),
             "boot_harness_cli_sha256": sha256_file(boot_exe)[0] if boot_exe.is_file() else None,
         },
-        "source_state": source_state(repo),
+        "source_state": source_state(repo, exclude_paths_for(args, repo)),
         "checks": {},
         "gaps": [],
         "warnings": [],
@@ -805,7 +1314,7 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
     if not playthrough_exe.is_file() or not boot_exe.is_file():
         evidence["pass"] = False
         evidence["error"] = "playthrough or boot harness executable not found"
-        return evidence
+        return finalize_evidence(evidence, path_tokens)
 
     runs: list[dict[str, Any]] = []
     for name in ("run1", "run2"):
@@ -846,7 +1355,7 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
         evidence["pass"] = False
         evidence["error"] = "dg_playthrough run failed"
         checks["determinism"] = {"pass": False, "errors": ["dg_playthrough failed"]}
-        return evidence
+        return finalize_evidence(evidence, path_tokens)
 
     run1_dir = Path(runs[0]["dir"])
     trace1 = Path(runs[0]["trace"])
@@ -1025,6 +1534,8 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
                 "detail": checks["save_load"]["gap"],
             }
         )
+    checks["save_codec"] = check_save_codec(run1_dir, records1, repo)
+    checks["cli_contract"] = check_cli_contract(playthrough_exe, boot_exe, repo, work)
     if build_dir is not None:
         checks["linkage"] = check_linkage(build_dir, playthrough_exe)
     else:
@@ -1039,10 +1550,7 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
         "video records come from the p75 boot harness logo timeline "
         "(T_PRERENDER_OP_EN); no host video decode is exercised by this trace"
     )
-    evidence["pass"] = all(
-        c.get("pass") is True for c in checks.values() if c.get("pass") is not None
-    )
-    return evidence
+    return finalize_evidence(evidence, path_tokens_for(args, repo, work, playthrough_exe, boot_exe, build_dir))
 
 
 def main(argv: list[str] | None = None) -> int:

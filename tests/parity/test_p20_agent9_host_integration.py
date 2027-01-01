@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -419,6 +420,159 @@ class LinkageTests(unittest.TestCase):
         self.assertFalse(res["pass"])
         self.assertTrue(res["exe_contains_app_scene"])
         self.assertTrue(any("app_scene" in e for e in res["errors"]))
+
+
+class PortableEvidenceTests(unittest.TestCase):
+    def test_sanitize_replaces_paths_and_normalizes_separators(self):
+        tokens = sorted(
+            [
+                (r"C:\work\repo", "<repo>"),
+                (r"C:\work", "<work>"),
+                (r"C:\work\repo\build\bin\dg_playthrough.exe", "<playthrough_exe>"),
+            ],
+            key=lambda kv: len(kv[0]),
+            reverse=True,
+        )
+        obj = {
+            "repo": r"c:\WORK\repo",
+            "runs": [
+                {
+                    "dir": r"C:\work\run1",
+                    "stdout": "ok=1 trace=C:\\work\\run1\\trace.jsonl\n",
+                    "exe": r"C:\work\repo\build\bin\dg_playthrough.exe",
+                }
+            ],
+            "cmd": ["C:\\work\\repo\\build\\bin\\dg_playthrough.exe", "--repo-root", "C:\\work\\repo"],
+            "n": 3,
+        }
+        out = chk.sanitize_evidence(obj, tokens)
+        self.assertEqual(out["repo"], "<repo>")
+        self.assertEqual(out["runs"][0]["dir"], "<work>/run1")
+        self.assertEqual(out["runs"][0]["stdout"], "ok=1 trace=<work>/run1/trace.jsonl\n")
+        self.assertEqual(out["runs"][0]["exe"], "<playthrough_exe>")
+        self.assertEqual(out["cmd"][0], "<playthrough_exe>")
+        self.assertEqual(out["cmd"][2], "<repo>")
+        self.assertEqual(out["n"], 3)
+
+    def test_find_host_path_leaks(self):
+        clean = {"a": "<repo>/tools/x.py", "b": "ok=1 records=741", "c": "class=/Script/Bacchus.BCS_SaveGame"}
+        self.assertEqual(chk.find_host_path_leaks(json.dumps(clean)), [])
+        self.assertTrue(chk.find_host_path_leaks('"C:\\\\dgps4-a9\\\\work"'))
+        self.assertTrue(chk.find_host_path_leaks("/home/agent/repo"))
+        self.assertTrue(chk.find_host_path_leaks("/Users/rdp/work"))
+
+    def test_finalize_evidence_is_path_free_and_sets_pass(self):
+        evidence = {"checks": {"determinism": {"pass": True}}}
+        ev = chk.finalize_evidence(evidence, [])
+        self.assertTrue(ev["pass"])
+        self.assertTrue(ev["checks"]["portable_evidence"]["pass"])
+        self.assertTrue(ev["portability"]["path_free"])
+        dirty = {"checks": {"x": {"pass": True, "p": r"C:\leak\path"}}}
+        ev2 = chk.finalize_evidence(dirty, [])
+        self.assertFalse(ev2["pass"])
+        self.assertFalse(ev2["checks"]["portable_evidence"]["pass"])
+
+
+class SourceStateTests(unittest.TestCase):
+    def test_source_state_excludes_own_output_and_normalizes_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git = ["git", "-C", tmp]
+            subprocess.run(git + ["init", "-q"], check=True)
+            subprocess.run(git + ["config", "user.email", "t@t"], check=True)
+            subprocess.run(git + ["config", "user.name", "t"], check=True)
+            (root / "a.txt").write_text("a\n", encoding="utf-8")
+            (root / "out.json").write_text("{}\n", encoding="utf-8")
+            subprocess.run(git + ["add", "."], check=True)
+            subprocess.run(git + ["commit", "-q", "-m", "init"], check=True)
+            (root / "a.txt").write_text("b\n", encoding="utf-8")
+            (root / "out.json").write_text('{"x": 1}\n', encoding="utf-8")
+            st = chk.source_state(root, ("out.json",))
+        self.assertEqual(len(st["head"] or ""), 40)
+        self.assertEqual(st["dirty"], [" M a.txt"])
+
+    def test_exclude_paths_for_inside_and_outside_repo(self):
+        class A:
+            pass
+        args = A()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "analysis").mkdir()
+            args.out = str(root / "analysis" / "x.json")
+            self.assertEqual(chk.exclude_paths_for(args, root), ("analysis/x.json",))
+            args.out = str(root.parent / "elsewhere.json")
+            self.assertEqual(chk.exclude_paths_for(args, root), ())
+            args.out = None
+            self.assertEqual(chk.exclude_paths_for(args, root), ())
+
+
+class SaveCodecTests(unittest.TestCase):
+    def _fixture_save_dir(self, root: Path):
+        fixtures = REPO_ROOT / "src" / "save" / "tests" / "fixtures"
+        save_root = root / "save_state"
+        save_root.mkdir(parents=True, exist_ok=True)
+        (save_root / "GameData.sav").write_bytes(
+            (fixtures / "bcs_savegame_default.sav").read_bytes()
+        )
+        (save_root / "SystemData.sav").write_bytes(
+            (fixtures / "bcs_system_default.sav").read_bytes()
+        )
+        (save_root / "GameUserSettings.ini").write_bytes(
+            (fixtures / "game_user_settings.ini").read_bytes()
+        )
+        g = json.loads(
+            chk.run_cmd(
+                [sys.executable, str(REPO_ROOT / "tools" / "gameplay" / "bcs_save_codec.py"),
+                 "validate", str(save_root / "GameData.sav")],
+                cwd=REPO_ROOT,
+            )["stdout"]
+        )["values"]
+        sys_values = json.loads(
+            chk.run_cmd(
+                [sys.executable, str(REPO_ROOT / "tools" / "gameplay" / "bcs_save_codec.py"),
+                 "validate", str(save_root / "SystemData.sav")],
+                cwd=REPO_ROOT,
+            )["stdout"]
+        )["values"]
+        expected = {
+            "save_data_version": g["SaveDataVersion"],
+            "coins": g["Coins"],
+            "game_level": g["GameLevel"],
+            "player_level": g["PlayerLevel"],
+            "unlocked_drinks": len(g["UnlockedDrinkIDs"]),
+            "acquired_souls": len(g["AcquiredSoulCounts"]),
+            "has_acquired_rabbit_memo": g["bHasAcquiredRabbitMemo"],
+            "culture_name": sys_values["CultureName"],
+            "sound_volume_master": 80,
+        }
+        records = [
+            _header(),
+            {"type": "event", "tick": 10, "name": "save_load_verified", "data": expected},
+            _summary(),
+        ]
+        return save_root.parent, records, expected
+
+    def test_codec_roundtrip_and_values_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, records, _ = self._fixture_save_dir(Path(tmp))
+            res = chk.check_save_codec(root, records, REPO_ROOT)
+        self.assertIs(res["pass"], True, res["errors"])
+        self.assertEqual(res["files"]["GameData"]["coins"], 0)
+        self.assertTrue(res["files"]["GameData"]["roundtrip_ok"])
+
+    def test_codec_value_mismatch_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, records, expected = self._fixture_save_dir(Path(tmp))
+            records[1]["data"]["coins"] = 999
+            res = chk.check_save_codec(root, records, REPO_ROOT)
+        self.assertFalse(res["pass"])
+        self.assertTrue(any("Coins=" in e for e in res["errors"]))
+
+    def test_missing_codec_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res = chk.check_save_codec(Path(tmp), [], Path(tmp))
+        self.assertIsNone(res["pass"])
+        self.assertTrue(res["skipped"])
 
 
 class CanonicalAndHelpersTests(unittest.TestCase):

@@ -23,7 +23,7 @@ real extracted UI layouts/localization. The trace is a reference port trace,
 | --- | --- | --- | --- | --- |
 | boot / title / pause / settings | 0-2549 | `dg_boot_harness` (`replay_boot_flow` scenario, `data/config/boot_harness_scenarios.json`), `Boot.umap` order per p48/p02 | notice (`boot_notice`), logo movie (`boot_logo`, asset `T_PRENDER_OP_EN`, 2433 ticks), `title_entered`, Continue -> gameplay boundary, pause push/pop, embedded settings (tab switch, master volume, close), pause resume, return to title. The scripted Quit Game tail after the final `title_entered` is omitted so the playthrough continues Title -> menu. | 108 records, ticks 0-2549 (`state` 11, `event` 42, `input` 39, `ui` 12, `save` 2, `video` 2) |
 | menu | 2550-2559 | `dg_ui` `UiFlowRuntime` + `dg::ui::WidgetCatalog::load_repo` (extracted layouts `analysis/ui/layouts`), `analysis/ui/runtime/p18_flow_bindings.json`, `dg_scoring_ui::bind_difficulty_select` | Extracted `WB_DifficultySelect` mounted through scenario `difficulty_select`; recovered difficulty preview bound (27 bindings, no missing paths); Normal card selected and confirmed. | 12 records, ticks 2550-2559 (`state` 1, `event` 1 `difficulty_selected`, `ui` 10) |
-| bar_round | 2570-2602 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 17 distinct EventScripts dispatched (57 `script`/`script_completed` pairs), recovered scoring hooks (no synthetic coin hook), growth transition and choice dialog, and the projected recovered audio cues (section 2). The r15 scenario hash is `aa251774ca587d40` (568 entries, 32 ticks, 15 visited states; merged version e2019bb3 + a22 bfffe9f8: a16 `CS_Battle_Lose` args/coin-flip +2 rows and fix12 P03-C +6 `overkill` rows over the 560-entry p95 golden); fix12 P03-C wires the recovered `IsFamOverkill`/`GetExcessAlcohol` evaluation into `Cheer` (+6 `overkill` trace rows), so `victory_coin` records `base=800 coins=1600 resolved=true unresolved=` (turn-4 Fam 118/6, excess 112 >= margin 10, alcohol score 120, rule 1 x2) and `add_coin` records `amount=1600 coin=0->1600` from the recovered reward model. | 586 records, ticks 2570-2602 (`event` 511, `state` 58, `audio` 14, `score` 1, `ui` 2) |
+| bar_round | 2570-2602 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 17 distinct EventScripts dispatched (57 `script`/`script_completed` pairs) and executed by `StoryScriptRunner` over the decoded `analysis/gameplay/story_bundle.json` (57 executions, `script_commands_executed=1096`, `script_faults=0`; fix12 F8 + W1 a51 overkill condition bridge), recovered scoring hooks (no synthetic coin hook), growth transition and choice dialog, and the projected recovered audio cues (section 2). The r15 scenario hash is `aa251774ca587d40` (568 entries, 32 ticks, 15 visited states; merged version e2019bb3 + a22 bfffe9f8: a16 `CS_Battle_Lose` args/coin-flip +2 rows and fix12 P03-C +6 `overkill` rows over the 560-entry p95 golden); fix12 P03-C wires the recovered `IsFamOverkill`/`GetExcessAlcohol` evaluation into `Cheer` (+6 `overkill` trace rows), so `victory_coin` records `base=800 coins=1600 resolved=true unresolved=` (turn-4 Fam 118/6, excess 112 >= margin 10, alcohol score 120, rule 1 x2) and `add_coin` records `amount=1600 coin=0->1600` from the recovered reward model. | 586 records, ticks 2570-2602 (`event` 511, `state` 58, `audio` 14, `score` 1, `ui` 2) |
 | search | 2610-2612 | `dg_search_runtime` r18 `SearchRuntime` over the g03 default catalog, `dg_ui` scenario `search_mode` (`WB_SearchMode` over `WB_MainGame`) | `start_search_from_lose` (2,0,3), `execute_interaction` (ToiletMirror), `collect_soul_at_spot` (WallMirror, `SOULS_SPECIAL_SILVER01`), `resolve_rabbit` (RabbitBarTable, +50 coins), `reduce_search_count`; 8 events, event-log digest `6851bd110e522968`, remaining search count 3, 1 soul acquired. | 13 records, ticks 2610-2612 (`event` 9, `score` 1, `state` 1, `ui` 2) |
 | result | 2630-2632 | `dg_ui` scenarios `game_over` + `choice_modal` (`WB_GameOver` + `WB_Choise` over `WB_MainGame`), `dg_scoring_ui::bind_game_over`, g02 growth transition | Growth transition with the same input as the r15 GameOver state (xp 0 -> 0, level 1 -> 1, run alcohol 0, 1 tick, `finished=true`), 37 UI bindings / 4 status rows, choice dialog keys `SYS_05BTN_END_000` (retry) / `SYS_05BTN_TTL_000` (title), `use_money=false`, retry label resolved. | 11 records, ticks 2630-2632 (`state` 1, `event` 2, `score` 2, `ui` 6) |
 | save | 2650-2653 | recovered p73 `dg_save` serializers (`src/save`, GVAS UE 5.8 format + INI) | Writes `save_state/GameData.sav` (GVAS `BCS_SaveGame`: level 1, coins 50, 1 soul, 2 unlocked drinks, `en-US`, save data version 3), `save_state/SystemData.sav` (GVAS `BCS_SystemSaveGame`), and `save_state/GameUserSettings.ini` (`[/Script/Bacchus.BCS_GameUserSettings]`, master volume 100) into a fresh per-run directory; digests/sizes are computed from the bytes written by the recovered serializers. | 4 records, ticks 2650-2653 (`state` 1, `save` 3) |
@@ -148,6 +148,8 @@ Summary `counters` (all values emitted by the run, none hand-written):
 ```
 audio_cue_bgm 5              audio_cue_one_shot 9        audio_cue_records 14
 audio_cue_scripts 5          script_dispatches 57        av_cue_table_sha256 5c38fa85...
+script_commands_executed 1096                            script_executions 57
+script_faults 0
 body_records 739             records 741                 final_tick 2674
 boot_harness_records 108     boot_harness_ticks 2550     menu_bound 27
 session_entries 568          session_ticks 32            session_states 15
@@ -163,12 +165,15 @@ Reference artifact committed with this task (byte-identical to a fresh run):
 
 - `analysis/parity/p20_full_playthrough.trace.jsonl` - 741 records, 100664
   bytes, sha256
-  `f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926`.
+  `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8`
+  (with the fix12 W1 decoded-StoryScriptRunner bridge: `script_dispatches=57`,
+  `script_commands_executed=1096`, `script_faults=0`; the same 741 records,
+  only the replay-state hashes inside the session evidence shift).
 - `analysis/parity/p20_trace_golden.json` - p20 golden summary produced by
   `tools/parity/p20_trace_tool.py golden` (label `p20.full_playthrough`,
   covered screens, cue counts, save/load pairs, sha256/bytes/records); 2596
   bytes, sha256
-  `a25fd7264a22f092141f46e7496fd7c0262bb1c315bc993835e3fb9fc00ca443`.
+  `f7048b52ff0453433965d9b825bf70c66474dbe28d501d1fa60f096ea5f97676`.
 
 ## 4. Building and running
 
@@ -186,9 +191,14 @@ build\bin\dg_playthrough.exe --repo-root . --out out\run1 `
 
 CLI options: `--repo-root DIR`, `--out DIR`, `--save-dir DIR`,
 `--trace FILE`, `--summary FILE`, `--seed N` (default `20261229`), `--no-reset-save`,
-`--help`. Exit codes: `0` ok, `1` run/write failure, `2` usage error. The trace
-text contains no host paths; the save directory is removed before the run by
-default so no stale state influences digests.
+`--help`. Exit codes: `0` ok, `1` run/write failure, `2` usage error. `--seed`
+accepts only a non-negative decimal integer; missing values, negative numbers,
+trailing garbage (`12x`) and out-of-range values exit `2` instead of being
+silently coerced (fix12 P93-12; `dg_gameplay_session_trace --seed` uses the same
+strict parser). The trace text contains no host paths; the save directory is
+removed before the run by default so no stale state influences digests
+(`--no-reset-save` preserves an existing save dir, verified byte-identical to a
+default run).
 
 The run needs the committed repository data relative to `--repo-root`:
 `analysis/ui/layouts`, `analysis/ui/runtime/p18_flow_bindings.json`,
@@ -204,17 +214,17 @@ produce byte-identical traces and save files:
 
 | run | sha256 | bytes | records | final tick | final screen |
 | --- | --- | ---: | ---: | ---: | --- |
-| `run1` | `f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926` | 100664 | 741 | 2674 | `load` |
-| `run2` | `f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926` | 100664 | 741 | 2674 | `load` |
+| `run1` | `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8` | 100664 | 741 | 2674 | `load` |
+| `run2` | `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8` | 100664 | 741 | 2674 | `load` |
 
 Validation commands and expected output:
 
 ```powershell
 python tools\parity\run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# VALID ... records=741 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=f18f77d0...
+# VALID ... records=741 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=9d15b82d...
 
 python tools\parity\p20_trace_tool.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# PASS ... sha256=f18f77d0... bytes=100664 records=741 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+# PASS ... sha256=9d15b82d... bytes=100664 records=741 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
 
 python tools\parity\p20_trace_tool.py determinism `
   --trace out\run1\trace.jsonl --trace out\run2\trace.jsonl
@@ -223,7 +233,7 @@ python tools\parity\p20_trace_tool.py determinism `
 python tools\parity\p20_trace_tool.py check-golden `
   --trace analysis\parity\p20_full_playthrough.trace.jsonl `
   --golden analysis\parity\p20_trace_golden.json
-# PASS golden=p20.full_playthrough trace_sha256=f18f77d0...
+# PASS golden=p20.full_playthrough trace_sha256=9d15b82d...
 
 # regenerate the cue table and verify it matches the committed one
 python tools\parity\p20_build_av_cue_table.py --check
@@ -250,10 +260,18 @@ not cover.
 Helper acceptance/integration audits are rerun against this branch:
 
 - `tools/parity/p20_agent9_host_integration_check.py` (helper agent-9; updated
-  for the recovered p73 save layout): all 10 checks PASS on two fresh runs
-  (audio/video/UI provenance, boot prefix, determinism, linkage, p14 schema,
-  p20 profile, p20 trace tool, save/load); evidence in
-  `analysis/parity/p20_agent9_host_integration.json`.
+  for the recovered p73 save layout and fix12 P93-12): all 13 checks PASS on
+  two fresh runs (audio/video/UI provenance, boot prefix, determinism,
+  linkage, p14 schema, p20 profile, p20 trace tool, save/load, plus
+  `save_codec` independent Python GVAS/INI reload with typed roundtrip and
+  value cross-check against `save_load_verified`, `cli_contract` for
+  help/unknown/missing/invalid-seed rejection, seeded relative-vs-absolute
+  path independence, custom `--trace`/`--summary` targets and
+  `--no-reset-save`/default-reset behaviour, and `portable_evidence` scanning
+  the final JSON for host-path leaks); evidence in
+  `analysis/parity/p20_agent9_host_integration.json` is emitted path-free and
+  deterministic (`<repo>`, `<work>`, `<build_dir>`, `<playthrough_exe>`,
+  `<boot_harness_cli>`, `<trace_tool>` tokens).
 - `tools/qa/p20_agent35_acceptance_audit.py` (helper agent-35; updated for
   `dg_save` linkage and p73 GVAS/INI files and the merged p86 scoring slice):
   self-test PASS, deliverables/recovered/trace/schema hard checks PASS; its
@@ -268,9 +286,9 @@ Helper acceptance/integration audits are rerun against this branch:
   `amount=1600 coin=0->1600`): 79/79 checks PASS on the merged trace with
   default pins; `tools/parity/p20_agent31_acceptance.py run` with the
   `dg_playthrough.exe` runner: PASS on two fresh runs (identical trace sha256
-  `f18f77d0...`, 741 records / 100664 B), evidence in
+  `9d15b82d...`, 741 records / 100664 B), evidence in
   `analysis/parity/p20_agent31_full_run_acceptance.json`; agent-9 host
-  integration 10/10 PASS (`analysis/parity/p20_agent9_host_integration.json`),
+  integration 13/13 PASS (`analysis/parity/p20_agent9_host_integration.json`),
   agent-35 acceptance audit PASS (`analysis/parity/p20_agent35_acceptance_audit.json`),
   agent-21 reference flow 63/63 checks / 788 records deterministic
   (`analysis/parity/p20_agent21_reference_flow_evidence.json`).
@@ -285,13 +303,23 @@ Helper acceptance/integration audits are rerun against this branch:
   bytes) across two runs; `playthrough.option_validation` checks that a
   missing repo root fails with a non-empty error.
 - `dg_playthrough_cli` (ctest): runs the binary end-to-end and matches
-  `ok=1 records=741 body_records=739 .* final_screen=load`.
-- `tests/parity/test_p20*.py` (150 tests, 1 skipped): helper tooling
-  (trace tool, import capture, agent-9 host integration, agent-21 reference
-  flow, agent-31 acceptance, agent-47 scoring flow, etc.).
-- Full host matrix on the merged branch (owner e2019bb3 + a22 bfffe9f8 +
-  agent-52 p20 refresh): `ctest --test-dir build -C Release
-  --output-on-failure -j 4` = **198/198 passed**.
+  `ok=1 records=741 body_records=739 .* final_screen=load`;
+  `dg_playthrough_cli_bad_seed_{abc,12x,-1,18446744073709551616}` and
+  `dg_gameplay_session_trace_bad_seed` are `WILL_FAIL` CTest cases locking the
+  strict `--seed` rejection.
+- `tests/parity/test_p20*.py` (157 passed, 1 skipped): helper tooling
+  (trace tool, import capture, agent-9 host integration + portability/CLI
+  codec helpers, agent-21 reference flow, agent-31 acceptance, agent-47
+  scoring flow, etc.). The agent-21 reference-flow driver now also links
+  `dg_event_runtime`/`dg_story`/`dg_gameplay_rules` because the W1
+  `dg_gameplay_session` calls `event_runtime::apply_fam_overkill`.
+- Full host matrix on the integrated candidate (owner e2019bb3 + a22 bfffe9f8
+  + a33 30310232 + a51 62699dbe W1 + a57 f4875e14 + a52 7ed6b2ce p20 refresh
+  + agent-9 P93-12 seed/checker/artifact fixes):
+  `ctest --test-dir build -C Release --output-on-failure -j 8` =
+  **204/204 passed** (0 failed; host pytest `tests/gameplay` + `tests/parity`:
+  879 passed, 4 skipped, with only the 4 pre-existing `p16_agent38` failures
+  also present on owner `e2019bb3`).
 
 ## 7. Limitations
 
@@ -308,15 +336,21 @@ Confirmed limits, stated explicitly so nothing here is read as more than it is:
 2. **No pixels.** The playthrough emits structural `ui` records (mounted
    layouts, bound widget text) from the extracted layouts; it does not render
    frames or capture screenshots. Screenshot parity is owned by p88.
-3. **EventScript VM not linked; audio cue projection instead of VM playback.**
-   `dg_playthrough_core` does not link `dg_event_runtime`/`dg_story` (the
-   recovered EventScript VM), which is an explicit blocker against the
-   original p20 brief wording "using recovered EventScript ... logic" for
-   script execution itself. Only unconditional direct `PlaySE`/`PlayBGM`
+3. **Decoded EventScript execution is real, but audio cues are still a
+   projection and no live presentation sink is driven.** Through
+   `dg_gameplay_session` the playthrough links `dg_story`/`dg_event_runtime`
+   and (fix12 F8 + W1 a51) the 57 dispatched EventScripts execute their
+   decoded commands via `StoryScriptRunner` over the recovered
+   `analysis/gameplay/story_bundle.json` (`script_commands_executed=1096`,
+   `script_faults=0`, with decoded `BCS_ChobiCondition_*` predicates evaluated
+   over a shared `RuntimeState`). Script execution itself therefore no longer
+   relies on a record-only runner. However, the `audio` records are still
+   projected from the p13 recovered cue table (section 2), not emitted by the
+   VM's presentation sink: only unconditional direct `PlaySE`/`PlayBGM`
    commands of dispatched scripts are emitted, all at the script dispatch
    tick. Conditional cues, `StopBGM`/`StopSE`, movie cue projection, voice
    lines, fade times and intra-script wait timing are **not modelled** in the
-   projection.
+   projection. The stage-boundary transitions remain host-composed (item 4).
 4. **Stage boundaries and inputs are composed by host code, not one
    continuous state machine.** Transitions between stages after the boot
    harness prefix are emitted at fixed composition tick bases (`2550` title ->

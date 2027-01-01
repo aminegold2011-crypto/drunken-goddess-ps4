@@ -90,6 +90,67 @@
     },
     "why": "fix12 merged owner WIP (e2019bb3: a16+a49+a25 P03-C + a22 add_battle_xp/current_game_level) produces 568 r15 entries (aa251774ca587d40, seed12345 11582cb9482299e1; +2 vs a25-only 566 from a16's CS_Battle_Lose args/coin_flip rows) and 741 p20 records / 100664 B / sha256 f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926. p20 agent-47 tool pins + Python test fixture + docs refreshed by helper agent-52."
   },
+  "fix12_w1_merged_refresh": {
+    "agent": 9,
+    "audit_result": {
+      "checks_passed": "79/79",
+      "command": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+      "result": "PASS (p86 scoring/result transitions conform)",
+      "tool_default_hash": "aa251774ca587d40",
+      "unit_tests": "python -m pytest tests/parity/test_p20_agent47_scoring_flow_audit.py -> included in tests/parity/test_p20*.py run, 157 passed / 1 skipped"
+    },
+    "base": "integrated fix12 candidate: owner e2019bb3 + a22 bfffe9f8 + a33 30310232 + a51 62699dbe W1 + a57 f4875e14 + a52 7ed6b2ce (merge 0e13547f), plus agent-9 P93-12 seed/checker/artifact fixes",
+    "evidence_policy": "The pre-p86, owner-WIP, p86, fix12_p03c_refresh and fix12_merged_refresh (agent-52 a22-only tree, trace f18f77d0) sections are kept verbatim as historical evidence. Current W1-merged integrated-tree pins and results are in this fix12_w1_merged_refresh block.",
+    "p20_full_playthrough": {
+      "body_records": 739,
+      "bytes": 100664,
+      "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "record_counts": {
+        "audio": 14,
+        "event": 566,
+        "header": 1,
+        "input": 39,
+        "save": 8,
+        "score": 4,
+        "state": 74,
+        "summary": 1,
+        "ui": 32,
+        "video": 2
+      },
+      "records": 741,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "script_commands_executed": 1096,
+      "script_dispatches": 57,
+      "script_executions": 57,
+      "script_faults": 0,
+      "session_entries": 568,
+      "session_ticks": 32,
+      "session_trace_hash": "aa251774ca587d40",
+      "sha256": "9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8"
+    },
+    "tool_pins_after": {
+      "ADD_COIN": {
+        "amount": 1600,
+        "coin_after": 1600,
+        "coin_before": 0
+      },
+      "P86_SEED12345_ENTRIES": 568,
+      "P86_SEED12345_HASH": "11582cb9482299e1",
+      "P86_SESSION_ENTRIES": 568,
+      "P86_SESSION_TICKS": 32,
+      "P86_SESSION_TRACE_HASH": "aa251774ca587d40",
+      "VICTORY_COIN": {
+        "base": 800,
+        "coins": 1600,
+        "resolved": "true",
+        "unresolved": ""
+      }
+    },
+    "why": "W1 (a51 62699dbe, merged via a57 f4875e14) changes neither the r15 golden text (568 entries, aa251774ca587d40, seed12345 11582cb9482299e1) nor any score/overkill transition row, but the decoded StoryScriptRunner now executes +7 commands (1089 -> 1096, 0 faults) so the p20 trace sha256 moves from f18f77d0 to 9d15b82d (same 741 records / 100664 B). a47 default pins unchanged; audit PASS 79/79 on the refreshed trace."
+  },
   "fix12_p03c_refresh": {
     "audit_result": {
       "checks_passed": "79/79",
@@ -267,7 +328,7 @@
     "sha": "3249452b2fa56f4ab10db2e13459453a72c566f4"
   },
   "slice": "scoring/result transition verification in host playthrough trace; verify p86 scoring evidence matches p20 flow",
-  "status": "historical pre-p86 owner WIP trace audit (kept verbatim); current merged p95+fix12 P03-C trace re-audited PASS 79/79 in fix12_p03c_refresh",
+  "status": "historical pre-p86 owner WIP trace audit (kept verbatim); current W1-merged integrated-tree trace (sha256 9d15b82d, 741 records / 100664 B) re-audited PASS 79/79 in fix12_w1_merged_refresh",
   "task": "p20",
   "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
   "tool_audit_version": "p20-agent47-scoring-flow-v1",
