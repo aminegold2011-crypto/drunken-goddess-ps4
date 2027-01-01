@@ -1,0 +1,14 @@
+[test] recovered scripts -> MoviePresentationService -> VideoService audio-mastered playback (OpenH264 + FDK-AAC + Ps4AudioOutClock)
+e2e-movies: source=Event/T_EVENT_010_090.mp4 bytes=1265876 sha256=6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d -> app0/movies/movie_00.mp4
+e2e-movies: source=Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 bytes=15337586 sha256=8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7 -> app0/movies/movie_09.mp4
+e2e-movies: source=Event/T_SPECIALART_000.mp4 bytes=6974345 sha256=ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7 -> app0/movies/movie_10.mp4
+e2e-ref: movie_00 pcm16_sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c nonzero_samples=0 peak_abs=0 (shipped track is digital silence)
+e2e-ref: movie_09 pcm16_sha256=75c4124e7b4e22b53b59f9208d359b0cc16157ae1e4beba52159c5a6b801dd2b nonzero_samples=0 peak_abs=0 (shipped track is digital silence)
+e2e-ref: movie_10 pcm16_sha256=87b70eb78776e7b61f70a6fdbd06bddbfb7e877812b593071945976f73a89269 nonzero_samples=0 peak_abs=0 (shipped track is digital silence)
+e2e-movies: source=Logo/T_PRERENDER_OP_EN.mp4 bytes=83715183 sha256=3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423 -> app0/movies/movie_68.mp4
+e2e-ref: movie_68(logo) pcm16_sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc nonzero_samples=3839270 peak_abs=32768 (non-silent)
+e2e: script=CS_EVENT_END05_00 key=/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.T_PRERENDER_TOILET_STAIRS_DEATH ticks=270 frames=432000 presented_delta=270 uploads_delta=270 last_frame=269 mismatches=0 clamps=0 rendered_sha=17bdd54cb0ac5c751a97cf2ed3cdb6d3a6bbc1db0d99b3432a91d618ed5793c0 wait_resumes=1 stops_delta=1
+e2e: script=CS_Search_FamRoomDocuments key=/Game/Bacchus/Movie/Event/T_SPECIALART_000 ticks=144 frames=288000 presented_delta=144 uploads_delta=144 last_frame=143 mismatches=0 clamps=0 rendered_sha=2de2760555f622f195dea28c002d285487f14c58eed0218b6141ee705cc2c16c routed_delta=6 unrouted_delta=20
+e2e: direct=play_movie DA_ComicMovie_EV010_090 key=/Game/Bacchus/Movie/Event/T_EVENT_010_090 ticks=26 frames=52000 mismatches=0 clamps=0 rendered_sha=4f06c8e9cfdeebc3e769a3b441a9ac8a2f7170b116d81cd59eb4f64a9ee1ed5a ref_pcm16_sha=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c last_frame_rgba_sha=2c1e6ace75505dc9aa67c9bd994ce9be6792a04a5dc4f3066d333fc2b88ab1a4
+e2e: logo=play_movie key=/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_EN ticks=25 frames=50000 nonzero_ref_samples=96980 mismatches=0 clamps=48375 pos_clamps=24442 neg_clamps=23933 rendered_sha=474f5a110dea26dc23b3357172beb0f22c9623a36807cf3bb72d9eaad790dbe6 ref_pcm16_sha=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc last_frame=25
+dg_ps4_movie_command_audio_e2e_tests: PASS checks=7248

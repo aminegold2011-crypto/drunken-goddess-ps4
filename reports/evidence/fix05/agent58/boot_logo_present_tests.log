@@ -1,0 +1,7 @@
+[test] boot logo frames are presented through Ps4VideoPresentation/Ps4VideoPresenter during RuntimeEngine::start() (fake decode hook)
+  fake: boot_ticks=109 uploads=10 presents=60 movie_draws=60 movie_skips=0 texture_creates=1 texture_updates=9 texture_destroys=1 closed=1 presentation_ticks=60 presented_ticks=60
+[test] real original boot logo presents through the unified presenter during RuntimeEngine::start() (OpenH264)
+  real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 uploads=962 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=961 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=962 service_dropped=11 service_last_frame=972 wall_updates=2402 audio_updates=31 fallback_updates=0 ends=1 elapsed_ms=46793
+  real-logo: mid_frame=480 mid_media_time=20 mid_nonblack_pixels=2304/2304
+  real-logo: final_nonblack_pixels=0/2304
+dg_ps4_boot_logo_present_tests: PASS checks=126

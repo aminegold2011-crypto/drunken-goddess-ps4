@@ -1,0 +1,9 @@
+mp4_movie_audio_source_contract: OK
+[ OK ] mp4_movie_audio_source_contract
+FAIL [mp4_movie_audio_source_originals] C:/dgps4-a58/repo/tests/video/mp4_movie_audio_source_tests.cpp:432: movies.size() == 85 -- expected 85 shipping movies, found 7
+FAIL [mp4_movie_audio_source_originals] C:/dgps4-a58/repo/tests/video/mp4_movie_audio_source_tests.cpp:636: withAudio == 84 -- withAudio=6
+mp4_movie_audio_source_originals: movies=7 withAudio=6 withoutAudio=1 logos=3 totalFrames=6610000 totalAUs=6464 tailZeroFrames=0 seekComparisons=99 elapsed=1.86859s logoPcmSha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+[FAIL] mp4_movie_audio_source_originals
+mp4_movie_audio_source_prepared: skipped (DG_VIDEO_MOVIE_DIR not set)
+[ OK ] mp4_movie_audio_source_prepared
+checks=4668 failures=2
