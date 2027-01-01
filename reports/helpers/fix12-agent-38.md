@@ -535,10 +535,18 @@ C:/mingw64/bin/g++.exe, CMake Release, Ninja, `-DDG_BUILD_TESTS=ON`):
    - `p07_validate.py --exe ...` -> `OVERALL PASS` (476/476 vectors, 111/111
      constants, exe 88/88 fingerprints + 14/14 data checks, sha256
      `9c657b78...aa082`, size 151393064, image_base 0x140000000).
-6. **Independent peer checks on the same merged tree:**
-   - `python -m pytest tests\parity tests\gameplay -q` -> see "Combined pytest"
-     note below (15 new tests included; standalone re-run of
-     `tests/gameplay/test_p17_agent36_bcs_state_handlers.py` -> 8 passed).
+6. **Other test slices on the same merged tree:**
+   - `python -m pytest tests\parity\test_fix12_*.py -q` (5 files including the
+     new 15-test file) -> `45 passed in 4.39s`.
+   - `tests/gameplay/test_p17_agent36_bcs_state_handlers.py` standalone ->
+     `8 passed`. Note: an earlier combined `tests/parity tests/gameplay` run on
+     the merged `1406a37c` tree hit one failure in
+     `P17Agent36BcsStateTest.test_probe_check_regenerates_byte_exact` which did
+     not reproduce standalone (8/8 passed); it is unrelated to this slice
+     (a36 probe/artifact hashes, untouched here) and is flagged for the owner.
+   - `ctest` re-run after adding the harness target ->
+     `100% tests passed, 0 tests failed out of 201` (count unchanged; the new
+     target is a stdin-driven harness, not a ctest test).
 
 ## Round 2 Handoff / Next steps
 
