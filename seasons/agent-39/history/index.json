@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-39",
   "branch": "agent-39/session-log",
-  "latest": "20270101T111931Z-sesd2f15",
-  "updated_at": "2027-01-01T11:19:33Z",
+  "latest": "20270101T120721Z-sesd2ef7",
+  "updated_at": "2027-01-01T12:07:23Z",
   "seasons": [
     {
       "id": "20261231T134230Z-sesd33a9",
@@ -242,6 +242,20 @@
       "json": "history/20270101T111931Z-sesd2f15.json",
       "md_bytes": 297601,
       "json_bytes": 318696
+    },
+    {
+      "id": "20270101T120721Z-sesd2ef7",
+      "archived_at": "2027-01-01T12:07:21Z",
+      "session_id": "ses_d2ef7f070ffeufi0ZcHlfOw3mK",
+      "title": "fix12 integration and PS4 crash",
+      "reason": "task_complete:fix12",
+      "run_id": "53131303787",
+      "session_updated": "2027-01-01T12:06:10Z",
+      "message_count": 114,
+      "md": "history/20270101T120721Z-sesd2ef7.md",
+      "json": "history/20270101T120721Z-sesd2ef7.json",
+      "md_bytes": 869052,
+      "json_bytes": 923727
     }
   ]
 }
