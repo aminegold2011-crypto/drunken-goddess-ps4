@@ -1,0 +1,10 @@
+tools/gameplay/run_extract.ps1 -OutDir C:\dgps4-a36\work\fix12d-probe-a36\ge_out (from fix12d worktree, pure host extraction from C:\dgps4-cache\original)
+[2/3] extracting gameplay data -> C:\dgps4-a36\work\fix12d-probe-a36\ge_out
+[usmap] generating C:\Users\RDP\AppData\Local\Temp\dgps4_gameplay_DB441769A492.usmap from PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+[scan] packages=3651 loadFailures=0 rootUnavailable=0 warningsPackages=368 elapsed=11.3s
+[write] C:\dgps4-a36\work\fix12d-probe-a36\ge_out: 59 data files + index.json; inScope=1294
+[summary] textTables=17 tables=3 scripts=127 soundWaves=890 soundCues=5 system=11 refs=717 unresolved=3
+[3/3] validating extracted data
+checks passed: 11778
+OK: C:\dgps4-a36\work\fix12d-probe-a36\ge_out passed 11778 checks
+11778 checks passed (validation OK)

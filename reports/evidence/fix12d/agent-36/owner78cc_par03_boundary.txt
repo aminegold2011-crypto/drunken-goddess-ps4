@@ -1,0 +1,16 @@
+FAIL[M1]                 B29_effective_xp_diff257_hard15::defect_M1
+    __root__: expected=55 actual=37
+FAIL[M5]                 B32_add_coin_clamp_zero::defect_M5
+    events[1]: expected=["COIN_ZERO", {"fname_va": 5495835608, "value": 1}] actual=["COIN_ZERO", {"fname_va": 5495835608, "value": 0}]
+FAIL[M5]                 B37_set_coin_negative::defect_M5
+    events[1]: expected=["COIN_ZERO", {"fname_va": 5495835608, "value": 1}] actual=["COIN_ZERO", {"fname_va": 5495835608, "value": 0}]
+FAIL[M5]                 B40_set_coin_intmin::defect_M5
+    events[1]: expected=["COIN_ZERO", {"fname_va": 5495835608, "value": 1}] actual=["COIN_ZERO", {"fname_va": 5495835608, "value": 0}]
+FAIL[M6]                 B64_deck_special_byte256::defect_M6
+    __root__: expected={"bonus": 30, "same_alcohol_count": 1, "special_count": 0, "sum_alcohol": 30} actual={"bonus": 35, "same_alcohol_count": 1, "special_count": 1, "sum_alcohol": 30}
+FAIL[M2]                 B144_apply_row6::defect_M2
+    state.broadcast_flag: expected=1 actual=0
+FAIL[M3]                 B148_xp_exact_level2::defect_M3
+    events: expected=[["effective_xp_changed", 30], ["one_shot_flag_broadcast", true], ["level_changed", [1, 2]]] actual=[["effective_xp_changed", 30], ["alcohol_max_changed", [0, 16]], ["level_changed", [1, 2]], ["one_shot_flag_broadcast", true]]
+vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=0/7 open=7 verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN
+defect_by_class={"M1": {"open": 1, "pass": 0, "total": 1}, "M2": {"open": 1, "pass": 0, "total": 1}, "M3": {"open": 1, "pass": 0, "total": 1}, "M5": {"open": 3, "pass": 0, "total": 3}, "M6": {"open": 1, "pass": 0, "total": 1}}

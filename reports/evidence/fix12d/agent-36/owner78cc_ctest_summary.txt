@@ -1,0 +1,31 @@
+Command: ctest --test-dir C:\dgps4-a36\work\build-fix12d-a36 --output-on-failure -j4
+Owner head: 78cc11b119aa4f264c32bc23896a5927ba70bac7 (origin/agent-60/fix12d)
+Result: 195/201 passed, 6 failed (rc=8; 22.24 s)
+
+Failed tests (all inherited stale r15/p20 pins; no pass claimed):
+The following tests FAILED:
+	137 - gameplay.session_controller (Failed)
+	185 - dg_ps4_runtime_real_flow_tests (Failed)
+	186 - dg_ps4_runtime_engine_tests (Failed)
+	190 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+	199 - dg_playthrough_tests (Failed)
+	200 - dg_playthrough_cli (Failed)
+Errors while running CTest
+
+Representative failed-check lines:
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_runtime_engine.cpp:203: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string("3a80607ffc002bcb")
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32
+FAIL C:/dgps4-a36/work/fix12d-a36/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576
+C:/dgps4-a36/work/fix12d-a36/tests/playthrough/test_playthrough.cpp:151: CHECK_EQ(counters->get_number("session_entries", 0), 576.0) failed: 597 != 576
+
+Passing relevant tests:
+36/201 Test #149: event_runtime.vm .................................................   Passed    0.68 sec
+37/201 Test #150: event_runtime.harness ............................................   Passed    0.68 sec
+73/201 Test #139: gameplay.fix12_agent20_r23_bridge ................................   Passed    0.16 sec
+74/201 Test #138: gameplay.story_event_bridge ......................................   Passed    0.16 sec
+117/201 Test #148: event_runtime.router .............................................   Passed    0.01 sec
+123/201 Test #147: event_runtime.conditions .........................................   Passed    0.03 sec

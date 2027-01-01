@@ -1,0 +1,115 @@
+diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
+index 4dd40c9d..3cf13bac 100644
+--- a/src/gameplay/main_game_session.cpp
++++ b/src/gameplay/main_game_session.cpp
+@@ -2754,11 +2754,17 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
+         ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
+     }
+     if (retry) {
+-        // WB_GameOver On Retry: fade + 0.6s Delay -> ResetProgressForNewGame ->
+-        // AsyncSaveData -> GetRetryOpenLevelOptions -> OpenLevelBySoftObjectPtr.
++        // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
++        // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
++        // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
++        // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
++        // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
+         ctx.record("gameover_retry", trace_state, sm.tick_index(),
+                    "On Retry WB_Choise right button fade_out_delay=" +
+-                       std::to_string(layout.fade_out_delay_seconds));
++                       std::to_string(layout.fade_out_delay_seconds) +
++                       " fade_out_choice=" +
++                       std::to_string(layout.fade_out_choice_seconds) +
++                       " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
+         ctx.progress->reset_progress_for_new_game();
+         ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
+                    "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+@@ -2789,10 +2795,15 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
+         ctx.pending_script_effects.clear();
+         sm.request_clear();
+     } else {
+-        // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
++        // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
++        // WB_Choise.Fade Out() -> @1746 Delay(0.6) -> entry 1594
++        // OpenLevelBySoftObjectPtr(Boot, "From=Menu?") (no reset/save).
+         ctx.record("gameover_title", trace_state, sm.tick_index(),
+                    "On Title WB_Choise left button fade_out_delay=" +
+-                       std::to_string(layout.fade_out_delay_seconds));
++                       std::to_string(layout.fade_out_delay_seconds) +
++                       " fade_out_choice=" +
++                       std::to_string(layout.fade_out_choice_seconds) +
++                       " K@4116 FadeOut K@1710 WB_Choise.FadeOut K@1746 Delay");
+         ctx.record("transition", trace_state, sm.tick_index(),
+                    "to=Boot G11 options=" + std::string(layout.title_option));
+         if (ctx.navigation) {
+@@ -2919,70 +2930,7 @@ protected:
+             // buttons.
+             return EventResult::PassThrough;
+         }
+-        const scoring::ResultScreenLayout layout =
+-            scoring::result_screen_layout(ctx.challenge_choice_only);
+-        const double choice_fade = layout.fade_out_choice_seconds;
+-        const double delay_seconds = layout.fade_out_delay_seconds;
+-        if (ctx.presentation) {
+-            ctx.presentation->start_camera_fade(delay_seconds);
+-        }
+-        if (retry) {
+-            // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
+-            // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
+-            // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
+-            // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
+-            // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
+-            ctx.record("gameover_retry", name(), sm.tick_index(),
+-                       "On Retry WB_Choise right button fade_out_delay=" +
+-                           std::to_string(delay_seconds) +
+-                           " fade_out_choice=" + std::to_string(choice_fade) +
+-                           " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
+-            ctx.progress->reset_progress_for_new_game();
+-            ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
+-                       "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+-            ctx.progress->async_save_data();
+-            ctx.record("async_save_data", name(), sm.tick_index(), "K[42] @1324 AsyncSaveData");
+-            // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
+-            const bool start_new_game = !ctx.challenge_choice_only;
+-            ctx.progress->set_b_start_new_game(start_new_game);
+-            ctx.record("set_b_start_new_game", name(), sm.tick_index(),
+-                       "value=" + bool_text(start_new_game) +
+-                           " K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)");
+-            std::string options;
+-            if (ctx.policies.retry_open_level_options) {
+-                options = ctx.policies.retry_open_level_options(ctx);
+-            }
+-            ctx.record("transition", name(), sm.tick_index(),
+-                       "to=LV_Sandbox_MainGame G10 options=" +
+-                           (options.empty() ? std::string("<empty>") : options));
+-            if (ctx.navigation) {
+-                ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
+-            }
+-            ctx.level_exited = true;
+-            // Level change destroys WB_Ending/WB_GameOver: drop this run's
+-            // queued decoded ending effects (CS_Battle_GameOver HideEnding).
+-            ctx.pending_script_effects.clear();
+-            sm.request_clear();
+-        } else {
+-            // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
+-            // WB_Choise.Fade Out() -> @1746 Delay(0.6) -> entry 1594
+-            // OpenLevelBySoftObjectPtr(Boot, "From=Menu?") (no reset/save).
+-            ctx.record("gameover_title", name(), sm.tick_index(),
+-                       "On Title WB_Choise left button fade_out_delay=" +
+-                           std::to_string(delay_seconds) +
+-                           " fade_out_choice=" + std::to_string(choice_fade) +
+-                           " K@4116 FadeOut K@1710 WB_Choise.FadeOut K@1746 Delay");
+-            ctx.record("transition", name(), sm.tick_index(),
+-                       "to=Boot G11 options=" + std::string(layout.title_option));
+-            if (ctx.navigation) {
+-                ctx.navigation->open_level_by_soft_object_ptr(layout.title_map, true,
+-                                                              layout.title_option);
+-            }
+-            ctx.level_exited = true;
+-            ctx.pending_script_effects.clear();
+-            sm.request_clear();
+-        }
+-        return EventResult::Consumed;
++        return handle_wb_gameover_navigation(sm, ctx, name(), event);
+     }
+ 
+ private:

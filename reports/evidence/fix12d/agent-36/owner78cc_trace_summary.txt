@@ -1,0 +1,9 @@
+Owner head 78cc11b119aa4f264c32bc23896a5927ba70bac7
+dg_gameplay_session_trace.exe full_round --seed 20261229:
+  entry_lines=597 ticks=153 states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+  hash=d4693f732f73531a
+dg_gameplay_session_trace.exe full_round --seed 12345:
+  entry_lines=597 ticks=153
+  hash=d0bde3b8aeb579cc
+
+Interpretation: trace-neutral vs base c73d1677 (597 entries / 153 ticks / d4693f732f73531a; seed 12345 d0bde3b8aeb579cc). No new trace rows from fix12d slices.
