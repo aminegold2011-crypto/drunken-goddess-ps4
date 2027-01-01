@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "detail": "C:\\dgps4-a58\\work_p93\\final_release_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "file",
+      "name": "file.exists",
+      "ok": true
+    },
+    {
+      "detail": "got='7f434e54' want='7f434e54'",
+      "group": "file",
+      "name": "file.magic",
+      "ok": true
+    },
+    {
+      "detail": "got=2784952320 want=2784952320",
+      "group": "file",
+      "name": "file.bytes",
+      "ok": true
+    },
+    {
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "file",
+      "name": "file.sha256",
+      "ok": true
+    },
+    {
+      "detail": "C:\\dgps4-a58\\work_agent58\\final_delivery_meta.json",
+      "group": "delivery",
+      "name": "delivery.parse",
+      "ok": true
+    },
+    {
+      "detail": "downloadPage='https://gofile.io/d/mIkbc6ge'",
+      "group": "delivery",
+      "name": "delivery.downloadPage",
+      "ok": true
+    },
+    {
+      "detail": "code='mIkbc6ge'",
+      "group": "delivery",
+      "name": "delivery.contentCode",
+      "ok": true
+    },
+    {
+      "detail": "name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "delivery",
+      "name": "delivery.name",
+      "ok": true
+    },
+    {
+      "detail": "got=2784952320 want=2784952320",
+      "group": "delivery",
+      "name": "delivery.size",
+      "ok": true
+    },
+    {
+      "detail": "label='final single-file release (owner a51 official link)' (final delivery must not carry interim label)",
+      "group": "delivery",
+      "name": "delivery.label_metadata",
+      "ok": true
+    },
+    {
+      "detail": "name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "delivery",
+      "name": "delivery.name_not_interim",
+      "ok": true
+    },
+    {
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "delivery",
+      "name": "delivery.sha256",
+      "ok": true
+    },
+    {
+      "detail": "got='2ff15c6578807a96f54cb398f18ca41a' want='2ff15c6578807a96f54cb398f18ca41a'",
+      "group": "delivery",
+      "name": "delivery.md5",
+      "ok": true
+    }
+  ],
+  "delivery_metadata": {
+    "contentCode": "mIkbc6ge",
+    "content_code": "mIkbc6ge",
+    "content_code_alt": "EEzPvoWF",
+    "delivery_surface": "single-full-file",
+    "downloadPage": "https://gofile.io/d/mIkbc6ge",
+    "file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+    "label": "final single-file release (owner a51 official link)",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "observed_utc": "2027-01-01T00:54:02Z",
+    "schema": "dgps4.p93.final-delivery-metadata/1",
+    "server": "store-eu-par-22",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "size": 2784952320,
+    "source_note": "Downloaded fresh from the official gofile link on agent-58; sha256/md5/size recomputed from downloaded bytes.",
+    "url": "https://gofile.io/d/mIkbc6ge"
+  },
+  "exit_code": 0,
+  "expected": {
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "failures": [],
+  "generated_utc": "2027-01-01T00:59:03Z",
+  "mode": "generic",
+  "observed": {
+    "bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "schema": "dgps4.p93.agent58-full-file-delivery/1",
+  "subject_label": null,
+  "summary": {
+    "failed": 0,
+    "passed": 13,
+    "total": 13
+  },
+  "tool": "tools/ps4/release_gate/verify_full_file_delivery_agent58.py",
+  "verdict": "FULL_FILE_DELIVERY_PASS"
+}

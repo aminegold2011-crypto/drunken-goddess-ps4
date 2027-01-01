@@ -2,7 +2,27 @@
 
 ## Summary
 
-**Status: verifier slice COMPLETE and self-tested (40 unit tests; v2.0 live negative control FAIL exit 1; old-ELF fixture OLD_RUNTIME exit 3; owner 7-shader rehearsal preflight PASS 253/253); resume slice COMPLETE - independent audit of agent-30's interim TEST-ONLY FPKG PASS 77/77 checks + 6 negative controls (10 more unit tests -> 50 tests OK); staging-gap audit COMPLETE (12 tests -> 62 total OK; interim mode 111/111); single-file interim delivery slice COMPLETE - agent-58 uploaded the audited interim PKG as ONE file to gofile and re-downloaded it fresh: 2,783,248,384 B sha256 `6c411665...`, PkgTool validate 28/0, extract 419 files, audit 77/77, gap audit 111/111; verifier extended for single full-file host delivery + 321-extra runtime-complete staging (12 more tests -> 83 total OK) and re-run on the real downloaded interim as a negative control: FAIL exit 1, 230/248, 18 expected defects incl. the missing 3 boot files; the uploaded 6c411665 interim does NOT contain the 3 missing boot files; live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication (draft release 504364633 stuck at 2/7 assets, tag 404 at 19:02Z; user directive 19:02Z/19:35Z requires one full `.pkg` on a >3 GiB host, no split parts, and the 3 boot files included in the corrected/final build).**
+**Status (FINAL slice, 2027-01-01Z): COMPLETE — independent full-file verification of the canonical final `ps4-fake-pkg-v2.1` delivered on the owner official link `https://gofile.io/d/mIkbc6ge` (PKG 2,784,952,320 B sha256 `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755` md5 `2ff15c65...`, ELF `a1b86d9f...` 8,561,560 B, eboot `38ff5b9e...`, 321 extras, 3/3 boot pins, 3x uniform720 manifest `370f53cf...`/292,017 B, 7/7 shaders) returned PASS 286/286 exit 0 on freshly downloaded bytes + canonical single-file metadata, and all final-shaped negative controls (split metadata/parts, missing boot file, stale-ELF pin, host-mangled ELF) fail closed as designed. Verifier extended for `dg.ps4-release-single/1`, exact runtime-manifest pins, forbidden stale/defective ELF/eboot/PKG identities, and ELF/eboot host-token + NUL-wrapped shader-literal scans (agent-16 review addressed); 93 unit tests OK across the four agent-58 modules. Earlier slices (v2.0/old-runtime/rehearsal/interim/upload history) are retained below.**
+
+- Final slice quick facts: fresh download of the official link via agent-38 tool
+  (17.76 s, sha256/md5/bytes/magic re-hashed) -> `verify_full_file_delivery_agent58.py
+  --mode generic` `FULL_FILE_DELIVERY_PASS` 13/13; full verifier PASS 286/286
+  (`final_elf_embedded=true`, 41.4 s) with `--expected-runtime-manifest-sha256
+  370f53cf... --expected-runtime-manifest-bytes 292017`; PkgTool 0.2.231.0 validate
+  28 OK / 0 FAIL, listentries 14, extract 422 files (421 staged + keystone, 0
+  mismatches); 3 boot pins in report+extract; 85/85 movies uniform 1280x720
+  (118,386,369 B); create-fself reproduces eboot `38ff5b9e` + oelf `8314eaeb`
+  byte-identical. Negative controls: split FAIL 161/163 exit 1; missing-boot
+  CLI tamper FAIL 179/180 exit 1 and tree-level 5 failures incl.
+  `runtime.boot.extract.*`; stale-ELF pin OLD_RUNTIME exit 3 (5 final failures);
+  host-mangled ELF `be81fbd2` FAIL 276/282 exit 1 (elfscan host tokens +
+  NUL-wrap fail + forbidden identity). Evidence:
+  `analysis/release_gate/p93_agent58_final_*.json`. Residual honest flags:
+  PS4 console hardware boot/playback PENDING; canonical ELF `a1b86d9f` has
+  OPENH264=OFF (movie pixel decode gap); p16 delta (`9f39fd06`) not in canonical
+  `5ad3c14a`; repo-main tracked `analysis/video/prepared_movies_manifest.json`
+  still stale `1df0c144` vs shipped `370f53cf`; eboot has one benign create-fself
+  `-in` C:/ metadata string (0 host-leak tokens).
 
 - Delivered an independent, stdlib-only, fail-closed acceptance verifier for the p93
   `ps4-fake-pkg-v2.1` release:
@@ -74,6 +94,184 @@
   full-file artifact is still awaited from a17/a30/a51.
 
 ## Findings
+
+### Final canonical artifact verification (2027-01-01Z; supersedes the interim/publication state in Findings 1-14)
+
+- **Official link and freshly observed bytes.** Owner a51's official final
+  single-file link is `https://gofile.io/d/mIkbc6ge` (content code `mIkbc6ge`,
+  alt `EEzPvoWF`, file id `e0e540b3-c54d-4588-8dbd-55a3aa9aa773`, server
+  `store-eu-par-22`). Downloaded fresh on agent-58 via agent-38's
+  `verify_delivery_download.py` (17.76 s) to
+  `work_p93/final_official_dl/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`:
+  **2,784,952,320 B**, sha256
+  `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`, md5
+  `2ff15c6578807a96f54cb398f18ca41a`, magic `7f434e54`. No advertised hash was
+  trusted; all were recomputed from downloaded bytes.
+- **Single-file delivery audit (`--mode generic` final metadata).**
+  `verify_full_file_delivery_agent58.py` was extended for final (non-interim)
+  delivery metadata: label optional but must NOT contain
+  `TEST-INCOMPLETE-NOT-RELEASE`; filename must not carry the interim marker;
+  `contentCode` (from metadata `downloadPage`), `.pkg` name, size, sha256 and md5
+  must match the re-hashed bytes. Result on the fresh download with
+  `work_agent58/final_delivery_meta.json`:
+  `[agent58-delivery] FULL_FILE_DELIVERY_PASS mode=generic bytes=2784952320 sha256=c1d9a22a... checks=13/13 failed=0`
+  (exit 0). Evidence: `analysis/release_gate/p93_agent58_final_c1d9a22a_delivery.json`
+  (+ `_delivery_meta.json`).
+- **Canonical metadata fetched from owner staging and hash-checked.**
+  Copied from `C:\dgps4-a30\work\p93_a44_final_p95p87\release_stage_single` to
+  `work_p93/final_release_stage/` (PKG hardlinked from the fresh download):
+  `package-report.json` `acecfb6f...` 272,190 B (`status=ok`, `mode=full`,
+  `dry_run=false`, 321 extras, validate 28 OK/0 FAIL/Hash 25+Limit 1+Signature 2,
+  extract 421/421 mismatches `[]`, listentries 14); `build-info.txt` `2f973fc0...`
+  2,776 B (OpenOrbis v0.5.4 sha `3c7cd5bb...`, `package_mode=full`,
+  `package_dry_run=0`, `render_ps4_gnm=ON`, `split_release=0`, ELF `a1b86d9f`,
+  oelf `8314eaeb`, eboot `38ff5b9e`, pkg `c1d9a22a`, `extra_asset_file_count=321`,
+  extract 421/421); `reproduce.sh` `7f539d3a...` 96,268 B
+  (`repo_commit_at_build=5ad3c14a...`, `PS4_PACKAGE_MODE=full`,
+  `PS4_SPLIT_RELEASE=0`, observed pkg/eboot hashes present);
+  `release-manifest.json` `73240031...` 789 B with schema
+  **`dg.ps4-release-single/1`** (package + files = 3 metadata only; **no**
+  `split`/`parts`); `SHA256SUMS.txt` `ff70bcb4...` 646 B (5 entries: pkg,
+  package-report, build-info, reproduce.sh, release-manifest).
+  `shader-manifest.json` `8cfd506e...` 3,059 B and ELF `a1b86d9f...` 8,561,560 B
+  were fetched from a30 `work/p93/p28_out/shader-manifest.json` and
+  `work/p93_a44_final_p95p87/out/drunken_goddess.elf`.
+- **Verifier extensions for the canonical final shape.**
+  - `parse_release_manifest` accepts `dg.ps4-release-single/1` **only** with
+    `allow_full_file=True` (rejected in default/split mode, unknown schema
+    rejected); a single-file manifest must NOT contain a `split` object or
+    non-empty `parts`; in full-file mode a split-schema manifest with
+    `part_count` 2 is rejected (`full-file delivery forbids split parts`).
+    `split.file_set_exact` expects `PKG_NAME` for the single-file shape;
+    `required_sums` for the single-file schema is `{pkg, package-report,
+    build-info, reproduce.sh, release-manifest}`.
+  - `--expected-runtime-manifest-sha256/--expected-runtime-manifest-bytes`
+    threaded CLI -> `verify_local_release` -> `verify_extracted_tree` ->
+    `verify_runtime_staging`, asserting all 3 manifest copies equal the pin
+    (`runtime.manifest.expected_sha256` / `.expected_bytes`).
+  - Forbidden identity maps (fail closed if report, build_info, extracted
+    eboot, full/joined PKG, or `--expected-elf-sha256` pin matches a known
+    stale/defective identity): ELF `796913c1` (v2.0), `d6942f9a` (interim
+    p92-baseline), `be81fbd2` (host-mangled MSYS shader dir), `f5f288ed`
+    (superseded pre-p95+p87 clean); eboot `b4efa12f` (v2.0), `2f68c5f5` (bad
+    a13 eboot); PKG `9fa31ab5` (v2.0), `6c411665` (interim TEST), `14681c9e`
+    (retracted a13 bad-ELF PKG). Stale non-v2.0 pins are accepted by
+    `load_expected_elf` so the run ends in `OLD_RUNTIME` exit 3 with
+    `elf.expected_not_forbidden` + pin mismatch failures instead of crashing
+    (v2.0 pin remains an immediate `SystemExit`, existing behavior).
+  - ELF/eboot token scan (`scan_elf_tokens`, group `elfscan`): zero forbidden
+    host tokens (`c:/program files`, `program files/git`, `git/app0`; lowercased
+    backslash/slash variants) and exactly one NUL-wrapped
+    `/app0/assets/shaders` literal. Canonical ELF `a1b86d9f` and extracted
+    eboot `38ff5b9e` both pass: 0 host tokens, shader_literal_count 1,
+    nul_wrapped 1; the bad a13 ELF has `{'c:/program files': 1, 'program
+    files/git': 1, 'git/app0': 1}` and nul_wrapped 0. The single `C:/` string
+    in canonical eboot is the benign create-fself `-in` metadata path (not a
+    host-token leak pattern). Scope note: this is a byte-token check plus
+    forbidden pins; the machine-code RIP-relative reference decode to
+    `/app0/assets/shaders` is covered by agent-16 (`verify_final_v21_agent16.py`)
+    and agent-54 evidence, not reimplemented here.
+- **Canonical final full run: PASS 286/286, exit 0.** Command (from `repo/`):
+  `verify_v21_release_agent58.py --expected-elf-sha256 a1b86d9f... --expected-elf-bytes 8561560 --elf-path work_p93/final_a30/drunken_goddess.elf --full-pkg work_p93/final_release_stage/IV0000-...pkg --local-release-dir work_p93/final_release_stage --delivery-json work_agent58/final_delivery_meta.json --expected-pkg-sha256 c1d9a22a... --expected-pkg-bytes 2784952320 --staging-mode runtime-complete --shader-manifest work_p93/final_a30/shader-manifest.json --expected-runtime-manifest-sha256 370f53cf... --expected-runtime-manifest-bytes 292017 --toolchain work_p93/tools/openorbis/OpenOrbis/PS4Toolchain --reference-dir repo/analysis/bundle_v2 --work-dir work_p93/final_verify_work --json-out work_p93/final_verify_result.json --verbose`.
+  Observed `[agent58-v21] PASS mode=full-file-offline tag=ps4-fake-pkg-v2.1
+  staging=runtime-complete checks=286/286 failed=0 expected_elf=a1b86d9f9535..
+  final_elf_embedded=True`, exit 0, elapsed 41.4 s; groups:
+  api 1, build_info 35, bundle 11, delivery 22, elfscan 4, extras 48, files 1,
+  final 29, pkg 16, pkgtool 10, report 51, reproduce 10, runtime 22, split 26
+  (all passed). Key recomputed facts from the JSON
+  (`analysis/release_gate/p93_agent58_final_c1d9a22a_verify.json`):
+  PKG full-file 2,784,952,320 B `c1d9a22a` magic `7f434e54`; PkgTool validate
+  28 OK/0 FAIL, listentries 14, extract rc0, 422 uroot files (421 staged +
+  `sce_sys/keystone`), 0 mismatches; 321 extras; 3/3 boot pins
+  (`blueprint_probe.json` `f65d1295`, `event_scripts/title.json` `f393fbe3`,
+  `video_inventory.json` `a706f8b9`) present in report extras and extracted
+  tree (`runtime.boot.verified` 3/3); 3 manifest copies identical `370f53cf` /
+  292,017 B with expected pin checks passing; 85 movies, histogram
+  `{"1280x720": 85}`, total 118,386,369 B, mismatches/missing/non-uniform all
+  empty; 7 shaders exact (`clear.frag.sb` `be391a2b`, `dg_2d.frag.sb`
+  `411de9fa`, `dg_2d.vert.sb` `7a93aa8f`, `dg_scene3d.frag.sb` `3bde9545`,
+  `dg_scene3d.vert.sb` `78423400`, `tri_static.frag.sb` `a85b5ac8`,
+  `tri_static.vert.sb` `dbc2c7f4`); bundle 2681 entries / 10 packs /
+  85 loose hashes / total 2,563,189,791 B within 2,684,354,560 B budget
+  (headroom 121,164,769); extracted eboot `38ff5b9e` 6,904,240 B; create-fself
+  proof exit codes `[0,0]` eboot `38ff5b9e` == extracted PKG eboot, oelf
+  `8314eaeb` 8,797,320 B == build-info, embedded input path
+  `C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf`
+  (staging path length 62); ELF scan and eboot scan clean as above.
+- **Final-shaped negative controls (all on real canonical bytes/metadata).**
+  Scripts committed at `tools/ps4/p93/agent58/make_final_negctls.py` and
+  `run_negctl_tree.py`.
+  1. **Split metadata/parts in full-file mode** (`work_p93/negctl_split`:
+     split-schema manifest `dg.ps4-release-split/1`, `split.part_count=2`,
+     `.part-aa`/`.part-ab` entries + two dummy part files, re-hashed metadata):
+     `FAIL exit 1, checks=161/163 failed=2` - exactly
+     `delivery.no_split_part_files` (actual 2 part files) and
+     `split.manifest.parse: full-file delivery forbids split parts
+     (split.part_count=2)`. Evidence:
+     `p93_agent58_final_negctl_split.json`.
+  2. **Missing boot file - metadata tamper** (`work_p93/negctl_missing_boot`:
+     `analysis/gameplay/extracted/event_scripts/title.json` removed from
+     `package-report.json` `staging.extras`; 320 extras; report re-hashed into
+     manifest + sums): CLI `--full-pkg <canonical> --skip-pkgtool --shader-manifest
+     ... --staging-mode runtime-complete` -> `FAIL exit 1, checks=179/180 failed=1`
+     - `report.extras.count_runtime: actual=320 expected=321`. Evidence:
+     `p93_agent58_final_negctl_missing_boot_cli.json`.
+  3. **Missing boot file - extracted tree** (`run_negctl_tree.py`: hardlink clone
+     of the canonical `extract/uroot` with `title.json` removed; canonical tree
+     untouched and verified present after): `verify_extracted_tree(...,
+     runtime_staging=True, expected manifest 370f53cf/292017)` -> 77 checks,
+     72 passed, **5 failed**: `pkg.extract.inner.analysis/gameplay/extracted/
+     event_scripts/title.json`, `pkg.extract.inner.verified`,
+     `pkg.extract.mismatches`, `runtime.boot.extract.analysis/gameplay/extracted/
+     event_scripts/title.json`, `runtime.boot.verified`; boot map shows
+     title.json `report=true/extracted=false`. Positive control, same function on
+     untouched canonical tree: **76/76 passed, 0 failed**. Evidence:
+     `p93_agent58_final_negctl_missing_boot_tree.json` (includes token scans of
+     canonical ELF/eboot and a13/a24 ELFs).
+  4. **Stale-ELF pin** (canonical stage metadata but `--expected-elf-sha256
+     d6942f9a... --expected-elf-bytes 7950664`, `--skip-pkgtool`):
+     `[agent58-v21] OLD_RUNTIME mode=full-file-offline ... checks=186/191
+     failed=5 expected_elf=d6942f9ad438.. final_elf_embedded=False`, **exit 3**;
+     all 5 failures are `final` group: `elf.report_sha256_expected`,
+     `elf.report_bytes_expected`, `build_info.elf_sha256_expected`,
+     `build_info.elf_bytes_expected`, `elf.expected_not_forbidden`
+     (`interim p92-baseline ELF (old p28 chain, not final integrated)`).
+     Evidence: `p93_agent58_final_negctl_stale_elf.json`.
+  5. **Host-mangled defective ELF** (`--elf-path` = copied a13
+     `be81fbd26f89...` 8,424,520 B from a30 `p93_a13_final/out`, canonical
+     expectations otherwise, full PkgTool run): `[agent58-v21] FAIL
+     mode=full-file-offline ... checks=276/282 failed=6`, **exit 1**:
+     `final.elf.file.sha256`, `final.elf.file.bytes`,
+     `final.elf.file.not_forbidden`, `elfscan.elf.file.no_forbidden_host_tokens`
+     (`tokens={'c:/program files': 1, 'program files/git': 1, 'git/app0': 1}`),
+     `elfscan.elf.file.shader_literal_nul_wrapped`
+     (`shader_literal=1 nul_wrapped=0`), and
+     `final.elf.create_fself.embedded_path_found` (matching `[]`; eboot
+     embedded path is canonical `.../p93_a44_final_p95p87/out/drunken_goddess.elf`).
+     Evidence: `p93_agent58_final_negctl_bad_elf.json`.
+- **Agent-16 review DM (00:59Z) addressed.** agent-16 flagged that
+  `load_expected_elf` only blacklisted v2.0 `796913c1` and that a pre-fix
+  package (`be81fbd2` / `d6942f9a` / `2f68c5f5` / `14681c9e`) could pass if
+  supplied as the expected pin, with no host-token/NUL scan. This revision adds
+  the forbidden ELF/eboot/PKG identity maps and ELF/eboot token scans; the
+  real-artifact control (item 5) and stale pin control (item 4) now fail closed.
+  Independent agent-16/agent-54 evidence remains the deeper ELF entry/machine
+  code audit.
+- **Residual flags for owner / release gate (not verifier failures).**
+  (a) Physical PS4 console boot/crash retest of `c1d9a22a` is PENDING (host-side
+  verification only). (b) Canonical ELF `a1b86d9f` was built with
+  OPENH264=OFF (movie pixel-decode path null), a known gap tracked by a19/a29/
+  a3/a40; a19's p16-merged `9f39fd06` and p16+OpenH264-ON `881542f9` ELFs and
+  PKGs `515bfc8f`/`961a4c82` are **not** in the forbidden map (they are newer
+  candidates, not stale/defective) but are not the published canonical artifact;
+  if the owner adopts them, re-run the verifier with the new ELF/PKG/manifest
+  pins. (c) Canonical source `5ad3c14a` lacks the p16 delta (agent-19/6) and
+  repo-main tracked `analysis/video/prepared_movies_manifest.json` is stale
+  `1df0c144` while the shipped PKG carries `370f53cf` (known drift; rebuild from
+  repo defaults would regress unless fixed). (d) `build-info.txt`
+  `pkg_report_sha256` key equals the PKG sha `c1d9a22a`, not the package-report
+  file sha `acecfb6f` (owner metadata naming quirk; verifier pins both via
+  manifest/SHA256SUMS/build-info fields).
 
 1. **v2.1 is not published yet.** Live GitHub API `GET /releases?per_page=3` at
    18:19Z lists only `ps4-fake-pkg-v2.0` (id 504042956, 14:24Z),
@@ -449,6 +647,68 @@ All files are additive on branch `agent-58/help-p93`; no owner packaging files,
   on the gofile-downloaded extract, `--expect-gaps interim`: 111/111,
   `missing_boot=3`, `movie_mismatches=19`.
 
+### Final slice changes (2027-01-01Z)
+
+- `tools/ps4/release_gate/verify_v21_release_agent58.py` (now 2,715 lines,
+  140,766 B; sha256 `9659f38d76c233afdf0932518ecaba68cd5b6bf7c26d891785c0cd6a1dd5950f`)
+  - single-file release-manifest schema `dg.ps4-release-single/1`
+    (`RELEASE_SCHEMA_SINGLE`) accepted only with `allow_full_file=True`;
+    rejects `split`/`parts` inside single-file schema; `manifest.schema` and
+    `delivery.manifest_single_file` checks; full-file `split.file_set_exact`
+    includes `PKG_NAME`; single-file `required_sums` includes PKG + 3 metadata
+    + manifest;
+  - `--expected-runtime-manifest-sha256` / `--expected-runtime-manifest-bytes`
+    CLI options threaded to `verify_runtime_staging` (3-copy exact pin);
+  - `FORBIDDEN_ELF_SHA256` / `FORBIDDEN_EBOOT_SHA256` / `FORBIDDEN_PKG_SHA256`
+    maps + `final.elf.expected_not_forbidden`, `.report_not_forbidden`,
+    `.build_info.elf_not_forbidden`, `.eboot_not_forbidden`,
+    `.elf.file.not_forbidden`, `pkg.full_file.not_forbidden`,
+    `pkg.joined.not_forbidden`, `pkg.eboot.not_forbidden`;
+  - `scan_elf_tokens` + `HOST_TOKEN_PATTERNS`: `elfscan` checks
+    `pkg.eboot.no_forbidden_host_tokens`,
+    `pkg.eboot.shader_literal_nul_wrapped`,
+    `elf.file.no_forbidden_host_tokens`,
+    `elf.file.shader_literal_nul_wrapped`; result JSON records
+    `forbidden_identities`, `elf_scan`, and `extract.eboot_scan`.
+- `tests/ps4/test_verify_v21_release_agent58.py` (now 860 lines, 40,409 B;
+  sha256 `cc2779a214ed3bed9ca043af166b47e856d0ff2ff63cd32efadb50f306b89c2e`)
+  - added tests for `dg.ps4-release-single/1` accept only in full-file mode,
+    split/parts rejection, unknown schema rejection, required metadata files,
+    runtime manifest pin positive/negative + invalid CLI pin rejection,
+    `scan_elf_tokens` clean/host-mangled/duplicate literal cases, and forbidden
+    identity maps / stale pin behavior. `verify_v21_release_agent58.py` module
+    now has 59 tests (59 + 12 + 10 + 12 = 93 across the four agent-58 modules).
+- `tools/ps4/release_gate/verify_full_file_delivery_agent58.py` (9,681 B; sha256
+  `6c9cc15160f9d6fc0e199d69ec40ccb94c474ef922d40b3e446d216ee1e19c92`) - final
+  (`--mode generic`) delivery metadata rules: optional label must NOT contain
+  `TEST-INCOMPLETE-NOT-RELEASE`, filename must not be interim, advertised
+  sha256/md5 must match re-hashed bytes, still requires gofile `downloadPage` +
+  `contentCode` + `.pkg` name + size. Interim mode behavior unchanged.
+- `tests/ps4/test_verify_full_file_delivery_agent58.py` (8,682 B; sha256
+  `9cecef4e0bb8cbf5cb32d61dfb6e22db89ea3268474334077bb76ee5f0cd7206`) - added
+  3 generic-final tests (final metadata pass, interim label/name rejection,
+  hash mismatch rejection); 12 tests in module.
+- `tools/ps4/p93/agent58/make_final_negctls.py` (6,073 B; sha256
+  `7375b672e7fdfc481129be402fbb2cb972fbd6b2325041915c4dcbe71d57c9dc`) -
+  builds the split manifest/parts and missing-boot metadata negative controls
+  from canonical stage metadata (dummy split parts are shape probes, not payload).
+- `tools/ps4/p93/agent58/run_negctl_tree.py` (6,094 B; sha256
+  `43662e600df7f6a3df19c5f54b2d1b7ab73974653302c4d27716f53e45ba965c`) -
+  hardlink-clone tree missing-boot negative control + canonical positive
+  control + ELF/eboot token scans.
+- Evidence JSONs under `analysis/release_gate/`:
+  `p93_agent58_final_c1d9a22a_verify.json` (159,407 B; sha256
+  `19ac751cf2c78d39d7389346af7a816de4d8ad80d811bff805b8cc0baf5eab63`),
+  `p93_agent58_final_c1d9a22a_delivery.json` (3,836 B; `0a389513...`),
+  `p93_agent58_final_c1d9a22a_delivery_meta.json` (803 B; `a15b2dda...`),
+  `p93_agent58_final_c1d9a22a_pkg_validate.txt` (1,178 B; `852ad579...`),
+  `p93_agent58_final_c1d9a22a_pkg_listentries.txt` (842 B; `9176dd00...`),
+  `p93_agent58_final_negctl_split.json` (127,472 B; `26daeafa...`),
+  `p93_agent58_final_negctl_missing_boot_cli.json` (131,087 B; `9682ec7f...`),
+  `p93_agent58_final_negctl_missing_boot_tree.json` (4,007 B; `472e705e...`),
+  `p93_agent58_final_negctl_stale_elf.json` (135,993 B; `f79aed5d...`),
+  `p93_agent58_final_negctl_bad_elf.json` (159,557 B; `b08c4556...`).
+
 ## Verification
 
 Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
@@ -644,11 +904,154 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
     the full 2,783,248,384 B `.pkg`; failures are exactly the expected pre-fix
     interim defects (TEST label, split metadata, 318 extras, 3 missing boot files,
     stale movie manifest, 19 movie mismatches).
+15. **Final slice unit tests (2027-01-01Z):**
+    `python -m py_compile tools\ps4\release_gate\verify_v21_release_agent58.py
+    tools\ps4\release_gate\verify_full_file_delivery_agent58.py
+    tools\ps4\p93\agent58\make_final_negctls.py tools\ps4\p93\agent58\run_negctl_tree.py
+    tests\ps4\test_verify_v21_release_agent58.py
+    tests\ps4\test_verify_full_file_delivery_agent58.py` -> rc0.
+    Individual `python -m unittest tests.ps4.<module>`:
+    `test_verify_v21_release_agent58` Ran **59** tests in 0.759s OK;
+    `test_verify_full_file_delivery_agent58` Ran **12** tests in 0.141s OK;
+    `test_audit_interim_a30_agent58` Ran **10** tests in 0.107s OK;
+    `test_audit_interim_staging_gaps_agent58` Ran **12** tests in 1.620s OK
+    (93 total, including the 7 new verifier tests and 3 new delivery tests).
+16. **Fresh official-link final download + delivery audit.** Downloaded
+    `https://gofile.io/d/mIkbc6ge` fresh through agent-38's
+    `verify_delivery_download.py` to `work_p93/final_official_dl/` (17.76 s):
+    `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, 2,784,952,320 B, sha256
+    `c1d9a22a...`, md5 `2ff15c65...`, magic `7f434e54`. Then:
+    ```
+    python tools\ps4\release_gate\verify_full_file_delivery_agent58.py \
+      --file C:\dgps4-a58\work_p93\final_release_stage\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg \
+      --mode generic --delivery-json C:\dgps4-a58\work_agent58\final_delivery_meta.json \
+      --expected-sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 \
+      --expected-bytes 2784952320 --json-out C:\dgps4-a58\work_agent58\final_delivery_verify.json --verbose
+    # -> FULL_FILE_DELIVERY_PASS mode=generic bytes=2784952320 sha256=c1d9a22a... checks=13/13 failed=0 (exit 0)
+    ```
+    (The release_stage PKG is a hardlink to the freshly downloaded file, same NTFS
+    volume; metadata files were copied from a30 `release_stage_single` and
+    re-verified against SHA256SUMS.txt.)
+17. **Canonical final artifact - full independent verifier run.**
+    ```
+    python tools\ps4\release_gate\verify_v21_release_agent58.py \
+      --expected-elf-sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 \
+      --expected-elf-bytes 8561560 --elf-path C:\dgps4-a58\work_p93\final_a30\drunken_goddess.elf \
+      --full-pkg C:\dgps4-a58\work_p93\final_release_stage\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg \
+      --local-release-dir C:\dgps4-a58\work_p93\final_release_stage \
+      --delivery-json C:\dgps4-a58\work_agent58\final_delivery_meta.json \
+      --expected-pkg-sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 \
+      --expected-pkg-bytes 2784952320 --staging-mode runtime-complete \
+      --shader-manifest C:\dgps4-a58\work_p93\final_a30\shader-manifest.json \
+      --expected-runtime-manifest-sha256 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f \
+      --expected-runtime-manifest-bytes 292017 \
+      --toolchain C:\dgps4-a58\work_p93\tools\openorbis\OpenOrbis\PS4Toolchain \
+      --reference-dir C:\dgps4-a58\repo\analysis\bundle_v2 \
+      --work-dir C:\dgps4-a58\work_p93\final_verify_work \
+      --json-out C:\dgps4-a58\work_p93\final_verify_result.json --verbose
+    # -> [agent58-v21] PASS mode=full-file-offline tag=ps4-fake-pkg-v2.1 staging=runtime-complete
+    #    checks=286/286 failed=0 expected_elf=a1b86d9f9535.. final_elf_embedded=True (exit 0, 41.4 s)
+    ```
+    `pkg_validate` log: 28 OK / 0 FAIL (Hash 25, Limit 1, Signature 2);
+    `pkg_listentries`: 14 entries incl. PARAM_SFO and ICON0_PNG; `pkg_extract`
+    rc0 -> 422 uroot files; 321 extras = analysis 184 + movies 86 + data 43 +
+    assets 8 = 191,388,946 B. All values recorded in
+    `analysis/release_gate/p93_agent58_final_c1d9a22a_verify.json` and the
+    PkgTool logs beside it.
+18. **Final-shaped negative controls (all re-run against canonical bytes or
+    metadata copies; commands in the scripts/report above):**
+    ```
+    # split metadata/parts, full-file mode
+    verify_v21_release_agent58.py --full-pkg <canonical> --local-release-dir work_p93\negctl_split \
+      --shader-manifest ... --staging-mode runtime-complete --skip-pkgtool ...
+    # -> FAIL checks=161/163 failed=2 exit=1 (delivery.no_split_part_files, split.manifest.parse)
+
+    # missing boot file via tampered package-report (320 extras)
+    verify_v21_release_agent58.py --full-pkg <canonical> --local-release-dir work_p93\negctl_missing_boot \
+      --shader-manifest ... --staging-mode runtime-complete --skip-pkgtool ...
+    # -> FAIL checks=179/180 failed=1 exit=1 (report.extras.count_runtime 320 != 321)
+
+    # missing boot file in extracted tree (hardlink clone minus title.json)
+    python tools\ps4\p93\agent58\run_negctl_tree.py
+    # -> positive canonical tree 76/76 failed=0; negative tree 72/77 failed=5
+    #    (runtime.boot.extract.analysis/gameplay/extracted/event_scripts/title.json,
+    #     runtime.boot.verified, pkg.extract.inner..., pkg.extract.inner.verified,
+    #     pkg.extract.mismatches)
+
+    # stale ELF pin d6942f9a (7,950,664 B)
+    verify_v21_release_agent58.py --expected-elf-sha256 d6942f9a... --expected-elf-bytes 7950664 \
+      --full-pkg <canonical> --local-release-dir work_p93\final_release_stage ... --skip-pkgtool ...
+    # -> OLD_RUNTIME mode=full-file-offline checks=186/191 failed=5 exit=3
+    #    (all 5 final-group: elf.report_sha256_expected, elf.report_bytes_expected,
+    #     build_info.elf_sha256_expected, build_info.elf_bytes_expected, elf.expected_not_forbidden)
+
+    # host-mangled defective ELF be81fbd2 via --elf-path (full PkgTool run)
+    verify_v21_release_agent58.py --elf-path work_p93\final_a30\negative\a13_bad_elf.elf \
+      --expected-elf-sha256 a1b86d9f... --expected-elf-bytes 8561560 --full-pkg <canonical> ... --toolchain ...
+    # -> FAIL checks=276/282 failed=6 exit=1
+    #    (elf.file.sha256, elf.file.bytes, elf.file.not_forbidden,
+    #     elfscan.elf.file.no_forbidden_host_tokens {c:/program files:1, program files/git:1, git/app0:1},
+    #     elfscan.elf.file.shader_literal_nul_wrapped shader_literal=1 nul_wrapped=0,
+    #     elf.create_fself.embedded_path_found matching=[])
+    ```
+    Combined results: `p93_agent58_final_negctl_split.json`,
+    `p93_agent58_final_negctl_missing_boot_cli.json`,
+    `p93_agent58_final_negctl_missing_boot_tree.json`,
+    `p93_agent58_final_negctl_stale_elf.json`,
+    `p93_agent58_final_negctl_bad_elf.json`.
+19. **Canonical token scans (recorded in the verify JSON and tree control JSON):**
+    canonical ELF `a1b86d9f` 8,561,560 B -> forbidden_host_tokens `{}`,
+    shader_literal_count 1, nul_wrapped 1; canonical extracted eboot `38ff5b9e`
+    6,904,240 B -> forbidden_host_tokens `{}`, shader_literal_count 1,
+    nul_wrapped 1. Defective a13 ELF `be81fbd2` 8,424,520 B -> host tokens
+    `{'c:/program files': 1, 'program files/git': 1, 'git/app0': 1}`,
+    shader_literal_count 1, nul_wrapped 0; superseded clean a24 ELF `f5f288ed`
+    8,424,520 B -> tokens `{}` / nul_wrapped 1 (clean tokens but superseded;
+    listed in `FORBIDDEN_ELF_SHA256`).
 
 ## Handoff / Next steps
 
-1. **Do not treat the interim TEST-ONLY FPKG (board directive 18:16Z) as a
-   release.** Once the final p92 ELF is chosen and pushed (integrated p95-based
+### Final state (2027-01-01Z; items 1-6 below are historical pre-final notes)
+
+1. **Canonical final artifact verified host-side:** official link
+   `https://gofile.io/d/mIkbc6ge`, PKG 2,784,952,320 B
+   `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`
+   (md5 `2ff15c6578807a96f54cb398f18ca41a`), ELF `a1b86d9f...` 8,561,560 B,
+   eboot `38ff5b9e...` 6,904,240 B, oelf `8314eaeb...` 8,797,320 B, 321 extras,
+   3/3 boot pins, 3x uniform720 manifest `370f53cf...`/292,017 B, 7 shaders
+   (`8cfd506e` manifest). Independent verifier PASS 286/286 exit 0
+   (`p93_agent58_final_c1d9a22a_verify.json`); fresh-download delivery audit
+   13/13 PASS; all 5 final-shaped negative controls fail closed as designed.
+2. **Re-run command for any successor artifact** (e.g. if owner adopts a19
+   p16-merged `9f39fd06` or p16+OpenH264-ON `881542f9` PKGs `515bfc8f`/`961a4c82`):
+   use the command in Verification item 17 with the new `--expected-elf-sha256/
+   --expected-elf-bytes`, `--expected-pkg-sha256/--expected-pkg-bytes`,
+   `--elf-path`, and metadata dir; do not add new candidates to any allowlist —
+   the current forbidden maps only list known stale/defective identities
+   (`796913c1`, `d6942f9a`, `be81fbd2`, `f5f288ed`, `2f68c5f5`, `b4efa12f`,
+   `9fa31ab5`, `6c411665`, `14681c9e`). Also refresh the delivery metadata JSON
+   if the host link changes.
+3. **Do not ship:** interim `6c411665` (missing 3 boot files + stale 1df0c144
+   movie manifest), withdrawn a13 `14681c9e`/`be81fbd2`/`2f68c5f5` (host-mangled
+   shader path), or any artifact whose ELF/eboot hits the forbidden maps or
+   `elfscan` checks. Stale pin `d6942f9a` returns OLD_RUNTIME exit 3.
+4. **Open residual items for the release gate (not fixed by this helper):**
+   physical PS4 console boot/crash retest of `c1d9a22a` is PENDING; canonical ELF
+   `a1b86d9f` is OPENH264=OFF (movie pixel decode null); p16 delta not in
+   canonical source `5ad3c14a`; repo-main tracked
+   `analysis/video/prepared_movies_manifest.json` is stale `1df0c144` vs shipped
+   `370f53cf`; `build-info.txt` `pkg_report_sha256` key holds the PKG hash not
+   the report file hash. `verify_p30_release.py` live-mode acceptance of the
+   GitHub release tag was not re-run here (offline official-link bytes +
+   canonical metadata were verified); the full-file verifier is the tool to run
+   on the published tag once the release assets/tag are confirmed final.
+5. **Agent-16 review:** forbidden ELF/eboot/PKG identities + ELF/eboot host-token
+   and single NUL-wrapped `/app0/assets/shaders` literal scans are now in
+   `verify_v21_release_agent58.py` and covered by unit tests + real bad-ELF
+   negative control. Machine-code RIP-relative reference decode to the shader
+   literal remains covered by agent-16/agent-54 independent tools, not this one.
+
+### Historical (pre-final) next steps
    tree with input-driven flow transitions, GNM ON, 7 shaders, p95 preservation,
    bundle-v2 config intact) and owner a51 publishes `ps4-fake-pkg-v2.1`, obtain:
    final ELF path + sha256 + bytes, `PS4_SHADER_DIR` and `shader-manifest.json`,

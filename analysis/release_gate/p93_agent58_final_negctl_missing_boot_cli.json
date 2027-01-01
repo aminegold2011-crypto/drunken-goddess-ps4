@@ -1,0 +1,3691 @@
+{
+  "build_info": {
+    "app_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "app_fself": "created-from-elf",
+    "bundle_budget_bytes": "2684354560",
+    "bundle_budget_compliant": "true",
+    "bundle_budget_headroom": "121164769",
+    "bundle_build_id": "game-bundle-v2",
+    "bundle_dir": "/c/dgps4-a30/work/p93/bundle_v2",
+    "bundle_entries": "2681",
+    "bundle_loose_bytes": "118386369",
+    "bundle_loose_entries": "85",
+    "bundle_loose_hashes_verified": "85",
+    "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "bundle_manifest_validator": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+    "bundle_pack_bytes": "2444803422",
+    "bundle_packs": "10",
+    "bundle_reference_kind": "versioned-reference-json",
+    "bundle_reference_label": "bundle-uniform720-v2",
+    "bundle_reference_verified": "true",
+    "bundle_total_bytes": "2563189791",
+    "cmake": "unused",
+    "cmake_generator": "n/a",
+    "cmake_target": "drunken_goddess",
+    "compiler": "unused",
+    "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+    "dotnet_globalization_invariant": "1",
+    "dotnet_roll_forward": "Major",
+    "eboot_bytes": "6904240",
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "elf_bytes": "8561560",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "extra_asset_file_count": "321",
+    "extra_asset_total_bytes": "191388946",
+    "extra_file_count": "321",
+    "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+    "extra_file_list_count": "313",
+    "host": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+    "linker": "unused",
+    "oelf_bytes": "8797320",
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "openorbis_version": "v0.5.4",
+    "package_dry_run": "0",
+    "package_mode": "full",
+    "packaging": "ok",
+    "pkg_bytes": "2784952320",
+    "pkg_extract_checked_files": "421",
+    "pkg_extract_matched_files": "421",
+    "pkg_listentries_entries": "14",
+    "pkg_magic": "7f434e54",
+    "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_validate_fail_checks": "0",
+    "pkg_validate_ok_checks": "28",
+    "pkgtool_compat_libdir": "none",
+    "platform_tools": "windows",
+    "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "python": "Python 3.12.10",
+    "render_ps4_gnm": "ON",
+    "report_status": "ok",
+    "reproduce_script": "reproduce.sh",
+    "shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+    "split_chunk_bytes": "1992294400",
+    "split_release": "0",
+    "title": "Drunken Goddess Reflux",
+    "title_id": "DGOD00001",
+    "toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+    "version": "1.00"
+  },
+  "checks": [
+    {
+      "detail": "C:\\dgps4-a58\\work_p93\\negctl_missing_boot (5 files)",
+      "group": "files",
+      "id": "files.local_dir",
+      "ok": true
+    },
+    {
+      "detail": "7 shaders agree",
+      "group": "extras",
+      "id": "shader_manifest.consistent",
+      "ok": true
+    },
+    {
+      "detail": "7 shaders: ['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']",
+      "group": "extras",
+      "id": "shader_manifest.ok",
+      "ok": true
+    },
+    {
+      "detail": "C:\\dgps4-a58\\work_p93\\final_release_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "delivery",
+      "id": "full_file.exists",
+      "ok": true
+    },
+    {
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "delivery",
+      "id": "full_file.single_file",
+      "ok": true
+    },
+    {
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "delivery",
+      "id": "full_file.not_split_part",
+      "ok": true
+    },
+    {
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "delivery",
+      "id": "full_file.not_test_label",
+      "ok": true
+    },
+    {
+      "detail": "7f434e54",
+      "group": "delivery",
+      "id": "full_file.magic",
+      "ok": true
+    },
+    {
+      "detail": "sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 must differ from v2.0",
+      "group": "delivery",
+      "id": "full_file.not_v20",
+      "ok": true
+    },
+    {
+      "detail": "actual=[] expected=[]",
+      "group": "delivery",
+      "id": "delivery.no_split_part_files",
+      "ok": true
+    },
+    {
+      "detail": "skipped: single full-file host delivery (no GitHub release metadata)",
+      "group": "api",
+      "id": "api.metadata",
+      "ok": true
+    },
+    {
+      "detail": "schema=dg.ps4-release-single/1 single_file=True",
+      "group": "split",
+      "id": "manifest.parse",
+      "ok": true
+    },
+    {
+      "detail": "dg.ps4-release-single/1",
+      "group": "split",
+      "id": "manifest.schema",
+      "ok": true
+    },
+    {
+      "detail": "actual='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' expected='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "split",
+      "id": "manifest.package.name",
+      "ok": true
+    },
+    {
+      "detail": "pkg sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 must differ from v2.0 9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "group": "split",
+      "id": "manifest.package.not_v20",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "delivery",
+      "id": "delivery.manifest_pkg_sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=2784952320 expected=2784952320",
+      "group": "delivery",
+      "id": "delivery.manifest_pkg_bytes",
+      "ok": true
+    },
+    {
+      "detail": "parts=[]",
+      "group": "delivery",
+      "id": "delivery.manifest_no_split_parts",
+      "ok": true
+    },
+    {
+      "detail": "schema=dg.ps4-release-single/1 parts=0",
+      "group": "delivery",
+      "id": "delivery.manifest_single_file",
+      "ok": true
+    },
+    {
+      "detail": "package-report.json",
+      "group": "split",
+      "id": "manifest.file.package-report.json.present",
+      "ok": true
+    },
+    {
+      "detail": "actual='491e159c6fec03c999e0a658ecdf69a7c22d9b90c4e88b5fc10522bd55185588' expected='491e159c6fec03c999e0a658ecdf69a7c22d9b90c4e88b5fc10522bd55185588'",
+      "group": "split",
+      "id": "manifest.file.package-report.json.sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=207892 expected=207892",
+      "group": "split",
+      "id": "manifest.file.package-report.json.bytes",
+      "ok": true
+    },
+    {
+      "detail": "build-info.txt",
+      "group": "split",
+      "id": "manifest.file.build-info.txt.present",
+      "ok": true
+    },
+    {
+      "detail": "actual='2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc' expected='2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc'",
+      "group": "split",
+      "id": "manifest.file.build-info.txt.sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=2776 expected=2776",
+      "group": "split",
+      "id": "manifest.file.build-info.txt.bytes",
+      "ok": true
+    },
+    {
+      "detail": "reproduce.sh",
+      "group": "split",
+      "id": "manifest.file.reproduce.sh.present",
+      "ok": true
+    },
+    {
+      "detail": "actual='7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c' expected='7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c'",
+      "group": "split",
+      "id": "manifest.file.reproduce.sh.sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=96268 expected=96268",
+      "group": "split",
+      "id": "manifest.file.reproduce.sh.bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual={'build-info.txt', 'release-manifest.json', 'package-report.json', 'SHA256SUMS.txt', 'reproduce.sh'} expected={'build-info.txt', 'release-manifest.json', 'package-report.json', 'SHA256SUMS.txt', 'reproduce.sh'}",
+      "group": "split",
+      "id": "split.file_set_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "group": "split",
+      "id": "sums.parse",
+      "ok": true
+    },
+    {
+      "detail": "not a shipped file",
+      "group": "split",
+      "id": "sums.cover.IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "split",
+      "id": "sums.hash.IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "ok": true
+    },
+    {
+      "detail": "not a shipped file",
+      "group": "split",
+      "id": "sums.cover.package-report.json",
+      "ok": true
+    },
+    {
+      "detail": "actual='491e159c6fec03c999e0a658ecdf69a7c22d9b90c4e88b5fc10522bd55185588' expected='491e159c6fec03c999e0a658ecdf69a7c22d9b90c4e88b5fc10522bd55185588'",
+      "group": "split",
+      "id": "sums.hash.package-report.json",
+      "ok": true
+    },
+    {
+      "detail": "not a shipped file",
+      "group": "split",
+      "id": "sums.cover.build-info.txt",
+      "ok": true
+    },
+    {
+      "detail": "actual='2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc' expected='2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc'",
+      "group": "split",
+      "id": "sums.hash.build-info.txt",
+      "ok": true
+    },
+    {
+      "detail": "not a shipped file",
+      "group": "split",
+      "id": "sums.cover.reproduce.sh",
+      "ok": true
+    },
+    {
+      "detail": "actual='7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c' expected='7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c'",
+      "group": "split",
+      "id": "sums.hash.reproduce.sh",
+      "ok": true
+    },
+    {
+      "detail": "not a shipped file",
+      "group": "split",
+      "id": "sums.cover.release-manifest.json",
+      "ok": true
+    },
+    {
+      "detail": "actual='eab11760451d1f418f633b8c1030ec8cf0a0ccf4e10151b8453c5548310fc728' expected='eab11760451d1f418f633b8c1030ec8cf0a0ccf4e10151b8453c5548310fc728'",
+      "group": "split",
+      "id": "sums.hash.release-manifest.json",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "delivery",
+      "id": "delivery.sums_full_pkg_sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=2784952320 expected=2784952320",
+      "group": "delivery",
+      "id": "delivery.sums_full_pkg_bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual={'build-info.txt', 'release-manifest.json', 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg', 'package-report.json', 'reproduce.sh'} expected={'build-info.txt', 'release-manifest.json', 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg', 'package-report.json', 'reproduce.sh'}",
+      "group": "split",
+      "id": "sums.coverage_set",
+      "ok": true
+    },
+    {
+      "detail": "ok",
+      "group": "report",
+      "id": "report.parse",
+      "ok": true
+    },
+    {
+      "detail": "actual='dg.ps4-package-report/1' expected='dg.ps4-package-report/1'",
+      "group": "report",
+      "id": "report.schema",
+      "ok": true
+    },
+    {
+      "detail": "actual='ok' expected='ok'",
+      "group": "report",
+      "id": "report.status",
+      "ok": true
+    },
+    {
+      "detail": "actual='full' expected='full'",
+      "group": "report",
+      "id": "report.mode",
+      "ok": true
+    },
+    {
+      "detail": "actual=False expected=False",
+      "group": "report",
+      "id": "report.dry_run",
+      "ok": true
+    },
+    {
+      "detail": "actual='7f454c46' expected='7f454c46'",
+      "group": "report",
+      "id": "report.app.elf.magic",
+      "ok": true
+    },
+    {
+      "detail": "actual='4f153d1d' expected='4f153d1d'",
+      "group": "report",
+      "id": "report.app.eboot.magic",
+      "ok": true
+    },
+    {
+      "detail": "actual='created-from-elf' expected='created-from-elf'",
+      "group": "report",
+      "id": "report.app.fself",
+      "ok": true
+    },
+    {
+      "detail": "actual='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' expected='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'",
+      "group": "final",
+      "id": "elf.report_sha256_expected",
+      "ok": true
+    },
+    {
+      "detail": "report ELF sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 must differ from v2.0 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "group": "final",
+      "id": "elf.report_not_v20",
+      "ok": true
+    },
+    {
+      "detail": "report ELF sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 reason=ok",
+      "group": "final",
+      "id": "elf.report_not_forbidden",
+      "ok": true
+    },
+    {
+      "detail": "report eboot sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 must differ from v2.0",
+      "group": "final",
+      "id": "eboot.report_not_v20",
+      "ok": true
+    },
+    {
+      "detail": "report eboot sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 reason=ok",
+      "group": "final",
+      "id": "eboot.report_not_forbidden",
+      "ok": true
+    },
+    {
+      "detail": "elf bytes=8561560",
+      "group": "report",
+      "id": "report.elf.bytes_positive",
+      "ok": true
+    },
+    {
+      "detail": "eboot bytes=6904240",
+      "group": "report",
+      "id": "report.eboot.bytes_positive",
+      "ok": true
+    },
+    {
+      "detail": "actual='full' expected='full'",
+      "group": "report",
+      "id": "report.bundle.mode",
+      "ok": true
+    },
+    {
+      "detail": "actual='game-bundle-v2' expected='game-bundle-v2'",
+      "group": "report",
+      "id": "report.bundle.build_id",
+      "ok": true
+    },
+    {
+      "detail": "actual='game-bundle-v2' expected='game-bundle-v2'",
+      "group": "report",
+      "id": "report.bundle.manifest.build_id",
+      "ok": true
+    },
+    {
+      "detail": "actual='versioned-reference-json' expected='versioned-reference-json'",
+      "group": "report",
+      "id": "report.ref.kind",
+      "ok": true
+    },
+    {
+      "detail": "actual='bundle-uniform720-v2' expected='bundle-uniform720-v2'",
+      "group": "report",
+      "id": "report.ref.label",
+      "ok": true
+    },
+    {
+      "detail": "actual=True expected=True",
+      "group": "report",
+      "id": "report.ref.verified",
+      "ok": true
+    },
+    {
+      "detail": "actual='dg.ps4-bundle-reference/1' expected='dg.ps4-bundle-reference/1'",
+      "group": "report",
+      "id": "report.ref.meta.schema",
+      "ok": true
+    },
+    {
+      "detail": "actual='11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c' expected='11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c'",
+      "group": "report",
+      "id": "report.ref.meta.file_sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual={'entries': 2681, 'loose_entries': 85, 'loose_hashes_verified': 85, 'packed_entries': 2596, 'packs': 10} expected={'entries': 2681, 'packs': 10, 'loose_entries': 85, 'packed_entries': 2596, 'loose_hashes_verified': 85}",
+      "group": "report",
+      "id": "report.bundle.counts",
+      "ok": true
+    },
+    {
+      "detail": "actual='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953' expected='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'",
+      "group": "report",
+      "id": "report.bundle.manifest.sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=1131680 expected=1131680",
+      "group": "report",
+      "id": "report.bundle.manifest.bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual='f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43' expected='f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43'",
+      "group": "report",
+      "id": "report.bundle.lock.sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual='aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6' expected='aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6'",
+      "group": "report",
+      "id": "report.bundle.aux.index",
+      "ok": true
+    },
+    {
+      "detail": "actual='294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8' expected='294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8'",
+      "group": "report",
+      "id": "report.bundle.aux.sums",
+      "ok": true
+    },
+    {
+      "detail": "actual=2444803422 expected=2444803422",
+      "group": "report",
+      "id": "report.bundle.total.pack_bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual=118386369 expected=118386369",
+      "group": "report",
+      "id": "report.bundle.total.loose_bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual=2563189791 expected=2563189791",
+      "group": "report",
+      "id": "report.bundle.total.total_bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual=2684354560 expected=2684354560",
+      "group": "report",
+      "id": "report.bundle.total.budget_bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual=121164769 expected=121164769",
+      "group": "report",
+      "id": "report.bundle.total.budget_headroom",
+      "ok": true
+    },
+    {
+      "detail": "actual=True expected=True",
+      "group": "report",
+      "id": "report.bundle.budget_compliant",
+      "ok": true
+    },
+    {
+      "detail": "actual=85 expected=85",
+      "group": "report",
+      "id": "report.bundle.loose_verified",
+      "ok": true
+    },
+    {
+      "detail": "actual=0 expected=0",
+      "group": "report",
+      "id": "report.validate.exit",
+      "ok": true
+    },
+    {
+      "detail": "actual=28 expected=28",
+      "group": "report",
+      "id": "report.validate.ok",
+      "ok": true
+    },
+    {
+      "detail": "actual=0 expected=0",
+      "group": "report",
+      "id": "report.validate.fail",
+      "ok": true
+    },
+    {
+      "detail": "actual={'Hash': 25, 'Limit': 1, 'Signature': 2} expected={'Limit': 1, 'Hash': 25, 'Signature': 2}",
+      "group": "report",
+      "id": "report.validate.types",
+      "ok": true
+    },
+    {
+      "detail": "actual=0 expected=0",
+      "group": "report",
+      "id": "report.extract.exit",
+      "ok": true
+    },
+    {
+      "detail": "checked=421 matched=421",
+      "group": "report",
+      "id": "report.extract.matched",
+      "ok": true
+    },
+    {
+      "detail": "actual=[] expected=[]",
+      "group": "report",
+      "id": "report.extract.mismatches",
+      "ok": true
+    },
+    {
+      "detail": "actual='uroot' expected='uroot'",
+      "group": "report",
+      "id": "report.extract.root",
+      "ok": true
+    },
+    {
+      "detail": "entries=14",
+      "group": "report",
+      "id": "report.listentries.count",
+      "ok": true
+    },
+    {
+      "detail": "actual=True expected=True",
+      "group": "report",
+      "id": "report.listentries.sfo",
+      "ok": true
+    },
+    {
+      "detail": "actual=True expected=True",
+      "group": "report",
+      "id": "report.listentries.icon",
+      "ok": true
+    },
+    {
+      "detail": "actual=True expected=True",
+      "group": "report",
+      "id": "report.reference_verified",
+      "ok": true
+    },
+    {
+      "detail": "actual=True expected=True",
+      "group": "report",
+      "id": "report.budget.compliant",
+      "ok": true
+    },
+    {
+      "detail": "actual=0 expected=0",
+      "group": "report",
+      "id": "report.bundle_manifest.exit",
+      "ok": true
+    },
+    {
+      "detail": "actual=7 expected=7",
+      "group": "extras",
+      "id": "report.extras.shader_count",
+      "ok": true
+    },
+    {
+      "detail": "actual={'tri_static.frag.sb', 'dg_2d.vert.sb', 'dg_2d.frag.sb', 'clear.frag.sb', 'dg_scene3d.vert.sb', 'dg_scene3d.frag.sb', 'tri_static.vert.sb'} expected={'tri_static.frag.sb', 'clear.frag.sb', 'dg_scene3d.frag.sb', 'tri_static.vert.sb', 'dg_2d.vert.sb', 'dg_2d.frag.sb', 'dg_scene3d.vert.sb'}",
+      "group": "extras",
+      "id": "report.extras.shader_names",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 240, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/clear.frag.sb', 'sha256': 'be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630'}",
+      "group": "extras",
+      "id": "report.shader.clear.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630' expected='be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630'",
+      "group": "extras",
+      "id": "report.shader.expected.clear.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 340, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/dg_2d.frag.sb', 'sha256': '411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192'}",
+      "group": "extras",
+      "id": "report.shader.dg_2d.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192' expected='411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192'",
+      "group": "extras",
+      "id": "report.shader.expected.dg_2d.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 228, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/dg_2d.vert.sb', 'sha256': '7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d'}",
+      "group": "extras",
+      "id": "report.shader.dg_2d.vert.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d' expected='7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d'",
+      "group": "extras",
+      "id": "report.shader.expected.dg_2d.vert.sb",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 384, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/dg_scene3d.frag.sb', 'sha256': '3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb'}",
+      "group": "extras",
+      "id": "report.shader.dg_scene3d.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb' expected='3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb'",
+      "group": "extras",
+      "id": "report.shader.expected.dg_scene3d.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 308, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/dg_scene3d.vert.sb', 'sha256': '7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3'}",
+      "group": "extras",
+      "id": "report.shader.dg_scene3d.vert.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3' expected='7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3'",
+      "group": "extras",
+      "id": "report.shader.expected.dg_scene3d.vert.sb",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 248, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/tri_static.frag.sb', 'sha256': 'a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f'}",
+      "group": "extras",
+      "id": "report.shader.tri_static.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f' expected='a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f'",
+      "group": "extras",
+      "id": "report.shader.expected.tri_static.frag.sb",
+      "ok": true
+    },
+    {
+      "detail": "{'bytes': 304, 'kind': 'shader', 'method': 'hardlink', 'path': 'assets/shaders/tri_static.vert.sb', 'sha256': 'dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c'}",
+      "group": "extras",
+      "id": "report.shader.tri_static.vert.sb",
+      "ok": true
+    },
+    {
+      "detail": "actual='dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c' expected='dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c'",
+      "group": "extras",
+      "id": "report.shader.expected.tri_static.vert.sb",
+      "ok": true
+    },
+    {
+      "detail": "runtime-complete staging: prepared manifest/movies/boot files checked by runtime.* group",
+      "group": "extras",
+      "id": "report.extras.runtime_mode",
+      "ok": true
+    },
+    {
+      "detail": "actual=320 expected=321",
+      "group": "extras",
+      "id": "report.extras.count_runtime",
+      "ok": false
+    },
+    {
+      "detail": "actual=320 expected=320",
+      "group": "extras",
+      "id": "report.extras.runtime.unique_paths",
+      "ok": true
+    },
+    {
+      "detail": "prepared_manifest_extras=1",
+      "group": "extras",
+      "id": "report.extras.runtime.prepared_copies",
+      "ok": true
+    },
+    {
+      "detail": "actual=320 expected=320",
+      "group": "extras",
+      "id": "report.extra_asset_file_count",
+      "ok": true
+    },
+    {
+      "detail": "actual='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' expected='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "report",
+      "id": "report.package.name",
+      "ok": true
+    },
+    {
+      "detail": "actual='7f434e54' expected='7f434e54'",
+      "group": "report",
+      "id": "report.package.magic",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "report",
+      "id": "report.package.sha256_manifest",
+      "ok": true
+    },
+    {
+      "detail": "actual=2784952320 expected=2784952320",
+      "group": "report",
+      "id": "report.package.bytes_manifest",
+      "ok": true
+    },
+    {
+      "detail": "report pkg sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 must differ from v2.0 9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "group": "final",
+      "id": "pkg.report_not_v20",
+      "ok": true
+    },
+    {
+      "detail": "actual='IV0000-DGOD00001_00-DRUNKENGODDESS00' expected='IV0000-DGOD00001_00-DRUNKENGODDESS00'",
+      "group": "report",
+      "id": "report.metadata.content_id",
+      "ok": true
+    },
+    {
+      "detail": "actual='DGOD00001' expected='DGOD00001'",
+      "group": "report",
+      "id": "report.metadata.title_id",
+      "ok": true
+    },
+    {
+      "detail": "69 keys",
+      "group": "build_info",
+      "id": "build_info.nonempty",
+      "ok": true
+    },
+    {
+      "detail": "actual='v0.5.4' expected='v0.5.4'",
+      "group": "build_info",
+      "id": "build_info.openorbis_version",
+      "ok": true
+    },
+    {
+      "detail": "actual='3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526' expected='3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526'",
+      "group": "build_info",
+      "id": "build_info.openorbis_sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual='full' expected='full'",
+      "group": "build_info",
+      "id": "build_info.package_mode",
+      "ok": true
+    },
+    {
+      "detail": "actual='0' expected='0'",
+      "group": "build_info",
+      "id": "build_info.package_dry_run",
+      "ok": true
+    },
+    {
+      "detail": "actual='ON' expected='ON'",
+      "group": "build_info",
+      "id": "build_info.render_ps4_gnm",
+      "ok": true
+    },
+    {
+      "detail": "actual='ok' expected='ok'",
+      "group": "build_info",
+      "id": "build_info.report_status",
+      "ok": true
+    },
+    {
+      "detail": "actual='game-bundle-v2' expected='game-bundle-v2'",
+      "group": "build_info",
+      "id": "build_info.bundle_build_id",
+      "ok": true
+    },
+    {
+      "detail": "actual='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953' expected='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'",
+      "group": "build_info",
+      "id": "build_info.bundle_manifest_sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual='true' expected='true'",
+      "group": "build_info",
+      "id": "build_info.bundle_reference_verified",
+      "ok": true
+    },
+    {
+      "detail": "actual='bundle-uniform720-v2' expected='bundle-uniform720-v2'",
+      "group": "build_info",
+      "id": "build_info.bundle_reference_label",
+      "ok": true
+    },
+    {
+      "detail": "actual='versioned-reference-json' expected='versioned-reference-json'",
+      "group": "build_info",
+      "id": "build_info.bundle_reference_kind",
+      "ok": true
+    },
+    {
+      "detail": "actual='10' expected='10'",
+      "group": "build_info",
+      "id": "build_info.bundle_packs",
+      "ok": true
+    },
+    {
+      "detail": "actual='2681' expected='2681'",
+      "group": "build_info",
+      "id": "build_info.bundle_entries",
+      "ok": true
+    },
+    {
+      "detail": "actual='85' expected='85'",
+      "group": "build_info",
+      "id": "build_info.bundle_loose_entries",
+      "ok": true
+    },
+    {
+      "detail": "actual='2563189791' expected='2563189791'",
+      "group": "build_info",
+      "id": "build_info.bundle_total_bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual='true' expected='true'",
+      "group": "build_info",
+      "id": "build_info.bundle_budget_compliant",
+      "ok": true
+    },
+    {
+      "detail": "actual='28' expected='28'",
+      "group": "build_info",
+      "id": "build_info.pkg_validate_ok_checks",
+      "ok": true
+    },
+    {
+      "detail": "actual='0' expected='0'",
+      "group": "build_info",
+      "id": "build_info.pkg_validate_fail_checks",
+      "ok": true
+    },
+    {
+      "detail": "actual='7f434e54' expected='7f434e54'",
+      "group": "build_info",
+      "id": "build_info.pkg_magic",
+      "ok": true
+    },
+    {
+      "detail": "actual='IV0000-DGOD00001_00-DRUNKENGODDESS00' expected='IV0000-DGOD00001_00-DRUNKENGODDESS00'",
+      "group": "build_info",
+      "id": "build_info.content_id",
+      "ok": true
+    },
+    {
+      "detail": "actual='DGOD00001' expected='DGOD00001'",
+      "group": "build_info",
+      "id": "build_info.title_id",
+      "ok": true
+    },
+    {
+      "detail": "actual='created-from-elf' expected='created-from-elf'",
+      "group": "build_info",
+      "id": "build_info.app_fself",
+      "ok": true
+    },
+    {
+      "detail": "split_release='0' (full-file mode accepts 0/1)",
+      "group": "build_info",
+      "id": "build_info.split_release",
+      "ok": true
+    },
+    {
+      "detail": "actual='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' expected='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'",
+      "group": "final",
+      "id": "build_info.elf_sha256_expected",
+      "ok": true
+    },
+    {
+      "detail": "build-info elf_sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 must differ from v2.0",
+      "group": "final",
+      "id": "build_info.elf_not_v20",
+      "ok": true
+    },
+    {
+      "detail": "build-info elf_sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 reason=ok",
+      "group": "final",
+      "id": "build_info.elf_not_forbidden",
+      "ok": true
+    },
+    {
+      "detail": "build-info eboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 must differ from v2.0",
+      "group": "final",
+      "id": "build_info.eboot_not_v20",
+      "ok": true
+    },
+    {
+      "detail": "build-info eboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 reason=ok",
+      "group": "final",
+      "id": "build_info.eboot_not_forbidden",
+      "ok": true
+    },
+    {
+      "detail": "actual='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70' expected='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70'",
+      "group": "build_info",
+      "id": "build_info.eboot_matches_report",
+      "ok": true
+    },
+    {
+      "detail": "actual='6904240' expected='6904240'",
+      "group": "build_info",
+      "id": "build_info.eboot_bytes_matches_report",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "build_info",
+      "id": "build_info.pkg_sha_matches_manifest",
+      "ok": true
+    },
+    {
+      "detail": "actual='2784952320' expected='2784952320'",
+      "group": "build_info",
+      "id": "build_info.pkg_bytes_matches_manifest",
+      "ok": true
+    },
+    {
+      "detail": "actual='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' expected='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "build_info",
+      "id": "build_info.pkg_name",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "build_info",
+      "id": "build_info.pkg_report_sha",
+      "ok": true
+    },
+    {
+      "detail": "shader_dir='/c/dgps4-a30/work/p93_a48/shaders'",
+      "group": "build_info",
+      "id": "build_info.shader_dir",
+      "ok": true
+    },
+    {
+      "detail": "prepared='/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json'",
+      "group": "build_info",
+      "id": "build_info.prepared_manifest",
+      "ok": true
+    },
+    {
+      "detail": "extra_asset_file_count=321 expected=321",
+      "group": "build_info",
+      "id": "build_info.extra_assets",
+      "ok": true
+    },
+    {
+      "detail": "actual='421' expected='421'",
+      "group": "build_info",
+      "id": "build_info.extract_equal",
+      "ok": true
+    },
+    {
+      "detail": "checked=421",
+      "group": "build_info",
+      "id": "build_info.extract_positive",
+      "ok": true
+    },
+    {
+      "detail": "shell shebang",
+      "group": "reproduce",
+      "id": "reproduce.shebang",
+      "ok": true
+    },
+    {
+      "detail": "PS4_PACKAGE_MODE=full",
+      "group": "reproduce",
+      "id": "reproduce.full_mode",
+      "ok": true
+    },
+    {
+      "detail": "must not set dry-run",
+      "group": "reproduce",
+      "id": "reproduce.not_dry_run",
+      "ok": true
+    },
+    {
+      "detail": "PS4_SPLIT_RELEASE export (full-file mode accepts 0/1)",
+      "group": "reproduce",
+      "id": "reproduce.split_enabled",
+      "ok": true
+    },
+    {
+      "detail": "PS4_SHADER_DIR export",
+      "group": "reproduce",
+      "id": "reproduce.shader_dir",
+      "ok": true
+    },
+    {
+      "detail": "observed.pkg_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "group": "reproduce",
+      "id": "reproduce.observed_pkg_sha",
+      "ok": true
+    },
+    {
+      "detail": "observed.eboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "group": "reproduce",
+      "id": "reproduce.observed_eboot_sha",
+      "ok": true
+    },
+    {
+      "detail": "label=bundle-uniform720-v2",
+      "group": "reproduce",
+      "id": "reproduce.bundle_label",
+      "ok": true
+    },
+    {
+      "detail": "repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "group": "reproduce",
+      "id": "reproduce.commit",
+      "ok": true
+    },
+    {
+      "detail": "reproduce.sh must not record the old v2.0/p21 ELF sha256",
+      "group": "reproduce",
+      "id": "reproduce.no_v20_elf",
+      "ok": true
+    },
+    {
+      "detail": "actual=2784952320 expected=2784952320",
+      "group": "pkg",
+      "id": "pkg.full_file.bytes",
+      "ok": true
+    },
+    {
+      "detail": "actual='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' expected='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "pkg",
+      "id": "pkg.full_file.sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual='7f434e54' expected='7f434e54'",
+      "group": "pkg",
+      "id": "pkg.full_file.magic",
+      "ok": true
+    },
+    {
+      "detail": "full pkg sha256 must differ from v2.0 PKG",
+      "group": "pkg",
+      "id": "pkg.full_file.not_v20",
+      "ok": true
+    },
+    {
+      "detail": "full pkg sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 reason=ok",
+      "group": "pkg",
+      "id": "pkg.full_file.not_forbidden",
+      "ok": true
+    },
+    {
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg label=None",
+      "group": "pkg",
+      "id": "pkg.full_file.not_interim",
+      "ok": true
+    },
+    {
+      "detail": "expected final ELF must differ from the old p21 ELF",
+      "group": "final",
+      "id": "elf.expected_not_v20",
+      "ok": true
+    },
+    {
+      "detail": "expected ELF sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 reason=ok",
+      "group": "final",
+      "id": "elf.expected_not_forbidden",
+      "ok": true
+    },
+    {
+      "detail": "--skip-pkgtool set",
+      "group": "pkgtool",
+      "id": "pkgtool.skipped",
+      "ok": true
+    }
+  ],
+  "delivery": {},
+  "downloads": {},
+  "elapsed_seconds": 7.77,
+  "elf_proof": {},
+  "elf_scan": {},
+  "exit_code": 1,
+  "expected_final_elf": {
+    "bytes": null,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "source": "cli"
+  },
+  "expected_pkg": {
+    "bytes": null,
+    "sha256": null
+  },
+  "expected_runtime_manifest": {
+    "bytes": null,
+    "sha256": null
+  },
+  "expected_shaders": {
+    "count": 7,
+    "hashes": {
+      "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+    },
+    "pinned_from_manifest": true,
+    "source": "shader-manifest:C:\\dgps4-a58\\work_p93\\final_a30\\shader-manifest.json"
+  },
+  "extract": {},
+  "failures": [
+    {
+      "detail": "actual=320 expected=321",
+      "group": "extras",
+      "id": "report.extras.count_runtime",
+      "ok": false
+    }
+  ],
+  "files": {
+    "SHA256SUMS.txt": {
+      "bytes": 639,
+      "sha256": "f57b2508d8b136dcc6c206fad50409447d5ccd97df57af70d2235e9e68e2f355"
+    },
+    "build-info.txt": {
+      "bytes": 2776,
+      "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+    },
+    "package-report.json": {
+      "bytes": 207892,
+      "sha256": "491e159c6fec03c999e0a658ecdf69a7c22d9b90c4e88b5fc10522bd55185588"
+    },
+    "release-manifest.json": {
+      "bytes": 762,
+      "sha256": "eab11760451d1f418f633b8c1030ec8cf0a0ccf4e10151b8453c5548310fc728"
+    },
+    "reproduce.sh": {
+      "bytes": 96268,
+      "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+    }
+  },
+  "final_elf_embedded": false,
+  "forbidden_identities": {
+    "eboot": {
+      "2f68c5f5cb12a0d495fb630d84c19f2b60619ee4b5a2712a954d6a803b98f126": "pre-fix bad-ELF eboot (host-mangled shader dir)",
+      "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f": "v2.0/p21 eboot (forbidden)"
+    },
+    "elf": {
+      "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c": "v2.0/p21 runtime ELF (forbidden)",
+      "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8": "pre-fix ELF with MSYS host-mangled shader dir C:/Program Files/Git/app0/assets/shaders",
+      "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35": "interim p92-baseline ELF (old p28 chain, not final integrated)",
+      "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208": "pre-p95+p87 clean build ELF (superseded by canonical p95+p87 a1b86d9f)"
+    },
+    "pkg": {
+      "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82": "retracted a13 pkg embedding bad ELF be81fbd2",
+      "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191": "interim TEST-ONLY pkg (missing 3 boot files + stale movie manifest)",
+      "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866": "v2.0 pkg (forbidden)"
+    }
+  },
+  "forbidden_v20": {
+    "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+    "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+    "pkg_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+    "release_id": 504042956,
+    "tag": "ps4-fake-pkg-v2.0"
+  },
+  "full_pkg": {
+    "bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "path": "C:\\dgps4-a58\\work_p93\\final_release_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "generated_utc": "2027-01-01T01:03:32Z",
+  "joined": {
+    "bytes": 2784952320,
+    "full_file": true,
+    "magic": "7f434e54",
+    "path": "C:\\dgps4-a58\\work_p93\\final_release_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "mode": "full-file-offline",
+  "p30_verifier": {},
+  "pkgtool": {},
+  "release_api": null,
+  "repo_slug": "aminegold2011-crypto/drunken-goddess-ps4",
+  "report": {
+    "manifest": {
+      "files": [
+        {
+          "bytes": 207892,
+          "name": "package-report.json",
+          "sha256": "491e159c6fec03c999e0a658ecdf69a7c22d9b90c4e88b5fc10522bd55185588"
+        },
+        {
+          "bytes": 2776,
+          "name": "build-info.txt",
+          "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+        },
+        {
+          "bytes": 96268,
+          "name": "reproduce.sh",
+          "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+        }
+      ],
+      "generated_utc": "2027-01-01T00:55:25Z",
+      "package": {
+        "bytes": 2784952320,
+        "magic": "7f434e54",
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+      },
+      "parts": [],
+      "schema": "dg.ps4-release-single/1",
+      "single_file": true,
+      "split": {
+        "chunk_bytes": 0,
+        "full_file": true,
+        "part_count": 0,
+        "part_limit_bytes": 0
+      }
+    },
+    "parsed": {
+      "counts": {
+        "entries": 2681,
+        "loose_entries": 85,
+        "loose_hashes_verified": 85,
+        "packed_entries": 2596,
+        "packs": 10
+      },
+      "eboot": {
+        "bytes": 6904240,
+        "magic": "4f153d1d",
+        "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin",
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      },
+      "elf": {
+        "bytes": 8561560,
+        "magic": "7f454c46",
+        "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+      },
+      "extras": [
+        {
+          "bytes": 240,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/clear.frag.sb",
+          "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+        },
+        {
+          "bytes": 340,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/dg_2d.frag.sb",
+          "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+        },
+        {
+          "bytes": 228,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/dg_2d.vert.sb",
+          "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+        },
+        {
+          "bytes": 384,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/dg_scene3d.frag.sb",
+          "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+        },
+        {
+          "bytes": 308,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/dg_scene3d.vert.sb",
+          "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+        },
+        {
+          "bytes": 248,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/tri_static.frag.sb",
+          "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+        },
+        {
+          "bytes": 304,
+          "kind": "shader",
+          "method": "hardlink",
+          "path": "assets/shaders/tri_static.vert.sb",
+          "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+        },
+        {
+          "bytes": 292017,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "assets/prepared_movies_manifest.json",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_000.r8",
+          "sha256": "0ace7bae973a706059e715779be3a7d9b3f8938dee08f1f7a6f8e95dc41bcfb6"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_001.r8",
+          "sha256": "7f65632d0c183f6d289030448504bb36978b231dc2f1ee855832455bd54e74e2"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_002.r8",
+          "sha256": "ebf141b18d1d067ff992c201f3fa250d58a2d069de9b66d62b6a432a7db35ded"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_003.r8",
+          "sha256": "f3f848382873fc064c442cb73135a65ac0ce1d309e613edc6057d09a9335901c"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_004.r8",
+          "sha256": "4fb23ceb84c39b74598679e6531bc2282cb891255e9d8222f403a2c8c56949b9"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_005.r8",
+          "sha256": "b8c81831eddd6dd06568e40468b2b48d2034844e4af7d38c43f5f16f0abf2671"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_006.r8",
+          "sha256": "0ab9d2a3424703ae6b36a1d1e7b29671f5c75d1f2ec23c92fa2d27e19133b267"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_007.r8",
+          "sha256": "881de87046144d71593cce1144944cd3c8a48f2669c575fafd5c0b9e0f61f2f0"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_008.r8",
+          "sha256": "1b4f2597f3269c51371470a97135441377547e1abea661ec8f4ed65ad2714f7a"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_009.r8",
+          "sha256": "55c3a48782c234efe8037e7f21afe428ea92de618a8d08ef5f137c1d0d1c3cbf"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_010.r8",
+          "sha256": "f85ba9c09ad702056238199358ed86ca1da822695bbbfae25415f27b784fad64"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_011.r8",
+          "sha256": "2138fbc8c8ce0f6b0379e14d5cc02536b4353f44a7c5d24a99cb2081f03e085e"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_012.r8",
+          "sha256": "946986c812d63a8b8566e9294616586c429afd9a6b01e6e97aa7deb0af3088b6"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_013.r8",
+          "sha256": "ebd478548e6ca310e50c60501713e1e7daf357368d22ce31f51a47bd313aa63f"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_014.r8",
+          "sha256": "3e4332755f1a3492bbe0985e45fabff80a1ab5e5173a892b15749b4f391cd37d"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_015.r8",
+          "sha256": "f5e2920d17cd9d94724014be8a409f5fa147ee3b30ee35b28d92d9c7c3be408a"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_016.r8",
+          "sha256": "5bc1aea3b7ad161870c1b8de970751dca8fe012d0378805063f4712ec1e15cb1"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_017.r8",
+          "sha256": "6791a7ebe4da839e39532fb0d87286c0f2efe32f5d5a3172b0b7b2fbe903e131"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_018.r8",
+          "sha256": "0b3b5f478db9e07d03f63c59409dae62b770f8bee7d15a932ae17dfce998bd93"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_019.r8",
+          "sha256": "d0fb6a5c5fd0b9c7e3fe15b87e73999392856fd37d45f82b6ffe306da29da20d"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_020.r8",
+          "sha256": "06e650f3c49c0edc4905ba124b314ad9504932c097f0b551d02edb11fca7ca21"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_021.r8",
+          "sha256": "150161c6d2e7e79ddc45e7d420d42e720d939cf1f4840ae90bd6d7909818896a"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_022.r8",
+          "sha256": "fac22f329afc713e8b1134cd40232a935e951cc997c24cec71450cb95d419eb6"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_023.r8",
+          "sha256": "8796e0e880b2d198ca5be3f4fc9ef4395aee6e58a480a14a79d9442d6b113b7a"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_024.r8",
+          "sha256": "889281b7c2316f8670fc83be497fa79a3ca326786846c3eff74edc56356d1930"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_025.r8",
+          "sha256": "bbbf47a65a549ccc642e7aea8d0ece487cf0023d479da842f9859ddde1b8c897"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_026.r8",
+          "sha256": "183e40f1c690b6208ab1b0f7e1086822be7f5ded994cd516e5d232a2b2869f33"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_027.r8",
+          "sha256": "cf491c9f9ddbc6ae5bb1c55617eacabba338bd0a955f4a973025a7a4f2804910"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_028.r8",
+          "sha256": "96ed78aad7957149e66a7831caa5434c2666fd1e35abe905d8b47836eb00318b"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_029.r8",
+          "sha256": "91cecf2873e4cd27da6787f1090c23e0ccf8a9a38d23f4cba2ee5563e2bdf018"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_030.r8",
+          "sha256": "e228c8b497e22b7191f8305f46447c811d6deb255f1968ead8a504022b1e0ed1"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_031.r8",
+          "sha256": "67f6fc22d693e20021439ba0a327f1d3cdb018c18eb5b6b1141e150dd66a2e65"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_032.r8",
+          "sha256": "c7782c1022527e4693572b02d79649e7a7f34d8c6b84db76798512fa4652ce31"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_033.r8",
+          "sha256": "48b6e6d11cf020d0fcc761e3e4a85f56416cab49032f771db52198172f4e06c7"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_034.r8",
+          "sha256": "6f0be0c4ff6bdb080f213fb48db910e600c5fa8faac80a81bdde9a4b965ee9b8"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_035.r8",
+          "sha256": "af3f4e4cc9b38ce72cf579c39ad733efdbe511830040068d892735889c27dc2a"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_036.r8",
+          "sha256": "ae1ed5e2e41010dcc7f929cb25547048146ef836d1e3f455a1b44ed03cd77a85"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_037.r8",
+          "sha256": "e19f8d13675a9af972095f7a648bae37bbaea2c5cb555782555c541287e3766c"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_038.r8",
+          "sha256": "b2bf0dc728da1b0e379e58119aa4d9aa8f862f2325d7fad3eb2799b759ca477d"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_039.r8",
+          "sha256": "e9d262b4486e6fd0ce002a8c633b7aff3b96b89ef40511824af00aa287cb270e"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_040.r8",
+          "sha256": "8f323d9031d84f913dd599f013c3730d711e1fb061ebdd50e62459f2347ac420"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_041.r8",
+          "sha256": "e8c0bb6ba24805e68f83f483d3325737a843346bf014def1ffc5c9d03f7030d6"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_042.r8",
+          "sha256": "fbaf1b02117f7fac1d92a40dd51d7930869a3cac43e72d15eeede9715d38a8c2"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_043.r8",
+          "sha256": "fc29517afca3324e1cca6574cc750b5a9cb21c343da547cc237ff54d8b3a832d"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_044.r8",
+          "sha256": "990dd512058b35f6291ff9833315d7dec0a147782abbd2a0d6dc3639ccf9b06f"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_045.r8",
+          "sha256": "9f9e1706068472efb5952cdf3493a0ef881fbe89efa0cd28364a2d6f5042d89d"
+        },
+        {
+          "bytes": 1048576,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/atlas/font_atlas_046.r8",
+          "sha256": "4be2ede663d5c4b9e0634224c542e1a8c8f3af341ce2a0a86aacdd146732db78"
+        },
+        {
+          "bytes": 36375,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/font_atlas_corpus.json",
+          "sha256": "b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e"
+        },
+        {
+          "bytes": 51827,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/font_atlas_coverage.json",
+          "sha256": "be1c8e82bc13f62fe4b24d144737957aa2ecc756b9d547c41917e9e662be45aa"
+        },
+        {
+          "bytes": 32509,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/font_atlas_fragment.json",
+          "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+        },
+        {
+          "bytes": 4096679,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/font_atlas_manifest.json",
+          "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+        },
+        {
+          "bytes": 10723,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/font_fragment.json",
+          "sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+        },
+        {
+          "bytes": 860342,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/fonts/font_inventory.json",
+          "sha256": "f915cf2fb50aa34838ed367002c65799aa5878e6612693d2ec7c4700a294f8e4"
+        },
+        {
+          "bytes": 257369,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json",
+          "sha256": "73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721"
+        },
+        {
+          "bytes": 47418,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json",
+          "sha256": "469c200fcedd5f0d371a8bc90cc3698d6c43f995e9e34443f6226939d529e1eb"
+        },
+        {
+          "bytes": 216460,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Souls.json",
+          "sha256": "03a421672da4e20e24b343aeb80f421a649b47b395a0c93073766217dc584c27"
+        },
+        {
+          "bytes": 146073,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json",
+          "sha256": "43f10e2a6df60a15bb83cb7bfc1cc94a32895b34b4c21937cff5fa08727d8e65"
+        },
+        {
+          "bytes": 4540,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_DEMO.json",
+          "sha256": "84c3dd82718c0b6cf3d7febcf81e617108c93f6ee9ebcb1827b074e393c59984"
+        },
+        {
+          "bytes": 4813,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json",
+          "sha256": "81c92dd367e84ab83a5fbdcd27c91d0dace24540159926d70ff01bf3b7d79494"
+        },
+        {
+          "bytes": 14940,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json",
+          "sha256": "6df9d4be1569c434e95d84248682dd83eddaccccec9319ddd7da8c5d7d8d9f4b"
+        },
+        {
+          "bytes": 228397,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Event.json",
+          "sha256": "6bcc4e6320b7b4fda57f55816943168c5c15d017c6cfa03faa9b9ea371ab0a14"
+        },
+        {
+          "bytes": 40828,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
+          "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d"
+        },
+        {
+          "bytes": 25734,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json",
+          "sha256": "8356adbb464612837e7e610d350fdc998084cef0d14533d3a5000e5b3fffa8f9"
+        },
+        {
+          "bytes": 63066,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Item.json",
+          "sha256": "b00bb15b9e6585df3f7eaaa026fd0790102c70badae3f1e2c25ba92e59066207"
+        },
+        {
+          "bytes": 41450,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Past.json",
+          "sha256": "9e28cebe0f1e1165236b855ab1a073a49a6032cde125248d786180f851f31674"
+        },
+        {
+          "bytes": 132850,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json",
+          "sha256": "05ec5b5b31537959876153d0ded1a2e0f132143e98c264960cc5dbd0ebc9d262"
+        },
+        {
+          "bytes": 22549,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json",
+          "sha256": "b4c3582c4426274ca431ec32c9cc253e5aeae2154b95c1734b76b447abf39f4a"
+        },
+        {
+          "bytes": 110136,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json",
+          "sha256": "6094d64640ae969043ba50d46cb16fe593fe997eca3e1161478888215ed02515"
+        },
+        {
+          "bytes": 45200,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trophy.json",
+          "sha256": "7561a4bca48747b5ba7ccf7bd57159c9d485cb30011061368e67bd11eb2d830f"
+        },
+        {
+          "bytes": 98405,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json",
+          "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6"
+        },
+        {
+          "bytes": 2790,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/extracted/text/index.json",
+          "sha256": "664984afed5cd559fe5cca91e042081819410b5aa6db412cb73e7350b7cfbf39"
+        },
+        {
+          "bytes": 3475630,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/story_bundle.json",
+          "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+        },
+        {
+          "bytes": 34993,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "sha256": "493e71edfe2f0023e11ab3a450d67947857ae9179aba3ec418994c40a62fede5"
+        },
+        {
+          "bytes": 14772,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/README.md",
+          "sha256": "8d7d50b81f9e9544a2c85e8b13b7bcfa83d85a50e44986002f50ef3daf223d4d"
+        },
+        {
+          "bytes": 106729,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/index.json",
+          "sha256": "dc46786499a603639c3c7efc06cdbcb8b640a361bb004f70153bc017a0a8e315"
+        },
+        {
+          "bytes": 102621,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/screens.json",
+          "sha256": "22aa8b3531093d900471676d880a8f17e2a606151b61877be29641af91d5a508"
+        },
+        {
+          "bytes": 5336,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.json",
+          "sha256": "f1f96e59b1713e83d78a75dce8e704751ee7de69d8e43f0742ee853420bc1831"
+        },
+        {
+          "bytes": 38330,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json",
+          "sha256": "52460b28317e60efd638e8904b4703e128fa5fd2be6df08a0b5f585413597d75"
+        },
+        {
+          "bytes": 12439,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json",
+          "sha256": "e29e34ec6ef72df41fed38954a5a9610e290931731f2da71e6e5229768b1a406"
+        },
+        {
+          "bytes": 201291,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_Choise.json",
+          "sha256": "1a4457603979f2c43248c9dde16f212b9896dc3fe6d84a062a6d2bf59298323a"
+        },
+        {
+          "bytes": 63256,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.json",
+          "sha256": "0c24dfb9846ffc5d03c77631c7c9d0aeef60b13ad54af41a571c1cd132682d69"
+        },
+        {
+          "bytes": 4669,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimple.json",
+          "sha256": "8f27d9c7cb38bbe79c6d48fc4305c545cc95923ef3a6fe9d29b091f31c058aae"
+        },
+        {
+          "bytes": 28116,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json",
+          "sha256": "8871f7852e5a5a31de6b2ab5855cb6444b2de6dbce8ddea3da606e33d982944c"
+        },
+        {
+          "bytes": 50928,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Comic/WB_ComicEvent.json",
+          "sha256": "6a28b674393b121bb8dd9b37d3f664f4bcee3415c77ea60cdc2be6bf2ec34f1e"
+        },
+        {
+          "bytes": 3637,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_ApproachMessage.json",
+          "sha256": "6f66abf2641b0d238350f2ccef12b39639390655db7f854d796f0e35888e2076"
+        },
+        {
+          "bytes": 26435,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_AutoSaveToast.json",
+          "sha256": "dc16f21cf5333b8c6cf58d9ce46c7e649a084e1ac0dcec6c43305cefaf5c3086"
+        },
+        {
+          "bytes": 51006,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Coin.json",
+          "sha256": "514d2e015f1e4a6fd200f1afebf2c8018b50bc4d63640e5f3bb267c2c35708a1"
+        },
+        {
+          "bytes": 14343,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonButton.json",
+          "sha256": "b769f4fdfef62825538dfeabdb1834fdc575fd21537178d5fada3114c8861f1f"
+        },
+        {
+          "bytes": 46713,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonDialogue.json",
+          "sha256": "b9e721263b61d6e11d510d5952764980491650a0ea67c1775098c3d9d7e5ef1a"
+        },
+        {
+          "bytes": 31668,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.json",
+          "sha256": "2974660affc872abefdd29b44755f7cdb8897f53302837de5b5552333e29395c"
+        },
+        {
+          "bytes": 28572,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_Frame.json",
+          "sha256": "71638e70978a6c709c04d763c7fdefae6016d5b5652eb295f765afd46b0c96c4"
+        },
+        {
+          "bytes": 11384,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_SkipButton.json",
+          "sha256": "277873646f001045d5005e31df8dbec938e942f6e74c0881f65cc9caf121222e"
+        },
+        {
+          "bytes": 11444,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton.json",
+          "sha256": "3dfa1b520d977086fe8c8aba8606967c24111b8dcbe36abb0498545dcc044962"
+        },
+        {
+          "bytes": 7678,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Guide_Button.json",
+          "sha256": "4daffb4d10b90c181ea6ab07b63f08c53a594f7a1e9fa7ab1cd945885778e8a3"
+        },
+        {
+          "bytes": 4799,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_LetterBox.json",
+          "sha256": "ef40e6939e491241a29259f6ac4eadc2690eea0345ab7e2ac4bc7f4eb72258d2"
+        },
+        {
+          "bytes": 12337,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_MessageBlackBelt.json",
+          "sha256": "1c7b90b7e4a9e61106b7fa9e544bf86bd78b72844cef63451858039b51c9a6f5"
+        },
+        {
+          "bytes": 2726,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_PaperFlipbook.json",
+          "sha256": "7db5e05a1680ff55aec48278033e9b5563c44743eeb47dab15eff8d1ed1daca9"
+        },
+        {
+          "bytes": 8632,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_SharedDialogue.json",
+          "sha256": "889bdbe8c505063ce846229fde5b637d552afc9e9349ab3d82c897e9f23f4552"
+        },
+        {
+          "bytes": 2433,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_ShowImageCommand.json",
+          "sha256": "c3f6b65eab926b3303256cdf976a10688bc173eb2679d1ccdfd14dba391b4063"
+        },
+        {
+          "bytes": 26572,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialog.json",
+          "sha256": "4ea75df32d9c61750dbc6ba340a4ec82b77cb6d51aac6f2a6d200ffb988213e8"
+        },
+        {
+          "bytes": 26206,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialogButton.json",
+          "sha256": "4a25c45deaa25b1ba5cae509c1363618d4d8cacf38e434f654304891dbed6a61"
+        },
+        {
+          "bytes": 19294,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Ending/WB_Ending.json",
+          "sha256": "54d6685231434e0465b179fc5f17f2c11be8b4437e10700effe156d794c5a756"
+        },
+        {
+          "bytes": 323144,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json",
+          "sha256": "a7ad92f36bac140c39963d9eb439f9ef2542a7e69d9090a854dbb3e722d1d14a"
+        },
+        {
+          "bytes": 13524,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.json",
+          "sha256": "9fe95a9d6d7a85ecff1ccad28e5603ef03753ddc4f1162ca0ad08047e95da906"
+        },
+        {
+          "bytes": 3461,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.json",
+          "sha256": "dfb534c79f9a8d96633bd7f1724f325da7a180997616fdf0cea74326f45a7812"
+        },
+        {
+          "bytes": 7438,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton.json",
+          "sha256": "03ab4cfa618f05b41b1a4672c46ae7f30f93eed71ab4715b6844e7cb49b20de0"
+        },
+        {
+          "bytes": 29384,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList.json",
+          "sha256": "97990c1c71b5dac180873f4d9c4f8dd321f3b4ee6a404c45c586803a25875301"
+        },
+        {
+          "bytes": 12098,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.json",
+          "sha256": "8e1b2341a5161787d0e7ea9bce219aaaa872904d3ede5e0c4e745933d441a547"
+        },
+        {
+          "bytes": 24786,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.json",
+          "sha256": "05deb94f5e21a38515d5616a8024a4a309999a79a8911ef9c616c2456997f3f3"
+        },
+        {
+          "bytes": 36931,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver.json",
+          "sha256": "1ca4dfb6eab632b094a702a75084002a4ef7bd31fbb13cfb8ff9aae42776276d"
+        },
+        {
+          "bytes": 47662,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.json",
+          "sha256": "242290e09ca3e260d7fb12397a34deb847089d83f07accb71ecbd8f6740c4244"
+        },
+        {
+          "bytes": 29299,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.json",
+          "sha256": "414ee083d8996fcf4c5c5b7469ba888f3224a0bf781dffa8cf0baf46c48c9861"
+        },
+        {
+          "bytes": 6508,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_LevelUpOk.json",
+          "sha256": "aab4b851e85bf473a1ab509ccea4f05ed2a9f5269b7046ce1051c59464a50f86"
+        },
+        {
+          "bytes": 7396,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json",
+          "sha256": "b2fb8aba7e76380964efc8afb66a27645d48e678765251ad5ea4b3ed2b518cd4"
+        },
+        {
+          "bytes": 5517,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart.json",
+          "sha256": "06fe8bea2f1a597886e2a6ee5e6fe59da07f5f4268526794ac12c3704f1a08ff"
+        },
+        {
+          "bytes": 118832,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.json",
+          "sha256": "6f214ad418da1cdbc260a5433b6a0fc3991872041f5f187d9f5cc896123c191c"
+        },
+        {
+          "bytes": 42736,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.json",
+          "sha256": "e1975996440bfa1cbe0441db00d6f8d984920760dacc08ba2b79beae193d82ea"
+        },
+        {
+          "bytes": 20629,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.json",
+          "sha256": "9da50730ac894d65b080a7203256ef69f08af8e793e53db46fcd81b2e635ff89"
+        },
+        {
+          "bytes": 5655,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back.json",
+          "sha256": "d05ed13b4f59feff2e6343bd5a0906392028489df329e8f994b7b22c5907a0be"
+        },
+        {
+          "bytes": 16730,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.json",
+          "sha256": "c6de48d8fa8a6c0a4c9d717a347d265aff6e1ed177a3c5c12cf3f1721130b80d"
+        },
+        {
+          "bytes": 31752,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json",
+          "sha256": "aa900eba7a2c9efd9811d79a7f0535df4a298f28bb482916e2da8439df95ab9f"
+        },
+        {
+          "bytes": 9562,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.json",
+          "sha256": "cfc9a7f8cc9e49710076cc036a8e2f3829d9f0c97eda4806f60fc17b28825696"
+        },
+        {
+          "bytes": 18340,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.json",
+          "sha256": "6d405153c64eb3a9e4dffb99d361395129b02de9075cf1f88163cadfef42932d"
+        },
+        {
+          "bytes": 17502,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.json",
+          "sha256": "5a3490885cbd6909cdef1c8da6ff63025f4ae8889abd54756ea58fe41277dc28"
+        },
+        {
+          "bytes": 24325,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.json",
+          "sha256": "62f45bc6c03e8eb1c8b7cb2e7ec6cb5d989590c1a0cb9f8d3c481b65761ecaa3"
+        },
+        {
+          "bytes": 59572,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult.json",
+          "sha256": "2373a37b3794650f96548c2783cf15a87d868c8fc4cc818c2af4e8fa4a84745c"
+        },
+        {
+          "bytes": 22275,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.json",
+          "sha256": "d1e27c0421a4b4e8c4e47f25ab147d8b3baa1ae3849a461bea3b4ad76ad3c697"
+        },
+        {
+          "bytes": 64464,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule.json",
+          "sha256": "f2199d7fd781eef244fe5bd290f338165d5703f4bffedc1afd002234e2b013cd"
+        },
+        {
+          "bytes": 8287,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog.json",
+          "sha256": "a3dfa4ab5a501c79bd3169bee3131eb44e0845992814c0d1613693b21bd9ae20"
+        },
+        {
+          "bytes": 3849,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_SuggestFamRule.json",
+          "sha256": "23a507f033390aa2fc0d577fef2e2180b0ca675f51ff226ee5b1cb47ebf1f3f6"
+        },
+        {
+          "bytes": 37792,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Rope/WB_MainGame_Rope.json",
+          "sha256": "51197c0842a15ab0f825bc953bfb6f5f81bd1397645577d3644b28a46954ec60"
+        },
+        {
+          "bytes": 71526,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.json",
+          "sha256": "57946f069a29a1cb51645992b0d03e1d8ba4f76793e846c1a461b91be4c7da32"
+        },
+        {
+          "bytes": 51816,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.json",
+          "sha256": "2d1303416f7c17219f7f2f22319fc5fe6f68035b49b7d52a20ec2dd4c6b6cf4c"
+        },
+        {
+          "bytes": 15997,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.json",
+          "sha256": "ccc67d068d989a28650b56f9aecd9f88590a5a429e6573414b4976d7d1fd6bb4"
+        },
+        {
+          "bytes": 3454,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard.json",
+          "sha256": "d43b4ef2df8dbd123887800ef3e8fdef1f0706202bad690a3d63a6d6c2556b63"
+        },
+        {
+          "bytes": 12470,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.json",
+          "sha256": "b07a5669ab3c5400b23a017ce84591bfa7531814066d933b1319e64b3bd0dab1"
+        },
+        {
+          "bytes": 3778,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.json",
+          "sha256": "1dc8693658301a1b806d68713739aca99eb7764964b6b35919e39b0210733a56"
+        },
+        {
+          "bytes": 10369,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.json",
+          "sha256": "c4c11cf245195a41997118fabc034fd14c093d77e15317d325ef87dbe7e571be"
+        },
+        {
+          "bytes": 14695,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton.json",
+          "sha256": "c0b9f8dbf926b4eb132e8b2df928460b251418ab090162c0a80bdb8aedef9e39"
+        },
+        {
+          "bytes": 7435,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.json",
+          "sha256": "271bef7b2aa3411fe90c98f855bf49239b92b4d1bc920a3250edecab67308391"
+        },
+        {
+          "bytes": 14064,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton.json",
+          "sha256": "1602241c6426142737d81e6236a5c34b68d258e150e00e4cb9eee92217a2a196"
+        },
+        {
+          "bytes": 13154,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame.json",
+          "sha256": "0c1764dc814e3d02f5dd2697825dc54764b5ca39fba620471e249f5ff69a7078"
+        },
+        {
+          "bytes": 51640,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.json",
+          "sha256": "ef95ff62d602cfdc1422d359ef0a91533ff6ba2a481982a02426522c69651adc"
+        },
+        {
+          "bytes": 53660,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus.json",
+          "sha256": "63a49006243cb46bd598dc5ac79cf605568ee23f416cac842f839ef198022014"
+        },
+        {
+          "bytes": 3310,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_OverkillBonus.json",
+          "sha256": "2f717ba845ba07b8e204e44897dea70e6169f1601fea934662a65f11ef4606d3"
+        },
+        {
+          "bytes": 7129,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.json",
+          "sha256": "feab31e4808d5750dc79d52e44a9276d201c5f0ba07cd7fb8ae0891ebffb9615"
+        },
+        {
+          "bytes": 10477,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json",
+          "sha256": "4bc9a21f23c5131e5fa215f703d7c281cc6aaf921b677ef4fb8c7b98e7b604aa"
+        },
+        {
+          "bytes": 18382,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.json",
+          "sha256": "af811f78b8f97d2d28db40d03c05093f7163dc1d95f8f5321f5b348af7922d58"
+        },
+        {
+          "bytes": 26607,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.json",
+          "sha256": "15ab1e80b46c3fd65e46f727683c12ba421b0122a496516a12605c80868be585"
+        },
+        {
+          "bytes": 9718,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_ItemGet.json",
+          "sha256": "218b82cf76daee3af3960697543d348a6d8144b021f1415f64247fa9b3b18db1"
+        },
+        {
+          "bytes": 13971,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_RewardAcceptDialogue.json",
+          "sha256": "082438de4bb0e8e18a1e09a741622f74f510edecae27c38bce07adbb827a8198"
+        },
+        {
+          "bytes": 31131,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner.json",
+          "sha256": "74f21cf27e7287255777dbe8db0e5b15cdb626bf1f5a273f0410af468b460e5c"
+        },
+        {
+          "bytes": 9626,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SearchMode.json",
+          "sha256": "0833b6110085cbb8fb7cf6abf1f756ca6a9b3970747a1424d2bac64a7ab103b5"
+        },
+        {
+          "bytes": 92007,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult.json",
+          "sha256": "5d24499b3446698709692dec6a67c8ccfbf14d61ff262dcaa9a7b8add2a036c3"
+        },
+        {
+          "bytes": 4112,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.json",
+          "sha256": "49e33f49f82725967a47c1e3f96477758163b23bdb64ee7a794948130fbf9aac"
+        },
+        {
+          "bytes": 13558,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.json",
+          "sha256": "88200f0e8200722cc5298f11dde0455da1a18bbf618d4add0b63c7ee0515ac57"
+        },
+        {
+          "bytes": 31898,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.json",
+          "sha256": "382130738a95a66859d0fdb45a35e9d4a9b3405728821d382d1be136f95a66a0"
+        },
+        {
+          "bytes": 81331,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+          "sha256": "569cd6d9cd49346cf3e6c2caa0bf6bfd9572c537f240f37dbf393b4d13f17b7b"
+        },
+        {
+          "bytes": 18421,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton.json",
+          "sha256": "193c8aed7cb985b9a401eeee5fd8067a7284a0e0945a2fb7f790bc83c21c5a6f"
+        },
+        {
+          "bytes": 22089,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.json",
+          "sha256": "7fb07d8bdecbdd108ad0aec4548a2f0eed88c98ae64d8b8f31b4c9acd95f5d8b"
+        },
+        {
+          "bytes": 24435,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_Confirm.json",
+          "sha256": "de9e1986aa73184da770285a4d616f415c1e57c6d485b883c0bcce042bb916f5"
+        },
+        {
+          "bytes": 10199,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionList.json",
+          "sha256": "dc7876c7e401f46dbd41a594acda98981b1cd78145672834301576f24e29f783"
+        },
+        {
+          "bytes": 24213,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json",
+          "sha256": "a601039e3efde4a056597e2e2c2d8b5a1fd7cd362e49de569bd56974cd860cdc"
+        },
+        {
+          "bytes": 14906,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json",
+          "sha256": "4a14deead981f60e37c61d71e358100eafbe28a2c26f59f7a77b2b723527eb0e"
+        },
+        {
+          "bytes": 33581,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json",
+          "sha256": "e8793d79848b87f2bc9bf6b53285293e5f15e30dd92c2d5c6f51f178f808c94e"
+        },
+        {
+          "bytes": 26836,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList.json",
+          "sha256": "50e97b9414ceab449a4f328a551316e5feaf69d5cfe334bb3f1e9bb44fe2e06d"
+        },
+        {
+          "bytes": 17896,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList_Entry.json",
+          "sha256": "1e6c8d36696c38f2aa3b197b19af2c5190c11d879622f130e336ca244594f3eb"
+        },
+        {
+          "bytes": 35485,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Credits.json",
+          "sha256": "709cf0af56fdbd76f4bbedeab1796a6a53974dd735bc87a17cf10793bd7eeb15"
+        },
+        {
+          "bytes": 25455,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultyCard.json",
+          "sha256": "231825221f1b90f278a0f61c209e1370a8be1722440cca230cb74bbd3a49225d"
+        },
+        {
+          "bytes": 68147,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+          "sha256": "82f59ac6c9233ad7120523b3d4ba278b97148cf794b338ff32fc8e7b9b4f16e1"
+        },
+        {
+          "bytes": 218373,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json",
+          "sha256": "1be7cd65857598857e65604dfafd5c12827d7dfa3561320131900a834c16f646"
+        },
+        {
+          "bytes": 4272,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.json",
+          "sha256": "2cecf7e1910171beb1d97701ea633b12c4f5813a324707b95d8909ed165b1ceb"
+        },
+        {
+          "bytes": 23415,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json",
+          "sha256": "6630df702de7c0ec46da20d277355874ea57c3422a25900480d0464e32997606"
+        },
+        {
+          "bytes": 20386,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.json",
+          "sha256": "2a9a2fff84a03dbf774663a6e556feb7b7617aa80701e2b037dea9f4950234a5"
+        },
+        {
+          "bytes": 11724,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.json",
+          "sha256": "55e3f4b7262f4b93c8f01e8572c95dbbade830b9dd4770fd4b481e4e12040984"
+        },
+        {
+          "bytes": 19624,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Bacchus/Gameplay/Prop/Glass/WB_GlassLabel.json",
+          "sha256": "54a5892f071c07f7f252257f4dfd6819ed5c7673db7ef6dceb4f607ed56bcf9e"
+        },
+        {
+          "bytes": 6213,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/layouts/widgets/Engine/Plugins/Runtime/CommonUI/Content/WBP_VirtualPointer.json",
+          "sha256": "28e35d367ddd61663d186690f0bcfde86f3b41dbe87d1d6a60baa84cd96eafb7"
+        },
+        {
+          "bytes": 294157,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/runtime/p18_flow_bindings.json",
+          "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+        },
+        {
+          "bytes": 56881,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/runtime/ui_texture_index.json",
+          "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+        },
+        {
+          "bytes": 1085431,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/ui/widget_inventory.json",
+          "sha256": "737f664951681bd7530f9a2f55cc7f54139124b8a8473f1e19639ebdbb95d0dd"
+        },
+        {
+          "bytes": 292017,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        {
+          "bytes": 532255,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/audio/audio_catalog.json",
+          "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+        },
+        {
+          "bytes": 125487,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/audio/audio_cue_manifest.json",
+          "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+        },
+        {
+          "bytes": 416091,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/audio_cues.json",
+          "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+        },
+        {
+          "bytes": 43321,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/boot_config.json",
+          "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+        },
+        {
+          "bytes": 14524,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/boot_harness_scenarios.json",
+          "sha256": "18edcffc2a3a808950b3037a92f81343bfd4c101e3ce3edce9947ada80381ffe"
+        },
+        {
+          "bytes": 7019,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/index.json",
+          "sha256": "2e3924b5b687a5491ea7956db25b5472d74cbf67ce9eb304714f3bd67f1aeddd"
+        },
+        {
+          "bytes": 255568,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/input_map.json",
+          "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+        },
+        {
+          "bytes": 13496,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/replay_version.json",
+          "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+        },
+        {
+          "bytes": 49914,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/config/save_schema.json",
+          "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7"
+        },
+        {
+          "bytes": 450339,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/asset_census.json",
+          "sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5"
+        },
+        {
+          "bytes": 578734,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/audio_metadata.json",
+          "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+        },
+        {
+          "bytes": 5404,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/bar_rules.json",
+          "sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e"
+        },
+        {
+          "bytes": 1506,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/chobi_assets.json",
+          "sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db"
+        },
+        {
+          "bytes": 8675,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/config.json",
+          "sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019"
+        },
+        {
+          "bytes": 4320,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/curves.json",
+          "sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3"
+        },
+        {
+          "bytes": 1624,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/decks.json",
+          "sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b"
+        },
+        {
+          "bytes": 142805,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/diagnostics.json",
+          "sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b"
+        },
+        {
+          "bytes": 9456,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/drinks.json",
+          "sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821"
+        },
+        {
+          "bytes": 67610,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/fam_animations.json",
+          "sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2"
+        },
+        {
+          "bytes": 13822,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/fam_mouth_table.json",
+          "sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c"
+        },
+        {
+          "bytes": 30122,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/fam_rules.json",
+          "sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9"
+        },
+        {
+          "bytes": 13794,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/index.json",
+          "sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686"
+        },
+        {
+          "bytes": 2491,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/level_looks.json",
+          "sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215"
+        },
+        {
+          "bytes": 31352,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/levels.json",
+          "sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
+        },
+        {
+          "bytes": 101397,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/localization_keys.json",
+          "sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714"
+        },
+        {
+          "bytes": 1004,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/nega_pulse.json",
+          "sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe"
+        },
+        {
+          "bytes": 364372,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/r03_bundle.json",
+          "sha256": "ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8"
+        },
+        {
+          "bytes": 4235,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/scoring.json",
+          "sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea"
+        },
+        {
+          "bytes": 379214,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/script_metadata.json",
+          "sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b"
+        },
+        {
+          "bytes": 13958,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/search_mode.json",
+          "sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd"
+        },
+        {
+          "bytes": 55156,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/skill_items.json",
+          "sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2"
+        },
+        {
+          "bytes": 72380,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/souls.json",
+          "sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6"
+        },
+        {
+          "bytes": 1500726,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/text.json",
+          "sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f"
+        },
+        {
+          "bytes": 4329,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/tips.json",
+          "sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d"
+        },
+        {
+          "bytes": 151490,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/gameplay/ui_metadata.json",
+          "sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862"
+        },
+        {
+          "bytes": 19354,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/input/steaminput_manifest.json",
+          "sha256": "459b1e427024d5cbc169d4865eefc4969e4ecb0f7a8701f5bc35c77a5ed78f26"
+        },
+        {
+          "bytes": 24281,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/localization/index.json",
+          "sha256": "476c8019b6c2a829aa356bd92c0f67384065e02f8995a79a1e72c1f01765a3eb"
+        },
+        {
+          "bytes": 1489004,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/localization/localization.json",
+          "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854"
+        },
+        {
+          "bytes": 19334,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/text/localization_extract_subset.compact.json",
+          "sha256": "1addcccc4a48d3c2ca56780a6d245e97d5826d5359e373ca46fba43e35159d7d"
+        },
+        {
+          "bytes": 32343,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/text/localization_extract_subset.coverage.json",
+          "sha256": "07951ded95f452a51f6e2d66f441f6c3c746692df6221b69c965e9aaae39df8e"
+        },
+        {
+          "bytes": 7058,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/text/localization_extract_subset.manifest.json",
+          "sha256": "b8dc258e2943cfbf8e2fcf833838850d33733daa3698b104828b10bbf4fe6863"
+        },
+        {
+          "bytes": 249590,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/ui/font_cmap_ranges.json",
+          "sha256": "696b0a15ea2269ff86bc3b3f09d2df09b9ebf01415e4d296f0690d9b8bb030e5"
+        },
+        {
+          "bytes": 57142,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "data/ui/font_manifest.json",
+          "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+        },
+        {
+          "bytes": 129552,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_00.mp4",
+          "sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275"
+        },
+        {
+          "bytes": 331536,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_01.mp4",
+          "sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42"
+        },
+        {
+          "bytes": 452830,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_02.mp4",
+          "sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3"
+        },
+        {
+          "bytes": 424254,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_03.mp4",
+          "sha256": "ea25d428128f55f78d4d4a8c59b1cb5a6ef0c0e52cb25700c2fecf85f3eb31b6"
+        },
+        {
+          "bytes": 12888287,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_04.mp4",
+          "sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117"
+        },
+        {
+          "bytes": 702678,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_05.mp4",
+          "sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd"
+        },
+        {
+          "bytes": 550855,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_06.mp4",
+          "sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0"
+        },
+        {
+          "bytes": 491570,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_07.mp4",
+          "sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a"
+        },
+        {
+          "bytes": 1041513,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_08.mp4",
+          "sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9"
+        },
+        {
+          "bytes": 1951820,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_09.mp4",
+          "sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b"
+        },
+        {
+          "bytes": 2892366,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_10.mp4",
+          "sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c"
+        },
+        {
+          "bytes": 3106015,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_11.mp4",
+          "sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39"
+        },
+        {
+          "bytes": 2658101,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_12.mp4",
+          "sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc"
+        },
+        {
+          "bytes": 4968808,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_13.mp4",
+          "sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94"
+        },
+        {
+          "bytes": 168719,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_14.mp4",
+          "sha256": "d172aad21e2e95d933778b5d7ec89ff356dd112f5871a1d722a7dbfb4d770e2c"
+        },
+        {
+          "bytes": 165454,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_15.mp4",
+          "sha256": "e26b38f19fd71ac080c9549aec680c446368f2f7cd2b8d34e14a8f4fa2486811"
+        },
+        {
+          "bytes": 167021,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_16.mp4",
+          "sha256": "ce62415e4ff56a4ff07b34a00ecbff814f101c2bc7ecf89b0210b3bcf6d61ef4"
+        },
+        {
+          "bytes": 166924,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_17.mp4",
+          "sha256": "e8f7eefb511417bacd4381e65c3796767f9e7c4b90883df4f4c707bb70908cc4"
+        },
+        {
+          "bytes": 164554,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_18.mp4",
+          "sha256": "d46c2f7b105364345c001b0fc2ea5de8163d67d215c8ccbb1f8816c4b65ab0e2"
+        },
+        {
+          "bytes": 163619,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_19.mp4",
+          "sha256": "ea211f00be386a0a3a0407c2740c534114daad79bd334f8924aec795c80e3c4f"
+        },
+        {
+          "bytes": 166189,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_20.mp4",
+          "sha256": "71536685b95dbd9eeb7fb52844104f0630ae3bfb77ffb94792331a4cd3e7ce34"
+        },
+        {
+          "bytes": 166215,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_21.mp4",
+          "sha256": "4327be0d5a40a3511523b20c7d0fad55130e30cde3e3119bfe309bba58ee5139"
+        },
+        {
+          "bytes": 166089,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_22.mp4",
+          "sha256": "7ef2b6a22cce79ac6cd55f2552b73e7ecb8c91363855991599d57df87d17f76c"
+        },
+        {
+          "bytes": 163660,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_23.mp4",
+          "sha256": "aac25597fcced735a9b5bb8913c784c6b0381b1cc546d52ae97440c27fc66c40"
+        },
+        {
+          "bytes": 165573,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_24.mp4",
+          "sha256": "62a2159bf5511d63528138397737fdca97abac35076be8b7a592dd2efefa12a5"
+        },
+        {
+          "bytes": 166591,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_25.mp4",
+          "sha256": "529a14992ecedfb68a33bb425883b51501f67530f9b34440429cb2bee7c97fb9"
+        },
+        {
+          "bytes": 166308,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_26.mp4",
+          "sha256": "86851201e81e640b629f689f825b03fc10591e7285f8806330a8186dde14f76e"
+        },
+        {
+          "bytes": 165310,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_27.mp4",
+          "sha256": "1b19bf2f7a98c3d7247c4808cd4251a3e91c3a1f801be8c0addd20e4a2a8fb1f"
+        },
+        {
+          "bytes": 165164,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_28.mp4",
+          "sha256": "9f52e1ff700ba93a4e53136e70789ccb39292f9ce5021011cc8b7d9578c5871c"
+        },
+        {
+          "bytes": 31156,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_29.mp4",
+          "sha256": "c457688b7381607b5be4df792b395610a73803ebc7f0d0c9b80e479e4b0c8a9b"
+        },
+        {
+          "bytes": 172403,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_30.mp4",
+          "sha256": "6716424a28d94830cbd1b8c3c13692d807f08f6bbc6474de1d2405c4f245e0df"
+        },
+        {
+          "bytes": 221152,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_31.mp4",
+          "sha256": "067da2fdd3b973de5c87998625b981bf500ad36e863fbde3fea0444836cf8c2c"
+        },
+        {
+          "bytes": 175924,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_32.mp4",
+          "sha256": "d671b7c429359e10e2dd24f5f5fd1c3fde22f9f8532ef800f0a5e4f7b035a79b"
+        },
+        {
+          "bytes": 41637,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_33.mp4",
+          "sha256": "e6f4b8d6b64f029d15d4e5f7dac3419aec089014470121393446342ec1b0199a"
+        },
+        {
+          "bytes": 382991,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_34.mp4",
+          "sha256": "3c8b2010583a149bcde652a377355dc1e9d92e3bcb2b8bae8f891473313e217d"
+        },
+        {
+          "bytes": 96237,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_35.mp4",
+          "sha256": "481840cab8f4a1ffaccc5fb4cfdcfd0dda4f5da26f8c656966c76ef7b044c7e1"
+        },
+        {
+          "bytes": 384391,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_36.mp4",
+          "sha256": "501ec19e49302a132b526202fb43ab6a0e1eec76d635841cee14af73b2423bd7"
+        },
+        {
+          "bytes": 346923,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_37.mp4",
+          "sha256": "b75d4d7f67f0db46575167cfe52acb30ce6a799096c29e507c18c2d2215dfe5a"
+        },
+        {
+          "bytes": 301002,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_38.mp4",
+          "sha256": "60c07ef28efd45de833c59231f437bb062db79b3d0acc1224338b8ad26244163"
+        },
+        {
+          "bytes": 530148,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_39.mp4",
+          "sha256": "41519597750d438c376f9e79a7a3c4cd3513091dab1bb0755e5a9314e2a23b55"
+        },
+        {
+          "bytes": 395780,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_40.mp4",
+          "sha256": "92329e39fd9be57cf0fdaf292767bb2bfe95aa0f2df5915f239daa0dc74888b6"
+        },
+        {
+          "bytes": 700430,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_41.mp4",
+          "sha256": "f7340c851f2e024126cbed564debc23bf0bd175b418fc229e6f16597ee50c5ac"
+        },
+        {
+          "bytes": 254936,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_42.mp4",
+          "sha256": "58bcbdda9e0ae5c3dfa125dd44eaf1c2c3d67472c826b25fbc5ab77992b6559d"
+        },
+        {
+          "bytes": 567185,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_43.mp4",
+          "sha256": "681f70bc685c1d44807e8d5b464f9243d84536210429751a517545ace43f8c9c"
+        },
+        {
+          "bytes": 168111,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_44.mp4",
+          "sha256": "c1c738fdc5d9b91696123379218da2f927fb405d5b0d0d7987b6b3b7b6cd52cb"
+        },
+        {
+          "bytes": 966039,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_45.mp4",
+          "sha256": "2cca754b169ad7a4d46d62157da01910f1901f44af40bf1ef9d4a7ea6e6919d0"
+        },
+        {
+          "bytes": 229294,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_46.mp4",
+          "sha256": "15d0ef70b5d6a8fd59f293ef4470ffb5a3aa75642037736c6b804598b8513b9f"
+        },
+        {
+          "bytes": 1421326,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_47.mp4",
+          "sha256": "9ef77ddd3e430c59520dae94393456d2e1bda062513da5bf27e8d706ead3cc2c"
+        },
+        {
+          "bytes": 143454,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_48.mp4",
+          "sha256": "54c44547aa0c1c954ad70807868694b2a43fe071bf639189e1c47617cbcad0f5"
+        },
+        {
+          "bytes": 144026,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_49.mp4",
+          "sha256": "493e4adfffb6aa5a2aa4fb6a02fa06d73fdd6cd2e2972d457c2e2561d812f4a7"
+        },
+        {
+          "bytes": 287209,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_50.mp4",
+          "sha256": "84513ebca92aebadf8d17089a659f118b59f559496bd2b75cdb4f6243c10f073"
+        },
+        {
+          "bytes": 100550,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_51.mp4",
+          "sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac"
+        },
+        {
+          "bytes": 79449,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_52.mp4",
+          "sha256": "b2d5e942b753af7cfa9e1803c250e789bf67db07b73b3f04238f5c6c03203b1f"
+        },
+        {
+          "bytes": 190310,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_53.mp4",
+          "sha256": "538ea08c1a5ab43c9124877e8c2fccedf0a942c0f3278428767f4a9542a1af4c"
+        },
+        {
+          "bytes": 144376,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_54.mp4",
+          "sha256": "827ddee1c2edc6aad4df921a44aa40ff24bd7ffb49d6862df0067176ffd516c2"
+        },
+        {
+          "bytes": 37581,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_55.mp4",
+          "sha256": "f40f0d24892e465e4df2ac63fb17f6ba1ddb29da082b6cbb3a8016e5c43a9d56"
+        },
+        {
+          "bytes": 53397,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_56.mp4",
+          "sha256": "89181f8b26cadb7ebf47d1a08fde8e65232335bddcc29dd706dc3b1957a37088"
+        },
+        {
+          "bytes": 420962,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_57.mp4",
+          "sha256": "5732c686df4d30e12a1d95550aa394a476ed558e90c92a53a560a5f5acdb9d96"
+        },
+        {
+          "bytes": 44767,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_58.mp4",
+          "sha256": "9e578285b3206a24010d2b272d1750e51ef0b48e4fd48ed52dd138a0e1ccb039"
+        },
+        {
+          "bytes": 39157,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_59.mp4",
+          "sha256": "8e7da68934fad752b65c85904d7678376a6ad5c1afa54d298d54e1294bf803db"
+        },
+        {
+          "bytes": 84073,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_60.mp4",
+          "sha256": "559eeef4c83c522a056c20b9fdbb8903ec073406e3c38515ba5e2598cf030100"
+        },
+        {
+          "bytes": 175404,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_61.mp4",
+          "sha256": "4eac481405951e15eae2dab7ca361cc845a8c7e9840d205ac56b6e03f7153d06"
+        },
+        {
+          "bytes": 161487,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_62.mp4",
+          "sha256": "44e38abfd545ea0cdb0aed1b6601056989f61cd855711a790a30149d97753104"
+        },
+        {
+          "bytes": 165990,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_63.mp4",
+          "sha256": "b5cde7a02a1b9b5b1fb00df9235fd276076aa8d622a7c2007b514846b8c4f881"
+        },
+        {
+          "bytes": 144017,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_64.mp4",
+          "sha256": "6c8961dd1ea523c2cb404e822dc439c1f0acee5d8e6d6880f8f17b93f3456e12"
+        },
+        {
+          "bytes": 123214,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_65.mp4",
+          "sha256": "5ec1c4d91da843d779b5e98832f393c287a1bb7d2fd41fc3dd3710c99b7417d6"
+        },
+        {
+          "bytes": 122436,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_66.mp4",
+          "sha256": "9e376a403a01da5437a19df5695fb45af29941b64b127063b754bbd2f704d84f"
+        },
+        {
+          "bytes": 123532,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_67.mp4",
+          "sha256": "32192162e2c22b117a724389fb80b0ab17cc2498cda4bfad99b7809bc152d4b8"
+        },
+        {
+          "bytes": 20567661,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_68.mp4",
+          "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"
+        },
+        {
+          "bytes": 20693764,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_69.mp4",
+          "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974"
+        },
+        {
+          "bytes": 20171956,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_70.mp4",
+          "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a"
+        },
+        {
+          "bytes": 435267,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_71.mp4",
+          "sha256": "c0621adb3dd6d2033dcebba5b5d31e3b976a4867dcf83fff672a205ee6ffb2aa"
+        },
+        {
+          "bytes": 248837,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_72.mp4",
+          "sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c"
+        },
+        {
+          "bytes": 158670,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_73.mp4",
+          "sha256": "7227c4b651f5671dd63c4ffd9a8baa319ba2d21464d988b6e9a0aa0b268d8506"
+        },
+        {
+          "bytes": 415696,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_74.mp4",
+          "sha256": "091aec507716e66be8d37b1d063b74a1de75c103426dea1771a80d22af60d578"
+        },
+        {
+          "bytes": 286235,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_75.mp4",
+          "sha256": "cb2d8ee38e7f195ddd768d32a944fb81fbceba5c0c9ceeabe84b0a1905ef666c"
+        },
+        {
+          "bytes": 407304,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_76.mp4",
+          "sha256": "5ab8939603f1ffa23b1b2cab562f8ed631bb7a41e11f62909d34952bfa44d55f"
+        },
+        {
+          "bytes": 375049,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_77.mp4",
+          "sha256": "ed0210cfad9565101aa40982c5c8cbb92d6e54a0e38e668297400e2904e2ab4e"
+        },
+        {
+          "bytes": 755533,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_78.mp4",
+          "sha256": "0328ea1577687687dabd007c70b5821a95e5d9a8178e5088708885b2eb0106b9"
+        },
+        {
+          "bytes": 460731,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_79.mp4",
+          "sha256": "023c31befc673d42d9f5f1a43274287e06fe7be73d6fa29ad75c709a2ff06135"
+        },
+        {
+          "bytes": 1386209,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_80.mp4",
+          "sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01"
+        },
+        {
+          "bytes": 435854,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_81.mp4",
+          "sha256": "1745d521146e0a848180bce2d15172285ba277c1cebf4d7ca78afb86f88a2443"
+        },
+        {
+          "bytes": 561483,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_82.mp4",
+          "sha256": "405ad6de31a85e003affd0c9397226b37669c5ab866fb0269549070a42c522d6"
+        },
+        {
+          "bytes": 2360270,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_83.mp4",
+          "sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd"
+        },
+        {
+          "bytes": 3415819,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/movie_84.mp4",
+          "sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74"
+        },
+        {
+          "bytes": 292017,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "movies/prepared_movies_manifest.json",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        {
+          "bytes": 119926,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/gameplay/blueprint_probe.json",
+          "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+        },
+        {
+          "bytes": 491557,
+          "kind": "extra",
+          "method": "hardlink",
+          "path": "analysis/video/video_inventory.json",
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+        }
+      ],
+      "generated_utc": "2027-01-01T00:26:57Z",
+      "package": {
+        "bytes": 2784952320,
+        "gp4": {
+          "bytes": 53818,
+          "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\pkg.gp4",
+          "sha256": "5a7e923507cb4799c9a8440f97db4d27e5d89d3f055f06bd983522cb0e54e8b8"
+        },
+        "magic": "7f434e54",
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "pkg_listentries": {
+          "entries": 14,
+          "has_icon0_png": true,
+          "has_param_sfo": true,
+          "log": "pkg-listentries.txt",
+          "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+        },
+        "pkg_validate": {
+          "exit_code": 0,
+          "fail_checks": 0,
+          "log": "full-package.pkg-build.txt",
+          "log_sha256": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+          "ok_checks": 28,
+          "ok_types": {
+            "Hash": 25,
+            "Limit": 1,
+            "Signature": 2
+          }
+        },
+        "sfo": {
+          "fields": {
+            "APP_VER": "1.00",
+            "CATEGORY": "gd",
+            "CONTENT_ID": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+            "TITLE": "Drunken Goddess Reflux",
+            "TITLE_ID": "DGOD00001",
+            "VERSION": "1.00"
+          },
+          "sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a"
+        },
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+      },
+      "totals": {
+        "budget_bytes": 2684354560,
+        "budget_compliant": true,
+        "budget_headroom": 121164769,
+        "loose_bytes": 118386369,
+        "pack_bytes": 2444803422,
+        "total_bytes": 2563189791
+      }
+    },
+    "sums_entries": 5
+  },
+  "reproduce": {
+    "bytes": 96268,
+    "repo_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  "runtime": {
+    "runtime_staging": true,
+    "staging_mode_requested": "runtime-complete"
+  },
+  "schema": "dgps4.p93.v21-release-verification.v1",
+  "staging_mode": "runtime-complete",
+  "summary": {
+    "failed": 1,
+    "groups": {
+      "api": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "build_info": {
+        "failed": 0,
+        "passed": 35,
+        "total": 35
+      },
+      "delivery": {
+        "failed": 0,
+        "passed": 13,
+        "total": 13
+      },
+      "extras": {
+        "failed": 1,
+        "passed": 22,
+        "total": 23
+      },
+      "files": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "final": {
+        "failed": 0,
+        "passed": 13,
+        "total": 13
+      },
+      "pkg": {
+        "failed": 0,
+        "passed": 6,
+        "total": 6
+      },
+      "pkgtool": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "report": {
+        "failed": 0,
+        "passed": 51,
+        "total": 51
+      },
+      "reproduce": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "split": {
+        "failed": 0,
+        "passed": 26,
+        "total": 26
+      }
+    },
+    "passed": 179,
+    "total": 180
+  },
+  "tag": "ps4-fake-pkg-v2.1",
+  "tool": "tools/ps4/release_gate/verify_v21_release_agent58.py",
+  "verdict": "FAIL"
+}

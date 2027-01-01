@@ -132,6 +132,65 @@ V20_PART_AB = ("IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab", 582549504,
                "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7")
 
 # ---------------------------------------------------------------------------
+# Known stale / defective final-runtime identities (never acceptable as the
+# final v2.1 runtime, even if the caller passes one of them as expected pin).
+# ---------------------------------------------------------------------------
+FORBIDDEN_ELF_SHA256: dict[str, str] = {
+    "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c":
+        "v2.0/p21 runtime ELF (forbidden)",
+    "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35":
+        "interim p92-baseline ELF (old p28 chain, not final integrated)",
+    "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8":
+        "pre-fix ELF with MSYS host-mangled shader dir C:/Program Files/Git/app0/assets/shaders",
+    "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208":
+        "pre-p95+p87 clean build ELF (superseded by canonical p95+p87 a1b86d9f)",
+}
+FORBIDDEN_EBOOT_SHA256: dict[str, str] = {
+    "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f":
+        "v2.0/p21 eboot (forbidden)",
+    "2f68c5f5cb12a0d495fb630d84c19f2b60619ee4b5a2712a954d6a803b98f126":
+        "pre-fix bad-ELF eboot (host-mangled shader dir)",
+}
+FORBIDDEN_PKG_SHA256: dict[str, str] = {
+    "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866":
+        "v2.0 pkg (forbidden)",
+    "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191":
+        "interim TEST-ONLY pkg (missing 3 boot files + stale movie manifest)",
+    "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82":
+        "retracted a13 pkg embedding bad ELF be81fbd2",
+}
+HOST_TOKEN_PATTERNS: tuple[bytes, ...] = (
+    b"c:/program files",
+    b"c:\\program files",
+    b"program files/git",
+    b"program files\\git",
+    b"git/app0",
+    b"git\\app0",
+)
+SHADER_LITERAL = b"/app0/assets/shaders"
+
+
+def scan_elf_tokens(data: bytes) -> dict[str, Any]:
+    """Scan an ELF/eboot image for Windows host-path leaks and shader literal.
+
+    Bad pre-fix builds embed ``C:/Program Files/Git/app0/assets/shaders`` (MSYS
+    path mangling); a clean build has zero host path tokens and a single
+    NUL-wrapped ``/app0/assets/shaders`` literal.
+    """
+    lowered = data.lower()
+    tokens = {pat.decode("latin-1"): lowered.count(pat)
+              for pat in HOST_TOKEN_PATTERNS if lowered.count(pat)}
+    shader_count = data.count(SHADER_LITERAL)
+    nul_count = data.count(b"\x00" + SHADER_LITERAL + b"\x00")
+    return {
+        "bytes": len(data),
+        "forbidden_host_tokens": tokens,
+        "shader_literal_count": shader_count,
+        "shader_literal_nul_wrapped_count": nul_count,
+        "shader_literal_ok": shader_count == 1 and nul_count == 1 and not tokens,
+    }
+
+# ---------------------------------------------------------------------------
 # Fixed wave-5 bundle-v2 / toolchain anchors (unchanged by the v2.1 repack).
 # ---------------------------------------------------------------------------
 PKG_NAME = "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
@@ -214,6 +273,7 @@ SHADER_NAMES = tuple(V20_SHADERS.keys())
 SHADER_FILE_RE = re.compile(r"^[a-z0-9_]+\.(?:frag|vert|geom|comp|tesc)\.sb$")
 
 RELEASE_SCHEMA = "dg.ps4-release-split/1"
+RELEASE_SCHEMA_SINGLE = "dg.ps4-release-single/1"
 REPORT_SCHEMA = "dg.ps4-package-report/1"
 REFERENCE_SCHEMA = "dg.ps4-bundle-reference/1"
 MANIFEST_SCHEMA = "dg.asset-manifest/1"
@@ -547,11 +607,22 @@ def parse_release_manifest(data: Any, allow_full_file: bool = False) -> dict[str
     manifest without split parts (no ``split`` object, or ``part_count == 0``)
     or with one part equal to the full package (``bytes``/``sha256`` ==
     ``package``) is accepted.  In that mode no split chunk ceiling applies.
+    The single-file stage schema ``dg.ps4-release-single/1`` (package + files,
+    no split/parts) is accepted only when ``allow_full_file=True``.
     """
     if not isinstance(data, dict):
         raise ValueError("manifest is not a JSON object")
-    if data.get("schema") != RELEASE_SCHEMA:
-        raise ValueError(f"schema={data.get('schema')!r} != {RELEASE_SCHEMA!r}")
+    schema = data.get("schema")
+    single_file_schema = schema == RELEASE_SCHEMA_SINGLE
+    if schema == RELEASE_SCHEMA:
+        pass
+    elif single_file_schema:
+        if not allow_full_file:
+            raise ValueError(f"schema={schema!r} is only accepted for full-file delivery "
+                             f"(--full-pkg); split release requires {RELEASE_SCHEMA!r}")
+    else:
+        raise ValueError(f"schema={schema!r} != {RELEASE_SCHEMA!r} (or {RELEASE_SCHEMA_SINGLE!r} "
+                         f"in full-file mode)")
     package = data.get("package")
     if not isinstance(package, dict):
         raise ValueError("missing package object")
@@ -568,11 +639,22 @@ def parse_release_manifest(data: Any, allow_full_file: bool = False) -> dict[str
     parts_raw = data.get("parts")
     parts: list[dict[str, Any]] = []
     full_file_shape = False
-    if allow_full_file and isinstance(split, dict) and split.get("part_count") not in (0, 1, None):
+    if single_file_schema:
+        if split is not None:
+            raise ValueError("single-file release manifest must not contain a split object")
+        if parts_raw not in (None, []):
+            count = len(parts_raw) if isinstance(parts_raw, list) else type(parts_raw).__name__
+            raise ValueError(f"single-file release manifest must not list split parts "
+                             f"(parts={count!r})")
+        chunk = limit = 0
+        part_count = 0
+        full_file_shape = True
+    elif allow_full_file and isinstance(split, dict) and split.get("part_count") not in (0, 1, None):
         raise ValueError(f"full-file delivery forbids split parts "
                          f"(split.part_count={split.get('part_count')!r})")
-    if allow_full_file and (split is None or (isinstance(split, dict)
-                                              and split.get("part_count") in (0, 1))):
+    if not single_file_schema and allow_full_file and (
+            split is None or (isinstance(split, dict)
+                              and split.get("part_count") in (0, 1))):
         if split is None:
             chunk = limit = 0
             part_count = 0
@@ -604,7 +686,7 @@ def parse_release_manifest(data: Any, allow_full_file: bool = False) -> dict[str
                 raise ValueError("full-file single part must equal package sha256/bytes")
             parts.append({"index": 0, "name": name, "bytes": size, "sha256": sha})
         full_file_shape = True
-    else:
+    elif not single_file_schema:
         if not isinstance(split, dict):
             raise ValueError("missing split object")
         chunk = split.get("chunk_bytes")
@@ -661,7 +743,8 @@ def parse_release_manifest(data: Any, allow_full_file: bool = False) -> dict[str
         if required not in seen:
             raise ValueError(f"manifest.files missing required {required!r}")
     return {
-        "schema": RELEASE_SCHEMA,
+        "schema": schema,
+        "single_file": single_file_schema,
         "package": {"name": pkg_name, "bytes": pkg_bytes, "sha256": pkg_sha, "magic": PKG_MAGIC},
         "split": {"chunk_bytes": chunk, "part_limit_bytes": limit,
                   "part_count": part_count, "full_file": full_file_shape},
@@ -1036,14 +1119,18 @@ def join_parts(parts: list[dict[str, Any]], files: dict[str, Path], out_path: Pa
 
 
 def verify_runtime_staging(checks: Checks, extracted: dict[str, dict[str, Any]],
-                           report: dict[str, Any]) -> dict[str, Any]:
+                           report: dict[str, Any],
+                           expected_manifest_sha256: str | None = None,
+                           expected_manifest_bytes: int | None = None) -> dict[str, Any]:
     """Fail-closed checks for the runtime-complete /app0 staging shape (321 extras).
 
     Recomputes from the extracted tree: the 3 boot-required files pinned in
     RUNTIME_BOOT_FILES, three identical prepared-movies manifest copies (not
     the stale action-policy 1df0c144 manifest), and 85/85 movie payloads whose
     bytes/sha256/MP4 tkhd dimensions agree with the manifest entries and are
-    uniformly 1280x720.
+    uniformly 1280x720.  When supplied, every manifest copy must also equal the
+    canonical regenerated uniform720 manifest sha256/bytes pin (370f53cf... /
+    292017 for the final v2.1 rebuild).
     """
     out: dict[str, Any] = {"boot": {}, "manifest_copies": {}, "movies": {}}
     extras = (report.get("staging") or {}).get("extras") or []
@@ -1092,6 +1179,18 @@ def verify_runtime_staging(checks: Checks, extracted: dict[str, dict[str, Any]],
                    f"sha256={first['sha256']} must differ from stale action-policy "
                    f"{PREPARED_MOVIES_SHA256}")
     out["manifest_copies"] = {"copies": copies, "unique_hashes": unique_hashes}
+    if expected_manifest_sha256 is not None:
+        got_hashes = [copies[r]["sha256"] for r in sorted(copies)]
+        checks.add("runtime", "runtime.manifest.expected_sha256",
+                   len(copies) == len(RUNTIME_MANIFEST_RELPATHS)
+                   and all(c["sha256"] == expected_manifest_sha256 for c in copies.values()),
+                   f"actual={got_hashes} expected={expected_manifest_sha256}")
+        if expected_manifest_bytes is not None:
+            got_bytes = [copies[r]["bytes"] for r in sorted(copies)]
+            checks.add("runtime", "runtime.manifest.expected_bytes",
+                       len(copies) == len(RUNTIME_MANIFEST_RELPATHS)
+                       and all(c["bytes"] == expected_manifest_bytes for c in copies.values()),
+                       f"actual={got_bytes} expected={expected_manifest_bytes}")
     return out
 
 
@@ -1190,7 +1289,9 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
                           reference_dir: Path | None,
                           expected_shader_hashes: dict[str, str] | None,
                           expected_eboot: dict[str, Any],
-                          runtime_staging: bool = False) -> dict[str, Any]:
+                          runtime_staging: bool = False,
+                          expected_manifest_sha256: str | None = None,
+                          expected_manifest_bytes: int | None = None) -> dict[str, Any]:
     """Hash every extracted uroot file and cross-check report/reference/extras."""
     extracted: dict[str, dict[str, Any]] = {}
     if not root.is_dir():
@@ -1240,6 +1341,7 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
     # eboot.bin inside PKG.
     eboot_rel = "eboot.bin"
     eb = extracted.get(eboot_rel)
+    eboot_scan: dict[str, Any] = {}
     if eb:
         checks.eq("final", "pkg.eboot.sha256_report", eb["sha256"],
                   report.get("app", {}).get("eboot", {}).get("sha256"))
@@ -1248,6 +1350,20 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
         checks.eq("final", "pkg.eboot.magic", magic_of(root / eboot_rel), FSELF_MAGIC)
         checks.add("final", "pkg.eboot.not_v20", eb["sha256"] != V20_EBOOT_SHA256,
                    f"extracted eboot sha256={eb['sha256']} must differ from v2.0 {V20_EBOOT_SHA256}")
+        checks.add("final", "pkg.eboot.not_forbidden",
+                   eb["sha256"] not in FORBIDDEN_EBOOT_SHA256,
+                   f"extracted eboot sha256={eb['sha256']} "
+                   f"reason={FORBIDDEN_EBOOT_SHA256.get(eb['sha256'], 'ok')}")
+        eboot_bytes = (root / eboot_rel).read_bytes()
+        eboot_scan = scan_elf_tokens(eboot_bytes)
+        checks.add("elfscan", "pkg.eboot.no_forbidden_host_tokens",
+                   not eboot_scan["forbidden_host_tokens"],
+                   f"tokens={eboot_scan['forbidden_host_tokens']}")
+        checks.add("elfscan", "pkg.eboot.shader_literal_nul_wrapped",
+                   eboot_scan["shader_literal_count"] == 1
+                   and eboot_scan["shader_literal_nul_wrapped_count"] == 1,
+                   f"shader_literal={eboot_scan['shader_literal_count']} "
+                   f"nul_wrapped={eboot_scan['shader_literal_nul_wrapped_count']}")
         if expected_eboot:
             checks.eq("final", "pkg.eboot.expected", eb["sha256"], expected_eboot.get("sha256"))
     else:
@@ -1304,7 +1420,10 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
 
     runtime_info: dict[str, Any] = {}
     if runtime_staging:
-        runtime_info = verify_runtime_staging(checks, extracted, report)
+        runtime_info = verify_runtime_staging(
+            checks, extracted, report,
+            expected_manifest_sha256=expected_manifest_sha256,
+            expected_manifest_bytes=expected_manifest_bytes)
         movies_info = verify_runtime_movies(checks, root, extracted)
         runtime_info["movies"] = movies_info
 
@@ -1352,7 +1471,8 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
         checks.add("pkg", f"pkg.appfile.{rel}", rel in extracted, rel)
 
     return {"files": len(extracted), "mismatches": mismatches,
-            "eboot": extracted.get(eboot_rel), "runtime": runtime_info,
+            "eboot": extracted.get(eboot_rel), "eboot_scan": eboot_scan,
+            "runtime": runtime_info,
             "shaders": {name: extracted.get(f"assets/shaders/{name}")
                         for name in shader_names}}
 
@@ -1384,6 +1504,8 @@ def verify_local_release(
     staging_mode: str = "minimal",
     expected_pkg_sha256: str | None = None,
     expected_pkg_bytes: int | None = None,
+    expected_manifest_sha256: str | None = None,
+    expected_manifest_bytes: int | None = None,
 ) -> dict[str, Any]:
     """Verify a local release directory / downloaded asset set. Mutates checks."""
     full_file_mode = full_pkg_path is not None
@@ -1504,7 +1626,12 @@ def verify_local_release(
         try:
             manifest = parse_release_manifest(json.loads(mf_path.read_text(encoding="utf-8")),
                                               allow_full_file=full_file_mode)
-            checks.add("split", "manifest.parse", True, "ok")
+            checks.add("split", "manifest.parse", True,
+                       f"schema={manifest['schema']} single_file={manifest.get('single_file', False)}")
+            checks.add("split", "manifest.schema",
+                       manifest["schema"] in (RELEASE_SCHEMA, RELEASE_SCHEMA_SINGLE)
+                       and (manifest["schema"] != RELEASE_SCHEMA_SINGLE or full_file_mode),
+                       manifest["schema"])
         except (OSError, ValueError) as exc:
             checks.add("split", "manifest.parse", False, str(exc))
     elif full_file_mode:
@@ -1536,6 +1663,10 @@ def verify_local_release(
             checks.add("delivery", "delivery.manifest_no_split_parts",
                        not non_full_parts and len(parts) <= 1,
                        f"parts={[p['name'] for p in parts]}")
+            if manifest.get("single_file"):
+                checks.add("delivery", "delivery.manifest_single_file",
+                           manifest["schema"] == RELEASE_SCHEMA_SINGLE and not parts,
+                           f"schema={manifest['schema']} parts={len(parts)}")
         out["report"]["manifest"] = manifest
         # Shipped metadata file hashes vs manifest.files.
         listed = {item["name"]: item for item in manifest["files"]}
@@ -1565,6 +1696,8 @@ def verify_local_release(
         # Exact file set = parts + manifest + sums + manifest.files.
         expected_set = ({p["name"] for p in parts if p["name"] != PKG_NAME}
                         | {MANIFEST_NAME, SUMS_NAME} | set(listed))
+        if full_file_mode and manifest.get("single_file") and PKG_NAME in file_info_map:
+            expected_set |= {PKG_NAME}
         checks.eq("split", "split.file_set_exact", set(file_info_map), expected_set,
                   f"extra={sorted(set(file_info_map) - expected_set)} "
                   f"missing={sorted(expected_set - set(file_info_map))}")
@@ -1599,9 +1732,13 @@ def verify_local_release(
                 checks.eq("delivery", "delivery.sums_full_pkg_bytes",
                           int(m.group(1)), full_info["bytes"])
         if full_file_mode:
-            required_sums = ({p["name"] for p in parts if p["name"] != PKG_NAME}
-                             | {REPORT_NAME, BUILD_INFO_NAME, REPRODUCE_NAME,
-                                MANIFEST_NAME}) if manifest else set()
+            if manifest and manifest.get("single_file"):
+                required_sums = {PKG_NAME, REPORT_NAME, BUILD_INFO_NAME,
+                                 REPRODUCE_NAME, MANIFEST_NAME}
+            else:
+                required_sums = ({p["name"] for p in parts if p["name"] != PKG_NAME}
+                                 | {REPORT_NAME, BUILD_INFO_NAME, REPRODUCE_NAME,
+                                    MANIFEST_NAME}) if manifest else set()
         else:
             required_sums = ({p["name"] for p in parts}
                              | {REPORT_NAME, BUILD_INFO_NAME, REPRODUCE_NAME,
@@ -1650,10 +1787,18 @@ def verify_local_release(
                   "package-report app.elf.sha256 must equal the expected final p92 ELF")
         checks.add("final", "elf.report_not_v20", elf.get("sha256") != V20_ELF_SHA256,
                    f"report ELF sha256={elf.get('sha256')} must differ from v2.0 {V20_ELF_SHA256}")
+        checks.add("final", "elf.report_not_forbidden",
+                   elf.get("sha256") not in FORBIDDEN_ELF_SHA256,
+                   f"report ELF sha256={elf.get('sha256')} "
+                   f"reason={FORBIDDEN_ELF_SHA256.get(str(elf.get('sha256')), 'ok')}")
         if expected_elf_bytes is not None:
             checks.eq("final", "elf.report_bytes_expected", elf.get("bytes"), expected_elf_bytes)
         checks.add("final", "eboot.report_not_v20", eboot.get("sha256") != V20_EBOOT_SHA256,
                    f"report eboot sha256={eboot.get('sha256')} must differ from v2.0")
+        checks.add("final", "eboot.report_not_forbidden",
+                   eboot.get("sha256") not in FORBIDDEN_EBOOT_SHA256,
+                   f"report eboot sha256={eboot.get('sha256')} "
+                   f"reason={FORBIDDEN_EBOOT_SHA256.get(str(eboot.get('sha256')), 'ok')}")
         checks.add("report", "report.elf.bytes_positive",
                    is_int(elf.get("bytes")) and elf.get("bytes", 0) > 0, f"elf bytes={elf.get('bytes')}")
         checks.add("report", "report.eboot.bytes_positive",
@@ -1820,11 +1965,19 @@ def verify_local_release(
                   bi.get("elf_sha256"), expected_elf_sha256)
         checks.add("final", "build_info.elf_not_v20", bi.get("elf_sha256") != V20_ELF_SHA256,
                    f"build-info elf_sha256={bi.get('elf_sha256')} must differ from v2.0")
+        checks.add("final", "build_info.elf_not_forbidden",
+                   bi.get("elf_sha256") not in FORBIDDEN_ELF_SHA256,
+                   f"build-info elf_sha256={bi.get('elf_sha256')} "
+                   f"reason={FORBIDDEN_ELF_SHA256.get(str(bi.get('elf_sha256')), 'ok')}")
         if expected_elf_bytes is not None:
             checks.eq("final", "build_info.elf_bytes_expected",
                       bi.get("elf_bytes"), str(expected_elf_bytes))
         checks.add("final", "build_info.eboot_not_v20", bi.get("eboot_sha256") != V20_EBOOT_SHA256,
                    f"build-info eboot_sha256={bi.get('eboot_sha256')} must differ from v2.0")
+        checks.add("final", "build_info.eboot_not_forbidden",
+                   bi.get("eboot_sha256") not in FORBIDDEN_EBOOT_SHA256,
+                   f"build-info eboot_sha256={bi.get('eboot_sha256')} "
+                   f"reason={FORBIDDEN_EBOOT_SHA256.get(str(bi.get('eboot_sha256')), 'ok')}")
         checks.eq("build_info", "build_info.eboot_matches_report",
                   bi.get("eboot_sha256"), out.get("expected_eboot", {}).get("sha256"))
         checks.eq("build_info", "build_info.eboot_bytes_matches_report",
@@ -1930,6 +2083,10 @@ def verify_local_release(
             checks.eq("pkg", "pkg.full_file.magic", full_info["magic"], PKG_MAGIC)
             checks.add("pkg", "pkg.full_file.not_v20", full_info["sha256"] != V20_PKG_SHA256,
                        "full pkg sha256 must differ from v2.0 PKG")
+            checks.add("pkg", "pkg.full_file.not_forbidden",
+                       full_info["sha256"] not in FORBIDDEN_PKG_SHA256,
+                       f"full pkg sha256={full_info['sha256']} "
+                       f"reason={FORBIDDEN_PKG_SHA256.get(full_info['sha256'], 'ok')}")
             checks.add("pkg", "pkg.full_file.not_interim",
                        "TEST-INCOMPLETE-NOT-RELEASE" not in full_pkg_path.name
                        and (delivery_meta is None or "TEST-INCOMPLETE-NOT-RELEASE"
@@ -1942,6 +2099,10 @@ def verify_local_release(
             if expected_elf_sha256:
                 checks.add("final", "elf.expected_not_v20", expected_elf_sha256 != V20_ELF_SHA256,
                            "expected final ELF must differ from the old p21 ELF")
+                checks.add("final", "elf.expected_not_forbidden",
+                           expected_elf_sha256 not in FORBIDDEN_ELF_SHA256,
+                           f"expected ELF sha256={expected_elf_sha256} "
+                           f"reason={FORBIDDEN_ELF_SHA256.get(expected_elf_sha256, 'ok')}")
         else:
             checks.add("pkg", "pkg.full_file", False, f"missing full package {full_pkg_path}")
     elif have_all_parts:
@@ -1954,9 +2115,17 @@ def verify_local_release(
         checks.eq("pkg", "pkg.joined.magic", magic_of(joined_path), PKG_MAGIC)
         checks.add("pkg", "pkg.joined.not_v20", joined["sha256"] != V20_PKG_SHA256,
                    "joined sha256 must differ from v2.0 PKG")
+        checks.add("pkg", "pkg.joined.not_forbidden",
+                   joined["sha256"] not in FORBIDDEN_PKG_SHA256,
+                   f"joined sha256={joined['sha256']} "
+                   f"reason={FORBIDDEN_PKG_SHA256.get(joined['sha256'], 'ok')}")
         if expected_elf_sha256:
             checks.add("final", "elf.expected_not_v20", expected_elf_sha256 != V20_ELF_SHA256,
                        "expected final ELF must differ from the old p21 ELF")
+            checks.add("final", "elf.expected_not_forbidden",
+                       expected_elf_sha256 not in FORBIDDEN_ELF_SHA256,
+                       f"expected ELF sha256={expected_elf_sha256} "
+                       f"reason={FORBIDDEN_ELF_SHA256.get(expected_elf_sha256, 'ok')}")
     else:
         checks.add("pkg", "pkg.joined", False, "not all split parts available to join")
     out["joined"] = joined_info
@@ -2009,7 +2178,9 @@ def verify_local_release(
             extracted = verify_extracted_tree(
                 checks, extract_dir / "uroot", report, reference_dir,
                 expected_shader_hashes, out.get("expected_eboot", {}),
-                runtime_staging=runtime_staging)
+                runtime_staging=runtime_staging,
+                expected_manifest_sha256=expected_manifest_sha256,
+                expected_manifest_bytes=expected_manifest_bytes)
             out["extract"] = {k: v for k, v in extracted.items() if k != "shaders"}
             out["extract"]["shaders"] = {
                 name: (info["sha256"] if info else None)
@@ -2023,8 +2194,22 @@ def verify_local_release(
                 if elf_path.is_file():
                     info = file_info(elf_path)
                     checks.eq("final", "elf.file.sha256", info["sha256"], expected_elf_sha256)
+                    checks.add("final", "elf.file.not_forbidden",
+                               info["sha256"] not in FORBIDDEN_ELF_SHA256,
+                               f"elf file sha256={info['sha256']} "
+                               f"reason={FORBIDDEN_ELF_SHA256.get(info['sha256'], 'ok')}")
                     if expected_elf_bytes is not None:
                         checks.eq("final", "elf.file.bytes", info["bytes"], expected_elf_bytes)
+                    elf_scan = scan_elf_tokens(elf_path.read_bytes())
+                    out["elf_scan"] = elf_scan
+                    checks.add("elfscan", "elf.file.no_forbidden_host_tokens",
+                               not elf_scan["forbidden_host_tokens"],
+                               f"tokens={elf_scan['forbidden_host_tokens']}")
+                    checks.add("elfscan", "elf.file.shader_literal_nul_wrapped",
+                               elf_scan["shader_literal_count"] == 1
+                               and elf_scan["shader_literal_nul_wrapped_count"] == 1,
+                               f"shader_literal={elf_scan['shader_literal_count']} "
+                               f"nul_wrapped={elf_scan['shader_literal_nul_wrapped_count']}")
                     eboot_file = extract_dir / "uroot" / "eboot.bin"
                     eboot_bytes = eboot_file.read_bytes() if eboot_file.is_file() else b""
                     report_elf = (((report.get("app") or {}).get("elf") or {}).get("path")
@@ -2342,6 +2527,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
     expected_pkg_bytes = getattr(args, "expected_pkg_bytes", None)
     if expected_pkg_bytes is not None and expected_pkg_bytes <= 0:
         raise SystemExit("error: --expected-pkg-bytes must be positive")
+    expected_manifest_sha = getattr(args, "expected_runtime_manifest_sha256", None)
+    if expected_manifest_sha is not None:
+        expected_manifest_sha = expected_manifest_sha.strip().lower()
+        if not is_hash(expected_manifest_sha):
+            raise SystemExit("error: --expected-runtime-manifest-sha256 is not a 64-hex sha256: "
+                             f"{expected_manifest_sha!r}")
+    expected_manifest_bytes = getattr(args, "expected_runtime_manifest_bytes", None)
+    if expected_manifest_bytes is not None and expected_manifest_bytes <= 0:
+        raise SystemExit("error: --expected-runtime-manifest-bytes must be positive")
     staging_mode = getattr(args, "staging_mode", "auto") or "auto"
 
     out = verify_local_release(
@@ -2365,6 +2559,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
         staging_mode=staging_mode,
         expected_pkg_sha256=expected_pkg_sha,
         expected_pkg_bytes=expected_pkg_bytes,
+        expected_manifest_sha256=expected_manifest_sha,
+        expected_manifest_bytes=expected_manifest_bytes,
     )
 
     verdict, exit_code, final_ok = _verdict(checks)
@@ -2395,6 +2591,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
         "forbidden_v20": {"tag": V20_TAG, "release_id": V20_RELEASE_ID,
                           "pkg_sha256": V20_PKG_SHA256, "elf_sha256": V20_ELF_SHA256,
                           "eboot_sha256": V20_EBOOT_SHA256},
+        "forbidden_identities": {"elf": FORBIDDEN_ELF_SHA256,
+                                 "eboot": FORBIDDEN_EBOOT_SHA256,
+                                 "pkg": FORBIDDEN_PKG_SHA256},
         "release_api": release_api,
         "downloads": download_events,
         "files": out.get("files", {}),
@@ -2404,12 +2603,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
         "runtime": out.get("runtime", {}),
         "staging_mode": staging_mode,
         "expected_pkg": {"sha256": expected_pkg_sha, "bytes": expected_pkg_bytes},
+        "expected_runtime_manifest": {"sha256": expected_manifest_sha,
+                                      "bytes": expected_manifest_bytes},
         "pkgtool": out.get("pkgtool", {}),
         "extract": out.get("extract", {}),
         "report": out.get("report", {}),
         "build_info": out.get("build_info", {}),
         "reproduce": out.get("reproduce", {}),
         "elf_proof": out.get("elf_proof", {}),
+        "elf_scan": out.get("elf_scan", {}),
         "p30_verifier": out.get("p30_verifier", {}),
         "summary": summary,
         "checks": checks.items,
@@ -2467,6 +2669,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="expected sha256 of the single full .pkg")
     parser.add_argument("--expected-pkg-bytes", type=int, default=None,
                         help="expected byte size of the single full .pkg")
+    parser.add_argument("--expected-runtime-manifest-sha256", default=None,
+                        help="runtime-complete final: expected sha256 of the regenerated "
+                             "uniform720 prepared_movies_manifest.json (all 3 copies)")
+    parser.add_argument("--expected-runtime-manifest-bytes", type=int, default=None,
+                        help="runtime-complete final: expected byte size of each prepared "
+                             "movies manifest copy")
     parser.add_argument("--api-json", default=None,
                         help="saved GitHub release JSON (with --local-release-dir)")
     parser.add_argument("--offline", action="store_true",

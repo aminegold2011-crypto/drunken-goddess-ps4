@@ -462,6 +462,47 @@ class TestExpectedElf(unittest.TestCase):
             self.assertIn("p92.json", source)
 
 
+class TestForbiddenIdentitiesAndTokenScan(unittest.TestCase):
+    def test_scan_elf_tokens_clean_and_host_mangled(self) -> None:
+        clean = b"\x7fELF" + b"\x00" * 16 + b"\x00/app0/assets/shaders\x00" + b"\x00" * 8
+        scan = v.scan_elf_tokens(clean)
+        self.assertTrue(scan["shader_literal_ok"])
+        self.assertEqual(scan["forbidden_host_tokens"], {})
+        self.assertEqual(scan["shader_literal_count"], 1)
+        bad = (b"\x7fELF" + b"\x00" * 16
+               + b"C:/Program Files/Git/app0/assets/shaders\x00")
+        scan = v.scan_elf_tokens(bad)
+        self.assertFalse(scan["shader_literal_ok"])
+        self.assertTrue(scan["forbidden_host_tokens"])
+        self.assertIn("shader_literal_nul_wrapped_count", scan)
+        # Duplicated shader literals are also rejected (must be a single NUL-wrapped copy).
+        dup = clean + b"\x00/app0/assets/shaders\x00"
+        scan = v.scan_elf_tokens(dup)
+        self.assertFalse(scan["shader_literal_ok"])
+        self.assertEqual(scan["shader_literal_count"], 2)
+
+    def test_forbidden_pins_are_recorded_and_stale_pin_allowed_for_verdict(self) -> None:
+        stale = "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35"
+        bad = "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+        self.assertIn(stale, v.FORBIDDEN_ELF_SHA256)
+        self.assertIn(bad, v.FORBIDDEN_ELF_SHA256)
+        self.assertIn("14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+                      v.FORBIDDEN_PKG_SHA256)
+        # Stale/defective ELF pins are accepted by load_expected_elf so the
+        # verifier can emit OLD_RUNTIME (exit 3) instead of crashing; the
+        # `final` group checks then fail on elf.expected_not_forbidden.
+        args = argparse.Namespace(expected_elf_sha256=stale, expected_elf_bytes=7950664,
+                                  p92_evidence=None)
+        got, size, _ = v.load_expected_elf(args)
+        self.assertEqual(got, stale)
+        self.assertEqual(size, 7950664)
+        # The v2.0/p21 pin remains an immediate hard refusal (existing behavior).
+        with self.assertRaises(SystemExit):
+            v.load_expected_elf(argparse.Namespace(
+                expected_elf_sha256=v.V20_ELF_SHA256, expected_elf_bytes=None,
+                p92_evidence=None))
+
+
 class TestFailClosedCli(unittest.TestCase):
     def test_incomplete_local_dir_fails_closed(self) -> None:
         """An empty/missing release dir must not PASS and must report failures."""
@@ -568,6 +609,61 @@ class TestFullFileManifest(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.parse_release_manifest(self._full_manifest())
 
+    def _single_manifest(self) -> dict:
+        pkg = b"\x7fCNT" + bytes(596)
+        return {
+            "schema": "dg.ps4-release-single/1",
+            "generated_utc": "2027-01-01T00:55:25Z",
+            "package": {"name": v.PKG_NAME, "bytes": len(pkg),
+                        "sha256": sha(pkg), "magic": "7f434e54"},
+            "files": [
+                {"name": "package-report.json", "bytes": 10, "sha256": sha(b"0123456789")},
+                {"name": "build-info.txt", "bytes": 10, "sha256": sha(b"abcdefghij")},
+                {"name": "reproduce.sh", "bytes": 10, "sha256": sha(b"klmnopqrst")},
+            ],
+        }
+
+    def test_accepts_single_file_schema_only_in_full_file_mode(self) -> None:
+        parsed = v.parse_release_manifest(self._single_manifest(), allow_full_file=True)
+        self.assertEqual(parsed["schema"], v.RELEASE_SCHEMA_SINGLE)
+        self.assertTrue(parsed["single_file"])
+        self.assertEqual(parsed["parts"], [])
+        self.assertEqual(parsed["split"]["part_count"], 0)
+        self.assertTrue(parsed["split"]["full_file"])
+        # Split release mode must not accept the single-file schema (fail closed).
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(self._single_manifest())
+
+    def test_single_file_schema_rejects_split_object_or_parts(self) -> None:
+        m = self._single_manifest()
+        m["split"] = {"chunk_bytes": 300, "part_size_limit_bytes": 1000, "part_count": 0}
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(m, allow_full_file=True)
+        m = self._single_manifest()
+        m["parts"] = [{"name": v.PKG_NAME + ".part-aa", "bytes": 10, "sha256": "a" * 64}]
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(m, allow_full_file=True)
+        m = self._single_manifest()
+        m["parts"] = []
+        parsed = v.parse_release_manifest(m, allow_full_file=True)
+        self.assertEqual(parsed["parts"], [])
+        # Unknown schema is still rejected.
+        m = self._single_manifest()
+        m["schema"] = "dg.ps4-release-single/2"
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(m, allow_full_file=True)
+
+    def test_single_file_schema_requires_metadata_and_matching_package(self) -> None:
+        m = self._single_manifest()
+        m["files"] = [f for f in m["files"] if f["name"] != "reproduce.sh"]
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(m, allow_full_file=True)
+        m = self._single_manifest()
+        m["package"]["sha256"] = "0" * 64
+        m["package"]["bytes"] = -1
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(m, allow_full_file=True)
+
 
 class TestRuntimeStaging(unittest.TestCase):
     def test_file_info_digests(self) -> None:
@@ -670,6 +766,36 @@ class TestRuntimeStaging(unittest.TestCase):
         self.assertEqual(checks.failures(), [], checks.failures())
         self.assertEqual(out["manifest_copies"]["unique_hashes"], ["b" * 64])
 
+    def test_verify_runtime_staging_expected_manifest_pin(self) -> None:
+        from unittest import mock
+        boot = (("analysis/x.json", 10, "a" * 64),)
+        extracted = {"analysis/x.json": {"bytes": 10, "sha256": "a" * 64}}
+        extras = [{"path": "analysis/x.json", "bytes": 10, "sha256": "a" * 64}]
+        fresh = {"bytes": 292017, "sha256": "b" * 64}
+        for rel in v.RUNTIME_MANIFEST_RELPATHS:
+            extracted[rel] = dict(fresh)
+            extras.append({"path": rel, **fresh})
+        with mock.patch.object(v, "RUNTIME_BOOT_FILES", boot):
+            checks = v.Checks()
+            v.verify_runtime_staging(checks, extracted, {"staging": {"extras": extras}},
+                                     expected_manifest_sha256="b" * 64,
+                                     expected_manifest_bytes=292017)
+            self.assertEqual(checks.failures(), [], checks.failures())
+            # Wrong pinned sha/bytes must fail closed.
+            checks = v.Checks()
+            v.verify_runtime_staging(checks, extracted, {"staging": {"extras": extras}},
+                                     expected_manifest_sha256="c" * 64,
+                                     expected_manifest_bytes=165744)
+            failed = {f["id"] for f in checks.failures()}
+            self.assertIn("runtime.manifest.expected_sha256", failed)
+            self.assertIn("runtime.manifest.expected_bytes", failed)
+            # No manifest copies with a pin supplied must also fail.
+            checks = v.Checks()
+            v.verify_runtime_staging(checks, {}, {"staging": {"extras": []}},
+                                     expected_manifest_sha256="b" * 64)
+            failed = {f["id"] for f in checks.failures()}
+            self.assertIn("runtime.manifest.expected_sha256", failed)
+
 
 class TestFullFileCli(unittest.TestCase):
     def test_full_file_cli_checks_and_interim_label_fail(self) -> None:
@@ -715,6 +841,19 @@ class TestFullFileCli(unittest.TestCase):
             self.assertTrue(by_id["delivery.md5"]["ok"])
             self.assertTrue(by_id["api.metadata"]["ok"])
             self.assertEqual(result["verdict"], "FAIL")
+
+    def test_invalid_expected_runtime_manifest_pin_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                v.main(["--expected-elf-sha256", "6" * 64,
+                        "--local-release-dir", tmp, "--offline",
+                        "--expected-runtime-manifest-sha256", "not-a-hash",
+                        "--work-dir", str(Path(tmp) / "work")])
+            with self.assertRaises(SystemExit):
+                v.main(["--expected-elf-sha256", "6" * 64,
+                        "--local-release-dir", tmp, "--offline",
+                        "--expected-runtime-manifest-bytes", "0",
+                        "--work-dir", str(Path(tmp) / "work")])
 
 
 if __name__ == "__main__":

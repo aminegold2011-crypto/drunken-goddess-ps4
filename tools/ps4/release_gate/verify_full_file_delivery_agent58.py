@@ -22,6 +22,9 @@ Modes
 ``--mode generic``:
   * verifies against the caller-provided --expected-sha256/--expected-bytes
     (used for the final v2.1 full-file delivery once published).
+  * delivery metadata (if given): gofile downloadPage, safecode contentCode,
+    .pkg name, matching size and (when present) sha256/md5; label is optional
+    but must NOT carry the interim ``TEST-INCOMPLETE-NOT-RELEASE`` marker.
 """
 
 from __future__ import annotations
@@ -112,15 +115,28 @@ def audit_delivery_metadata(checks: "Checks", meta: dict[str, Any],
                else isinstance(name, str) and name.endswith(".pkg"),
                f"name={name!r}")
     checks.eq("delivery", "delivery.size", meta.get("size"), observed["bytes"])
+    advertised = meta.get("sha256")
     if mode == "interim":
         checks.eq("delivery", "delivery.md5", meta.get("md5"), observed["md5"])
         checks.eq("delivery", "delivery.md5_pin", observed["md5"], INTERIM_PKG_MD5)
-        advertised = meta.get("sha256")
         if advertised is not None:
             checks.eq("delivery", "delivery.sha256", advertised, observed["sha256"])
-    if isinstance(meta.get("label"), str):
-        checks.add("delivery", "delivery.label_metadata",
-                   SUBJECT_LABEL in meta["label"], f"label={meta['label']!r}")
+        if isinstance(meta.get("label"), str):
+            checks.add("delivery", "delivery.label_metadata",
+                       SUBJECT_LABEL in meta["label"], f"label={meta['label']!r}")
+    else:
+        # Final/generic delivery: label is optional, but the interim marker is
+        # forbidden in both label and filename; advertised hashes must match.
+        if isinstance(meta.get("label"), str):
+            checks.add("delivery", "delivery.label_metadata",
+                       SUBJECT_LABEL not in meta["label"],
+                       f"label={meta['label']!r} (final delivery must not carry interim label)")
+        checks.add("delivery", "delivery.name_not_interim",
+                   SUBJECT_LABEL not in str(name), f"name={name!r}")
+        if advertised is not None:
+            checks.eq("delivery", "delivery.sha256", advertised, observed["sha256"])
+        if meta.get("md5") is not None:
+            checks.eq("delivery", "delivery.md5", meta.get("md5"), observed["md5"])
 
 
 def run(args: argparse.Namespace) -> int:

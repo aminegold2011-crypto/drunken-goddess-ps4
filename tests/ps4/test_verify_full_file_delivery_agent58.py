@@ -142,6 +142,61 @@ class DeliveryToolTests(unittest.TestCase):
         self.assertEqual(rc, 0, data.get("failures"))
         self.assertEqual(data["verdict"], "FULL_FILE_DELIVERY_PASS")
 
+    def _final_fixture(self) -> tuple[Path, str]:
+        final_name = "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+        final_pkg = self.tmp / final_name
+        self.pkg.rename(final_pkg)
+        self.pkg = final_pkg
+        self._write_meta(name=final_name, downloadPage="https://gofile.io/d/mIkbc6ge",
+                         contentCode="mIkbc6ge",
+                         label="final single-file release (official link)")
+        return final_pkg, final_name
+
+    def test_generic_final_metadata_pass(self) -> None:
+        self._final_fixture()
+        rc, data = self.run_tool("--expected-sha256", self.sha,
+                                 "--expected-bytes", str(self.size),
+                                 mode="generic")
+        self.assertEqual(rc, 0, data.get("failures"))
+        self.assertEqual(data["verdict"], "FULL_FILE_DELIVERY_PASS")
+        names = {c["name"] for c in data["checks"] if c["ok"]}
+        self.assertIn("delivery.contentCode", names)
+        self.assertIn("delivery.sha256", names)
+        self.assertIn("delivery.md5", names)
+        self.assertIn("delivery.name_not_interim", names)
+
+    def test_generic_final_rejects_interim_label_or_name(self) -> None:
+        self._final_fixture()
+        self._write_meta(name=self.pkg.name, downloadPage="https://gofile.io/d/mIkbc6ge",
+                         contentCode="mIkbc6ge", label="TEST-INCOMPLETE-NOT-RELEASE (bad)")
+        rc, data = self.run_tool("--expected-sha256", self.sha,
+                                 "--expected-bytes", str(self.size),
+                                 mode="generic")
+        self.assertEqual(rc, 1)
+        self.assertTrue(any(f["name"] == "delivery.label_metadata" for f in data["failures"]))
+        self._write_meta(name="TEST-INCOMPLETE-NOT-RELEASE-x.pkg",
+                         downloadPage="https://gofile.io/d/mIkbc6ge",
+                         contentCode="mIkbc6ge", label="final")
+        rc, data = self.run_tool("--expected-sha256", self.sha,
+                                 "--expected-bytes", str(self.size),
+                                 mode="generic")
+        self.assertEqual(rc, 1)
+        self.assertTrue(any(f["name"] == "delivery.name_not_interim"
+                            for f in data["failures"]))
+
+    def test_generic_final_rejects_hash_mismatch(self) -> None:
+        self._final_fixture()
+        self._write_meta(name=self.pkg.name, downloadPage="https://gofile.io/d/mIkbc6ge",
+                         contentCode="mIkbc6ge", label="final",
+                         sha256="0" * 64, md5="0" * 32)
+        rc, data = self.run_tool("--expected-sha256", self.sha,
+                                 "--expected-bytes", str(self.size),
+                                 mode="generic")
+        self.assertEqual(rc, 1)
+        names = {f["name"] for f in data["failures"]}
+        self.assertIn("delivery.sha256", names)
+        self.assertIn("delivery.md5", names)
+
 
 if __name__ == "__main__":
     unittest.main()
