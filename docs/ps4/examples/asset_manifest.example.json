@@ -1,0 +1,280 @@
+{
+  "schema": "dg.asset-manifest/1",
+  "manifest_version": 1,
+  "game_id": "drunken-goddess-reflux",
+  "build_id": "synthetic-example-0001",
+  "generated_utc": "2026-12-29T00:00:00Z",
+  "generator": "c08-example-generator/1.0",
+  "asset_root": "/app0/assets",
+  "byte_order": "little",
+  "alignment_policy": {
+    "min_entry_alignment": 16,
+    "page_alignment": 4096,
+    "direct_memory_alignment": 2097152
+  },
+  "io_hints": {
+    "default_chunk_bytes": 262144,
+    "worker_threads": 2,
+    "max_open_fds": 32
+  },
+  "packs": [
+    {
+      "id": "core",
+      "path": "packs/core.dgpack",
+      "kind": "core",
+      "bytes": 1048576,
+      "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+      "priority": 0
+    },
+    {
+      "id": "textures",
+      "path": "packs/textures.dgpack",
+      "kind": "texture",
+      "bytes": 2097152,
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "priority": 128
+    },
+    {
+      "id": "audio",
+      "path": "packs/audio.dgpack",
+      "kind": "audio",
+      "bytes": 2097152,
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "priority": 96
+    }
+  ],
+  "entries": [
+    {
+      "path": "data/boot_config",
+      "type": "data",
+      "format": "json",
+      "codec": "none",
+      "align": 16,
+      "residency": "resident",
+      "priority": 0,
+      "storage": "pack",
+      "pack": "core",
+      "offset": 0,
+      "size": 4096,
+      "raw_size": 4096,
+      "meta": {
+        "dataset": "boot_config",
+        "encoding": "utf-8",
+        "schema": "config.v1"
+      }
+    },
+    {
+      "path": "shaders/gnm_fullscreen",
+      "type": "shader",
+      "format": "gnm_fetch_bin",
+      "codec": "none",
+      "align": 256,
+      "residency": "resident",
+      "priority": 2,
+      "storage": "pack",
+      "pack": "core",
+      "offset": 4096,
+      "size": 16384,
+      "raw_size": 16384,
+      "meta": {
+        "stage": "fetch",
+        "dialect": "gnm-fetch-v1"
+      }
+    },
+    {
+      "path": "fonts/ui_regular",
+      "type": "font",
+      "format": "ttf",
+      "codec": "none",
+      "align": 16,
+      "residency": "resident",
+      "priority": 5,
+      "storage": "pack",
+      "pack": "core",
+      "offset": 20480,
+      "size": 65536,
+      "raw_size": 65536,
+      "meta": {
+        "family": "DG UI Sans",
+        "style": "Regular",
+        "glyph_count": 2400,
+        "kind": "truetype"
+      }
+    },
+    {
+      "path": "textures/ui/title_bg",
+      "type": "texture",
+      "format": "bc7",
+      "codec": "none",
+      "align": 256,
+      "residency": "preload",
+      "priority": 10,
+      "storage": "pack",
+      "pack": "core",
+      "offset": 86016,
+      "size": 131072,
+      "raw_size": 131072,
+      "gpu_direct": true,
+      "meta": {
+        "width": 1024,
+        "height": 512,
+        "pixel_format": "bc7",
+        "srgb": true,
+        "mip_count": 1
+      }
+    },
+    {
+      "path": "data/gameplay_tables",
+      "type": "data",
+      "format": "json",
+      "codec": "zlib",
+      "align": 16,
+      "residency": "preload",
+      "priority": 20,
+      "storage": "pack",
+      "pack": "core",
+      "offset": 217088,
+      "size": 8192,
+      "raw_size": 16384,
+      "meta": {
+        "dataset": "gameplay_tables",
+        "encoding": "utf-8",
+        "schema": "tables.v1"
+      }
+    },
+    {
+      "path": "textures/chara/fam_albedo",
+      "type": "texture",
+      "format": "bc7",
+      "codec": "none",
+      "align": 256,
+      "residency": "ondemand",
+      "priority": 150,
+      "storage": "pack",
+      "pack": "textures",
+      "offset": 0,
+      "size": 524288,
+      "raw_size": 524288,
+      "gpu_direct": true,
+      "deps": [
+        "shaders/gnm_fullscreen"
+      ],
+      "meta": {
+        "width": 2048,
+        "height": 2048,
+        "pixel_format": "bc7",
+        "srgb": true,
+        "mip_count": 12
+      }
+    },
+    {
+      "path": "textures/chara/fam_normal",
+      "type": "texture",
+      "format": "bc5",
+      "codec": "none",
+      "align": 256,
+      "residency": "ondemand",
+      "priority": 151,
+      "storage": "pack",
+      "pack": "textures",
+      "offset": 524288,
+      "size": 524288,
+      "raw_size": 524288,
+      "gpu_direct": true,
+      "meta": {
+        "width": 2048,
+        "height": 2048,
+        "pixel_format": "bc5",
+        "srgb": false,
+        "mip_count": 12
+      }
+    },
+    {
+      "path": "audio/se/click",
+      "type": "audio",
+      "format": "pcm_s16le",
+      "codec": "none",
+      "align": 256,
+      "residency": "ondemand",
+      "priority": 100,
+      "storage": "pack",
+      "pack": "audio",
+      "offset": 0,
+      "size": 16384,
+      "raw_size": 16384,
+      "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 85,
+        "loop": false
+      }
+    },
+    {
+      "path": "audio/bgm/title_theme",
+      "type": "audio",
+      "format": "ogg_vorbis",
+      "codec": "none",
+      "align": 4096,
+      "residency": "stream",
+      "priority": 80,
+      "storage": "pack",
+      "pack": "audio",
+      "offset": 16384,
+      "size": 1048576,
+      "raw_size": 1048576,
+      "chunk_size": 131072,
+      "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "vorbis",
+        "duration_ms": 95000,
+        "loop": true,
+        "bitrate_kbps": 160
+      }
+    },
+    {
+      "path": "audio/voice/tutorial_01",
+      "type": "audio",
+      "format": "ogg_vorbis",
+      "codec": "none",
+      "align": 4096,
+      "residency": "stream",
+      "priority": 200,
+      "storage": "pack",
+      "pack": "audio",
+      "offset": 1064960,
+      "size": 262144,
+      "raw_size": 262144,
+      "chunk_size": 65536,
+      "meta": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_format": "vorbis",
+        "duration_ms": 8200
+      }
+    },
+    {
+      "path": "video/opening.mp4",
+      "type": "video",
+      "format": "mp4",
+      "codec": "none",
+      "align": 4096,
+      "residency": "ondemand",
+      "priority": 30,
+      "storage": "loose",
+      "size": 10485760,
+      "raw_size": 10485760,
+      "meta": {
+        "container": "mp4",
+        "video_codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "duration_ms": 62000,
+        "fps": 30,
+        "has_audio": true,
+        "audio_codec": "aac"
+      }
+    }
+  ]
+}
