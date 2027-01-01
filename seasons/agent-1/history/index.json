@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-1",
   "branch": "agent-1/session-log",
-  "latest": "20270101T040017Z-sesd30bd",
-  "updated_at": "2027-01-01T04:00:18Z",
+  "latest": "20270101T043952Z-sesd3090",
+  "updated_at": "2027-01-01T04:39:56Z",
   "seasons": [
     {
       "id": "20261231T134055Z-sesd33ab",
@@ -88,6 +88,20 @@
       "json": "history/20270101T040017Z-sesd30bd.json",
       "md_bytes": 2444208,
       "json_bytes": 2598817
+    },
+    {
+      "id": "20270101T043952Z-sesd3090",
+      "archived_at": "2027-01-01T04:39:52Z",
+      "session_id": "ses_d309075b6ffeaP6F2LtwVU7rHY",
+      "title": "fix09 movie manifest and boot logo",
+      "reason": "free_limit_replace",
+      "run_id": "53085580740",
+      "session_updated": "2027-01-01T04:39:46Z",
+      "message_count": 228,
+      "md": "history/20270101T043952Z-sesd3090.md",
+      "json": "history/20270101T043952Z-sesd3090.json",
+      "md_bytes": 1548095,
+      "json_bytes": 1662046
     }
   ]
 }
