@@ -9985,304 +9985,93 @@ namespace Reception.Controllers
 			{
 				return;
 			}
-			DanaPose danaPose;
-			if (gameState.obedienceLevel > 5)
+			// HYPOTHESIS: the lifted prologue is an inlined GameState.GetTier() ladder stored in a
+			// DanaPose-typed local; use the tier value (1..6) directly.
+			int tier = (int)gameState.GetTier();
+			// HYPOTHESIS: lifted IL packs ToIndices() checks; topLevel 1 = exposed (top 0/-1),
+			// botLevel 2 = fully exposed (bottom 0/-1), 1 = slightly exposed (bottom 1), 0 = covered.
+			int topLevel = OutfitHelper.IsTopExposed(gameState.currentOutfit) ? 1 : 0;
+			int botLevel = OutfitHelper.IsBotFullyExposed(gameState.currentOutfit) ? 2 : (OutfitHelper.IsBotSlightlyExposed(gameState.currentOutfit) ? 1 : 0);
+			if (topLevel == gameState.autoRedressPrevTopLevel)
 			{
-				if (gameState.obedienceLevel > 10)
+				if (topLevel != 0)
 				{
-					if (gameState.obedienceLevel > 15)
-					{
-						if (gameState.obedienceLevel > 20)
-						{
-							bool flag = gameState.obedienceLevel < 25;
-							object obj = gameState.obedienceLevel - 25;
-							bool flag2 = obj == null;
-							bool flag3 = !flag;
-							bool flag4 = !flag2;
-							object obj2 = flag4 & flag3;
-							danaPose = (DanaPose)(obj2 + 5);
-						}
-						else
-						{
-							danaPose = DanaPose.B2;
-						}
-					}
-					else
-					{
-						danaPose = DanaPose.B1;
-					}
-				}
-				else
-				{
-					danaPose = DanaPose.B;
-				}
-			}
-			else
-			{
-				danaPose = DanaPose.A1;
-			}
-			(int, int) tuple = OutfitHelper.ToIndices(gameState.currentOutfit);
-			bool flag5;
-			if (tuple == ((int, int))(object)0)
-			{
-				flag5 = true;
-			}
-			else
-			{
-				object obj3 = tuple - -1;
-				bool flag6 = obj3 == null;
-				flag5 = flag6;
-			}
-			(int, int) tuple2 = OutfitHelper.ToIndices(gameState.currentOutfit);
-			object obj4 = tuple2 >> 32;
-			bool flag8;
-			if (obj4 != null && (nint)obj4 != -1)
-			{
-				(int, int) tuple3 = OutfitHelper.ToIndices(gameState.currentOutfit);
-				object obj5 = tuple3 >> 32;
-				object obj6 = obj5 - 1;
-				bool flag7 = obj6 == null;
-				flag8 = flag7;
-			}
-			else
-			{
-				flag8 = true;
-			}
-			if ((flag5 ? 1 : 0) == gameState.autoRedressPrevTopLevel)
-			{
-				if (flag5)
-				{
-					int autoRedressTopTurns = gameState.autoRedressTopTurns + 1;
-					gameState.autoRedressTopTurns = autoRedressTopTurns;
+					gameState.autoRedressTopTurns++;
 				}
 			}
 			else
 			{
 				gameState.autoRedressTopTurns = 0;
 			}
-			if ((flag8 ? 1 : 0) == gameState.autoRedressPrevBotLevel)
+			if (botLevel == gameState.autoRedressPrevBotLevel)
 			{
-				if (flag8)
+				if (botLevel != 0)
 				{
-					int autoRedressBotTurns = gameState.autoRedressBotTurns + 1;
-					gameState.autoRedressBotTurns = autoRedressBotTurns;
+					gameState.autoRedressBotTurns++;
 				}
 			}
 			else
 			{
 				gameState.autoRedressBotTurns = 0;
 			}
-			gameState.autoRedressPrevTopLevel = (flag5 ? 1 : 0);
-			gameState.autoRedressPrevBotLevel = (flag8 ? 1 : 0);
+			gameState.autoRedressPrevTopLevel = topLevel;
+			gameState.autoRedressPrevBotLevel = botLevel;
 			if (!string.IsNullOrEmpty(gameState.ongoingCommandId) || gameState.isInSex || gameState.isAssShaking || gameState.currentMasturbation > MasturbationType.None || gameState.isInBlowjob || gameState.isBlowjobInProgress || gameState.isOrgasming || gameState.isAfterOrgasm || gameState.vibeMeltdown || gameState.isDisturbed || gameState.fingerInserted)
 			{
 				return;
 			}
-			int num;
-			if (danaPose > DanaPose.B1)
+			// HYPOTHESIS: lifted IL inlines the GetRedressThreshold* helpers and the sign-bit
+			// comparison idiom for (turns >= threshold); call the helpers and compare directly.
+			int topThreshold = GetRedressThresholdTop(tier);
+			int botThreshold = ((botLevel == 2) ? GetRedressThresholdBotFull(tier) : ((botLevel == 1) ? GetRedressThresholdBotSlight(tier) : -1));
+			bool topReady = topLevel != 0 && topThreshold > 0 && gameState.autoRedressTopTurns >= topThreshold;
+			bool botReady = botLevel != 0 && botThreshold > 0 && gameState.autoRedressBotTurns >= botThreshold;
+			bool chooseBot;
+			if (!topReady)
 			{
-				bool flag9 = danaPose <= DanaPose.C;
-				num = 3;
-				if (!flag9)
-				{
-					num = -1;
-				}
-			}
-			else
-			{
-				num = 2;
-			}
-			int num2;
-			if ((flag8 ? 1 : 0) == 2)
-			{
-				if (danaPose <= DanaPose.B1)
-				{
-					goto IL_04eb;
-				}
-				bool flag10 = danaPose == DanaPose.B2;
-				num2 = 3;
-				if (!flag10)
-				{
-					num2 = -1;
-				}
-			}
-			else if (flag8)
-			{
-				if (danaPose == DanaPose.A1)
-				{
-					goto IL_04eb;
-				}
-				bool flag11 = danaPose == DanaPose.B;
-				num2 = 3;
-				if (!flag11)
-				{
-					num2 = -1;
-				}
-			}
-			else
-			{
-				num2 = -1;
-			}
-			goto IL_0b03;
-			IL_0876:
-			int num3 = 1;
-			goto IL_0b6a;
-			IL_0b6a:
-			gameState.currentOutfit = (OutfitState)num3;
-			object obj7 = default;
-			(bool, bool, bool) tuple4 = OutfitCoverRules.DetermineCovering((OutfitState)(int)(&obj7), num3, danaPose);
-			gameState.isCoveringBoobs = (byte)(int)tuple4 != 0;
-			gameState.isCoveringManko = false;
-			bool isCoveringAss = default;
-			gameState.isCoveringAss = isCoveringAss;
-			ApplyOutfitToDana((OutfitState)num3, fade: true);
-			DanaController danaController = UnityEngine.Object.FindFirstObjectByType<DanaController>();
-			DanaArmSelector.ApplyArm(danaController, gameStateManager.State);
-			danaController?.ApplyResolvedExpression();
-			string text = LangManager.T("outfit.auto_redress");
-			SystemLog.Log(text);
-			(int, int) tuple5 = OutfitHelper.ToIndices((OutfitState)num3);
-			bool flag12 = tuple5 == ((int, int))(object)0;
-			bool flag13 = true;
-			if (!flag12)
-			{
-				object obj8 = tuple5 - -1;
-				bool flag14 = obj8 == null;
-				flag13 = flag14;
-			}
-			(int, int) tuple6 = OutfitHelper.ToIndices((OutfitState)num3);
-			object obj9 = tuple6 >> 32;
-			bool flag15 = obj9 == null;
-			int num4 = 2;
-			if (!flag15)
-			{
-				bool flag16 = (nint)obj9 == -1;
-				num4 = 2;
-				if (!flag16)
-				{
-					(int, int) tuple7 = OutfitHelper.ToIndices((OutfitState)num3);
-					object obj10 = tuple7 >> 32;
-					object obj11 = obj10 - 1;
-					bool flag17 = obj11 == null;
-					num4 = (flag17 ? 1 : 0);
-				}
-			}
-			bool flag18;
-			if ((flag13 ? 1 : 0) != gameState.autoRedressPrevTopLevel)
-			{
-				gameState.autoRedressTopTurns = (flag18 ? 1 : 0);
-			}
-			if (num4 != gameState.autoRedressPrevBotLevel)
-			{
-				gameState.autoRedressBotTurns = (flag18 ? 1 : 0);
-			}
-			gameState.autoRedressPrevTopLevel = (flag13 ? 1 : 0);
-			gameState.autoRedressPrevBotLevel = num4;
-			return;
-			IL_0b03:
-			bool flag21;
-			if (flag5 && num > 0)
-			{
-				object obj12 = gameState.autoRedressTopTurns - num;
-				int num5 = gameState.autoRedressTopTurns ^ num;
-				int num6 = gameState.autoRedressTopTurns ^ obj12;
-				int num7 = num5 & num6;
-				bool flag19 = num7 < 0;
-				bool flag20 = (nint)obj12 < 0;
-				flag21 = flag20 == flag19;
-				flag18 = false;
-			}
-			else
-			{
-				flag21 = false;
-				flag18 = false;
-			}
-			bool flag24;
-			if (flag8 && num2 > 0)
-			{
-				object obj13 = gameState.autoRedressBotTurns - num2;
-				int num8 = gameState.autoRedressBotTurns ^ num2;
-				int num9 = gameState.autoRedressBotTurns ^ obj13;
-				int num10 = num8 & num9;
-				bool flag22 = num10 < 0;
-				bool flag23 = (nint)obj13 < 0;
-				flag24 = flag23 == flag22;
-			}
-			else
-			{
-				flag24 = flag18;
-			}
-			bool flag25;
-			if (!flag21)
-			{
-				if (!flag24)
+				if (!botReady)
 				{
 					return;
 				}
-				flag25 = true;
+				chooseBot = true;
 			}
-			else if (!flag24)
+			else if (!botReady)
 			{
-				flag25 = flag18;
+				chooseBot = false;
 			}
 			else
 			{
-				object obj14 = gameState.autoRedressBotTurns - gameState.autoRedressTopTurns;
-				int num11 = gameState.autoRedressBotTurns ^ gameState.autoRedressTopTurns;
-				int num12 = gameState.autoRedressBotTurns ^ obj14;
-				int num13 = num11 & num12;
-				bool flag26 = num13 < 0;
-				bool flag27 = (nint)obj14 < 0;
-				flag25 = flag27 == flag26;
+				chooseBot = gameState.autoRedressBotTurns >= gameState.autoRedressTopTurns;
 			}
-			bool flag28 = gameState.currentOutfit == OutfitState.Off;
-			if (!flag28)
+			OutfitState nextOutfit = GetAutoRedressNextState(gameState.currentOutfit, chooseBot);
+			gameState.currentOutfit = nextOutfit;
+			// HYPOTHESIS: lifter dropped the pose argument of DetermineCovering and lost the tuple
+			// element loads; earlier reconstructions show (outfit, (int)GetTier(), currentDanaPose).
+			var covering = OutfitCoverRules.DetermineCovering(nextOutfit, tier, gameState.currentDanaPose);
+			gameState.isCoveringBoobs = covering.Item1;
+			gameState.isCoveringAss = covering.Item2;
+			gameState.isCoveringManko = covering.Item3;
+			ApplyOutfitToDana(nextOutfit, fade: true);
+			DanaController dana = UnityEngine.Object.FindFirstObjectByType<DanaController>();
+			DanaArmSelector.ApplyArm(dana, gameStateManager.State);
+			if (dana != null)
 			{
-				object obj15 = gameState.currentOutfit - 1;
-				if (!flag28)
-				{
-					object obj16 = obj15 - 1;
-					if (flag28)
-					{
-						goto IL_0876;
-					}
-					object obj17 = obj16 - 1;
-					if (!flag28)
-					{
-						object obj18 = obj17 - 1;
-						if (!flag28)
-						{
-							if ((nint)obj18 != 1)
-							{
-								return;
-							}
-							num3 = 4;
-							if (!flag25)
-							{
-								num3 = 2;
-							}
-						}
-						else
-						{
-							if (!flag25)
-							{
-								goto IL_0876;
-							}
-							num3 = 3;
-						}
-						goto IL_0b6a;
-					}
-				}
-				num3 = (flag18 ? 1 : 0);
+				dana.ApplyResolvedExpression();
 			}
-			else
+			string text = LangManager.T("outfit.auto_redress");
+			SystemLog.Log(text, 2);
+			int newTopLevel = OutfitHelper.IsTopExposed(gameState.currentOutfit) ? 1 : 0;
+			int newBotLevel = OutfitHelper.IsBotFullyExposed(gameState.currentOutfit) ? 2 : (OutfitHelper.IsBotSlightlyExposed(gameState.currentOutfit) ? 1 : 0);
+			if (newTopLevel != gameState.autoRedressPrevTopLevel)
 			{
-				num3 = 5;
+				gameState.autoRedressTopTurns = 0;
 			}
-			goto IL_0b6a;
-			IL_04eb:
-			num2 = 2;
-			goto IL_0b03;
+			if (newBotLevel != gameState.autoRedressPrevBotLevel)
+			{
+				gameState.autoRedressBotTurns = 0;
+			}
+			gameState.autoRedressPrevTopLevel = newTopLevel;
+			gameState.autoRedressPrevBotLevel = newBotLevel;
 		}
 
 		private static int GetRedressThresholdTop(int tier)
@@ -10357,57 +10146,16 @@ namespace Reception.Controllers
 
 		private unsafe void ApplyCoveringAndFinish(GameState state, OutfitState targetState, CommandDefinition cmd)
 		{
-			object obj = state.obedienceLevel - 5;
-			bool flag = obj == null;
-			DanaPose pose;
-			if (state.obedienceLevel > 5)
-			{
-				object obj2 = state.obedienceLevel - 10;
-				flag = obj2 == null;
-				if (state.obedienceLevel > 10)
-				{
-					object obj3 = state.obedienceLevel - 15;
-					flag = obj3 == null;
-					if (state.obedienceLevel > 15)
-					{
-						object obj4 = state.obedienceLevel - 20;
-						flag = obj4 == null;
-						if (state.obedienceLevel > 20)
-						{
-							bool flag2 = state.obedienceLevel < 25;
-							object obj5 = state.obedienceLevel - 25;
-							flag = obj5 == null;
-							bool flag3 = !flag2;
-							bool flag4 = !flag;
-							object obj6 = flag4 & flag3;
-							pose = (DanaPose)(obj6 + 5);
-						}
-						else
-						{
-							pose = DanaPose.B2;
-						}
-					}
-					else
-					{
-						pose = DanaPose.B1;
-					}
-				}
-				else
-				{
-					pose = DanaPose.B;
-				}
-			}
-			else
-			{
-				pose = DanaPose.A1;
-			}
-			DanaPose currentDanaPose = state.currentDanaPose;
-			object obj7 = default;
-			(bool, bool, bool) tuple = OutfitCoverRules.DetermineCovering((OutfitState)(int)(&obj7), (int)targetState, pose);
-			state.isCoveringBoobs = (byte)(int)tuple != 0;
-			bool isCoveringAss = default;
-			state.isCoveringAss = isCoveringAss;
-			state.isCoveringManko = false;
+			// HYPOTHESIS: the lifted prologue is an inlined GameState.GetTier() ladder stored in a
+			// DanaPose-typed local; use the tier value directly.
+			ObedienceTier tier = state.GetTier();
+			// HYPOTHESIS: lifted loc15 (sub/ceq per tier boundary) is true only when obedienceLevel
+			// equals the 5/10/15/20/25 boundary; the lifted branch guards the isWorkFocused reset.
+			bool flag = state.obedienceLevel == 5 || state.obedienceLevel == 10 || state.obedienceLevel == 15 || state.obedienceLevel == 20 || state.obedienceLevel == 25;
+			var covering = OutfitCoverRules.DetermineCovering(targetState, (int)tier, state.currentDanaPose);
+			state.isCoveringBoobs = covering.Item1;
+			state.isCoveringAss = covering.Item2;
+			state.isCoveringManko = covering.Item3;
 			if (!flag)
 			{
 				state.isWorkFocused = false;
@@ -10427,26 +10175,18 @@ namespace Reception.Controllers
 			string key = "cmd.log." + cmd.id;
 			string text = LangManager.T(key);
 			bool flag5 = text.StartsWith("[");
-			bool flag6 = !flag5;
 			string text2 = text;
-			if (!flag6)
+			if (!flag5)
 			{
-				string text3 = LangManager.T(cmd.labelKey);
-				text2 = text3;
+				text2 = LangManager.T(cmd.labelKey);
 			}
-			bool flag7 = (object)SystemLog.Instance == null;
-			int num = 0;
-			if (!flag7)
+			if ((object)SystemLog.Instance != null)
 			{
 				SystemLog.Instance.Add(text2, 1);
-				currentDanaPose = DanaPose.A;
-				num = 1;
 			}
-			object arg = default;
-			object arg2 = default;
-			object arg3 = default;
-			string message = $"[CommandExecutor] cover applied B={arg} A={arg2} M={arg3}";
-			Debug.Log(message);
+			// HYPOTHESIS: lifted IL loses the three boxed debug arguments (il2cpp_value_box) and
+			// leaves the format string only; use the covering tuple values B/A/M.
+			Debug.Log($"[CommandExecutor] cover applied B={covering.Item1} A={covering.Item2} M={covering.Item3}");
 		}
 
 		private void ApplyOutfitToDana(OutfitState target, bool fade = false)
