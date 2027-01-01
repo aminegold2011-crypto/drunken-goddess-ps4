@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "agent": "agent-26",
+  "branch": "agent-26/session-log",
+  "latest": "20270101T001304Z-sesd3183",
+  "updated_at": "2027-01-01T00:13:05Z",
+  "seasons": [
+    {
+      "id": "20261231T134149Z-sesd33aa",
+      "archived_at": "2026-12-31T13:41:49Z",
+      "session_id": "ses_d33aa4709ffe5fzfmJWifYIyK5",
+      "title": "",
+      "reason": "free_limit_replace",
+      "run_id": "52974276408",
+      "session_updated": "2026-12-31T13:41:41Z",
+      "message_count": 3,
+      "md": "history/20261231T134149Z-sesd33aa.md",
+      "json": "history/20261231T134149Z-sesd33aa.json",
+      "md_bytes": 5662,
+      "json_bytes": 5868
+    },
+    {
+      "id": "20270101T001304Z-sesd3183",
+      "archived_at": "2027-01-01T00:13:04Z",
+      "session_id": "ses_d3183908effeKwk4kDkPj0SNUS",
+      "title": "PS4 crash fix for p95",
+      "reason": "task_complete:p95",
+      "run_id": "53056572009",
+      "session_updated": "2027-01-01T00:12:29Z",
+      "message_count": 100,
+      "md": "history/20270101T001304Z-sesd3183.md",
+      "json": "history/20270101T001304Z-sesd3183.json",
+      "md_bytes": 591333,
+      "json_bytes": 636453
+    }
+  ]
+}
