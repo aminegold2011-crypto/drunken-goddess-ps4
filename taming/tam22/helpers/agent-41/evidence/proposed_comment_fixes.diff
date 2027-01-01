@@ -1,0 +1,28 @@
+diff --git a/old/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs b/new/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs
+index 535a140..2d905a0 100644
+--- a/old/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs
++++ b/new/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs
+@@ -4,8 +4,8 @@ using UnityEngine;
+ using UnityEngine.UI;
+ 
+ // Reconstructed from the recovered Assembly-CSharp IL for MassageModeUI
+-// (ilspycmd -il dump: Awake RVA 0x70a30, OnDestroy 0x70c40, ResolveMode 0x70cb0,
+-// EnterSM 0x70d70, ExitSM 0x70dd8, Find 0x7122c, Save 0x712c8, ApplyMove 0x717d4,
++// (ilspycmd -il dump: Awake RVA 0x70a30, OnDestroy 0x70ba8, ResolveMode 0x70bfc,
++// EnterSM 0x70d54, ExitSM 0x70dd8, Find 0x7122c, Save 0x712d4, ApplyMove 0x717d4,
+ // Apply 0x71a20, .ctor 0x71d3c; ILSpy 11.3.0.10298 decompilation).
+ // Nested Layout/Move data classes, Mode values, serialized fields, and the
+ // show/hide/move/background application flow follow the recovered IL.
+diff --git a/old/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs b/new/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs
+index 539ed83..4addf87 100644
+--- a/old/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs
++++ b/new/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs
+@@ -5,7 +5,7 @@ using UnityEngine.UI;
+ namespace WRMY.Lobby
+ {
+ 	// Reconstructed from the recovered Assembly-CSharp IL (ilspycmd -il dump of
+-	// WRMY.Lobby.StartButtonGlow, RVA 0x19e800..0x1a0108) plus the ILSpy C#
++	// WRMY.Lobby.StartButtonGlow, RVA 0x19e8b8..0x1a015c) plus the ILSpy C#
+ 	// decompilation. Every method below exists in the recovered IL; blocks where
+ 	// the Cpp2IL lift lost a value (struct literals, Mathf calls) are marked
+ 	// HYPOTHESIS with the reasoning inline.

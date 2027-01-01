@@ -1,0 +1,813 @@
+{
+ "tool": "a41_verify_tam22.py",
+ "owner_ref": "origin/agent-57/tam22",
+ "owner_commit": "960d10adccac01988c5f0f5c75a943ffa1b36208",
+ "owner_subject": "tam22: integrate helper a51 DateSkipSidePanel.cs (102e/174mk -> 0/0) with owner DateSkipController pair verification (12849->12642e, 0 regressions)",
+ "baseline": {
+  "sources": 388,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "markers": 23496,
+  "files_zero_markers": 275,
+  "files_zero_error_zero_markers": 271
+ },
+ "files": {
+  "ArinNextPanel.cs": {
+   "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+   "bytes": 16007,
+   "baseline_sha256": "79040dd99c6f55aa8f39321c76fe2fa94a9d581e48b8abb2f196b7d96cd151b0",
+   "baseline_errors": 89,
+   "baseline_markers": 121,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 35,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12760,
+   "tree_after_markers": 23375
+  },
+  "LanguageManager.cs": {
+   "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+   "bytes": 8197,
+   "baseline_sha256": "b3e5fd5fe59a1fa1004666ccecf2ddc853b10afd00e8925315931ec7f7ddcfae",
+   "baseline_errors": 42,
+   "baseline_markers": 54,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12807,
+   "tree_after_markers": 23442
+  },
+  "Lobby/DateSkip/DateSkipController.cs": {
+   "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+   "bytes": 27528,
+   "baseline_sha256": "de6d2bb1f788f5c80c6813c2b8817b0015c5c0d738e8096665cc5a1525a14ab8",
+   "baseline_errors": 105,
+   "baseline_markers": 195,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 8,
+   "after_errors": 9,
+   "after_markers": 0,
+   "clean": false,
+   "conserved_errors": false,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12753,
+   "tree_after_markers": 23301
+  },
+  "Lobby/DateSkip/DateSkipSidePanel.cs": {
+   "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "bytes": 19707,
+   "baseline_sha256": "fb153a112e15cda52abd23482cd95b122818cd5e4028cb3c137dfad1b4d7cd8f",
+   "baseline_errors": 102,
+   "baseline_markers": 174,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 38,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": false,
+   "conserved_markers": true,
+   "regressions_errors": [
+    {
+     "file": "Lobby/DateSkip/DateSkipController.cs",
+     "before_errors": 105,
+     "after_errors": 96
+    }
+   ],
+   "regressions_markers": [],
+   "tree_after_errors": 12738,
+   "tree_after_markers": 23322
+  },
+  "LockerMiniGame/TimerGauge.cs": {
+   "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+   "bytes": 5849,
+   "baseline_sha256": "7669ae05f392222ad7a2786cf8837e6631ea47dfe21ef5614d28401e3276b4d5",
+   "baseline_errors": 53,
+   "baseline_markers": 108,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12796,
+   "tree_after_markers": 23388
+  },
+  "M1Massage.cs": {
+   "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "bytes": 17396,
+   "baseline_sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+   "baseline_errors": 101,
+   "baseline_markers": 241,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 9,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12748,
+   "tree_after_markers": 23255
+  },
+  "MRouteMassage.cs": {
+   "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+   "bytes": 18128,
+   "baseline_sha256": "9127113162927a5428c883a14a603fb84f39c8da3d3fb9b12e2959810790c467",
+   "baseline_errors": 84,
+   "baseline_markers": 195,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 6,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12765,
+   "tree_after_markers": 23301
+  },
+  "MapManager.cs": {
+   "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+   "bytes": 23393,
+   "baseline_sha256": "a265df6952b52d1ade233c26bc542a608238493b330b44c6befa65aefb02e0f9",
+   "baseline_errors": 92,
+   "baseline_markers": 147,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 22,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12757,
+   "tree_after_markers": 23349
+  },
+  "MassageModeUI.cs": {
+   "sha256": "538c8a70bbc04328f458aa78fe35b1e37e1ce819b5ad177c1d921d736c55236e",
+   "bytes": 8349,
+   "baseline_sha256": "8f6c13e1835d9172cd5bf73e75effbd39bcac914c321e511cb1443bdcd935bbb",
+   "baseline_errors": 55,
+   "baseline_markers": 73,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12794,
+   "tree_after_markers": 23423
+  },
+  "ModeRuleHint.cs": {
+   "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "bytes": 10306,
+   "baseline_sha256": "411199628de53b8f74ed41ab30328bedbcb6e322a1a8b035037fa6223ca4f96f",
+   "baseline_errors": 105,
+   "baseline_markers": 180,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 10,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12744,
+   "tree_after_markers": 23316
+  },
+  "OrderSlotDrag.cs": {
+   "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+   "bytes": 5730,
+   "baseline_sha256": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d",
+   "baseline_errors": 60,
+   "baseline_markers": 125,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12789,
+   "tree_after_markers": 23371
+  },
+  "Reception/Controllers/PlayerController.cs": {
+   "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+   "bytes": 13654,
+   "baseline_sha256": "2823198a18d72e184a36033bbeffd9f9aeda9993e086b52f9b43e0d3a0b16afe",
+   "baseline_errors": 84,
+   "baseline_markers": 135,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12765,
+   "tree_after_markers": 23361
+  },
+  "Reception/UI/ObedienceLevelHint.cs": {
+   "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+   "bytes": 9197,
+   "baseline_sha256": "2c8a2cce7eda6c70a4760562219d3ee0cc20e8f72e667ce9834bd74b5c211d2c",
+   "baseline_errors": 83,
+   "baseline_markers": 200,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12766,
+   "tree_after_markers": 23296
+  },
+  "StatusPageBuilder.cs": {
+   "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+   "bytes": 21278,
+   "baseline_sha256": "010598c3aea2447b2de0e5cd83865daa3a875a99600c3d3df36029f5ba12f14b",
+   "baseline_errors": 89,
+   "baseline_markers": 168,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 11,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12760,
+   "tree_after_markers": 23328
+  },
+  "SubPoseTogglePill.cs": {
+   "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+   "bytes": 14410,
+   "baseline_sha256": "fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0",
+   "baseline_errors": 105,
+   "baseline_markers": 112,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 18,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12744,
+   "tree_after_markers": 23384
+  },
+  "WRMY/Lobby/AnalPulse.cs": {
+   "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+   "bytes": 9245,
+   "baseline_sha256": "291dd3533258f03838624744d837f0a6378c016c44370c88edb8b21782c24bc8",
+   "baseline_errors": 45,
+   "baseline_markers": 126,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 4,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12804,
+   "tree_after_markers": 23370
+  },
+  "WRMY/Lobby/ChatTable.cs": {
+   "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+   "bytes": 6266,
+   "baseline_sha256": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7",
+   "baseline_errors": 76,
+   "baseline_markers": 95,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12773,
+   "tree_after_markers": 23401
+  },
+  "WRMY/Lobby/DanaLaundryDay.cs": {
+   "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+   "bytes": 12208,
+   "baseline_sha256": "e3a9a6fbd52e04f6429b16413e4897877017bbba1f3b5d1d8e0e7414e20f6a2c",
+   "baseline_errors": 38,
+   "baseline_markers": 71,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12811,
+   "tree_after_markers": 23425
+  },
+  "WRMY/Lobby/EroUnlocks.cs": {
+   "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+   "bytes": 10720,
+   "baseline_sha256": "5fb9061922d6c1020c922b26953b1cd61c0935c7a428b5d3887e8b30bde929f4",
+   "baseline_errors": 44,
+   "baseline_markers": 62,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12805,
+   "tree_after_markers": 23434
+  },
+  "WRMY/Lobby/FertilityIcon.cs": {
+   "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+   "bytes": 6094,
+   "baseline_sha256": "0ce84368af6d21b2282531ebc58a8b735aa9cc4c65705389e828244720875b1d",
+   "baseline_errors": 48,
+   "baseline_markers": 105,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 7,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12801,
+   "tree_after_markers": 23391
+  },
+  "WRMY/Lobby/HStatus.cs": {
+   "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "bytes": 17213,
+   "baseline_sha256": "4f071f5a003cc7ecc8db79d346635ca6c2e3656334f54f8e15ae21ca7d282775",
+   "baseline_errors": 67,
+   "baseline_markers": 196,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 5,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12782,
+   "tree_after_markers": 23300
+  },
+  "WRMY/Lobby/SpeakerFocus.cs": {
+   "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "bytes": 12506,
+   "baseline_sha256": "4c6d7a96f3f7b8a44050266b445a80b7da26798af33bcafac3a19a921e6f6d6c",
+   "baseline_errors": 107,
+   "baseline_markers": 221,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12742,
+   "tree_after_markers": 23275
+  },
+  "WRMY/Lobby/StandingFace.cs": {
+   "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+   "bytes": 9012,
+   "baseline_sha256": "a8bf37d275eb31268575d7b548daea5b558390b51365ffd239c54225fd2820d1",
+   "baseline_errors": 100,
+   "baseline_markers": 163,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12749,
+   "tree_after_markers": 23333
+  },
+  "WRMY/Lobby/StartButtonGlow.cs": {
+   "sha256": "82ba19d98a2e44f14bb412e0ab5aac597e8aa248417b50fed17096f1f8f9fc4c",
+   "bytes": 8964,
+   "baseline_sha256": "a675a8eb0973237132ff865ad739004dd05b4767371870ae463a27f70110135a",
+   "baseline_errors": 65,
+   "baseline_markers": 145,
+   "active_markers": 0,
+   "hard_markers": 0,
+   "hypothesis_mentions": 11,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean": true,
+   "conserved_errors": true,
+   "conserved_markers": true,
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "tree_after_errors": 12784,
+   "tree_after_markers": 23351
+  }
+ },
+ "combined_all": {
+  "true_metrics": {
+   "sources": 388,
+   "errors": 11010,
+   "files_with_errors": 87,
+   "files_zero_error": 301,
+   "markers": 20084,
+   "files_zero_markers": 299,
+   "files_zero_error_zero_markers": 295
+  },
+  "error_delta": -1839,
+  "marker_delta": -3412,
+  "expected_error_delta": -1839,
+  "expected_marker_delta": -3412,
+  "conserved_errors": true,
+  "conserved_markers": true,
+  "targets": {
+   "WRMY/Lobby/StandingFace.cs": {
+    "before_errors": 100,
+    "before_markers": 163,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "MassageModeUI.cs": {
+    "before_errors": 55,
+    "before_markers": 73,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/ChatTable.cs": {
+    "before_errors": 76,
+    "before_markers": 95,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/StartButtonGlow.cs": {
+    "before_errors": 65,
+    "before_markers": 145,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "StatusPageBuilder.cs": {
+    "before_errors": 89,
+    "before_markers": 168,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "LockerMiniGame/TimerGauge.cs": {
+    "before_errors": 53,
+    "before_markers": 108,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "SubPoseTogglePill.cs": {
+    "before_errors": 105,
+    "before_markers": 112,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Reception/UI/ObedienceLevelHint.cs": {
+    "before_errors": 83,
+    "before_markers": 200,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/EroUnlocks.cs": {
+    "before_errors": 44,
+    "before_markers": 62,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/SpeakerFocus.cs": {
+    "before_errors": 107,
+    "before_markers": 221,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "MRouteMassage.cs": {
+    "before_errors": 84,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/AnalPulse.cs": {
+    "before_errors": 45,
+    "before_markers": 126,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Lobby/DateSkip/DateSkipSidePanel.cs": {
+    "before_errors": 102,
+    "before_markers": 174,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Reception/Controllers/PlayerController.cs": {
+    "before_errors": 84,
+    "before_markers": 135,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "M1Massage.cs": {
+    "before_errors": 101,
+    "before_markers": 241,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "ModeRuleHint.cs": {
+    "before_errors": 105,
+    "before_markers": 180,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "MapManager.cs": {
+    "before_errors": 92,
+    "before_markers": 147,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "ArinNextPanel.cs": {
+    "before_errors": 89,
+    "before_markers": 121,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/HStatus.cs": {
+    "before_errors": 67,
+    "before_markers": 196,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "LanguageManager.cs": {
+    "before_errors": 42,
+    "before_markers": 54,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/FertilityIcon.cs": {
+    "before_errors": 48,
+    "before_markers": 105,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "OrderSlotDrag.cs": {
+    "before_errors": 60,
+    "before_markers": 125,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/DanaLaundryDay.cs": {
+    "before_errors": 38,
+    "before_markers": 71,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Lobby/DateSkip/DateSkipController.cs": {
+    "before_errors": 105,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0
+   }
+  },
+  "all_targets_clean": true,
+  "regressions_errors": [],
+  "regressions_markers": [],
+  "hard_markers": 0
+ },
+ "combined_excluding_DateSkipController": {
+  "true_metrics": {
+   "sources": 388,
+   "errors": 11106,
+   "files_with_errors": 88,
+   "files_zero_error": 300,
+   "markers": 20279,
+   "files_zero_markers": 298,
+   "files_zero_error_zero_markers": 294
+  },
+  "error_delta": -1743,
+  "marker_delta": -3217,
+  "expected_error_delta": -1734,
+  "expected_marker_delta": -3217,
+  "conserved_errors": false,
+  "conserved_markers": true,
+  "targets": {
+   "WRMY/Lobby/StandingFace.cs": {
+    "before_errors": 100,
+    "before_markers": 163,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "MassageModeUI.cs": {
+    "before_errors": 55,
+    "before_markers": 73,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/ChatTable.cs": {
+    "before_errors": 76,
+    "before_markers": 95,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/StartButtonGlow.cs": {
+    "before_errors": 65,
+    "before_markers": 145,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "StatusPageBuilder.cs": {
+    "before_errors": 89,
+    "before_markers": 168,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "LockerMiniGame/TimerGauge.cs": {
+    "before_errors": 53,
+    "before_markers": 108,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "SubPoseTogglePill.cs": {
+    "before_errors": 105,
+    "before_markers": 112,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Reception/UI/ObedienceLevelHint.cs": {
+    "before_errors": 83,
+    "before_markers": 200,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/EroUnlocks.cs": {
+    "before_errors": 44,
+    "before_markers": 62,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/SpeakerFocus.cs": {
+    "before_errors": 107,
+    "before_markers": 221,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "MRouteMassage.cs": {
+    "before_errors": 84,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/AnalPulse.cs": {
+    "before_errors": 45,
+    "before_markers": 126,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Lobby/DateSkip/DateSkipSidePanel.cs": {
+    "before_errors": 102,
+    "before_markers": 174,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "Reception/Controllers/PlayerController.cs": {
+    "before_errors": 84,
+    "before_markers": 135,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "M1Massage.cs": {
+    "before_errors": 101,
+    "before_markers": 241,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "ModeRuleHint.cs": {
+    "before_errors": 105,
+    "before_markers": 180,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "MapManager.cs": {
+    "before_errors": 92,
+    "before_markers": 147,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "ArinNextPanel.cs": {
+    "before_errors": 89,
+    "before_markers": 121,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/HStatus.cs": {
+    "before_errors": 67,
+    "before_markers": 196,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "LanguageManager.cs": {
+    "before_errors": 42,
+    "before_markers": 54,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/FertilityIcon.cs": {
+    "before_errors": 48,
+    "before_markers": 105,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "OrderSlotDrag.cs": {
+    "before_errors": 60,
+    "before_markers": 125,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "WRMY/Lobby/DanaLaundryDay.cs": {
+    "before_errors": 38,
+    "before_markers": 71,
+    "after_errors": 0,
+    "after_markers": 0
+   }
+  },
+  "all_targets_clean": true,
+  "regressions_errors": [
+   {
+    "file": "Lobby/DateSkip/DateSkipController.cs",
+    "before_errors": 105,
+    "after_errors": 96
+   }
+  ],
+  "regressions_markers": [],
+  "hard_markers": 0
+ }
+}
