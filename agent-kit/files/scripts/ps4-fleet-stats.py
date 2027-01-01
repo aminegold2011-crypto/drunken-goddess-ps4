@@ -415,18 +415,21 @@ def main():
     total_agents = sum(len(rng) for rng in AGENT_RANGES.values())
     lines = []
     lines.append(f"Drunken Goddess PS4 fleet — {now}")
-    # Never mix the two games' progress counters: each game reports its own done/total.
+    # Never mix the two games' progress counters: each game reports its own percent + done/total.
+    def pct_str(done, total):
+        return f"{100.0 * done / total:.1f}%" if total else "0.0%"
+
     progress_bits = []
     if dg_total:
-        progress_bits.append(f"DG {dg_done}/{dg_total} done")
+        progress_bits.append(f"DG {pct_str(dg_done, dg_total)} ({dg_done}/{dg_total} done)")
     if tam_total:
-        progress_bits.append(f"Taming {tam_done}/{tam_total} done")
+        progress_bits.append(f"Taming {pct_str(tam_done, tam_total)} ({tam_done}/{tam_total} done)")
     lines.append("Progress: " + " · ".join(progress_bits))
     dg_detail = []
     if w5_total:
-        dg_detail.append(f"Wave 5 {w5_done}/{w5_total}")
+        dg_detail.append(f"Wave 5 {pct_str(w5_done, w5_total)} ({w5_done}/{w5_total})")
     if par_total:
-        dg_detail.append(f"Parity {par_done}/{par_total}")
+        dg_detail.append(f"Parity {pct_str(par_done, par_total)} ({par_done}/{par_total})")
     if dg_detail:
         lines.append("DG milestones: " + " · ".join(dg_detail))
     owner_agent_count = len(
@@ -624,7 +627,7 @@ def main():
     render_big_team()
     render_parity()
     render_owned_or_compact("Taming", tam_tasks)
-    render_owned_or_compact("Other", other_tasks)
+    render_owned_or_compact("DG other", other_tasks)
 
     blocked_tasks = [
         t["id"] for t in remaining
