@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-58",
   "branch": "agent-58/session-log",
-  "latest": "20270101T090803Z-sesd2f8e",
-  "updated_at": "2027-01-01T09:08:07Z",
+  "latest": "20270101T101858Z-sesd2f6a",
+  "updated_at": "2027-01-01T10:19:00Z",
   "seasons": [
     {
       "id": "20261231T134245Z-sesd33a9",
@@ -242,6 +242,20 @@
       "json": "history/20270101T090803Z-sesd2f8e.json",
       "md_bytes": 354505,
       "json_bytes": 375170
+    },
+    {
+      "id": "20270101T101858Z-sesd2f6a",
+      "archived_at": "2027-01-01T10:18:58Z",
+      "session_id": "ses_d2f6a267effeqJTvJg8sdm6T4T",
+      "title": "DG fix12b helper verification",
+      "reason": "task_complete:fix12b",
+      "run_id": "53117527386",
+      "session_updated": "2027-01-01T10:14:17Z",
+      "message_count": 170,
+      "md": "history/20270101T101858Z-sesd2f6a.md",
+      "json": "history/20270101T101858Z-sesd2f6a.json",
+      "md_bytes": 855650,
+      "json_bytes": 913970
     }
   ]
 }
