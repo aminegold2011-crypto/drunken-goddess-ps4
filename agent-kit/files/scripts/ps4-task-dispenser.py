@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Phone-side task dispenser for the 60-agent DGPS4 fleet.
+"""Phone-side REST task dispenser for the 60-agent DGPS4 fleet (no git on phone).
 
-Mirrors fleet-board.py `next` semantics so already-running agents (older kit copy)
-still receive work when no open task is ready:
-  1. skip agents that own an active claim or active helper ref
-  2. open ready task (deps done) -> claim it for the agent
+Mirrors fleet-board.py `next` semantics for already-running agents whose own
+watchdog is on standby, using only GitHub REST APIs (Python stdlib urllib):
+  1. skip agents that own an active claim or active helper ref, and reserved agent-20
+  2. open ready task (deps done) -> claim it for the idle agent
   3. otherwise auto-join as HELPER on an active claimed task (explicit HELP first,
-     balanced by fewest helpers; 2 auto helpers per DG task, up to 60 on Taming tamXX tasks)
-  4. otherwise keep the agent on standby
+     balanced by fewest helpers; DG cap 60, Taming tamXX cap 6)
+  4. repeat every LOOP_SECONDS until stop file exists
+
+The RDP watchdog polls `fleet-board.py next` every ~12s on standby; a claim or
+helper ref created here for agent-N is picked up automatically as
+resume-claim / resume-helper by that agent's watchdog.
 
 Pushes marker refs to the canonical repo using the canonical token (never printed).
-Runs forever; stop with /var/jb/tmp/opencode/ps4-task-dispenser.stop.
+Stop with /var/jb/tmp/opencode/ps4-task-dispenser-rest.stop.
 """
+import base64
+import concurrent.futures
 import datetime
 import json
-import os
 import pathlib
 import re
-import subprocess
 import sys
 import time
 import urllib.error
@@ -25,201 +29,317 @@ import urllib.request
 
 PROJECT = "aminegold2011-crypto/drunken-goddess-ps4"
 TOKEN_FILE = pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token")
-REPO_DIR = pathlib.Path("/var/jb/tmp/opencode/ps4-real-port")
-LOG_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser.log")
-STOP_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser.stop")
-STATE_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser-state.json")
+LOG_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser-rest.log")
+STOP_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser-rest.stop")
+STATE_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser-rest-state.json")
+PID_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser-rest.pid")
 FLEETS = [
     ("aminegold202-crypto/drunken-goddess-ps4-fleet1",
      pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold202-crypto.token"), range(1, 21)),
     ("aminegold1970-bot/drunken-goddess-ps4-fleet2",
      pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold1970-bot.token"), range(21, 41)),
-    ("aminegold2011-crypto/drunken-goddess-ps4",
-     TOKEN_FILE, range(41, 61)),
+    ("aminegold2011-crypto/drunken-goddess-ps4", TOKEN_FILE, range(41, 61)),
 ]
-MAX_AUTO_HELPERS = 60  # 2026-12-31 user directive: all 60 agents on remaining DG slices (p93/p95)
-TAMING_MAX_AUTO_HELPERS = 0  # Taming paused per user directive; resumes after DG p95
-AUTOJOIN_GRACE_MINUTES = 20  # don't auto-join agents that just delivered a helper slice
-LOOP_SECONDS = 75
+RESERVED_AGENTS = {20}  # agent-20 stays reserved minimal/fresh test RDP (no board work)
+MAX_AUTO_HELPERS = 60
+TAMING_MAX_AUTO_HELPERS = 6
+LOOP_SECONDS = 60
 PREFIX = "FLEET "
-
-
-def log(msg):
-    line = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC ") + msg
-    try:
-        with LOG_FILE.open("a") as f:
-            f.write(line + "\n")
-    except OSError:
-        pass
-
-
-def http_json(token, path):
-    req = urllib.request.Request(
-        "https://api.github.com" + path,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": "Bearer " + token,
-            "User-Agent": "dgps4-task-dispenser",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return json.loads(r.read().decode("utf-8", "replace") or "null")
-    except Exception:
-        return None
-
-
-def active_agents():
-    """Return agent numbers with queued/in-progress windows-rdp runs."""
-    out = set()
-    for _repo, tpath, rng in FLEETS:
-        tok = tpath.read_text().strip()
-        data = http_json(tok, f"/repos/{_repo}/actions/workflows/windows-rdp.yml/runs?per_page=100")
-        if not isinstance(data, dict):
-            # If GitHub API fails, assume all agents in this fleet are present so
-            # we never starve them.
-            out.update(rng)
-            continue
-        for r in data.get("workflow_runs", []):
-            if r.get("status") not in ("in_progress", "queued", "waiting", "pending", "requested"):
-                continue
-            m = re.search(r"agent-(\d+)", r.get("display_title", ""))
-            if m:
-                out.add(int(m.group(1)))
-    return out
-
-
-def git(args, check=False):
-    return subprocess.run(["git"] + args, cwd=REPO_DIR, capture_output=True, text=True,
-                          check=check)
-
-
-def sync_board():
-    tok = TOKEN_FILE.read_text().strip()
-    url = "https://x-access-token:%s@github.com/%s.git" % (tok, PROJECT)
-    r = subprocess.run(
-        ["git", "-c", "credential.helper=", "fetch", "--no-tags", "--prune", url,
-         "+refs/heads/main:refs/remotes/origin/main",
-         "+refs/heads/claims/*:refs/remotes/origin/claims/*",
-         "+refs/heads/done/*:refs/remotes/origin/done/*",
-         "+refs/heads/helpers/*:refs/remotes/origin/helpers/*"],
-        cwd=REPO_DIR, capture_output=True, text=True, timeout=120,
-    )
-    if r.returncode != 0:
-        raise RuntimeError("fetch failed: " + (r.stderr or r.stdout).strip()[:200])
-
-
-def commit_payload(sha):
-    r = git(["log", "-1", "--format=%B", sha])
-    msg = (r.stdout or "").strip()
-    if not msg.startswith(PREFIX):
-        return {}
-    try:
-        return json.loads(msg[len(PREFIX):])
-    except Exception:
-        return {}
-
-
-def read_board_state():
-    tasks_raw = git(["show", "refs/remotes/origin/main:board/tasks.json"])
-    data = json.loads(tasks_raw.stdout or "{}")
-    tasks = data.get("tasks", data) if isinstance(data, dict) else data
-    tasks = [t for t in tasks if isinstance(t, dict) and t.get("id")]
-    task_ids = {t["id"] for t in tasks}
-
-    def refs(ns):
-        r = git(["for-each-ref", "--format=%(refname) %(objectname)",
-                 f"refs/remotes/origin/{ns}"])
-        out = {}
-        for line in (r.stdout or "").splitlines():
-            parts = line.split()
-            if len(parts) == 2:
-                out[parts[0]] = parts[1]
-        return out
-
-    done = {}
-    for ref, sha in refs("done").items():
-        tid = ref.split("refs/remotes/origin/done/", 1)[-1]
-        # Done payloads are not needed for dispatching, only membership.
-        done[tid] = {"sha": sha, "payload": {}}
-    claims = {}
-    for ref, sha in refs("claims").items():
-        tid = ref.split("refs/remotes/origin/claims/", 1)[-1]
-        claims[tid] = {"sha": sha, "payload": commit_payload(sha)}
-    helpers = {}
-    for ref, sha in refs("helpers").items():
-        rest = ref.split("refs/remotes/origin/helpers/", 1)[-1]
-        if "/agent-" not in rest:
-            continue
-        tid, agent_s = rest.rsplit("/agent-", 1)
-        if tid not in task_ids:
-            continue
-        helpers.setdefault(tid, {})[f"agent-{agent_s}"] = {
-            "sha": sha, "payload": commit_payload(sha)
-        }
-    return tasks, done, claims, helpers
-
-
-def push_new_ref(ref, payload, parent=None, force=False):
-    tree = git(["rev-parse", "refs/remotes/origin/main^{tree}"]).stdout.strip()
-    args = ["-c", "user.name=dg-fleet-phone",
-            "-c", "user.email=fleet@users.noreply.github.com",
-            "commit-tree", tree]
-    if parent:
-        args += ["-p", parent]
-    args += ["-m", PREFIX + json.dumps(payload, separators=(",", ":"), sort_keys=True)]
-    sha = git(args).stdout.strip()
-    if not sha:
-        return False
-    tok = TOKEN_FILE.read_text().strip()
-    url = "https://x-access-token:%s@github.com/%s.git" % (tok, PROJECT)
-    push_args = ["git", "-c", "credential.helper=", "push", "-q"]
-    if force:
-        push_args.append("--force")
-    push_args += [url, f"{sha}:refs/heads/{ref}"]
-    r = subprocess.run(
-        push_args,
-        cwd=REPO_DIR, capture_output=True, text=True, timeout=90,
-    )
-    return r.returncode == 0
+BODY = "application/json"
 
 
 def now_utc():
     return datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def log(msg):
+    line = now_utc() + " " + msg
+    try:
+        with LOG_FILE.open("a") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+    print(line, flush=True)
+
+
+def token(path):
+    return pathlib.Path(path).read_text().strip()
+
+
+def api(tok, method, path, body=None, timeout=25, retries=3):
+    """Return (status, data, headers). data is parsed JSON or text or None."""
+    url = path if path.startswith("http") else "https://api.github.com" + path
+    last = None
+    for attempt in range(retries):
+        try:
+            data = json.dumps(body).encode() if body is not None else None
+            headers = {
+                "Authorization": "Bearer " + tok,
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "dgps4-phone-dispenser",
+                "X-GitHub-Api-Version": "2022-11-28",
+            }
+            if data is not None:
+                headers["Content-Type"] = BODY
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", "replace")
+                try:
+                    parsed = json.loads(raw) if raw.strip() else None
+                except Exception:
+                    parsed = raw
+                return resp.status, parsed, dict(resp.headers)
+        except urllib.error.HTTPError as e:
+            raw = e.read().decode("utf-8", "replace")
+            try:
+                parsed = json.loads(raw) if raw.strip() else None
+            except Exception:
+                parsed = raw
+            # 4xx (except rate-limit 403/429) are terminal for this call
+            if e.code in (400, 404, 409, 422):
+                return e.code, parsed, dict(e.headers)
+            last = (e.code, parsed)
+        except Exception as e:
+            last = str(e)
+        if attempt < retries - 1:
+            time.sleep(2 + attempt * 2)
+    return 0, last, {}
+
+
+def api_get_all(tok, path):
+    items = []
+    url = path if path.startswith("http") else "https://api.github.com" + path
+    sep = "&" if "?" in url else "?"
+    url = url + sep + "per_page=100"
+    for _ in range(10):
+        status, data, headers = api(tok, "GET", url)
+        if status != 200 or not isinstance(data, list):
+            return items if items else None
+        items.extend(data)
+        link = headers.get("Link") or headers.get("link") or ""
+        nxt = None
+        for part in link.split(","):
+            if 'rel="next"' in part:
+                m = re.search(r"<([^>]+)>", part)
+                if m:
+                    nxt = m.group(1)
+        if not nxt:
+            break
+        url = nxt
+    return items
+
+
+def load_state():
+    try:
+        return json.loads(STATE_FILE.read_text())
+    except Exception:
+        return {"payloads": {}, "tree": "", "main": "", "tasks": None, "tasks_main": ""}
+
+
+def save_state(state):
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state))
+    tmp.replace(STATE_FILE)
+
+
+def commit_payload_cached(state, tok, sha):
+    cache = state["payloads"]
+    if sha in cache:
+        return cache[sha] or {}
+    status, data, _heads = api(tok, "GET", "/repos/" + PROJECT + "/git/commits/" + sha)
+    if status != 200 or not isinstance(data, dict):
+        return {}
+    msg = data.get("message") or ""
+    payload = {}
+    if msg.startswith(PREFIX):
+        try:
+            payload = json.loads(msg[len(PREFIX):])
+        except Exception:
+            payload = {}
+    cache[sha] = payload
+    return payload
+
+
+def prefetch_payloads(state, tok, shas):
+    missing = list(dict.fromkeys(s for s in shas if s and s not in state["payloads"]))
+    if not missing:
+        return
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for i in range(0, len(missing), 40):
+            chunk = missing[i:i + 40]
+            list(ex.map(lambda s: commit_payload_cached(state, tok, s), chunk))
+
+
+def fetch_refs(tok, ns):
+    data = api_get_all(tok, "/repos/" + PROJECT + "/git/matching-refs/heads/" + ns)
+    out = {}
+    prefix = "refs/heads/" + ns + "/"
+    for x in (data or []):
+        ref = x.get("ref") or ""
+        if ref.startswith(prefix) and x.get("object"):
+            out[ref[len(prefix):]] = x["object"]["sha"]
+    return out
+
+
+def fetch_board(state, tok):
+    status, ref, _h = api(tok, "GET", "/repos/" + PROJECT + "/git/ref/heads/main")
+    if status != 200 or not isinstance(ref, dict):
+        raise RuntimeError("main ref fetch failed status=%s" % status)
+    main_sha = ref["object"]["sha"]
+    if state.get("tasks") is not None and state.get("tasks_main") != main_sha and state.get("tree"):
+        # still works with cached tree only if main unchanged; refresh below on change
+        pass
+    status, commit, _h = api(tok, "GET", "/repos/" + PROJECT + "/git/commits/" + main_sha)
+    if status != 200 or not isinstance(commit, dict):
+        raise RuntimeError("main commit fetch failed status=%s" % status)
+    tree_sha = commit["tree"]["sha"]
+    if state.get("tasks_main") == main_sha and state.get("tasks") is not None:
+        state["tree"] = tree_sha
+        return main_sha, tree_sha, state["tasks"]
+    status, content, _h = api(tok, "GET", "/repos/" + PROJECT + "/contents/board/tasks.json?ref=" + main_sha)
+    if status != 200 or not isinstance(content, dict) or "content" not in content:
+        raise RuntimeError("board/tasks.json fetch failed status=%s" % status)
+    raw = base64.b64decode(content["content"]).decode("utf-8")
+    data = json.loads(raw)
+    tasks = data.get("tasks", data) if isinstance(data, dict) else data
+    tasks = [t for t in tasks if isinstance(t, dict) and t.get("id")]
+    state["tasks"] = tasks
+    state["tasks_main"] = main_sha
+    state["tree"] = tree_sha
+    state["main"] = main_sha
+    return main_sha, tree_sha, tasks
+
+
+def active_agents():
+    """Agents with queued/in-progress windows-rdp runs across the 3 fleets."""
+    out = set()
+
+    def one(entry):
+        repo, tpath, rng = entry
+        tok = token(tpath)
+        res = set()
+        status, data, _h = api(tok, "GET", "/repos/" + repo +
+                               "/actions/workflows/windows-rdp.yml/runs?per_page=100")
+        if status != 200 or not isinstance(data, dict):
+            return None
+        for r in data.get("workflow_runs", []):
+            if r.get("status") not in ("in_progress", "queued", "waiting", "pending", "requested"):
+                continue
+            m = re.search(r"agent-(\d+)", r.get("display_title") or "")
+            if m:
+                res.add(int(m.group(1)))
+        if not res:
+            # API worked but no active run titles matched; treat whole fleet active
+            # so we never starve idle agents waiting on known-live RDPs.
+            res.update(rng)
+        return res
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        for res in ex.map(one, FLEETS):
+            if res:
+                out.update(res)
+    if len(out) < 10:
+        out = set(range(1, 61))
+    return out
+
+
+def build_ref_state(state, tok):
+    done_refs = fetch_refs(tok, "done")
+    claim_refs = fetch_refs(tok, "claims")
+    helper_refs = fetch_refs(tok, "helpers")
+    done = set(done_refs.keys())
+    prefetch_payloads(state, tok, list(claim_refs.values()))
+    helpers_raw = {}
+    for rest, sha in helper_refs.items():
+        if "/agent-" not in rest:
+            continue
+        tid, agent_s = rest.rsplit("/agent-", 1)
+        if not agent_s.isdigit():
+            continue
+        helpers_raw.setdefault(tid, {})["agent-" + agent_s] = sha
+    # Only need payloads for helper refs on unfinished tasks (or all for cache).
+    needed = []
+    for tid, hm in helpers_raw.items():
+        if tid in done:
+            continue
+        needed.extend(hm.values())
+    prefetch_payloads(state, tok, needed)
+    claims = {}
+    for tid, sha in claim_refs.items():
+        claims[tid] = {"sha": sha, "payload": commit_payload_cached(state, tok, sha)}
+    helpers = {}
+    for tid, hm in helpers_raw.items():
+        if tid in done:
+            continue
+        helpers[tid] = {
+            key: {"sha": sha, "payload": commit_payload_cached(state, tok, sha)}
+            for key, sha in hm.items()
+        }
+    return done, claims, helpers
+
+
+def refresh_claims_helpers(state, tok, done):
+    claim_refs = fetch_refs(tok, "claims")
+    helper_refs = fetch_refs(tok, "helpers")
+    prefetch_payloads(state, tok, list(claim_refs.values()))
+    helpers_raw = {}
+    for rest, sha in helper_refs.items():
+        if "/agent-" not in rest:
+            continue
+        tid, agent_s = rest.rsplit("/agent-", 1)
+        if not agent_s.isdigit() or tid in done:
+            continue
+        helpers_raw.setdefault(tid, {})["agent-" + agent_s] = sha
+    needed = []
+    for _tid, hm in helpers_raw.items():
+        needed.extend(hm.values())
+    prefetch_payloads(state, tok, needed)
+    claims = {tid: {"sha": sha, "payload": commit_payload_cached(state, tok, sha)}
+              for tid, sha in claim_refs.items() if tid not in done}
+    helpers = {tid: {key: {"sha": sha, "payload": commit_payload_cached(state, tok, sha)}
+                     for key, sha in hm.items()}
+               for tid, hm in helpers_raw.items()}
+    return claims, helpers
+
+
+def make_commit(tok, tree_sha, payload):
+    msg = PREFIX + json.dumps(payload, separators=(",", ":"), sort_keys=True)
+    status, data, _h = api(tok, "POST", "/repos/" + PROJECT + "/git/commits",
+                           {"message": msg, "tree": tree_sha})
+    if status != 201 or not isinstance(data, dict):
+        return None
+    return data["sha"]
+
+
+def create_ref(tok, ref, sha):
+    status, data, _h = api(tok, "POST", "/repos/" + PROJECT + "/git/refs",
+                           {"ref": "refs/heads/" + ref, "sha": sha})
+    return status == 201
+
+
+def update_ref(tok, ref, sha, force=False):
+    status, data, _h = api(tok, "PATCH", "/repos/" + PROJECT + "/git/refs/heads/" + ref,
+                           {"sha": sha, "force": force})
+    return status == 200
+
+
+def agent_busy(agent, done, claims, helpers):
+    for tid, c in claims.items():
+        if tid not in done and c["payload"].get("agent") == agent:
+            return True
+    key = "agent-%d" % agent
+    for tid, hm in helpers.items():
+        h = hm.get(key)
+        if tid not in done and h and h["payload"].get("status") != "done":
+            return True
+    return False
+
+
 def deps_done(task, done):
     return all(d in done for d in (task.get("deps") or []))
 
 
-def assign_one(agent, tasks, done, claims, helpers):
-    """Assign one task/helper ref for an idle agent. Returns label or None."""
-    task_by_id = {t["id"]: t for t in tasks}
-    # active claim/helper already present?
-    for tid, c in claims.items():
-        if tid not in done and c["payload"].get("agent") == agent:
-            return None
-    key = f"agent-{agent}"
-    for tid, hm in helpers.items():
-        if tid not in done and key in hm and hm[key]["payload"].get("status") != "done":
-            return None
-
-    # Grace window: agent just delivered a helper slice and coordinator is
-    # assigning its next subtask. Do not race an auto-join onto another task.
-    now = datetime.datetime.utcnow()
-    for _tid, hm in helpers.items():
-        h = hm.get(key)
-        if not h or h["payload"].get("status") != "done":
-            continue
-        ts = h["payload"].get("ts") or ""
-        try:
-            dt = datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
-        except Exception:
-            continue
-        if (now - dt).total_seconds() < AUTOJOIN_GRACE_MINUTES * 60:
-            return None
-
-    # 1. open ready task
+def claim_open_task(tok, state, tree_sha, agent, tasks, done, claims, helpers):
     candidates = []
     for t in tasks:
         tid = t["id"]
@@ -228,91 +348,145 @@ def assign_one(agent, tasks, done, claims, helpers):
         if not deps_done(t, done):
             continue
         candidates.append(t)
-    # DG wave5 tasks first; Taming Massage Parlor recompile tasks (tamXX) only after
-    # the 11 DG tasks have owners.
-    candidates.sort(key=lambda t: (1 if t["id"].startswith("tam") else 0, t.get("priority", 50), t["id"]))
+    candidates.sort(key=lambda t: (1 if t["id"].startswith("tam") else 0,
+                                   t.get("priority", 50), t["id"]))
     for t in candidates:
         tid = t["id"]
+        # cheap fresh check: claim ref absent right now?
+        st, _d, _h = api(tok, "GET", "/repos/" + PROJECT + "/git/ref/heads/claims/" + tid, retries=1)
+        if st == 200:
+            continue
         payload = {
             "task": tid, "agent": agent, "role": "owner", "status": "claimed",
-            "progress": 0, "note": "auto-claimed by phone dispenser", "help": "",
-            "ts": now_utc(), "lease_minutes": 480,
+            "progress": 0, "note": "auto-claimed by phone REST dispenser (no-idle directive)",
+            "help": "", "ts": now_utc(), "lease_minutes": 480,
         }
-        if push_new_ref(f"claims/{tid}", payload):
-            claims[tid] = {"sha": "", "payload": payload}
-            return f"claimed {tid}"
-        # lost race: refresh claims next loop; try other candidate
-    # 2. helper on active claimed task
-    help_candidates = []
+        sha = make_commit(tok, tree_sha, payload)
+        if not sha:
+            continue
+        if create_ref(tok, "claims/" + tid, sha):
+            claims[tid] = {"sha": sha, "payload": payload}
+            return tid
+    return None
+
+
+def helper_score(tid, claim_payload, helpers):
+    active_h = sum(1 for v in helpers.get(tid, {}).values()
+                   if v["payload"].get("status") != "done")
+    explicit = bool(claim_payload.get("help"))
+    return active_h - (2 if explicit else 0), active_h, explicit
+
+
+def assign_helper(tok, state, tree_sha, agent, tasks, done, claims, helpers):
+    task_by_id = {t["id"]: t for t in tasks}
+    key = "agent-%d" % agent
+    # fresh snapshot so we don't race the agent's own next / another dispenser loop
+    claims, helpers = refresh_claims_helpers(state, tok, done)
+    if agent_busy(agent, done, claims, helpers):
+        return None
+    candidates = []
     for tid, c in claims.items():
-        if tid in done or tid not in task_by_id:
+        if tid not in task_by_id:
             continue
         p = c["payload"]
         if p.get("agent") == agent:
             continue
-        if key in helpers.get(tid, {}) and helpers[tid][key]["payload"].get("status") != "done":
+        hm = helpers.get(tid, {})
+        if key in hm and hm[key]["payload"].get("status") != "done":
             continue
-        active_h = sum(1 for v in helpers.get(tid, {}).values()
-                       if v["payload"].get("status") != "done")
-        explicit = bool(p.get("help"))
+        score, active_h, explicit = helper_score(tid, p, helpers)
         cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
         if active_h >= cap:
             continue
-        score = active_h - (2 if explicit else 0)
         t = task_by_id[tid]
-        help_candidates.append((score, active_h, t.get("priority", 50), tid))
-    help_candidates.sort()
-    for score, active_h, _prio, tid in help_candidates:
-        # Re-read refs right before pushing: the loop snapshot may be minutes old
-        # (3 fleet API calls) and the coordinator may have assigned this agent.
-        try:
-            sync_board()
-            _tasks, _done2, _claims2, _helpers2 = read_board_state()
-        except Exception:
-            return None
-        for _tid, _c in _claims2.items():
-            if _tid not in _done2 and _c["payload"].get("agent") == agent:
-                return None
-        for _tid, _hm in _helpers2.items():
-            if _tid not in _done2 and key in _hm and _hm[key]["payload"].get("status") != "done":
-                return None
-        explicit = bool(claims[tid]["payload"].get("help"))
-        note = "auto-offered help from phone dispenser" if explicit else "auto-joined active task from phone dispenser"
-        payload = {
-            "task": tid, "agent": agent, "role": "helper", "status": "active",
-            "note": note, "ts": now_utc(),
-        }
-        existing_done_ref = key in helpers.get(tid, {})
-        if push_new_ref(f"helpers/{tid}/agent-{agent}", payload, force=existing_done_ref):
-            helpers.setdefault(tid, {})[key] = {"sha": "", "payload": payload}
-            return f"helper {tid}"
+        candidates.append((score, active_h, t.get("priority", 50), tid, t, p))
+    candidates.sort(key=lambda x: x[:4])
+    for _score, _ah, prio, tid, t, cp in candidates:
+        note = ("auto-offered help from phone REST dispenser" if cp.get("help")
+                else "auto-joined active task from phone REST dispenser")
+        payload = {"task": tid, "agent": agent, "role": "helper", "status": "active",
+                   "note": note, "ts": now_utc()}
+        existing = (helpers.get(tid) or {}).get(key)
+        ref = "helpers/%s/%s" % (tid, key)
+        if existing:
+            prev = existing.get("payload") or {}
+            if prev.get("status") != "done":
+                continue
+            payload["round"] = int(prev.get("round") or 1) + 1
+            payload["previous_note"] = " ".join(str(prev.get("note") or "").split())[:160]
+            sha = make_commit_with_parent(tok, tree_sha, payload, existing["sha"])
+            if sha and update_ref(tok, ref, sha, force=False):
+                helpers.setdefault(tid, {})[key] = {"sha": sha, "payload": payload}
+                return tid
+        else:
+            sha = make_commit(tok, tree_sha, payload)
+            if sha and create_ref(tok, ref, sha):
+                helpers.setdefault(tid, {})[key] = {"sha": sha, "payload": payload}
+                return tid
     return None
+
+
+def make_commit_with_parent(tok, tree_sha, payload, parent_sha):
+    msg = PREFIX + json.dumps(payload, separators=(",", ":"), sort_keys=True)
+    status, data, _h = api(tok, "POST", "/repos/" + PROJECT + "/git/commits",
+                           {"message": msg, "tree": tree_sha, "parents": [parent_sha]})
+    if status != 201 or not isinstance(data, dict):
+        return None
+    return data["sha"]
+
+
+def run_once(state):
+    tok = token(TOKEN_FILE)
+    _main, tree_sha, tasks = fetch_board(state, tok)
+    done, claims, helpers = build_ref_state(state, tok)
+    active = active_agents()
+    active = {a for a in active if a not in RESERVED_AGENTS}
+    busy = {a for a in range(1, 61) if agent_busy(a, done, claims, helpers)}
+    idle = sorted(a for a in active if a not in busy)
+    assigned = []
+    remaining = []
+    for agent in idle:
+        tid = claim_open_task(tok, state, tree_sha, agent, tasks, done, claims, helpers)
+        if tid:
+            assigned.append("agent-%d->claim %s" % (agent, tid))
+        else:
+            remaining.append(agent)
+    for agent in remaining:
+        tid = assign_helper(tok, state, tree_sha, agent, tasks, done, claims, helpers)
+        if tid:
+            assigned.append("agent-%d->helper %s" % (agent, tid))
+        else:
+            assigned.append("agent-%d->none" % agent)
+    save_state(state)
+    if assigned:
+        log("active=%d idle=%d assigned: %s" % (len(active), len(idle), ", ".join(assigned)))
+    else:
+        log("active=%d idle=0 assigned: none" % len(active))
+    return assigned
 
 
 def main():
     once = "--once" in sys.argv
-    log("task dispenser started" + (" (once)" if once else ""))
+    PID_FILE.write_text(str(pathlib.Path("/proc/self").resolve().name if False else ""))
+    try:
+        import os
+        PID_FILE.write_text(str(os.getpid()))
+    except Exception:
+        pass
+    log("REST task dispenser started" + (" (once)" if once else ""))
+    state = load_state()
     while True:
         if STOP_FILE.exists():
             log("stop file present; exiting")
             return
         try:
-            sync_board()
-            tasks, done, claims, helpers = read_board_state()
-            active = active_agents()
-            assigned = []
-            for n in range(1, 61):
-                if n not in active:
-                    continue
-                label = assign_one(n, tasks, done, claims, helpers)
-                if label:
-                    assigned.append(f"agent-{n}->{label}")
-            if assigned:
-                log("assigned " + ", ".join(assigned))
-            else:
-                log("no idle agents to assign")
+            run_once(state)
         except Exception as e:
-            log(f"loop error: {e}")
+            log("loop error: %s" % e)
+            try:
+                save_state(state)
+            except Exception:
+                pass
         if once:
             return
         time.sleep(LOOP_SECONDS)
