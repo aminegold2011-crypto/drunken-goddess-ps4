@@ -1,0 +1,362 @@
+{
+ "utc": "2027-01-01T00:30:55Z",
+ "elfs": {
+  "be81fbd2": {
+   "bytes": 8424520,
+   "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+   "host_token_counts": {
+    "C:/": 1,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 1,
+    "\\Users\\": 0,
+    "/Users/": 0,
+    "/c/": 0,
+    "dgps4-a": 0,
+    "/Git/": 1,
+    "\\Git\\": 0,
+    "AppData": 0,
+    "OneDrive": 0,
+    "TEST-INCOMPLETE": 0,
+    "interim-": 0
+   },
+   "c_slash_offsets": [
+    "0x531030"
+   ],
+   "c_slash_ctx": [
+    "b'nsions must be non-zero\\x00C:/Program Files/Git/app0/assets/shaders\\x00ps4 gnm device: sce'"
+   ],
+   "standalone_slash_app0_assets_shaders": 0,
+   "app0_assets_shaders_any": [
+    5443652
+   ],
+   "app0_assets_shaders_ctx": [
+    "b'ero\\x00C:/Program Files/Git/app0/assets/shaders\\x00ps4 gnm device: sceGnmC'"
+   ],
+   "dg_ps4_shader_dir_macro": 1,
+   "dgps4_schema_ids": [
+    "dgps4.audio_cue_manifest",
+    "dgps4.fam-runtime.v1",
+    "dgps4.prepared-m",
+    "dgps4.prepared-movies.v1",
+    "dgps4.rev.ui_nav_rules",
+    "dgps4.ui_flow_bindings",
+    "dgps4.ui_inventory",
+    "dgps4.ui_layout_index",
+    "dgps4.ui_layout_screens",
+    "dgps4.ui_screen",
+    "dgps4.ui_widget_layout"
+   ],
+   "needed": [
+    "libSceAudioOut.so",
+    "libSceGnmDriver.so",
+    "libScePad.so",
+    "libSceUserService.so",
+    "libSceVideoOut.so",
+    "libkernel.so"
+   ],
+   "elf_header": {
+    "Class": "ELF64",
+    "Machine": "Advanced Micro Devices X86-64",
+    "Type": "DYN (Position-Independent Executable file)",
+    "Entry point address": "0xb9658"
+   },
+   "symbol_token_counts": {
+    "p87_agent43": 0,
+    "CookedLevelCosts": 0,
+    "current_fam_alcohol_max": 0,
+    "get_reroll_cost": 0,
+    "p16_agent37": 10,
+    "refresh_recovered_level_state": 0,
+    "CalcVictoryCoinReward": 11,
+    "RecoveredGameLevel": 9
+   }
+  },
+  "f5f288ed": {
+   "bytes": 8424520,
+   "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+   "host_token_counts": {
+    "C:/": 0,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 0,
+    "\\Users\\": 0,
+    "/Users/": 0,
+    "/c/": 0,
+    "dgps4-a": 0,
+    "/Git/": 0,
+    "\\Git\\": 0,
+    "AppData": 0,
+    "OneDrive": 0,
+    "TEST-INCOMPLETE": 0,
+    "interim-": 0
+   },
+   "c_slash_offsets": [],
+   "c_slash_ctx": [],
+   "standalone_slash_app0_assets_shaders": 1,
+   "app0_assets_shaders_any": [
+    5454434
+   ],
+   "app0_assets_shaders_ctx": [
+    "b'arted\\x00VoiceRejected\\x00BC7\\x00/app0/assets/shaders\\x00ps4 gnm device resize f'"
+   ],
+   "dg_ps4_shader_dir_macro": 1,
+   "dgps4_schema_ids": [
+    "dgps4.audio_cue_manifest",
+    "dgps4.fam-runtime.v1",
+    "dgps4.prepared-m",
+    "dgps4.prepared-movies.v1",
+    "dgps4.rev.ui_nav_rules",
+    "dgps4.ui_flow_bindings",
+    "dgps4.ui_inventory",
+    "dgps4.ui_layout_index",
+    "dgps4.ui_layout_screens",
+    "dgps4.ui_screen",
+    "dgps4.ui_widget_layout"
+   ],
+   "needed": [
+    "libSceAudioOut.so",
+    "libSceGnmDriver.so",
+    "libScePad.so",
+    "libSceUserService.so",
+    "libSceVideoOut.so",
+    "libkernel.so"
+   ],
+   "elf_header": {
+    "Class": "ELF64",
+    "Machine": "Advanced Micro Devices X86-64",
+    "Type": "DYN (Position-Independent Executable file)",
+    "Entry point address": "0xb9658"
+   },
+   "symbol_token_counts": {
+    "p87_agent43": 0,
+    "CookedLevelCosts": 0,
+    "current_fam_alcohol_max": 0,
+    "get_reroll_cost": 0,
+    "p16_agent37": 10,
+    "refresh_recovered_level_state": 0,
+    "CalcVictoryCoinReward": 11,
+    "RecoveredGameLevel": 9
+   }
+  },
+  "p95_950c7ed0": {
+   "bytes": 8539832,
+   "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+   "host_token_counts": {
+    "C:/": 0,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 0,
+    "\\Users\\": 0,
+    "/Users/": 0,
+    "/c/": 0,
+    "dgps4-a": 0,
+    "/Git/": 0,
+    "\\Git\\": 0,
+    "AppData": 0,
+    "OneDrive": 0,
+    "TEST-INCOMPLETE": 0,
+    "interim-": 0
+   },
+   "c_slash_offsets": [],
+   "c_slash_ctx": [],
+   "standalone_slash_app0_assets_shaders": 1,
+   "app0_assets_shaders_any": [
+    5517167
+   ],
+   "app0_assets_shaders_ctx": [
+    "b'arted\\x00VoiceRejected\\x00BC7\\x00/app0/assets/shaders\\x00ps4 gnm device resize f'"
+   ],
+   "dg_ps4_shader_dir_macro": 1,
+   "dgps4_schema_ids": [
+    "dgps4.audio_cue_manifest",
+    "dgps4.fam-runtime.v1",
+    "dgps4.prepared-m",
+    "dgps4.prepared-movies.v1",
+    "dgps4.rev.ui_nav_rules",
+    "dgps4.ui_flow_bindings",
+    "dgps4.ui_inventory",
+    "dgps4.ui_layout_index",
+    "dgps4.ui_layout_screens",
+    "dgps4.ui_screen",
+    "dgps4.ui_widget_layout"
+   ],
+   "needed": [
+    "libSceAudioOut.so",
+    "libSceGnmDriver.so",
+    "libScePad.so",
+    "libSceUserService.so",
+    "libSceVideoOut.so",
+    "libkernel.so"
+   ],
+   "elf_header": {
+    "Class": "ELF64",
+    "Machine": "Advanced Micro Devices X86-64",
+    "Type": "DYN (Position-Independent Executable file)",
+    "Entry point address": "0xb9b98"
+   },
+   "symbol_token_counts": {
+    "p87_agent43": 0,
+    "CookedLevelCosts": 0,
+    "current_fam_alcohol_max": 0,
+    "get_reroll_cost": 0,
+    "p16_agent37": 10,
+    "refresh_recovered_level_state": 0,
+    "CalcVictoryCoinReward": 9,
+    "RecoveredGameLevel": 9
+   }
+  },
+  "p95p87_a1b86d9f": {
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "host_token_counts": {
+    "C:/": 0,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 0,
+    "\\Users\\": 0,
+    "/Users/": 0,
+    "/c/": 0,
+    "dgps4-a": 0,
+    "/Git/": 0,
+    "\\Git\\": 0,
+    "AppData": 0,
+    "OneDrive": 0,
+    "TEST-INCOMPLETE": 0,
+    "interim-": 0
+   },
+   "c_slash_offsets": [],
+   "c_slash_ctx": [],
+   "standalone_slash_app0_assets_shaders": 1,
+   "app0_assets_shaders_any": [
+    5527989
+   ],
+   "app0_assets_shaders_ctx": [
+    "b'arted\\x00VoiceRejected\\x00BC7\\x00/app0/assets/shaders\\x00ps4 gnm device resize f'"
+   ],
+   "dg_ps4_shader_dir_macro": 1,
+   "dgps4_schema_ids": [
+    "dgps4.audio_cue_manifest",
+    "dgps4.fam-runtime.v1",
+    "dgps4.prepared-m",
+    "dgps4.prepared-movies.v1",
+    "dgps4.rev.ui_nav_rules",
+    "dgps4.ui_flow_bindings",
+    "dgps4.ui_inventory",
+    "dgps4.ui_layout_index",
+    "dgps4.ui_layout_screens",
+    "dgps4.ui_screen",
+    "dgps4.ui_widget_layout"
+   ],
+   "needed": [
+    "libSceAudioOut.so",
+    "libSceGnmDriver.so",
+    "libScePad.so",
+    "libSceUserService.so",
+    "libSceVideoOut.so",
+    "libkernel.so"
+   ],
+   "elf_header": {
+    "Class": "ELF64",
+    "Machine": "Advanced Micro Devices X86-64",
+    "Type": "DYN (Position-Independent Executable file)",
+    "Entry point address": "0xb9b98"
+   },
+   "symbol_token_counts": {
+    "p87_agent43": 42,
+    "CookedLevelCosts": 9,
+    "current_fam_alcohol_max": 1,
+    "get_reroll_cost": 1,
+    "p16_agent37": 11,
+    "refresh_recovered_level_state": 1,
+    "CalcVictoryCoinReward": 9,
+    "RecoveredGameLevel": 11
+   }
+  }
+ },
+ "string_diff_950c7ed0_vs_a1b86d9f": {
+  "only_in_a1b86d9f_count": 60,
+  "only_in_950c7ed0_count": 9,
+  "only_in_a1b86d9f_sample": [
+   " fam_alcohol_max=",
+   " round_cost_base=",
+   ".gcc_except_table._ZN2dg8gameplay3fam11p87_agent4316CookedLevelCostsC2ERKS3_",
+   ".gcc_except_table._ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4314CookedItemCostENS_9allocatorIS5_EEEC2ESt16initializer_listIS5_E",
+   ".gcc_except_table._ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4315CookedComboCostENS_9allocatorIS5_EEEC2ESt16initializer_listIS5_E",
+   ".gcc_except_table._ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4316CookedLevelCostsENS_9allocatorIS5_EEEC2ESt16initializer_listIS5_E",
+   "DATA-FAM MultiplyGlassAlcohol + 0x144dd4630/0x144df7260/0x144df2fa0 + LOC-HELP HELP_040",
+   "GCC_except_table204",
+   "GCC_except_table222",
+   "GCC_except_table267",
+   "GCC_except_table332",
+   "Native handler 0x144dd4630 installs +0x638 = round(2*mag+0.5)>>1 (min 1) and weak ptr +0x63c; 0x144df2fa0 multiplies non-null drinks by +0x638. Threshold 3 is GetFamRuleGaugeMax fallback.",
+   "Per-glass vs per-turn call cadence remains caller policy; trace GA_MainGameState_* gauge updates if a full round trace becomes available.",
+   "Reference adds gauge_multiplier(rule) * glasses to progress, triggers at >= 3 with remainder carry (progress -= 3); result is passed to RuleHooks::fam_rule_trigger.",
+   "Resolved in p87: HELP_040 says Femme changes rules every 3 glasses she drinks; native 0x144dd4630 MultiplyGlassAlcohol installs gauge multiplier (+0x638) from the shipped magnitude (0001 -> 2, 0002 -> 3) and 0x144df2fa0 scales the non-null Fam drinks count by it; 0x144deb110/0x144df71f0 clamp at GetFamRuleGaugeMax (fallback 3) and carry the remainder. Rule 0002's next-turn trigger remains caller policy.",
+   "_ZGVZN2dg8gameplay3fam11p87_agent4318cooked_level_costsEvE7kLevels",
+   "_ZGVZN2dg8gameplay3fam11p87_agent4325hard_difficulty_modifiersEvE5kHard",
+   "_ZGVZN2dg8gameplay3fam11p87_agent4328default_difficulty_modifiersEvE8kDefault",
+   "_ZN2dg8gameplay3fam11p87_agent4314get_level_dataERKNS2_17LevelRuntimeStateEi",
+   "_ZN2dg8gameplay3fam11p87_agent4314get_round_dataERKNS1_18RecoveredGameLevelEi",
+   "_ZN2dg8gameplay3fam11p87_agent4315get_reroll_costERNS2_17LevelRuntimeStateEi",
+   "_ZN2dg8gameplay3fam11p87_agent4316CookedLevelCostsC2ERKS3_",
+   "_ZN2dg8gameplay3fam11p87_agent4316CookedLevelCostsD2Ev",
+   "_ZN2dg8gameplay3fam11p87_agent4317free_reroll_countERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4317make_hud_snapshotERKNS2_17LevelRuntimeStateEi",
+   "_ZN2dg8gameplay3fam11p87_agent4318cooked_level_costsEv",
+   "_ZN2dg8gameplay3fam11p87_agent4319DifficultyModifiersD2Ev",
+   "_ZN2dg8gameplay3fam11p87_agent4319get_fam_table_levelERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4319get_round_cost_baseERKNS1_18RecoveredGameLevelEi",
+   "_ZN2dg8gameplay3fam11p87_agent4319preview_reroll_costERKNS2_17LevelRuntimeStateEi",
+   "_ZN2dg8gameplay3fam11p87_agent4321get_combo_change_costEPKNS2_16CookedLevelCostsEii",
+   "_ZN2dg8gameplay3fam11p87_agent4322get_current_game_levelERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4322get_single_change_costEPKNS2_16CookedLevelCostsEi",
+   "_ZN2dg8gameplay3fam11p87_agent4323current_fam_alcohol_maxERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4323find_cooked_level_costsEi",
+   "_ZN2dg8gameplay3fam11p87_agent4324get_fam_rule_change_costERNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4324pay_fam_rule_change_costERNS2_17LevelRuntimeStateEi",
+   "_ZN2dg8gameplay3fam11p87_agent4324preview_rule_change_costERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4324select_active_difficultyERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay3fam11p87_agent4325hard_difficulty_modifiersEv",
+   "_ZN2dg8gameplay3fam11p87_agent4328default_difficulty_modifiersEv",
+   "_ZN2dg8gameplay3fam11p87_agent4331resolve_current_fam_table_levelERKNS2_17LevelRuntimeStateE",
+   "_ZN2dg8gameplay7session11p16_agent3733fam_session_rule_gauge_multiplierEi",
+   "_ZN2dg8gameplay7session12_GLOBAL__N_129refresh_recovered_level_stateERNS1_14SessionContextE",
+   "_ZN2dg8gameplay7session26recovered_next_reroll_costERKNS1_14SessionContextE",
+   "_ZNSt3__113__vector_baseIN2dg8gameplay3fam11p87_agent4316CookedLevelCostsENS_9allocatorIS5_EEED2Ev",
+   "_ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4314CookedItemCostENS_9allocatorIS5_EEEC2ESt16initializer_listIS5_E",
+   "_ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4315CookedComboCostENS_9allocatorIS5_EEEC2ESt16initializer_listIS5_E",
+   "_ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4316CookedLevelCostsENS_9allocatorIS5_EEEC2ESt16initializer_listIS5_E",
+   "_ZNSt3__16vectorIN2dg8gameplay3fam11p87_agent4316CookedLevelCostsENS_9allocatorIS5_EEED2Ev",
+   "_ZZN2dg8gameplay3fam11p87_agent4312_GLOBAL__N_113default_roundEvE8kDefault",
+   "_ZZN2dg8gameplay3fam11p87_agent4318cooked_level_costsEvE7kLevels",
+   "_ZZN2dg8gameplay3fam11p87_agent4325hard_difficulty_modifiersEvE5kHard",
+   "_ZZN2dg8gameplay3fam11p87_agent4325hard_difficulty_modifiersEvENK3$_0clEv",
+   "_ZZN2dg8gameplay3fam11p87_agent4328default_difficulty_modifiersEvE8kDefault",
+   "advance_fam_rule_gauge(): threshold 3 glasses, gauge step scaled by MultiplyGlassAlcohol magnitude (0001 x2, 0002 x3), 0002 next turn",
+   "level_runtime",
+   "p87_agent43_fam_level_state.cpp",
+   "t$(M+t$ L",
+   "|$@M+|$8tGL"
+  ],
+  "only_in_950c7ed0": [
+   "GCC_except_table156",
+   "GCC_except_table230",
+   "GCC_except_table272",
+   "LOC-HELP HELP_040 + LOC-FAMRULE SYS_01RUL_01_01/02_01 + FAM-GAUGE-NATIVE",
+   "Proven: AddFamRuleGauge 0x144deb110 (delta<=0 no-op; total=gauge+overflow+delta; overflow'=clamp(total-max,0,INT_MAX); gauge'=clamp(min(total,max),0,max)), GetFamRuleGaugeMax 0x144df1660 (rule item ? max(item+0x1f8,1) : 3), combo partner 0x144deb9f0, blessing formulas 0x144df0bb0/0x144cf78f0 and RoundScaledCost 0x144decd20. Remaining: per-glass gauge step call sites/turn boundary, rule 0001 x2 caller, reset behavior (ResetFamRuleGauge 0x144df5cd0), blessing-count writer and cost helper inputs.",
+   "Threshold 3 comes from HELP_040 ('every 3 glasses she drinks') and matches default gauge_max=3 (0x144deb110); step/remainder/trigger boundaries and rule 0001 caller are isolated in U12. Proven gauge carry/max/combo helpers are exported separately.",
+   "Trace GA_MainGameState_* gauge updates (FamGauge / FemmeRuleCount), callers of AddFamRuleGauge 0x144deb110 / ApplyFamSkillCombo 0x144deb9f0 / SetFamDrinkBlessing 0x144df71b0 and the Double/Triple rule ability hooks. Provisional p08 chat leads to verify: OnBartenderDrinkedForFamRuleGauge 0x144df2fa0, OnBartenderDrinkedForBlessing 0x144df2f20, IsFamRuleGaugeFull 0x144df2790.",
+   "advance_fam_rule_gauge() applies the proven fam_gauge_add() clamp/overflow math with step (0001 ? 2 : 1) * glasses and threshold 3, then passes the reference result to RuleHooks::fam_rule_trigger. blessing_multiplier() is used by the U10 bartender base consumer; fam_combo_partner(), blessed_alcohol(), blessing_apply_step(), gauge_reset(), fam_gauge_max() and round_scaled_cost() remain exported helpers for their callers.",
+   "advance_fam_rule_gauge(): threshold 3 glasses, 0001 doubles progress, 0002 next turn; proven gauge max/carry helpers in FAM-GAUGE-NATIVE"
+  ]
+ },
+ "string_diff_be81fbd2_vs_f5f288ed": {
+  "only_in_f5_count": 2,
+  "only_in_be81_count": 3,
+  "only_in_f5_sample": [
+   " !\"#$$%%&&''(((())))****++++,,,,,,,,--------........////////(;",
+   "/app0/assets/shaders"
+  ]
+ }
+}

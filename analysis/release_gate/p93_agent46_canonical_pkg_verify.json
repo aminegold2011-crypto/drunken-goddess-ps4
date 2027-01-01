@@ -1,0 +1,315 @@
+{
+ "utc": "2027-01-01T00:34:22Z",
+ "sections": {
+  "pkg": {
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "bytes": 2784952320,
+   "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "validate": {
+    "rc": 0,
+    "seconds": 7.9,
+    "ok_count": 28,
+    "fail_count": 0,
+    "tail": "  Hash of the PLAYGO_CHUNK_DAT entry\n[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0\n          Hash of the PLAYGO_CHUNK_SHA entry\n[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0\n          Hash of the PLAYGO_MANIFEST_XML entry\n[OK]    (Hash) ICON0_PNG digest @ 0x2DE0\n          Hash of the ICON0_PNG entry\n[OK]    (Hash) PFS Signed Digest @ 0x460\n          A hash of the first 0x10000 bytes of the PFS image\n[OK]    (Hash) PFS Image Digest @ 0x440\n          A hash of the entire PFS image\n[OK]    (Hash) Body Digest @ 0x160\n          Hash of the PKG body (entry filesystem)\n[OK]    (Hash) Digest Table Hash @ 0x140\n          Hash of the entry digests table\n[OK]    (Hash) SC Entries Hash 1 @ 0x100\n          Hash of 5 entries (ENTRY_KEYS, IMAGE_KEY, GENERAL_DIGESTS, METAS, DIGESTS)\n[OK]    (Hash) SC Entries Hash 2 @ 0x120\n          Hash of 4 entries (ENTRY_KEYS, IMAGE_KEY, GENERAL_DIGESTS, METAS)\n[OK]    (Hash) PKG Header Digest @ 0xFE0\n          Hash of the first 0xFE0 bytes of the PKG\n[OK]    (Signature) PKG Header Signature @ 0x1000\n          Signed hash of the first 0x1000 bytes of the PKG\n[OK]    (Signature) Debug RIF Signature @ 0x2CC70\n          Signed hash of the debug RIF secret\n\n"
+   },
+   "listentries": {
+    "rc": 0,
+    "lines": 15,
+    "entries": 14,
+    "tail": "Offset      Size      Flags      Index Enc? Name\n0x2C40      0x1C0     40000000   0          DIGESTS\n0x2000      0x800     60000000   1          ENTRY_KEYS\n0x2800      0x100     E0000000   2     3    IMAGE_KEY\n0x2900      0x180     60000000   3          GENERAL_DIGESTS\n0x2A80      0x1C0     60000000   4          METAS\n0x2E00      0x4B      40000000   5          ENTRY_NAMES\n0x2C970     0x400     80000000   6     3    LICENSE_DAT\n0x2CD70     0x200     80000000   7     2    LICENSE_INFO\n0x2D3B0     0x2000    00000000   8          PSRESERVED_DAT\n0x2CF70     0x434     00000000   9          PARAM_SFO\n0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT\n0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA\n0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML\n0x2F3B0     0x954D    00000000   13         ICON0_PNG\n"
+   }
+  },
+  "elf": {
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "magic_elf": true,
+   "host_token_hits": {},
+   "c_slash_count": 0,
+   "program_files_count": 0,
+   "standalone_app0_shaders": 1,
+   "app0_assets_shaders_any": 1,
+   "dg_ps4_shader_dir_macro": 1,
+   "shader_token_ctx": [
+    "b'arted\\x00VoiceRejected\\x00BC7\\x00/app0/assets/shaders\\x00ps4 gnm device resi'"
+   ],
+   "dgps4_schema_ids": [
+    "dgps4.audio_cue_manifest",
+    "dgps4.fam-runtime.v1",
+    "dgps4.prepared-m",
+    "dgps4.prepared-movies.v1",
+    "dgps4.rev.ui_nav_rules",
+    "dgps4.ui_flow_bindings",
+    "dgps4.ui_inventory",
+    "dgps4.ui_layout_index",
+    "dgps4.ui_layout_screens",
+    "dgps4.ui_screen",
+    "dgps4.ui_widget_layout"
+   ],
+   "ok_clean": true,
+   "expected_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "sha_matches_expected": true
+  },
+  "eboot": {
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\eboot.bin",
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "magic_self": true,
+   "host_token_hits": {
+    "C:/": 1
+   },
+   "c_slash_count": 1,
+   "program_files_git_count": 0,
+   "app0_assets_shaders_any": 1,
+   "standalone_app0_shaders": 1,
+   "app0_shader_ctx": [
+    "b'arted\\x00VoiceRejected\\x00BC7\\x00/app0/assets/shaders\\x00ps4 gnm device resize f'"
+   ],
+   "embedded_elf_paths": [
+    "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+   ],
+   "c_slash_ctx": [
+    "b'nmDriver\\x00libSceVideoOut\\x00drunken_goddess\\x00C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf\\x00mkawd0N'"
+   ],
+   "reference_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "reference_eboot_match": true,
+   "reference_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+   "benign_embedded_path_c_slash": 1
+  },
+  "create_fself_repro": {
+   "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf": {
+    "rc": 0,
+    "seconds": 3.0,
+    "in_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+    "in_path_used_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "stderr_tail": "",
+    "stdout_tail": "",
+    "reproduced_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "reproduced_eboot_bytes": 6904240,
+    "eboot_byte_identical": true,
+    "reproduced_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "reproduced_oelf_bytes": 8797320,
+    "oelf_matches_reference": true
+   }
+  },
+  "tree": {
+   "uroot": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+   "file_count": 422,
+   "total_bytes": 2762823233,
+   "top_dirs": [
+    "analysis",
+    "assets",
+    "data",
+    "eboot.bin",
+    "movies",
+    "sce_module",
+    "sce_sys"
+   ],
+   "boot_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+     "exists": true,
+     "bytes": 119926,
+     "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "expected": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "ok": true
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+     "exists": true,
+     "bytes": 8457,
+     "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "expected": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "ok": true
+    },
+    "analysis/video/video_inventory.json": {
+     "exists": true,
+     "bytes": 491557,
+     "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+     "expected": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+     "ok": true
+    }
+   },
+   "manifests": {
+    "copies": {
+     "assets/prepared_movies_manifest.json": {
+      "exists": true,
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "sha_eq_370f53cf": true
+     },
+     "analysis/video/prepared_movies_manifest.json": {
+      "exists": true,
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "sha_eq_370f53cf": true
+     },
+     "movies/prepared_movies_manifest.json": {
+      "exists": true,
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "sha_eq_370f53cf": true
+     }
+    },
+    "semantic_equal_across_copies": true,
+    "semantic_sha256": "2775201a7ac9d94cd6f6b937d842ab663a6f6b3c1a5b9bc331141fbabd17a673",
+    "content": {
+     "checks": {
+      "schema": true,
+      "policy": true,
+      "summary_inputs_85": true,
+      "summary_outputs_85": true,
+      "summary_passed_85": true,
+      "summary_failed_0": true,
+      "summary_output_bytes": true,
+      "summary_res_1280x720_85": true,
+      "summary_profile_High_L40_85": true,
+      "pack_digest_field": true,
+      "pack_recipe_field": true,
+      "videos_len_85": true,
+      "indices_0_84": true,
+      "pack_digest_recomputed": true,
+      "all_outputs_1280x720": true,
+      "movie_files_present": true,
+      "movie_files_bytes_match": true,
+      "movie_total_bytes": 118386369,
+      "movie_total_bytes_eq_118386369": true,
+      "movie_sha256_all_match": true,
+      "movie_tkhd_all_1280x720": true
+     },
+     "errors": [],
+     "counts": {
+      "ok": 85,
+      "missing": 0,
+      "size_bad": 0,
+      "sha_bad": 0,
+      "dims_bad": 0
+     }
+    }
+   },
+   "shaders": {
+    "present": {
+     "clear.frag.sb": {
+      "exists": true,
+      "bytes": 240,
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "ok": true
+     },
+     "dg_2d.frag.sb": {
+      "exists": true,
+      "bytes": 340,
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "ok": true
+     },
+     "dg_2d.vert.sb": {
+      "exists": true,
+      "bytes": 228,
+      "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "ok": true
+     },
+     "dg_scene3d.frag.sb": {
+      "exists": true,
+      "bytes": 384,
+      "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "ok": true
+     },
+     "dg_scene3d.vert.sb": {
+      "exists": true,
+      "bytes": 308,
+      "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "ok": true
+     },
+     "tri_static.frag.sb": {
+      "exists": true,
+      "bytes": 248,
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "ok": true
+     },
+     "tri_static.vert.sb": {
+      "exists": true,
+      "bytes": 304,
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "ok": true
+     }
+    },
+    "extra_sb": [],
+    "all_files_under_assets_shaders": [
+     "assets/shaders/clear.frag.sb",
+     "assets/shaders/dg_2d.frag.sb",
+     "assets/shaders/dg_2d.vert.sb",
+     "assets/shaders/dg_scene3d.frag.sb",
+     "assets/shaders/dg_scene3d.vert.sb",
+     "assets/shaders/tri_static.frag.sb",
+     "assets/shaders/tri_static.vert.sb"
+    ],
+    "shader_manifest_files": {}
+   },
+   "fonts": {
+    "atlas_r8_count": 47,
+    "pages_000_046_all_present": true,
+    "atlas_total_bytes": 49283072
+   },
+   "movies": {
+    "mp4_count": 170,
+    "movies_dir_mp4_count": 85,
+    "movies_dir_mp4_total_bytes": 118386369,
+    "assets_video_mp4_count": 85,
+    "assets_video_mp4_total_bytes": 118386369,
+    "other_mp4": [],
+    "mp4_total_bytes": 236772738
+   },
+   "assets": {
+    "total_files_under_assets": 104,
+    "excluding_shaders": 97,
+    "asset_files_excluding_shaders_and_prepared_manifest": 96
+   },
+   "tsv_extras": {
+    "rows": 313,
+    "present": 313,
+    "missing_count": 0,
+    "missing_sample": []
+   },
+   "text_hygiene": {
+    "scanned": 182,
+    "files_with_host_tokens": 11,
+    "hits": {
+     "assets/prepared_movies_manifest.json": {
+      "C:/": 1
+     },
+     "movies/prepared_movies_manifest.json": {
+      "C:/": 1
+     },
+     "analysis/fonts/font_atlas_fragment.json": {
+      "C:/": 1
+     },
+     "analysis/fonts/font_fragment.json": {
+      "C:/": 1
+     },
+     "analysis/fonts/font_inventory.json": {
+      "C:\\": 8,
+      "D:/": 30,
+      "\\Users\\": 6
+     },
+     "analysis/gameplay/blueprint_probe.json": {
+      "C:\\": 1
+     },
+     "analysis/video/prepared_movies_manifest.json": {
+      "C:/": 1
+     },
+     "analysis/video/video_inventory.json": {
+      "C:\\": 91
+     },
+     "analysis/ui/inputs/p44/ui_nav_rules.json": {
+      "C:/": 2
+     },
+     "data/config/save_schema.json": {
+      "C:\\": 1
+     },
+     "data/gameplay/diagnostics.json": {
+      "C:\\": 2
+     }
+    }
+   }
+  }
+ },
+ "FAILS": [],
+ "PASS": true
+}

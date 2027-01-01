@@ -1,0 +1,101 @@
+﻿{
+ "report_status": "ok",
+ "schema": "dg.ps4-package-report/1",
+ "report_pkg": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "magic": "7f434e54"
+ },
+ "actual_pkg_bytes": 2784952320,
+ "actual_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+ "report_pkg_matches_actual": true,
+ "validation": {
+  "budget": {
+   "budget_bytes": 2684354560,
+   "compliant": true,
+   "headroom_bytes": 121164769,
+   "total_bytes": 2563189791
+  },
+  "bundle_manifest": {
+   "exit_code": 0,
+   "line": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+   "script": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\tree\\tools\\ps4\\validate_asset_manifest.py",
+   "verify_payloads": true
+  },
+  "pkg_extract": {
+   "checked_files": 421,
+   "exit_code": 0,
+   "extract_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract",
+   "extract_removed": false,
+   "log": "pkg-extract.log",
+   "log_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+   "matched_files": 421,
+   "mismatches": [],
+   "root": "uroot"
+  },
+  "pkg_listentries": {
+   "entries": 14,
+   "has_icon0_png": true,
+   "has_param_sfo": true,
+   "log": "pkg-listentries.txt",
+   "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+  },
+  "pkg_validate": {
+   "exit_code": 0,
+   "fail_checks": 0,
+   "log": "full-package.pkg-build.txt",
+   "log_sha256": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+   "ok_checks": 28,
+   "ok_types": {
+    "Hash": 25,
+    "Limit": 1,
+    "Signature": 2
+   }
+  },
+  "reference_verified": true
+ },
+ "app": {
+  "elf": {
+   "bytes": 8561560,
+   "magic": "7f454c46",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "eboot": {
+   "bytes": 6904240,
+   "magic": "4f153d1d",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin",
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "fself": "created-from-elf"
+ },
+ "counts": {
+  "files": 423,
+  "extras": 321,
+  "assets": 96,
+  "inner_pfs_files": 421
+ },
+ "outer_generated_entries": [
+  {
+   "path": "sce_sys/icon0.png",
+   "bytes": 38221,
+   "sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e",
+   "kind": "icon"
+  },
+  {
+   "path": "sce_sys/param.sfo",
+   "bytes": 504,
+   "sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a",
+   "kind": "generated-sfo"
+  }
+ ],
+ "files_match": 421,
+ "files_mismatch": 0,
+ "files_missing": 0,
+ "mismatch_sample": [],
+ "missing_sample": [],
+ "extras_present": 321,
+ "assets_present": 96,
+ "PASS": true
+}
