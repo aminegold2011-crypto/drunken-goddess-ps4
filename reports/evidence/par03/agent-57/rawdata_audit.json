@@ -1,0 +1,2755 @@
+{
+ "schema": "dgps4.par03e.rawdata_audit/1",
+ "agent": 57,
+ "task": "par03 / P03-E",
+ "candidate_pin": "a520f1f10b4615923f5560f90e2937974afea171",
+ "source": {
+  "source_utoc": {
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+   "bytes": 849459,
+   "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+   "manifest_sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+   "manifest_bytes": 849459,
+   "ok": true
+  },
+  "source_ucas": {
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+   "bytes": 390163568,
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+   "manifest_sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+   "manifest_bytes": 390163568,
+   "ok": true
+  },
+  "toc": {
+   "version": 8,
+   "entries": 5970,
+   "blocks": 24930,
+   "block_size": 65536,
+   "methods": [
+    "None",
+    "Oodle"
+   ],
+   "dir_index_size": 263563,
+   "dir_index_off": 442616
+  },
+  "oodle_rva": 102546848
+ },
+ "raw_files": {
+  "DA_GameLevel_01.uasset": {
+   "sha256": "6a11320d70005a96ae4a4cfe70b6ef01736ee827270c430023bae8933f2d7a85",
+   "bytes": 1534,
+   "toc_index": 1222,
+   "chunk_id": "a9cc4848f71ba58400000001",
+   "logical_offset": 1139015680,
+   "blocks": [
+    {
+     "block_index": 17380,
+     "ucas_offset": 139696128,
+     "compressed_size": 657,
+     "uncompressed_size": 1534,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_GameLevel_02.uasset": {
+   "sha256": "37cba4f6b110b2eaa2918db70c1d528389212f075f8e26ce1cb9f24d448db510",
+   "bytes": 2259,
+   "toc_index": 912,
+   "chunk_id": "8e4554f68898cc3b00000001",
+   "logical_offset": 1055588352,
+   "blocks": [
+    {
+     "block_index": 16107,
+     "ucas_offset": 126932992,
+     "compressed_size": 864,
+     "uncompressed_size": 2259,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_GameLevel_03.uasset": {
+   "sha256": "1fbcb3e94901ba3f740f2850aaa4c352b140f60ecc16cdea585b66b1fdf6be45",
+   "bytes": 3288,
+   "toc_index": 98,
+   "chunk_id": "efd7d467d202208d00000001",
+   "logical_offset": 1140719616,
+   "blocks": [
+    {
+     "block_index": 17406,
+     "ucas_offset": 140098432,
+     "compressed_size": 1113,
+     "uncompressed_size": 3288,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_GameLevel_04.uasset": {
+   "sha256": "d52bb74f22da3e58eaab5d7d40b0d9bd921f4ef527d00aa20de4f6a6d26ce21c",
+   "bytes": 3736,
+   "toc_index": 5645,
+   "chunk_id": "6f82a3268d9056ad00000001",
+   "logical_offset": 1155858432,
+   "blocks": [
+    {
+     "block_index": 17637,
+     "ucas_offset": 143622144,
+     "compressed_size": 1161,
+     "uncompressed_size": 3736,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_GameLevel_05.uasset": {
+   "sha256": "64ac9d6147328af6a51040f9cd036ecdc5c114a683ae43c468900147441769f1",
+   "bytes": 4310,
+   "toc_index": 1556,
+   "chunk_id": "386da8c7a1dc2f5500000001",
+   "logical_offset": 1100087296,
+   "blocks": [
+    {
+     "block_index": 16786,
+     "ucas_offset": 133034832,
+     "compressed_size": 920,
+     "uncompressed_size": 4310,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_KeyItem_GoddessFragment.uasset": {
+   "sha256": "0cdb60e9d0d483dc0cfbbcc524eb1d56abe764a088170a1a51569ca549462adc",
+   "bytes": 723,
+   "toc_index": 3031,
+   "chunk_id": "c35750a9cfab963900000001",
+   "logical_offset": 1006239744,
+   "blocks": [
+    {
+     "block_index": 15354,
+     "ucas_offset": 123906816,
+     "compressed_size": 723,
+     "uncompressed_size": 723,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_KeyItem_Gold.uasset": {
+   "sha256": "a863ccbcc65051b17e8a5b79ee35ed86d24214458ff0b64ddf29bc3ef63c35d0",
+   "bytes": 583,
+   "toc_index": 4160,
+   "chunk_id": "45206507f672195500000001",
+   "logical_offset": 1100021760,
+   "blocks": [
+    {
+     "block_index": 16785,
+     "ucas_offset": 133034240,
+     "compressed_size": 583,
+     "uncompressed_size": 583,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_KeyItem_Silver.uasset": {
+   "sha256": "68beff691a26b596285ed5a7cb737f3b58b04fe76e288d4a2ae0f5d8194a969a",
+   "bytes": 585,
+   "toc_index": 5840,
+   "chunk_id": "350c0e0a626059e600000001",
+   "logical_offset": 975437824,
+   "blocks": [
+    {
+     "block_index": 14884,
+     "ucas_offset": 121370624,
+     "compressed_size": 585,
+     "uncompressed_size": 585,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_MainGameRule.uasset": {
+   "sha256": "409f805053e06e9e858de7ca6f6ef200f902deabaf6affef58421be92196e49a",
+   "bytes": 5244,
+   "toc_index": 4141,
+   "chunk_id": "3f1fbfa624cefec300000001",
+   "logical_offset": 611647488,
+   "blocks": [
+    {
+     "block_index": 9333,
+     "ucas_offset": 83681280,
+     "compressed_size": 1730,
+     "uncompressed_size": 5244,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0001.uasset": {
+   "sha256": "be35f84e0987b3b0f41fc0b92cd410bd47752bfe2e7a2a1409c16b11d7f478c7",
+   "bytes": 2341,
+   "toc_index": 3993,
+   "chunk_id": "abdd18bae8aa13f800000001",
+   "logical_offset": 178520064,
+   "blocks": [
+    {
+     "block_index": 2724,
+     "ucas_offset": 20041728,
+     "compressed_size": 1046,
+     "uncompressed_size": 2341,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0002.uasset": {
+   "sha256": "cbd0f196bde3518b100d3274a3e1b85085d1cc8f2595c7887f1686e0770e389f",
+   "bytes": 2915,
+   "toc_index": 201,
+   "chunk_id": "397f2994fdde778a00000001",
+   "logical_offset": 276692992,
+   "blocks": [
+    {
+     "block_index": 4222,
+     "ucas_offset": 39294976,
+     "compressed_size": 1224,
+     "uncompressed_size": 2915,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0003.uasset": {
+   "sha256": "40abfe31149ed8611ec58e6da99891e70654c8e717fc6144911f7f3bb340b522",
+   "bytes": 3072,
+   "toc_index": 3742,
+   "chunk_id": "e353c8cac7b9a9b000000001",
+   "logical_offset": 274202624,
+   "blocks": [
+    {
+     "block_index": 4184,
+     "ucas_offset": 38705712,
+     "compressed_size": 1226,
+     "uncompressed_size": 3072,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0004.uasset": {
+   "sha256": "322a54ed493aafcf679bc558a23e21168112b7060fc9228ba45a4ac7ae83d659",
+   "bytes": 2349,
+   "toc_index": 1620,
+   "chunk_id": "df81255ddc9f141e00000001",
+   "logical_offset": 444661760,
+   "blocks": [
+    {
+     "block_index": 6785,
+     "ucas_offset": 61542400,
+     "compressed_size": 1046,
+     "uncompressed_size": 2349,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0005.uasset": {
+   "sha256": "39de185cda433bb3c546a220c5e6a3575e3cca79a48ac06d4138be90654a8eb6",
+   "bytes": 2330,
+   "toc_index": 121,
+   "chunk_id": "d022896e3a74e15600000001",
+   "logical_offset": 463339520,
+   "blocks": [
+    {
+     "block_index": 7070,
+     "ucas_offset": 66512896,
+     "compressed_size": 1038,
+     "uncompressed_size": 2330,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0006.uasset": {
+   "sha256": "b665fd34ed41249640e88a53c28da19275b3f421685528786f36c2c4302c681e",
+   "bytes": 3033,
+   "toc_index": 4815,
+   "chunk_id": "3bc0e92f2a67af9500000001",
+   "logical_offset": 418709504,
+   "blocks": [
+    {
+     "block_index": 6389,
+     "ucas_offset": 58664960,
+     "compressed_size": 1234,
+     "uncompressed_size": 3033,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0007.uasset": {
+   "sha256": "379b4bea73f15114c75a6854132a0b9ea1dc0fff18ead12c56b5b5b676f92f04",
+   "bytes": 2720,
+   "toc_index": 5567,
+   "chunk_id": "a8d703b0d242e80d00000001",
+   "logical_offset": 348651520,
+   "blocks": [
+    {
+     "block_index": 5320,
+     "ucas_offset": 50796944,
+     "compressed_size": 1152,
+     "uncompressed_size": 2720,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0008.uasset": {
+   "sha256": "72ca0536dbe3a8e949325af936c24d03f22d1a70573dc3c4389902c7280e2150",
+   "bytes": 2359,
+   "toc_index": 4899,
+   "chunk_id": "4c8f84d56d37fcad00000001",
+   "logical_offset": 377159680,
+   "blocks": [
+    {
+     "block_index": 5755,
+     "ucas_offset": 54036480,
+     "compressed_size": 1050,
+     "uncompressed_size": 2359,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0009.uasset": {
+   "sha256": "eef941a01b98bc9bc4b86d35f796eb87628e62ee5cee869a3614f5c32b559ecd",
+   "bytes": 2966,
+   "toc_index": 4611,
+   "chunk_id": "2563773e42fd103400000001",
+   "logical_offset": 449380352,
+   "blocks": [
+    {
+     "block_index": 6857,
+     "ucas_offset": 62904320,
+     "compressed_size": 1168,
+     "uncompressed_size": 2966,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0010.uasset": {
+   "sha256": "d90c5397c6236476a8ce443074e3306e28427e08b8bdd63a15e0f52db33f40f1",
+   "bytes": 3023,
+   "toc_index": 0,
+   "chunk_id": "d67728ac487dba4c00000001",
+   "logical_offset": 454164480,
+   "blocks": [
+    {
+     "block_index": 6930,
+     "ucas_offset": 64555008,
+     "compressed_size": 1252,
+     "uncompressed_size": 3023,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0101.uasset": {
+   "sha256": "b78db6b272fd1185be9a01a29678102b7cc95639f919e440a819ccf3d99bd335",
+   "bytes": 1021,
+   "toc_index": 1578,
+   "chunk_id": "7eea110e75a4b1e800000001",
+   "logical_offset": 346226688,
+   "blocks": [
+    {
+     "block_index": 5283,
+     "ucas_offset": 49088512,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0102.uasset": {
+   "sha256": "65f209999d6d1d029eb95dc733204e8d6fd6f932bbb1490a5e7040f505682feb",
+   "bytes": 1021,
+   "toc_index": 1399,
+   "chunk_id": "13a2279c52f3a87a00000001",
+   "logical_offset": 348520448,
+   "blocks": [
+    {
+     "block_index": 5318,
+     "ucas_offset": 50795232,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0103.uasset": {
+   "sha256": "bcf1fa2afc90fc5fcfcb100ebc754247906f535da41856d9f78c0c3f0ef523cd",
+   "bytes": 1021,
+   "toc_index": 1456,
+   "chunk_id": "ff8811faaef2d53400000001",
+   "logical_offset": 347930624,
+   "blocks": [
+    {
+     "block_index": 5309,
+     "ucas_offset": 50358352,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0104.uasset": {
+   "sha256": "e1f63ddfc1ff0dee0f622dafcb7a57b7a22cd7a8af6d30e70b348051a49e8ad1",
+   "bytes": 1021,
+   "toc_index": 4651,
+   "chunk_id": "c8540108326c927400000001",
+   "logical_offset": 346292224,
+   "blocks": [
+    {
+     "block_index": 5284,
+     "ucas_offset": 49089536,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0201.uasset": {
+   "sha256": "11c306b10eac844fc4907b31f2973352330da28bf938898bb7a9eb61343e2a90",
+   "bytes": 1019,
+   "toc_index": 5948,
+   "chunk_id": "35765b053e24721600000001",
+   "logical_offset": 845021184,
+   "blocks": [
+    {
+     "block_index": 12894,
+     "ucas_offset": 109805568,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0202.uasset": {
+   "sha256": "32dd215f1b86f92b64cd130c477a2f02eb2ba0f5c44e09145dd78bffaaa01ec3",
+   "bytes": 1019,
+   "toc_index": 5101,
+   "chunk_id": "1c15cbbbbd9e67a400000001",
+   "logical_offset": 1119813632,
+   "blocks": [
+    {
+     "block_index": 17087,
+     "ucas_offset": 134582272,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0203.uasset": {
+   "sha256": "07e18a17911d436694d5affb71ab4b9569069674db791f4c7031d12660663333",
+   "bytes": 1019,
+   "toc_index": 2168,
+   "chunk_id": "a4584fb1d36fcbeb00000001",
+   "logical_offset": 968228864,
+   "blocks": [
+    {
+     "block_index": 14774,
+     "ucas_offset": 120555520,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItemV2_0204.uasset": {
+   "sha256": "bff0142cbd41c44663b4ca0d8273428f4ac542d5678ae24ae31762513690dcbe",
+   "bytes": 1019,
+   "toc_index": 3874,
+   "chunk_id": "fea70ed4f61a793e00000001",
+   "logical_offset": 1075183616,
+   "blocks": [
+    {
+     "block_index": 16406,
+     "ucas_offset": 127885312,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItem_0006.uasset": {
+   "sha256": "747afa1d2d50f931a065aeb402f2a98372c6124f4721c8bfc1f1242ae5707c41",
+   "bytes": 729,
+   "toc_index": 1350,
+   "chunk_id": "0398e68a3601c65700000001",
+   "logical_offset": 1105526784,
+   "blocks": [
+    {
+     "block_index": 16869,
+     "ucas_offset": 133533856,
+     "compressed_size": 729,
+     "uncompressed_size": 729,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItem_0007.uasset": {
+   "sha256": "7981a6cfae3f243e0c67fc5f44768733d303dbc1e8ea89fae3a56506048b6d5b",
+   "bytes": 727,
+   "toc_index": 660,
+   "chunk_id": "f51878a8e50b99de00000001",
+   "logical_offset": 979763200,
+   "blocks": [
+    {
+     "block_index": 14950,
+     "ucas_offset": 121498432,
+     "compressed_size": 727,
+     "uncompressed_size": 727,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DA_SkillItem_0008.uasset": {
+   "sha256": "865d2271a9834d4a7c77729e3e028e57e8cabbd4f942c9e8c4f13909e073b67a",
+   "bytes": 734,
+   "toc_index": 396,
+   "chunk_id": "ecfc09d6087e5b7800000001",
+   "logical_offset": 1129512960,
+   "blocks": [
+    {
+     "block_index": 17235,
+     "ucas_offset": 137306112,
+     "compressed_size": 734,
+     "uncompressed_size": 734,
+     "method": "None"
+    }
+   ],
+   "matches_manifest": true
+  },
+  "DT_PlayerLevelStatus.uasset": {
+   "sha256": "b144552251afc09356a2886b97245f2e004011eed24468fc7b50ebaf5fd1c530",
+   "bytes": 1395,
+   "toc_index": 1455,
+   "chunk_id": "82789cad06059f6e00000001",
+   "logical_offset": 295174144,
+   "blocks": [
+    {
+     "block_index": 4504,
+     "ucas_offset": 40524368,
+     "compressed_size": 674,
+     "uncompressed_size": 1395,
+     "method": "Oodle"
+    }
+   ],
+   "matches_manifest": true
+  }
+ },
+ "candidate_data_hashes": {
+  "model": {
+   "path": "tools/gameplay/p07_scoring_model.py",
+   "sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+   "bytes": 110860
+  },
+  "scoring_vectors": {
+   "path": "analysis/gameplay/scoring_vectors.json",
+   "sha256": "2bbea42d1118c1cf201acd3f193462deb74004820a304cc5fba2b7cec9c9b7e7",
+   "bytes": 244126
+  },
+  "cpp_runtime": {
+   "path": "src/gameplay/scoring_recovered.cpp",
+   "sha256": "e67b79066ce3a268772deee3b9eb758d6deaab74e5e7103615a73e07518b3676",
+   "bytes": 66343
+  },
+  "cpp_header": {
+   "path": "src/gameplay/scoring_recovered.h",
+   "sha256": "9689adc9c5d7e6c59db32a093a8856701552716ac597d97314fa805297e310fc",
+   "bytes": 18839
+  },
+  "cpp_data_inc": {
+   "path": "src/gameplay/scoring_recovered_data.inc",
+   "sha256": "0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c",
+   "bytes": 43299
+  },
+  "json_level_table": {
+   "path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+   "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+   "bytes": 2891
+  },
+  "json_skills": {
+   "path": "analysis/gameplay/extracted/data/skill_items.json",
+   "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+   "bytes": 68653
+  },
+  "json_main_rule": {
+   "path": "analysis/gameplay/extracted/data/main_game_rule.json",
+   "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+   "bytes": 4912
+  },
+  "json_game_levels": {
+   "path": "analysis/gameplay/extracted/data/game_levels.json",
+   "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+   "bytes": 31339
+  }
+ },
+ "raw_property_name_strings": {
+  "RankRequiredAlcohol": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "RequiredAlcohol": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "OffsetFromAlcoholMax": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "bRequiredAlcoholIsPercentage": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "InitialAlcoholMax": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "FamAlcoholMaxMultiplier": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "GameLevelDatas": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "VictoryCoinMultiplier": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "LevelIndex": {
+   "files_with_hit": [],
+   "count": 0
+  },
+  "RerollCostBase": {
+   "files_with_hit": [],
+   "count": 0
+  }
+ },
+ "level_table": {
+  "file": "DT_PlayerLevelStatus.uasset",
+  "bytes": 1395,
+  "fname_count_be_at_0x124": 20,
+  "fname_lengths_be_at_0xfc": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "fname_pool_offsets": {
+   "start": 296,
+   "end": 327
+  },
+  "fname_pool_ascii": "1101112131415161718192203456789",
+  "fname_pool_sorted_names": [
+   "1",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "2",
+   "20",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "header_0x126_0x127_hex": "00 34",
+  "row_count_field_u32_at_0x242": 20,
+  "rows": [
+   {
+    "row": "1",
+    "key_offset": 582,
+    "fname_index": 0,
+    "fname_number": 0,
+    "prefix_hex": "80 11 2b",
+    "values_offset": 593,
+    "nonzero_fields": [
+     "AlcoholMax",
+     "HandLimit",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     15,
+     2,
+     3,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 609
+   },
+   {
+    "row": "2",
+    "key_offset": 609,
+    "fname_index": 11,
+    "fname_number": 0,
+    "prefix_hex": "80 11 28",
+    "values_offset": 620,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "HandLimit",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     30,
+     33,
+     16,
+     3,
+     3,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 644
+   },
+   {
+    "row": "3",
+    "key_offset": 644,
+    "fname_index": 13,
+    "fname_number": 0,
+    "prefix_hex": "80 11 08",
+    "values_offset": 655,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     33,
+     38,
+     17,
+     3,
+     1,
+     3,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 683
+   },
+   {
+    "row": "4",
+    "key_offset": 683,
+    "fname_index": 14,
+    "fname_number": 0,
+    "prefix_hex": "80 11 08",
+    "values_offset": 694,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     37,
+     44,
+     18,
+     3,
+     1,
+     3,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 722
+   },
+   {
+    "row": "5",
+    "key_offset": 722,
+    "fname_index": 15,
+    "fname_number": 0,
+    "prefix_hex": "80 11 08",
+    "values_offset": 733,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     41,
+     50,
+     19,
+     3,
+     1,
+     4,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 761
+   },
+   {
+    "row": "6",
+    "key_offset": 761,
+    "fname_index": 16,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 771,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     45,
+     57,
+     20,
+     1,
+     4,
+     2,
+     4,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 803
+   },
+   {
+    "row": "7",
+    "key_offset": 803,
+    "fname_index": 17,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 813,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     50,
+     64,
+     21,
+     1,
+     4,
+     2,
+     4,
+     7
+    ],
+    "matches_json": true,
+    "next_key_offset": 845
+   },
+   {
+    "row": "8",
+    "key_offset": 845,
+    "fname_index": 18,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 855,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     54,
+     71,
+     22,
+     1,
+     4,
+     2,
+     4,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 887
+   },
+   {
+    "row": "9",
+    "key_offset": 887,
+    "fname_index": 19,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 897,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     59,
+     79,
+     23,
+     1,
+     4,
+     2,
+     4,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 929
+   },
+   {
+    "row": "10",
+    "key_offset": 929,
+    "fname_index": 1,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 939,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     64,
+     87,
+     24,
+     1,
+     4,
+     3,
+     5,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 971
+   },
+   {
+    "row": "11",
+    "key_offset": 971,
+    "fname_index": 2,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 981,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     69,
+     96,
+     25,
+     1,
+     5,
+     3,
+     5,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 1013
+   },
+   {
+    "row": "12",
+    "key_offset": 1013,
+    "fname_index": 3,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1023,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     75,
+     105,
+     26,
+     1,
+     5,
+     3,
+     5,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 1055
+   },
+   {
+    "row": "13",
+    "key_offset": 1055,
+    "fname_index": 4,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1065,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     80,
+     114,
+     27,
+     1,
+     5,
+     3,
+     5,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 1097
+   },
+   {
+    "row": "14",
+    "key_offset": 1097,
+    "fname_index": 5,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1107,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     86,
+     124,
+     28,
+     1,
+     5,
+     3,
+     5,
+     10
+    ],
+    "matches_json": true,
+    "next_key_offset": 1139
+   },
+   {
+    "row": "15",
+    "key_offset": 1139,
+    "fname_index": 6,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1149,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     92,
+     134,
+     29,
+     2,
+     5,
+     3,
+     6,
+     13
+    ],
+    "matches_json": true,
+    "next_key_offset": 1181
+   },
+   {
+    "row": "16",
+    "key_offset": 1181,
+    "fname_index": 7,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1191,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     98,
+     145,
+     30,
+     2,
+     6,
+     3,
+     6,
+     13
+    ],
+    "matches_json": true,
+    "next_key_offset": 1223
+   },
+   {
+    "row": "17",
+    "key_offset": 1223,
+    "fname_index": 8,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1233,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     105,
+     156,
+     31,
+     2,
+     6,
+     3,
+     6,
+     13
+    ],
+    "matches_json": true,
+    "next_key_offset": 1265
+   },
+   {
+    "row": "18",
+    "key_offset": 1265,
+    "fname_index": 9,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1275,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     111,
+     167,
+     32,
+     2,
+     6,
+     3,
+     6,
+     13
+    ],
+    "matches_json": true,
+    "next_key_offset": 1307
+   },
+   {
+    "row": "19",
+    "key_offset": 1307,
+    "fname_index": 10,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1317,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     118,
+     179,
+     33,
+     2,
+     6,
+     3,
+     6,
+     13
+    ],
+    "matches_json": true,
+    "next_key_offset": 1349
+   },
+   {
+    "row": "20",
+    "key_offset": 1349,
+    "fname_index": 12,
+    "fname_number": 0,
+    "prefix_hex": "00 11",
+    "values_offset": 1359,
+    "nonzero_fields": [
+     "XPToThisLevel",
+     "XPToThisLevelHard",
+     "AlcoholMax",
+     "TrickCount",
+     "HandLimit",
+     "LP",
+     "SoulCapacity",
+     "SoulVariety"
+    ],
+    "values": [
+     125,
+     191,
+     34,
+     2,
+     7,
+     3,
+     7,
+     13
+    ],
+    "matches_json": true,
+    "next_key_offset": 1391
+   }
+  ],
+  "rows_matched_json": 20,
+  "trailer": {
+   "offset": 1391,
+   "hex": "c1 83 2a 9e"
+  },
+  "json_row_count": 20,
+  "json_row_names_sorted": [
+   "1",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "2",
+   "20",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ]
+ },
+ "skill_assets": {
+  "raw_dirs": [
+   "DA_SkillItemV2_0001",
+   "DA_SkillItemV2_0002",
+   "DA_SkillItemV2_0003",
+   "DA_SkillItemV2_0004",
+   "DA_SkillItemV2_0005",
+   "DA_SkillItemV2_0006",
+   "DA_SkillItemV2_0007",
+   "DA_SkillItemV2_0008",
+   "DA_SkillItemV2_0009",
+   "DA_SkillItemV2_0010",
+   "DA_SkillItemV2_0101",
+   "DA_SkillItemV2_0102",
+   "DA_SkillItemV2_0103",
+   "DA_SkillItemV2_0104",
+   "DA_SkillItemV2_0201",
+   "DA_SkillItemV2_0202",
+   "DA_SkillItemV2_0203",
+   "DA_SkillItemV2_0204",
+   "DA_SkillItem_0006",
+   "DA_SkillItem_0007",
+   "DA_SkillItem_0008"
+  ],
+  "with_rank_array": [
+   "DA_SkillItemV2_0001",
+   "DA_SkillItemV2_0002",
+   "DA_SkillItemV2_0003",
+   "DA_SkillItemV2_0004",
+   "DA_SkillItemV2_0005",
+   "DA_SkillItemV2_0006",
+   "DA_SkillItemV2_0007",
+   "DA_SkillItemV2_0008",
+   "DA_SkillItemV2_0009",
+   "DA_SkillItemV2_0010"
+  ],
+  "without_rank_array": [
+   "DA_SkillItemV2_0101",
+   "DA_SkillItemV2_0102",
+   "DA_SkillItemV2_0103",
+   "DA_SkillItemV2_0104",
+   "DA_SkillItemV2_0201",
+   "DA_SkillItemV2_0202",
+   "DA_SkillItemV2_0203",
+   "DA_SkillItemV2_0204",
+   "DA_SkillItem_0006",
+   "DA_SkillItem_0007",
+   "DA_SkillItem_0008"
+  ],
+  "legacy": [
+   "DA_SkillItem_0006",
+   "DA_SkillItem_0007",
+   "DA_SkillItem_0008"
+  ],
+  "items": {
+   "DA_SkillItemV2_0001": {
+    "file": "DA_SkillItemV2_0001.uasset",
+    "bytes": 2341,
+    "sha256": "be35f84e0987b3b0f41fc0b92cd410bd47752bfe2e7a2a1409c16b11d7f478c7",
+    "json_present": true,
+    "json_skill_id": 1,
+    "json_required_alcohol": 1,
+    "json_rank_required_alcohol": [
+     1,
+     13,
+     25,
+     37
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": 0.68,
+    "json_random_draw_rate": 70,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": true,
+    "json_b_is_special": null,
+    "description_scale_0_68_offsets": [
+     1982
+    ],
+    "scale_offset": 1982,
+    "raw_after_scale": {
+     "rate": 70,
+     "required_alcohol": 1,
+     "array_count": 4
+    },
+    "scale_block_matches_json": true,
+    "array_hex_pattern_offsets": [
+     1998
+    ],
+    "array_len": 4,
+    "array_offset": 1998,
+    "array_count_offset": 1994,
+    "array_count_value": 4,
+    "required_alcohol_offset": 1990,
+    "required_alcohol_raw_value": 1,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "01 00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 08 01 04 00 00",
+    "post_array_tail_offset": 2014,
+    "extra_leading_0x01": true,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0002": {
+    "file": "DA_SkillItemV2_0002.uasset",
+    "bytes": 2915,
+    "sha256": "cbd0f196bde3518b100d3274a3e1b85085d1cc8f2595c7887f1686e0770e389f",
+    "json_present": true,
+    "json_skill_id": 2,
+    "json_required_alcohol": 2,
+    "json_rank_required_alcohol": [
+     2,
+     14,
+     26,
+     38
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": 0.68,
+    "json_random_draw_rate": 20,
+    "json_hand_count_draw_decay": 0.7,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": null,
+    "description_scale_0_68_offsets": [
+     2522
+    ],
+    "scale_offset": 2522,
+    "raw_after_scale": {
+     "rate": 20,
+     "decay_hex": "33 33 33 3f",
+     "required_alcohol": 2,
+     "array_count": 4
+    },
+    "scale_block_matches_json": true,
+    "array_hex_pattern_offsets": [
+     2542
+    ],
+    "array_len": 4,
+    "array_offset": 2542,
+    "array_count_offset": 2538,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2534,
+    "required_alcohol_raw_value": 2,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 00 01 04 00 00 00",
+    "post_array_tail_offset": 2558,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0003": {
+    "file": "DA_SkillItemV2_0003.uasset",
+    "bytes": 3072,
+    "sha256": "40abfe31149ed8611ec58e6da99891e70654c8e717fc6144911f7f3bb340b522",
+    "json_present": true,
+    "json_skill_id": 3,
+    "json_required_alcohol": 2,
+    "json_rank_required_alcohol": [
+     2,
+     14,
+     26,
+     38
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": 0.68,
+    "json_random_draw_rate": 10,
+    "json_hand_count_draw_decay": 0.7,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": null,
+    "description_scale_0_68_offsets": [
+     2642
+    ],
+    "scale_offset": 2642,
+    "raw_after_scale": {
+     "rate": 10,
+     "decay_hex": "33 33 33 3f",
+     "required_alcohol": 2,
+     "array_count": 4
+    },
+    "scale_block_matches_json": true,
+    "array_hex_pattern_offsets": [
+     2662
+    ],
+    "array_len": 4,
+    "array_offset": 2662,
+    "array_count_offset": 2658,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2654,
+    "required_alcohol_raw_value": 2,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 08 01 04 00 00 00",
+    "post_array_tail_offset": 2678,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0004": {
+    "file": "DA_SkillItemV2_0004.uasset",
+    "bytes": 2349,
+    "sha256": "322a54ed493aafcf679bc558a23e21168112b7060fc9228ba45a4ac7ae83d659",
+    "json_present": true,
+    "json_skill_id": 4,
+    "json_required_alcohol": 10,
+    "json_rank_required_alcohol": [
+     10,
+     22,
+     34,
+     46
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     2007
+    ],
+    "array_len": 4,
+    "array_offset": 2007,
+    "array_count_offset": 2003,
+    "array_count_value": 4,
+    "required_alcohol_offset": 1999,
+    "required_alcohol_raw_value": 10,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 08 01 04 00 00 00",
+    "post_array_tail_offset": 2023,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0005": {
+    "file": "DA_SkillItemV2_0005.uasset",
+    "bytes": 2330,
+    "sha256": "39de185cda433bb3c546a220c5e6a3575e3cca79a48ac06d4138be90654a8eb6",
+    "json_present": true,
+    "json_skill_id": 5,
+    "json_required_alcohol": 10,
+    "json_rank_required_alcohol": [
+     10,
+     22,
+     34,
+     46
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     1982
+    ],
+    "array_len": 4,
+    "array_offset": 1982,
+    "array_count_offset": 1978,
+    "array_count_value": 4,
+    "required_alcohol_offset": 1974,
+    "required_alcohol_raw_value": 10,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 00 01 04 00 00 00",
+    "post_array_tail_offset": 1998,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0006": {
+    "file": "DA_SkillItemV2_0006.uasset",
+    "bytes": 3033,
+    "sha256": "b665fd34ed41249640e88a53c28da19275b3f421685528786f36c2c4302c681e",
+    "json_present": true,
+    "json_skill_id": 6,
+    "json_required_alcohol": 2,
+    "json_rank_required_alcohol": [
+     2,
+     14,
+     26,
+     38
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     2623
+    ],
+    "array_len": 4,
+    "array_offset": 2623,
+    "array_count_offset": 2619,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2615,
+    "required_alcohol_raw_value": 2,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 00 01 04 00 00 00",
+    "post_array_tail_offset": 2639,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0007": {
+    "file": "DA_SkillItemV2_0007.uasset",
+    "bytes": 2720,
+    "sha256": "379b4bea73f15114c75a6854132a0b9ea1dc0fff18ead12c56b5b5b676f92f04",
+    "json_present": true,
+    "json_skill_id": 7,
+    "json_required_alcohol": 1,
+    "json_rank_required_alcohol": [
+     1,
+     13,
+     25,
+     37
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     2362
+    ],
+    "array_len": 4,
+    "array_offset": 2362,
+    "array_count_offset": 2358,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2354,
+    "required_alcohol_raw_value": 1,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 08 01 04 00 00 00",
+    "post_array_tail_offset": 2378,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0008": {
+    "file": "DA_SkillItemV2_0008.uasset",
+    "bytes": 2359,
+    "sha256": "72ca0536dbe3a8e949325af936c24d03f22d1a70573dc3c4389902c7280e2150",
+    "json_present": true,
+    "json_skill_id": 8,
+    "json_required_alcohol": 2,
+    "json_rank_required_alcohol": [
+     2,
+     14,
+     26,
+     38
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     2017
+    ],
+    "array_len": 4,
+    "array_offset": 2017,
+    "array_count_offset": 2013,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2009,
+    "required_alcohol_raw_value": 2,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 08 01 04 00 00 00",
+    "post_array_tail_offset": 2033,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0009": {
+    "file": "DA_SkillItemV2_0009.uasset",
+    "bytes": 2966,
+    "sha256": "eef941a01b98bc9bc4b86d35f796eb87628e62ee5cee869a3614f5c32b559ecd",
+    "json_present": true,
+    "json_skill_id": 9,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": [
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "json_rank_mode": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     2558
+    ],
+    "array_len": 4,
+    "array_offset": 2558,
+    "array_count_offset": 2554,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2550,
+    "required_alcohol_raw_value": 0,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "01 00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 e0 00 04 00 00",
+    "post_array_tail_offset": 2574,
+    "extra_leading_0x01": true,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0010": {
+    "file": "DA_SkillItemV2_0010.uasset",
+    "bytes": 3023,
+    "sha256": "d90c5397c6236476a8ce443074e3306e28427e08b8bdd63a15e0f52db33f40f1",
+    "json_present": true,
+    "json_skill_id": 10,
+    "json_required_alcohol": 2,
+    "json_rank_required_alcohol": [
+     2,
+     14,
+     26,
+     38
+    ],
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_hex_pattern_offsets": [
+     2617
+    ],
+    "array_len": 4,
+    "array_offset": 2617,
+    "array_count_offset": 2613,
+    "array_count_value": 4,
+    "required_alcohol_offset": 2609,
+    "required_alcohol_raw_value": 2,
+    "array_matches_json": true,
+    "required_alcohol_matches_json": true,
+    "post_array_24_bytes_hex": "00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 80 13 08 01 04 00 00 00",
+    "post_array_tail_offset": 2633,
+    "extra_leading_0x01": false,
+    "tail_after_flag_hex": "00 00 00 00 01 00 00 00 02 00 00 00"
+   },
+   "DA_SkillItemV2_0101": {
+    "file": "DA_SkillItemV2_0101.uasset",
+    "bytes": 1021,
+    "sha256": "b78db6b272fd1185be9a01a29678102b7cc95639f919e440a819ccf3d99bd335",
+    "json_present": true,
+    "json_skill_id": 101,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0102": {
+    "file": "DA_SkillItemV2_0102.uasset",
+    "bytes": 1021,
+    "sha256": "65f209999d6d1d029eb95dc733204e8d6fd6f932bbb1490a5e7040f505682feb",
+    "json_present": true,
+    "json_skill_id": 102,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0103": {
+    "file": "DA_SkillItemV2_0103.uasset",
+    "bytes": 1021,
+    "sha256": "bcf1fa2afc90fc5fcfcb100ebc754247906f535da41856d9f78c0c3f0ef523cd",
+    "json_present": true,
+    "json_skill_id": 103,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0104": {
+    "file": "DA_SkillItemV2_0104.uasset",
+    "bytes": 1021,
+    "sha256": "e1f63ddfc1ff0dee0f622dafcb7a57b7a22cd7a8af6d30e70b348051a49e8ad1",
+    "json_present": true,
+    "json_skill_id": 104,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0201": {
+    "file": "DA_SkillItemV2_0201.uasset",
+    "bytes": 1019,
+    "sha256": "11c306b10eac844fc4907b31f2973352330da28bf938898bb7a9eb61343e2a90",
+    "json_present": true,
+    "json_skill_id": 201,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0202": {
+    "file": "DA_SkillItemV2_0202.uasset",
+    "bytes": 1019,
+    "sha256": "32dd215f1b86f92b64cd130c477a2f02eb2ba0f5c44e09145dd78bffaaa01ec3",
+    "json_present": true,
+    "json_skill_id": 202,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0203": {
+    "file": "DA_SkillItemV2_0203.uasset",
+    "bytes": 1019,
+    "sha256": "07e18a17911d436694d5affb71ab4b9569069674db791f4c7031d12660663333",
+    "json_present": true,
+    "json_skill_id": 203,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItemV2_0204": {
+    "file": "DA_SkillItemV2_0204.uasset",
+    "bytes": 1019,
+    "sha256": "bff0142cbd41c44663b4ca0d8273428f4ac542d5678ae24ae31762513690dcbe",
+    "json_present": true,
+    "json_skill_id": 204,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItem_0006": {
+    "file": "DA_SkillItem_0006.uasset",
+    "bytes": 729,
+    "sha256": "747afa1d2d50f931a065aeb402f2a98372c6124f4721c8bfc1f1242ae5707c41",
+    "json_present": true,
+    "json_skill_id": 6,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItem_0007": {
+    "file": "DA_SkillItem_0007.uasset",
+    "bytes": 727,
+    "sha256": "7981a6cfae3f243e0c67fc5f44768733d303dbc1e8ea89fae3a56506048b6d5b",
+    "json_present": true,
+    "json_skill_id": 7,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   },
+   "DA_SkillItem_0008": {
+    "file": "DA_SkillItem_0008.uasset",
+    "bytes": 734,
+    "sha256": "865d2271a9834d4a7c77729e3e028e57e8cabbd4f942c9e8c4f13909e073b67a",
+    "json_present": true,
+    "json_skill_id": 8,
+    "json_required_alcohol": null,
+    "json_rank_required_alcohol": null,
+    "json_rank_mode": null,
+    "json_description_image_scale": null,
+    "json_random_draw_rate": null,
+    "json_hand_count_draw_decay": null,
+    "json_b_requires_unopened_glass": null,
+    "json_b_is_special": true,
+    "description_scale_0_68_offsets": [],
+    "scale_block_matches_json": null,
+    "array_len": 0,
+    "array_matches_json": true
+   }
+  },
+  "property_name_strings_absent": true
+ },
+ "main_rule": {
+  "file": "DA_MainGameRule.uasset",
+  "bytes": 5244,
+  "sha256": "409f805053e06e9e858de7ca6f6ef200f902deabaf6affef58421be92196e49a",
+  "float_occurrences": {
+   "float_1.0": [],
+   "float_1.5": [
+    "0x111a"
+   ],
+   "float_2.0": [
+    "0x1116",
+    "0x1144",
+    "0x1439"
+   ]
+  },
+  "int_occurrences": {
+   "int_14": [
+    "0x114a",
+    "0x12ac"
+   ],
+   "int_2": [
+    "0xeb0",
+    "0x114e",
+    "0x1166",
+    "0x11fa",
+    "0x1268",
+    "0x1272"
+   ],
+   "int_5": [
+    "0xec8",
+    "0xf44",
+    "0xf60",
+    "0x117a",
+    "0x11e6",
+    "0x1285",
+    "0x1290",
+    "0x1418"
+   ],
+   "int_4": [
+    "0xec0",
+    "0x1245",
+    "0x125e",
+    "0x1414"
+   ],
+   "int_10": [
+    "0x11ce"
+   ],
+   "int_3": [
+    "0xe0d",
+    "0xeb8",
+    "0xee9",
+    "0x1215",
+    "0x1281",
+    "0x128c",
+    "0x141c",
+    "0x1470"
+   ]
+  },
+  "ascii_search": {
+   "VictoryCoinMultiplier": null,
+   "DA_GameLevel_01": "0x45c",
+   "DA_GameLevel_02": "0x491",
+   "DA_GameLevel_03": "0x4c6",
+   "DA_GameLevel_04": "0x4fb",
+   "DA_GameLevel_05": "0x530",
+   "DT_PlayerLevelStatus": "0x422",
+   "DA_FamSkillItem_0006": "0x74f",
+   "DA_NegaPulse": "0x10a2",
+   "HardModifiers": null,
+   "GameLevelDatas": null,
+   "InitialAlcoholMax": null
+  },
+  "checks": {
+   "only_one_1_5f_at_0x111a": true,
+   "2_0f_at_0x1116_0x1144_0x1439": true,
+   "no_1_0f_anywhere": true,
+   "int14_present_0x114a": true,
+   "int2_at_0x114e": true,
+   "int5_at_0x117a": true,
+   "no_VictoryCoinMultiplier_ascii": true,
+   "all_5_GameLevel_names_present": true,
+   "DT_PlayerLevelStatus_present": true,
+   "0006_asset_ref_present": true
+  },
+  "candidate_json_subset": {
+   "HardModifiers": {
+    "FamSkillsIgnoringFamAlcoholCondition": [
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006"
+     }
+    ],
+    "FamSkillComboWeightMultipliers": [
+     {
+      "SkillItem": {
+       "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006"
+      },
+      "Multiplier": 2.0
+     }
+    ],
+    "FamAlcoholMaxMultiplier": 1.5
+   },
+   "InitialAlcoholMax": 14,
+   "GameLevelDatas_len": 5,
+   "InitialUnlockedDrinks_len": 2,
+   "DrinkTransformRules_len": 2,
+   "DrinkDeckPatterns_len": 4,
+   "MaxSearchAvailableCount": 4,
+   "SearchAvailableCountDenominator": 5,
+   "SelfDestructUseCount": 3
+  },
+  "note": "raw uasset carries no property-name strings; float/int correlations are positional and are cross-checked against candidate extracted JSON and exe ctor defaults (static_audit.json rule_ctor_stores: 0x88=1.0, 0xF4=10, 0x120=0 are ctor defaults; shipped asset serializes 0x88=1.5, 0xF4=14, 0x120=5). No 1.0f serialized anywhere in the asset."
+ },
+ "game_levels": {
+  "assets": {
+   "DA_GameLevel_01": {
+    "file": "DA_GameLevel_01.uasset",
+    "bytes": 1534,
+    "sha256": "6a11320d70005a96ae4a4cfe70b6ef01736ee827270c430023bae8933f2d7a85",
+    "candidate_level_index": null,
+    "candidate_reroll_cost_base": null,
+    "candidate_rounds_len": 3,
+    "candidate_victory_coin_multiplier": null,
+    "candidate_first_rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 6,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 12,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 18,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "raw_contains_victory_coin_multiplier_ascii": false,
+    "raw_contains_level_index_ascii": false,
+    "raw_contains_reroll_cost_base_ascii": false,
+    "first3_fam_alcohol_triplets": [
+     {
+      "offset": "0x4c5",
+      "stride": 7,
+      "between_hex": "80 09 0b"
+     }
+    ],
+    "fam_offsets": [
+     "0x4c5"
+    ],
+    "round_count_u32_at_0x4be": 3,
+    "round_count_matches": true,
+    "fam_pattern_matches": true
+   },
+   "DA_GameLevel_02": {
+    "file": "DA_GameLevel_02.uasset",
+    "bytes": 2259,
+    "sha256": "37cba4f6b110b2eaa2918db70c1d528389212f075f8e26ce1cb9f24d448db510",
+    "candidate_level_index": 2,
+    "candidate_reroll_cost_base": 20,
+    "candidate_rounds_len": 3,
+    "candidate_victory_coin_multiplier": null,
+    "candidate_first_rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 36,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 42,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 48,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "raw_contains_victory_coin_multiplier_ascii": false,
+    "raw_contains_level_index_ascii": false,
+    "raw_contains_reroll_cost_base_ascii": false,
+    "first3_fam_alcohol_triplets": [
+     {
+      "offset": "0x60d",
+      "stride": 7,
+      "between_hex": "80 09 0b"
+     }
+    ],
+    "fam_offsets": [
+     "0x60d"
+    ],
+    "reroll_cost_base_value_raw_offsets": [
+     "0x61f",
+     "0x780",
+     "0x821"
+    ],
+    "fam_pattern_matches": true,
+    "reroll_cost_base_raw_occurrences": 3
+   },
+   "DA_GameLevel_03": {
+    "file": "DA_GameLevel_03.uasset",
+    "bytes": 3288,
+    "sha256": "1fbcb3e94901ba3f740f2850aaa4c352b140f60ecc16cdea585b66b1fdf6be45",
+    "candidate_level_index": 3,
+    "candidate_reroll_cost_base": 30,
+    "candidate_rounds_len": 3,
+    "candidate_victory_coin_multiplier": null,
+    "candidate_first_rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 66,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 72,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 78,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "raw_contains_victory_coin_multiplier_ascii": false,
+    "raw_contains_level_index_ascii": false,
+    "raw_contains_reroll_cost_base_ascii": false,
+    "first3_fam_alcohol_triplets": [
+     {
+      "offset": "0x895",
+      "stride": 7,
+      "between_hex": "80 09 0b"
+     }
+    ],
+    "fam_offsets": [
+     "0x895"
+    ],
+    "reroll_cost_base_value_raw_offsets": [
+     "0x8a7",
+     "0xa2f",
+     "0xb24",
+     "0xbbe"
+    ],
+    "fam_pattern_matches": true,
+    "reroll_cost_base_raw_occurrences": 4
+   },
+   "DA_GameLevel_04": {
+    "file": "DA_GameLevel_04.uasset",
+    "bytes": 3736,
+    "sha256": "d52bb74f22da3e58eaab5d7d40b0d9bd921f4ef527d00aa20de4f6a6d26ce21c",
+    "candidate_level_index": 4,
+    "candidate_reroll_cost_base": 40,
+    "candidate_rounds_len": 3,
+    "candidate_victory_coin_multiplier": null,
+    "candidate_first_rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 108,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 138,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 168,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "raw_contains_victory_coin_multiplier_ascii": false,
+    "raw_contains_level_index_ascii": false,
+    "raw_contains_reroll_cost_base_ascii": false,
+    "first3_fam_alcohol_triplets": [
+     {
+      "offset": "0x92b",
+      "stride": 7,
+      "between_hex": "80 09 0b"
+     }
+    ],
+    "fam_offsets": [
+     "0x92b"
+    ],
+    "reroll_cost_base_value_raw_offsets": [
+     "0x93d",
+     "0x9b5"
+    ],
+    "fam_pattern_matches": true,
+    "reroll_cost_base_raw_occurrences": 2
+   },
+   "DA_GameLevel_05": {
+    "file": "DA_GameLevel_05.uasset",
+    "bytes": 4310,
+    "sha256": "64ac9d6147328af6a51040f9cd036ecdc5c114a683ae43c468900147441769f1",
+    "candidate_level_index": 5,
+    "candidate_reroll_cost_base": 50,
+    "candidate_rounds_len": 99,
+    "candidate_victory_coin_multiplier": null,
+    "candidate_first_rounds": [
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 6,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 7,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 8,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "raw_contains_victory_coin_multiplier_ascii": false,
+    "raw_contains_level_index_ascii": false,
+    "raw_contains_reroll_cost_base_ascii": false,
+    "first3_fam_alcohol_triplets": [
+     {
+      "offset": "0x7db",
+      "stride": 15,
+      "between_hex": "80 09 08 01 00 00 00 01 00 00 00"
+     }
+    ],
+    "fam_offsets": [
+     "0x7db"
+    ],
+    "reroll_cost_base_value_raw_offsets": [
+     "0x97e",
+     "0xea8",
+     "0x10ab"
+    ],
+    "fam_pattern_matches": true,
+    "reroll_cost_base_raw_occurrences": 3,
+    "round_count_u32_at_0x7cc": 99,
+    "round_count_matches": true,
+    "distinct_fam_alcohol_max_count": 99,
+    "last_round": {
+     "InternalLevel": 12,
+     "FamTableLevel": 3,
+     "FamAlcoholMax": 258,
+     "RerollCostBaseOverride": 60
+    },
+    "last2_fam_alcohol_pattern_offsets": [
+     {
+      "offset": "0xe8e",
+      "stride": 18,
+      "next_offset": "0xea0",
+      "between_hex": "3c 00 00 00 00 09 0c 00 00 00 03 00 00 00"
+     }
+    ],
+    "last2_pattern_matches": true
+   }
+  },
+  "note": "All 5 raw level assets contain no 'VictoryCoinMultiplier' ASCII; candidate JSON property VictoryCoinMultiplier is absent for all 5. CalcVictoryCoinReward reads asset+0x54 with eax=2 fallback (static_audit anchors 0x144ded330/0x144ded335); BCS_GameLevelDataAsset ctor at 0x144de68b6 has 'mov dword ptr [rbx+0x54], 2' (static_audit.json checks.game_level_ctor_0x54_window). Raw game-level round tables are compact/unversioned so only the verified patterns/offsets above are asserted; full per-field raw decoding of every level property is not claimed."
+ },
+ "mismatches": [],
+ "caveats": [],
+ "checks": [
+  {
+   "check": "source_source_utoc_sha_size",
+   "ok": true
+  },
+  {
+   "check": "source_source_ucas_sha_size",
+   "ok": true
+  },
+  {
+   "check": "raw_files_match_manifest_set",
+   "ok": true,
+   "detail": {
+    "missing": [],
+    "extra": []
+   }
+  },
+  {
+   "check": "raw_package_count_31",
+   "ok": true,
+   "detail": 31
+  },
+  {
+   "check": "raw_uasset_hashes_all_match",
+   "ok": true,
+   "detail": "31/31"
+  },
+  {
+   "check": "no_property_name_strings_in_raw_uassets",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "check": "dt_name_length_table_splits_pool_into_1_to_20",
+   "ok": true,
+   "detail": {
+    "lens": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count_be": 20,
+    "pool_bytes": 31,
+    "parsed": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "2",
+     "20",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ]
+   }
+  },
+  {
+   "check": "dt_20_rows_match_candidate_json",
+   "ok": true,
+   "detail": {
+    "matched": 20,
+    "total": 20,
+    "len": 1395
+   }
+  },
+  {
+   "check": "skill_asset_count_21",
+   "ok": true,
+   "detail": {
+    "raw": 21,
+    "json": 21
+   }
+  },
+  {
+   "check": "skill_fixed_items_share_post_array_tail",
+   "ok": true,
+   "detail": {
+    "n": 8,
+    "distinct": [
+     "00 00 00 00 01 00 00 00 02 00 00 00"
+    ]
+   }
+  },
+  {
+   "check": "skill_extra_0x01_only_v2_0001_and_v2_0009",
+   "ok": true,
+   "detail": [
+    "DA_SkillItemV2_0001",
+    "DA_SkillItemV2_0009"
+   ]
+  },
+  {
+   "check": "skill_array_count_10_no_array_11",
+   "ok": true,
+   "detail": {
+    "with_array": [
+     "DA_SkillItemV2_0001",
+     "DA_SkillItemV2_0002",
+     "DA_SkillItemV2_0003",
+     "DA_SkillItemV2_0004",
+     "DA_SkillItemV2_0005",
+     "DA_SkillItemV2_0006",
+     "DA_SkillItemV2_0007",
+     "DA_SkillItemV2_0008",
+     "DA_SkillItemV2_0009",
+     "DA_SkillItemV2_0010"
+    ],
+    "no_array": [
+     "DA_SkillItemV2_0101",
+     "DA_SkillItemV2_0102",
+     "DA_SkillItemV2_0103",
+     "DA_SkillItemV2_0104",
+     "DA_SkillItemV2_0201",
+     "DA_SkillItemV2_0202",
+     "DA_SkillItemV2_0203",
+     "DA_SkillItemV2_0204",
+     "DA_SkillItem_0006",
+     "DA_SkillItem_0007",
+     "DA_SkillItem_0008"
+    ]
+   }
+  },
+  {
+   "check": "skill_array_items_are_v2_0001_to_0010",
+   "ok": true,
+   "detail": [
+    "DA_SkillItemV2_0001",
+    "DA_SkillItemV2_0002",
+    "DA_SkillItemV2_0003",
+    "DA_SkillItemV2_0004",
+    "DA_SkillItemV2_0005",
+    "DA_SkillItemV2_0006",
+    "DA_SkillItemV2_0007",
+    "DA_SkillItemV2_0008",
+    "DA_SkillItemV2_0009",
+    "DA_SkillItemV2_0010"
+   ]
+  },
+  {
+   "check": "skill_legacy_count_3",
+   "ok": true,
+   "detail": [
+    "DA_SkillItem_0006",
+    "DA_SkillItem_0007",
+    "DA_SkillItem_0008"
+   ]
+  },
+  {
+   "check": "skill_no_unexpected_0_7f_decay",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "rule_raw_only_one_1_5f_at_0x111a",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_2_0f_at_0x1116_0x1144_0x1439",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_no_1_0f_anywhere",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_int14_present_0x114a",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_int2_at_0x114e",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_int5_at_0x117a",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_no_VictoryCoinMultiplier_ascii",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_all_5_GameLevel_names_present",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_DT_PlayerLevelStatus_present",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_0006_asset_ref_present",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_1_5_correlates_json_HardModifiers_FamAlcoholMaxMultiplier",
+   "ok": true
+  },
+  {
+   "check": "rule_raw_2_0_correlates_json_combos_multiplier_and_initial_unlocked_2",
+   "ok": true
+  },
+  {
+   "check": "game_level_01_fam_pattern_matches",
+   "ok": true,
+   "detail": {
+    "name": "DA_GameLevel_01",
+    "fam_offsets": [
+     "0x4c5"
+    ],
+    "first3": [
+     6,
+     12,
+     18
+    ]
+   }
+  },
+  {
+   "check": "game_level_01_no_victory_coin_multiplier",
+   "ok": true
+  },
+  {
+   "check": "game_level_01_round_count_matches",
+   "ok": true,
+   "detail": 3
+  },
+  {
+   "check": "game_level_02_fam_pattern_matches",
+   "ok": true,
+   "detail": {
+    "name": "DA_GameLevel_02",
+    "fam_offsets": [
+     "0x60d"
+    ],
+    "first3": [
+     36,
+     42,
+     48
+    ]
+   }
+  },
+  {
+   "check": "game_level_02_no_victory_coin_multiplier",
+   "ok": true
+  },
+  {
+   "check": "game_level_02_reroll_cost_base_raw_present",
+   "ok": true,
+   "detail": [
+    "0x61f",
+    "0x780",
+    "0x821"
+   ]
+  },
+  {
+   "check": "game_level_03_fam_pattern_matches",
+   "ok": true,
+   "detail": {
+    "name": "DA_GameLevel_03",
+    "fam_offsets": [
+     "0x895"
+    ],
+    "first3": [
+     66,
+     72,
+     78
+    ]
+   }
+  },
+  {
+   "check": "game_level_03_no_victory_coin_multiplier",
+   "ok": true
+  },
+  {
+   "check": "game_level_03_reroll_cost_base_raw_present",
+   "ok": true,
+   "detail": [
+    "0x8a7",
+    "0xa2f",
+    "0xb24",
+    "0xbbe"
+   ]
+  },
+  {
+   "check": "game_level_04_fam_pattern_matches",
+   "ok": true,
+   "detail": {
+    "name": "DA_GameLevel_04",
+    "fam_offsets": [
+     "0x92b"
+    ],
+    "first3": [
+     108,
+     138,
+     168
+    ]
+   }
+  },
+  {
+   "check": "game_level_04_no_victory_coin_multiplier",
+   "ok": true
+  },
+  {
+   "check": "game_level_04_reroll_cost_base_raw_present",
+   "ok": true,
+   "detail": [
+    "0x93d",
+    "0x9b5"
+   ]
+  },
+  {
+   "check": "game_level_05_fam_pattern_matches",
+   "ok": true,
+   "detail": {
+    "name": "DA_GameLevel_05",
+    "fam_offsets": [
+     "0x7db"
+    ],
+    "first3": [
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "check": "game_level_05_no_victory_coin_multiplier",
+   "ok": true
+  },
+  {
+   "check": "game_level_05_round_count_matches",
+   "ok": true,
+   "detail": 99
+  },
+  {
+   "check": "game_level_05_reroll_cost_base_raw_present",
+   "ok": true,
+   "detail": [
+    "0x97e",
+    "0xea8",
+    "0x10ab"
+   ]
+  },
+  {
+   "check": "game_level_05_last2_fam_pattern",
+   "ok": true,
+   "detail": [
+    {
+     "offset": "0xe8e",
+     "stride": 18,
+     "next_offset": "0xea0",
+     "between_hex": "3c 00 00 00 00 09 0c 00 00 00 03 00 00 00"
+    }
+   ]
+  },
+  {
+   "check": "game_level_json_count_5",
+   "ok": true
+  }
+ ],
+ "summary": {
+  "checks_total": 45,
+  "checks_passed": 45,
+  "mismatches": 0
+ }
+}

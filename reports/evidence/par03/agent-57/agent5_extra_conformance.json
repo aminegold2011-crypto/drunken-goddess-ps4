@@ -1,0 +1,593 @@
+{
+ "conformance": {
+  "extra": 0,
+  "failed": 0,
+  "float_near_miss_within_1e-6": 0,
+  "label": "p07_414",
+  "mismatches": [],
+  "missing": 0,
+  "ok": true,
+  "passed": 414,
+  "runners": {
+   "add_battle_xp": {
+    "failed": 0,
+    "passed": 20
+   },
+   "add_coin": {
+    "failed": 0,
+    "passed": 9
+   },
+   "advance_challenge_rounds": {
+    "failed": 0,
+    "passed": 4
+   },
+   "advance_cleared_round_index": {
+    "failed": 0,
+    "passed": 3
+   },
+   "apply_coin_gained_multiplier": {
+    "failed": 0,
+    "passed": 9
+   },
+   "apply_game_over_growth": {
+    "failed": 0,
+    "passed": 4
+   },
+   "apply_level_row": {
+    "failed": 0,
+    "passed": 5
+   },
+   "approve_level_advance": {
+    "failed": 0,
+    "passed": 1
+   },
+   "build_rank_thresholds": {
+    "failed": 0,
+    "passed": 14
+   },
+   "calc_drink_deck_bonus": {
+    "failed": 0,
+    "passed": 13
+   },
+   "calc_level_for_xp": {
+    "failed": 0,
+    "passed": 14
+   },
+   "calc_victory_coin_reward": {
+    "failed": 0,
+    "passed": 12
+   },
+   "can_advance_challenge_rounds": {
+    "failed": 0,
+    "passed": 10
+   },
+   "challenge_check": {
+    "failed": 0,
+    "passed": 5
+   },
+   "challenge_skip_lookup": {
+    "failed": 0,
+    "passed": 4
+   },
+   "chobi_game_level_condition": {
+    "failed": 0,
+    "passed": 14
+   },
+   "cumulative_xp_table": {
+    "failed": 0,
+    "passed": 8
+   },
+   "data_audit": {
+    "failed": 0,
+    "passed": 1
+   },
+   "effective_total_xp": {
+    "failed": 0,
+    "passed": 8
+   },
+   "evaluate_advance_condition": {
+    "failed": 0,
+    "passed": 19
+   },
+   "fam_table_queries": {
+    "failed": 0,
+    "passed": 9
+   },
+   "get_difficulty": {
+    "failed": 0,
+    "passed": 8
+   },
+   "get_difficulty_preview": {
+    "failed": 0,
+    "passed": 10
+   },
+   "get_effective_trick_rank": {
+    "failed": 0,
+    "passed": 26
+   },
+   "get_effective_trick_required_alcohol": {
+    "failed": 0,
+    "passed": 6
+   },
+   "get_excess_alcohol": {
+    "failed": 0,
+    "passed": 4
+   },
+   "get_level_row": {
+    "failed": 0,
+    "passed": 5
+   },
+   "get_retry_open_level_options": {
+    "failed": 0,
+    "passed": 10
+   },
+   "get_returnable_key_items_on_current_win": {
+    "failed": 0,
+    "passed": 4
+   },
+   "get_round_data": {
+    "failed": 0,
+    "passed": 7
+   },
+   "grant_key_item": {
+    "failed": 0,
+    "passed": 4
+   },
+   "is_fam_overkill": {
+    "failed": 0,
+    "passed": 8
+   },
+   "is_final_level_cleared": {
+    "failed": 0,
+    "passed": 3
+   },
+   "is_level_up_only": {
+    "failed": 0,
+    "passed": 4
+   },
+   "is_pct_or_offset_mode": {
+    "failed": 0,
+    "passed": 4
+   },
+   "level_descriptors": {
+    "failed": 0,
+    "passed": 1
+   },
+   "make_level_params_from_row": {
+    "failed": 0,
+    "passed": 2
+   },
+   "make_level_up_param_diff": {
+    "failed": 0,
+    "passed": 4
+   },
+   "make_signed_number_text": {
+    "failed": 0,
+    "passed": 9
+   },
+   "max_player_level": {
+    "failed": 0,
+    "passed": 7
+   },
+   "notify_growth_finished": {
+    "failed": 0,
+    "passed": 2
+   },
+   "overkill_widget_sequence": {
+    "failed": 0,
+    "passed": 16
+   },
+   "plan_show_overkill_bonus": {
+    "failed": 0,
+    "passed": 3
+   },
+   "rank_adjustment_helper": {
+    "failed": 0,
+    "passed": 9
+   },
+   "rank_req_value": {
+    "failed": 0,
+    "passed": 10
+   },
+   "remove_key_item": {
+    "failed": 0,
+    "passed": 2
+   },
+   "reset_cleared_round_index": {
+    "failed": 0,
+    "passed": 1
+   },
+   "resolve_retry_button_text": {
+    "failed": 0,
+    "passed": 5
+   },
+   "result_flow_snapshot": {
+    "failed": 0,
+    "passed": 8
+   },
+   "return_key_item_on_current_win": {
+    "failed": 0,
+    "passed": 6
+   },
+   "rule_metadata": {
+    "failed": 0,
+    "passed": 2
+   },
+   "set_coin": {
+    "failed": 0,
+    "passed": 4
+   },
+   "set_current_game_level": {
+    "failed": 0,
+    "passed": 5
+   },
+   "set_level_up_only": {
+    "failed": 0,
+    "passed": 3
+   },
+   "setup_challenge_game_over": {
+    "failed": 0,
+    "passed": 5
+   },
+   "skill_rank_ops": {
+    "failed": 0,
+    "passed": 1
+   },
+   "try_advance_challenge_rounds": {
+    "failed": 0,
+    "passed": 5
+   },
+   "try_advance_game_level_on_round_start": {
+    "failed": 0,
+    "passed": 6
+   },
+   "wb_coin_step": {
+    "failed": 0,
+    "passed": 6
+   },
+   "wb_coin_tick_sequence": {
+    "failed": 0,
+    "passed": 3
+   }
+  },
+  "total": 414,
+  "units": {
+   "H1": {
+    "failed": 0,
+    "passed": 8
+   },
+   "H10": {
+    "failed": 0,
+    "passed": 14
+   },
+   "H2": {
+    "failed": 0,
+    "passed": 26
+   },
+   "H3": {
+    "failed": 0,
+    "passed": 28
+   },
+   "H4": {
+    "failed": 0,
+    "passed": 7
+   },
+   "H5": {
+    "failed": 0,
+    "passed": 5
+   },
+   "H6": {
+    "failed": 0,
+    "passed": 13
+   },
+   "H7": {
+    "failed": 0,
+    "passed": 21
+   },
+   "H8": {
+    "failed": 0,
+    "passed": 14
+   },
+   "H9": {
+    "failed": 0,
+    "passed": 32
+   },
+   "U01": {
+    "failed": 0,
+    "passed": 8
+   },
+   "U02": {
+    "failed": 0,
+    "passed": 26
+   },
+   "U03": {
+    "failed": 0,
+    "passed": 28
+   },
+   "U04": {
+    "failed": 0,
+    "passed": 8
+   },
+   "U05": {
+    "failed": 0,
+    "passed": 5
+   },
+   "U06": {
+    "failed": 0,
+    "passed": 18
+   },
+   "U07": {
+    "failed": 0,
+    "passed": 2
+   },
+   "U08": {
+    "failed": 0,
+    "passed": 21
+   },
+   "U09": {
+    "failed": 0,
+    "passed": 13
+   },
+   "U10": {
+    "failed": 0,
+    "passed": 32
+   },
+   "U11": {
+    "failed": 0,
+    "passed": 3
+   },
+   "U12": {
+    "failed": 0,
+    "passed": 10
+   },
+   "U13": {
+    "failed": 0,
+    "passed": 1
+   },
+   "U14": {
+    "failed": 0,
+    "passed": 14
+   },
+   "U15": {
+    "failed": 0,
+    "passed": 109
+   },
+   "U16": {
+    "failed": 0,
+    "passed": 39
+   },
+   "U17": {
+    "failed": 0,
+    "passed": 8
+   },
+   "U18": {
+    "failed": 0,
+    "passed": 10
+   },
+   "U19": {
+    "failed": 0,
+    "passed": 70
+   },
+   "U20": {
+    "failed": 0,
+    "passed": 1
+   }
+  }
+ },
+ "errors": [],
+ "extra": {
+  "extra": 0,
+  "failed": 0,
+  "float_near_miss_within_1e-6": 0,
+  "label": "extra",
+  "meta": {
+   "author": "agent-5 (p16 helper)",
+   "base_corpus": "analysis/gameplay/scoring_vectors.json (414 p07 vectors)",
+   "description": "Hand-derived supplemental edge-case vectors for the recovered scoring runtime. Expected outputs were derived by the author from docs/gameplay/scoring_recovered.md formulas and exe constants (descriptor VA/key table, event names, FName VAs) and checked with independent arithmetic; they were NOT generated by p07_vectors.py or scoring_recovered.cpp.",
+   "expected_vector_count": 72
+  },
+  "mismatches": [],
+  "missing": 0,
+  "ok": true,
+  "passed": 72,
+  "runners": {
+   "add_battle_xp": {
+    "failed": 0,
+    "passed": 3
+   },
+   "add_coin": {
+    "failed": 0,
+    "passed": 7
+   },
+   "apply_level_row": {
+    "failed": 0,
+    "passed": 2
+   },
+   "calc_drink_deck_bonus": {
+    "failed": 0,
+    "passed": 6
+   },
+   "calc_level_for_xp": {
+    "failed": 0,
+    "passed": 10
+   },
+   "calc_victory_coin_reward": {
+    "failed": 0,
+    "passed": 5
+   },
+   "cumulative_xp_table": {
+    "failed": 0,
+    "passed": 4
+   },
+   "effective_total_xp": {
+    "failed": 0,
+    "passed": 7
+   },
+   "get_difficulty": {
+    "failed": 0,
+    "passed": 2
+   },
+   "get_difficulty_preview": {
+    "failed": 0,
+    "passed": 3
+   },
+   "is_fam_overkill": {
+    "failed": 0,
+    "passed": 6
+   },
+   "make_level_up_param_diff": {
+    "failed": 0,
+    "passed": 2
+   },
+   "make_signed_number_text": {
+    "failed": 0,
+    "passed": 3
+   },
+   "max_player_level": {
+    "failed": 0,
+    "passed": 2
+   },
+   "resolve_retry_button_text": {
+    "failed": 0,
+    "passed": 3
+   },
+   "set_coin": {
+    "failed": 0,
+    "passed": 3
+   },
+   "wb_coin_step": {
+    "failed": 0,
+    "passed": 3
+   },
+   "wb_coin_tick_sequence": {
+    "failed": 0,
+    "passed": 1
+   }
+  },
+  "total": 72,
+  "units": {
+   "H1": {
+    "failed": 0,
+    "passed": 4
+   },
+   "H10": {
+    "failed": 0,
+    "passed": 10
+   },
+   "H2": {
+    "failed": 0,
+    "passed": 12
+   },
+   "H3": {
+    "failed": 0,
+    "passed": 10
+   },
+   "H4": {
+    "failed": 0,
+    "passed": 5
+   },
+   "H5": {
+    "failed": 0,
+    "passed": 2
+   },
+   "H6": {
+    "failed": 0,
+    "passed": 0
+   },
+   "H7": {
+    "failed": 0,
+    "passed": 5
+   },
+   "H8": {
+    "failed": 0,
+    "passed": 6
+   },
+   "H9": {
+    "failed": 0,
+    "passed": 6
+   },
+   "U01": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U02": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U03": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U04": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U05": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U06": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U07": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U08": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U09": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U10": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U11": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U12": {
+    "failed": 0,
+    "passed": 4
+   },
+   "U13": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U14": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U15": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U16": {
+    "failed": 0,
+    "passed": 3
+   },
+   "U17": {
+    "failed": 0,
+    "passed": 2
+   },
+   "U18": {
+    "failed": 0,
+    "passed": 3
+   },
+   "U19": {
+    "failed": 0,
+    "passed": 0
+   },
+   "U20": {
+    "failed": 0,
+    "passed": 0
+   }
+  }
+ },
+ "ok": true,
+ "tool": "p16_agent5_scoring_conformance"
+}

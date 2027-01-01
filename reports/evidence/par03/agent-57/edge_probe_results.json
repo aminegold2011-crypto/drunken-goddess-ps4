@@ -1,0 +1,1332 @@
+{
+ "schema": "dgps4.par03e.edge_probe/1",
+ "candidate_pin": "a520f1f10b4615923f5560f90e2937974afea171",
+ "model_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+ "total": 61,
+ "match": 49,
+ "mismatch": 12,
+ "by_group": {
+  "effective_total_xp": {
+   "n": 18,
+   "match": 16,
+   "mismatch": 2
+  },
+  "calc_level_for_xp": {
+   "n": 18,
+   "match": 14,
+   "mismatch": 4
+  },
+  "get_cumulative_xp_table": {
+   "n": 18,
+   "match": 14,
+   "mismatch": 4
+  },
+  "control": {
+   "n": 2,
+   "match": 2,
+   "mismatch": 0
+  },
+  "calc_drink_deck_bonus": {
+   "n": 5,
+   "match": 3,
+   "mismatch": 2
+  }
+ },
+ "cases": [
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff257_mult1.0",
+   "vec": [
+    37,
+    257,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff257_mult1.5",
+   "vec": [
+    37,
+    257,
+    1.5
+   ],
+   "model": 37,
+   "emu": 55,
+   "match": false,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff258_mult1.0",
+   "vec": [
+    37,
+    258,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff258_mult1.5",
+   "vec": [
+    37,
+    258,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff510_mult1.0",
+   "vec": [
+    37,
+    510,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff510_mult1.5",
+   "vec": [
+    37,
+    510,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff511_mult1.0",
+   "vec": [
+    37,
+    511,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff511_mult1.5",
+   "vec": [
+    37,
+    511,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff4294967041_mult1.0",
+   "vec": [
+    37,
+    4294967041,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff4294967041_mult1.5",
+   "vec": [
+    37,
+    4294967041,
+    1.5
+   ],
+   "model": 37,
+   "emu": 55,
+   "match": false,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff4294967042_mult1.0",
+   "vec": [
+    37,
+    4294967042,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff4294967042_mult1.5",
+   "vec": [
+    37,
+    4294967042,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff-1_mult1.0",
+   "vec": [
+    37,
+    -1,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff-1_mult1.5",
+   "vec": [
+    37,
+    -1,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff256_mult1.0",
+   "vec": [
+    37,
+    256,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff256_mult1.5",
+   "vec": [
+    37,
+    256,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff258_mult1.0",
+   "vec": [
+    37,
+    258,
+    1.0
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "effective_total_xp",
+   "label": "xp37_diff258_mult1.5",
+   "vec": [
+    37,
+    258,
+    1.5
+   ],
+   "model": 37,
+   "emu": 37,
+   "match": true,
+   "note": "exe takes difficulty in dl/r8b (8-bit); model compares full int to HARD=1"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x101_rows20",
+   "vec": [
+    30,
+    257,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 1,
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x101_rows20",
+   "vec": [
+    257,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x101_synth",
+   "vec": [
+    30,
+    257,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 1,
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x101_synth",
+   "vec": [
+    257,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    12,
+    47,
+    47
+   ],
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x102_rows20",
+   "vec": [
+    30,
+    258,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x102_rows20",
+   "vec": [
+    258,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x102_synth",
+   "vec": [
+    30,
+    258,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x102_synth",
+   "vec": [
+    258,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x1fe_rows20",
+   "vec": [
+    30,
+    510,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x1fe_rows20",
+   "vec": [
+    510,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x1fe_synth",
+   "vec": [
+    30,
+    510,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x1fe_synth",
+   "vec": [
+    510,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x1ff_rows20",
+   "vec": [
+    30,
+    511,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x1ff_rows20",
+   "vec": [
+    511,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x1ff_synth",
+   "vec": [
+    30,
+    511,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x1ff_synth",
+   "vec": [
+    511,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0xffffff01_rows20",
+   "vec": [
+    30,
+    4294967041,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 1,
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0xffffff01_rows20",
+   "vec": [
+    4294967041,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0xffffff01_synth",
+   "vec": [
+    30,
+    4294967041,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 1,
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0xffffff01_synth",
+   "vec": [
+    4294967041,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    12,
+    47,
+    47
+   ],
+   "match": false,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0xffffff02_rows20",
+   "vec": [
+    30,
+    4294967042,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0xffffff02_rows20",
+   "vec": [
+    4294967042,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0xffffff02_synth",
+   "vec": [
+    30,
+    4294967042,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0xffffff02_synth",
+   "vec": [
+    4294967042,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff-0x1_rows20",
+   "vec": [
+    30,
+    -1,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff-0x1_rows20",
+   "vec": [
+    -1,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff-0x1_synth",
+   "vec": [
+    30,
+    -1,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff-0x1_synth",
+   "vec": [
+    -1,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x100_rows20",
+   "vec": [
+    30,
+    256,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x100_rows20",
+   "vec": [
+    256,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x100_synth",
+   "vec": [
+    30,
+    256,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x100_synth",
+   "vec": [
+    256,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x102_rows20",
+   "vec": [
+    30,
+    258,
+    "rows20"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x102_rows20",
+   "vec": [
+    258,
+    "rows20"
+   ],
+   "model": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "emu": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "calc_level_for_xp",
+   "label": "xp30_diff0x102_synth",
+   "vec": [
+    30,
+    258,
+    "synth"
+   ],
+   "model": 2,
+   "emu": 2,
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "get_cumulative_xp_table",
+   "label": "diff0x102_synth",
+   "vec": [
+    258,
+    "synth"
+   ],
+   "model": [
+    10,
+    30,
+    60
+   ],
+   "emu": [
+    10,
+    30,
+    60
+   ],
+   "match": true,
+   "note": "exe passes difficulty in r8b (8-bit)"
+  },
+  {
+   "group": "control",
+   "label": "effective_total_xp_diff1_mult1.5",
+   "vec": [
+    37,
+    1,
+    1.5
+   ],
+   "model": 55,
+   "emu": 55,
+   "match": true,
+   "note": "in-range control"
+  },
+  {
+   "group": "control",
+   "label": "deck_is_special_1",
+   "vec": [
+    10,
+    20,
+    1
+   ],
+   "model": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "emu": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "match": true,
+   "note": "in-range control"
+  },
+  {
+   "group": "calc_drink_deck_bonus",
+   "label": "is_special_256",
+   "vec": [
+    10,
+    [
+     20,
+     256
+    ]
+   ],
+   "model": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "emu": {
+    "sum_alcohol": 30,
+    "special_count": 0,
+    "same_alcohol_count": 1,
+    "bonus": 30
+   },
+   "match": false,
+   "note": "exe cmp byte ptr [rsi+0x48],0 tests low byte only"
+  },
+  {
+   "group": "calc_drink_deck_bonus",
+   "label": "is_special_512",
+   "vec": [
+    10,
+    [
+     20,
+     512
+    ]
+   ],
+   "model": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "emu": {
+    "sum_alcohol": 30,
+    "special_count": 0,
+    "same_alcohol_count": 1,
+    "bonus": 30
+   },
+   "match": false,
+   "note": "exe cmp byte ptr [rsi+0x48],0 tests low byte only"
+  },
+  {
+   "group": "calc_drink_deck_bonus",
+   "label": "is_special_257",
+   "vec": [
+    10,
+    [
+     20,
+     257
+    ]
+   ],
+   "model": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "emu": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "match": true,
+   "note": "exe cmp byte ptr [rsi+0x48],0 tests low byte only"
+  },
+  {
+   "group": "calc_drink_deck_bonus",
+   "label": "is_special_511",
+   "vec": [
+    10,
+    [
+     20,
+     511
+    ]
+   ],
+   "model": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "emu": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "match": true,
+   "note": "exe cmp byte ptr [rsi+0x48],0 tests low byte only"
+  },
+  {
+   "group": "calc_drink_deck_bonus",
+   "label": "is_special_255",
+   "vec": [
+    10,
+    [
+     20,
+     255
+    ]
+   ],
+   "model": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "emu": {
+    "sum_alcohol": 30,
+    "special_count": 1,
+    "same_alcohol_count": 1,
+    "bonus": 35
+   },
+   "match": true,
+   "note": "exe cmp byte ptr [rsi+0x48],0 tests low byte only"
+  }
+ ]
+}

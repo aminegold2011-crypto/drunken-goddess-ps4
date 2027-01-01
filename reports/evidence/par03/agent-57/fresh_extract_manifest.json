@@ -1,0 +1,710 @@
+{
+ "schema": "dgps4.par03e.fresh_extract/1",
+ "source_utoc": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+  "bytes": 849459,
+  "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+ },
+ "source_ucas": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+  "bytes": 390163568,
+  "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+ },
+ "toc_header": {
+  "version": 8,
+  "entries": 5970,
+  "blocks": 24930,
+  "block_size": 65536,
+  "methods": [
+   "None",
+   "Oodle"
+  ],
+  "dir_index_size": 263563,
+  "dir_index_off": 442616
+ },
+ "oodle_rva": 102546848,
+ "packages": [
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/DA_MainGameRule",
+   "file": "DA_MainGameRule.uasset",
+   "toc_index": 4141,
+   "chunk_id": "3f1fbfa624cefec300000001",
+   "logical_offset": 611647488,
+   "length": 5244,
+   "block_start": 9333,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 9333,
+     "ucas_offset": 83681280,
+     "compressed_size": 1730,
+     "uncompressed_size": 5244,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "409f805053e06e9e858de7ca6f6ef200f902deabaf6affef58421be92196e49a",
+   "raw_uasset_size": 5244,
+   "first16_hex": "00000000c21000004500000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+   "file": "DT_PlayerLevelStatus.uasset",
+   "toc_index": 1455,
+   "chunk_id": "82789cad06059f6e00000001",
+   "logical_offset": 295174144,
+   "length": 1395,
+   "block_start": 4504,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 4504,
+     "ucas_offset": 40524368,
+     "compressed_size": 674,
+     "uncompressed_size": 1395,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "b144552251afc09356a2886b97245f2e004011eed24468fc7b50ebaf5fd1c530",
+   "raw_uasset_size": 1395,
+   "first16_hex": "00000000380200001500000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_GoddessFragment",
+   "file": "DA_KeyItem_GoddessFragment.uasset",
+   "toc_index": 3031,
+   "chunk_id": "c35750a9cfab963900000001",
+   "logical_offset": 1006239744,
+   "length": 723,
+   "block_start": 15354,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 15354,
+     "ucas_offset": 123906816,
+     "compressed_size": 723,
+     "uncompressed_size": 723,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "0cdb60e9d0d483dc0cfbbcc524eb1d56abe764a088170a1a51569ca549462adc",
+   "raw_uasset_size": 723,
+   "first16_hex": "00000000500200000700000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold",
+   "file": "DA_KeyItem_Gold.uasset",
+   "toc_index": 4160,
+   "chunk_id": "45206507f672195500000001",
+   "logical_offset": 1100021760,
+   "length": 583,
+   "block_start": 16785,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 16785,
+     "ucas_offset": 133034240,
+     "compressed_size": 583,
+     "uncompressed_size": 583,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "a863ccbcc65051b17e8a5b79ee35ed86d24214458ff0b64ddf29bc3ef63c35d0",
+   "raw_uasset_size": 583,
+   "first16_hex": "00000000ee0100000300000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver",
+   "file": "DA_KeyItem_Silver.uasset",
+   "toc_index": 5840,
+   "chunk_id": "350c0e0a626059e600000001",
+   "logical_offset": 975437824,
+   "length": 585,
+   "block_start": 14884,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 14884,
+     "ucas_offset": 121370624,
+     "compressed_size": 585,
+     "uncompressed_size": 585,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "68beff691a26b596285ed5a7cb737f3b58b04fe76e288d4a2ae0f5d8194a969a",
+   "raw_uasset_size": 585,
+   "first16_hex": "00000000f00100000300000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_01",
+   "file": "DA_GameLevel_01.uasset",
+   "toc_index": 1222,
+   "chunk_id": "a9cc4848f71ba58400000001",
+   "logical_offset": 1139015680,
+   "length": 1534,
+   "block_start": 17380,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 17380,
+     "ucas_offset": 139696128,
+     "compressed_size": 657,
+     "uncompressed_size": 1534,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "6a11320d70005a96ae4a4cfe70b6ef01736ee827270c430023bae8933f2d7a85",
+   "raw_uasset_size": 1534,
+   "first16_hex": "00000000b80400001500000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_02",
+   "file": "DA_GameLevel_02.uasset",
+   "toc_index": 912,
+   "chunk_id": "8e4554f68898cc3b00000001",
+   "logical_offset": 1055588352,
+   "length": 2259,
+   "block_start": 16107,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 16107,
+     "ucas_offset": 126932992,
+     "compressed_size": 864,
+     "uncompressed_size": 2259,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "37cba4f6b110b2eaa2918db70c1d528389212f075f8e26ce1cb9f24d448db510",
+   "raw_uasset_size": 2259,
+   "first16_hex": "00000000f80500001c00000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_03",
+   "file": "DA_GameLevel_03.uasset",
+   "toc_index": 98,
+   "chunk_id": "efd7d467d202208d00000001",
+   "logical_offset": 1140719616,
+   "length": 3288,
+   "block_start": 17406,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 17406,
+     "ucas_offset": 140098432,
+     "compressed_size": 1113,
+     "uncompressed_size": 3288,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "1fbcb3e94901ba3f740f2850aaa4c352b140f60ecc16cdea585b66b1fdf6be45",
+   "raw_uasset_size": 3288,
+   "first16_hex": "00000000800800002800000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_04",
+   "file": "DA_GameLevel_04.uasset",
+   "toc_index": 5645,
+   "chunk_id": "6f82a3268d9056ad00000001",
+   "logical_offset": 1155858432,
+   "length": 3736,
+   "block_start": 17637,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 17637,
+     "ucas_offset": 143622144,
+     "compressed_size": 1161,
+     "uncompressed_size": 3736,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "d52bb74f22da3e58eaab5d7d40b0d9bd921f4ef527d00aa20de4f6a6d26ce21c",
+   "raw_uasset_size": 3736,
+   "first16_hex": "00000000180900002a00000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_05",
+   "file": "DA_GameLevel_05.uasset",
+   "toc_index": 1556,
+   "chunk_id": "386da8c7a1dc2f5500000001",
+   "logical_offset": 1100087296,
+   "length": 4310,
+   "block_start": 16786,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 16786,
+     "ucas_offset": 133034832,
+     "compressed_size": 920,
+     "uncompressed_size": 4310,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "64ac9d6147328af6a51040f9cd036ecdc5c114a683ae43c468900147441769f1",
+   "raw_uasset_size": 4310,
+   "first16_hex": "00000000c00700002100000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+   "file": "DA_SkillItemV2_0001.uasset",
+   "toc_index": 3993,
+   "chunk_id": "abdd18bae8aa13f800000001",
+   "logical_offset": 178520064,
+   "length": 2341,
+   "block_start": 2724,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 2724,
+     "ucas_offset": 20041728,
+     "compressed_size": 1046,
+     "uncompressed_size": 2341,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "be35f84e0987b3b0f41fc0b92cd410bd47752bfe2e7a2a1409c16b11d7f478c7",
+   "raw_uasset_size": 2341,
+   "first16_hex": "00000000770700000600000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0002",
+   "file": "DA_SkillItemV2_0002.uasset",
+   "toc_index": 201,
+   "chunk_id": "397f2994fdde778a00000001",
+   "logical_offset": 276692992,
+   "length": 2915,
+   "block_start": 4222,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 4222,
+     "ucas_offset": 39294976,
+     "compressed_size": 1224,
+     "uncompressed_size": 2915,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "cbd0f196bde3518b100d3274a3e1b85085d1cc8f2595c7887f1686e0770e389f",
+   "raw_uasset_size": 2915,
+   "first16_hex": "00000000970900000700000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+   "file": "DA_SkillItemV2_0003.uasset",
+   "toc_index": 3742,
+   "chunk_id": "e353c8cac7b9a9b000000001",
+   "logical_offset": 274202624,
+   "length": 3072,
+   "block_start": 4184,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 4184,
+     "ucas_offset": 38705712,
+     "compressed_size": 1226,
+     "uncompressed_size": 3072,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "40abfe31149ed8611ec58e6da99891e70654c8e717fc6144911f7f3bb340b522",
+   "raw_uasset_size": 3072,
+   "first16_hex": "000000000f0a00000700000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0004",
+   "file": "DA_SkillItemV2_0004.uasset",
+   "toc_index": 1620,
+   "chunk_id": "df81255ddc9f141e00000001",
+   "logical_offset": 444661760,
+   "length": 2349,
+   "block_start": 6785,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 6785,
+     "ucas_offset": 61542400,
+     "compressed_size": 1046,
+     "uncompressed_size": 2349,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "322a54ed493aafcf679bc558a23e21168112b7060fc9228ba45a4ac7ae83d659",
+   "raw_uasset_size": 2349,
+   "first16_hex": "00000000890700000600000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0005",
+   "file": "DA_SkillItemV2_0005.uasset",
+   "toc_index": 121,
+   "chunk_id": "d022896e3a74e15600000001",
+   "logical_offset": 463339520,
+   "length": 2330,
+   "block_start": 7070,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 7070,
+     "ucas_offset": 66512896,
+     "compressed_size": 1038,
+     "uncompressed_size": 2330,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "39de185cda433bb3c546a220c5e6a3575e3cca79a48ac06d4138be90654a8eb6",
+   "raw_uasset_size": 2330,
+   "first16_hex": "000000006e0700000600000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0006",
+   "file": "DA_SkillItemV2_0006.uasset",
+   "toc_index": 4815,
+   "chunk_id": "3bc0e92f2a67af9500000001",
+   "logical_offset": 418709504,
+   "length": 3033,
+   "block_start": 6389,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 6389,
+     "ucas_offset": 58664960,
+     "compressed_size": 1234,
+     "uncompressed_size": 3033,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "b665fd34ed41249640e88a53c28da19275b3f421685528786f36c2c4302c681e",
+   "raw_uasset_size": 3033,
+   "first16_hex": "00000000f10900000700000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0007",
+   "file": "DA_SkillItemV2_0007.uasset",
+   "toc_index": 5567,
+   "chunk_id": "a8d703b0d242e80d00000001",
+   "logical_offset": 348651520,
+   "length": 2720,
+   "block_start": 5320,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 5320,
+     "ucas_offset": 50796944,
+     "compressed_size": 1152,
+     "uncompressed_size": 2720,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "379b4bea73f15114c75a6854132a0b9ea1dc0fff18ead12c56b5b5b676f92f04",
+   "raw_uasset_size": 2720,
+   "first16_hex": "00000000ec0800000600000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0008",
+   "file": "DA_SkillItemV2_0008.uasset",
+   "toc_index": 4899,
+   "chunk_id": "4c8f84d56d37fcad00000001",
+   "logical_offset": 377159680,
+   "length": 2359,
+   "block_start": 5755,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 5755,
+     "ucas_offset": 54036480,
+     "compressed_size": 1050,
+     "uncompressed_size": 2359,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "72ca0536dbe3a8e949325af936c24d03f22d1a70573dc3c4389902c7280e2150",
+   "raw_uasset_size": 2359,
+   "first16_hex": "00000000930700000600000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0009",
+   "file": "DA_SkillItemV2_0009.uasset",
+   "toc_index": 4611,
+   "chunk_id": "2563773e42fd103400000001",
+   "logical_offset": 449380352,
+   "length": 2966,
+   "block_start": 6857,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 6857,
+     "ucas_offset": 62904320,
+     "compressed_size": 1168,
+     "uncompressed_size": 2966,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "eef941a01b98bc9bc4b86d35f796eb87628e62ee5cee869a3614f5c32b559ecd",
+   "raw_uasset_size": 2966,
+   "first16_hex": "00000000b60900000700000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0010",
+   "file": "DA_SkillItemV2_0010.uasset",
+   "toc_index": 0,
+   "chunk_id": "d67728ac487dba4c00000001",
+   "logical_offset": 454164480,
+   "length": 3023,
+   "block_start": 6930,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 6930,
+     "ucas_offset": 64555008,
+     "compressed_size": 1252,
+     "uncompressed_size": 3023,
+     "method": "Oodle"
+    }
+   ],
+   "raw_uasset_sha256": "d90c5397c6236476a8ce443074e3306e28427e08b8bdd63a15e0f52db33f40f1",
+   "raw_uasset_size": 3023,
+   "first16_hex": "00000000eb0900000700000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0101",
+   "file": "DA_SkillItemV2_0101.uasset",
+   "toc_index": 1578,
+   "chunk_id": "7eea110e75a4b1e800000001",
+   "logical_offset": 346226688,
+   "length": 1021,
+   "block_start": 5283,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 5283,
+     "ucas_offset": 49088512,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "b78db6b272fd1185be9a01a29678102b7cc95639f919e440a819ccf3d99bd335",
+   "raw_uasset_size": 1021,
+   "first16_hex": "00000000370300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0102",
+   "file": "DA_SkillItemV2_0102.uasset",
+   "toc_index": 1399,
+   "chunk_id": "13a2279c52f3a87a00000001",
+   "logical_offset": 348520448,
+   "length": 1021,
+   "block_start": 5318,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 5318,
+     "ucas_offset": 50795232,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "65f209999d6d1d029eb95dc733204e8d6fd6f932bbb1490a5e7040f505682feb",
+   "raw_uasset_size": 1021,
+   "first16_hex": "00000000370300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0103",
+   "file": "DA_SkillItemV2_0103.uasset",
+   "toc_index": 1456,
+   "chunk_id": "ff8811faaef2d53400000001",
+   "logical_offset": 347930624,
+   "length": 1021,
+   "block_start": 5309,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 5309,
+     "ucas_offset": 50358352,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "bcf1fa2afc90fc5fcfcb100ebc754247906f535da41856d9f78c0c3f0ef523cd",
+   "raw_uasset_size": 1021,
+   "first16_hex": "00000000370300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0104",
+   "file": "DA_SkillItemV2_0104.uasset",
+   "toc_index": 4651,
+   "chunk_id": "c8540108326c927400000001",
+   "logical_offset": 346292224,
+   "length": 1021,
+   "block_start": 5284,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 5284,
+     "ucas_offset": 49089536,
+     "compressed_size": 1021,
+     "uncompressed_size": 1021,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "e1f63ddfc1ff0dee0f622dafcb7a57b7a22cd7a8af6d30e70b348051a49e8ad1",
+   "raw_uasset_size": 1021,
+   "first16_hex": "00000000370300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0201",
+   "file": "DA_SkillItemV2_0201.uasset",
+   "toc_index": 5948,
+   "chunk_id": "35765b053e24721600000001",
+   "logical_offset": 845021184,
+   "length": 1019,
+   "block_start": 12894,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 12894,
+     "ucas_offset": 109805568,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "11c306b10eac844fc4907b31f2973352330da28bf938898bb7a9eb61343e2a90",
+   "raw_uasset_size": 1019,
+   "first16_hex": "00000000350300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0202",
+   "file": "DA_SkillItemV2_0202.uasset",
+   "toc_index": 5101,
+   "chunk_id": "1c15cbbbbd9e67a400000001",
+   "logical_offset": 1119813632,
+   "length": 1019,
+   "block_start": 17087,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 17087,
+     "ucas_offset": 134582272,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "32dd215f1b86f92b64cd130c477a2f02eb2ba0f5c44e09145dd78bffaaa01ec3",
+   "raw_uasset_size": 1019,
+   "first16_hex": "00000000350300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0203",
+   "file": "DA_SkillItemV2_0203.uasset",
+   "toc_index": 2168,
+   "chunk_id": "a4584fb1d36fcbeb00000001",
+   "logical_offset": 968228864,
+   "length": 1019,
+   "block_start": 14774,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 14774,
+     "ucas_offset": 120555520,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "07e18a17911d436694d5affb71ab4b9569069674db791f4c7031d12660663333",
+   "raw_uasset_size": 1019,
+   "first16_hex": "00000000350300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0204",
+   "file": "DA_SkillItemV2_0204.uasset",
+   "toc_index": 3874,
+   "chunk_id": "fea70ed4f61a793e00000001",
+   "logical_offset": 1075183616,
+   "length": 1019,
+   "block_start": 16406,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 16406,
+     "ucas_offset": 127885312,
+     "compressed_size": 1019,
+     "uncompressed_size": 1019,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "bff0142cbd41c44663b4ca0d8273428f4ac542d5678ae24ae31762513690dcbe",
+   "raw_uasset_size": 1019,
+   "first16_hex": "00000000350300000400000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItem_0006",
+   "file": "DA_SkillItem_0006.uasset",
+   "toc_index": 1350,
+   "chunk_id": "0398e68a3601c65700000001",
+   "logical_offset": 1105526784,
+   "length": 729,
+   "block_start": 16869,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 16869,
+     "ucas_offset": 133533856,
+     "compressed_size": 729,
+     "uncompressed_size": 729,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "747afa1d2d50f931a065aeb402f2a98372c6124f4721c8bfc1f1242ae5707c41",
+   "raw_uasset_size": 729,
+   "first16_hex": "00000000030200000300000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItem_0007",
+   "file": "DA_SkillItem_0007.uasset",
+   "toc_index": 660,
+   "chunk_id": "f51878a8e50b99de00000001",
+   "logical_offset": 979763200,
+   "length": 727,
+   "block_start": 14950,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 14950,
+     "ucas_offset": 121498432,
+     "compressed_size": 727,
+     "uncompressed_size": 727,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "7981a6cfae3f243e0c67fc5f44768733d303dbc1e8ea89fae3a56506048b6d5b",
+   "raw_uasset_size": 727,
+   "first16_hex": "00000000010200000300000000000000"
+  },
+  {
+   "package_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItem_0008",
+   "file": "DA_SkillItem_0008.uasset",
+   "toc_index": 396,
+   "chunk_id": "ecfc09d6087e5b7800000001",
+   "logical_offset": 1129512960,
+   "length": 734,
+   "block_start": 17235,
+   "block_count": 1,
+   "blocks": [
+    {
+     "block_index": 17235,
+     "ucas_offset": 137306112,
+     "compressed_size": 734,
+     "uncompressed_size": 734,
+     "method": "None"
+    }
+   ],
+   "raw_uasset_sha256": "865d2271a9834d4a7c77729e3e028e57e8cabbd4f942c9e8c4f13909e073b67a",
+   "raw_uasset_size": 734,
+   "first16_hex": "00000000040200000300000000000000"
+  }
+ ]
+}

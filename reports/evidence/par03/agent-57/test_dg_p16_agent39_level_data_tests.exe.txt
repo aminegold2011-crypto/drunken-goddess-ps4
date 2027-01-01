@@ -1,0 +1,18 @@
+Running 8 p16 agent-39 level data tests
+[ RUN  ] p16_agent39_enum_identity_and_count
+[  OK  ] p16_agent39_enum_identity_and_count
+[ RUN  ] p16_agent39_enum_unknown_bytes_never_invent
+[  OK  ] p16_agent39_enum_unknown_bytes_never_invent
+[ RUN  ] p16_agent39_enum_spot_short_mapping
+[  OK  ] p16_agent39_enum_spot_short_mapping
+[ RUN  ] p16_agent39_interact_point_asset_mapping
+[  OK  ] p16_agent39_interact_point_asset_mapping
+[ RUN  ] p16_agent39_cdo_defaults_and_field_offsets
+[  OK  ] p16_agent39_cdo_defaults_and_field_offsets
+[ RUN  ] p16_agent39_cooked_levels_use_cdo_defaults
+[  OK  ] p16_agent39_cooked_levels_use_cdo_defaults
+[ RUN  ] p16_agent39_get_level_data_bounds
+[  OK  ] p16_agent39_get_level_data_bounds
+[ RUN  ] p16_agent39_native_draw_level_data_adapter
+[  OK  ] p16_agent39_native_draw_level_data_adapter
+Summary: 8/8 tests passed, 0 failed checks

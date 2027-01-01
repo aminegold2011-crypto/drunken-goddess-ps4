@@ -1,0 +1,4527 @@
+{
+ "schema": "dgps4.par03e.differential_results/2",
+ "model_path": "C:\\dgps4-a57\\work\\cand_par03e2\\tools\\gameplay\\p07_scoring_model.py",
+ "emu": "Unicorn 2.x x86_64 of original exe functions (see emu_scoring.py)",
+ "total_vectors": 12079,
+ "total_mismatches": 200,
+ "mismatch_classification": {
+  "out_of_int32_cvtss2si_indefinite": 200
+ },
+ "real_mismatches": 0,
+ "synthetic_edge_caveats": 200,
+ "groups": {
+  "apply_coin_gained_multiplier": {
+   "n": 140,
+   "mismatches": 0,
+   "first": []
+  },
+  "get_excess_alcohol": {
+   "n": 13,
+   "mismatches": 0,
+   "first": []
+  },
+  "effective_total_xp": {
+   "n": 312,
+   "mismatches": 0,
+   "first": []
+  },
+  "get_difficulty": {
+   "n": 160,
+   "mismatches": 0,
+   "first": []
+  },
+  "rank_req_value": {
+   "n": 2275,
+   "mismatches": 200,
+   "first": [
+    {
+     "vec": [
+      2147483647,
+      0.68,
+      -5,
+      -10
+     ],
+     "model": "1460288881",
+     "emu": "1073741809"
+    },
+    {
+     "vec": [
+      2147483647,
+      0.68,
+      -5,
+      -1
+     ],
+     "model": "1460288890",
+     "emu": "1073741818"
+    },
+    {
+     "vec": [
+      2147483647,
+      0.68,
+      -5,
+      0
+     ],
+     "model": "1460288891",
+     "emu": "1073741819"
+    },
+    {
+     "vec": [
+      2147483647,
+      0.68,
+      -5,
+      1
+     ],
+     "model": "1460288892",
+     "emu": "1073741820"
+    },
+    {
+     "vec": [
+      2147483647,
+      0.68,
+      -5,
+      5
+     ],
+     "model": "1460288896",
+     "emu": "1073741824"
+    }
+   ]
+  },
+  "build_rank_thresholds": {
+   "n": 145,
+   "mismatches": 0,
+   "first": []
+  },
+  "is_fam_overkill": {
+   "n": 168,
+   "mismatches": 0,
+   "first": []
+  },
+  "calc_victory_coin_reward": {
+   "n": 7782,
+   "mismatches": 0,
+   "first": []
+  },
+  "calc_drink_deck_bonus": {
+   "n": 112,
+   "mismatches": 0,
+   "first": []
+  },
+  "max_player_level": {
+   "n": 27,
+   "mismatches": 0,
+   "first": []
+  },
+  "calc_level_for_xp": {
+   "n": 900,
+   "mismatches": 0,
+   "first": []
+  },
+  "get_cumulative_xp_table": {
+   "n": 45,
+   "mismatches": 0,
+   "first": []
+  }
+ },
+ "mismatches": [
+  {
+   "group": "rank_req_value",
+   "idx": 1975,
+   "vec": [
+    2147483647,
+    0.68,
+    -5,
+    -10
+   ],
+   "model": "1460288881",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1976,
+   "vec": [
+    2147483647,
+    0.68,
+    -5,
+    -1
+   ],
+   "model": "1460288890",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1977,
+   "vec": [
+    2147483647,
+    0.68,
+    -5,
+    0
+   ],
+   "model": "1460288891",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1978,
+   "vec": [
+    2147483647,
+    0.68,
+    -5,
+    1
+   ],
+   "model": "1460288892",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1979,
+   "vec": [
+    2147483647,
+    0.68,
+    -5,
+    5
+   ],
+   "model": "1460288896",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1980,
+   "vec": [
+    2147483647,
+    0.68,
+    0,
+    -10
+   ],
+   "model": "1460288886",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1981,
+   "vec": [
+    2147483647,
+    0.68,
+    0,
+    -1
+   ],
+   "model": "1460288895",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1982,
+   "vec": [
+    2147483647,
+    0.68,
+    0,
+    0
+   ],
+   "model": "1460288896",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1983,
+   "vec": [
+    2147483647,
+    0.68,
+    0,
+    1
+   ],
+   "model": "1460288897",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1984,
+   "vec": [
+    2147483647,
+    0.68,
+    0,
+    5
+   ],
+   "model": "1460288901",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1985,
+   "vec": [
+    2147483647,
+    0.68,
+    2,
+    -10
+   ],
+   "model": "1460288888",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1986,
+   "vec": [
+    2147483647,
+    0.68,
+    2,
+    -1
+   ],
+   "model": "1460288897",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1987,
+   "vec": [
+    2147483647,
+    0.68,
+    2,
+    0
+   ],
+   "model": "1460288898",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1988,
+   "vec": [
+    2147483647,
+    0.68,
+    2,
+    1
+   ],
+   "model": "1460288899",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1989,
+   "vec": [
+    2147483647,
+    0.68,
+    2,
+    5
+   ],
+   "model": "1460288903",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1990,
+   "vec": [
+    2147483647,
+    0.68,
+    10,
+    -10
+   ],
+   "model": "1460288896",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1991,
+   "vec": [
+    2147483647,
+    0.68,
+    10,
+    -1
+   ],
+   "model": "1460288905",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1992,
+   "vec": [
+    2147483647,
+    0.68,
+    10,
+    0
+   ],
+   "model": "1460288906",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1993,
+   "vec": [
+    2147483647,
+    0.68,
+    10,
+    1
+   ],
+   "model": "1460288907",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1994,
+   "vec": [
+    2147483647,
+    0.68,
+    10,
+    5
+   ],
+   "model": "1460288911",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1995,
+   "vec": [
+    2147483647,
+    0.68,
+    100,
+    -10
+   ],
+   "model": "1460288986",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1996,
+   "vec": [
+    2147483647,
+    0.68,
+    100,
+    -1
+   ],
+   "model": "1460288995",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1997,
+   "vec": [
+    2147483647,
+    0.68,
+    100,
+    0
+   ],
+   "model": "1460288996",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1998,
+   "vec": [
+    2147483647,
+    0.68,
+    100,
+    1
+   ],
+   "model": "1460288997",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 1999,
+   "vec": [
+    2147483647,
+    0.68,
+    100,
+    5
+   ],
+   "model": "1460289001",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -2920577792.0,
+    "rounded_int": "-2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2000,
+   "vec": [
+    2147483647,
+    1.0,
+    -5,
+    -10
+   ],
+   "model": "2147483633",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2001,
+   "vec": [
+    2147483647,
+    1.0,
+    -5,
+    -1
+   ],
+   "model": "2147483642",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2002,
+   "vec": [
+    2147483647,
+    1.0,
+    -5,
+    0
+   ],
+   "model": "2147483643",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2003,
+   "vec": [
+    2147483647,
+    1.0,
+    -5,
+    1
+   ],
+   "model": "2147483644",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2004,
+   "vec": [
+    2147483647,
+    1.0,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2005,
+   "vec": [
+    2147483647,
+    1.0,
+    0,
+    -10
+   ],
+   "model": "2147483638",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2006,
+   "vec": [
+    2147483647,
+    1.0,
+    0,
+    -1
+   ],
+   "model": "2147483647",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2007,
+   "vec": [
+    2147483647,
+    1.0,
+    0,
+    0
+   ],
+   "model": "-2147483648",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2008,
+   "vec": [
+    2147483647,
+    1.0,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2009,
+   "vec": [
+    2147483647,
+    1.0,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2010,
+   "vec": [
+    2147483647,
+    1.0,
+    2,
+    -10
+   ],
+   "model": "2147483640",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2011,
+   "vec": [
+    2147483647,
+    1.0,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2012,
+   "vec": [
+    2147483647,
+    1.0,
+    2,
+    0
+   ],
+   "model": "-2147483646",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2013,
+   "vec": [
+    2147483647,
+    1.0,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2014,
+   "vec": [
+    2147483647,
+    1.0,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2015,
+   "vec": [
+    2147483647,
+    1.0,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2016,
+   "vec": [
+    2147483647,
+    1.0,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2017,
+   "vec": [
+    2147483647,
+    1.0,
+    10,
+    0
+   ],
+   "model": "-2147483638",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2018,
+   "vec": [
+    2147483647,
+    1.0,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2019,
+   "vec": [
+    2147483647,
+    1.0,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2020,
+   "vec": [
+    2147483647,
+    1.0,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2021,
+   "vec": [
+    2147483647,
+    1.0,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2022,
+   "vec": [
+    2147483647,
+    1.0,
+    100,
+    0
+   ],
+   "model": "-2147483548",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2023,
+   "vec": [
+    2147483647,
+    1.0,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2024,
+   "vec": [
+    2147483647,
+    1.0,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2025,
+   "vec": [
+    2147483647,
+    1.5,
+    -5,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2026,
+   "vec": [
+    2147483647,
+    1.5,
+    -5,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2027,
+   "vec": [
+    2147483647,
+    1.5,
+    -5,
+    0
+   ],
+   "model": "-1073741829",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2028,
+   "vec": [
+    2147483647,
+    1.5,
+    -5,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2029,
+   "vec": [
+    2147483647,
+    1.5,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2030,
+   "vec": [
+    2147483647,
+    1.5,
+    0,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2031,
+   "vec": [
+    2147483647,
+    1.5,
+    0,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2032,
+   "vec": [
+    2147483647,
+    1.5,
+    0,
+    0
+   ],
+   "model": "-1073741824",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2033,
+   "vec": [
+    2147483647,
+    1.5,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2034,
+   "vec": [
+    2147483647,
+    1.5,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2035,
+   "vec": [
+    2147483647,
+    1.5,
+    2,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2036,
+   "vec": [
+    2147483647,
+    1.5,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2037,
+   "vec": [
+    2147483647,
+    1.5,
+    2,
+    0
+   ],
+   "model": "-1073741822",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2038,
+   "vec": [
+    2147483647,
+    1.5,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2039,
+   "vec": [
+    2147483647,
+    1.5,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2040,
+   "vec": [
+    2147483647,
+    1.5,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2041,
+   "vec": [
+    2147483647,
+    1.5,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2042,
+   "vec": [
+    2147483647,
+    1.5,
+    10,
+    0
+   ],
+   "model": "-1073741814",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2043,
+   "vec": [
+    2147483647,
+    1.5,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2044,
+   "vec": [
+    2147483647,
+    1.5,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2045,
+   "vec": [
+    2147483647,
+    1.5,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2046,
+   "vec": [
+    2147483647,
+    1.5,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2047,
+   "vec": [
+    2147483647,
+    1.5,
+    100,
+    0
+   ],
+   "model": "-1073741724",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2048,
+   "vec": [
+    2147483647,
+    1.5,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2049,
+   "vec": [
+    2147483647,
+    1.5,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -6442450944.0,
+    "rounded_int": "-6442450944",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2050,
+   "vec": [
+    2147483647,
+    -1.0,
+    -5,
+    -10
+   ],
+   "model": "2147483633",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2051,
+   "vec": [
+    2147483647,
+    -1.0,
+    -5,
+    -1
+   ],
+   "model": "2147483642",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2052,
+   "vec": [
+    2147483647,
+    -1.0,
+    -5,
+    0
+   ],
+   "model": "2147483643",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2053,
+   "vec": [
+    2147483647,
+    -1.0,
+    -5,
+    1
+   ],
+   "model": "2147483644",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2054,
+   "vec": [
+    2147483647,
+    -1.0,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2055,
+   "vec": [
+    2147483647,
+    -1.0,
+    0,
+    -10
+   ],
+   "model": "2147483638",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2056,
+   "vec": [
+    2147483647,
+    -1.0,
+    0,
+    -1
+   ],
+   "model": "2147483647",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2057,
+   "vec": [
+    2147483647,
+    -1.0,
+    0,
+    0
+   ],
+   "model": "-2147483648",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2058,
+   "vec": [
+    2147483647,
+    -1.0,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2059,
+   "vec": [
+    2147483647,
+    -1.0,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2060,
+   "vec": [
+    2147483647,
+    -1.0,
+    2,
+    -10
+   ],
+   "model": "2147483640",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2061,
+   "vec": [
+    2147483647,
+    -1.0,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2062,
+   "vec": [
+    2147483647,
+    -1.0,
+    2,
+    0
+   ],
+   "model": "-2147483646",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2063,
+   "vec": [
+    2147483647,
+    -1.0,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2064,
+   "vec": [
+    2147483647,
+    -1.0,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2065,
+   "vec": [
+    2147483647,
+    -1.0,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2066,
+   "vec": [
+    2147483647,
+    -1.0,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2067,
+   "vec": [
+    2147483647,
+    -1.0,
+    10,
+    0
+   ],
+   "model": "-2147483638",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2068,
+   "vec": [
+    2147483647,
+    -1.0,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2069,
+   "vec": [
+    2147483647,
+    -1.0,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2070,
+   "vec": [
+    2147483647,
+    -1.0,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2071,
+   "vec": [
+    2147483647,
+    -1.0,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2072,
+   "vec": [
+    2147483647,
+    -1.0,
+    100,
+    0
+   ],
+   "model": "-2147483548",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2073,
+   "vec": [
+    2147483647,
+    -1.0,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2074,
+   "vec": [
+    2147483647,
+    -1.0,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2125,
+   "vec": [
+    -2147483648,
+    0.5,
+    -5,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2126,
+   "vec": [
+    -2147483648,
+    0.5,
+    -5,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2127,
+   "vec": [
+    -2147483648,
+    0.5,
+    -5,
+    0
+   ],
+   "model": "-1073741829",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2128,
+   "vec": [
+    -2147483648,
+    0.5,
+    -5,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2129,
+   "vec": [
+    -2147483648,
+    0.5,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2130,
+   "vec": [
+    -2147483648,
+    0.5,
+    0,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2131,
+   "vec": [
+    -2147483648,
+    0.5,
+    0,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2132,
+   "vec": [
+    -2147483648,
+    0.5,
+    0,
+    0
+   ],
+   "model": "-1073741824",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2133,
+   "vec": [
+    -2147483648,
+    0.5,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2134,
+   "vec": [
+    -2147483648,
+    0.5,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2135,
+   "vec": [
+    -2147483648,
+    0.5,
+    2,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2136,
+   "vec": [
+    -2147483648,
+    0.5,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2137,
+   "vec": [
+    -2147483648,
+    0.5,
+    2,
+    0
+   ],
+   "model": "-1073741822",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2138,
+   "vec": [
+    -2147483648,
+    0.5,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2139,
+   "vec": [
+    -2147483648,
+    0.5,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2140,
+   "vec": [
+    -2147483648,
+    0.5,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2141,
+   "vec": [
+    -2147483648,
+    0.5,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2142,
+   "vec": [
+    -2147483648,
+    0.5,
+    10,
+    0
+   ],
+   "model": "-1073741814",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2143,
+   "vec": [
+    -2147483648,
+    0.5,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2144,
+   "vec": [
+    -2147483648,
+    0.5,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2145,
+   "vec": [
+    -2147483648,
+    0.5,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2146,
+   "vec": [
+    -2147483648,
+    0.5,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2147,
+   "vec": [
+    -2147483648,
+    0.5,
+    100,
+    0
+   ],
+   "model": "-1073741724",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2148,
+   "vec": [
+    -2147483648,
+    0.5,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2149,
+   "vec": [
+    -2147483648,
+    0.5,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2147483648.0,
+    "rounded_int": "2147483648",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2150,
+   "vec": [
+    -2147483648,
+    0.68,
+    -5,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2151,
+   "vec": [
+    -2147483648,
+    0.68,
+    -5,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2152,
+   "vec": [
+    -2147483648,
+    0.68,
+    -5,
+    0
+   ],
+   "model": "-1460288901",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2153,
+   "vec": [
+    -2147483648,
+    0.68,
+    -5,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2154,
+   "vec": [
+    -2147483648,
+    0.68,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2155,
+   "vec": [
+    -2147483648,
+    0.68,
+    0,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2156,
+   "vec": [
+    -2147483648,
+    0.68,
+    0,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2157,
+   "vec": [
+    -2147483648,
+    0.68,
+    0,
+    0
+   ],
+   "model": "-1460288896",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2158,
+   "vec": [
+    -2147483648,
+    0.68,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2159,
+   "vec": [
+    -2147483648,
+    0.68,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2160,
+   "vec": [
+    -2147483648,
+    0.68,
+    2,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2161,
+   "vec": [
+    -2147483648,
+    0.68,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2162,
+   "vec": [
+    -2147483648,
+    0.68,
+    2,
+    0
+   ],
+   "model": "-1460288894",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2163,
+   "vec": [
+    -2147483648,
+    0.68,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2164,
+   "vec": [
+    -2147483648,
+    0.68,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2165,
+   "vec": [
+    -2147483648,
+    0.68,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2166,
+   "vec": [
+    -2147483648,
+    0.68,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2167,
+   "vec": [
+    -2147483648,
+    0.68,
+    10,
+    0
+   ],
+   "model": "-1460288886",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2168,
+   "vec": [
+    -2147483648,
+    0.68,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2169,
+   "vec": [
+    -2147483648,
+    0.68,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2170,
+   "vec": [
+    -2147483648,
+    0.68,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2171,
+   "vec": [
+    -2147483648,
+    0.68,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2172,
+   "vec": [
+    -2147483648,
+    0.68,
+    100,
+    0
+   ],
+   "model": "-1460288796",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2173,
+   "vec": [
+    -2147483648,
+    0.68,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2174,
+   "vec": [
+    -2147483648,
+    0.68,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 2920577792.0,
+    "rounded_int": "2920577792",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2175,
+   "vec": [
+    -2147483648,
+    1.0,
+    -5,
+    -10
+   ],
+   "model": "2147483633",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2176,
+   "vec": [
+    -2147483648,
+    1.0,
+    -5,
+    -1
+   ],
+   "model": "2147483642",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2177,
+   "vec": [
+    -2147483648,
+    1.0,
+    -5,
+    0
+   ],
+   "model": "2147483643",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2178,
+   "vec": [
+    -2147483648,
+    1.0,
+    -5,
+    1
+   ],
+   "model": "2147483644",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2179,
+   "vec": [
+    -2147483648,
+    1.0,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2180,
+   "vec": [
+    -2147483648,
+    1.0,
+    0,
+    -10
+   ],
+   "model": "2147483638",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2181,
+   "vec": [
+    -2147483648,
+    1.0,
+    0,
+    -1
+   ],
+   "model": "2147483647",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2182,
+   "vec": [
+    -2147483648,
+    1.0,
+    0,
+    0
+   ],
+   "model": "-2147483648",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2183,
+   "vec": [
+    -2147483648,
+    1.0,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2184,
+   "vec": [
+    -2147483648,
+    1.0,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2185,
+   "vec": [
+    -2147483648,
+    1.0,
+    2,
+    -10
+   ],
+   "model": "2147483640",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2186,
+   "vec": [
+    -2147483648,
+    1.0,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2187,
+   "vec": [
+    -2147483648,
+    1.0,
+    2,
+    0
+   ],
+   "model": "-2147483646",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2188,
+   "vec": [
+    -2147483648,
+    1.0,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2189,
+   "vec": [
+    -2147483648,
+    1.0,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2190,
+   "vec": [
+    -2147483648,
+    1.0,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2191,
+   "vec": [
+    -2147483648,
+    1.0,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2192,
+   "vec": [
+    -2147483648,
+    1.0,
+    10,
+    0
+   ],
+   "model": "-2147483638",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2193,
+   "vec": [
+    -2147483648,
+    1.0,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2194,
+   "vec": [
+    -2147483648,
+    1.0,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2195,
+   "vec": [
+    -2147483648,
+    1.0,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2196,
+   "vec": [
+    -2147483648,
+    1.0,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2197,
+   "vec": [
+    -2147483648,
+    1.0,
+    100,
+    0
+   ],
+   "model": "-2147483548",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2198,
+   "vec": [
+    -2147483648,
+    1.0,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2199,
+   "vec": [
+    -2147483648,
+    1.0,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": 4294967296.0,
+    "rounded_int": "4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2225,
+   "vec": [
+    -2147483648,
+    -1.0,
+    -5,
+    -10
+   ],
+   "model": "2147483633",
+   "emu": "1073741809",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741809,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2226,
+   "vec": [
+    -2147483648,
+    -1.0,
+    -5,
+    -1
+   ],
+   "model": "2147483642",
+   "emu": "1073741818",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741818,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2227,
+   "vec": [
+    -2147483648,
+    -1.0,
+    -5,
+    0
+   ],
+   "model": "2147483643",
+   "emu": "1073741819",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741819,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2228,
+   "vec": [
+    -2147483648,
+    -1.0,
+    -5,
+    1
+   ],
+   "model": "2147483644",
+   "emu": "1073741820",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741820,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2229,
+   "vec": [
+    -2147483648,
+    -1.0,
+    -5,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2230,
+   "vec": [
+    -2147483648,
+    -1.0,
+    0,
+    -10
+   ],
+   "model": "2147483638",
+   "emu": "1073741814",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741814,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2231,
+   "vec": [
+    -2147483648,
+    -1.0,
+    0,
+    -1
+   ],
+   "model": "2147483647",
+   "emu": "1073741823",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741823,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2232,
+   "vec": [
+    -2147483648,
+    -1.0,
+    0,
+    0
+   ],
+   "model": "-2147483648",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2233,
+   "vec": [
+    -2147483648,
+    -1.0,
+    0,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2234,
+   "vec": [
+    -2147483648,
+    -1.0,
+    0,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741829",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741829,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2235,
+   "vec": [
+    -2147483648,
+    -1.0,
+    2,
+    -10
+   ],
+   "model": "2147483640",
+   "emu": "1073741816",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741816,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2236,
+   "vec": [
+    -2147483648,
+    -1.0,
+    2,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741825",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741825,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2237,
+   "vec": [
+    -2147483648,
+    -1.0,
+    2,
+    0
+   ],
+   "model": "-2147483646",
+   "emu": "1073741826",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741826,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2238,
+   "vec": [
+    -2147483648,
+    -1.0,
+    2,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741827",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741827,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2239,
+   "vec": [
+    -2147483648,
+    -1.0,
+    2,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741831",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741831,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2240,
+   "vec": [
+    -2147483648,
+    -1.0,
+    10,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741824",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741824,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2241,
+   "vec": [
+    -2147483648,
+    -1.0,
+    10,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741833",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741833,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2242,
+   "vec": [
+    -2147483648,
+    -1.0,
+    10,
+    0
+   ],
+   "model": "-2147483638",
+   "emu": "1073741834",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741834,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2243,
+   "vec": [
+    -2147483648,
+    -1.0,
+    10,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741835",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741835,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2244,
+   "vec": [
+    -2147483648,
+    -1.0,
+    10,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741839",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741839,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2245,
+   "vec": [
+    -2147483648,
+    -1.0,
+    100,
+    -10
+   ],
+   "model": "0",
+   "emu": "1073741914",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741914,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2246,
+   "vec": [
+    -2147483648,
+    -1.0,
+    100,
+    -1
+   ],
+   "model": "0",
+   "emu": "1073741923",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741923,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2247,
+   "vec": [
+    -2147483648,
+    -1.0,
+    100,
+    0
+   ],
+   "model": "-2147483548",
+   "emu": "1073741924",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741924,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2248,
+   "vec": [
+    -2147483648,
+    -1.0,
+    100,
+    1
+   ],
+   "model": "0",
+   "emu": "1073741925",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741925,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  },
+  {
+   "group": "rank_req_value",
+   "idx": 2249,
+   "vec": [
+    -2147483648,
+    -1.0,
+    100,
+    5
+   ],
+   "model": "0",
+   "emu": "1073741929",
+   "classification": {
+    "kind": "out_of_int32_cvtss2si_indefinite",
+    "x_f32": -4294967296.0,
+    "rounded_int": "-4294967296",
+    "int32_min": -2147483648,
+    "int32_max": 2147483647,
+    "x86_expected_with_indefinite": 1073741929,
+    "matches_x86_indefinite_model": true,
+    "model_is_unbounded_int_round": true
+   }
+  }
+ ]
+}
