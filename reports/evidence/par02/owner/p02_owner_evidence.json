@@ -1,0 +1,703 @@
+{
+ "a30_evidence_files": {
+  "build-info.txt": {
+   "bytes": 2776,
+   "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+  },
+  "build_attempt.log": {
+   "bytes": 30992,
+   "sha256": "747b21f9aad375857c886523a223df160b34727f32b6c73bf1799a6d870125cb"
+  },
+  "extra_files_313.tsv": {
+   "bytes": 40661,
+   "sha256": "235801ac2d1d903fec488544516365f499b36a6d5a4cc4448a3ddea96d3ee52d"
+  },
+  "package-report.json": {
+   "bytes": 272190,
+   "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  "reproduce.sh": {
+   "bytes": 96268,
+   "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  }
+ },
+ "a30_evidence_path_status": "agent-30 dir C:/dgps4-a30/work/p93_a44_final_p95p87 was deleted/emptied before finalization; owner copies above were downloaded earlier; agent-23 independently probed the path as absent",
+ "ancestry": {
+  "35e15dee_is_ancestor_of_d8d0a25f": true,
+  "5ad3c14a_is_ancestor_of_2c594d42": true,
+  "5ad3c14a_is_ancestor_of_35e15dee": false,
+  "5ad3c14a_is_ancestor_of_d8d0a25f": false,
+  "5ad3c14a_is_ancestor_of_eb38eb2d": false,
+  "p16_7fbce423_exists": true,
+  "p16_7fbce423_full": "7fbce423ac8fcf804cc7fcaa832cff859052bac0",
+  "p16_7fbce423_is_ancestor_of_2c594d42": false,
+  "p16_7fbce423_is_ancestor_of_5ad3c14a": false
+ },
+ "build_attempt_log": {
+  "bytes": 30992,
+  "logged_reproduce_sh_bytes": 96235,
+  "logged_reproduce_sh_sha256": "b4e44eb0e1b133184a1d559965fd0289ffacd5f14693169cf9781e8181f4797a",
+  "note": "in-build SHA256SUMS recorded reproduce.sh b4e44eb0 96,235 B (= delivered 7f539d3a with 5ad3c14a replaced by 'unknown'); delivered file is 96,268 B",
+  "sha256": "747b21f9aad375857c886523a223df160b34727f32b6c73bf1799a6d870125cb"
+ },
+ "build_info_selected": {
+  "app_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "bundle_build_id": "game-bundle-v2",
+  "bundle_entries": "2681",
+  "bundle_loose_entries": "85",
+  "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "bundle_packs": "10",
+  "cmake": "unused",
+  "cmake_generator": "n/a",
+  "cmake_target": "drunken_goddess",
+  "compiler": "unused",
+  "eboot_bytes": "6904240",
+  "elf_bytes": "8561560",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "extra_asset_file_count": "321",
+  "extra_asset_total_bytes": "191388946",
+  "extra_file_count": "321",
+  "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+  "extra_file_list_count": "313",
+  "linker": "unused",
+  "oelf_bytes": "8797320",
+  "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "package_mode": "full",
+  "pkg_bytes": "2784952320",
+  "pkg_extract_checked_files": "421",
+  "pkg_extract_matched_files": "421",
+  "pkg_listentries_entries": "14",
+  "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_validate_fail_checks": "0",
+  "pkg_validate_ok_checks": "28",
+  "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "render_ps4_gnm": "ON",
+  "split_release": "0"
+ },
+ "candidate_pins": {
+  "declared_elf_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "eboot_bytes": 6904240,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "elf_bytes": 8561560,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "oelf_bytes": 8797320,
+  "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "original_exe_bytes": 151393064,
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pkg_bytes": 2784952320,
+  "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+ },
+ "owner": "agent-31",
+ "package_report_selected": {
+  "asset_file_count": 96,
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "extra_names_outside_assets_shaders": [
+   "assets/prepared_movies_manifest.json",
+   "analysis/fonts/atlas/font_atlas_000.r8",
+   "analysis/fonts/atlas/font_atlas_001.r8"
+  ],
+  "extras_kinds": {
+   "extra": 314,
+   "shader": 7
+  },
+  "extras_len": 321,
+  "extras_prefixes": {
+   "analysis": 184,
+   "assets": 8,
+   "data": 43,
+   "movies": 86
+  },
+  "has_reproduce_sha_field": false,
+  "package_bytes": 2784952320,
+  "package_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "staging_file_count": 423,
+  "status": "ok"
+ },
+ "packaging_tree_manifest": {
+  "entries_including_git_and_pyc": 1566,
+  "key_files": {
+   ".gitattributes": [
+    "0f9546e0caf157f82cbf5a2f19c562e8c374a7f41220ba7d60953e2ce02010a9",
+    755
+   ],
+   "analysis/video/prepared_movies_manifest.json": [
+    "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    165744
+   ],
+   "scripts/ps4/ci/build-ps4-full-package.sh": [
+    "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+    31408
+   ],
+   "scripts/ps4/ci/write_reproduce.py": [
+    "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+    14454
+   ],
+   "scripts/ps4/opengnm/validate_sb.py": [
+    "7ebb240104cd99f3bb412f2d5a0025042bafe485f2622ad7b7af06458c9a7b15",
+    10593
+   ],
+   "scripts/ps4/package_full.py": [
+    "954026b3902db8b2ad92f518b477a8aaf828dd003c9a371ef804ec9b7b3eabcb",
+    76855
+   ],
+   "tests/ps4/test_p30_release_verifier.py": [
+    "79751af57fde84c84b0aab617a65b6b5b11efd3b4dfa3aea07a2dec3269b7f65",
+    34646
+   ],
+   "tools/ps4/release_gate/verify_p30_release.py": [
+    "75ad225fb733c5201bc9f51797d8fd87754f44d75631b13f622cf293845378c0",
+    73150
+   ]
+  },
+  "non_git_non_pyc": 1563,
+  "vs_5ad3c14a": {
+   "changed": [
+    ".gitattributes",
+    ".github/workflows/build-host.yml",
+    ".github/workflows/build-ps4.yml",
+    ".github/workflows/validate-repo.yml",
+    "CMakeLists.txt",
+    "README.md",
+    "analysis/gameplay/r15_full_round_trace.txt",
+    "docs/PROJECT_CONTEXT.md",
+    "docs/RELEASE_GAPS.md",
+    "docs/architecture/avsync.md",
+    "docs/architecture/project_skeleton.md",
+    "docs/architecture/runtime_app.md",
+    "docs/architecture/telemetry.md",
+    "docs/architecture/ui_runtime.md",
+    "docs/architecture/ui_text.md",
+    "docs/architecture/video.md",
+    "docs/artifacts/d05_sample_text.ppm",
+    "docs/artifacts/d05_sample_text_d04.ppm",
+    "docs/artifacts/d05_unicode_coverage.json",
+    "docs/artifacts/r06_title_golden.ppm",
+    "docs/gameplay/bar_runtime.md",
+    "docs/gameplay/boot_sequence.md",
+    "docs/gameplay/search_mode.md",
+    "docs/gameplay/search_runtime.md",
+    "docs/gameplay/session_controller.md",
+    "docs/gameplay/state_machine.md",
+    "docs/project_status.md",
+    "docs/ps4/device_run_checklist.md",
+    "docs/ps4/device_testing.md",
+    "docs/ps4/input_ps4.md",
+    "docs/ps4/packaging.md",
+    "docs/ps4/real_port_plan.md",
+    "docs/ps4/release_signoff.md",
+    "docs/ps4/runtime_constraints.md",
+    "docs/ps4/runtime_entry.md",
+    "docs/ps4/shaders.md",
+    "docs/ps4/video_backend.md",
+    "docs/ps4/video_playback.md",
+    "docs/ps4/video_presenter.md",
+    "docs/replay_format.md",
+    "docs/replay_regression_harness.md",
+    "docs/ui/fonts.md",
+    "scripts/build_ui_host.ps1",
+    "scripts/build_ui_host.sh",
+    "scripts/ps4/ci/build-ps4-full-package.sh",
+    "scripts/ps4/ci/build-ps4-gnm.sh",
+    "scripts/ps4/ci/build-ps4-runtime.sh",
+    "scripts/ps4/ci/ps4_cross_compile_audit.py",
+    "scripts/ps4/ci/validate-workflow.py",
+    "scripts/ps4/ci/write_reproduce.py",
+    "scripts/ps4/device/device_run.py",
+    "scripts/ps4/device/evidence_manifest.py",
+    "scripts/ps4/device/selftest.py",
+    "scripts/ps4/package_full.py",
+    "src/CMakeLists.txt",
+    "src/core/cli.cpp",
+    "src/core/cli.h",
+    "src/event_runtime/CMakeLists.txt",
+    "src/event_runtime/src/event_category_table.inc",
+    "src/gameplay/CMakeLists.txt",
+    "src/gameplay/bar_rules.cpp",
+    "src/gameplay/bar_rules.h",
+    "src/gameplay/bar_rules_data.inc",
+    "src/gameplay/bar_runtime.cpp",
+    "src/gameplay/bar_runtime.h",
+    "src/gameplay/data/model.h",
+    "src/gameplay/fam_asset_catalog.h",
+    "src/gameplay/fam_manifest.cpp",
+    "src/gameplay/fam_render_bridge.h",
+    "src/gameplay/fam_runtime.cpp",
+    "src/gameplay/fam_runtime.h",
+    "src/gameplay/fam_runtime_host.cpp",
+    "src/gameplay/fam_runtime_host.h",
+    "src/gameplay/main_game_session.cpp",
+    "src/gameplay/main_game_session.h",
+    "src/gameplay/rules/rules.cpp",
+    "src/gameplay/rules/rules.h",
+    "src/gameplay/scoring.cpp",
+    "src/gameplay/scoring.h",
+    "src/gameplay/search_collection.cpp",
+    "src/gameplay/search_collection.h",
+    "src/gameplay/search_collection_data.inc",
+    "src/gameplay/search_runtime.cpp",
+    "src/gameplay/search_runtime.h",
+    "src/input/input_manager.cpp",
+    "src/input/input_manager.hpp",
+    "src/input/mappings.hpp",
+    "src/main.cpp",
+    "src/platform/window.h",
+    "src/platform/window_ps4.cpp",
+    "src/ps4_app/CMakeLists.txt",
+    "src/ps4_app/ps4_entry.cpp",
+    "src/ps4_app/ps4_runtime_ports.cpp",
+    "src/ps4_app/ps4_runtime_ports.h",
+    "src/render/CMakeLists.txt",
+    "src/render/null_backend.cpp",
+    "src/render/ps4/CMakeLists.txt",
+    "src/render/ps4/README.md",
+    "src/render/ps4/gnm_backend.cpp",
+    "src/render/ps4/host_main.cpp",
+    "src/render/ps4/ps4_gnm_backend.cpp",
+    "src/render/ps4/ps4_gnm_device.h",
+    "src/render/ps4/ps4_gnm_device_ps4.cpp",
+    "src/render/ps4/ps4_video_smoke_main.cpp",
+    "src/render/ps4/scripts/compile_shaders.py",
+    "src/render/ps4/vulkan_backend.cpp",
+    "src/render/renderer.cpp",
+    "src/render/renderer.h",
+    "src/render/software_backend.cpp",
+    "src/replay/CMakeLists.txt",
+    "src/replay/include/dg/replay/harness.hpp",
+    "src/replay/include/dg/replay/recorder.hpp",
+    "src/replay/include/dg/replay/regression.hpp",
+    "src/replay/include/dg/replay/shell_adapter.hpp",
+    "src/replay/src/cli_main.cpp",
+    "src/replay/src/harness.cpp",
+    "src/replay/src/regression.cpp",
+    "src/replay/src/regression_main.cpp",
+    "src/replay/src/shell_adapter.cpp",
+    "src/runtime/CMakeLists.txt",
+    "src/runtime/app_audio.cpp",
+    "src/runtime/app_audio.h",
+    "src/runtime/app_options.cpp",
+    "src/runtime/app_options.h",
+    "src/runtime/app_scene.cpp",
+    "src/runtime/app_scene.h",
+    "src/runtime/app_selftest.cpp",
+    "src/runtime/input_script.cpp",
+    "src/runtime/input_script.h",
+    "src/runtime/runtime_app.cpp",
+    "src/runtime/runtime_app.h",
+    "src/save/CMakeLists.txt",
+    "src/scoring_ui/CMakeLists.txt",
+    "src/scoring_ui/scoring_ui.cpp",
+    "src/scoring_ui/scoring_ui.h",
+    "src/story/CMakeLists.txt",
+    "src/story/include/dg/story/vm.hpp",
+    "src/story/src/bundle.cpp",
+    "src/story/src/vm.cpp",
+    "src/ui/CMakeLists.txt",
+    "src/ui/d04_render_sink.cpp",
+    "src/ui/d04_render_sink.h",
+    "src/ui/demo/screen_demo.cpp",
+    "src/ui/demo/text_demo.cpp",
+    "src/ui/font_stack.cpp",
+    "src/ui/font_stack.h",
+    "src/ui/glyph_atlas.cpp",
+    "src/ui/glyph_atlas.h",
+    "src/ui/ps4/ps4_ui2d_main.cpp",
+    "src/ui/render_sink.h",
+    "src/ui/runtime/ui_catalog.cpp",
+    "src/ui/runtime/ui_catalog.h",
+    "src/ui/runtime/ui_extracted.cpp",
+    "src/ui/runtime/ui_model.h",
+    "src/ui/runtime/ui_parse.cpp",
+    "src/ui/runtime/ui_parse.h",
+    "src/ui/runtime/ui_screen_renderer.cpp",
+    "src/ui/runtime/ui_screen_renderer.h",
+    "src/ui/runtime/ui_screen_runtime.cpp",
+    "src/ui/runtime/ui_screen_runtime.h",
+    "src/ui/runtime/ui_types.h",
+    "src/ui/software_quad_sink.cpp",
+    "src/ui/software_quad_sink.h",
+    "src/ui/system_fonts.h",
+    "src/ui/tests/CMakeLists.txt",
+    "src/ui/tests/test_font_stack.cpp",
+    "src/ui/tests/test_glyph_atlas.cpp",
+    "src/ui/tests/test_text_renderer.cpp",
+    "src/ui/tests/test_ui2d_scene.cpp",
+    "src/ui/tests/test_ui_extracted_screen.cpp",
+    "src/ui/tests/test_ui_runtime.cpp",
+    "src/ui/tests/test_unicode_coverage.cpp",
+    "src/ui/text_renderer.cpp",
+    "src/ui/text_renderer.h",
+    "src/ui/ui2d_scene.cpp",
+    "src/ui/ui2d_scene.h",
+    "src/video/CMakeLists.txt",
+    "src/video/ps4_decode_hook.cpp",
+    "src/video/ps4_decode_hook.h",
+    "src/video/ps4_ffmpeg_hook.cpp",
+    "src/video/ps4_video_decoder_selection.cpp",
+    "src/video/ps4_video_decoder_selection.h",
+    "tests/CMakeLists.txt",
+    "tests/event_runtime/CMakeLists.txt",
+    "tests/event_runtime/test_event_router.cpp",
+    "tests/event_runtime/test_event_runtime_vm.cpp",
+    "tests/gameplay/CMakeLists.txt",
+    "tests/gameplay/test_main_game_session_evidence.cpp",
+    "tests/gameplay/test_main_game_session_flow.cpp",
+    "tests/gameplay/test_main_game_session_results.cpp",
+    "tests/gameplay/test_main_game_session_scenario.cpp",
+    "tests/gameplay/test_rules.cpp",
+    "tests/gameplay/test_scoring.cpp",
+    "tests/gameplay/test_search_collection.cpp",
+    "tests/gameplay/test_search_collection_flows.cpp",
+    "tests/gameplay/test_search_collection_interactions.cpp",
+    "tests/gameplay/test_search_collection_rules.cpp",
+    "tests/gameplay/test_search_runtime.cpp",
+    "tests/input/test_scripted.cpp",
+    "tests/ps4_app/CMakeLists.txt",
+    "tests/render/CMakeLists.txt",
+    "tests/render/test_ps4_gnm_backend.cpp",
+    "tests/replay/cli_test.cmake",
+    "tests/replay/golden/manifest.json",
+    "tests/replay/regression_cli_test.cmake",
+    "tests/replay/test_regression.cpp",
+    "tests/replay/test_replay.cpp",
+    "tests/runtime_app/CMakeLists.txt",
+    "tests/runtime_app/test_runtime_app.cpp",
+    "tests/scoring_ui/CMakeLists.txt",
+    "tests/scoring_ui/test_scoring_ui.cpp",
+    "tests/test_bar_rules.cpp",
+    "tests/test_bar_runtime.cpp",
+    "tests/test_cli.cpp",
+    "tests/test_story.cpp",
+    "tests/verify_telemetry.cmake",
+    "tests/video/CMakeLists.txt",
+    "tests/video/ps4_backend_tests.cpp",
+    "tests/video/ps4_test_main.cpp",
+    "tests/video/video_tests.cpp",
+    "third_party/stb/README.md",
+    "tools/ci/audit_repo.py",
+    "tools/ci/host_test_inventory.py",
+    "tools/ci/test_audit_repo.py",
+    "tools/ci/validate_repo.py",
+    "tools/gameplay/gen_bar_rules_data.py",
+    "tools/gameplay/gen_event_category_table.py",
+    "tools/gameplay/gen_search_collection_data.py",
+    "tools/save/run_host_tests.py"
+   ],
+   "common_compared": 1559,
+   "ref": "5ad3c14a",
+   "ref_files_absent_from_tree_count": 1262,
+   "ref_files_absent_from_tree_sample": [
+    "analysis/gameplay/av_cues_exe_verification.json",
+    "analysis/gameplay/bar_rule_vectors.json",
+    "analysis/gameplay/bar_rules_blueprints.json",
+    "analysis/gameplay/bar_rules_recovered.json",
+    "analysis/gameplay/bar_state_machine_recovered.json",
+    "analysis/gameplay/bcs_family_recovered.json",
+    "analysis/gameplay/cbs_control_recovered.json",
+    "analysis/gameplay/eventscript_handler_contract.json",
+    "analysis/gameplay/eventscript_vm_inputs.json",
+    "analysis/gameplay/eventscript_vm_recovered.json",
+    "analysis/gameplay/fam_runtime_probe.json",
+    "analysis/gameplay/fam_runtime_recovered.json",
+    "analysis/gameplay/input_recovered.json",
+    "analysis/gameplay/p06_agent50_conformance_vectors.json",
+    "analysis/gameplay/p06_agent50_host_observations.json",
+    "analysis/gameplay/p06_agent50_owner_patch_payload.json",
+    "analysis/gameplay/p06_search_rules_vectors.json",
+    "analysis/gameplay/p15_agent10_u02_u10_evidence.json",
+    "analysis/gameplay/p15_agent25_u19_evidence.json",
+    "analysis/gameplay/p15_agent2_live_verify_evidence.json",
+    "analysis/gameplay/p15_agent34_ending_closure.json",
+    "analysis/gameplay/p15_agent36_t12_q8_evidence.json",
+    "analysis/gameplay/p15_agent46_u24.json",
+    "analysis/gameplay/p16_agent10_lp_start_evidence.json",
+    "analysis/gameplay/p16_agent20_p89_search_trace.json",
+    "analysis/gameplay/p16_agent32_fam_exe_vectors.json",
+    "analysis/gameplay/p16_agent39_level_data_evidence.json",
+    "analysis/gameplay/p16_agent45_signed_number_probe.json",
+    "analysis/gameplay/p16_agent46_c02_c09_vectors.json",
+    "analysis/gameplay/p16_agent47_scoring_exe_probe.json"
+   ],
+   "ref_tracked": 2821,
+   "same_sha256": 1330,
+   "tree_only": [
+    ".git",
+    "scripts/ps4/__pycache__/build_pkg.cpython-312.pyc",
+    "scripts/ps4/opengnm/__pycache__/validate_sb.cpython-312.pyc",
+    "src/ui/bitmap_fallback_font.cpp",
+    "src/ui/bitmap_fallback_font.h",
+    "src/ui/tests/test_bitmap_font.cpp",
+    "tests/replay/golden/placeholder_demo.replay.json"
+   ]
+  },
+  "vs_d8d0a25f": {
+   "changed": [
+    ".gitattributes",
+    "scripts/ps4/package_full.py",
+    "tests/ps4/test_p30_release_verifier.py",
+    "tools/ps4/release_gate/verify_p30_release.py"
+   ],
+   "common_compared": 1563,
+   "ref": "d8d0a25f",
+   "ref_files_absent_from_tree_count": 25,
+   "ref_files_absent_from_tree_sample": [
+    "reports/evidence/p93/agent12/uniform720_manifest_regeneration.json",
+    "reports/evidence/p93/agent13/closure_a44.json",
+    "reports/evidence/p93/agent13/closure_negctl_missing3.json",
+    "reports/evidence/p93/agent13/staging_boot_cases.json",
+    "reports/evidence/p93/agent27/candidate_audit_a44_c1d9a22a.json",
+    "reports/evidence/p93/agent27/closure_ledger_a44_c1d9a22a.json",
+    "reports/evidence/p93/agent38/candidate_a44_local_run.json",
+    "reports/evidence/p93/agent38/mirror_a25_run.json",
+    "reports/evidence/p93/agent38/mirror_a38_run.json",
+    "reports/evidence/p93/agent59/a59_a30_copy_verify_fast.json",
+    "reports/evidence/p93/agent59/a59_elf_token_scan.json",
+    "reports/evidence/p93/agent59/a59_freshdl_official.json",
+    "reports/evidence/p93/agent59/a59_local_extract_verify.json",
+    "reports/evidence/p93/final_delivery.json",
+    "reports/evidence/p93/live_release_verification_v21.json",
+    "reports/evidence/p93/release_metadata/SHA256SUMS.txt",
+    "reports/evidence/p93/release_metadata/build-info.txt",
+    "reports/evidence/p93/release_metadata/package-report.json",
+    "reports/evidence/p93/release_metadata/release-manifest.json",
+    "reports/evidence/p93/release_metadata/reproduce.sh",
+    "reports/evidence/p93/tools/make_release_stage_single.py",
+    "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+    "reports/tasks/p93.md",
+    "tests/ps4/test_live_release_v21_verifier_agent51.py",
+    "tools/ps4/release_gate/verify_live_release_v21_agent51.py"
+   ],
+   "ref_tracked": 1588,
+   "same_sha256": 1559,
+   "tree_only": [
+    ".git",
+    "scripts/ps4/__pycache__/build_pkg.cpython-312.pyc",
+    "scripts/ps4/opengnm/__pycache__/validate_sb.cpython-312.pyc"
+   ]
+  }
+ },
+ "refs": {
+  "2c594d42": {
+   ".gitattributes": {
+    "bytes": 976,
+    "git_blob": "772f6edc60f3b142d141823c8983f09b398d7b2b"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 165744,
+    "git_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+   },
+   "scripts/ps4/ci/build-ps4-full-package.sh": {
+    "bytes": 30208,
+    "git_blob": "08e312982c34ecbd747f77ec144eba9573e6b336"
+   },
+   "scripts/ps4/ci/write_reproduce.py": {
+    "bytes": 13930,
+    "git_blob": "27e13ad675b3eac16ca614b00c866a0137406e54"
+   },
+   "scripts/ps4/opengnm/validate_sb.py": {
+    "bytes": 10593,
+    "git_blob": "ea1b2ba5750058ce7d1857e505325deaa04fbc2e"
+   },
+   "scripts/ps4/package_full.py": {
+    "bytes": 75874,
+    "git_blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e"
+   },
+   "tests/ps4/test_p30_release_verifier.py": {
+    "bytes": 34646,
+    "git_blob": "14a3d5650ad9953c5f1bb8322886b1c51ae1f27e"
+   },
+   "tools/ps4/release_gate/verify_p30_release.py": {
+    "bytes": 73150,
+    "git_blob": "b25eb89de3dae178d80d30f5c13359e485471ef3"
+   }
+  },
+  "35e15dee": {
+   ".gitattributes": {
+    "bytes": 951,
+    "git_blob": "12b17d3b7ec765470577702a874ab63bfac052ce"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 165744,
+    "git_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+   },
+   "scripts/ps4/ci/build-ps4-full-package.sh": {
+    "bytes": 31408,
+    "git_blob": "f59d6afb6c2078d291be706abcb112ba08167fd0"
+   },
+   "scripts/ps4/ci/write_reproduce.py": {
+    "bytes": 14454,
+    "git_blob": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062"
+   },
+   "scripts/ps4/opengnm/validate_sb.py": {
+    "bytes": 10593,
+    "git_blob": "ea1b2ba5750058ce7d1857e505325deaa04fbc2e"
+   },
+   "scripts/ps4/package_full.py": {
+    "bytes": 75874,
+    "git_blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e"
+   },
+   "tests/ps4/test_p30_release_verifier.py": {
+    "bytes": 41516,
+    "git_blob": "529d4a5a24d0185de305bc5e270e420b4e31517c"
+   },
+   "tools/ps4/release_gate/verify_p30_release.py": {
+    "bytes": 92062,
+    "git_blob": "e3906a4dbc0f14d839122d201a66255c7ab4a456"
+   }
+  },
+  "5ad3c14a": {
+   ".gitattributes": {
+    "bytes": 976,
+    "git_blob": "772f6edc60f3b142d141823c8983f09b398d7b2b"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 165744,
+    "git_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+   },
+   "scripts/ps4/ci/build-ps4-full-package.sh": {
+    "bytes": 30208,
+    "git_blob": "08e312982c34ecbd747f77ec144eba9573e6b336"
+   },
+   "scripts/ps4/ci/write_reproduce.py": {
+    "bytes": 13930,
+    "git_blob": "27e13ad675b3eac16ca614b00c866a0137406e54"
+   },
+   "scripts/ps4/opengnm/validate_sb.py": {
+    "bytes": 10593,
+    "git_blob": "ea1b2ba5750058ce7d1857e505325deaa04fbc2e"
+   },
+   "scripts/ps4/package_full.py": {
+    "bytes": 75874,
+    "git_blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e"
+   },
+   "tests/ps4/test_p30_release_verifier.py": {
+    "bytes": 34646,
+    "git_blob": "14a3d5650ad9953c5f1bb8322886b1c51ae1f27e"
+   },
+   "tools/ps4/release_gate/verify_p30_release.py": {
+    "bytes": 73150,
+    "git_blob": "b25eb89de3dae178d80d30f5c13359e485471ef3"
+   }
+  },
+  "d8d0a25f": {
+   ".gitattributes": {
+    "bytes": 951,
+    "git_blob": "12b17d3b7ec765470577702a874ab63bfac052ce"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 165744,
+    "git_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+   },
+   "scripts/ps4/ci/build-ps4-full-package.sh": {
+    "bytes": 31408,
+    "git_blob": "f59d6afb6c2078d291be706abcb112ba08167fd0"
+   },
+   "scripts/ps4/ci/write_reproduce.py": {
+    "bytes": 14454,
+    "git_blob": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062"
+   },
+   "scripts/ps4/opengnm/validate_sb.py": {
+    "bytes": 10593,
+    "git_blob": "ea1b2ba5750058ce7d1857e505325deaa04fbc2e"
+   },
+   "scripts/ps4/package_full.py": {
+    "bytes": 75874,
+    "git_blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e"
+   },
+   "tests/ps4/test_p30_release_verifier.py": {
+    "bytes": 41516,
+    "git_blob": "529d4a5a24d0185de305bc5e270e420b4e31517c"
+   },
+   "tools/ps4/release_gate/verify_p30_release.py": {
+    "bytes": 92062,
+    "git_blob": "e3906a4dbc0f14d839122d201a66255c7ab4a456"
+   }
+  },
+  "eb38eb2d": {
+   ".gitattributes": {
+    "bytes": 755,
+    "git_blob": "094aac9d0fb291a325813a8e6044b010b1e06a24"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 165744,
+    "git_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+   },
+   "scripts/ps4/ci/build-ps4-full-package.sh": {
+    "bytes": 23007,
+    "git_blob": "d26dc07f0c3502bd50b5614f65b21171c862a973"
+   },
+   "scripts/ps4/ci/write_reproduce.py": null,
+   "scripts/ps4/opengnm/validate_sb.py": {
+    "bytes": 10593,
+    "git_blob": "ea1b2ba5750058ce7d1857e505325deaa04fbc2e"
+   },
+   "scripts/ps4/package_full.py": {
+    "bytes": 59951,
+    "git_blob": "8cceb0a5bb14aa140f5b14c9323ade310e45a091"
+   },
+   "tests/ps4/test_p30_release_verifier.py": null,
+   "tools/ps4/release_gate/verify_p30_release.py": null
+  },
+  "ff5790be": {
+   ".gitattributes": {
+    "bytes": 755,
+    "git_blob": "094aac9d0fb291a325813a8e6044b010b1e06a24"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 165744,
+    "git_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+   },
+   "scripts/ps4/ci/build-ps4-full-package.sh": {
+    "bytes": 30208,
+    "git_blob": "08e312982c34ecbd747f77ec144eba9573e6b336"
+   },
+   "scripts/ps4/ci/write_reproduce.py": {
+    "bytes": 13930,
+    "git_blob": "27e13ad675b3eac16ca614b00c866a0137406e54"
+   },
+   "scripts/ps4/opengnm/validate_sb.py": {
+    "bytes": 10593,
+    "git_blob": "ea1b2ba5750058ce7d1857e505325deaa04fbc2e"
+   },
+   "scripts/ps4/package_full.py": {
+    "bytes": 75874,
+    "git_blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e"
+   },
+   "tests/ps4/test_p30_release_verifier.py": {
+    "bytes": 34646,
+    "git_blob": "14a3d5650ad9953c5f1bb8322886b1c51ae1f27e"
+   },
+   "tools/ps4/release_gate/verify_p30_release.py": {
+    "bytes": 73150,
+    "git_blob": "b25eb89de3dae178d80d30f5c13359e485471ef3"
+   }
+  }
+ },
+ "reproduce_sh": {
+  "bytes": 96268,
+  "header_at_build_lines": [
+   "# generated_utc=2027-01-01T00:31:31Z",
+   "# repo_root_at_build='C:/dgps4-a30/work/p93_a44_final_p95p87/tree'",
+   "# repo_commit_at_build='5ad3c14af19980e608cbaf7f840f82773c52d967'",
+   "# bundle_dir_at_build='C:/dgps4-a30/work/p93/bundle_v2'",
+   "# reference_dir_at_build='C:/dgps4-a30/work/p93_a44_final_p95p87/tree/analysis/bundle_v2'",
+   "# shader_dir_at_build='C:/dgps4-a30/work/p93_a48/shaders'",
+   "# prepared_movies_manifest_at_build='C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json'",
+   "# extra_file_at_build='C:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_000.r8' -> 'analysis/fonts/atlas/font_atlas_000.r8'",
+   "# extra_file_at_build='C:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_001.r8' -> 'analysis/fonts/atlas/font_atlas_001.r8'",
+   "# extra_file_at_build='C:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_002.r8' -> 'analysis/fonts/atlas/font_atlas_002.r8'",
+   "# extra_file_at_build='C:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_003.r8' -> 'analysis/fonts/atlas/font_atlas_003.r8'",
+   "# extra_file_at_build='C:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_004.r8' -> 'analysis/fonts/atlas/font_atlas_004.r8'"
+  ],
+  "occ_of_PS4_ELF": 0,
+  "occ_of_PS4_EXTRA_FILE_LIST": 0,
+  "occ_of_c_dgps4_a30": 636,
+  "occ_of_extra_file_at_build": 313,
+  "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+  "unknown_commit_variant_bytes": 96235,
+  "unknown_commit_variant_sha256": "b4e44eb0e1b133184a1d559965fd0289ffacd5f14693169cf9781e8181f4797a"
+ },
+ "task": "par02"
+}
