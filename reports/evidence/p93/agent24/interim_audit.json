@@ -1,0 +1,1431 @@
+{
+  "schema": "dgps4.p93.agent24.staging-payload-audit/1",
+  "generated_utc": "2027-01-01T00:09:34Z",
+  "tool": "tools/ps4/p93/agent24/audit_staging_payload_agent24.py",
+  "mode": "extract",
+  "root": "C:\\dgps4-a30\\work\\p93\\interim_build\\package-work\\extract\\uroot",
+  "contract": {
+    "path": "C:\\dgps4-a30\\work\\p93\\agent24_audit\\contract_default.json",
+    "sha256": "6f3e7c8a857850a34370edcb45308005a9aab6011f5f72768b7c7ae8bbaeb0ee",
+    "schema": "dgps4.p93.agent24.staging-payload-contract/2"
+  },
+  "validator": "C:\\dgps4-a30\\work\\p93\\agent24_audit\\validate_sb.py",
+  "pass": false,
+  "summary": {
+    "checks_total": 32,
+    "checks_passed": 17,
+    "checks_failed": 15,
+    "files_total": 415,
+    "expected_required_files": 421,
+    "generated_allowed_present": [
+      "sce_sys/keystone"
+    ],
+    "extras_present": 318,
+    "extras_expected": 321,
+    "extras_total_bytes": 190390187,
+    "extras_expected_bytes": 191388946,
+    "asset_core_present": 92,
+    "asset_core_expected": 96,
+    "assets_total_bytes": 322558563,
+    "assets_expected_bytes": 2564321471,
+    "movies_loose_ok": 85,
+    "movies_bundle_ok": 85,
+    "movies_expected": 85,
+    "movie_bytes_loose": 118386369,
+    "movie_bytes_bundle": 118386369,
+    "boot_files_ok": 0,
+    "manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "manifest_bytes": 165744,
+    "manifest_copies_identical": true,
+    "manifest_classification": "stale-action-policy",
+    "shader_manifest_info": {
+      "expected_contract_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "expected_contract_lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "target": "base",
+      "gnm_target_mode": 1,
+      "entries": 7,
+      "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "lf_bytes": 2954,
+      "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "crlf_bytes": 3059,
+      "matched_variant": "CRLF",
+      "lf_expected_ok": true
+    },
+    "assets_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "packs_ok": 6,
+    "packs_expected": 10,
+    "elapsed_seconds": 1.938
+  },
+  "checks": [
+    {
+      "id": "inventory.symlinks",
+      "ok": true,
+      "detail": "symlinks/junctions=0 (must be 0)"
+    },
+    {
+      "id": "inventory.nonregular",
+      "ok": true,
+      "detail": "non-regular files=0 (must be 0)"
+    },
+    {
+      "id": "inventory.missing",
+      "ok": false,
+      "detail": "missing expected files=7 (expected 421)"
+    },
+    {
+      "id": "inventory.unexpected",
+      "ok": true,
+      "detail": "unexpected files=0 (allowed=422)"
+    },
+    {
+      "id": "inventory.total_files",
+      "ok": false,
+      "detail": "total files=415 expected=422 (required=421 + allowed_generated_present=1)"
+    },
+    {
+      "id": "extras.inventory",
+      "ok": false,
+      "detail": "extras present=318/321 prefix_counts={'analysis': 181, 'assets': 8, 'data': 43, 'movies': 86}"
+    },
+    {
+      "id": "inventory.asset_core",
+      "ok": false,
+      "detail": "asset core files present=92/96 (1 manifest + 10 packs + 85 bundle videos)"
+    },
+    {
+      "id": "core.required_present",
+      "ok": true,
+      "detail": "core app files present=4/4 mode=extract allowed_generated_present=['sce_sys/keystone']"
+    },
+    {
+      "id": "manifest.copies_present",
+      "ok": true,
+      "detail": "manifest copies present=3/3"
+    },
+    {
+      "id": "manifest.copies_identical",
+      "ok": true,
+      "detail": "distinct (bytes,sha256) among 3 copies=1"
+    },
+    {
+      "id": "manifest.not_stale_action",
+      "ok": false,
+      "detail": "copy sha256 == stale action-policy sha (1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab); policy == 'action' (stale action policy); summary.output_bytes == stale 376766973"
+    },
+    {
+      "id": "manifest.schema_policy",
+      "ok": false,
+      "detail": "manifest schema/policy mismatches=1"
+    },
+    {
+      "id": "manifest.source_manifest",
+      "ok": true,
+      "detail": "source_manifest pins match"
+    },
+    {
+      "id": "manifest.summary",
+      "ok": false,
+      "detail": "summary mismatches=5"
+    },
+    {
+      "id": "manifest.videos_semantics",
+      "ok": false,
+      "detail": "video entries audited=85 field mismatches=136"
+    },
+    {
+      "id": "manifest.pack_digest",
+      "ok": false,
+      "detail": "recomputed pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d expected=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "manifest.payload_bytes",
+      "ok": false,
+      "detail": "sum(video output bytes)=376766973 expected=118386369 summary.output_bytes=376766973"
+    },
+    {
+      "id": "manifest.parsed",
+      "ok": true,
+      "detail": "primary=analysis/video/prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab classification=stale-action-policy"
+    },
+    {
+      "id": "extras.payloads",
+      "ok": false,
+      "detail": "extras payload pins matched=315/321 mismatches=3"
+    },
+    {
+      "id": "extras.total_bytes",
+      "ok": false,
+      "detail": "extras actual bytes=190390187 expected=191388946"
+    },
+    {
+      "id": "extras.boot_files",
+      "ok": false,
+      "detail": "boot files matching pins=0/3"
+    },
+    {
+      "id": "movies.loose_payloads",
+      "ok": true,
+      "detail": "loose movies ok=85/85 bytes=118386369 expected_bytes=118386369"
+    },
+    {
+      "id": "movies.bundle_payloads",
+      "ok": true,
+      "detail": "bundle movies ok=85/85 bytes=118386369 expected_bytes=118386369"
+    },
+    {
+      "id": "movies.total_bytes",
+      "ok": true,
+      "detail": "loose+bundle actual=236772738 expected=236772738"
+    },
+    {
+      "id": "shaders.files",
+      "ok": true,
+      "detail": "shader files matching pins=7/7"
+    },
+    {
+      "id": "shaders.validate_sb",
+      "ok": true,
+      "detail": "validate_sb parsed=7/7 errors=0"
+    },
+    {
+      "id": "shaders.manifest",
+      "ok": true,
+      "detail": "regenerated manifest lf_sha=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 crlf_sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 expected=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 matched=CRLF"
+    },
+    {
+      "id": "assets.manifest_file",
+      "ok": true,
+      "detail": "assets/manifest.json bytes=1131680 sha256=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 expected=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    {
+      "id": "assets.manifest_semantics",
+      "ok": true,
+      "detail": "asset manifest packs/entries semantic mismatches=0"
+    },
+    {
+      "id": "assets.packs",
+      "ok": false,
+      "detail": "packs matching pins=6/10 bytes=203040514 expected_bytes=2444803422"
+    },
+    {
+      "id": "assets.total_bytes",
+      "ok": false,
+      "detail": "asset core bytes(manifest+packs+bundle videos)=322558563 expected=2564321471"
+    },
+    {
+      "id": "core.files_nonempty",
+      "ok": true,
+      "detail": "core required files non-empty=4/4"
+    }
+  ],
+  "diffs": {
+    "inventory.missing": [
+      "analysis/gameplay/blueprint_probe.json",
+      "analysis/gameplay/extracted/event_scripts/title.json",
+      "analysis/video/video_inventory.json",
+      "assets/packs/audio_bgm.dgpack",
+      "assets/packs/audio_voice.dgpack",
+      "assets/packs/misc.dgpack",
+      "assets/packs/textures.dgpack"
+    ],
+    "inventory.total_files": {
+      "actual": 415,
+      "expected": 422,
+      "required": 421,
+      "generated_present": [
+        "sce_sys/keystone"
+      ]
+    },
+    "extras.inventory": {
+      "missing_extras": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        "analysis/video/video_inventory.json"
+      ],
+      "actual_prefix_counts": {
+        "analysis": 181,
+        "assets": 8,
+        "data": 43,
+        "movies": 86
+      },
+      "expected_prefix_counts": {
+        "analysis": 184,
+        "assets": 8,
+        "data": 43,
+        "movies": 86
+      }
+    },
+    "inventory.asset_core": {
+      "missing": [
+        "assets/packs/audio_bgm.dgpack",
+        "assets/packs/audio_voice.dgpack",
+        "assets/packs/misc.dgpack",
+        "assets/packs/textures.dgpack"
+      ]
+    },
+    "manifest.not_stale_action": {
+      "stale_hits": [
+        "analysis/video/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "movies/prepared_movies_manifest.json"
+      ],
+      "flags": [
+        "copy sha256 == stale action-policy sha (1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab)",
+        "policy == 'action' (stale action policy)",
+        "summary.output_bytes == stale 376766973"
+      ],
+      "actual_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    "manifest.schema_policy": [
+      {
+        "field": "policy",
+        "expected": "uniform720",
+        "actual": "action"
+      }
+    ],
+    "manifest.summary": [
+      {
+        "field": "summary.actions",
+        "expected": {
+          "transcode": 85
+        },
+        "actual": {
+          "copy": 18,
+          "remux_faststart": 1,
+          "transcode": 66
+        }
+      },
+      {
+        "field": "summary.output_bytes",
+        "expected": 118386369,
+        "actual": 376766973
+      },
+      {
+        "field": "summary.output_resolutions",
+        "expected": {
+          "1280x720": 85
+        },
+        "actual": {
+          "1280x720": 66,
+          "1320x600": 1,
+          "1920x1080": 18
+        }
+      },
+      {
+        "field": "summary.output_video_profiles",
+        "expected": {
+          "High@L4.0": 85
+        },
+        "actual": {
+          "High@L4.0": 66,
+          "High@L4.2": 17,
+          "Main@L3.1": 1,
+          "Main@L4.2": 1
+        }
+      },
+      {
+        "field": "summary.checks",
+        "expected": {
+          "probe_ok": 85,
+          "faststart_ok": 85,
+          "decode_ok": 85,
+          "frames_ok": 85,
+          "fps_ok": 85,
+          "duration_ok": 85,
+          "audio_ok": 85,
+          "no_ctts_ok": 85
+        },
+        "actual": {
+          "probe_ok": 85,
+          "faststart_ok": 85,
+          "decode_ok": 85,
+          "frames_ok": 85,
+          "fps_ok": 85,
+          "duration_ok": 85,
+          "audio_ok": 85,
+          "no_ctts_ok": 66
+        }
+      }
+    ],
+    "manifest.videos_semantics": [
+      {
+        "index": 0,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 0,
+        "field": "output.bytes",
+        "expected": 129552,
+        "actual": 1265876
+      },
+      {
+        "index": 0,
+        "field": "output.sha256",
+        "expected": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+        "actual": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d"
+      },
+      {
+        "index": 0,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1320
+      },
+      {
+        "index": 0,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 600
+      },
+      {
+        "index": 0,
+        "field": "output.profile",
+        "expected": "High",
+        "actual": "Main"
+      },
+      {
+        "index": 0,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 31
+      },
+      {
+        "index": 0,
+        "field": "output.has_ctts",
+        "expected": false,
+        "actual": true
+      },
+      {
+        "index": 0,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 2,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 2,
+        "field": "output.bytes",
+        "expected": 452830,
+        "actual": 6482153
+      },
+      {
+        "index": 2,
+        "field": "output.sha256",
+        "expected": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+        "actual": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650"
+      },
+      {
+        "index": 2,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 2,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 2,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 2,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 3,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 3,
+        "field": "output.bytes",
+        "expected": 424254,
+        "actual": 3223201
+      },
+      {
+        "index": 3,
+        "field": "output.sha256",
+        "expected": "ea25d428128f55f78d4d4a8c59b1cb5a6ef0c0e52cb25700c2fecf85f3eb31b6",
+        "actual": "a5c596a9afea5a39257bd16f2add8b0bfb05121419f7ce87eedd17e761d73bcc"
+      },
+      {
+        "index": 3,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 3,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 3,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 3,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 4,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 4,
+        "field": "output.bytes",
+        "expected": 12888287,
+        "actual": 21125210
+      },
+      {
+        "index": 4,
+        "field": "output.sha256",
+        "expected": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117",
+        "actual": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4"
+      },
+      {
+        "index": 4,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 4,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 4,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 4,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 5,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 5,
+        "field": "output.bytes",
+        "expected": 702678,
+        "actual": 4305618
+      },
+      {
+        "index": 5,
+        "field": "output.sha256",
+        "expected": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd",
+        "actual": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717"
+      },
+      {
+        "index": 5,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 5,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 5,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 5,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 6,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 6,
+        "field": "output.bytes",
+        "expected": 550855,
+        "actual": 4628199
+      },
+      {
+        "index": 6,
+        "field": "output.sha256",
+        "expected": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+        "actual": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d"
+      },
+      {
+        "index": 6,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 6,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 6,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 6,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 7,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 7,
+        "field": "output.bytes",
+        "expected": 491570,
+        "actual": 3344485
+      },
+      {
+        "index": 7,
+        "field": "output.sha256",
+        "expected": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a",
+        "actual": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc"
+      },
+      {
+        "index": 7,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 7,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 7,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 7,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 8,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 8,
+        "field": "output.bytes",
+        "expected": 1041513,
+        "actual": 8685704
+      },
+      {
+        "index": 8,
+        "field": "output.sha256",
+        "expected": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9",
+        "actual": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351"
+      },
+      {
+        "index": 8,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 8,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 8,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 8,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 9,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 9,
+        "field": "output.bytes",
+        "expected": 1951820,
+        "actual": 15337586
+      },
+      {
+        "index": 9,
+        "field": "output.sha256",
+        "expected": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b",
+        "actual": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7"
+      },
+      {
+        "index": 9,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 9,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 9,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 9,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 10,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 10,
+        "field": "output.bytes",
+        "expected": 2892366,
+        "actual": 6974345
+      },
+      {
+        "index": 10,
+        "field": "output.sha256",
+        "expected": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+        "actual": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7"
+      },
+      {
+        "index": 10,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 10,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 10,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 10,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 11,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 11,
+        "field": "output.bytes",
+        "expected": 3106015,
+        "actual": 11856031
+      },
+      {
+        "index": 11,
+        "field": "output.sha256",
+        "expected": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39",
+        "actual": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9"
+      },
+      {
+        "index": 11,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 11,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 11,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 11,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 12,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 12,
+        "field": "output.bytes",
+        "expected": 2658101,
+        "actual": 11255570
+      },
+      {
+        "index": 12,
+        "field": "output.sha256",
+        "expected": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+        "actual": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6"
+      },
+      {
+        "index": 12,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 12,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 12,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 12,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 13,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 13,
+        "field": "output.bytes",
+        "expected": 4968808,
+        "actual": 13557218
+      },
+      {
+        "index": 13,
+        "field": "output.sha256",
+        "expected": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+        "actual": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7"
+      },
+      {
+        "index": 13,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 13,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 13,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 13,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 51,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "remux_faststart"
+      },
+      {
+        "index": 51,
+        "field": "output.bytes",
+        "expected": 100550,
+        "actual": 653777
+      },
+      {
+        "index": 51,
+        "field": "output.sha256",
+        "expected": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac",
+        "actual": "3592f4097c38249726c718cc1683625483776a4c086aca0db0144d9f2d7ca116"
+      },
+      {
+        "index": 51,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 51,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 51,
+        "field": "output.profile",
+        "expected": "High",
+        "actual": "Main"
+      },
+      {
+        "index": 51,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 51,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 68,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 68,
+        "field": "output.bytes",
+        "expected": 20567661,
+        "actual": 83715183
+      },
+      {
+        "index": 68,
+        "field": "output.sha256",
+        "expected": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+        "actual": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+      },
+      {
+        "index": 68,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 68,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 68,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 68,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 69,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 69,
+        "field": "output.bytes",
+        "expected": 20693764,
+        "actual": 83685215
+      },
+      {
+        "index": 69,
+        "field": "output.sha256",
+        "expected": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+        "actual": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"
+      },
+      {
+        "index": 69,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 69,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 69,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 69,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 70,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 70,
+        "field": "output.bytes",
+        "expected": 20171956,
+        "actual": 53918832
+      },
+      {
+        "index": 70,
+        "field": "output.sha256",
+        "expected": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+        "actual": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"
+      },
+      {
+        "index": 70,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 70,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 70,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 70,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 83,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 83,
+        "field": "output.bytes",
+        "expected": 2360270,
+        "actual": 11957809
+      },
+      {
+        "index": 83,
+        "field": "output.sha256",
+        "expected": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+        "actual": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d"
+      },
+      {
+        "index": 83,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 83,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 83,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 83,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      },
+      {
+        "index": 84,
+        "field": "action",
+        "expected": "transcode",
+        "actual": "copy"
+      },
+      {
+        "index": 84,
+        "field": "output.bytes",
+        "expected": 3415819,
+        "actual": 11977261
+      },
+      {
+        "index": 84,
+        "field": "output.sha256",
+        "expected": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74",
+        "actual": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98"
+      },
+      {
+        "index": 84,
+        "field": "output.width",
+        "expected": 1280,
+        "actual": 1920
+      },
+      {
+        "index": 84,
+        "field": "output.height",
+        "expected": 720,
+        "actual": 1080
+      },
+      {
+        "index": 84,
+        "field": "output.level",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "index": 84,
+        "field": "verify.no_ctts",
+        "expected": true,
+        "actual": null
+      }
+    ],
+    "manifest.pack_digest": {
+      "expected_contract": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "summary_pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "recomputed_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "error": null
+    },
+    "manifest.payload_bytes": {
+      "sum_video_output_bytes": 376766973,
+      "expected_contract": 118386369,
+      "summary_output_bytes": 376766973
+    },
+    "extras.payloads": [
+      {
+        "path": "analysis/video/prepared_movies_manifest.json",
+        "expected": {
+          "bytes": 292017,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        "actual": {
+          "bytes": 165744,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        "reasons": [
+          "bytes expected=292017 actual=165744"
+        ]
+      },
+      {
+        "path": "assets/prepared_movies_manifest.json",
+        "expected": {
+          "bytes": 292017,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        "actual": {
+          "bytes": 165744,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        "reasons": [
+          "bytes expected=292017 actual=165744"
+        ]
+      },
+      {
+        "path": "movies/prepared_movies_manifest.json",
+        "expected": {
+          "bytes": 292017,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        "actual": {
+          "bytes": 165744,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        "reasons": [
+          "bytes expected=292017 actual=165744"
+        ]
+      }
+    ],
+    "extras.total_bytes": {
+      "actual": 190390187,
+      "expected": 191388946,
+      "present_extras": 318
+    },
+    "extras.boot_files": [
+      {
+        "path": "analysis/gameplay/blueprint_probe.json",
+        "expected": {
+          "bytes": 119926,
+          "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      },
+      {
+        "path": "analysis/gameplay/extracted/event_scripts/title.json",
+        "expected": {
+          "bytes": 8457,
+          "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      },
+      {
+        "path": "analysis/video/video_inventory.json",
+        "expected": {
+          "bytes": 491557,
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      }
+    ],
+    "assets.packs": [
+      {
+        "id": "audio",
+        "path": "assets/packs/audio.dgpack",
+        "expected": {
+          "bytes": 5059540,
+          "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6"
+        },
+        "actual": {
+          "bytes": 5059540,
+          "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6"
+        },
+        "ok": true
+      },
+      {
+        "id": "audio_bgm",
+        "path": "assets/packs/audio_bgm.dgpack",
+        "expected": {
+          "bytes": 566989288,
+          "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      },
+      {
+        "id": "audio_se",
+        "path": "assets/packs/audio_se.dgpack",
+        "expected": {
+          "bytes": 59436256,
+          "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48"
+        },
+        "actual": {
+          "bytes": 59436256,
+          "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48"
+        },
+        "ok": true
+      },
+      {
+        "id": "audio_voice",
+        "path": "assets/packs/audio_voice.dgpack",
+        "expected": {
+          "bytes": 358782048,
+          "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      },
+      {
+        "id": "core",
+        "path": "assets/packs/core.dgpack",
+        "expected": {
+          "bytes": 952163,
+          "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940"
+        },
+        "actual": {
+          "bytes": 952163,
+          "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940"
+        },
+        "ok": true
+      },
+      {
+        "id": "data",
+        "path": "assets/packs/data.dgpack",
+        "expected": {
+          "bytes": 3393121,
+          "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89"
+        },
+        "actual": {
+          "bytes": 3393121,
+          "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89"
+        },
+        "ok": true
+      },
+      {
+        "id": "fonts",
+        "path": "assets/packs/fonts.dgpack",
+        "expected": {
+          "bytes": 41789450,
+          "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+        },
+        "actual": {
+          "bytes": 41789450,
+          "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+        },
+        "ok": true
+      },
+      {
+        "id": "misc",
+        "path": "assets/packs/misc.dgpack",
+        "expected": {
+          "bytes": 251166996,
+          "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      },
+      {
+        "id": "textures",
+        "path": "assets/packs/textures.dgpack",
+        "expected": {
+          "bytes": 1064824576,
+          "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94"
+        },
+        "actual": null,
+        "ok": false,
+        "reasons": [
+          "missing"
+        ]
+      },
+      {
+        "id": "ui",
+        "path": "assets/packs/ui.dgpack",
+        "expected": {
+          "bytes": 92409984,
+          "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662"
+        },
+        "actual": {
+          "bytes": 92409984,
+          "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662"
+        },
+        "ok": true
+      }
+    ],
+    "assets.total_bytes": {
+      "manifest_bytes": 1131680,
+      "packs_bytes": 203040514,
+      "bundle_video_bytes": 118386369,
+      "expected": 2564321471
+    },
+    "core.files_info": [
+      {
+        "path": "eboot.bin",
+        "present": true,
+        "bytes": 6372928,
+        "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+      },
+      {
+        "path": "sce_sys/about/right.sprx",
+        "present": true,
+        "bytes": 102864,
+        "sha256": "e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64"
+      },
+      {
+        "path": "sce_module/libc.prx",
+        "present": true,
+        "bytes": 52800,
+        "sha256": "39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6"
+      },
+      {
+        "path": "sce_module/libSceFios2.prx",
+        "present": true,
+        "bytes": 52816,
+        "sha256": "3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01"
+      }
+    ]
+  }
+}
