@@ -1500,6 +1500,35 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK(at.overkill);
   DG_CHECK(at.resolved);
 
+  // Original IsFamOverkill 0x144df26b0 returns false when the live player
+  // DrinkerStatus byte[+0x120] is set (0x144df273c cmp byte ptr [rdx+0x120],0
+  // -> dl=1 -> 0x144df2763 test dl,dl; jne false). This is the BustBoth /
+  // BustPlayer case: the player is busted even though Fam overflow >= margin.
+  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK_EQ(busted.reference_margin, 10);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK(busted.resolved);
+  // Boundary vector B45 shape: Fam 20/10 (excess 10 == margin 10) with
+  // player_status.byte_0x120=1 -> false; with byte_0x120=0 -> true.
+  DG_CHECK(!evaluate_overkill(20, 10, ScoringHooks{}, true).overkill);
+  DG_CHECK(evaluate_overkill(20, 10, ScoringHooks{}, false).overkill);
+  // CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill @0x144ded350, so a
+  // busted player drops +OverkillCoinPerAlcohol(5)*excess: 2*42 = 84 instead
+  // of 2*42 + 5*12 = 144.
+  VictoryCoinInput busted_input;
+  busted_input.alcohol_score = 42;
+  busted_input.game_level_index = 2;
+  busted_input.player_level = 5;
+  busted_input.overkill_excess = 12;
+  busted_input.difficulty = Difficulty::Hard;
+  busted_input.player_busted = true;
+  VictoryCoinReward busted_reward =
+      evaluate_victory_coin_reward(busted_input);
+  DG_CHECK(busted_reward.resolved);
+  DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted_reward.coins, 84);
+
   bool predicate_seen = false;
   ScoringHooks overkill_hooks;
   overkill_hooks.overkill_predicate = [&predicate_seen](int intoxication, int alcohol_max,
