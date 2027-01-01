@@ -4,8 +4,8 @@
 - Title: PS4 recompile helper tam22
 - Directory: `C:/dgps4-a50`
 - Session updated: 2027-01-01T19:38:09Z
-- Exported: 2027-01-01T19:39:17Z
-- Reason: task_complete:tam22
+- Exported: 2027-01-01T19:41:52Z
+- Reason: no_assignable_work
 - Run: 53183757226
 - Messages: 114 (assistant=104, compaction=2, idle=1, synthetic=6, user=1)
 - Repo archive: `seasons/agent-50/latest.md` + `seasons/agent-50/history/` (previous seasons; branch `agent-50/session-log`)
