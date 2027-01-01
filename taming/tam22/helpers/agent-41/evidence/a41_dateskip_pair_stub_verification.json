@@ -1,0 +1,98 @@
+{
+ "controller_sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+ "controller_baseline_sha256": "de6d2bb1f788f5c80c6813c2b8817b0015c5c0d738e8096665cc5a1525a14ab8",
+ "visibility_stub_changes": [
+  {
+   "old": "private Style style;",
+   "new": "internal Style style;"
+  },
+  {
+   "old": "private static RectTransform CreateRect(Transform parent, string name, Vector2 position, Vector2 size)",
+   "new": "internal static RectTransform CreateRect(Transform parent, string name, Vector2 position, Vector2 size)"
+  },
+  {
+   "old": "private void HandleLanguageChanged()",
+   "new": "internal void HandleLanguageChanged()"
+  },
+  {
+   "old": "private unsafe void BuildMemo(RectTransform column, float y)",
+   "new": "internal unsafe void BuildMemo(RectTransform column, float y)"
+  },
+  {
+   "old": "private unsafe void BuildStatus(RectTransform column, float y)",
+   "new": "internal unsafe void BuildStatus(RectTransform column, float y)"
+  },
+  {
+   "old": "private void BuildButtons(RectTransform column, float topY)",
+   "new": "internal void BuildButtons(RectTransform column, float topY)"
+  },
+  {
+   "old": "private Button skipButton;",
+   "new": "internal Button skipButton;"
+  },
+  {
+   "old": "private Button saveButton;",
+   "new": "internal Button saveButton;"
+  },
+  {
+   "old": "private Button workButton;",
+   "new": "internal Button workButton;"
+  }
+ ],
+ "side_panel_visibility_diff_lines": [
+  "@@ -550,7 +550,7 @@",
+  "-\t\tprivate Style style;",
+  "+\t\tinternal Style style;",
+  "@@ -558,11 +558,11 @@",
+  "-\t\tprivate Button skipButton;",
+  "-",
+  "-\t\tprivate Button saveButton;",
+  "-",
+  "-\t\tprivate Button workButton;",
+  "+\t\tinternal Button skipButton;",
+  "+",
+  "+\t\tinternal Button saveButton;",
+  "+",
+  "+\t\tinternal Button workButton;",
+  "@@ -659,7 +659,7 @@",
+  "-\t\tprivate void HandleLanguageChanged()",
+  "+\t\tinternal void HandleLanguageChanged()",
+  "@@ -708,7 +708,7 @@",
+  "-\t\tprivate unsafe void BuildMemo(RectTransform column, float y)",
+  "+\t\tinternal unsafe void BuildMemo(RectTransform column, float y)",
+  "@@ -844,7 +844,7 @@",
+  "-\t\tprivate unsafe void BuildStatus(RectTransform column, float y)",
+  "+\t\tinternal unsafe void BuildStatus(RectTransform column, float y)",
+  "@@ -935,7 +935,7 @@",
+  "-\t\tprivate void BuildButtons(RectTransform column, float topY)",
+  "+\t\tinternal void BuildButtons(RectTransform column, float topY)",
+  "@@ -1363,7 +1363,7 @@",
+  "-\t\tprivate static RectTransform CreateRect(Transform parent, string name, Vector2 position, Vector2 size)",
+  "+\t\tinternal static RectTransform CreateRect(Transform parent, string name, Vector2 position, Vector2 size)"
+ ],
+ "side_panel_stub_sha256": "c0fe7499d4566ea00c88abb8e5cc22016ffa3d0b1463d5e26d86cebb573f3a44",
+ "a51_announced_signatures_match": true,
+ "baseline": {
+  "errors": 12849,
+  "markers": 23496
+ },
+ "after": {
+  "errors": 12744,
+  "markers": 23301,
+  "controller_errors": 0,
+  "controller_markers": 0,
+  "sidepanel_errors": 102,
+  "sidepanel_markers": 174
+ },
+ "controller_target_clean": true,
+ "sidepanel_stub_markers_unchanged": true,
+ "sidepanel_stub_errors_unchanged": true,
+ "conserved_errors_excluding_stub_sidepanel": true,
+ "conserved_markers": true,
+ "expected_errors": 12744,
+ "regressions_errors": [],
+ "regressions_markers": [],
+ "hard_markers": {},
+ "hard_total": 0,
+ "note": "Visibility-only stub of baseline DateSkipSidePanel (no logic/markers changed) proves DateSkipController compiles clean with only the 9 accessibility upgrades a51 announced; full clean side panel still pending a51 push."
+}

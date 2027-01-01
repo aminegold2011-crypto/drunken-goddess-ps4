@@ -63,7 +63,7 @@ The work is incremental and git-pushed so a replacement RDP resumes exactly here
 | `M1Massage.cs` | 17396 | 101 -> 0 | 241 -> 0 | `31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4` |
 | `MRouteMassage.cs` | 18128 | 84 -> 0 | 195 -> 0 | `940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073` |
 | `MapManager.cs` | 23393 | 92 -> 0 | 147 -> 0 | `b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae` |
-| `MassageModeUI.cs` | 8349 | 55 -> 0 | 73 -> 0 | `538c8a70bbc04328f458aa78fe35b1e37e1ce819b5ad177c1d921d736c55236e` |
+| `MassageModeUI.cs` | 8349 | 55 -> 0 | 73 -> 0 | `fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e` |
 | `ModeRuleHint.cs` | 10306 | 105 -> 0 | 180 -> 0 | `ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c` |
 | `OrderSlotDrag.cs` | 5730 | 60 -> 0 | 125 -> 0 | `4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a` |
 | `Reception/Controllers/PlayerController.cs` | 13654 | 84 -> 0 | 135 -> 0 | `0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696` |
@@ -78,7 +78,7 @@ The work is incremental and git-pushed so a replacement RDP resumes exactly here
 | `WRMY/Lobby/HStatus.cs` | 17213 | 67 -> 0 | 196 -> 0 | `355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384` |
 | `WRMY/Lobby/SpeakerFocus.cs` | 12506 | 107 -> 0 | 221 -> 0 | `f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0` |
 | `WRMY/Lobby/StandingFace.cs` | 9012 | 100 -> 0 | 163 -> 0 | `1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a` |
-| `WRMY/Lobby/StartButtonGlow.cs` | 8964 | 65 -> 0 | 145 -> 0 | `82ba19d98a2e44f14bb412e0ab5aac597e8aa248417b50fed17096f1f8f9fc4c` |
+| `WRMY/Lobby/StartButtonGlow.cs` | 8964 | 65 -> 0 | 145 -> 0 | `00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9` |
 
 Ownership/contribution: owner agent-57 wrote 14 overrides directly (LanguageManager, TimerGauge,
 MassageModeUI, OrderSlotDrag, PlayerController, ObedienceLevelHint, HStatus verification+integration,
@@ -205,6 +205,18 @@ combined 24-override compile above and individually in `evidence/verifications/o
 StatusPageBuilder, agent-48 ModeRuleHint/ArinNextPanel/MapManager/M1Massage, agent-51
 DateSkipSidePanel, agent-53 SpeakerFocus), including agent-44's updated SubPoseTogglePill v2
 palette HYPOTHESIS (sha256 c3952e72..., 105e/112mk -> 0/0).
+
+Independent full-tree audit by helper agent-41 (`agent-41/help-tam22` @ bac53677, evidence
+integrated under `taming/tam22/helpers/agent-41/`): recompiled the untouched baseline
+(12,849e/111f/23,496mk; true zero-error-zero-marker intersection 271 files) and the 24-override
+tree independently, confirmed all 24 targets 0 errors / 0 active markers, 0 regressions, 24/24
+override SHA-256 matches against this branch's evidence, and exact delta conservation. It flagged
+two stale comment RVAs (MassageModeUI OnDestroy/ResolveMode/EnterSM/Save and the StartButtonGlow
+method range); the owner corrected those header comments in both overrides and re-ran the full
+combined verification (`owner_final24.json` regenerated, totals unchanged: 12,849 -> 11,010 errors,
+23,496 -> 20,084 markers, 0 regressions, 0 hard markers). Agent-41 also noted the baseline JSON
+`files_zero_error_zero_markers` field counts zero-marker files (275) instead of the intersection
+(271); this report uses per-file maps and reports both numbers.
 
 ## Handoff / Next steps
 

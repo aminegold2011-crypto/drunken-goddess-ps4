@@ -1,0 +1,1054 @@
+{
+ "helper": "agent-41",
+ "task": "tam22",
+ "kind": "independent fresh-baseline verification + IL-fidelity audit (no override authored by agent-41)",
+ "generated_utc": "2027-01-01T19:02:13Z",
+ "owner_branch": "agent-57/tam22",
+ "owner_commit": "960d10adccac01988c5f0f5c75a943ffa1b36208",
+ "reviewed_commit_subject": "tam22: integrate helper a51 DateSkipSidePanel.cs (102e/174mk -> 0/0) with owner DateSkipController pair verification (12849->12642e, 0 regressions)",
+ "previous_review_pin": {
+  "owner_commit": "0cec47590fe4a53ab807742acca181d0edd29b14",
+  "files": 23,
+  "note": "Before a51 DateSkipSidePanel integration; 22 independent clean overrides + DateSkipController conditional on a51 visibility contract. Superseded by the 24-file review below."
+ },
+ "toolchain": {
+  "compile_harness": "C:\\taming\\tools\\compile_real.py (restored from agent-57 taming_full.tgz sha256 A62B9EBF56598BEF5881BAA5995827C4BE38AB771BD691C9EA27764290D5DAB5)",
+  "sources": "C:\\taming\\baseline_wave3 (388 .cs)",
+  "refs": "C:\\taming\\unityrefs\\refs2 + real System.Runtime.CompilerServices.Unsafe.dll (271 refs)",
+  "compiler": "dotnet C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "repro_tools": [
+   "taming/tam22/helpers/agent-41/tools/a41_verify_tam22.py",
+   "taming/tam22/helpers/agent-41/tools/a41_pair_check_dateskip.py"
+  ]
+ },
+ "baseline": {
+  "compile_real_raw": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271
+  },
+  "true_metrics": {
+   "sources": 388,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "markers": 23496,
+   "files_zero_markers": 275,
+   "files_zero_error_zero_markers": 271
+  },
+  "metric_note": "True files_zero_error_zero_markers=271 (also files_zero_markers=275). Owner evidence records 275 baseline in totals.files_zero_error_zero_markers, equal to the zero-marker file count (275) rather than the intersection (271); see independent_audit.owner_evidence_metric_discrepancy."
+ },
+ "files_reviewed": 24,
+ "per_file": {
+  "ArinNextPanel.cs": {
+   "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+   "bytes": 16007,
+   "baseline_errors": 89,
+   "baseline_markers": 121,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 35,
+   "lines": 356,
+   "baseline_sha256": "79040dd99c6f55aa8f39321c76fe2fa94a9d581e48b8abb2f196b7d96cd151b0",
+   "owner_evidence": [
+    "owner_combined_10.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs"
+    }
+   ]
+  },
+  "LanguageManager.cs": {
+   "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+   "bytes": 8197,
+   "baseline_errors": 42,
+   "baseline_markers": 54,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 335,
+   "baseline_sha256": "b3e5fd5fe59a1fa1004666ccecf2ddc853b10afd00e8925315931ec7f7ddcfae",
+   "owner_evidence": [
+    "owner_combined_10.json",
+    "owner_languagemanager.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "Lobby/DateSkip/DateSkipController.cs": {
+   "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+   "bytes": 27528,
+   "baseline_errors": 105,
+   "baseline_markers": 195,
+   "after_errors": 9,
+   "after_markers": 0,
+   "clean_single_file": false,
+   "single_file_conserved_errors": false,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 8,
+   "lines": 889,
+   "baseline_sha256": "de6d2bb1f788f5c80c6813c2b8817b0015c5c0d738e8096665cc5a1525a14ab8",
+   "owner_evidence": [
+    "owner_dateskip_pair_a51.json",
+    "owner_dateskipcontroller.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "Lobby/DateSkip/DateSkipSidePanel.cs": {
+   "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "bytes": 19707,
+   "baseline_errors": 102,
+   "baseline_markers": 174,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": false,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [
+    {
+     "file": "Lobby/DateSkip/DateSkipController.cs",
+     "before_errors": 105,
+     "after_errors": 96
+    }
+   ],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 38,
+   "lines": 522,
+   "baseline_sha256": "fb153a112e15cda52abd23482cd95b122818cd5e4028cb3c137dfad1b4d7cd8f",
+   "owner_evidence": [
+    "owner_dateskip_pair_a51.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "LockerMiniGame/TimerGauge.cs": {
+   "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+   "bytes": 5849,
+   "baseline_errors": 53,
+   "baseline_markers": 108,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 190,
+   "baseline_sha256": "7669ae05f392222ad7a2786cf8837e6631ea47dfe21ef5614d28401e3276b4d5",
+   "owner_evidence": [
+    "owner_timergauge.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "M1Massage.cs": {
+   "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "bytes": 17396,
+   "baseline_errors": 101,
+   "baseline_markers": 241,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 9,
+   "lines": 644,
+   "baseline_sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+   "owner_evidence": [
+    "owner_m1massage_a48.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/M1Massage.cs"
+    }
+   ]
+  },
+  "MRouteMassage.cs": {
+   "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+   "bytes": 18128,
+   "baseline_errors": 84,
+   "baseline_markers": 195,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 6,
+   "lines": 467,
+   "baseline_sha256": "9127113162927a5428c883a14a603fb84f39c8da3d3fb9b12e2959810790c467",
+   "owner_evidence": [
+    "owner_mroutemassage_a43.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "43/help-tam22",
+     "ref": "refs/heads/agent-43/help-tam22",
+     "commit": "144581552cad8b63935505900c306ee95cd24a6c",
+     "path": "taming/tam22/helpers/agent-43/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs"
+    }
+   ]
+  },
+  "MapManager.cs": {
+   "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+   "bytes": 23393,
+   "baseline_errors": 92,
+   "baseline_markers": 147,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 22,
+   "lines": 822,
+   "baseline_sha256": "a265df6952b52d1ade233c26bc542a608238493b330b44c6befa65aefb02e0f9",
+   "owner_evidence": [
+    "helper_mapmanager.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/MapManager.cs"
+    }
+   ]
+  },
+  "MassageModeUI.cs": {
+   "sha256": "538c8a70bbc04328f458aa78fe35b1e37e1ce819b5ad177c1d921d736c55236e",
+   "bytes": 8349,
+   "baseline_errors": 55,
+   "baseline_markers": 73,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 322,
+   "baseline_sha256": "8f6c13e1835d9172cd5bf73e75effbd39bcac914c321e511cb1443bdcd935bbb",
+   "owner_evidence": [
+    "owner_massagemodeui.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "ModeRuleHint.cs": {
+   "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "bytes": 10306,
+   "baseline_errors": 105,
+   "baseline_markers": 180,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 10,
+   "lines": 315,
+   "baseline_sha256": "411199628de53b8f74ed41ab30328bedbcb6e322a1a8b035037fa6223ca4f96f",
+   "owner_evidence": [
+    "agent48_mode.json",
+    "owner_combined_10.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs"
+    }
+   ]
+  },
+  "OrderSlotDrag.cs": {
+   "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+   "bytes": 5730,
+   "baseline_errors": 60,
+   "baseline_markers": 125,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 166,
+   "baseline_sha256": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d",
+   "owner_evidence": [
+    "owner_orderslotdrag.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "Reception/Controllers/PlayerController.cs": {
+   "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+   "bytes": 13654,
+   "baseline_errors": 84,
+   "baseline_markers": 135,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "lines": 506,
+   "baseline_sha256": "2823198a18d72e184a36033bbeffd9f9aeda9993e086b52f9b43e0d3a0b16afe",
+   "owner_evidence": [
+    "owner_playercontroller.json",
+    "owner_subposetogglepill_a44.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "Reception/UI/ObedienceLevelHint.cs": {
+   "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+   "bytes": 9197,
+   "baseline_errors": 83,
+   "baseline_markers": 200,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 347,
+   "baseline_sha256": "2c8a2cce7eda6c70a4760562219d3ee0cc20e8f72e667ce9834bd74b5c211d2c",
+   "owner_evidence": [
+    "owner_obedience.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "StatusPageBuilder.cs": {
+   "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+   "bytes": 21278,
+   "baseline_errors": 89,
+   "baseline_markers": 168,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 11,
+   "lines": 614,
+   "baseline_sha256": "010598c3aea2447b2de0e5cd83865daa3a875a99600c3d3df36029f5ba12f14b",
+   "owner_evidence": [
+    "owner_statuspagebuilder_a47.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "47/help-tam22",
+     "ref": "refs/heads/agent-47/help-tam22",
+     "commit": "e6f3b591c2a9a81ff84de302d9b612e90cfb8cb7",
+     "path": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs"
+    }
+   ]
+  },
+  "SubPoseTogglePill.cs": {
+   "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+   "bytes": 14410,
+   "baseline_errors": 105,
+   "baseline_markers": 112,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 18,
+   "lines": 397,
+   "baseline_sha256": "fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0",
+   "owner_evidence": [
+    "owner_subposetogglepill_a44_v2.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "44/help-tam22",
+     "ref": "refs/heads/agent-44/help-tam22",
+     "commit": "e919505add20f1285d3f83efe7531c8f45016754",
+     "path": "taming/tam22/helpers/agent-44/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs"
+    }
+   ]
+  },
+  "WRMY/Lobby/AnalPulse.cs": {
+   "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+   "bytes": 9245,
+   "baseline_errors": 45,
+   "baseline_markers": 126,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 4,
+   "lines": 348,
+   "baseline_sha256": "291dd3533258f03838624744d837f0a6378c016c44370c88edb8b21782c24bc8",
+   "owner_evidence": [
+    "owner_analpulse.json",
+    "owner_combined_10.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "WRMY/Lobby/ChatTable.cs": {
+   "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+   "bytes": 6266,
+   "baseline_errors": 76,
+   "baseline_markers": 95,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "lines": 277,
+   "baseline_sha256": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7",
+   "owner_evidence": [
+    "owner_chattable.json",
+    "owner_combined_10.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "44/help-tam22",
+     "ref": "refs/heads/agent-44/help-tam22",
+     "commit": "e919505add20f1285d3f83efe7531c8f45016754",
+     "path": "taming/tam22/helpers/agent-44/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs"
+    }
+   ]
+  },
+  "WRMY/Lobby/DanaLaundryDay.cs": {
+   "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+   "bytes": 12208,
+   "baseline_errors": 38,
+   "baseline_markers": 71,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 486,
+   "baseline_sha256": "e3a9a6fbd52e04f6429b16413e4897877017bbba1f3b5d1d8e0e7414e20f6a2c",
+   "owner_evidence": [
+    "owner_combined_10.json",
+    "owner_danalaundryday.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "WRMY/Lobby/EroUnlocks.cs": {
+   "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+   "bytes": 10720,
+   "baseline_errors": 44,
+   "baseline_markers": 62,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 1,
+   "lines": 438,
+   "baseline_sha256": "5fb9061922d6c1020c922b26953b1cd61c0935c7a428b5d3887e8b30bde929f4",
+   "owner_evidence": [
+    "owner_combined_10.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "WRMY/Lobby/FertilityIcon.cs": {
+   "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+   "bytes": 6094,
+   "baseline_errors": 48,
+   "baseline_markers": 105,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 7,
+   "lines": 228,
+   "baseline_sha256": "0ce84368af6d21b2282531ebc58a8b735aa9cc4c65705389e828244720875b1d",
+   "owner_evidence": [
+    "owner_combined_10.json",
+    "owner_fertilityicon.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  },
+  "WRMY/Lobby/HStatus.cs": {
+   "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "bytes": 17213,
+   "baseline_errors": 67,
+   "baseline_markers": 196,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 5,
+   "lines": 621,
+   "baseline_sha256": "4f071f5a003cc7ecc8db79d346635ca6c2e3656334f54f8e15ae21ca7d282775",
+   "owner_evidence": [
+    "owner_hstatus.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "47/help-tam22",
+     "ref": "refs/heads/agent-47/help-tam22",
+     "commit": "e6f3b591c2a9a81ff84de302d9b612e90cfb8cb7",
+     "path": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs"
+    }
+   ]
+  },
+  "WRMY/Lobby/SpeakerFocus.cs": {
+   "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "bytes": 12506,
+   "baseline_errors": 107,
+   "baseline_markers": 221,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "lines": 426,
+   "baseline_sha256": "4c6d7a96f3f7b8a44050266b445a80b7da26798af33bcafac3a19a921e6f6d6c",
+   "owner_evidence": [
+    "owner_speakerfocus_a53.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "53/help-tam22",
+     "ref": "refs/heads/agent-53/help-tam22",
+     "commit": "7120197f1934846a31cb692e00a6b9c3519f03d4",
+     "path": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs"
+    }
+   ]
+  },
+  "WRMY/Lobby/StandingFace.cs": {
+   "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+   "bytes": 9012,
+   "baseline_errors": 100,
+   "baseline_markers": 163,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 2,
+   "lines": 310,
+   "baseline_sha256": "a8bf37d275eb31268575d7b548daea5b558390b51365ffd239c54225fd2820d1",
+   "owner_evidence": [
+    "owner_combined_10.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": [
+    {
+     "agent": "47/help-tam22",
+     "ref": "refs/heads/agent-47/help-tam22",
+     "commit": "e6f3b591c2a9a81ff84de302d9b612e90cfb8cb7",
+     "path": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs"
+    }
+   ]
+  },
+  "WRMY/Lobby/StartButtonGlow.cs": {
+   "sha256": "82ba19d98a2e44f14bb412e0ab5aac597e8aa248417b50fed17096f1f8f9fc4c",
+   "bytes": 8964,
+   "baseline_errors": 65,
+   "baseline_markers": 145,
+   "after_errors": 0,
+   "after_markers": 0,
+   "clean_single_file": true,
+   "single_file_conserved_errors": true,
+   "single_file_conserved_markers": true,
+   "single_file_non_target_error_changes": [],
+   "single_file_non_target_marker_changes": [],
+   "override_active_markers": 0,
+   "override_hard_markers": 0,
+   "hypothesis_mentions": 11,
+   "lines": 272,
+   "baseline_sha256": "a675a8eb0973237132ff865ad739004dd05b4767371870ae463a27f70110135a",
+   "owner_evidence": [
+    "owner_combined_10.json",
+    "owner_startbuttonglow.json"
+   ],
+   "owner_evidence_matches_current_sha": true,
+   "owner_evidence_baseline_sha_matches": true,
+   "owner_evidence_before_counts_match": true,
+   "helper_sha_match": []
+  }
+ },
+ "combined_all_24_overrides": {
+  "files": 24,
+  "true_metrics": {
+   "sources": 388,
+   "errors": 11010,
+   "files_with_errors": 87,
+   "files_zero_error": 301,
+   "markers": 20084,
+   "files_zero_markers": 299,
+   "files_zero_error_zero_markers": 295
+  },
+  "error_delta": -1839,
+  "marker_delta": -3412,
+  "expected_error_delta": -1839,
+  "expected_marker_delta": -3412,
+  "conserved_errors": true,
+  "conserved_markers": true,
+  "all_targets_clean": true,
+  "regressions_errors": [],
+  "regressions_markers": [],
+  "hard_markers": 0
+ },
+ "combined_23_excluding_DateSkipController": {
+  "files": 23,
+  "true_metrics": {
+   "sources": 388,
+   "errors": 11106,
+   "files_with_errors": 88,
+   "files_zero_error": 300,
+   "markers": 20279,
+   "files_zero_markers": 298,
+   "files_zero_error_zero_markers": 294
+  },
+  "error_delta": -1743,
+  "marker_delta": -3217,
+  "expected_error_delta": -1734,
+  "expected_marker_delta": -3217,
+  "conserved_errors": false,
+  "conserved_markers": true,
+  "all_targets_clean": true,
+  "regressions_errors": [
+   {
+    "file": "Lobby/DateSkip/DateSkipController.cs",
+    "before_errors": 105,
+    "after_errors": 96
+   }
+  ],
+  "regressions_markers": [],
+  "hard_markers": 0,
+  "residual_errors_in_baseline_DateSkipController": [
+   "(548,8): error CS0122: 'DateSkipController._003CRunSkip_003Ed__54._003C_003E1__state' is inaccessible due to its protection level",
+   "(575,16): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'",
+   "(597,20): error CS0030: Cannot convert type 'System.Type' to 'nint'",
+   "(605,20): error CS0030: Cannot convert type 'System.Type' to 'nint'",
+   "(686,17): error CS0030: Cannot convert type 'object*' to 'object'",
+   "(701,17): error CS0030: Cannot convert type 'System.Type' to 'nint'",
+   "(707,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'",
+   "(710,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'",
+   "(723,50): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'",
+   "(726,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'",
+   "(737,12): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)",
+   "(749,16): error CS0030: Cannot convert type 'System.Type' to 'nint'",
+   "(754,16): error CS0030: Cannot convert type 'UnityEngine.UI.Image' to 'nint'",
+   "(755,18): error CS0030: Cannot convert type 'void*' to 'UnityEngine.Color'",
+   "(761,18): error CS0030: Cannot convert type 'void*' to 'object'",
+   "(772,18): error CS0030: Cannot convert type 'void*' to 'object'",
+   "(773,18): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'",
+   "(775,19): error CS0030: Cannot convert type 'void*' to 'object'",
+   "(777,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'",
+   "(836,19): error CS0030: Cannot convert type 'void*' to 'object'",
+   "(837,19): error CS0030: Cannot convert type 'void*' to 'object'",
+   "(838,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'",
+   "(840,41): error CS0030: Cannot convert type 'void*' to 'Lobby.DateSkip.CalendarGridUI.Style'",
+   "(853,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'",
+   "(934,10): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'",
+   "(941,8): error CS0122: 'DateSkipController._003CRunSkip_003Ed__54._003C_003E1__state' is inaccessible due to its protection level",
+   "(958,11): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'",
+   "(990,11): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'",
+   "(1015,18): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+   "(1017,9): error CS0023: Operator '++' cannot be applied to operand of type 'object'",
+   "(1041,12): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'",
+   "(1043,18): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+   "(1084,19): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+   "(1087,18): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'",
+   "(1092,16): error CS0019: Operator '/' cannot be applied to operands of type 'object' and 'int'",
+   "(1135,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'",
+   "(1244,21): error CS0030: Cannot convert type 'int' to 'string'",
+   "(1247,42): error CS0030: Cannot convert type 'int' to 'string'",
+   "(1287,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'",
+   "(1353,21): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+   "(1355,11): error CS0023: Operator '++' cannot be applied to operand of type 'object'",
+   "(1360,23): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+   "(1370,21): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+   "(1390,19): error CS0019: Operator '+' cannot be applied to operands of type 'int' and 'object'",
+   "(1391,19): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1392,19): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1393,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1394,19): error CS0019: Operator '-' cannot be applied to operands of type 'int' and 'object'",
+   "(1395,20): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'",
+   "(1396,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1398,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1399,20): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1400,20): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1401,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1402,20): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'",
+   "(1403,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'",
+   "(1404,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'",
+   "(1436,19): error CS0019: Operator '+' cannot be applied to operands of type 'int' and 'object'",
+   "(1437,19): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1438,19): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1439,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1440,19): error CS0019: Operator '-' cannot be applied to operands of type 'int' and 'object'",
+   "(1441,19): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'",
+   "(1442,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1444,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1445,20): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1446,20): error CS0019: Operator '>>' cannot be applied to operands of type 'object' and 'int'",
+   "(1447,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+   "(1448,20): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'",
+   "(1449,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'",
+   "(1450,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'",
+   "(1451,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'",
+   "(1452,20): error CS0019: Operator '^' cannot be applied to operands of type 'object' and 'int'",
+   "(1453,20): error CS0019: Operator '^' cannot be applied to operands of type 'object' and 'object'",
+   "(1454,20): error CS0019: Operator '&' cannot be applied to operands of type 'object' and 'object'",
+   "(1460,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'",
+   "(1517,19): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1518,15): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'",
+   "(1520,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1523,24): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1526,25): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1529,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1532,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1535,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1538,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1540,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1542,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1544,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1547,29): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1550,24): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1553,30): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1556,25): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1558,27): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1562,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'",
+   "(1572,9): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'",
+   "(266,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'"
+  ],
+  "residual_error_count": 96,
+  "status": "Expected dependency: baseline DateSkipController has 105 errors including 9 CS0122 on private DateSkipSidePanel members (style, CreateRect, BuildMemo, BuildStatus, BuildButtons, HandleLanguageChanged, skipButton, saveButton, workButton) and 2 CS0122 on private nested iterator state field; without DateSkipController override those 9 remain. Adding the controller override together with a51 DateSkipSidePanel override fixes them (see combined_all_24_overrides: conserved and clean)."
+ },
+ "dateskip_pair": {
+  "controller_sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+  "sidepanel_sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+  "committed_pair_owner_evidence": "owner_dateskip_pair_a51.json",
+  "independent_combined_all_result": "both targets 0 errors / 0 markers; full tree 12849 -> 11010 errors, 23496 -> 20084 markers, 0 regressions, 0 hard markers",
+  "earlier_visibility_stub_test": "Before a51 integration, agent-41 independently compiled owner DateSkipController against a visibility-only baseline DateSkipSidePanel stub (9 private->internal edits, 102 errors/174 markers unchanged) reproducing owner claim 12849->12744 errors, controller 0/0, 0 regressions; stub evidence retained as a41_dateskip_pair_stub_verification.json. Superseded by the real a51 override in the combined 24 result."
+ },
+ "audit": {
+  "evidence_sha_mismatch_files": [],
+  "evidence_baseline_sha_mismatch_files": [],
+  "evidence_before_counts_mismatch_files": [],
+  "helper_attribution": {
+   "ArinNextPanel.cs": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs"
+    }
+   ],
+   "M1Massage.cs": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/M1Massage.cs"
+    }
+   ],
+   "MRouteMassage.cs": [
+    {
+     "agent": "43/help-tam22",
+     "ref": "refs/heads/agent-43/help-tam22",
+     "commit": "144581552cad8b63935505900c306ee95cd24a6c",
+     "path": "taming/tam22/helpers/agent-43/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs"
+    }
+   ],
+   "MapManager.cs": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/MapManager.cs"
+    }
+   ],
+   "ModeRuleHint.cs": [
+    {
+     "agent": "48/help-tam22",
+     "ref": "refs/heads/agent-48/help-tam22",
+     "commit": "f2c01682695359c88a7d4636eb511678fa97a289",
+     "path": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs"
+    }
+   ],
+   "StatusPageBuilder.cs": [
+    {
+     "agent": "47/help-tam22",
+     "ref": "refs/heads/agent-47/help-tam22",
+     "commit": "e6f3b591c2a9a81ff84de302d9b612e90cfb8cb7",
+     "path": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs"
+    }
+   ],
+   "SubPoseTogglePill.cs": [
+    {
+     "agent": "44/help-tam22",
+     "ref": "refs/heads/agent-44/help-tam22",
+     "commit": "e919505add20f1285d3f83efe7531c8f45016754",
+     "path": "taming/tam22/helpers/agent-44/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs"
+    }
+   ],
+   "WRMY/Lobby/ChatTable.cs": [
+    {
+     "agent": "44/help-tam22",
+     "ref": "refs/heads/agent-44/help-tam22",
+     "commit": "e919505add20f1285d3f83efe7531c8f45016754",
+     "path": "taming/tam22/helpers/agent-44/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs"
+    }
+   ],
+   "WRMY/Lobby/HStatus.cs": [
+    {
+     "agent": "47/help-tam22",
+     "ref": "refs/heads/agent-47/help-tam22",
+     "commit": "e6f3b591c2a9a81ff84de302d9b612e90cfb8cb7",
+     "path": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs"
+    }
+   ],
+   "WRMY/Lobby/SpeakerFocus.cs": [
+    {
+     "agent": "53/help-tam22",
+     "ref": "refs/heads/agent-53/help-tam22",
+     "commit": "7120197f1934846a31cb692e00a6b9c3519f03d4",
+     "path": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs"
+    }
+   ],
+   "WRMY/Lobby/StandingFace.cs": [
+    {
+     "agent": "47/help-tam22",
+     "ref": "refs/heads/agent-47/help-tam22",
+     "commit": "e6f3b591c2a9a81ff84de302d9b612e90cfb8cb7",
+     "path": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs"
+    }
+   ]
+  },
+  "unmatched_files_note": "Lobby/DateSkip/DateSkipSidePanel.cs (a51) matches owner_dateskip_pair_a51.json sha256 but no pushed helper ref contained it at review time (helpers/tam22/agent-51 still at auto-offer 83521386; agent-51/help-tam22 absent).",
+  "override_active_markers_total": 0,
+  "override_hard_markers_total": 0,
+  "hypothesis_mentions_total": 199,
+  "rva_citation_findings": [
+   {
+    "file": "MassageModeUI.cs",
+    "severity": "comment-only",
+    "detail": "Header cites 4 stale method RVAs: OnDestroy 0x70c40 (actual 0x70ba8), ResolveMode 0x70cb0 (actual 0x70bfc), EnterSM 0x70d70 (actual 0x70d54), Save 0x712c8 (actual 0x712d4). Awake 0x70a30, ExitSM 0x70dd8, Find 0x7122c, ApplyMove 0x717d4, Apply 0x71a20, .ctor 0x71d3c match ilspycmd -il metadata. Proposed correction in evidence/proposed_comment_fixes.diff."
+   },
+   {
+    "file": "WRMY/Lobby/StartButtonGlow.cs",
+    "severity": "comment-only",
+    "detail": "Header range 0x19e800..0x1a0108 is imprecise: first method SetOn starts 0x19e8b8; last method .ctor starts 0x1a0108 and ends 0x1a015c (code size 84). Proposed correction in evidence/proposed_comment_fixes.diff."
+   },
+   {
+    "file": "MapManager.cs",
+    "severity": "info",
+    "detail": "0x2100 and 0x2218 are PE field/data RVAs for static pattern tables, not method starts; no discrepancy."
+   },
+   {
+    "file": "other_files",
+    "severity": "info",
+    "detail": "All other cited 4-6 hex method RVAs checked against ilspycmd -il metadata match; combined add/remove lines LanguageManager 0x63d50/0x63e70 and EroUnlocks 0x16768c/0x167798 verified."
+   }
+  ],
+  "method_api_findings": "All 24 overrides retain every non-compiler-generated method from ILSpy; compiler-generated iterator MoveNext bodies are folded into yield methods. Automated method-set scan found only two added private helpers: ObedienceLevelHint.SnapTier (extracts inline tier thresholds >5/7/10/14/18/23) and AnalPulse.BilinearVector2 (extracts quad UV bilerp), both faithful. Event backing fields replaced by event declarations where needed (LanguageManager, EroUnlocks, MapManager).",
+  "placeholder_stub_review": "No TODO/FIXME/NotImplementedException patterns added beyond the IL-supported Reset() NotSupportedException in iterator state machines; small methods reviewed are faithful concise forms or defensive guards, not stubs.",
+  "sidepanel_review": {
+   "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "methods_ilspy": 31,
+   "methods_override": 27,
+   "missing_ilspy_members": "4 compiler-generated (MoveNext + 3 lambdas), folded into yield/lambdas; no observable method missing",
+   "string_literals": "31 vs 72 lifted/base strings; lifted interpolation templates (-{arg},  <color=#{arg}>(-{arg2})</color>, {arg4:0}{arg3}) are restored as string.Format(\"-{0}\", amount), string.Format(\"  <color=#{0}>(-{1})</color>\", rgb, totalLoss) and string.Format(\"{0:0}{1}\", affection, suffix); all dialogue keys (dateskip_countdown/dateskip_arrived/dateskip_affection/dateskip_visit_label/dateskip_thought_title/dateskip_save/dateskip_saved/dateskip_skip/dateskip_work) preserved",
+   "visibility_contract": "internal Style style; internal static RectTransform CreateRect(Transform,string,Vector2,Vector2); internal BuildMemo/BuildStatus/BuildButtons; internal HandleLanguageChanged; internal Button skipButton/saveButton/workButton; matches a51 18:20Z announcement and owner DateSkipController references",
+   "hypotheses": 38,
+   "review": "Spot-checked Init/BuildMemo/BuildStatus/BuildButtons/SetArrived/SetCountdown/SetAffection/SetThought/LossPopRoutine/HandleLanguageChanged against ilspy_all/Lobby.DateSkip/DateSkipSidePanel.cs; documented HYPOTHESIS sites cover Cpp2IL-lost layout/colour operands. Clean single-file compile 0/0; standalone application over baseline also resolves 9 CS0122 errors in baseline DateSkipController (non-target improvement, not a regression)."
+  }
+ },
+ "independent_audit": {
+  "owner_evidence_metric_discrepancy": {
+   "field": "totals.baseline.files_zero_error_zero_markers / totals.after.files_zero_error_zero_markers in owner_*.json",
+   "owner_value_baseline": 275,
+   "owner_value_after_massagemodeui": 276,
+   "owner_value_after_pair": 277,
+   "true_baseline": 271,
+   "true_after_massagemodeui": 272,
+   "true_after_pair": 273,
+   "analysis": "Baseline has 277 zero-error files, 275 zero-marker files and 271 with both. Owner values track zero-marker files (275 baseline, 276 after MassageModeUI, 277 after pair) instead of the intersection (271/272/273). Per-target counts, error/marker totals and regression lists in the same owner records are consistent; bookkeeping/reporting only.",
+   "severity": "bookkeeping/reporting only"
+  },
+  "il_fidelity_review": {
+   "dateskipcontroller_review": {
+    "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+    "methods_preserved": 20,
+    "checked": "MoveNext state machine, Start/RebuildPreview, ClearChildren/ClearGeneratedChildren, BuildUI, RunSkip, ElapsedDays, DaysUntil, GraceDays, ApplyDecay, UpdateThought, ThoughtKey, Has, GetPhase, WeekChanged, Save, GoToWork, ctor defaults vs ILSpy and per-type IL dump",
+    "result": "Control flow, constants (400-day cap; startDelay 1.5, stepDelay 0.15, thoughtChangePause 1.4, arrivalPause 1.5; tier arrays {20,50,80,100}/{30,21,14,7}; decayEveryDays 3/decayAmount 1; preview 1/6/15/20), field assignments and strings match recovered IL. Differences are documented HYPOTHESIS sites for Cpp2IL-lost operands and removal of lifted null-check-throw artifacts with identical direct NRE behavior. GetPhase/WeekChanged two lost imul r8d remain an explicitly documented hypothesis."
+   },
+   "sidepanel_review": "Spot-checked Init/BuildMemo/BuildStatus/BuildButtons/SetArrived/SetCountdown/SetAffection/SetThought/LossPopRoutine/HandleLanguageChanged against ilspy_all/Lobby.DateSkip/DateSkipSidePanel.cs; documented HYPOTHESIS sites cover Cpp2IL-lost layout/colour operands. Clean single-file compile 0/0; standalone application over baseline also resolves 9 CS0122 errors in baseline DateSkipController (non-target improvement, not a regression).",
+   "massagemodeui_review": "Method bodies for Awake/OnDestroy/ResolveMode/EnterSM/ExitSM/Find/Save/ApplyMove/Apply match ilspy_all/MassageModeUI.cs control flow; only header RVA citations for OnDestroy/ResolveMode/EnterSM/Save are stale.",
+   "residual_hypotheses": "Cpp2IL-lifted Assembly-CSharp.dll lost operands at unmanaged-memory-load/missing-method sites; all overrides mark reconstructed operands with HYPOTHESIS comments. No fabricated behavior can be ruled out where operands are lost; these sites are enumerated by each override's HYPOTHESIS comments."
+  }
+ }
+}

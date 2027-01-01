@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Reconstructed from the recovered Assembly-CSharp IL for MassageModeUI
-// (ilspycmd -il dump: Awake RVA 0x70a30, OnDestroy 0x70c40, ResolveMode 0x70cb0,
-// EnterSM 0x70d70, ExitSM 0x70dd8, Find 0x7122c, Save 0x712c8, ApplyMove 0x717d4,
+// (ilspycmd -il dump: Awake RVA 0x70a30, OnDestroy 0x70ba8, ResolveMode 0x70bfc,
+// EnterSM 0x70d54, ExitSM 0x70dd8, Find 0x7122c, Save 0x712d4, ApplyMove 0x717d4,
 // Apply 0x71a20, .ctor 0x71d3c; ILSpy 11.3.0.10298 decompilation).
 // Nested Layout/Move data classes, Mode values, serialized fields, and the
 // show/hide/move/background application flow follow the recovered IL.

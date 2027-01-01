@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace WRMY.Lobby
 {
 	// Reconstructed from the recovered Assembly-CSharp IL (ilspycmd -il dump of
-	// WRMY.Lobby.StartButtonGlow, RVA 0x19e800..0x1a0108) plus the ILSpy C#
+	// WRMY.Lobby.StartButtonGlow, RVA 0x19e8b8..0x1a015c) plus the ILSpy C#
 	// decompilation. Every method below exists in the recovered IL; blocks where
 	// the Cpp2IL lift lost a value (struct literals, Mathf calls) are marked
 	// HYPOTHESIS with the reasoning inline.
