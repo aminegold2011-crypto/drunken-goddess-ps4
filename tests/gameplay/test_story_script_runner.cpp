@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -186,8 +187,10 @@ DG_TEST(fix12_story_runner_executes_battle_lose_with_remain_life_args) {
         DG_CHECK(!has_dialogue_key(*lp3, "EVE_022_000"));
     }
 
-    // RemainLife=1 matches no switch case (Case_0 default Value=0, Value=2,
-    // Value=3) so the switch selects no case and no EVE_02x dialogue plays.
+    // RemainLife=1 selects Case_0. CS_Battle_Lose export 25 serializes no
+    // Value property; original ctor BCS_ChobiCondition_RemainLife 0x144d92740
+    // writes Op=0 (Equal) and Value=1 (c7 43 3c 01 00 00 00), so the omitted
+    // Value defaults to 1 (docs/gameplay/search_rules_recovered.md U17).
     request.args.ints["RemainLife"] = 1;
     runner.run_script(request, [&completed] { ++completed; },
                       [&aborted] { ++aborted; });
@@ -197,15 +200,35 @@ DG_TEST(fix12_story_runner_executes_battle_lose_with_remain_life_args) {
         const story::OutputEvent* sw1 = find_switch(*lp1);
         DG_CHECK(sw1 != nullptr);
         if (sw1 != nullptr) {
-            DG_CHECK_EQ(payload_int(*sw1, "selected_case_index"), -1);
-            DG_CHECK_EQ(payload_int(*sw1, "selected_export_index"), -1);
+            DG_CHECK_EQ(payload_int(*sw1, "selected_case_index"), 0);
+            DG_CHECK_EQ(payload_int(*sw1, "selected_export_index"), 28);
         }
-        DG_CHECK(!has_dialogue_prefix(*lp1, "EVE_021_0"));
+        DG_CHECK(has_dialogue_key(*lp1, "EVE_021_000"));
+        DG_CHECK(has_dialogue_key(*lp1, "EVE_021_010"));
         DG_CHECK(!has_dialogue_prefix(*lp1, "EVE_022_"));
         DG_CHECK(!has_dialogue_prefix(*lp1, "EVE_023_"));
         DG_CHECK(lp1->class_count("BCS_ChobiCommand_StartSearchMode") == 1);
     }
-    DG_CHECK_EQ(completed, 3);
+
+    // RemainLife=0 matches no serialized Value (1/2/3) under Equal.
+    request.args.ints["RemainLife"] = 0;
+    runner.run_script(request, [&completed] { ++completed; },
+                      [&aborted] { ++aborted; });
+    const ScriptExecution* lp0 = runner.last_execution("CS_Battle_Lose");
+    DG_CHECK(lp0 != nullptr && lp0->finished && !lp0->faulted);
+    if (lp0 != nullptr) {
+        const story::OutputEvent* sw0 = find_switch(*lp0);
+        DG_CHECK(sw0 != nullptr);
+        if (sw0 != nullptr) {
+            DG_CHECK_EQ(payload_int(*sw0, "selected_case_index"), -1);
+            DG_CHECK_EQ(payload_int(*sw0, "selected_export_index"), -1);
+        }
+        DG_CHECK(!has_dialogue_prefix(*lp0, "EVE_021_0"));
+        DG_CHECK(!has_dialogue_prefix(*lp0, "EVE_022_"));
+        DG_CHECK(!has_dialogue_prefix(*lp0, "EVE_023_"));
+        DG_CHECK(lp0->class_count("BCS_ChobiCommand_StartSearchMode") == 1);
+    }
+    DG_CHECK_EQ(completed, 4);
     DG_CHECK_EQ(aborted, 0);
 }
 
@@ -518,8 +541,10 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     DG_CHECK_EQ(unknown_commands, 0);
     DG_CHECK(executed_commands > 1000);
 
-    // CS_Battle_Lose in the scenario receives RemainLife=GetLP() (LP=1 -> no
-    // switch case matches; the StartSearchMode(Win=false) command still runs).
+    // CS_Battle_Lose in the scenario receives RemainLife=GetLP() (LP=1 ->
+    // Case_0 export 28 because the omitted Value defaults to 1 per original
+    // ctor 0x144d92740; EVE_021_000/EVE_021_010 play, StartSearchMode still
+    // runs with Win=false).
     bool lose_arg_found = false;
     for (const StoryScriptRunner::Call& call : runner->calls()) {
         if (call.script == "CS_Battle_Lose" && call.args.ints.count("RemainLife") != 0 &&
@@ -534,9 +559,13 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
         const story::OutputEvent* sw = find_switch(*lose);
         DG_CHECK(sw != nullptr);
         if (sw != nullptr) {
-            DG_CHECK_EQ(payload_int(*sw, "selected_case_index"), -1);
+            DG_CHECK_EQ(payload_int(*sw, "selected_case_index"), 0);
+            DG_CHECK_EQ(payload_int(*sw, "selected_export_index"), 28);
         }
-        DG_CHECK(!has_dialogue_prefix(*lose, "EVE_021_0"));
+        DG_CHECK(has_dialogue_key(*lose, "EVE_021_000"));
+        DG_CHECK(has_dialogue_key(*lose, "EVE_021_010"));
+        DG_CHECK(!has_dialogue_prefix(*lose, "EVE_022_"));
+        DG_CHECK(!has_dialogue_prefix(*lose, "EVE_023_"));
         DG_CHECK_EQ(lose->class_count("BCS_ChobiCommand_StartSearchMode"), 1);
     }
 
@@ -575,5 +604,147 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
         DG_CHECK_EQ(win->class_count("BCS_ChobiCommand_HideOverkillBonus"), 1);
         DG_CHECK_EQ(win->class_count("BCS_ChobiCommand_ShowLevelUp"), 1);
         DG_CHECK(win->class_count("BCS_ChobiCommand_StartSearchMode") >= 1);
+    }
+}
+
+// fix12 helper agent-49 round 2: the decoded BCS_ChobiCondition_* predicates
+// evaluate against the RuntimeState snapshot (all 38 providers) instead of
+// falling through to always-false, and ScriptRunArgs.Ints overlay the state.
+DG_TEST(fix12_story_runner_evaluates_conditions_from_runtime_state) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+
+    // 1) CS_Battle_Lose Case_0 (export 25, Value omitted => 1): seeding
+    //    RuntimeState.search.remain_life=1 selects Case_0 without an arg.
+    {
+        StoryScriptRunner runner(library);
+        runner.condition_state().search.remain_life = 1;
+        runner.run_script("CS_Battle_Lose", false, [] {});
+        const ScriptExecution* lose = runner.last_execution("CS_Battle_Lose");
+        DG_CHECK(lose != nullptr && lose->finished && !lose->faulted);
+        if (lose != nullptr) {
+            const story::OutputEvent* sw = find_switch(*lose);
+            DG_CHECK(sw != nullptr);
+            if (sw != nullptr) {
+                DG_CHECK_EQ(payload_int(*sw, "selected_case_index"), 0);
+                DG_CHECK_EQ(payload_int(*sw, "selected_export_index"), 28);
+            }
+            DG_CHECK(has_dialogue_key(*lose, "EVE_021_000"));
+        }
+    }
+
+    // 2) Explicit ScriptRunArgs.RemainLife overlays the seeded state:
+    //    state remain_life=1, args RemainLife=3 -> Case_2 (export 30).
+    {
+        StoryScriptRunner runner(library);
+        runner.condition_state().search.remain_life = 1;
+        ScriptRequest request;
+        request.script_id = "CS_Battle_Lose";
+        request.args.ints["RemainLife"] = 3;
+        runner.run_script(request, [] {}, [] {});
+        const ScriptExecution* lose = runner.last_execution("CS_Battle_Lose");
+        DG_CHECK(lose != nullptr && lose->finished && !lose->faulted);
+        if (lose != nullptr) {
+            const story::OutputEvent* sw = find_switch(*lose);
+            DG_CHECK(sw != nullptr);
+            if (sw != nullptr) {
+                DG_CHECK_EQ(payload_int(*sw, "selected_case_index"), 2);
+                DG_CHECK_EQ(payload_int(*sw, "selected_export_index"), 30);
+            }
+            DG_CHECK(has_dialogue_key(*lose, "EVE_023_000"));
+        }
+    }
+
+    // 3) CS_Battle_Draw exec[24] Switch_1: FamTableLevel>=2 selects Case_0
+    //    (export 28); default table level 0 selects unconditional Case_1.
+    {
+        StoryScriptRunner runner(library);
+        runner.run_script("CS_Battle_Draw", false, [] {});
+        const ScriptExecution* draw0 = runner.last_execution("CS_Battle_Draw");
+        DG_CHECK(draw0 != nullptr && draw0->finished && !draw0->faulted);
+        if (draw0 != nullptr) {
+            const story::OutputEvent* sw = find_switch(*draw0);
+            DG_CHECK(sw != nullptr);
+            if (sw != nullptr) {
+                DG_CHECK_EQ(payload_int(*sw, "selected_case_index"), 1);
+                DG_CHECK_EQ(payload_int(*sw, "selected_export_index"), 29);
+            }
+        }
+        runner.condition_state().search.fam_table_level = 2;
+        runner.run_script("CS_Battle_Draw", false, [] {});
+        const ScriptExecution* draw2 = runner.last_execution("CS_Battle_Draw");
+        DG_CHECK(draw2 != nullptr && draw2->finished && !draw2->faulted);
+        if (draw2 != nullptr) {
+            const story::OutputEvent* sw = find_switch(*draw2);
+            DG_CHECK(sw != nullptr);
+            if (sw != nullptr) {
+                DG_CHECK_EQ(payload_int(*sw, "selected_case_index"), 0);
+                DG_CHECK_EQ(payload_int(*sw, "selected_export_index"), 28);
+            }
+        }
+    }
+
+    // 4) CS_EVENT_010_00 exec[7] If_1 (export 55) on FamOverkill: default
+    //    false skips TiltBoard/ShowOverkillBonus; seeding battle.fam_overkill
+    //    runs both; an explicit host evaluator overrides the state.
+    {
+        StoryScriptRunner runner(library);
+        runner.run_script("CS_EVENT_010_00", false, [] {});
+        const ScriptExecution* ev0 = runner.last_execution("CS_EVENT_010_00");
+        DG_CHECK(ev0 != nullptr && ev0->finished && !ev0->faulted);
+        if (ev0 != nullptr) {
+            // Unconditional top-level TiltBoard_1 (export 31, Reset=true) runs;
+            // the conditional TiltBoard_0 (export 32) + ShowOverkillBonus_0
+            // (export 27) from If_1 ThenCommands do not.
+            DG_CHECK_EQ(ev0->class_count("BCS_ChobiCommand_TiltBoard"), 1);
+            DG_CHECK_EQ(ev0->command_count("BCS_ChobiCommand_TiltBoard_1"), 1);
+            DG_CHECK_EQ(ev0->command_count("BCS_ChobiCommand_TiltBoard_0"), 0);
+            DG_CHECK_EQ(ev0->class_count("BCS_ChobiCommand_ShowOverkillBonus"), 0);
+        }
+        runner.condition_state().battle.fam_overkill = true;
+        runner.run_script("CS_EVENT_010_00", false, [] {});
+        const ScriptExecution* ev1 = runner.last_execution("CS_EVENT_010_00");
+        DG_CHECK(ev1 != nullptr && ev1->finished && !ev1->faulted);
+        if (ev1 != nullptr) {
+            DG_CHECK_EQ(ev1->class_count("BCS_ChobiCommand_TiltBoard"), 2);
+            DG_CHECK_EQ(ev1->command_count("BCS_ChobiCommand_TiltBoard_1"), 1);
+            DG_CHECK_EQ(ev1->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
+            DG_CHECK_EQ(ev1->class_count("BCS_ChobiCommand_ShowOverkillBonus"), 1);
+        }
+        runner.set_host_evaluator([](const std::string& class_name,
+                                     const story::Json&)
+                                      -> std::optional<bool> {
+            if (class_name == "BCS_ChobiCondition_FamOverkill") {
+                return false;
+            }
+            return std::nullopt;
+        });
+        runner.run_script("CS_EVENT_010_00", false, [] {});
+        const ScriptExecution* ev2 = runner.last_execution("CS_EVENT_010_00");
+        DG_CHECK(ev2 != nullptr && ev2->finished && !ev2->faulted);
+        if (ev2 != nullptr) {
+            DG_CHECK_EQ(ev2->class_count("BCS_ChobiCommand_TiltBoard"), 1);
+            DG_CHECK_EQ(ev2->command_count("BCS_ChobiCommand_TiltBoard_0"), 0);
+            DG_CHECK_EQ(ev2->class_count("BCS_ChobiCommand_ShowOverkillBonus"), 0);
+        }
+    }
+
+    // 5) evaluate_runtime_conditions=false restores the always-false fallback.
+    {
+        StoryScriptRunner::Options options;
+        options.evaluate_runtime_conditions = false;
+        StoryScriptRunner runner(library, options);
+        runner.condition_state().battle.fam_overkill = true;
+        runner.run_script("CS_EVENT_010_00", false, [] {});
+        const ScriptExecution* ev = runner.last_execution("CS_EVENT_010_00");
+        DG_CHECK(ev != nullptr && ev->finished && !ev->faulted);
+        if (ev != nullptr) {
+            DG_CHECK_EQ(ev->class_count("BCS_ChobiCommand_TiltBoard"), 1);
+            DG_CHECK_EQ(ev->command_count("BCS_ChobiCommand_TiltBoard_0"), 0);
+            DG_CHECK_EQ(ev->class_count("BCS_ChobiCommand_ShowOverkillBonus"), 0);
+        }
     }
 }

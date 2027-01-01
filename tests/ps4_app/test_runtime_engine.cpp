@@ -194,7 +194,13 @@ int main() {
   // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
   CHECK_STR(status.gameplay_trace_hash, std::string("0518e3a233655d38"));
   CHECK_EQ(status.gameplay_script_executions, 57);
-  CHECK_EQ(status.gameplay_script_commands, 1012LL);
+  // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
+  // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
+  // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
+  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130) and the
+  // scenario executes 1089 decoded commands (previously 1012 with every
+  // non-RemainLife condition hard-false).
+  CHECK_EQ(status.gameplay_script_commands, 1089LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));

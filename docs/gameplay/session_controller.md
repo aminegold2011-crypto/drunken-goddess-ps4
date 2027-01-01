@@ -290,7 +290,7 @@ members in `bar_rules.h`, 6 removed), `scoring_hooks.victory_coin_reward`,
 
 | Interface | Methods | Memory adapter |
 | --- | --- | --- |
-| `ScriptRunner` | `run_script(id, async, done)`, `run_script(ScriptRequest{script_id, async, args}, done, on_aborted)`, `pump()`, `has_pending()` | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async, args}`, can defer async completion; `StoryScriptRunner` runs the decoded EventScript through `dg::story::ScriptVm` with `CBS_ScriptArgs` and exposes executed command events. `run_full_round_scenario(seed, runner)`, `dg_playthrough`, `RuntimeEngine::launch_gameplay` and `dg_gameplay_session_trace` wire `StoryScriptRunner` over `analysis/gameplay/story_bundle.json`; the record-only memory runner remains only the unit-test/default fallback |
+| `ScriptRunner` | `run_script(id, async, done)`, `run_script(ScriptRequest{script_id, async, args}, done, on_aborted)`, `pump()`, `has_pending()` | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async, args}`, can defer async completion; `StoryScriptRunner` runs the decoded EventScript through `dg::story::ScriptVm` with `CBS_ScriptArgs` and exposes executed command events. Its default host evaluator reads the 38 `BCS_ChobiCondition_*` providers over `condition_state()` (`dg::event_runtime::RuntimeState`, seeded per call by matching `ScriptRunArgs.Ints` keys); `options.evaluate_runtime_conditions=false` restores the always-false fallback. `run_full_round_scenario(seed, runner)`, `dg_playthrough`, `RuntimeEngine::launch_gameplay` and `dg_gameplay_session_trace` wire `StoryScriptRunner` over `analysis/gameplay/story_bundle.json`; the record-only memory runner remains only the unit-test/default fallback |
 | `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=3, level=1, difficulty Normal) |
 | `PresentationService` | widget show/hide, text, audio, sequence, camera mode/fade, choice dialog, coin display, draw cards | `MemoryPresentationService` records `Event{kind, detail}` |
 | `SearchModeService` | `start(arg_a, arg_b)` | `MemorySearchModeService` records calls |
@@ -358,16 +358,24 @@ trailers):
 p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 562-entry golden
 above; the older r15/r15-p87/p95 traces are historical only. With fix12 F8 the
 same run executes the 57 dispatched session scripts through `StoryScriptRunner`
-over the decoded bundle: `script_executions=57`, `script_commands_executed=1012`,
+over the decoded bundle: `script_executions=57`, `script_commands_executed=1089`,
 `script_faults=0` (reported by `dg_playthrough` and asserted by
 `tests/gameplay/test_story_script_runner.cpp` and
 `tests/ps4_app/test_runtime_engine.cpp`), while stdout remains byte-identical to
-the committed golden.
+the committed golden. `StoryScriptRunner` evaluates every decoded
+`BCS_ChobiCondition_*` predicate over a `dg::event_runtime::RuntimeState`
+snapshot (all 38 providers; explicit `set_host_evaluator` overrides and
+`ScriptRunArgs.Ints` overlay the matching fields) and uses `Value=1` when an
+export omits `Value` (original ctors `0x144d92740`/`0x144d91930`/`0x144d90a20`/
+`0x144d90c90`/`0x144d916e0` write `Op=0`, `Value=1`), so `CS_Battle_Win`
+`Switch_0` takes `CurrentPhase==0` (case export 130) in the default scenario:
+1089 commands instead of the previous 1012 recorded when every non-RemainLife
+condition fell through to false.
 
 ## 10. Tests and verification
 
 - `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **35/35** tests; evidence,
+- Session target `dg_gameplay_session_tests`: **36/36** tests; evidence,
   flow, results, decoded-script runner (fix12 F8), and scenario golden with
   562 entries/32 ticks/hash `0518e3a233655d38`, seed sensitivity, all 57
   transition counts.

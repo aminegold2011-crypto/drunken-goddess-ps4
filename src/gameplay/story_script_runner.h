@@ -29,6 +29,7 @@
 #include <string_view>
 #include <vector>
 
+#include "dg/event_runtime/condition_providers.hpp"
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
 
@@ -80,6 +81,17 @@ public:
         int max_steps = 200000;
         std::uint64_t random_seed = 12345;
         bool strict_unknown_commands = false;
+        // Evaluate BCS_ChobiCondition_* predicates over a dg::event_runtime
+        // RuntimeState snapshot (all 38 decoded providers) when no host
+        // evaluator overrides the class. Default true; false restores the
+        // always-false fallback for tests that assert missing-provider
+        // behaviour.
+        bool evaluate_runtime_conditions = true;
+        // Optional shared state backing the default evaluator. When null the
+        // runner creates its own state via
+        // dg::event_runtime::make_runtime_state() (game_level=1,
+        // challenge_bgm_level=1, battle/phase/progress flags at defaults).
+        std::shared_ptr<dg::event_runtime::RuntimeState> condition_state;
     };
 
     struct Call {
@@ -98,6 +110,17 @@ public:
 
     void set_host_evaluator(HostEvaluator evaluator) {
         host_evaluator_ = std::move(evaluator);
+    }
+
+    // Runtime state read by the default BCS_ChobiCondition_* evaluator.
+    // Callers (session/playthrough/runtime_engine) can seed it from the live
+    // session (game_level, fam_table_level, fam_overkill, current_phase, ...)
+    // and ScriptRunArgs.Ints overlay the matching fields per invocation.
+    dg::event_runtime::RuntimeState& condition_state() {
+        return *condition_state_;
+    }
+    const dg::event_runtime::RuntimeState& condition_state() const {
+        return *condition_state_;
     }
 
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
@@ -129,6 +152,7 @@ private:
 
     std::shared_ptr<const dg::story::ScriptLibrary> library_;
     Options options_;
+    std::shared_ptr<dg::event_runtime::RuntimeState> condition_state_;
     HostEvaluator host_evaluator_;
     std::vector<Call> calls_;
     std::vector<ScriptExecution> executions_;

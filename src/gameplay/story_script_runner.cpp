@@ -54,10 +54,20 @@ int parse_compare_op(const Json& properties) {
     return 0;
 }
 
+// Original exe constructors of the Op/Value condition classes write
+// byte[obj+0x38] = 0 (ECBS_CompareOp::Equal) and dword[obj+0x3c] = 1, so an
+// export that omits Value (for example CS_Battle_Lose export 25
+// BCS_ChobiCondition_RemainLife Case_0) compares against 1, never 0:
+//   0x144d92740 RemainLife      c6 43 38 00 / c7 43 3c 01 00 00 00
+//   0x144d91930 GameLevel       c6 43 38 00 / c7 43 3c 01 00 00 00
+//   0x144d90a20 ChallengeBGMLevel (same bytes)
+//   0x144d90c90 CurrentPhase    (same bytes)
+//   0x144d916e0 FamTableLevel   (same bytes)
+// docs/gameplay/search_rules_recovered.md U17 documents the same default.
 int64_t condition_expected_value(const Json& properties) {
     const Json* value = properties.find("Value");
-    if (value == nullptr) {
-        return 0;
+    if (value == nullptr || value->is_null()) {
+        return 1;
     }
     if (value->is_integer()) {
         return value->as_int();
@@ -65,7 +75,7 @@ int64_t condition_expected_value(const Json& properties) {
     if (value->is_real()) {
         return static_cast<int64_t>(value->as_double());
     }
-    return 0;
+    return 1;
 }
 
 bool compare_int_condition(const Json& properties, int64_t actual) {
@@ -78,6 +88,48 @@ bool compare_int_condition(const Json& properties, int64_t actual) {
         case 4: return actual > expected;
         case 5: return actual >= expected;
         default: return actual == expected;
+    }
+}
+
+// Overlays decoded CBS_ScriptArgs.Ints onto the runtime condition state so
+// the default BCS_ChobiCondition_* evaluator sees the same values the native
+// conditions read (for example RemainLife=GetLP() at BustPlayer K[1542]/K[1579]).
+void apply_script_args(const ScriptRunArgs& args,
+                       dg::event_runtime::RuntimeState& state) {
+    for (const auto& [key, value] : args.ints) {
+        if (key == "RemainLife") {
+            state.search.remain_life = value;
+        } else if (key == "GameLevel") {
+            state.search.game_level = value;
+        } else if (key == "FamTableLevel") {
+            state.search.fam_table_level = value;
+        } else if (key == "ChallengeBGMLevel") {
+            state.search.challenge_bgm_level = value;
+        } else if (key == "CurrentPhase") {
+            state.battle.current_phase = value;
+        } else if (key == "FamAlcoholPercent") {
+            state.battle.fam_alcohol_percent = value;
+        } else if (key == "CurrentTurn") {
+            state.battle.current_turn = value != 0;
+        } else if (key == "FamOverkill") {
+            state.battle.fam_overkill = value != 0;
+        } else if (key == "FamInRoom") {
+            state.search.fam_in_room = value != 0;
+        } else if (key == "FamRetreatOnWin") {
+            state.battle.fam_retreat_on_win = value != 0;
+        } else if (key == "KeyItemSpitOnWin") {
+            state.battle.key_item_spit_on_win = value != 0;
+        } else if (key == "KeyItemsReturnOnWin") {
+            state.battle.key_items_return_on_win = value != 0;
+        } else if (key == "AdvanceConditionMetOnWin") {
+            state.battle.advance_condition_met_on_win = value != 0;
+        } else if (key == "AfterRetry") {
+            state.battle.after_retry = value != 0;
+        } else if (key == "LevelAdvanced") {
+            state.battle.level_advanced = value != 0;
+        } else if (key == "DemoBuild") {
+            state.search.demo_build = value != 0;
+        }
     }
 }
 
@@ -129,7 +181,12 @@ StoryScriptRunner::StoryScriptRunner(
 
 StoryScriptRunner::StoryScriptRunner(
     std::shared_ptr<const dg::story::ScriptLibrary> library, Options options)
-    : library_(std::move(library)), options_(options) {}
+    : library_(std::move(library)), options_(options) {
+    condition_state_ = options_.condition_state
+                           ? options_.condition_state
+                           : std::make_shared<dg::event_runtime::RuntimeState>(
+                                 dg::event_runtime::make_runtime_state());
+}
 
 void StoryScriptRunner::run_script(std::string_view script_id, bool async,
                                    ScriptDone done) {
@@ -228,23 +285,40 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     }
     const ScriptRunArgs args = request.args;
     const HostEvaluator* host = &host_evaluator_;
-    vm.conditions().evaluator = [args, host](
+    // Default host evaluator: evaluate every decoded BCS_ChobiCondition_*
+    // predicate over a RuntimeState snapshot (the same 38 providers as
+    // dg::event_runtime::RuntimeStateConditionProvider) instead of falling
+    // through to always-false when no call-site evaluator is installed. An
+    // explicitly installed host_evaluator_ overrides the state per class.
+    dg::event_runtime::RuntimeState state = *condition_state_;
+    apply_script_args(args, state);
+    const bool runtime_conditions = options_.evaluate_runtime_conditions;
+    vm.conditions().evaluator = [args, host, state = std::move(state),
+                                 runtime_conditions](
                                     const std::string& class_name,
                                     const Json& properties)
         -> std::optional<bool> {
+        if (host != nullptr && *host) {
+            const std::optional<bool> overridden =
+                (*host)(class_name, properties);
+            if (overridden.has_value()) {
+                return overridden;
+            }
+        }
         if (class_name == "BCS_ChobiCondition_RemainLife") {
             // CS_Battle_Lose Switch_1 (export 39): the cases test
-            // RemainLife against Value=2 / Value=3 with the default Equal op.
+            // RemainLife against Value=1 (omitted, ctor default), 2 and 3
+            // with the default Equal op.
             const auto it = args.ints.find("RemainLife");
-            if (it == args.ints.end()) {
-                return false;
+            if (it != args.ints.end()) {
+                return compare_int_condition(properties, it->second);
             }
-            return compare_int_condition(properties, it->second);
         }
-        if (host != nullptr && *host) {
-            return (*host)(class_name, properties);
+        if (!runtime_conditions) {
+            return std::nullopt;
         }
-        return std::nullopt;
+        return dg::event_runtime::evaluate_runtime_condition(state, class_name,
+                                                             properties);
     };
 
     execution.found = true;

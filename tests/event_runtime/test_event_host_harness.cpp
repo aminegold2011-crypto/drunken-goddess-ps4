@@ -834,15 +834,19 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(result_a.scripts, 126);
     CHECK_EQ(result_a.finished, 126);
     CHECK_EQ(result_a.faulted, 0);
-    CHECK_EQ(result_a.events, 3235);
+    // fix12 helper agent-49 round 2: BCS_ChobiCondition_* Value defaults to 1
+    // when omitted (original exe ctors 0x144d92740/0x144d91930/0x144d90a20/
+    // 0x144d90c90/0x144d916e0 write Op=0, Value=1; U17), changing the
+    // default-state branch choices vs the old Value=0 default.
+    CHECK_EQ(result_a.events, 3239);
     CHECK_EQ(result_a.diagnostics, 30);
-    CHECK_EQ(result_a.commands_executed, 4835);
+    CHECK_EQ(result_a.commands_executed, 4839);
     CHECK_EQ(result_a.unknown_commands, 0);
     CHECK(result_a.unknown_classes.empty());
     CHECK_EQ(result_a.records_sha256,
-             std::string("c2fa2917d0c0f4ac6b281c29416605ded5705747b936c7081c4c4324cb5716ae"));
+             std::string("b176bf907cb8ce1e2659cfb66ac85f1ee904833d86879fc624888d49ed719aa3"));
     CHECK_EQ(story::trace_hash_hex(result_a.suite_trace_hash),
-             std::string("e696e05817b276ce"));
+             std::string("3810197547e04334"));
     CHECK_EQ(result_a.script_summaries.size(), std::size_t(126));
 
     std::vector<Json> records;
@@ -883,7 +887,7 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
              std::string(er::kTraceSchema));
     CHECK_EQ(suite.find("scripts")->as_int(), int64_t(126));
     CHECK_EQ(suite.find("finished")->as_int(), int64_t(126));
-    CHECK_EQ(suite.find("events")->as_int(), int64_t(3235));
+    CHECK_EQ(suite.find("events")->as_int(), int64_t(3239));
     CHECK_EQ(suite.find("unknown_commands")->as_int(), int64_t(0));
     CHECK_EQ(record_string(suite, "records_sha256"),
              result_a.records_sha256);
@@ -892,7 +896,7 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(suite.find("strict_unknown_commands")->as_bool(), false);
     CHECK_EQ(suite.find("stop_on_missing_script")->as_bool(), false);
     CHECK_EQ(record_string(suite, "bundle_sha256"), std::string("test-bundle"));
-    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(216));
+    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(184));
     CHECK_EQ(suite.find("conditions_unhandled")->as_int(), int64_t(0));
 
     // Recompute records SHA-256 from the JSONL records before suite_summary.
@@ -949,22 +953,22 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(result_a.scripts, 126);
     CHECK_EQ(result_a.finished, 126);
     CHECK_EQ(result_a.faulted, 0);
-    CHECK_EQ(result_a.events, 3155);
+    CHECK_EQ(result_a.events, 3159);
     CHECK_EQ(result_a.diagnostics, 30);
-    CHECK_EQ(result_a.commands_executed, 4724);
+    CHECK_EQ(result_a.commands_executed, 4728);
     CHECK_EQ(result_a.unknown_commands, 0);
     CHECK(result_a.unknown_classes.empty());
     CHECK_EQ(result_a.records_sha256,
-             std::string("a8f64b3554295d8bfa48d7947640d66c21d8db37928ded533fa8b834be942cb1"));
+             std::string("cf108795595644ba029cebd2de25e470ac63e1ad18343396871c942bf85c445e"));
     CHECK_EQ(story::trace_hash_hex(result_a.suite_trace_hash),
-             std::string("e506efa8af532404"));
+             std::string("ec621f9ab3643c82"));
 
     std::vector<Json> records;
     std::string parse_error;
     REQUIRE(parse_jsonl(out_a.str(), records, parse_error));
     const Json& suite = records.back();
     CHECK_EQ(suite.find("isolated")->as_bool(), false);
-    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(217));
+    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(185));
     CHECK_EQ(suite.find("conditions_unhandled")->as_int(), int64_t(0));
 
     // Static corpus vs execution: CS_Serach_ConfirmFinishSearch references

@@ -171,6 +171,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
       dg_scoring
       dg_fam_runtime
       dg_story
+      dg_event_runtime
     PRIVATE
       dg_warnings
   )
