@@ -822,8 +822,6 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_dialogue_events = routed.count_category("dialogue");
         status.gameplay_wait_events = routed.count_category("wait");
       }
-      status.gameplay_script_show_overkill_bonus_commands =
-          show_overkill_commands;
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, std::move(session_policies));

@@ -43,6 +43,13 @@ int trace_index(const SessionContext& ctx, std::string_view action,
         }
         if (!detail_sub.empty() &&
             entry.detail.find(detail_sub) == std::string::npos) {
+            continue;
+        }
+        return static_cast<int>(i);
+    }
+    return -1;
+}
+
 int find_trace(const SessionContext& ctx, std::string_view action,
                std::string_view detail_sub = {}) {
     for (std::size_t i = 0; i < ctx.trace.size(); ++i) {
