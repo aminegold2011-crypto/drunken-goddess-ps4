@@ -1,0 +1,127 @@
+UpdateCTestConfiguration  from :C:/dgps4-a48/work/build_fix12c_a48/DartConfiguration.tcl
+Test project C:/dgps4-a48/work/build_fix12c_a48
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 137
+    Start 137: gameplay.session_controller
+
+137: Test command: C:\dgps4-a48\work\build_fix12c_a48\bin\dg_gameplay_session_tests.exe
+137: Working Directory: C:/dgps4-a48/work/build_fix12c_a48/tests/gameplay
+137: Test timeout computed to be: 10000000
+137: Running 51 dg_gameplay_session tests
+137: [ RUN  ] fix12_story_runner_executes_battle_lose_with_remain_life_args
+137: [  OK  ] fix12_story_runner_executes_battle_lose_with_remain_life_args
+137: [ RUN  ] fix12_story_runner_executes_event_020_and_game_over
+137: [  OK  ] fix12_story_runner_executes_event_020_and_game_over
+137: [ RUN  ] fix12_bust_player_story_runner_args_and_t25
+137: [  OK  ] fix12_bust_player_story_runner_args_and_t25
+137: [ RUN  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+137: [  OK  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+137: [ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+137: [  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+137: [ RUN  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+137: [  OK  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+137: [ RUN  ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner
+137: [  OK  ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner
+137: [ RUN  ] fix12_story_runner_evaluates_conditions_from_runtime_state
+137: [  OK  ] fix12_story_runner_evaluates_conditions_from_runtime_state
+137: [ RUN  ] fix12_story_runner_faulted_script_uses_on_aborted
+137: [  OK  ] fix12_story_runner_faulted_script_uses_on_aborted
+137: [ RUN  ] fix12_story_runner_unfinished_script_aborts_t23
+137: [  OK  ] fix12_story_runner_unfinished_script_aborts_t23
+137: [ RUN  ] fix12_f7_ending_flow_decoded_script_effects_applied_once
+137: [  OK  ] fix12_f7_ending_flow_decoded_script_effects_applied_once
+137: [ RUN  ] r15_full_round_scenario_golden
+137: [  OK  ] r15_full_round_scenario_golden
+137: [ RUN  ] r15_reduce_alcohol_primary_and_secondary_flow
+137: [  OK  ] r15_reduce_alcohol_primary_and_secondary_flow
+137: [ RUN  ] r15_custom_deck_and_first_cheers
+137: [  OK  ] r15_custom_deck_and_first_cheers
+137: [ RUN  ] r15_coin_flip_branches
+137: [  OK  ] r15_coin_flip_branches
+137: [ RUN  ] r15_cheer_bust_routing_player
+137: [  OK  ] r15_cheer_bust_routing_player
+137: [ RUN  ] r15_cheer_bust_routing_bartender_and_both
+137: [  OK  ] r15_cheer_bust_routing_bartender_and_both
+137: [ RUN  ] r15_bust_player_decision_branches
+137: [  OK  ] r15_bust_player_decision_branches
+137: [ RUN  ] r15_game_over_growth_and_navigation
+137: [  OK  ] r15_game_over_growth_and_navigation
+137: [ RUN  ] fix12_f5_gameover_waits_for_script_completion
+137: [  OK  ] fix12_f5_gameover_waits_for_script_completion
+137: [ RUN  ] fix12_f5_gameover_growth_lifecycle_order_and_level_up
+137: [  OK  ] fix12_f5_gameover_growth_lifecycle_order_and_level_up
+137: [ RUN  ] fix12_f5_gameover_level_up_only_notifies_without_choice
+137: [  OK  ] fix12_f5_gameover_level_up_only_notifies_without_choice
+137: [ RUN  ] fix12_f5_gameover_challenge_choice_only_lifecycle
+137: [  OK  ] fix12_f5_gameover_challenge_choice_only_lifecycle
+137: [ RUN  ] fix12_f5_gameover_skip_growth_event
+137: [  OK  ] fix12_f5_gameover_skip_growth_event
+137: [ RUN  ] fix12_f5_gameover_retry_title_use_both_fade_fields
+137: [  OK  ] fix12_f5_gameover_retry_title_use_both_fade_fields
+137: [ RUN  ] r15_progress_add_battle_xp_recovered_semantics
+137: [  OK  ] r15_progress_add_battle_xp_recovered_semantics
+137: [ RUN  ] r15_ending_family_flows
+137: [  OK  ] r15_ending_family_flows
+137: [ RUN  ] r15_pause_menu_block_and_open
+137: [  OK  ] r15_pause_menu_block_and_open
+137: [ RUN  ] p86_recovered_victory_coin_default_in_session
+137: [  OK  ] p86_recovered_victory_coin_default_in_session
+137: [ RUN  ] fix12_cheer_overkill_wiring_states_hooks_and_observer
+137: [  OK  ] fix12_cheer_overkill_wiring_states_hooks_and_observer
+137: [ RUN  ] fix12_bust_both_draw_coin_flow_deferred
+137: [  OK  ] fix12_bust_both_draw_coin_flow_deferred
+137: [ RUN  ] fix12_bustbartender_result_lifecycle_and_script_choice
+137: [  OK  ] fix12_bustbartender_result_lifecycle_and_script_choice
+137: [ RUN  ] r15_map_entry_new_game_sync_and_trace
+137: [  OK  ] r15_map_entry_new_game_sync_and_trace
+137: [ RUN  ] r15_map_entry_new_game_deferred_async
+137: [  OK  ] r15_map_entry_new_game_deferred_async
+137: [ RUN  ] r15_map_entry_continue_and_direct_branches
+137: [  OK  ] r15_map_entry_continue_and_direct_branches
+137: [ RUN  ] r15_install_and_enter_state_entrypoints
+137: [  OK  ] r15_install_and_enter_state_entrypoints
+137: [ RUN  ] r15_play_drink_to_board_cancel_reroll_accept
+137: [  OK  ] r15_play_drink_to_board_cancel_reroll_accept
+137: [ RUN  ] r15_trick_card_and_glass_selection
+137: [  OK  ] r15_trick_card_and_glass_selection
+137: [ RUN  ] r15_select_glass_bartender_branches
+137: [  OK  ] r15_select_glass_bartender_branches
+137: [ RUN  ] r15_selected_glass_both_turn_end_and_cheer_pop
+137: [  OK  ] r15_selected_glass_both_turn_end_and_cheer_pop
+137: [ RUN  ] r15_suggest_change_rules_paths
+137: [  OK  ] r15_suggest_change_rules_paths
+137: [ RUN  ] r15_draw_card_and_choice_skill_item
+137: [  OK  ] r15_draw_card_and_choice_skill_item
+137: [ RUN  ] r15_evidence_state_table_matches_b05_json
+137: [  OK  ] r15_evidence_state_table_matches_b05_json
+137: [ RUN  ] r15_evidence_transition_table_matches_b05_json
+137: [  OK  ] r15_evidence_transition_table_matches_b05_json
+137: [ RUN  ] r15_names_enums_and_state_factories
+137: [  OK  ] r15_names_enums_and_state_factories
+137: [ RUN  ] r15_map_entry_option_parser
+137: [  OK  ] r15_map_entry_option_parser
+137: [ RUN  ] r15_memory_services
+137: [  OK  ] r15_memory_services
+137: [ RUN  ] r15_default_policies_and_rig_merge
+137: [  OK  ] r15_default_policies_and_rig_merge
+137: [ RUN  ] r15_title_handoff_helpers
+137: [  OK  ] r15_title_handoff_helpers
+137: [ RUN  ] r15_trace_format_and_hash
+137: [  OK  ] r15_trace_format_and_hash
+137: [ RUN  ] fix12c_f6_retry_open_level_witness_table
+137: fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+137: [  OK  ] fix12c_f6_retry_open_level_witness_table
+137: Summary: 51/51 tests passed, 0 failed checks
+1/1 Test #137: gameplay.session_controller ......   Passed    0.07 sec
+
+The following tests passed:
+	gameplay.session_controller
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.09 sec

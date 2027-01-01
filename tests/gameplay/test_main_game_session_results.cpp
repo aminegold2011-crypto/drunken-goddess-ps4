@@ -1674,6 +1674,136 @@ DG_TEST(r15_progress_add_battle_xp_recovered_semantics) {
             DG_CHECK_EQ(progress.get_lp(), 0);
             DG_CHECK_EQ(progress.max_lp(), 0);
         }
+        {
+            // fix12c helper agent-48 independent grid: DT_PlayerLevelStatus
+            // cumulative XP thresholds and LP column transcribed from
+            // analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json
+            // (sha256 f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf;
+            // row fields XPToThisLevel +0x08, XPToThisLevelHard +0x0c, LP +0x1c).
+            // Reset (ResetOrTransitionCore reset path @0x144e11148..0x144e111ff)
+            // and StartNewGameWithDifficulty 0x144e13350 (+0x254 written before
+            // the reset call) must map XP -> level via the cumulative row
+            // thresholds and then LP=MaxLP=row.LP raw (ApplyLevelRow 0x144e05e50).
+            static constexpr int kCumNormal[21] = {0, 0, 30, 63, 100, 141, 186,
+                236, 290, 349, 413, 482, 557, 637, 723, 815, 913, 1018,
+                1129, 1247, 1372};
+            static constexpr int kCumHard[21] = {0, 0, 33, 71, 115, 165, 222,
+                286, 357, 436, 523, 619, 724, 838, 962, 1096, 1241, 1397,
+                1564, 1743, 1934};
+            static constexpr int kLp[21] = {0, 0, 0, 1, 1, 1, 2, 2, 2, 2,
+                3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3};
+            const int xps[] = {-25, 0, 1, 29, 30, 32, 33, 62, 63, 70, 71,
+                99, 100, 140, 141, 185, 186, 412, 413, 1371, 1372, 1933,
+                1934, 1999, 100000,
+                std::numeric_limits<int>::max()};
+            int grid_checks = 0;
+            for (int di = 0; di < 2; ++di) {
+                const scoring::Difficulty diff =
+                    di == 0 ? scoring::Difficulty::Normal
+                            : scoring::Difficulty::Hard;
+                const int* cum = di == 0 ? kCumNormal : kCumHard;
+                for (int xp : xps) {
+                    const int clamped = std::max(0, xp);
+                    int want_level = 1;
+                    for (int lvl = 2; lvl <= 20; ++lvl) {
+                        if (cum[lvl] <= clamped) want_level = lvl;
+                    }
+                    const int want_lp = kLp[want_level];
+                    // reset_progress_for_new_game(): difficulty byte kept.
+                    ProgressSnapshot snap;
+                    snap.total_xp = xp;
+                    snap.player_level = 7;  // stale; recomputed from XP
+                    snap.lp = 9;
+                    snap.max_lp = 9;
+                    snap.difficulty = diff;
+                    MemoryProgressService progress(snap);
+                    progress.reset_progress_for_new_game();
+                    DG_CHECK_EQ(progress.total_xp(), clamped);
+                    DG_CHECK_EQ(progress.player_level(), want_level);
+                    DG_CHECK_EQ(progress.get_lp(), want_lp);
+                    DG_CHECK_EQ(progress.max_lp(), want_lp);
+                    // start_new_game_with_difficulty(diff): same recompute.
+                    ProgressSnapshot snap2;
+                    snap2.total_xp = xp;
+                    snap2.player_level = 1;
+                    snap2.lp = 5;
+                    snap2.max_lp = 5;
+                    snap2.difficulty = diff == scoring::Difficulty::Normal
+                                           ? scoring::Difficulty::Hard
+                                           : scoring::Difficulty::Normal;
+                    MemoryProgressService progress2(snap2);
+                    progress2.start_new_game_with_difficulty(diff);
+                    DG_CHECK(progress2.difficulty() == diff);
+                    DG_CHECK_EQ(progress2.total_xp(), clamped);
+                    DG_CHECK_EQ(progress2.player_level(), want_level);
+                    DG_CHECK_EQ(progress2.get_lp(), want_lp);
+                    DG_CHECK_EQ(progress2.max_lp(), want_lp);
+                    grid_checks += 8;
+                }
+            }
+            DG_CHECK_EQ(grid_checks,
+                        static_cast<int>(sizeof(xps) / sizeof(xps[0])) * 16);
+            // GetDifficulty 0x144e0aad0 final-level override (rule GameLevelCount
+            // 5): current_game_level==5 forces Hard in the reset recompute even
+            // when the stored byte is Normal.  StartNewGameWithDifficulty writes
+            // +0x254 before the reset call but neither recovered function writes
+            // +0x19c, so a New Game call while +0x19c==5 recomputes as Hard.
+            {
+                ProgressSnapshot snap;
+                snap.total_xp = 63;
+                snap.player_level = 1;
+                snap.lp = 0;
+                snap.max_lp = 0;
+                snap.difficulty = scoring::Difficulty::Normal;
+                snap.current_game_level = 4;
+                MemoryProgressService progress(snap);
+                progress.reset_progress_for_new_game();
+                DG_CHECK_EQ(progress.player_level(), 3);  // Normal cum 63
+                DG_CHECK_EQ(progress.get_lp(), 1);
+                progress.set_current_game_level(5);
+                progress.reset_progress_for_new_game();
+                DG_CHECK_EQ(progress.player_level(), 2);  // Hard: 63 < 71
+                DG_CHECK_EQ(progress.get_lp(), 0);
+                DG_CHECK_EQ(progress.max_lp(), 0);
+                progress.start_new_game_with_difficulty(
+                    scoring::Difficulty::Normal);
+                DG_CHECK(progress.difficulty() == scoring::Difficulty::Normal);
+                DG_CHECK_EQ(progress.current_game_level(), 5);
+                DG_CHECK_EQ(progress.player_level(), 2);  // override still Hard
+                DG_CHECK_EQ(progress.get_lp(), 0);
+                // Hard byte at XP=71 -> level 3 LP=1; Normal byte while cgl==5
+                // still computes with Hard thresholds (71 -> level 3 LP=1).
+                snap.total_xp = 71;
+                snap.current_game_level = 4;
+                MemoryProgressService p2(snap);
+                p2.start_new_game_with_difficulty(scoring::Difficulty::Hard);
+                DG_CHECK_EQ(p2.player_level(), 3);
+                DG_CHECK_EQ(p2.get_lp(), 1);
+                p2.set_current_game_level(5);
+                p2.start_new_game_with_difficulty(scoring::Difficulty::Normal);
+                DG_CHECK(p2.difficulty() == scoring::Difficulty::Normal);
+                DG_CHECK_EQ(p2.player_level(), 3);
+                DG_CHECK_EQ(p2.get_lp(), 1);
+            }
+            // INT_MAX XP clamps at level 20 LP 3 in both modes (no overflow in
+            // effective_total_xp / CalcLevelForXP).
+            {
+                ProgressSnapshot snap;
+                snap.total_xp = std::numeric_limits<int>::max();
+                snap.player_level = 1;
+                snap.lp = 0;
+                snap.max_lp = 0;
+                snap.difficulty = scoring::Difficulty::Hard;
+                snap.current_game_level = 5;
+                MemoryProgressService progress(snap);
+                progress.reset_progress_for_new_game();
+                DG_CHECK_EQ(progress.total_xp(),
+                            std::numeric_limits<int>::max());
+                DG_CHECK_EQ(progress.player_level(), 20);
+                DG_CHECK_EQ(progress.get_lp(), 3);
+                DG_CHECK_EQ(progress.max_lp(), 3);
+            }
+        }
     }
     {
         // GameOver end-to-end: WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()).

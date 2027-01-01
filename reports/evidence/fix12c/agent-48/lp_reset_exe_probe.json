@@ -1,0 +1,1529 @@
+{
+  "byte_anchors": {
+    "checked": 163,
+    "matched": 163,
+    "mismatches": []
+  },
+  "datatable": {
+    "asset": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+    "cumulative_hard": [
+      0,
+      33,
+      71,
+      115,
+      165,
+      222,
+      286,
+      357,
+      436,
+      523,
+      619,
+      724,
+      838,
+      962,
+      1096,
+      1241,
+      1397,
+      1564,
+      1743,
+      1934
+    ],
+    "cumulative_normal": [
+      0,
+      30,
+      63,
+      100,
+      141,
+      186,
+      236,
+      290,
+      349,
+      413,
+      482,
+      557,
+      637,
+      723,
+      815,
+      913,
+      1018,
+      1129,
+      1247,
+      1372
+    ],
+    "layout_ok": true,
+    "lp_bands": {
+      "1-2": [
+        0
+      ],
+      "10-20": [
+        3
+      ],
+      "3-5": [
+        1
+      ],
+      "6-9": [
+        2
+      ]
+    },
+    "lp_bands_ok": true,
+    "lp_by_level": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+    "row_count": 20,
+    "rows": [
+      {
+        "level": 1,
+        "lp": 0,
+        "xp_to_this_level": 0,
+        "xp_to_this_level_hard": 0
+      },
+      {
+        "level": 2,
+        "lp": 0,
+        "xp_to_this_level": 30,
+        "xp_to_this_level_hard": 33
+      },
+      {
+        "level": 3,
+        "lp": 1,
+        "xp_to_this_level": 33,
+        "xp_to_this_level_hard": 38
+      },
+      {
+        "level": 4,
+        "lp": 1,
+        "xp_to_this_level": 37,
+        "xp_to_this_level_hard": 44
+      },
+      {
+        "level": 5,
+        "lp": 1,
+        "xp_to_this_level": 41,
+        "xp_to_this_level_hard": 50
+      },
+      {
+        "level": 6,
+        "lp": 2,
+        "xp_to_this_level": 45,
+        "xp_to_this_level_hard": 57
+      },
+      {
+        "level": 7,
+        "lp": 2,
+        "xp_to_this_level": 50,
+        "xp_to_this_level_hard": 64
+      },
+      {
+        "level": 8,
+        "lp": 2,
+        "xp_to_this_level": 54,
+        "xp_to_this_level_hard": 71
+      },
+      {
+        "level": 9,
+        "lp": 2,
+        "xp_to_this_level": 59,
+        "xp_to_this_level_hard": 79
+      },
+      {
+        "level": 10,
+        "lp": 3,
+        "xp_to_this_level": 64,
+        "xp_to_this_level_hard": 87
+      },
+      {
+        "level": 11,
+        "lp": 3,
+        "xp_to_this_level": 69,
+        "xp_to_this_level_hard": 96
+      },
+      {
+        "level": 12,
+        "lp": 3,
+        "xp_to_this_level": 75,
+        "xp_to_this_level_hard": 105
+      },
+      {
+        "level": 13,
+        "lp": 3,
+        "xp_to_this_level": 80,
+        "xp_to_this_level_hard": 114
+      },
+      {
+        "level": 14,
+        "lp": 3,
+        "xp_to_this_level": 86,
+        "xp_to_this_level_hard": 124
+      },
+      {
+        "level": 15,
+        "lp": 3,
+        "xp_to_this_level": 92,
+        "xp_to_this_level_hard": 134
+      },
+      {
+        "level": 16,
+        "lp": 3,
+        "xp_to_this_level": 98,
+        "xp_to_this_level_hard": 145
+      },
+      {
+        "level": 17,
+        "lp": 3,
+        "xp_to_this_level": 105,
+        "xp_to_this_level_hard": 156
+      },
+      {
+        "level": 18,
+        "lp": 3,
+        "xp_to_this_level": 111,
+        "xp_to_this_level_hard": 167
+      },
+      {
+        "level": 19,
+        "lp": 3,
+        "xp_to_this_level": 118,
+        "xp_to_this_level_hard": 179
+      },
+      {
+        "level": 20,
+        "lp": 3,
+        "xp_to_this_level": 125,
+        "xp_to_this_level_hard": 191
+      }
+    ],
+    "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+    "sha256_ok": true
+  },
+  "exe": {
+    "image_base": "0x140000000",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "sha256_ok": true,
+    "size": 151393064,
+    "size_ok": true
+  },
+  "final_level_override": {
+    "row_count": 24,
+    "rows": [
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 63
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 71
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Normal",
+        "xp": 63
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 71
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 63
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 71
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Hard",
+        "xp": 63
+      },
+      {
+        "current_game_level": 1,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 71
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 63
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 71
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Normal",
+        "xp": 63
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 0,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 71
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 63
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 0,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 71
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Hard",
+        "xp": 63
+      },
+      {
+        "current_game_level": 4,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 71
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Normal",
+        "xp": 63
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 71
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Normal",
+        "xp": 63
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Normal",
+        "xp": 71
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Hard",
+        "xp": 63
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Normal",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 71
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 2,
+        "reset_lp": 0,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 2,
+        "start_new_game_lp": 0,
+        "stored_difficulty": "Hard",
+        "xp": 63
+      },
+      {
+        "current_game_level": 5,
+        "reset_effective_difficulty": 1,
+        "reset_level": 3,
+        "reset_lp": 1,
+        "start_new_game_difficulty": "Hard",
+        "start_new_game_effective_difficulty": 1,
+        "start_new_game_level": 3,
+        "start_new_game_lp": 1,
+        "stored_difficulty": "Hard",
+        "xp": 71
+      }
+    ],
+    "rows_sha256": "1334051fde3fdf3e51d060ce512d78550a9f2ab0f89b02ad016baff6d59c6621",
+    "rule_game_level_count": 5
+  },
+  "matrix": {
+    "row_count": 52,
+    "rows": [
+      {
+        "clamped_xp": 0,
+        "difficulty": "Normal",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": -25
+      },
+      {
+        "clamped_xp": 0,
+        "difficulty": "Normal",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 0
+      },
+      {
+        "clamped_xp": 1,
+        "difficulty": "Normal",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 1
+      },
+      {
+        "clamped_xp": 29,
+        "difficulty": "Normal",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 29
+      },
+      {
+        "clamped_xp": 30,
+        "difficulty": "Normal",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 30
+      },
+      {
+        "clamped_xp": 32,
+        "difficulty": "Normal",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 32
+      },
+      {
+        "clamped_xp": 33,
+        "difficulty": "Normal",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 33
+      },
+      {
+        "clamped_xp": 62,
+        "difficulty": "Normal",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 62
+      },
+      {
+        "clamped_xp": 63,
+        "difficulty": "Normal",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 63
+      },
+      {
+        "clamped_xp": 70,
+        "difficulty": "Normal",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 70
+      },
+      {
+        "clamped_xp": 71,
+        "difficulty": "Normal",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 71
+      },
+      {
+        "clamped_xp": 99,
+        "difficulty": "Normal",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 99
+      },
+      {
+        "clamped_xp": 100,
+        "difficulty": "Normal",
+        "level": 4,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 100
+      },
+      {
+        "clamped_xp": 140,
+        "difficulty": "Normal",
+        "level": 4,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 140
+      },
+      {
+        "clamped_xp": 141,
+        "difficulty": "Normal",
+        "level": 5,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 141
+      },
+      {
+        "clamped_xp": 185,
+        "difficulty": "Normal",
+        "level": 5,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 185
+      },
+      {
+        "clamped_xp": 186,
+        "difficulty": "Normal",
+        "level": 6,
+        "lp": 2,
+        "max_lp": 2,
+        "xp": 186
+      },
+      {
+        "clamped_xp": 412,
+        "difficulty": "Normal",
+        "level": 9,
+        "lp": 2,
+        "max_lp": 2,
+        "xp": 412
+      },
+      {
+        "clamped_xp": 413,
+        "difficulty": "Normal",
+        "level": 10,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 413
+      },
+      {
+        "clamped_xp": 1371,
+        "difficulty": "Normal",
+        "level": 19,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1371
+      },
+      {
+        "clamped_xp": 1372,
+        "difficulty": "Normal",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1372
+      },
+      {
+        "clamped_xp": 1933,
+        "difficulty": "Normal",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1933
+      },
+      {
+        "clamped_xp": 1934,
+        "difficulty": "Normal",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1934
+      },
+      {
+        "clamped_xp": 1999,
+        "difficulty": "Normal",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1999
+      },
+      {
+        "clamped_xp": 100000,
+        "difficulty": "Normal",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 100000
+      },
+      {
+        "clamped_xp": 2147483647,
+        "difficulty": "Normal",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 2147483647
+      },
+      {
+        "clamped_xp": 0,
+        "difficulty": "Hard",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": -25
+      },
+      {
+        "clamped_xp": 0,
+        "difficulty": "Hard",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 0
+      },
+      {
+        "clamped_xp": 1,
+        "difficulty": "Hard",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 1
+      },
+      {
+        "clamped_xp": 29,
+        "difficulty": "Hard",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 29
+      },
+      {
+        "clamped_xp": 30,
+        "difficulty": "Hard",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 30
+      },
+      {
+        "clamped_xp": 32,
+        "difficulty": "Hard",
+        "level": 1,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 32
+      },
+      {
+        "clamped_xp": 33,
+        "difficulty": "Hard",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 33
+      },
+      {
+        "clamped_xp": 62,
+        "difficulty": "Hard",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 62
+      },
+      {
+        "clamped_xp": 63,
+        "difficulty": "Hard",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 63
+      },
+      {
+        "clamped_xp": 70,
+        "difficulty": "Hard",
+        "level": 2,
+        "lp": 0,
+        "max_lp": 0,
+        "xp": 70
+      },
+      {
+        "clamped_xp": 71,
+        "difficulty": "Hard",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 71
+      },
+      {
+        "clamped_xp": 99,
+        "difficulty": "Hard",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 99
+      },
+      {
+        "clamped_xp": 100,
+        "difficulty": "Hard",
+        "level": 3,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 100
+      },
+      {
+        "clamped_xp": 140,
+        "difficulty": "Hard",
+        "level": 4,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 140
+      },
+      {
+        "clamped_xp": 141,
+        "difficulty": "Hard",
+        "level": 4,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 141
+      },
+      {
+        "clamped_xp": 185,
+        "difficulty": "Hard",
+        "level": 5,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 185
+      },
+      {
+        "clamped_xp": 186,
+        "difficulty": "Hard",
+        "level": 5,
+        "lp": 1,
+        "max_lp": 1,
+        "xp": 186
+      },
+      {
+        "clamped_xp": 412,
+        "difficulty": "Hard",
+        "level": 8,
+        "lp": 2,
+        "max_lp": 2,
+        "xp": 412
+      },
+      {
+        "clamped_xp": 413,
+        "difficulty": "Hard",
+        "level": 8,
+        "lp": 2,
+        "max_lp": 2,
+        "xp": 413
+      },
+      {
+        "clamped_xp": 1371,
+        "difficulty": "Hard",
+        "level": 16,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1371
+      },
+      {
+        "clamped_xp": 1372,
+        "difficulty": "Hard",
+        "level": 16,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1372
+      },
+      {
+        "clamped_xp": 1933,
+        "difficulty": "Hard",
+        "level": 19,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1933
+      },
+      {
+        "clamped_xp": 1934,
+        "difficulty": "Hard",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1934
+      },
+      {
+        "clamped_xp": 1999,
+        "difficulty": "Hard",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 1999
+      },
+      {
+        "clamped_xp": 100000,
+        "difficulty": "Hard",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 100000
+      },
+      {
+        "clamped_xp": 2147483647,
+        "difficulty": "Hard",
+        "level": 20,
+        "lp": 3,
+        "max_lp": 3,
+        "xp": 2147483647
+      }
+    ],
+    "rows_sha256": "a8031510389f508073adb106542898a3bdcd9856903be0163651d0ed8cb4fd53",
+    "xp_grid": [
+      -25,
+      0,
+      1,
+      29,
+      30,
+      32,
+      33,
+      62,
+      63,
+      70,
+      71,
+      99,
+      100,
+      140,
+      141,
+      185,
+      186,
+      412,
+      413,
+      1371,
+      1372,
+      1933,
+      1934,
+      1999,
+      100000,
+      2147483647
+    ]
+  },
+  "memory_write_scan": {
+    "all_matched": true,
+    "windows": {
+      "AddBattleXP_lp_carry_144e05652_144e056b5": {
+        "0x244": {
+          "expected_vas": [
+            "0x144e056a7"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rdi",
+              "disp": "0x244",
+              "insn": "mov dword ptr [rdi + 0x244], eax",
+              "size": 4,
+              "va": "0x144e056a7"
+            }
+          ]
+        },
+        "0x248": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        }
+      },
+      "ApplyLevelRow_144e05e50_144e05f7d": {
+        "0x244": {
+          "expected_vas": [
+            "0x144e05f0d"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x244",
+              "insn": "mov dword ptr [rbx + 0x244], eax",
+              "size": 4,
+              "va": "0x144e05f0d"
+            }
+          ]
+        },
+        "0x248": {
+          "expected_vas": [
+            "0x144e05f04"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x248",
+              "insn": "mov dword ptr [rbx + 0x248], eax",
+              "size": 4,
+              "va": "0x144e05f04"
+            }
+          ]
+        }
+      },
+      "GetDifficulty_144e0aad0_144e0ab21": {
+        "0x19c": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x254": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        }
+      },
+      "GetEffectiveTotalXP_impl_144e07f00_144e07fad": {
+        "0x250": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        }
+      },
+      "ResetOrTransitionCore_reset_144e10ca9_144e11540": {
+        "0x19c": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x244": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x248": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x24c": {
+          "expected_vas": [
+            "0x144e111e9"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rdi",
+              "disp": "0x24c",
+              "insn": "mov dword ptr [rdi + 0x24c], eax",
+              "size": 4,
+              "va": "0x144e111e9"
+            }
+          ]
+        },
+        "0x250": {
+          "expected_vas": [
+            "0x144e11151"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rdi",
+              "disp": "0x250",
+              "insn": "mov dword ptr [rdi + 0x250], eax",
+              "size": 4,
+              "va": "0x144e11151"
+            }
+          ]
+        },
+        "0x254": {
+          "expected_vas": [
+            "0x144e11142"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rdi",
+              "disp": "0x254",
+              "insn": "mov byte ptr [rdi + 0x254], al",
+              "size": 1,
+              "va": "0x144e11142"
+            }
+          ]
+        }
+      },
+      "ResetProgressForNewGame_144d273e0_144d2740b": {
+        "0x19c": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x244": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x248": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x24c": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x250": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x254": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        }
+      },
+      "StartNewGameWithDifficulty_144e13350_144e13415": {
+        "0x19c": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x244": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x248": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x24c": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x250": {
+          "expected_vas": [],
+          "matched": true,
+          "writes": []
+        },
+        "0x254": {
+          "expected_vas": [
+            "0x144e133b8",
+            "0x144e133cf"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x254",
+              "insn": "mov byte ptr [rbx + 0x254], cl",
+              "size": 1,
+              "va": "0x144e133b8"
+            },
+            {
+              "base": "rbx",
+              "disp": "0x254",
+              "insn": "mov byte ptr [rbx + 0x254], dil",
+              "size": 1,
+              "va": "0x144e133cf"
+            }
+          ]
+        }
+      },
+      "ctor_144d11460": {
+        "0x19c": {
+          "expected_vas": [
+            "0x144d11474"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x19c",
+              "insn": "mov dword ptr [rbx + 0x19c], 1",
+              "size": 4,
+              "va": "0x144d11474"
+            }
+          ]
+        },
+        "0x244": {
+          "expected_vas": [
+            "0x144d11683"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x244",
+              "insn": "mov qword ptr [rbx + 0x244], rdi",
+              "size": 8,
+              "va": "0x144d11683"
+            }
+          ]
+        },
+        "0x248": {
+          "expected_vas": [
+            "0x144d11683"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x244",
+              "insn": "mov qword ptr [rbx + 0x244], rdi",
+              "size": 8,
+              "va": "0x144d11683"
+            }
+          ]
+        },
+        "0x24c": {
+          "expected_vas": [
+            "0x144d1168a"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x24c",
+              "insn": "mov qword ptr [rbx + 0x24c], 1",
+              "size": 8,
+              "va": "0x144d1168a"
+            }
+          ]
+        },
+        "0x250": {
+          "expected_vas": [
+            "0x144d1168a"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x24c",
+              "insn": "mov qword ptr [rbx + 0x24c], 1",
+              "size": 8,
+              "va": "0x144d1168a"
+            }
+          ]
+        },
+        "0x254": {
+          "expected_vas": [
+            "0x144d11695"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x254",
+              "insn": "mov byte ptr [rbx + 0x254], dil",
+              "size": 1,
+              "va": "0x144d11695"
+            }
+          ]
+        },
+        "0x2d0": {
+          "expected_vas": [
+            "0x144d1172b"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x2d0",
+              "insn": "mov qword ptr [rbx + 0x2d0], rdi",
+              "size": 8,
+              "va": "0x144d1172b"
+            }
+          ]
+        },
+        "0x2d8": {
+          "expected_vas": [
+            "0x144d11732"
+          ],
+          "matched": true,
+          "writes": [
+            {
+              "base": "rbx",
+              "disp": "0x2d8",
+              "insn": "mov qword ptr [rbx + 0x2d8], rdi",
+              "size": 8,
+              "va": "0x144d11732"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rel32_targets": {
+    "checked": 21,
+    "matched": 21,
+    "rows": [
+      {
+        "label": "call ResetOrTransitionCore",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e106f0",
+        "site": "0x144d273fe",
+        "target": "0x144e106f0",
+        "width": "rel32"
+      },
+      {
+        "label": "jmp Challenge reset path (when +0x3f0==1)",
+        "matched": true,
+        "opcode": "0xe9",
+        "resolved": "0x144e0e970",
+        "site": "0x144e10727",
+        "target": "0x144e0e970",
+        "width": "rel32"
+      },
+      {
+        "label": "call DeleteOldSave",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e11540",
+        "site": "0x144e11135",
+        "target": "0x144e11540",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetMaxPlayerLevel",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0b670",
+        "site": "0x144e11157",
+        "target": "0x144e0b670",
+        "width": "rel32"
+      },
+      {
+        "label": "je table-null fallback",
+        "matched": true,
+        "opcode": "0x74",
+        "resolved": "0x144e111cc",
+        "site": "0x144e11166",
+        "target": "0x144e111cc",
+        "width": "rel8"
+      },
+      {
+        "label": "call GetEffectiveTotalXP",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0ad70",
+        "site": "0x144e111b5",
+        "target": "0x144e0ad70",
+        "width": "rel32"
+      },
+      {
+        "label": "call CalcLevelForXP",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e07fb0",
+        "site": "0x144e111c5",
+        "target": "0x144e07fb0",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetLevelRow",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0b130",
+        "site": "0x144e111ef",
+        "target": "0x144e0b130",
+        "width": "rel32"
+      },
+      {
+        "label": "call ApplyLevelRow",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e05e50",
+        "site": "0x144e111ff",
+        "target": "0x144e05e50",
+        "width": "rel32"
+      },
+      {
+        "label": "call ShippingDemoFlag",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144480680",
+        "site": "0x144e133ac",
+        "target": "0x144480680",
+        "width": "rel32"
+      },
+      {
+        "label": "call ResetOrTransitionCore",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e106f0",
+        "site": "0x144e133c1",
+        "target": "0x144e106f0",
+        "width": "rel32"
+      },
+      {
+        "label": "call post-reset helper",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x142f057b0",
+        "site": "0x144e133e9",
+        "target": "0x142f057b0",
+        "width": "rel32"
+      },
+      {
+        "label": "call NotifyHelper",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e124c0",
+        "site": "0x144e133f1",
+        "target": "0x144e124c0",
+        "width": "rel32"
+      },
+      {
+        "label": "jmp GetEffectiveTotalXP impl",
+        "matched": true,
+        "opcode": "0xe9",
+        "resolved": "0x144e07f00",
+        "site": "0x144e0adca",
+        "target": "0x144e07f00",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetMaxPlayerLevel",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0b670",
+        "site": "0x144e07ff9",
+        "target": "0x144e0b670",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetEffectiveTotalXP",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0ad70",
+        "site": "0x144e055d9",
+        "target": "0x144e0ad70",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetDifficulty",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0aad0",
+        "site": "0x144e055fe",
+        "target": "0x144e0aad0",
+        "width": "rel32"
+      },
+      {
+        "label": "call CalcLevelForXP",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e07fb0",
+        "site": "0x144e0560c",
+        "target": "0x144e07fb0",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetLevelRow (old row)",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0b130",
+        "site": "0x144e05632",
+        "target": "0x144e0b130",
+        "width": "rel32"
+      },
+      {
+        "label": "call GetLevelRow (new row)",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e0b130",
+        "site": "0x144e05652",
+        "target": "0x144e0b130",
+        "width": "rel32"
+      },
+      {
+        "label": "call ApplyLevelRow",
+        "matched": true,
+        "opcode": "0xe8",
+        "resolved": "0x144e05e50",
+        "site": "0x144e0567c",
+        "target": "0x144e05e50",
+        "width": "rel32"
+      }
+    ]
+  },
+  "schema": "fix12c_agent48_lp_reset_probe_v1",
+  "semantics": {
+    "add_battle_xp_lp_carry": "lp=clamp(old_lp+max(0,new_max_lp-old_max_lp),0,new_max_lp)",
+    "apply_level_row": "MaxLP(+0x248)=LP(+0x244)=row.LP(raw at row+0x1c)",
+    "ctor_current_game_level": 1,
+    "ctor_difficulty": 0,
+    "ctor_level": 1,
+    "ctor_lp": 0,
+    "ctor_max_lp": 0,
+    "ctor_xp": 0,
+    "reset_path": "xp=max(0,saved xp); diff restored; table null -> saved level; else GetDifficulty(rule +0x120>1 && +0x19c==count -> Hard) -> GetEffectiveTotalXP(floor clamp i32) -> CalcLevelForXP(hard col +0x0c if >=0 else +0x08) -> clamp[1,GetMaxPlayerLevel]; GetLevelRow->ApplyLevelRow",
+    "start_new_game": "writes +0x254=new difficulty before ResetOrTransitionCore; restores old byte only if core returns false; does not write +0x19c",
+    "table_null_fallback": "candidate=saved level [rdi+0x24c]; ApplyLevelRow skipped (LP/MaxLP unchanged)"
+  },
+  "tools": {
+    "capstone": "5.0.7",
+    "pefile": "2024.8.26",
+    "python": "3.12.10"
+  },
+  "verdict": "PASS"
+}
