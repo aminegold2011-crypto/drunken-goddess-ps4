@@ -235,16 +235,17 @@ int main() {
   //    CS_EVENT_010_00 If_1 (+2 commands). fix12 F2 with corrected MarkFamWon
   //    polarity (0x144e0d530 returns TRUE on the fresh save): BustBartender
   //    runs only CS_EVENT_010_00 (not CS_Battle_Win), so the full round
-  //    executes 56 scripts and 974 decoded commands; session trace is 577
-  //    entries / 52befc0c2a90a8c3.
+  //    executes 56 scripts and 974 decoded commands; on the merged fix12 tree
+  //    (a13 F3/F4 + a18 F5 + a60 F7) the session trace is 598 entries /
+  //    153 ticks / 9d50ee33e2d3fa67.
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
-    CHECK_EQ(round.ticks, std::uint64_t(32));
-    CHECK_EQ(round.trace.size(), std::size_t(577));
-    CHECK_STR(round.trace_hash, std::string("52befc0c2a90a8c3"));
+    CHECK_EQ(round.ticks, std::uint64_t(153));
+    CHECK_EQ(round.trace.size(), std::size_t(598));
+    CHECK_STR(round.trace_hash, std::string("9d50ee33e2d3fa67"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -283,8 +284,8 @@ int main() {
   //    on_overkill_evaluated -> apply_battle_overkill update is visible to
   //    the decoded scripts. With corrected F2 only CS_EVENT_010_00 runs at
   //    T26 (56 scripts); the W1 FamOverkill If_1 adds +2 commands over the
-  //    972 baseline of the other scripts (-> 974), and the F1/F2 trace is
-  //    577 entries / 52befc0c2a90a8c3.
+  //    972 baseline of the other scripts (-> 974), and the merged fix12
+  //    trace is 598 entries / 9d50ee33e2d3fa67.
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
@@ -328,7 +329,7 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("52befc0c2a90a8c3"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("9d50ee33e2d3fa67"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_faults, 0);

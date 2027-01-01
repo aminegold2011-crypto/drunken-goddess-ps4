@@ -370,16 +370,19 @@ int main() {
   const dg::gameplay::session::ScenarioResult round_again =
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
-  CHECK(round.ticks == 32);
+  CHECK(round.ticks == 153);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
-  // flow with corrected MarkFamWon polarity): 577 trace entries, 32 ticks,
-  // hash 52befc0c2a90a8c3. fix12 F1/F2 rebuilds T26/T27 from the original
-  // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
-  // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
-  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
-  // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
-  CHECK(round.trace.size() == 577);
+  // flow with corrected MarkFamWon polarity + a13 F3/F4 async BustPlayer coin
+  // flip + a18 F5 GameOver lifecycle + a60 F7 ending command effects):
+  // 598 trace entries, 153 ticks, hash 9d50ee33e2d3fa67. F1/F2 rebuilds
+  // T26/T27 from the original Kismet and decoded scripts (+9 rows: single
+  // async CS_EVENT_010_00 on the fresh first win at T26; CS_Battle_Draw
+  // completion drives AddCoinBattleWin/HideCoinUI/RestartMainGame at T27);
+  // F3/F4 splits the coin flip into Start -> press -> Result -> WaitDelay
+  // 2.0 s -> OnFinish (+121 ticks, +8 rows); F5 adds the WB_GameOver lifecycle
+  // rows (Construct, gauge, status-up, finish-update, choice UI).
+  CHECK(round.trace.size() == 598);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

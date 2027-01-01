@@ -120,7 +120,7 @@ DG_TEST(agent20_start_search_mode_events_match_native_model) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(32));
+    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     const std::vector<StartSearchEvent> events =
         collect_start_search_events(*runner);
     // Corrected F2 polarity (original MarkFamWon 0x144e0d530 returns TRUE on
@@ -317,8 +317,10 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // rejection (CS_EVENT_000_00), 2 already-active rejections (CS_Battle_Win,
 // CS_Battle_Lose).
 // On the fix12 F1/F2 tree with corrected MarkFamWon polarity: BustBartender
-// runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 577 /
-// 52befc0c2a90a8c3), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
+// runs only CS_EVENT_010_00 (56 executions, 974 commands; on the merged
+// fix12 tree with a13 F3/F4 + a18 F5 + a60 F7 the trace is 598 entries /
+// 153 ticks / 9d50ee33e2d3fa67), whose W1 If_1 adds ShowOverkillBonus (1) +
+// TiltBoard (1);
 // the full round has 3 StartSearchMode requests (CS_EVENT_000_00 rejected
 // EventScene, CS_EVENT_010_00 accepted start, CS_Battle_Lose already-active
 // rejection). The F2-aware assertions below pin those lower bounds.
@@ -331,7 +333,7 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
     DG_CHECK_EQ(round.trace_hash.size(), static_cast<std::size_t>(16));
-    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(32));
+    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     DG_CHECK(!runner->executions().empty());
     int execution_events = 0;
     std::uint64_t commands = 0;
