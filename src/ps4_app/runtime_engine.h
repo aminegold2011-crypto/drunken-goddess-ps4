@@ -128,6 +128,21 @@ struct RuntimeEngineStatus {
   int gameplay_se_plays = 0;
   int gameplay_dialogue_events = 0;
   int gameplay_wait_events = 0;
+  // fix12 helper agent-55: decoded CS_Battle_Win/CS_Battle_Draw result UI
+  // commands applied to story_state.presentation by the R2-3 event routing
+  // (BP host context main_game_widget_count=1 for the main-game scripts).
+  int gameplay_overkill_bonus_shows = 0;
+  int gameplay_overkill_bonus_hides = 0;
+  bool gameplay_overkill_bonus_visible = false;
+  int gameplay_level_up_shows = 0;
+  bool gameplay_level_up_visible = false;
+  int gameplay_coin_ui_pops = 0;
+  int gameplay_coin_ui_hides = 0;
+  bool gameplay_coin_ui_visible = false;
+  int gameplay_add_coin_battle_win_commands = 0;
+  int gameplay_add_coin_battle_win_latent_resumes = 0;
+  int gameplay_coin_reward_total = 0;
+  int gameplay_widget_actions_skipped = 0;
   // P03-C: recovered g02/p07 overkill pushed into RuntimeState.battle through
   // RuntimeGameplayService::apply_battle_overkill on every Cheer evaluation.
   std::uint64_t gameplay_overkill_evaluations = 0;

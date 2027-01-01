@@ -351,23 +351,40 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
+  } else if (event.kind == "show_overkill_bonus") {
+    state_.presentation.overkill_bonus_visible = true;
+    state_.presentation.overkill_bonus_shows += 1;
+    state_.presentation.overkill_bonus_text_key =
+        payload_string(payload, "text_key");
+  } else if (event.kind == "hide_overkill_bonus") {
+    state_.presentation.overkill_bonus_visible = false;
+    state_.presentation.overkill_bonus_hides += 1;
+  } else if (event.kind == "show_level_up") {
+    state_.presentation.level_up_visible = true;
+    state_.presentation.level_up_shows += 1;
+    double fade_seconds = 0.0;
+    if (payload_number(payload, "fade_seconds", &fade_seconds)) {
+      state_.presentation.level_up_fade_seconds = fade_seconds;
+    }
+    double max_wait_seconds = 0.0;
+    if (payload_number(payload, "max_wait_seconds", &max_wait_seconds)) {
+      state_.presentation.level_up_max_wait_seconds = max_wait_seconds;
+    }
   } else if (event.kind == "bp_addcoinbattlewin") {
-    // Decoded BP_ChobiCommand_AddCoinBattleWin_C ubergraph: the synchronous
-    // Execute path pops the coin UI when a WB_MainGame_C widget exists
-    // (pc 310) and schedules KismetSystemLibrary:Delay(0.5) at pc 346; the
-    // latent resume (latent_resume_ran=true, pc 26..136) resolves the world
-    // and game-instance subsystems, runs CalcVictoryCoinReward and invokes
-    // PlayerProgress::AddCoin(reward). The resume event re-serializes the
-    // whole result (including widget_action_invoked), so the Pop action is
-    // only applied on the synchronous event; the resume event only resolves
-    // the pending delay and records the reward/add-coin call.
+    // Decoded BP_ChobiCommand_AddCoinBattleWin_C ubergraph (a5 + a55/a48
+    // unified): sync Execute path = Pop Coin UI when a WB_MainGame_C widget
+    // exists (pc 310) + Delay(0.5) (pc 346); latent resume (pc 26..136) =
+    // CalcVictoryCoinReward + AddCoin(reward). The resume event re-serializes
+    // the whole result, so Pop is applied only on the synchronous event.
     if (payload_bool(payload, "latent_resume_ran", false)) {
       state_.presentation.victory_coin_pending = false;
       state_.presentation.victory_coin_resumes += 1;
+      state_.presentation.add_coin_battle_win_latent_resumes += 1;
       if (payload_bool(payload, "reward_computed", false)) {
+        const int64_t reward = payload_int(payload, "reward", 0);
         state_.presentation.victory_coin_reward_computes += 1;
-        state_.presentation.last_victory_coin_reward =
-            payload_int(payload, "reward", 0);
+        state_.presentation.last_victory_coin_reward = reward;
+        state_.presentation.coin_reward_last = static_cast<int>(reward);
       }
       if (payload_bool(payload, "add_coin_invoked", false)) {
         const int64_t delta =
@@ -377,49 +394,59 @@ void RuntimePresentationService::on_presentation_event(
         state_.presentation.victory_coin_reward_total += delta;
         state_.presentation.last_victory_coin_reward =
             payload_int(payload, "reward", delta);
+        state_.presentation.coin_reward_total += static_cast<int>(delta);
       }
     } else {
+      state_.presentation.add_coin_battle_win_commands += 1;
+      double delay_seconds = 0.0;
+      const bool has_delay =
+          payload_number(payload, "delay_seconds", &delay_seconds);
+      if (has_delay) {
+        state_.presentation.coin_ui_delay_seconds = delay_seconds;
+      }
+      const std::string action = payload_string(payload, "widget_action");
       const bool pop_invoked =
           payload_bool(payload, "widget_action_invoked", false) &&
-          payload_string(payload, "widget_action") == "Pop Coin UI";
+          (action.empty() || action == "Pop Coin UI");
       if (pop_invoked) {
         state_.presentation.coin_ui_visible = true;
         state_.presentation.coin_ui_pops += 1;
       } else {
         state_.presentation.coin_ui_pop_skips += 1;
+        state_.presentation.widget_actions_skipped += 1;
       }
       if (payload_bool(payload, "latent_delay_scheduled", false)) {
         state_.presentation.victory_coin_pending = true;
-        double delay_seconds = 0.0;
-        if (payload_number(payload, "delay_seconds", &delay_seconds)) {
+        if (has_delay) {
           state_.presentation.victory_coin_delay_seconds = delay_seconds;
         }
       }
     }
   } else if (event.kind == "bp_hidecoinui") {
     // Decoded BP_ChobiCommand_HideCoinUI_C: Array_IsNotEmpty(FoundWidgets)
-    // guard (pc 88/139) then Item.Out Coin UI() at pc 208; the empty path
-    // skips the widget call and only calls FinishExecute.
+    // guard (pc 88/139) then Item.Out Coin UI() at pc 208.
+    const std::string action = payload_string(payload, "widget_action");
     const bool out_invoked =
         payload_bool(payload, "widget_action_invoked", false) &&
-        payload_string(payload, "widget_action") == "Out Coin UI";
+        (action.empty() || action == "Out Coin UI");
     if (out_invoked) {
       state_.presentation.coin_ui_visible = false;
       state_.presentation.coin_ui_outs += 1;
+      state_.presentation.coin_ui_hides += 1;
     } else {
       state_.presentation.coin_ui_out_skips += 1;
+      state_.presentation.widget_actions_skipped += 1;
     }
   } else if (event.kind == "bp_showselectglassguide" ||
              event.kind == "bp_hideselectglassguide") {
-    // Decoded BP_ChobiCommand_Show/HideSelectGlassGuide_C: same
-    // Array_IsNotEmpty guard then SelectGlassGuide.StartIn()/StartOut() at
-    // pc 208 when the SelectGlassGuide property is valid; a null property or
-    // missing WB_MainGame_C widget skips the call.
+    // Decoded BP_ChobiCommand_Show/HideSelectGlassGuide_C: same guard then
+    // SelectGlassGuide.StartIn()/StartOut() at pc 208 when valid.
     const bool show = event.kind == "bp_showselectglassguide";
     const std::string expected_action = show ? "StartIn" : "StartOut";
+    const std::string action = payload_string(payload, "widget_action");
     const bool invoked =
         payload_bool(payload, "widget_action_invoked", false) &&
-        payload_string(payload, "widget_action") == expected_action;
+        (action.empty() || action == expected_action);
     if (invoked) {
       state_.presentation.select_glass_guide_visible = show;
       if (show) {
@@ -429,6 +456,7 @@ void RuntimePresentationService::on_presentation_event(
       }
     } else {
       state_.presentation.select_glass_guide_skips += 1;
+      state_.presentation.widget_actions_skipped += 1;
     }
   }
 }

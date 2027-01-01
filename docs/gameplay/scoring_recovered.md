@@ -182,10 +182,15 @@ new level = max(1, min(20, 1)) = 1, `GetLevelRow 0x144e0b130(1)` = row 1, then
 `ApplyLevelRow` sets LP = MaxLP = row 1 LP = 0. If the DataTable is not yet loaded
 (`+0x2d8=0`), level falls back to old `+0x24c=1` and `ApplyLevelRow` is skipped,
 leaving constructor LP = MaxLP = 0. No additive base LP constant exists anywhere in
-the `StartNewGameWithDifficulty` path. The host `ProgressSnapshot` legacy default
-`lp = initial_lp = max_lp = 3` is a host mirror default kept for existing session
-tests, not the recovered fresh-save value (row 1 LP=0); callers that reproduce a
-fresh save must seed LP/MaxLP from row 1 (0).
+the `StartNewGameWithDifficulty` path. The host mirrors this: `ProgressSnapshot`
+defaults `lp = max_lp = 0` (JSON/trace included), the host-only `initial_lp`
+field was removed, and `MemoryProgressService::reset_progress_for_new_game` /
+`start_new_game_with_difficulty` call `reset_recovered_progress_baseline()`
+which reproduces the reset path above: effective difficulty
+(`get_difficulty(state, rule, false)`), `total_xp = max(0, xp)`, threshold
+`effective_total_xp`, `calc_level_for_xp`, clamp `[1, max_player_level]`, then
+`get_level_row` -> `lp = max_lp = row.lp` (row 1-2: 0, 3-5: 1, 6-9: 2,
+10-20: 3).
 
 Remaining caveat: static recovery only. Live capture should confirm no external
 gameplay code calls `SetLP 0x144e12ae0` after new-game creation (`B_RUNTIME_CAPTURE`).

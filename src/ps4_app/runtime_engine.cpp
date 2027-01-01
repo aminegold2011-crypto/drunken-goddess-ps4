@@ -773,6 +773,17 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       // export 55) always see FamOverkill=false on launch_gameplay.
       dg::gameplay::session::StoryScriptRunner::Options runner_options;
       runner_options.condition_state = story_state;
+      // fix12 helper agent-55: the full-round scripts run inside the main-game
+      // states where the WB_MainGame_C HUD widget exists. The recovered
+      // BP_ChobiCommand_AddCoinBattleWin_C enumerates WB_MainGame_C unguarded
+      // (Array_Get[0] -> PopCoinUI) and HideCoinUI_C guards Array_IsNotEmpty
+      // then calls OutCoinUI; without a widget they emit the skipped/
+      // out-of-bounds path and the result UI commands stay record-only.
+      // Hidden-state inference (not exe-proven widget lifetime): the result
+      // scripts require the HUD widget. The victory-coin reward stays 0 here;
+      // the session (F1/F2) owns the real CalcVictoryCoinReward/AddCoin award,
+      // so the routed BP events never double-award coins.
+      runner_options.bp_main_game_widget_count = 1;
       auto script_runner =
           std::make_shared<dg::gameplay::session::StoryScriptRunner>(
               std::move(library), runner_options);
@@ -830,6 +841,22 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_se_plays = routed.count_kind("play_se");
         status.gameplay_dialogue_events = routed.count_category("dialogue");
         status.gameplay_wait_events = routed.count_category("wait");
+        const dg::event_runtime::RuntimePresentationState& ui =
+            story_state->presentation;
+        status.gameplay_overkill_bonus_shows = ui.overkill_bonus_shows;
+        status.gameplay_overkill_bonus_hides = ui.overkill_bonus_hides;
+        status.gameplay_overkill_bonus_visible = ui.overkill_bonus_visible;
+        status.gameplay_level_up_shows = ui.level_up_shows;
+        status.gameplay_level_up_visible = ui.level_up_visible;
+        status.gameplay_coin_ui_pops = ui.coin_ui_pops;
+        status.gameplay_coin_ui_hides = ui.coin_ui_hides;
+        status.gameplay_coin_ui_visible = ui.coin_ui_visible;
+        status.gameplay_add_coin_battle_win_commands =
+            ui.add_coin_battle_win_commands;
+        status.gameplay_add_coin_battle_win_latent_resumes =
+            ui.add_coin_battle_win_latent_resumes;
+        status.gameplay_coin_reward_total = ui.coin_reward_total;
+        status.gameplay_widget_actions_skipped = ui.widget_actions_skipped;
       }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(

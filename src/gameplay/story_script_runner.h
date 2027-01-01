@@ -92,6 +92,14 @@ public:
         // dg::event_runtime::make_runtime_state() (game_level=1,
         // challenge_bgm_level=1, battle/phase/progress flags at defaults).
         std::shared_ptr<dg::event_runtime::RuntimeState> condition_state;
+        // fix12 helper agent-55: optional recovered Blueprint host context
+        // for the BP_ChobiCommand_*_C classes (VmConfig::bp_*). Defaults are
+        // the isolated zero-widget / zero-reward context.
+        int bp_main_game_widget_count = 0;
+        bool bp_select_glass_guide_valid = true;
+        bool bp_world_subsystem_available = true;
+        bool bp_game_instance_subsystem_available = true;
+        int64_t bp_victory_coin_reward = 0;
     };
 
     struct Call {

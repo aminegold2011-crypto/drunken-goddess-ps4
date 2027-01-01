@@ -382,13 +382,19 @@ public:
 
 struct ProgressSnapshot {
     int coin = 0;
-    int lp = 3;
-    int initial_lp = 3;
-    // BCS_PlayerProgressSubsystem MaxLP (+0x248).  The host mirror default
-    // follows the legacy lp=initial_lp=3 default; AddBattleXP applies the
-    // recovered DT_PlayerLevelStatus LP column as the new MaxLP on level-up
-    // (docs/gameplay/scoring_recovered.md H3/H5).
-    int max_lp = 3;
+    // Recovered BCS_PlayerProgressSubsystem ctor 0x144d11460 @0x144d11683:
+    //   mov qword ptr [rbx+0x244], rdi  => LP (+0x244) = MaxLP (+0x248) = 0
+    //   mov qword ptr [rbx+0x24c], 1    => level (+0x24c) = 1, XP (+0x250) = 0
+    // ApplyLevelRow 0x144e05e50 copies DT_PlayerLevelStatus row.LP raw into
+    // +0x248 (MaxLP) and +0x244 (LP): row 1 LP=0 (bands 1-2:0, 3-5:1, 6-9:2,
+    // 10-20:3).  The earlier host lp=initial_lp=max_lp=3 default was a
+    // clean-room placeholder (par03 residual).  AddBattleXP applies the row LP
+    // on level-up (docs/gameplay/scoring_recovered.md H3/H5); reset/new-game
+    // recompute the level from XP and apply the row LP via ApplyLevelRow.
+    // Evidence: analysis/gameplay/p16_agent10_lp_start_evidence.json
+    // (B_LP_START resolved statically; live capture B_RUNTIME_CAPTURE pending).
+    int lp = 0;
+    int max_lp = 0;
     int total_xp = 0;
     int player_level = 1;
     // BCS_PlayerProgressSubsystem current game level (1-based, DT_GameLevel
@@ -467,6 +473,8 @@ public:
     int continue_count() const { return continue_count_; }
 
 private:
+    void reset_recovered_progress_baseline();
+
     ProgressSnapshot snapshot_;
     scoring::recovered::BattleXpResult last_battle_xp_;
     int save_count_ = 0;

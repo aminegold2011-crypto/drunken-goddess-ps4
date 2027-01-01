@@ -142,12 +142,24 @@ struct RuntimePresentationState {
   int fade_outs = 0;
   double last_fade_seconds = 0.0;
 
-  // BP_ChobiCommand_*_C widget command state (transient).
+  // BP_ChobiCommand_*_C widget command state (transient): a5/a49 exact-action
+  // counters + a55/a48 result-UI state, both maintained by the unified
+  // RuntimePresentationService::on_presentation_event handlers.
+  bool overkill_bonus_visible = false;
+  int overkill_bonus_shows = 0;
+  int overkill_bonus_hides = 0;
+  std::string overkill_bonus_text_key;  // ShowOverkillBonus Text
+  bool level_up_visible = false;
+  int level_up_shows = 0;
+  double level_up_fade_seconds = 0.0;      // ShowLevelUp FadeSeconds
+  double level_up_max_wait_seconds = 0.0;  // ShowLevelUp MaxWaitSeconds
   bool coin_ui_visible = false;
-  int coin_ui_pops = 0;       // Pop Coin UI invoked (pc 310)
+  int coin_ui_pops = 0;       // Pop Coin UI invoked (pc 310) / PopCoinUI
   int coin_ui_pop_skips = 0;  // no WB_MainGame_C widget / OOB Array_Get
   int coin_ui_outs = 0;       // Out Coin UI invoked (pc 208)
   int coin_ui_out_skips = 0;  // Array_IsNotEmpty false / empty path
+  int coin_ui_hides = 0;      // HideCoinUI OutCoinUI applied (a55 alias)
+  double coin_ui_delay_seconds = 0.0;  // AddCoinBattleWin Delay(0.5)
   bool select_glass_guide_visible = false;
   int select_glass_guide_shows = 0;  // SelectGlassGuide.StartIn invoked
   int select_glass_guide_hides = 0;  // SelectGlassGuide.StartOut invoked
@@ -165,6 +177,11 @@ struct RuntimePresentationState {
   int victory_coin_add_invocations = 0;
   int64_t last_victory_coin_reward = 0;
   int64_t victory_coin_reward_total = 0;
+  int add_coin_battle_win_commands = 0;         // non-latent stages
+  int add_coin_battle_win_latent_resumes = 0;   // Delay continuation stages
+  int coin_reward_last = 0;    // last CalcVictoryCoinReward reward value
+  int coin_reward_total = 0;   // summed AddCoin(reward) deltas from BP events
+  int widget_actions_skipped = 0;  // no WB_MainGame_C widget in host context
 };
 
 // Transient snapshot of decoded BCS_ChobiCommand_StartSearchMode routing.
