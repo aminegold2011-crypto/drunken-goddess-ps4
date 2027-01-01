@@ -9,6 +9,8 @@
 - Implemented the corrections as a helper candidate on `agent-60/help-fix03` (based on `fa616d3c`): model + C++ finite gate, M5 `COIN_ZERO` value 1, M6 `is_special & 0xFF`, real `_finite` IAT hook in the evidence emulator, regenerated vectors/dossier/docs, and repaired the stale `p16_agent5_extra_vectors.json` expectations that made `ctest` scoring conformance fail on `fa616d3c`.
 - After the corrections on this branch: adapted 197-case probe = **197/197 MATCH, 0 MISMATCH** (results sha256 `ace476feb27b012c28deafdbc6b69cb60cd7573bcb2fe5913f793c790d111d95`); owner probe `fix03_probe.py` = **200 MATCH / 0 MISMATCH / 1 MODEL_ONLY** (unreachable shipping demo branch); `p07_validate.py --exe` OVERALL PASS with 476/476 vectors; C++ scoring tests and `ctest -R scoring` 4/4 PASS.
 - This is helper evidence/candidate, not an owner delivery; owner a37 or the integrator may adopt/cherry-pick it and its exact head should be re-verified independently.
+- Round 2 (below): fresh-worktree independent re-verification of owner head `8a4bf131` (197/197 adapted, 237/237 edge probe, owner probe 200/0/1, `p07_validate --exe` PASS, ctest scoring 4/4 + gameplay 22/22 + scoring_ui 4/4, all 15 pins) plus peer review of agent-55 `ad053605` and agent-13 `f6fb3c4c`.
+- Round 3 (below): independent verification of the final owner head `0aafad13` (repo-relative probe path + report delta only; semantic files identical to `8a4bf131`): archived adapted 197-case probe run unmodified from a foreign CWD reproduces the committed results blob (197/197, LF sha `3c13b38c...`), unmodified `extra_m5_m6.py` reproduces committed 6/6 results (LF sha `1b5207ea...`), 237/237 edge probe, 201-case owner probe 200/0/1, `p07_validate --exe` PASS, fresh builds ctest scoring 4/4 + gameplay 22/22 + scoring_ui 4/4, 15/15 pins; additionally verified the new informational RAX note at the exe assembly/caller level (no caller observes the helper/wrapper return register; early-out RAX = `min(cap, edx)`, normal path stale residue; non-blocking).
 
 ## Findings
 
@@ -118,9 +120,114 @@ Peer review:
 - **agent-13 `origin/agent-13/help-fix03` @ `f6fb3c4c`**: adapted 197-case **197/197** and `p07_validate --exe` PASS (476 vectors). Its only failure was `ctest -R scoring` 3/4 (`gameplay.p16_agent5_scoring_conformance` compare:extra 15/72 on the stale `p16_agent5_extra_vectors.json`: missing `alcohol_max_base`/`cached_alcohol`/`cached_alcohol_flag` keys, old M2/M3 events/`broadcast_flag` for A5_X65/X66/X70, and `COIN_ZERO` value 0 for A5_X49/X51/X53). Copying `analysis/gameplay/p16_agent5_extra_vectors.json` from `8a4bf131` into the a13 tree made ctest scoring **4/4 PASS** and compare:extra **72/72 PASS**; its semantic model/cpp fix is sound and only needs that file refreshed.
 - Owner integration is coherent: `origin/agent-37/fix03` chain is `fa616d3c` -> `f8a5d236` (this helper's tree) -> `8a4bf131` (owner pins/evidence/report). One stale reference nit only: owner report line 299 cites agent-55 @ `10f5ab3d` while `origin/agent-55/help-fix03` now resolves to `ad053605`; reviewed `ad053605` above and it is green.
 
+## Round 3 — independent verification of final owner head `0aafad13` (2027-01-01)
+
+After the owner declared fix03 done, `git -C repo fetch origin agent-37/fix03` advanced
+`8a4bf131..0aafad13`:
+`0aafad13055789a4ca2dc5d5458b7ad8a1e9d207` ("repo-relative adapted probe path; report round-2
+independent re-runs on 8a4bf131 ... and informational no-op RAX note"). `git diff --stat 8a4bf131 0aafad13`
+touches only `reports/evidence/fix03/par03_probe43_fix03b.py` (3 lines: `CAND = WORK.parents[2]`
+instead of hardcoded `C:\dgps4-a37\repo`) and `reports/tasks/fix03.md` (report). Restricting the diff to
+everything else gives an empty diff: all semantic files are byte-identical to `8a4bf131` (Round 2 verified).
+Fresh clean worktree `work\a60_r3_owner` @ `0aafad13` on my own RDP (`C:\dgps4-a60`), original exe sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+
+- **Portability fix verified unmodified from a foreign CWD** (`C:\dgps4-a60\work\a60_par03`, not the repo):
+  - `python C:\dgps4-a60\work\a60_r3_owner\reports\evidence\fix03\par03_probe43_fix03b.py`
+    -> `SUMMARY {'MATCH': 197} total 197`, 0 MISMATCH; groups: static 4, effective_total_xp 19,
+    effective_total_xp_thunk_0x144e0ad70 5, get_difficulty 8, calc_level_for_xp 26, get_cumulative_xp_table 6,
+    get_difficulty_preview 6, apply_level_row 11, add_battle_xp 19, apply_coin_gained_multiplier 16,
+    get_excess_alcohol 6, is_fam_overkill 9, calc_victory_coin_reward 18, add_coin_helper 19,
+    set_coin_wrapper 4, calc_drink_deck_bonus 21. Regenerated `par03_agent43_results_fix03b.json`
+    equals the committed blob after LF normalisation (blob LF sha256
+    `3c13b38ce56a3ba279166fe640acd5a9fa029b1602262213a5ad3ff9d2d96b3e`, 109,847 B; the Windows-generated
+    CRLF copy hashes `a8eeb7218d8fb1e1ce5743f2241efcad20e515dcd37ccabd729316a040b62fc4`).
+  - `python C:\dgps4-a60\work\a60_r3_owner\reports\evidence\fix03\extra_m5_m6.py` (unmodified, same foreign CWD)
+    -> `{'total': 6, 'match': 6, 'mismatch': 0}`; LF-normalised output sha256
+    `1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7` = committed
+    `extra_m5_m6_results.json` pin. This closes the Round-2 portability nit raised by agent-5/agent-46.
+- **Independent 237-case edge probe on `0aafad13`** (`work\a60_r2_edge_probe.py`, `A60_CAND=work\a60_r3_owner`,
+  result `work\a60_r2\a60_r3_edge_probe_owner.json` LF sha256
+  `8572c1f7bcf493f2c2dc015d865db06e4e186415a919a00469d2d545f6fd3f1a`): **237/237 MATCH**
+  (90 effective xp, 36 deck, 12 add_coin, 11 set_coin, 72 ApplyLevelRow, 16 AddBattleXP). The `results`
+  array is identical element-for-element to the Round-2 owner run (`a60_r2_edge_probe_owner.json`); only the
+  recorded `candidate` path field differs.
+- **Owner 201-case probe**: `python reports\evidence\fix03\fix03_probe.py --candidate work\a60_r3_owner
+  --out work\a60_r3_fix03_probe_results.json` -> `{"total": 201, "match": 200, "mismatch": 0, "other": 1}`;
+  LF sha256 `f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125` = committed pin; only non-MATCH
+  is `MODEL_ONLY_PARAM get_difficulty demo_build_model_only`.
+- **`python tools\gameplay\p07_validate.py --exe`** on `a60_r3_owner`: `[data] hashes 5/5 PASS`;
+  `[vectors] 476/476 PASS units=30`; `[dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS`;
+  `[constants] 111/111 PASS`; `[exe] ... fingerprints 88/88 + data_checks 14/14 PASS`; `OVERALL PASS`.
+  My output LF sha256 `a706cc531f56a91711c11d6ebcde527ba67fe5d03f9c7ca1868ff4fd737a0ecc` equals report pin and
+  committed `p07_validate_exe_output.txt`. `gen_scoring_recovered_data.py --check` -> unchanged
+  `0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c`.
+- **Fresh CMake/Ninja/g++ 14.2.0 builds from `a60_r3_owner`** (`work\a60_r3_build_owner` for `tests/gameplay`,
+  `work\a60_r3_build_sui_owner` for `tests/scoring_ui`): `ctest -R scoring` **4/4 PASS**; full
+  `tests/gameplay` ctest **22/22 PASS**; `ctest -R scoring_ui` **4/4 PASS** (4 scoring_ui targets built
+  explicitly: `dg_scoring_ui_tests`, `dg_scoring_ui_recovered_tests`, `dg_scoring_ui_p16_agent7_crosscheck`,
+  `dg_scoring_ui_p16_agent29_tests`). Unrelated pre-existing nit: the bare `all` target of the standalone
+  `tests/scoring_ui` configure also builds `dg_ui_dep` tests and fails compiling
+  `src/ui/tests/test_ui_real_renderer.cpp` line 36 (`'dg' has not been declared`) because standalone
+  scoring_ui disables both `DG_UI_HAVE_D04_RENDERER` and `DG_UI_HAVE_REAL_ASSETS`; that test file is untouched
+  between `fa616d3c` and `0aafad13` and is unrelated to fix03.
+- **C++ probe**: `g++ -std=c++20 -O2 -I a60_r3_owner\src a60_r3_owner\reports\evidence\fix03\cpp_probe_fix03.cpp
+  -o a60_r3_build_owner\cpp_probe_fix03.exe a60_r3_build_owner\dg_gameplay_build\libdg_scoring.a
+  a60_r3_build_owner\dg_gameplay_build\libdg_gameplay_data.a`; output LF sha256
+  `3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec` (50 lines) = report pin.
+- **Python checks** on `a60_r3_owner`: `python -m unittest tests.gameplay.test_p16_agent4_result_ui_audit
+  tests.gameplay.test_p16_agent57_cleanroom_audit tests.gameplay.test_p16_agent10_lp_start_probe
+  tests.gameplay.test_p16_agent45_signed_number` -> Ran 56 tests, OK (skipped=1);
+  `p16_agent4_result_ui_oracle.py --check` -> crosschecked 109 p07 vectors, differences=0/known=0/unexpected=0;
+  `p16_agent5_scoring_conformance.py --audit-corpus --self-reference` -> 476/476 PASS / 61 runners / 30 units;
+  `p16_agent4_static_audit.py` -> 366 checks, 0 failed.
+- **All 15 file sha256 pins** in `reports/tasks/fix03.md` @ `0aafad13` match both the committed git blobs and
+  the LF-normalised worktree files (15/15; `work\a60_r3_pins.py`, output `work\a60_r3_pins.txt`).
+
+### Review of the new informational RAX note (owner note confirmed, non-blocking)
+
+The owner noted that on the `add_coin_helper` no-op early-out path the exe leaves
+`rax = min(cap, edx)` while the port returns the clamped coin value. I verified this independently from the
+shipped exe bytes (my PE/Capstone scripts `work\a60_r3_rax_check.py`, `work\a60_r3_rax_check2.py`, output
+`work\a60_r3_rax_check.txt`, and Unicorn measurements `work\a60_r3_rax_emu.py`, output `work\a60_r3_rax_emu.txt`):
+
+- **Exe mechanics** (`add_coin_helper 0x144e12820`): `0x144e12840/0x144e12848` load `cap = rule ? [rule+0xe4] : 0x7fffffff`
+  into EAX; `0x144e12853 cmp edx, eax; 0x144e12855 cmovl eax, edx` => EAX = `min(cap, edx)`; `0x144e12858 xor edi, edi;
+  0x144e1285a test eax, eax; 0x144e1285c cmovg edi, eax` => EDI = `max(0, EAX)`; `0x144e1285f cmp esi, edi;
+  0x144e12861 je 0x144e1292c`. The early-out tail `0x144e1292c..0x144e12939` only restores rbx/rsp/r14/rdi/rsi and
+  `ret` without touching EAX, so early-out returns the unclamped `min(cap, edx)`. On the normal path the last
+  instruction before the shared tail is a broadcast call (`0x144e12927 call 0x142302eb0`, or earlier calls), so RAX
+  is stale call residue, not `new` — there is no return contract on either path.
+- **Emulated values** (`0x144e12820` early-out): old=0/edx=-5 -> rax=-5 (`0x00000000fffffffb`); old=0/edx=-10 -> -10;
+  old=0/edx=INT_MIN -> -2147483648; old=0/cap=100/edx=-5 -> -5; old=0/cap=-100/edx=5 -> -100;
+  old=0/cap=-100/edx=-5 -> -100; old=999/cap=999/edx=2000 -> 999; old=50/edx=50 -> 50. Normal paths:
+  old=100/edx=50 -> rax=`0x6000c100`; old=0/edx=50 gain=1 -> 0; old=500/cap=999/edx=2000 -> 0;
+  old=100/edx=0 (COIN_ZERO) -> 0. Wrapper `0x144e12810` shows the same early-out RAX (-5 / -100) and stale normal
+  values (`0x6000c100` / 0). The port's `_add_coin_helper` returns `new` (`0` on the negative early-outs /
+  clamped value otherwise).
+- **Caller observability**:
+  - `add_coin_helper 0x144e12820` has exactly 1 direct `call rel32` site in `.text`: `0x144e09a84`, followed by
+    `0x144e09a89 mov ebx, [rsi+0x234]` and `0x144e09a92 call 0x144e0b870` (overwrites RAX); RAX is never read.
+    No 8-byte pointer constant to `0x144e12820` exists in the image.
+  - Wrapper `0x144e12810` has 7 direct call sites: `0x144d1b3a2` (AddCoin thunk) and `0x144d2807e` (SetCoin thunk)
+    restore registers and `ret`; `0x144d7252d` executes `xor al, al` (bool AL overwritten); `0x144dcc7ef` sets
+    `rcx=rbx` and tail-`jmp`s `0x144d19300` (callee overwrites RAX without reading it); `0x144df3360` executes
+    `inc [rbx+0x678]`, `setne al` (AL overwritten, later RAX overwritten by `call 0x144df6270`); `0x144df3556`
+    overwrites RAX with `mov rax, [rdi+0x4b0]`; `0x144e2958a` overwrites RAX with `mov rax, [rbp+0x88]`.
+  - `AddCoin 0x144d1b310` and `SetCoin 0x144d28010` are UHT exec thunks (`call 0x14149dd00` prologue, FFrame
+    argument parsed by `0x1414d5550`/`0x1414d5580` into `[rsp+0x30]`/`[rsp+0x38]`, then the wrapper call followed
+    only by epilogue + `ret`); the result-buffer argument (r8) is never written after the native call, i.e. a void
+    UFUNCTION whose returned RAX is ignored by the UE script VM. Neither thunk has a direct `call rel32` site in
+    `.text`; each has one 8-byte pointer constant in `.rdata` (`0x147919348 -> 0x144d1b310`, `0x147919b18 -> 0x144d28010`).
+- Conclusion: the owner's informational note is accurate. No caller in the shipped exe (native direct callers or
+  the UFunction VM entry points) observes the helper/wrapper RAX on the early-out or normal path; no port change is
+  needed. `return_value_mismatches` in the adapted probe (`old0_neg5_noop`, `old0_to_neg10_noop_return`,
+  `old0_to_intmin_noop_return`, `old0_cap100_to_neg5_noop_return`, `old0_neg_cap100_to_5_noop_return`) remain
+  informational only and do not affect state, events, or the game's saved coin value.
+
 ## Handoff / Next steps
 
-- Owner a37: `origin/agent-37/fix03` @ `8a4bf131` was independently re-verified on my own RDP (197/197 adapted differential, 237/237 new edge probe, owner probe 200/0/1, `p07_validate --exe` PASS, ctest scoring 4/4 + gameplay 22/22 + scoring_ui 4/4, oracle/audit/corpus PASS, report hashes match). No blocking finding on `8a4bf131`; optional coverage-only cherry-pick of agent-55's extra constant checks/477th vector is not required.
-- Helpers a13/a38/a43/a46/a5/a54/a56/a58: re-run against the exact pushed owner head `8a4bf131` (not the stale `fa616d3c`); expected `SUMMARY {'MATCH': 197} total 197` with the real IAT `_finite` hook. Agent-13 only needs the refreshed `analysis/gameplay/p16_agent5_extra_vectors.json` for compare:extra 72/72.
-- Integration note: `8a4bf131` is based on `fa616d3c` -> `a520f1f1`/`f585f5dc` (p95 candidate ancestry); integrator should merge as usual with fix07 (`86b62eb6` also updates the pre-existing agent52 literal-audit count 6 -> 7).
+- Owner a37: final head `origin/agent-37/fix03` @ `0aafad13` was independently re-verified on my own RDP (Round 3 above: unmodified archived 197-case probe from a foreign CWD reproduces the committed results blob, unmodified `extra_m5_m6.py` 6/6, 237/237 edge probe, owner probe 200/0/1, `p07_validate --exe` PASS, fresh-build ctest scoring 4/4 + gameplay 22/22 + scoring_ui 4/4, cpp_probe pin, oracle/audit/corpus PASS, 15/15 report pins, RAX note confirmed non-blocking). No blocking finding.
+- Helpers a13/a38/a43/a46/a5/a54/a56/a58: re-run against the exact pushed owner head `0aafad13` (not `fa616d3c`); expected `SUMMARY {'MATCH': 197} total 197` with the real IAT `_finite` hook. Round-2 notes still stand: agent-13's branch only needs the refreshed `analysis/gameplay/p16_agent5_extra_vectors.json` for compare:extra 72/72; agent-55 `ad053605` is a green alternative.
+- Integration note: `0aafad13` is based on `fa616d3c` -> `a520f1f1`/`f585f5dc` (p95 candidate ancestry); integrator should merge as usual with fix07 (`86b62eb6` also updates the pre-existing agent52 literal-audit count 6 -> 7).
 - Residual honest status: 1 `MODEL_ONLY` demo-build parameter case is unreachable in the shipping exe by design; all other differential cases match the exe-emulated behavior. Console/hardware execution of this scoring core is out of scope for fix03.
