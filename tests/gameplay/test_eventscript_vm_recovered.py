@@ -52,7 +52,8 @@ with open(VECTORS_PATH, encoding='utf-8') as f:
 
 ASSETS_BY_PATH = {a['asset_path']: a for a in DECODED['assets']}
 RANDOM_FORMULA = (
-    'roll=(rng&0x7fff)*3.051851e-05; clamp roll [0,1]; '
+    'roll=float32((rng&0x7fff)*float32(0x38000100=3.051851e-05)); '
+    'clamp roll [0,1]; '
     'pick first cumulative > roll*total else last positive'
 )
 CMD_NAMES = {
@@ -373,6 +374,10 @@ def _scenario_wait_helper(v):
     return {
         'execute_return': execute_return,
         'cmd_wait_flag': direct_wait_flag,
+        'wait_delay_seconds': direct_cmd.wait_delay_seconds,
+        'wait_aborted': direct_cmd.wait_aborted,
+        'wait_callback_registered': direct_cmd.wait_callback_registered,
+        'wait_timer_allocated': direct_cmd.wait_timer_allocated,
         'async_resume': 'post_exec then next command' if async_ok else 'unexpected',
     }
 
@@ -650,7 +655,8 @@ def _scenario_random_condition(v):
     all_match = True
     for case in v['input']['rng_cases']:
         prob = case.get('Probability', common_prob)
-        vm = make_vm([], rng_int=case['rng'])
+        rng_value = int(case['rng'])
+        vm = make_vm([], rand_source=lambda r=rng_value: r)
         got = vm.eval_condition_raw('CBS_Condition_Random', {'Probability': prob})
         all_match = all_match and (bool(got) == bool(case['expected']))
     return {'all_match': all_match}
@@ -899,7 +905,8 @@ def _scenario_random_weighted(v):
     inp = v['input']
     path = 'SYN/cf/random_weighted'
     asset, cand_refs = _build_random_candidates_asset(path, inp['candidates'])
-    vm = make_vm([asset], rng_int=inp['rng_int'])
+    rng_value = int(inp['rng_int'])
+    vm = make_vm([asset], rand_source=lambda r=rng_value: r)
     prepare(vm, path)
     cmd = make_cmd(vm, path, 0)
     ret = vm.execute_command(cmd)
@@ -909,7 +916,7 @@ def _scenario_random_weighted(v):
     pushed = bool(vm.nested_frame_pushed and selected is not None
                   and vm.frames[-1].commands == [selected])
     # High RNG value must select the final positive-weight candidate.
-    vm_hi = make_vm([asset], rng_int=32767)
+    vm_hi = make_vm([asset], rand_source=lambda: 32767)
     prepare(vm_hi, path)
     cmd_hi = make_cmd(vm_hi, path, 0)
     vm_hi.execute_command(cmd_hi)
@@ -1472,6 +1479,70 @@ class TestReferenceVMControlFlow(unittest.TestCase):
                 self.assertEqual(actual, vector['expected'])
                 seen.add(vector['id'])
         self.assertEqual(seen, set(CONTROL_FLOW_SCENARIOS))
+
+
+class TestReferenceVMFix04Regressions(unittest.TestCase):
+    def test_random_rand_consumed_before_validation(self):
+        # 0x14448e7e8: rand() is drawn after building the weight array and
+        # before the sum/validation loop; an all-zero Random still consumes
+        # one draw, so a following Condition_Random sees the second value.
+        path = 'SYN/fix04/random_zero_order'
+        asset, _ = _build_random_candidates_asset(
+            path, [{'weight': 0.0}], with_commands=False)
+        draws = [0x7fff, 0x0000]
+        next_draw = 0
+
+        def rand_source():
+            nonlocal next_draw
+            value = draws[next_draw % len(draws)]
+            next_draw += 1
+            return value
+
+        vm = make_vm([asset], rand_source=rand_source)
+        prepare(vm, path)
+        cmd = make_cmd(vm, path, 0)
+        self.assertFalse(vm.execute_command(cmd))
+        self.assertEqual(cmd.selected_candidate, [])
+        self.assertEqual(next_draw, 1)
+        vm2 = make_vm([], rand_source=rand_source)
+        got = vm2.eval_condition_raw('CBS_Condition_Random', {'Probability': 0.5})
+        # If Random had skipped rand(), this would draw 0x7fff (roll 1.0f,
+        # strict 0.5 > 1.0 false); after consuming 0x7fff it draws 0x0000.
+        self.assertTrue(got)
+        self.assertEqual(next_draw, 2)
+
+    def test_runscript_default_depth_limit_is_8(self):
+        # Cooked [/Script/ChobiScript.CBS_Settings] MaxNestedScriptDepth=8
+        # (DefaultGame.ini, analysis/metadata/engine.json): 9 active frames
+        # (root + 8 nested) are allowed; the next RunScript is rejected.
+        self.assertEqual(make_vm([]).nested_script_depth_limit, 8)
+        paths = [f'/Game/Bacchus/EventScript/SYN/DEEP_{i}' for i in range(11)]
+        assets = []
+        for i, path in enumerate(paths):
+            if i == 10:
+                assets.append(synthetic_asset(
+                    path, [synthetic_export(0, 'CBS_Command_Comment', {})], [0]))
+            else:
+                assets.append(synthetic_asset(
+                    path,
+                    [_run_script_export(0, paths[i + 1] + f'.DEEP_{i + 1}'),
+                     synthetic_export(1, 'CBS_Command_Comment', {})],
+                    [0, 1]))
+        vm = make_vm(assets)
+        self.assertEqual(vm.start(paths[0]), 'stopped')
+        self.assertEqual(vm.ticks, 18)
+        self.assertEqual(len(vm.dispatched_commands), 18)
+        self.assertEqual(vm.dispatched_commands[:9],
+                         ['CBS_Command_RunScript'] * 9)
+        self.assertEqual(len(vm.diagnostics), 1)
+        diag = vm.diagnostics[0]
+        self.assertEqual(diag['tick'], 9)
+        self.assertEqual(diag['source_asset'], paths[8])
+        self.assertEqual(diag['target_asset'], paths[9])
+        self.assertEqual(diag['reason'],
+                         'the nested script depth limit of 8 was reached')
+        self.assertEqual(diag['string_va'], '0x14756c4a0')
+        self.assertEqual(vm.run_stack, paths[:9])
 
 
 class TestBPProgramVectors(unittest.TestCase):

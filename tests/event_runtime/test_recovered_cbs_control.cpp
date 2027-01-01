@@ -988,7 +988,10 @@ TEST_CASE("event_cbs_recovered_p09_behavioral_vectors") {
       SwitchCaseMatchResult res;
       replay_switch_match(*vec, &res, err);
       expect_int(*pexp, "ret", res.return_value, id, err);
-      expect_bool(*pexp, "matched", res.matched, id, err);
+      // p09's switch_case_match second return value is the raw *out byte
+      // (initialized true, untouched on abort), i.e. SwitchCaseMatchResult::
+      // out_flag. The semantic `matched` field is return_value==1 && out_flag.
+      expect_bool(*pexp, "matched", res.out_flag, id, err);
     } else if (kind == "if") {
       ++if_seen;
       IfResult res;

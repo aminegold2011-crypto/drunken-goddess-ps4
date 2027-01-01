@@ -87,12 +87,14 @@ inline constexpr float kWeightCtorDefault = 1.0f;
 // Wait ctor 0x14448f1b0: zeroes +0x80 (Seconds default 0.0f).
 inline constexpr float kWaitCtorDefaultSeconds = 0.0f;
 
-// RunScript nested-depth limit: p09 recovered the check and the format string
-// "the nested script depth limit of %d was reached" (0x14756c4a0) but not the
-// numeric configured limit value used by the shipping build. Host callers
-// configure it explicitly in RunScriptState; this default only mirrors the
-// host VmConfig::max_call_depth default (64), not a recovered native constant.
-inline constexpr std::size_t kRunScriptNestedDepthLimit = 64;
+// RunScript nested-depth limit: 0x14448eb60..0x14448edb6 reads
+// [uclass+0x118]->[cdo+0xa8] from /Script/ChobiScript.CBS_Settings; the cooked
+// setting is MaxNestedScriptDepth=8 in DefaultGame.ini
+// (analysis/metadata/engine.json
+// configs.default_game_ini.chobi_script_settings.MaxNestedScriptDepth).
+// The format string is "the nested script depth limit of %d was reached"
+// (0x14756c4a0). Host callers may override it in RunScriptState.
+inline constexpr std::size_t kRunScriptNestedDepthLimit = 8;
 
 // ===========================================================================
 // Blueprint command classes (decoded Kismet ubergraphs)

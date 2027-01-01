@@ -2,7 +2,7 @@
 // Source: analysis/gameplay/event_command_handlers.json
 // Source sha256: f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691
 // BP override source: analysis/gameplay/eventscript_vm_recovered.json
-// BP override sha256: c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642
+// BP override sha256: 3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d
 // Classes: 173 (typed_event=165, silent_control=4, generic_unknown=4)
 // p09 BP command override kinds: 4
 // Distinct event kinds: 162

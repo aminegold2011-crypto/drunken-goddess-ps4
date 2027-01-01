@@ -68,11 +68,11 @@ EXPECTED_VECTOR_COUNTS = {
 
 P09_SHA256 = {
     "analysis/gameplay/eventscript_vm_recovered.json":
-        "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642",
+        "3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d",
     "docs/gameplay/eventscript_vm_recovered.md":
-        "945049fc4657b0328aa052e67d2285d5ed5a16bd1b170e287855f6b03b799362",
+        "3355bcabf245178e77cd298b1ee1b3fa6cb57e387d3e70ced67657b020a08996",
     "tests/vectors/eventscript_vm_vectors.json":
-        "9d7793311fce4c665160cfc376263a9719bbf4a8e1fa7a9a5dad431202b91837",
+        "4669c708d7307412b7b601bd8867426d651774a654a5ea5781f479cf7cf96481",
 }
 
 BP_CLASSES = (

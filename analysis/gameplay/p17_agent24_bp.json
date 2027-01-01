@@ -3,10 +3,10 @@
  "generator": "tools/gameplay/p17_agent24_bp_vectors.py",
  "description": "p17 helper agent-24 BP Kismet step-level verification: parsed raw ubergraph bytecode for the 4 script-used BP command classes and 2 unused letterbox packages, independent bytecode interpreter context-matrix vectors with golden expected results for dg::story::recovered::execute_bp_program, and dossier/decoded-export cross-checks.",
  "source_hashes": {
-  "analysis/gameplay/eventscript_vm_inputs.json": "c867d0491bfeb1d302333bf1fee4e4dd5987a27486bece8b9c57ee6ff0ee3663",
-  "analysis/gameplay/eventscript_vm_recovered.json": "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642",
+  "analysis/gameplay/eventscript_vm_inputs.json": "15983c4e02f2aab403fec9e1af4b5fa014fd8ab5e4667cd36a1aa7f1de81b1f4",
+  "analysis/gameplay/eventscript_vm_recovered.json": "3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d",
   "analysis/gameplay/event_scripts_decoded.json": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
-  "tests/vectors/eventscript_vm_vectors.json": "9d7793311fce4c665160cfc376263a9719bbf4a8e1fa7a9a5dad431202b91837"
+  "tests/vectors/eventscript_vm_vectors.json": "4669c708d7307412b7b601bd8867426d651774a654a5ea5781f479cf7cf96481"
  },
  "base_dispatch": {
   "slot84_thunk": "0x144486700",

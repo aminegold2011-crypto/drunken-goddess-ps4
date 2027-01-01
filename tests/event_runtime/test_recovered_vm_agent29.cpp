@@ -584,11 +584,18 @@ TEST_CASE("event_recovered_vm_agent29.wait_and_async_resume") {
   CHECK_EQ(auto_vm.dispatched_commands()[2], std::string("CBS_Command_Wait"));
   REQUIRE(auto_vm.commands().size() == std::size_t(3));
   CHECK_EQ(auto_vm.commands()[0].wait_flag, 1);
-  CHECK_EQ(auto_vm.commands()[0].wait_seconds, 0.25);
+  CHECK_EQ(auto_vm.commands()[0].wait_seconds, 0.25f);
+  CHECK_EQ(auto_vm.commands()[0].wait_delay_seconds, 0.25f);
+  CHECK(!auto_vm.commands()[0].wait_aborted);
+  CHECK(auto_vm.commands()[0].wait_callback_registered);
+  CHECK(!auto_vm.commands()[0].wait_timer_allocated);
   CHECK_EQ(auto_vm.commands()[0].finished, 1);
-  // Reference model forwards the raw Seconds value (negative delay is forced
-  // to zero by wait_helper only through ctx+0x135 aborting).
-  CHECK_EQ(auto_vm.commands()[2].wait_seconds, -3.0);
+  // Seconds is loaded as float32 at cmd+0x80 and passed unchanged to
+  // wait_helper; only ctx+0x135 (aborting) forces the delay to zero.
+  CHECK_EQ(auto_vm.commands()[2].wait_seconds, -3.0f);
+  CHECK_EQ(auto_vm.commands()[2].wait_delay_seconds, -3.0f);
+  CHECK(!auto_vm.commands()[2].wait_aborted);
+  CHECK(auto_vm.commands()[2].wait_callback_registered);
   CHECK_EQ(auto_vm.commands()[2].finished, 1);
   CHECK(auto_vm.state() == rv::VmState::Stopped);
   CHECK(auto_vm.callbacks().empty());
@@ -602,7 +609,9 @@ TEST_CASE("event_recovered_vm_agent29.wait_and_async_resume") {
            std::string("stopped"));
   REQUIRE(default_vm.commands().size() == std::size_t(1));
   CHECK_EQ(default_vm.commands()[0].wait_flag, 1);
-  CHECK_EQ(default_vm.commands()[0].wait_seconds, 0.0);
+  CHECK_EQ(default_vm.commands()[0].wait_seconds, 0.0f);
+  CHECK_EQ(default_vm.commands()[0].wait_delay_seconds, 0.0f);
+  CHECK(default_vm.commands()[0].wait_callback_registered);
 
   // auto_resume=false: Wait leaves the VM in Waiting with one pending callback
   // and a live current command. loop() maps running+Waiting to status
@@ -622,7 +631,9 @@ TEST_CASE("event_recovered_vm_agent29.wait_and_async_resume") {
   CHECK_EQ(manual_vm.current_command()->class_name,
            std::string("CBS_Command_Wait"));
   CHECK_EQ(manual_vm.current_command()->wait_flag, 1);
-  CHECK_EQ(manual_vm.current_command()->wait_seconds, 0.25);
+  CHECK_EQ(manual_vm.current_command()->wait_seconds, 0.25f);
+  CHECK_EQ(manual_vm.current_command()->wait_delay_seconds, 0.25f);
+  CHECK(manual_vm.current_command()->wait_callback_registered);
   CHECK_EQ(manual_vm.current_command()->finished, 0);
   CHECK_EQ(manual_vm.status(), std::string("stopped"));
   CHECK_EQ(manual_vm.loop(), std::string("stopped"));
@@ -656,7 +667,8 @@ TEST_CASE("event_recovered_vm_agent29.wait_and_async_resume") {
   CHECK(manual_vm.callbacks()[1].cmd == manual_vm.current_command());
   CHECK_EQ(manual_vm.callbacks()[1].generation, manual_vm.generation());
   CHECK_EQ(manual_vm.callbacks()[1].sequence, 3);
-  CHECK_EQ(manual_vm.current_command()->wait_seconds, -3.0);
+  CHECK_EQ(manual_vm.current_command()->wait_seconds, -3.0f);
+  CHECK_EQ(manual_vm.current_command()->wait_delay_seconds, -3.0f);
   CHECK_EQ(manual_vm.current_command()->finished, 0);
   // Resume the final Wait manually and drain the script.
   CHECK(manual_vm.post_exec(*manual_vm.current_command()));
@@ -1023,7 +1035,9 @@ TEST_CASE("event_recovered_vm_agent29.conditions_cbs_and_policy") {
   // ---- default policy all_false, no args, rng=0, result_index=0,
   // result_tag="None" ------------------------------------------------------
   {
-    rv::RecoveredVm vm(lib, {});
+    rv::VmConfig default_config;
+    default_config.rand_source = []() { return 0; };
+    rv::RecoveredVm vm(lib, default_config);
     const rv::ConditionResult first =
         vm.evaluate_condition_export(kConditionAsset, kBoolTrue);
     CHECK(first.value);
@@ -1060,7 +1074,7 @@ TEST_CASE("event_recovered_vm_agent29.conditions_cbs_and_policy") {
     check(kArgTagNone, false);
     check(kArgTagValueAlt, false);
     check(kArgTagAlt, false);
-    // Random with rng_int=0 -> roll = 0.0; strict roll < probability.
+    // Random with rand()=0 -> float32 roll = 0.0f; strict probability > roll.
     check(kRandomHalf, true);
     check(kRandomSixTenths, true);
     check(kRandomZero, false);
@@ -1241,12 +1255,14 @@ TEST_CASE("event_recovered_vm_agent29.conditions_cbs_and_policy") {
     CHECK(ev(vm, kResultTagDefault));
   }
 
-  // ---- Random probability + rng_int masking/clamping --------------------
+  // ---- Random probability + rand() masking/clamping ----------------------
   {
     rv::VmConfig config;
-    config.rng_int = 0x4000;  // roll = 16384 * 3.0518509447574615e-05
+    config.rand_source = []() { return 0x4000; };
+    // roll = float32(16384 * float32(0x38000100)) = 0.5000152587890625;
+    // comiss prob,roll; seta => strict prob > roll.
     rv::RecoveredVm vm(lib, config);
-    CHECK(!ev(vm, kRandomHalf));
+    CHECK(!ev(vm, kRandomHalf));         // 0.5 > 0.5000153 is false
     CHECK(ev(vm, kRandomSixTenths));
     CHECK(!ev(vm, kRandomValueQuarter));
     CHECK(ev(vm, kRandomOne));
@@ -1254,18 +1270,27 @@ TEST_CASE("event_recovered_vm_agent29.conditions_cbs_and_policy") {
   }
   {
     rv::VmConfig config;
-    config.rng_int = 0x7fff;
+    config.rand_source = []() { return 0x7fff; };
+    // mulss rounds 32767 * 3.051851e-05f to exactly 1.0f; minss keeps 1.0f.
     rv::RecoveredVm vm(lib, config);
-    CHECK(ev(vm, kRandomOne));       // 0.9999999990686774 < 1.0
+    CHECK(!ev(vm, kRandomOne));      // 1.0 > 1.0 is false (strict)
     CHECK(!ev(vm, kRandomSixTenths));
     CHECK(!ev(vm, kRandomHalf));
   }
   {
     rv::VmConfig config;
-    config.rng_int = -1;  // (-1 & 0x7fff) == 0x7fff
+    config.rand_source = []() { return -1; };  // (-1 & 0x7fff) == 0x7fff
     rv::RecoveredVm vm(lib, config);
-    CHECK(ev(vm, kRandomOne));
+    CHECK(!ev(vm, kRandomOne));
     CHECK(!ev(vm, kRandomHalf));
+  }
+  {
+    // Values above 0x7fff are masked before cvtdq2ps.
+    rv::VmConfig config;
+    config.rand_source = []() { return 0x10000 + 0x4000; };
+    rv::RecoveredVm vm(lib, config);
+    CHECK(!ev(vm, kRandomHalf));
+    CHECK(ev(vm, kRandomSixTenths));
   }
 
   // ---- compare_op / compare_op_code helpers -----------------------------
@@ -1361,7 +1386,8 @@ TEST_CASE("event_recovered_vm_agent29.cond_array_and_switch_case_match") {
   const story::ScriptLibrary lib = condition_test_library();
   REQUIRE(lib.size() == 1);
 
-  // cond_array: empty -> false; AND over entries; short-circuit on first false.
+  // cond_array 0x1444afbb0: empty -> false; slot84 is called for EVERY entry
+  // with no early exit; the minimum AL byte is combined into the result.
   rv::RecoveredVm arr_vm(lib, {});
   CHECK(!arr_vm.cond_array(kConditionAsset, {}));
   CHECK_EQ(arr_vm.ticks(), 0);
@@ -1369,19 +1395,21 @@ TEST_CASE("event_recovered_vm_agent29.cond_array_and_switch_case_match") {
   CHECK_EQ(arr_vm.ticks(), 1);
   CHECK(!arr_vm.cond_array(kConditionAsset,
                            {kBoolTrue, kBoolFalse, kBoolTrue}));
-  CHECK_EQ(arr_vm.ticks(), 3);
+  CHECK_EQ(arr_vm.ticks(), 4);  // all 3 evaluated
   CHECK(!arr_vm.cond_array(kConditionAsset, {kBoolFalse, kBoolTrue}));
-  CHECK_EQ(arr_vm.ticks(), 4);
+  CHECK_EQ(arr_vm.ticks(), 6);  // both evaluated despite first false
   CHECK(arr_vm.eval_condition_refs(kConditionAsset, {}));
   CHECK(arr_vm.eval_condition_refs(kConditionAsset,
                                    {kBoolTrue, kBoolBValueTrue}));
-  CHECK_EQ(arr_vm.ticks(), 6);
+  CHECK_EQ(arr_vm.ticks(), 8);
+  // eval_condition_refs is the separate host helper (early exit on false).
   CHECK(!arr_vm.eval_condition_refs(kConditionAsset,
                                     {kBoolTrue, kBoolFalse, kBoolTrue}));
-  CHECK_EQ(arr_vm.ticks(), 8);
+  CHECK_EQ(arr_vm.ticks(), 10);
 
-  // switch_case_match: empty conditions -> matched; false condition -> ret 1,
-  // matched=false with short-circuit; true+true -> ret 1, matched=true.
+  // switch_case_match 0x14448e290: out=1 initialized before the loop; per
+  // slot eval then one guard (abort -> ret 0, out untouched=1); false sets
+  // out=0 and returns ret 1; empty list returns ret 1/out 1 with no guard.
   rv::RecoveredVm sw_vm(lib, {});
   const rv::SwitchMatchResult empty_match =
       sw_vm.switch_case_match(kConditionAsset, kCaseEmpty);
@@ -1416,8 +1444,10 @@ TEST_CASE("event_recovered_vm_agent29.cond_array_and_switch_case_match") {
   CHECK(sw_vm.error().find("unknown switch case export 999") !=
         std::string::npos);
 
-  // Stopped state: generation/state guard returns ret=0, matched=false
-  // before evaluating any condition (empty case checked after the loop).
+  // Stopped state: a non-empty case evaluates its first slot and is then
+  // aborted by the in-loop guard (ret=0, out untouched=1, matched=true). An
+  // empty Conditions list skips the loop entirely and returns ret=1/out=1
+  // without consulting the guard (0x14448e2c8 -> 0x14448e30c).
   const story::ScriptLibrary wait_lib = make_library(simple_asset(
       "/Game/Test/CS_WaitCond", ints({1}),
       Json::Array{
@@ -1436,12 +1466,13 @@ TEST_CASE("event_recovered_vm_agent29.cond_array_and_switch_case_match") {
   const rv::SwitchMatchResult stopped_cond =
       stopped_vm.switch_case_match("/Game/Test/CS_WaitCond", 2);
   CHECK_EQ(stopped_cond.ret, 0);
-  CHECK(!stopped_cond.matched);
-  CHECK_EQ(stopped_vm.ticks(), ticks_before);
+  CHECK(stopped_cond.matched);  // *out initialized to 1, untouched on abort
+  CHECK_EQ(stopped_vm.ticks(), ticks_before + 1);
   const rv::SwitchMatchResult stopped_empty =
       stopped_vm.switch_case_match("/Game/Test/CS_WaitCond", 4);
-  CHECK_EQ(stopped_empty.ret, 0);
-  CHECK(!stopped_empty.matched);
+  CHECK_EQ(stopped_empty.ret, 1);
+  CHECK(stopped_empty.matched);
+  CHECK_EQ(stopped_vm.ticks(), ticks_before + 1);
 
   // Abort inside a condition (via condition_resolver calling vm.abort())
   // increments the generation, so switch_case_match returns ret=0 after the
@@ -1474,7 +1505,7 @@ TEST_CASE("event_recovered_vm_agent29.cond_array_and_switch_case_match") {
   const rv::SwitchMatchResult aborted =
       abort_vm.switch_case_match("/Game/Test/CS_AbortCond", 2);
   CHECK_EQ(aborted.ret, 0);
-  CHECK(!aborted.matched);
+  CHECK(aborted.matched);  // out byte stays 1 on abort
   CHECK_EQ(abort_vm.generation(), 2);
   CHECK(abort_vm.state() == rv::VmState::Stopped);
   CHECK_EQ(abort_vm.ticks(), 2);
@@ -1816,7 +1847,9 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
       ints({2, 4}), Json(0.25), ints({10}), Json(0.75), ints({11})));
   REQUIRE(weighted.size() == 1);
   {
-    rv::RecoveredVm vm(weighted, {});
+    rv::VmConfig config;
+    config.rand_source = []() { return 0; };  // roll 0 -> first positive candidate
+    rv::RecoveredVm vm(weighted, config);
     CHECK_EQ(vm.start("/Game/Test/CS_Random"), std::string("stopped"));
     CHECK_EQ(vm.ticks(), 4);
     REQUIRE(vm.dispatched_commands().size() == std::size_t(4));
@@ -1832,7 +1865,7 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
   }
   {
     rv::VmConfig config;
-    config.rng_int = 0x4000;  // roll 0.500015... > 0.25 -> second candidate
+    config.rand_source = []() { return 0x4000; };  // roll 0.500015... > 0.25 -> second candidate
     rv::RecoveredVm vm(weighted, config);
     CHECK_EQ(vm.start("/Game/Test/CS_Random"), std::string("stopped"));
     REQUIRE(vm.commands().size() == std::size_t(4));
@@ -1846,14 +1879,16 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
   const story::ScriptLibrary defaults = make_library(make_weight_asset(
       ints({2, 4}), Json(), ints({10}), Json(), ints({11})));
   {
-    rv::RecoveredVm vm(defaults, {});
+    rv::VmConfig config;
+    config.rand_source = []() { return 0; };
+    rv::RecoveredVm vm(defaults, config);
     CHECK_EQ(vm.start("/Game/Test/CS_Random"), std::string("stopped"));
     REQUIRE(vm.commands().size() == std::size_t(4));
     CHECK(vm.commands()[0].selected_candidate == std::vector<int>({2}));
   }
   {
     rv::VmConfig config;
-    config.rng_int = 0x7fff;  // roll 0.999999999 * total(2) = 1.9999...
+    config.rand_source = []() { return 0x7fff; };  // float32 roll = 1.0f; threshold=2.0
     rv::RecoveredVm vm(defaults, config);
     CHECK_EQ(vm.start("/Game/Test/CS_Random"), std::string("stopped"));
     REQUIRE(vm.commands().size() == std::size_t(4));
@@ -1879,7 +1914,13 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
                                    {make_prop("Weight", "StringProperty",
                                               Json("not-a-weight"))}),
             make_export(20, "CBS_Command_Comment")}));
-    rv::RecoveredVm vm(zero_three, {});
+    int rand_calls = 0;
+    rv::VmConfig zero_config;
+    zero_config.rand_source = [&rand_calls]() {
+      ++rand_calls;
+      return 0x7fff;
+    };
+    rv::RecoveredVm vm(zero_three, zero_config);
     CHECK_EQ(vm.start("/Game/Test/CS_RandomZero"), std::string("stopped"));
     CHECK_EQ(vm.ticks(), 2);
     REQUIRE(vm.dispatched_commands().size() == std::size_t(2));
@@ -1888,6 +1929,9 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
     REQUIRE(vm.commands().size() == std::size_t(2));
     CHECK(vm.commands()[0].selected_candidate.empty());
     CHECK_EQ(vm.commands()[1].export_index, 20);
+    // 0x14448e7e8: rand() is drawn before the sum/validation loop, so even a
+    // failing all-zero Random consumes exactly one draw.
+    CHECK_EQ(rand_calls, 1);
   }
 
   // Zero weight is skipped even when other candidates are positive.
@@ -1914,14 +1958,16 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
             make_export(11, "CBS_Command_Comment"),
             make_export(12, "CBS_Command_Comment"),
             make_export(20, "CBS_Command_Comment")}));
-    rv::RecoveredVm low(skip_zero, {});
+    rv::VmConfig low_config;
+    low_config.rand_source = []() { return 0; };  // roll 0 -> first positive (4)
+    rv::RecoveredVm low(skip_zero, low_config);
     CHECK_EQ(low.start("/Game/Test/CS_RandomSkip"), std::string("stopped"));
     REQUIRE(low.commands().size() == std::size_t(4));
     CHECK(low.commands()[0].selected_candidate == std::vector<int>({4}));
     CHECK_EQ(low.commands()[1].export_index, 4);
     CHECK_EQ(low.commands()[2].export_index, 11);
     rv::VmConfig config;
-    config.rng_int = 0x4000;
+    config.rand_source = []() { return 0x4000; };
     rv::RecoveredVm high(skip_zero, config);
     CHECK_EQ(high.start("/Game/Test/CS_RandomSkip"), std::string("stopped"));
     REQUIRE(high.commands().size() == std::size_t(4));
@@ -1930,20 +1976,102 @@ TEST_CASE("event_recovered_vm_agent29.random_weighted_selection") {
     CHECK_EQ(high.commands()[2].export_index, 12);
   }
 
-  // Unknown candidate export fails loudly.
+  // Null candidate pointer: weight 0.0f (movaps xmm6,xmm9), no error. With
+  // no positive weight total<=0 -> Random returns 0 and falls through.
   {
     const story::ScriptLibrary bad = make_library(simple_asset(
-        "/Game/Test/CS_RandomBad", ints({1, 20}),
+        "/Game/Test/CS_RandomNull", ints({1, 20}),
         Json::Array{
             make_export_with_props(
                 1, "CBS_Command_Random",
                 {make_prop("Candidates", "ArrayProperty", ints({99}))}),
             make_export(20, "CBS_Command_Comment")}));
     rv::RecoveredVm vm(bad, {});
-    CHECK_EQ(vm.start("/Game/Test/CS_RandomBad"), std::string("error"));
-    CHECK(vm.error().find("unknown random candidate export 99") !=
-          std::string::npos);
-    CHECK_EQ(vm.ticks(), 1);
+    CHECK_EQ(vm.start("/Game/Test/CS_RandomNull"), std::string("stopped"));
+    CHECK_EQ(vm.ticks(), 2);
+    REQUIRE(vm.dispatched_commands().size() == std::size_t(2));
+    CHECK_EQ(vm.dispatched_commands()[0], std::string("CBS_Command_Random"));
+    CHECK_EQ(vm.dispatched_commands()[1], std::string("CBS_Command_Comment"));
+    REQUIRE(vm.commands().size() == std::size_t(2));
+    CHECK(vm.commands()[0].selected_candidate.empty());
+    CHECK_EQ(vm.commands()[1].export_index, 20);
+    CHECK(!vm.has_error());
+  }
+
+  // A null candidate mixed with a positive one is ignored (weight 0), the
+  // positive candidate is selected without error.
+  {
+    const story::ScriptLibrary mixed = make_library(simple_asset(
+        "/Game/Test/CS_RandomNullMix", ints({1, 20}),
+        Json::Array{
+            make_export_with_props(
+                1, "CBS_Command_Random",
+                {make_prop("Candidates", "ArrayProperty", ints({99, 4}))}),
+            make_export_with_props(
+                4, "CBS_Command_Weight",
+                {make_prop("Weight", "FloatProperty", Json(0.5)),
+                 make_prop("Commands", "ArrayProperty", ints({11}))}),
+            make_export(11, "CBS_Command_Comment"),
+            make_export(20, "CBS_Command_Comment")}));
+    rv::VmConfig config;
+    config.rand_source = []() { return 0x7fff; };
+    rv::RecoveredVm vm(mixed, config);
+    CHECK_EQ(vm.start("/Game/Test/CS_RandomNullMix"), std::string("stopped"));
+    REQUIRE(vm.commands().size() == std::size_t(4));
+    // roll=1.0, cumulative 0.5 is not > 0.5; loop ends -> fallback last
+    // positive candidate 4.
+    CHECK(vm.commands()[0].selected_candidate == std::vector<int>({4}));
+    CHECK_EQ(vm.commands()[1].export_index, 4);
+    CHECK_EQ(vm.commands()[2].export_index, 11);
+    CHECK_EQ(vm.commands()[3].export_index, 20);
+    CHECK_EQ(vm.ticks(), 4);
+    CHECK(!vm.has_error());
+  }
+}
+
+// 0x14448e7e8: Random calls rand() after building the weight array and before
+// the sum/validation loop (0x14448e832). A failing Random (all-zero weights)
+// still consumes exactly one draw, so a following Condition_Random sees the
+// next value from a stateful rand_source() sequence.
+TEST_CASE("event_recovered_vm_agent29.random_rng_consumption_order") {
+  const story::ScriptLibrary zero_lib = make_library(simple_asset(
+      "/Game/Test/CS_RandomZeroOrder", ints({1, 20}),
+      Json::Array{
+          make_export_with_props(
+              1, "CBS_Command_Random",
+              {make_prop("Candidates", "ArrayProperty", ints({2}))}),
+          make_export_with_props(2, "CBS_Command_Weight",
+                                 {make_prop("Weight", "FloatProperty",
+                                            Json(0.0))}),
+          make_export(20, "CBS_Command_Comment")}));
+  std::vector<int> draws = {0x7fff, 0x0000};
+  std::size_t next_draw = 0;
+  auto rand_source = [&draws, &next_draw]() {
+    return draws[next_draw++ % draws.size()];
+  };
+  {
+    rv::VmConfig config;
+    config.rand_source = rand_source;
+    rv::RecoveredVm vm(zero_lib, config);
+    CHECK_EQ(vm.start("/Game/Test/CS_RandomZeroOrder"),
+             std::string("stopped"));
+    CHECK_EQ(next_draw, std::size_t(1));
+    REQUIRE(vm.commands().size() == std::size_t(2));
+    CHECK(vm.commands()[0].selected_candidate.empty());
+  }
+  // The failed Random consumed 0x7fff, so Condition_Random(0.5) draws 0x0000
+  // (roll 0.0f -> 0.5 > 0.0 true). If Random validated first and skipped
+  // rand(), the condition would draw 0x7fff (roll 1.0f) and be false.
+  {
+    REQUIRE(next_draw == std::size_t(1));
+    const story::ScriptLibrary cond_lib = condition_test_library();
+    rv::VmConfig config;
+    config.rand_source = rand_source;
+    rv::RecoveredVm vm(cond_lib, config);
+    const rv::ConditionResult result =
+        vm.evaluate_condition_export(kConditionAsset, kRandomHalf);
+    CHECK(result.value);
+    CHECK_EQ(next_draw, std::size_t(2));
   }
 }
 
@@ -1999,6 +2127,21 @@ TEST_CASE("event_recovered_vm_agent29.call_function_and_noop_commands") {
   CHECK_EQ(vm.events()[4].class_name, std::string("CBS_Command_Label"));
   CHECK_EQ(vm.events()[5].class_name, std::string("CBS_Command_Log"));
   CHECK_EQ(vm.events()[6].class_name, std::string("CBS_Command_Comment"));
+  // CallFunction wires recovered::cbs_command_call_function_execute with the
+  // host environment; the last call is PlaySE with 3 args against a default
+  // UFunction with 0 params -> param count mismatch, no ProcessEvent.
+  const dg::story::recovered::CallFunctionResult& cf =
+      vm.last_call_function_result();
+  CHECK_EQ(cf.execute_return, 0);
+  CHECK(cf.function_name_nonzero);
+  CHECK_EQ(cf.function_name, std::string("PlaySE"));
+  CHECK(cf.active_context_resolved);
+  CHECK(cf.target_object_resolved);
+  CHECK(cf.function_found);
+  CHECK_EQ(cf.arg_count, 3);
+  CHECK_EQ(cf.collected_param_count, 0);
+  CHECK(!cf.param_count_match);
+  CHECK(!cf.process_event_invoked);
   CHECK(vm.frames().empty());
   CHECK(vm.bp_executions().empty());
   CHECK(vm.diagnostics().empty());
@@ -2668,7 +2811,7 @@ TEST_CASE("event_recovered_vm_agent29.run_script_recursion_and_depth") {
     CHECK_EQ(vm.diagnostics()[0].export_index, 1);
     CHECK_EQ(vm.diagnostics()[0].target_asset, std::string("/Game/Test/CS_ChainC"));
     CHECK_EQ(vm.diagnostics()[0].reason,
-             std::string("the nested script depth limit was reached"));
+             std::string("the nested script depth limit of 1 was reached"));
     CHECK_EQ(vm.diagnostics()[0].string_va, std::string("0x14756c4a0"));
     REQUIRE(vm.run_stack().size() == std::size_t(2));
     CHECK_EQ(vm.run_stack()[0], std::string("/Game/Test/CS_ChainA"));
@@ -2697,15 +2840,36 @@ TEST_CASE("event_recovered_vm_agent29.run_script_recursion_and_depth") {
     CHECK_EQ(vm.diagnostics()[0].source_asset, std::string("/Game/Test/CS_ChainA"));
     CHECK_EQ(vm.diagnostics()[0].target_asset, std::string("/Game/Test/CS_ChainB"));
     CHECK_EQ(vm.diagnostics()[0].reason,
-             std::string("the nested script depth limit was reached"));
+             std::string("the nested script depth limit of 0 was reached"));
     CHECK_EQ(vm.diagnostics()[0].string_va, std::string("0x14756c4a0"));
     REQUIRE(vm.run_stack().size() == std::size_t(1));
     CHECK_EQ(vm.run_stack()[0], std::string("/Game/Test/CS_ChainA"));
   }
 
-  // Default limit (-1) disables the depth check: the full chain executes.
+  // Negative limit is cmovs-clamped to 0 (0x14448ed8d), so it rejects every
+  // RunScript and the %d message formats the clamped limit 0.
   {
-    rv::RecoveredVm vm(chain_lib, {});
+    rv::VmConfig config;
+    config.nested_script_depth_limit = -5;
+    rv::RecoveredVm vm(chain_lib, config);
+    CHECK_EQ(vm.start("/Game/Test/CS_ChainA"), std::string("stopped"));
+    CHECK_EQ(vm.ticks(), 2);
+    REQUIRE(vm.diagnostics().size() == std::size_t(1));
+    CHECK_EQ(vm.diagnostics()[0].tick, 1);
+    CHECK_EQ(vm.diagnostics()[0].reason,
+             std::string("the nested script depth limit of 0 was reached"));
+    CHECK_EQ(vm.diagnostics()[0].string_va, std::string("0x14756c4a0"));
+    REQUIRE(vm.run_stack().size() == std::size_t(1));
+    CHECK_EQ(vm.run_stack()[0], std::string("/Game/Test/CS_ChainA"));
+  }
+
+  // Default limit is 8: cooked [/Script/ChobiScript.CBS_Settings]
+  // MaxNestedScriptDepth=8 from DefaultGame.ini (analysis/metadata/engine.json);
+  // the 3-script chain is within it and fully executes.
+  {
+    rv::VmConfig config;
+    config.rand_source = []() { return 0; };
+    rv::RecoveredVm vm(chain_lib, config);
     CHECK_EQ(vm.start("/Game/Test/CS_ChainA"), std::string("stopped"));
     CHECK_EQ(vm.ticks(), 5);
     REQUIRE(vm.dispatched_commands().size() == std::size_t(5));
@@ -2733,6 +2897,92 @@ TEST_CASE("event_recovered_vm_agent29.run_script_recursion_and_depth") {
       }
     }
     CHECK_EQ(run_script_events, 2);
+  }
+
+  // Cooked default limit 8 boundary: chain Deep0->Deep1->...->Deep10 allows
+  // 9 active frames (Deep0 root + 8 nested, Deep0..Deep8); the RunScript in
+  // Deep8 targeting Deep9 is rejected with the %d message formatting 8.
+  {
+    Json::Array deep_assets;
+    for (int i = 0; i <= 10; ++i) {
+      const std::string path = "/Game/Test/CS_Deep" + std::to_string(i);
+      if (i == 10) {
+        deep_assets.push_back(simple_asset(
+            path.c_str(), ints({1}),
+            Json::Array{make_export(1, "CBS_Command_Comment")}));
+      } else {
+        const std::string target =
+            "/Game/Test/CS_Deep" + std::to_string(i + 1);
+        deep_assets.push_back(
+            run_script_asset(path.c_str(), target.c_str()));
+      }
+    }
+    const story::ScriptLibrary deep_lib =
+        make_library_from_assets(std::move(deep_assets));
+    REQUIRE(deep_lib.size() == std::size_t(11));
+    rv::RecoveredVm vm(deep_lib, {});
+    CHECK_EQ(vm.start("/Game/Test/CS_Deep0"), std::string("stopped"));
+    CHECK_EQ(vm.ticks(), 18);
+    REQUIRE(vm.dispatched_commands().size() == std::size_t(18));
+    for (int i = 0; i < 9; ++i) {
+      CHECK_EQ(vm.dispatched_commands()[static_cast<std::size_t>(i)],
+               std::string("CBS_Command_RunScript"));
+    }
+    REQUIRE(vm.diagnostics().size() == std::size_t(1));
+    CHECK_EQ(vm.diagnostics()[0].tick, 9);
+    CHECK_EQ(vm.diagnostics()[0].source_asset,
+             std::string("/Game/Test/CS_Deep8"));
+    CHECK_EQ(vm.diagnostics()[0].target_asset,
+             std::string("/Game/Test/CS_Deep9"));
+    CHECK_EQ(vm.diagnostics()[0].reason,
+             std::string("the nested script depth limit of 8 was reached"));
+    CHECK_EQ(vm.diagnostics()[0].string_va, std::string("0x14756c4a0"));
+    REQUIRE(vm.run_stack().size() == std::size_t(9));
+    CHECK_EQ(vm.run_stack()[0], std::string("/Game/Test/CS_Deep0"));
+    CHECK_EQ(vm.run_stack()[8], std::string("/Game/Test/CS_Deep8"));
+  }
+
+  // 0x144487d30 compiled-cache state check runs before the call-chain walk:
+  // state <=0 -> "The script has never been compiled" and state >0 != 4 ->
+  // "The compiled command cache is stale"; both are formatted into
+  // 0x14756c360 "the target script is not compiled: %s" and fall through.
+  {
+    Json::Array assets;
+    assets.push_back(run_script_asset("/Game/Test/CS_CompileRoot",
+                                      "/Game/Test/CS_CompileTarget"));
+    assets.push_back(simple_asset(
+        "/Game/Test/CS_CompileTarget", ints({1}),
+        Json::Array{make_export(1, "CBS_Command_Comment")}));
+    const story::ScriptLibrary lib = make_library_from_assets(std::move(assets));
+    REQUIRE(lib.size() == std::size_t(2));
+
+    for (const std::pair<int, const char*> expectation :
+         {std::make_pair(0, "the target script is not compiled: The script has never been compiled"),
+          std::make_pair(-1, "the target script is not compiled: The script has never been compiled"),
+          std::make_pair(3, "the target script is not compiled: The compiled command cache is stale")}) {
+      rv::VmConfig config;
+      config.script_compile_state =
+          [state = expectation.first](std::string_view) { return state; };
+      rv::RecoveredVm vm(lib, config);
+      CHECK_EQ(vm.start("/Game/Test/CS_CompileRoot"), std::string("stopped"));
+      CHECK_EQ(vm.ticks(), 2);
+      REQUIRE(vm.dispatched_commands().size() == std::size_t(2));
+      CHECK_EQ(vm.dispatched_commands()[0], std::string("CBS_Command_RunScript"));
+      CHECK_EQ(vm.dispatched_commands()[1], std::string("CBS_Command_Comment"));
+      REQUIRE(vm.diagnostics().size() == std::size_t(1));
+      CHECK_EQ(vm.diagnostics()[0].tick, 1);
+      CHECK_EQ(vm.diagnostics()[0].source_asset,
+               std::string("/Game/Test/CS_CompileRoot"));
+      CHECK_EQ(vm.diagnostics()[0].target_asset,
+               std::string("/Game/Test/CS_CompileTarget"));
+      CHECK_EQ(vm.diagnostics()[0].reason, std::string(expectation.second));
+      CHECK_EQ(vm.diagnostics()[0].string_va, std::string("0x14756c360"));
+      CHECK_EQ(vm.diagnostics()[0].return_value, 0);
+      CHECK(!vm.diagnostics()[0].frame_pushed);
+      CHECK(vm.commands()[0].sub_commands.empty());
+      CHECK_EQ(vm.commands()[0].finished, 1);
+      CHECK(!vm.has_error());
+    }
   }
 }
 
@@ -2779,6 +3029,9 @@ DryRunResult run_corpus_dry_run(const story::ScriptLibrary& library,
   DryRunResult result;
   rv::VmConfig config;
   config.condition_policy = policy;
+  // Match the Python reference structural dry-run default (rand_source None
+  // behaves like rand()==0 so repeat runs are deterministic).
+  config.rand_source = []() { return 0; };
   std::string trace;
   for (const story::Script& script : library.scripts()) {
     rv::RecoveredVm vm(library, config);

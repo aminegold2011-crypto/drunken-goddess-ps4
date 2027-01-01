@@ -76,7 +76,7 @@ class P17Agent36BcsStateTest(unittest.TestCase):
         self.assertEqual(m["source_exe"]["sha256"],
                          "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082")
         self.assertEqual(m["source_dossier"]["sha256"],
-                         "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642")
+                         "3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d")
         self.assertEqual(m["verification"]["failures"], 0)
         self.assertGreaterEqual(m["verification"]["checks_run"], 861)
 
@@ -233,7 +233,7 @@ class P17Agent36BcsStateTest(unittest.TestCase):
                 self.assertIn("sha256 ", line)
         self.assertEqual(
             hashlib.sha256(MANIFEST_PATH.read_bytes()).hexdigest(),
-            "7a5d085ff92d99068b714b9831c8addb8bf601c782a114cc2614446d4935ca9b")
+            "e31885a7332ecd7ca36c7e5bbedde5918cc5e55a8a17ca5105bcc06d09c819dc")
         self.assertEqual(
             hashlib.sha256(VECTORS_PATH.read_bytes()).hexdigest(),
             "d7fbc5695aa208d9c25cdf179c28b9aad64cb34368434bf577ecd6e9ab0a3a79")
