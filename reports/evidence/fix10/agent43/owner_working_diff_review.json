@@ -1,0 +1,191 @@
+{
+ "reviewed_tree": "agent-30/fix10 working tree (uncommitted; not pushed to origin at review time), based on a520f1f10b4615923f5560f90e2937974afea171",
+ "reviewed_files": [
+  {
+   "path": "src/save/include/dg/save/bcs_save.hpp",
+   "bytes": 17387,
+   "sha256": "07482896b1513becd734bf8d3f3629a771fe6030b17be7f4e295041bb1778fae"
+  },
+  {
+   "path": "src/save/include/dg/save/gvas.hpp",
+   "bytes": 8681,
+   "sha256": "9703bb8d7603ac75cd514532a1d139b8941bc7f18796eb674cca8aa6e00a6b1f"
+  },
+  {
+   "path": "src/save/include/dg/save/save_io.hpp",
+   "bytes": 2389,
+   "sha256": "ebad40fd8746573e616e944385a9c288671a7eaceac13e776be3d4631cfe2819"
+  },
+  {
+   "path": "src/save/src/bcs_save.cpp",
+   "bytes": 74603,
+   "sha256": "bdbc38a3f83c91cd91fc9cc9e6532a013a3d3148bec9df1623b2f645850fe69a"
+  },
+  {
+   "path": "src/save/src/gvas.cpp",
+   "bytes": 47214,
+   "sha256": "e101b7845e4163ebebfdd33b30e7a3a2681fbf1a22cba5519261033c0d054a21"
+  },
+  {
+   "path": "src/save/src/save_io.cpp",
+   "bytes": 22179,
+   "sha256": "453d8fe68cefd8fbb0a92617998c566bf92c3f0ebdc4d082c22e5c4706dd1a82"
+  }
+ ],
+ "probe_source": "tools/rev/fix10_agent43_owner_diff_review.cpp",
+ "summary": {
+  "checks": 25,
+  "pass": 21,
+  "fail": 4,
+  "failed_checks": [
+   "live_gd_typed_tolerant",
+   "live_gd_typed_strict",
+   "future_sdv4_tolerant",
+   "list_directory_on_file"
+  ]
+ },
+ "probe_rows": [
+  {
+   "name": "strict_v4_refused",
+   "verdict": "PASS",
+   "detail": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+  },
+  {
+   "name": "tolerant_v4_parse",
+   "verdict": "PASS",
+   "detail": "file_version=4"
+  },
+  {
+   "name": "tolerant_v4_resave_bytes",
+   "verdict": "PASS",
+   "detail": "bytes=1763 expected=1763"
+  },
+  {
+   "name": "tolerant_v4_typed",
+   "verdict": "PASS",
+   "detail": "loaded"
+  },
+  {
+   "name": "strict_low_pkg_refused",
+   "verdict": "PASS",
+   "detail": "unsupported package file version UE4=0 UE5=0"
+  },
+  {
+   "name": "tolerant_low_pkg_ok",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "name": "tolerant_fv2_refused",
+   "verdict": "PASS",
+   "detail": "GVAS FileVersion 2 is older than the recovered v3 layout"
+  },
+  {
+   "name": "tolerant_fv0_refused",
+   "verdict": "PASS",
+   "detail": "GVAS FileVersion 0 is older than the recovered v3 layout"
+  },
+  {
+   "name": "tolerant_truncated_refused",
+   "verdict": "PASS",
+   "detail": "invalid custom version count"
+  },
+  {
+   "name": "live_gd_container",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "name": "live_gd_typed_tolerant",
+   "verdict": "FAIL",
+   "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+  },
+  {
+   "name": "live_gd_typed_strict",
+   "verdict": "FAIL",
+   "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+  },
+  {
+   "name": "live_sys_strict",
+   "verdict": "PASS",
+   "detail": "culture=en"
+  },
+  {
+   "name": "live_sys_tolerant_exact",
+   "verdict": "PASS",
+   "detail": "culture=en version=1"
+  },
+  {
+   "name": "future_sdv4_tolerant",
+   "verdict": "FAIL",
+   "detail": "BCS_SaveGame.SaveDataVersion 4 is newer than supported version 3"
+  },
+  {
+   "name": "scalars_roundtrip_tolerant",
+   "verdict": "PASS",
+   "detail": "bytes=2327"
+  },
+  {
+   "name": "directory_exists_dir",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "directory_exists_file",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "directory_exists_missing",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "list_directory_sorted",
+   "verdict": "PASS",
+   "detail": "n=3 first=a.txt last=sub"
+  },
+  {
+   "name": "list_directory_missing",
+   "verdict": "PASS",
+   "detail": "directory not found: <work>\\owner_probe_root\\io_probe\\missing"
+  },
+  {
+   "name": "list_directory_on_file",
+   "verdict": "FAIL",
+   "detail": "FindFirstFileW failed: <work>\\owner_probe_root\\io_probe\\a.txt (Win32 error 267)"
+  },
+  {
+   "name": "remove_directory_nonempty",
+   "verdict": "PASS",
+   "detail": "remove directory failed: <work>\\owner_probe_root\\io_probe (Win32 error 145)"
+  },
+  {
+   "name": "remove_directory_missing_ok",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "name": "remove_directory_empty_ok",
+   "verdict": "PASS",
+   "detail": "ok"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "high",
+   "id": "SAVEDATAVERSION-19",
+   "detail": "load_bcs_savegame_file_tolerant and strict still reject live original GameData (SaveDataVersion=19) with UnsupportedVersion: newer than supported version 3. Root cause: bcs_save.cpp save_data_version > kCurrentBcsSaveDataVersion (3) enforced in bcs_savegame_from_properties and bcs_savegame_to_properties; bcs_save.hpp comment says 0..3 still enforced. Live original captures run1 and run2 both carry SaveDataVersion=19."
+  },
+  {
+   "severity": "medium",
+   "id": "LISTDIRECTORY-NON-DIR-CODE",
+   "detail": "save_io.hpp documents list_directory(non-directory path) -> ErrorCode::NotFound, but on Windows FindFirstFileW(<file>\\\\*) fails with Win32 error 267 (ERROR_DIRECTORY) and the implementation returns IoError. Map ERROR_DIRECTORY (267) to NotFound or pre-check directory_exists."
+  },
+  {
+   "severity": "info",
+   "id": "TOLERANT-V4-OK",
+   "detail": "parse_gvas(tolerant_version) accepts FileVersion 4 fixture, preserves header FileVersion 4 on re-save byte-exact (1763 B), accepts low UE4/UE5 package versions (strict floors retained), refuses FileVersion 2/0 with UnsupportedVersion and truncated input with ParseError. load_bcs_savegame_file_tolerant loads v4; scalars fixture round-trips byte-exact; live SystemData v1/en loads strict and tolerant re-save is byte-exact."
+  }
+ ]
+}
