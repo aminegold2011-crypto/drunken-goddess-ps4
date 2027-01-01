@@ -228,6 +228,9 @@ jobs:
           mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
           cat > "$XDG_DATA_HOME/shadPS4/config.json" <<'JSON'
           {
+            "General": {
+              "extra_fmem_in_mbytes": 4096
+            },
             "GPU": {
               "readbacks_mode": 2,
               "readback_linear_images_enabled": true,
@@ -277,8 +280,8 @@ jobs:
             sleep $((MAX_SHOT - ELAPSED))
           fi
           sleep 2
-          wait "$EMU_PID" 2>/dev/null
-          EMU_RC=$?
+          EMU_RC=0
+          wait "$EMU_PID" 2>/dev/null || EMU_RC=$?
           echo "emulator_exit_code=$EMU_RC" | tee "$EMU_OUT/emulator-result.txt"
           echo "emulator_alive_at_stop=$ALIVE" >> "$EMU_OUT/emulator-result.txt"
           kill "$XVFB_PID" 2>/dev/null || true
