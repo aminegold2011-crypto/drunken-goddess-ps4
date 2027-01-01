@@ -1,6 +1,325 @@
-# fix12 - helper agent-43: direct shipped-C++ scoring conformance vs original exe (P93-48 / P95-19)
+# fix12 - helper agent-43: Round 6 independent verification of final owner tree e4803e4d (source 168120a5) + p86 scoring/result/session conformance re-check
 
-## Round 5 — independent verification of owner candidate `c73d1677` (latest)
+## Summary
+
+HELPER round-6 verification of the FINAL owner tree on `origin/agent-20/fix12` @
+`e4803e4d575538a8bf11ecc4c0193ae2850bd9c5` ("final owner report" on source
+content `168120a5f6b9ec46497091e4d248b481722fbfdc`, tree
+`091af13f91d753428a09b00cd41cfd1307001521`). Fetched into an independent
+detached worktree `C:\dgps4-a43\work\wt_a43_preview` and freshly built Release
+in `C:\dgps4-a43\work\build_a43_preview` (MinGW g++ 15.2.0, CMake 4.5.0, Ninja
+1.13.2, Python 3.12.10, `-DDG_BUILD_TESTS=ON`, 125 test/tool exes, re-run
+`cmake --build` -> `ninja: no work to do`). Every command below was executed by
+agent-43 on this RDP against the freshly built binaries and the ORIGINAL
+shipping executable (`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
+151,393,064 B, sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`); nothing
+was copied from the owner's evidence for the PASS results.
+
+**Verdict: host verification PASS and the owner's post-`af2ddd78` fixes are
+real and reproduce, with two remaining OPEN defects found on `e4803e4d`:**
+
+1. **T27 `RestartMainGame` actor-status reset is still missing** (helper a1
+   fix `95606468` / a49-line `289db2bc` not integrated). Independent a1 audit
+   on `e4803e4d`: **23/31 checks passed, 8 failed**, exit 1. `BustBothState`
+   (`src/gameplay/main_game_session.cpp:2919-2937`) restarts the round without
+   clearing the six actor-status mirrors, so the next Cheer inherits the bust
+   values, whereas the original `RestartMainGame 0x144df5ed0` loops both actor
+   slots (`0x144df5f05..0x144df5f5a`), clears `[status+0x120]=0` at
+   `0x144df5f36` and calls `0x144dab010(status,0,0)` at `0x144df5f49`
+   (current `+0x124`=0, prev `+0x128`=0, ratio `+0x130`, tier `+0x1a0`).
+2. **`python tools\assets\compile_story.py --check` fails on a Windows CRLF
+   checkout**: exit 1, `story_bundle.json` / `story_index.json` hash mismatch
+   (LF-normalized schema vs pinned CRLF schema; a49 round-6 commit `3a820486`
+   from a8 `4dbe1b6f` adds an EOL-equivalent check that still requires the
+   regenerated artifacts to byte-match the committed pins; not integrated on
+   `e4803e4d`). This is a Windows-checkout tooling gap, not a game-logic
+   defect.
+
+**All 9 defects reported by helpers against the previous head `af2ddd78` are
+fixed on `e4803e4d`** and their audits pass in my fresh runs: a16
+IsFamOverkill player-busted gate **40/40**, a28 6-arg abort audit **45/45**,
+a49 retry-branch reset gating **72/72**, a52 polarity bridge **42/42**, a53
+F2 MarkFamWon polarity **36/36**, a6 coin-flow order **93/93**, a19 result
+command order **7/7**, a56 T27 same-round restart **26/26**, a57 event IDs
+**7/7** + overkill branch **17/17** + exe **8/8**, f5 evidence **154/154**, a37
+growth-widget wiring **59/59**, duplicate-DG guard **144 files / 466 tests /
+0 duplicates PASS**, pin audit **54 checked / 0 stale, 3 artifacts OK**
+(10 advisory legacy literals), p07 **OVERALL PASS**, par03 independent exe
+audit **216/216 PASS**.
+
+**Pins on the final tree are unchanged from the owner report** (my fresh
+measurements): r15 full round 20261229 **598 entries / 153 ticks / hash
+`84d8b725fc947348`** (37,580 B sha256 `4417b1ab...91ec2`), seed 12345 **598 /
+153 / `e8295db5d337a882`** (37,580 B `d59f5e2c...ea9b`); p20 playthrough **770
+records / 768 body / 106,429 B / sha256
+`a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`**,
+final_tick 2795, final_screen `load`, deterministic true; golden 2,624 B sha256
+`7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107`;
+reference flow **818 records / 146,463 B / sha256
+`e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219` / runs=2
+deterministic=true / 63 checks passed**.
+
+**P93-48 / P95-19 p86 scoring/result/session conformance re-check:** host
+conformance is green on `e4803e4d` (details under Findings/Verification). No
+fixed-ELF PS4 candidate for `e4803e4d` exists on this RDP (host-only check):
+the earlier P93-48/P95-19 candidate (`work\p93_pkg_a43`, ELF sha256
+`a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7`, PKG
+`c1d9a22a...`) was built from the superseded tree `5ad3c14a` with old pins
+(560 entries / `be9a6e1a`). Since `e4803e4d` changes source (a16 IsFamOverkill
+gating, a49 retry gating, a37 growth-widget consumer, a14 persist/int32,
+a2 endings delta), a **fresh fixed-ELF candidate rebuild + PS4 console run is
+required and remains BLOCKED/PENDING on Linux PS4 CI** (PS4 hardware 0/12);
+the identical pinned traces (`a079ce1b...`, `84d8b725...`, `e11f4bbe...`) mean
+the host behavioural conformance that the ELF exercises is unchanged.
+
+## Findings
+
+### Fixed and independently reproduced on `e4803e4d`
+
+| area / previous defect | tool run by agent-43 on `e4803e4d` | result |
+| --- | --- | --- |
+| a16 IsFamOverkill `player_status[+0x120]==0` gate | `tools\gameplay\fix12a_agent16_overkill_busted_audit.py --repo . --exe <orig> --json` | **40/40 passed, 0 failed** |
+| independent C++ repro against final libs | `work\a43_tmp\ev_final\repro_final_overkill.cpp` linked with `libdg_scoring.a` + `libdg_gameplay_data.a` | `evaluate_overkill(16,6,busted=1): overkill=0 excess=10 margin=10`; `reward(alcohol_score=31, overkill_excess=10, busted=1): base=62 coins=62`; non-busted `busted=0`: overkill=1, excess=10 -> coins=112 (original `IsFamOverkill` / `CalcVictoryCoinReward 0x144ded2b0`) |
+| a28 abort callback audit (6-arg `CS_Battle_GameOver`, `failed=on_done`) | `tools\gameplay\fix12a_agent28_abort_callback_audit.py --json ...` | **45/45 checks passed** |
+| a49 `ResetProgressForNewGame 0x144e106f0` retry-branch gating | `tools\parity\fix12_agent49_retry_branch_progress_audit.py --repo-root . --exe <orig>` | **72/72 PASS** |
+| a52 polarity bridge / persist-failure / int32 tokens | `tools\parity\fix12a_agent52_polarity_bridge_audit.py --repo-root . --original-root C:\dgps4-cache\original` | **42/42 PASS** |
+| a53 F2 MarkFamWon polarity | `tools\parity\fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe <orig>` | **36/36 PASS** |
+| a6 coin flow order | `tools\parity\fix12_agent6_coin_flow_order_audit.py --repo . --quiet` | **93/93 PASS** decoded_sha256 `4033434e...dd52c` |
+| a19 result command order on committed trace | `tools\parity\fix12a_agent19_result_command_audit.py --repo . --json-out ...` | **PASS 1 run, 7 checks, 0 mismatches (trace hash `84d8b725fc947348`)** |
+| a56 T27 same-round restart | `tools\gameplay\fix12a_agent56_restart_audit.py --exe <orig> --repo .` | **26/26 PASS** |
+| a57 event IDs / overkill branches / exe | `fix12_agent57_event_id_audit.py`, `fix12_agent57_overkill_branch_audit.py`, `fix12_agent57_overkill_exe_audit.py` | **7/7 PASS**, **17/17 PASS**, **8/8 PASS** (incl. `player_status_byte_0x120_must_be_zero`) |
+| fix12 f5 evidence audit | `tools\gameplay\fix12_f5_evidence_audit.py --repo-root .` | **154/154 PASS** |
+| a37 growth-widget wiring (new on e4803e4d) | `tools\parity\fix12_agent37_growth_widget_audit.py --repo-root . --exe <orig> --out ...` | **59/59 PASS**, 0 failed; real `GrowthWidgetState` consumer in `src/gameplay/growth_widget_state.h` / session / event_router / runtime_engine (no placeholder; no trace rows; assert never writes `ctx.growth_is_level_up_only`) |
+| a54 BustPlayer CFG witnesses | `tools\parity\fix12_agent54_bust_player_cfg.py --probe reports\evidence\fix12\agent-54\a54_bustplayer_stateprobe.json ...` + parity unittest | **27/27 witnesses, 20/20 invariants**, digest `791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c`; **9/9 parity tests OK** |
+| duplicate DG test guard (new on e4803e4d) | `python tools\gameplay\check_duplicate_dg_tests.py` | **144 files / 466 tests / 466 distinct / 0 duplicates, RESULT PASS** |
+| script command spec & condition defaults | `fix12_script_command_spec.py --repo . --exe <orig>`, `fix12_condition_default_probe.py --repo . --exe <orig>` | **81/81 script + 7/7 exe PASS**; **11/11 offline + 7/7 exe PASS** |
+| a2 per-launch endings delta | `tests/ps4_app/test_runtime_engine.cpp` launch2/launch3 regression runs in ctest | passed (ctest 206/206) |
+
+### p86 scoring / result / session conformance re-check (fresh build on `e4803e4d`)
+
+| check | command | result |
+| --- | --- | --- |
+| full ctest | `ctest --test-dir work\build_a43_preview --output-on-failure -j 8` | **206/206 passed** (100% tests passed, 32.26 s, exit 0), includes `gameplay.fix12_agent37_growth_widget` |
+| session / scoring / runtime suites | direct test exes from `work\build_a43_preview\bin` | `dg_gameplay_session_tests` **71/71**, `dg_scoring_tests` **19/19**, `dg_event_runtime_tests` **98 run / 0 failed**, `dg_scoring_recovered_tests` **476/476 + 19/19**, `dg_scoring_ui_tests` **11/11**, `dg_p16_agent47_scoring_facade_tests` **8/8**, `dg_p16_agent37_fam_session_test` **9/9**, `dg_p16_agent12_fam_session_test` **12/12**, `dg_p16_agent32_fam_conformance` **867/867**, `dg_fam_integration_tests` **16 run / 0 failed**, `dg_p87_agent43_level_state_tests` **4075 checks / 0 failures PASSED** |
+| pin consistency | `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\build_a43_preview` | **verdict PASS, 54 pins checked, 0 stale/missing**, 3 artifacts OK (r15 trace, p20 trace, p20 golden), 10 advisory legacy literals |
+| r15 traces | `dg_gameplay_session_trace.exe full_round` and `--seed 12345` | default **598 entries / 153 ticks / `84d8b725fc947348`**; seed 12345 **598 / 153 / `e8295db5d337a882`** |
+| p20 playthrough x2 + golden + determinism | `dg_playthrough.exe --repo-root . --out ... --trace ... --summary ...` twice; `p20_trace_tool.py validate / check-golden / determinism --trace A --trace B --trace analysis\parity\p20_full_playthrough.trace.jsonl`; `run_parity.py validate` | both runs `ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b...`; validate **PASS**, golden **PASS** (2,624 B `7e396fa5...`), determinism **PASS runs=3 identical=true**; run_parity **VALID 770 records all 12 screens** |
+| p20 scoring flow audit (a47) | `python tools\parity\p20_agent47_scoring_flow_audit.py --trace ... --json-out ...` | **RESULT PASS (p86 scoring/result transitions conform)** |
+| reference flow | `python tools\parity\p20_agent21_reference_flow\run_reference_flow.py --repo-root . --build-dir ... --output ... --evidence ...` | **818 records, 146,463 B, sha256 `e11f4bbe...`, runs=2 deterministic=true, 63 checks passed** |
+| agent-31 acceptance | `p20_agent31_acceptance.py run --runner-cmd <JSON argv> --runs 2 --out ...` | **PASS** runs_completed/determinism/acceptance_all_runs; identical traces `a079ce1b...` 106,429 B |
+| agent-35 acceptance audit | `python tools\qa\p20_agent35_acceptance_audit.py --repo-root . --binary ...dg_playthrough.exe --out ... --json` | **verdict PASS**, 0 errors |
+| agent-9 host integration | `python tools\parity\p20_agent9_host_integration_check.py --repo . --playthrough-exe ... --boot-harness-exe ...dg_boot_harness_cli.exe --build-dir ... --work-dir ... --out ...` | **PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256 `a079ce1b...` records=770** (with `--build-dir`; without it the optional `linkage` check reports skipped with reason `--build-dir not given`) |
+| agent-9 save/load F2/F7 audit | `python tools\parity\fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir ... --work-dir ... --out ...` | **pass=1 checks=26/26 skipped=0 errors=0** |
+| AV cue table | `python tools\parity\p20_build_av_cue_table.py --repo . --check` | **OK** sha256 `5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052` 25,213 B |
+| p16 scoring conformance (agent-5 harness) | `python tools\gameplay\p16_agent5_scoring_conformance.py --harness ...\dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json` | **PASS**: 476/476 p07 exact + 72/72 extra exact (548/548), 0 failed |
+| shipped-C++ vs original exe (agent-43 tool) | `python tools\parity\fix12_agent43_cpp_exe_scoring_conformance.py --probe-results reports\evidence\fix12\agent43\cpp_probe43_results.json --harness ...\dg_p16_agent5_scoring_conformance.exe --exe <orig> --out ... --vectors-out ...` | exe identity verified; `probe_summary {'MATCH': 197}`; `cpp_vs_exe_summary {'MATCH': 193} vectors 198`; **5 documented register residuals** (`add_coin_helper` early-out `rax` only), `MISMATCHES:` empty (exit 0) |
+| par03 boundary audit | `python tools\parity\par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness ...\dg_p16_agent5_scoring_conformance.exe --out ...` | **vectors=171 checks=178 boundary=171/171 pass (0 fail), defect_probes_fixed=7/7, open=0, verdict BOUNDARY_PASS** |
+| par03 independent exe audit | `python tools\parity\par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\gameplay\extracted\data --out ...` | **checks=216 passed=216 failed=0 verdict=PASS** (all 8 groups incl. rodata 31/31, source_of_truth 10/10) |
+| p07 scoring validate vs original exe | `python tools\gameplay\p07_validate.py --exe <orig>` | **OVERALL PASS**: data 5/5, vectors 476/476 (units=30), dossier 30/30, constants 111/111, exe 88/88 + data_checks 14/14 |
+| lifecycle probe (a23 v2) | `tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 -BuildDir work\build_a43_preview -CandidateRoot . -OutJson ...` | **61 checks, 61 passed, 0 failed** (rebuilt probe exe from current tree) |
+| parity python unittests | `python -X utf8 -m unittest discover -s tests\parity -p "test_*.py"` | **Ran 410 tests in 205.125 s, OK (skipped=4)**, exit 0 |
+
+### OPEN defects still present on `e4803e4d`
+
+1. **T27 `RestartMainGame` does not reset actor status (a1 fix missing).**
+   - Independent audit: `python a1_restart_audit.py --repo . --exe <orig>` on
+     `e4803e4d` -> **exit 1, 23/31 checks passed, 8 failed**: missing
+     `c.player_intoxication = 0;`, `c.fam_intoxication = 0;`,
+     `c.last_player_busted = false;`, `c.last_fam_busted = false;`,
+     `c.overkill_excess = 0;`, `c.battle_alcohol_score = 0;` inside the
+     `plan.runs_restart_main_game` body before `start_game_phase_restart`, and
+     missing the regression test
+     `fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags`.
+   - Original exe (my disassembly `dis_restart_a43.txt`, VA `0x144df5ed0`):
+     `0x144df5f05..0x144df5f5a` iterates both actor slots
+     `[subsys+0xb0]/[subsys+0xb8]`, resolves status `[actor+0x340]`, executes
+     `mov byte ptr [rax+0x120], 0` at `0x144df5f36` and calls
+     `0x144dab010(status, 0, 0)` at `0x144df5f49`; `0x144dab025..0x144dab03d`
+     sets current `+0x124` = max(0, edx) = 0, prev `+0x128` = 0, ratio
+     `+0x130`, tier byte `+0x1a0`. Port code at
+     `src/gameplay/main_game_session.cpp:2919-2937` only clears board glass
+     state and sets `start_game_phase_restart = true`, so player/Fam
+     intoxication and busted/overkill mirrors survive the draw restart into
+     the next Cheer.
+   - Fix available: `95606468` (a1, `agent-1/help-fix12a`) or `289db2bc` on
+     helper a49 round-6 line `origin/agent-49/help-fix12` @ `e5a7726d`
+     (six-line reset before `start_game_phase_finished_opening = true`).
+     a1/a49 report the fix is trace-neutral for the committed pins (r15
+     `84d8b725...` / `e8295db5...`, p20 `a079ce1b...` unchanged; a1 audit
+     38/38 with the fix, session 72/72 on a49 line).
+2. **`compile_story.py --check` fails on Windows CRLF checkout.**
+   - On `e4803e4d` in the clean Windows worktree, `python -X utf8
+     tools\assets\compile_story.py --check` -> **exit 1** with
+     `ERROR: mismatch: analysis\gameplay\story_bundle.json (expected ...
+     1292aaac... got ... 07185bc0...)` and `story_index.json` (expected
+     `b90cff5c...` got `b587603b...`), both same byte length (3,475,630 /
+     262,850).
+   - Cause (a49 round-6 / a8): the committed pins hash the raw CRLF schema
+     bytes while the repository checkout normalizes
+     `event_command_schema.json` to LF; the regenerated artifacts differ only
+     by schema EOL. Fix `3a820486` (`4dbe1b6f` from a8, on
+     `origin/agent-49/help-fix12` @ `e5a7726d`) accepts the LF<->CRLF schema
+     variant **only** when the regenerated bundle/index byte-match the
+     committed pins, and still fails on real metadata drift.
+   - This is a tooling/checkout gap, not a runtime game defect; it should be
+     integrated so the Windows `--check` gate is green (owner report does not
+     claim this check).
+
+### Truthfully BLOCKED / not claimed
+
+- **PS4 hardware 0/12**: no console run, capture, or packaging on this RDP;
+  all PASS statements above are host/static only.
+- **B_RUNTIME_CAPTURE** (no live original-game or PS4 runtime capture: a54 D1
+  `RandomBool@3285` RNG stream equivalence, a54 D3 external `Start CoinFlip`
+  trigger, F2 T26 double-award timing), **B_RETRY_OPTION_BYTES**,
+  **B_BP_BYTECODE**, **B_SHOW_GROWTH_LEFT**, a54 D2/D4/D5/D6 residuals,
+  Ending_02 `CS_EVENT_100_00` optional follow-up, ending `Delay(5.0)` /
+  `WaitNext` durations remain as documented in `reports/tasks/fix12.md`.
+- **P93-48/P95-19 fixed-ELF candidate**: not rebuilt for `e4803e4d` on this
+  RDP (no PS4 cross toolchain/CI run here). The host sources that would feed
+  the ELF pass the full p86 scoring/result/session conformance battery above
+  with unchanged pinned traces; a Linux PS4 CI rebuild + PS4 console test of
+  the new candidate is still required before claiming a fixed-ELF/hardware
+  pass.
+
+## Changes
+
+Helper-only; no owner source file was modified by agent-43 in this round.
+
+- `reports/helpers/fix12-agent-43.md`: this Round 6 report prepended (Round 5
+  and Round 4 history retained below).
+- `reports/evidence/fix12/agent43/r6_168120a5/`: fresh outputs from the runs
+  above (`ctest.txt`, `dg_gameplay_session_tests.txt`, `dg_scoring_tests.txt`,
+  `pin_audit.txt`, `r15_default.txt`, `r15_seed12345.txt`, `p20_*.txt`,
+  `ref_flow_fresh.txt`, `p16_agent5.txt`, `agent43_conformance.txt`,
+  `par03_boundary.txt`, `par03_exe.{txt,json}`, `p07.txt`, `a16.txt`,
+  `a49.txt`, `a28.{txt,json}`, `a52.{txt,json}`, `a53.txt`, `a6.txt`,
+  `a19.{txt,json}`, `a56.txt`, `a57_event.txt`, `a57_exe.{txt,json}`,
+  `f5.txt`, `a37.{txt,json}`, `a54.txt`, `script_spec.txt`, `cond.txt`,
+  `dup_tests.txt`, `compile_story_check.txt`, `lifecycle_probe.{json,txt}`,
+  `a9_save_load.{json,txt}`, `p20_a31.{json,txt}`, `p20_a35.txt`,
+  `p20_a9.{json,txt}`, `av_cue.txt`, `unittest_parity.txt`,
+  `repro_final_overkill.{cpp,txt}`, `a1_on_final.txt`, `head.txt`,
+  `dis_restart_a43.txt`).
+- `reports/evidence/fix12/agent43/r6_af2ddd78/`: baseline evidence collected
+  earlier this session on `af2ddd78` (repro `112 vs 62`, a16 audit 26/40, a1
+  audit 22/31, a28 44/45, ctest 205/205, pin audit 40/0, r15/p20 hashes)
+  showing the pre-fix defects.
+
+## Verification
+
+Environment: `C:\dgps4-a43`, Windows RDP a43, MinGW g++ 15.2.0, CMake 4.5.0,
+Ninja 1.13.2, Python 3.12.10 (capstone 5.0.7 / pefile 2024.8.26 / unicorn 2.1.4
+/ pytest 9.2.0). Fresh checkout:
+`C:\dgps4-a43\work\wt_a43_preview` @ `e4803e4d575538a8bf11ecc4c0193ae2850bd9c5`
+(tree `091af13f91d753428a09b00cd41cfd1307001521`), built in
+`C:\dgps4-a43\work\build_a43_preview`.
+
+```powershell
+# from C:\dgps4-a43\work\wt_a43_preview (final owner tree e4803e4d)
+cmake --build C:\dgps4-a43\work\build_a43_preview -j 8      # -> ninja: no work to do
+ctest --test-dir C:\dgps4-a43\work\build_a43_preview --output-on-failure -j 8
+# -> 100% tests passed out of 206 (32.26 s, exit 0)
+
+C:\dgps4-a43\work\build_a43_preview\bin\dg_gameplay_session_tests.exe   # 71/71
+C:\dgps4-a43\work\build_a43_preview\bin\dg_scoring_tests.exe            # 19/19
+C:\dgps4-a43\work\build_a43_preview\bin\dg_event_runtime_tests.exe      # 98 run, 0 failed
+C:\dgps4-a43\work\build_a43_preview\bin\dg_scoring_recovered_tests.exe  # 476/476 + 19/19
+C:\dgps4-a43\work\build_a43_preview\bin\dg_p87_agent43_level_state_tests.exe # 4075 checks, 0 failures
+
+python -X utf8 tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir C:\dgps4-a43\work\build_a43_preview
+# -> verdict=PASS; pins: 54 checked, 0 stale/missing; 3 artifacts OK; 10 advisory legacy
+
+C:\dgps4-a43\work\build_a43_preview\bin\dg_gameplay_session_trace.exe full_round
+# -> entries=598 ticks=153 hash=84d8b725fc947348
+C:\dgps4-a43\work\build_a43_preview\bin\dg_gameplay_session_trace.exe full_round --seed 12345
+# -> entries=598 ticks=153 hash=e8295db5d337a882
+
+C:\dgps4-a43\work\build_a43_preview\bin\dg_playthrough.exe --repo-root . --out ... --trace ... --summary ...
+# -> x2 identical: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+#    sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+python -X utf8 tools\parity\p20_trace_tool.py validate --trace ...
+python -X utf8 tools\parity\p20_trace_tool.py check-golden --trace ... --golden analysis\parity\p20_trace_golden.json
+python -X utf8 tools\parity\p20_trace_tool.py determinism --trace A --trace B --trace analysis\parity\p20_full_playthrough.trace.jsonl
+# -> PASS; golden PASS; determinism runs=3 identical=true
+python -X utf8 tools\parity\p20_agent47_scoring_flow_audit.py --trace ... --json-out ...
+# -> RESULT: PASS (p86 scoring/result transitions conform)
+python -X utf8 tools\parity\p20_agent21_reference_flow\run_reference_flow.py --repo-root . --build-dir C:\dgps4-a43\work\build_a43_preview --output ... --evidence ...
+# -> records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+python -X utf8 tools\parity\p20_agent31_acceptance.py run --runner-cmd '<json argv>' --runs 2 --out ...
+# -> PASS; traces identical=True sha256 a079ce1b...
+python -X utf8 tools\qa\p20_agent35_acceptance_audit.py --repo-root . --binary ... --out ... --json  # verdict PASS
+python -X utf8 tools\parity\p20_agent9_host_integration_check.py --repo . --playthrough-exe ... --boot-harness-exe ...\dg_boot_harness_cli.exe --build-dir ... --work-dir ... --out ...
+# -> PASS checks=10 failed=[] skipped=[] gaps=[]
+
+python -X utf8 tools\gameplay\p16_agent5_scoring_conformance.py --harness ...\dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+# -> [compare:p07_476] PASS 476/476; [compare:extra] PASS 72/72; [result] PASS
+python -X utf8 tools\parity\fix12_agent43_cpp_exe_scoring_conformance.py --probe-results reports\evidence\fix12\agent43\cpp_probe43_results.json --harness ...\dg_p16_agent5_scoring_conformance.exe --exe <orig> --out ... --vectors-out ...
+# -> probe_summary {'MATCH': 197}; cpp_vs_exe_summary {'MATCH': 193} vectors 198; register_residuals 5; MISMATCHES: (empty)
+python -X utf8 tools\parity\par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness ...\dg_p16_agent5_scoring_conformance.exe --out ...
+# -> vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+python -X utf8 tools\parity\par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\gameplay\extracted\data --out ...
+# -> checks=216 passed=216 failed=0 verdict=PASS
+python -X utf8 tools\gameplay\p07_validate.py --exe <orig>
+# -> data 5/5; vectors 476/476; dossier 30/30; constants 111/111; exe 88/88 + data 14/14; OVERALL PASS
+
+python -X utf8 tools\gameplay\fix12a_agent16_overkill_busted_audit.py --repo . --exe <orig> --json      # 40/40 passed
+python -X utf8 tools\gameplay\fix12a_agent28_abort_callback_audit.py --json ...                         # 45/45 passed
+python -X utf8 tools\parity\fix12_agent49_retry_branch_progress_audit.py --repo-root . --exe <orig>      # 72/72 PASS
+python -X utf8 tools\parity\fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe <orig>          # 36/36 PASS
+python -X utf8 tools\parity\fix12_agent6_coin_flow_order_audit.py --repo . --quiet                      # 93/93 PASS
+python -X utf8 tools\parity\fix12a_agent19_result_command_audit.py --repo .                             # 7 checks, 0 mismatches
+python -X utf8 tools\gameplay\fix12a_agent56_restart_audit.py --exe <orig> --repo .                      # 26/26 PASS
+python -X utf8 tools\parity\fix12_agent57_event_id_audit.py                                             # 7/7 PASS
+python -X utf8 tools\parity\fix12_agent57_overkill_branch_audit.py                                       # 17/17 PASS
+python -X utf8 tools\parity\fix12_agent57_overkill_exe_audit.py --exe <orig> --json-out ...              # 8/8 PASS
+python -X utf8 tools\gameplay\fix12_f5_evidence_audit.py --repo-root .                                   # 154/154 PASS
+python -X utf8 tools\parity\fix12_agent37_growth_widget_audit.py --repo-root . --exe <orig> --out ...    # 59/59 PASS
+python -X utf8 tools\gameplay\fix12_script_command_spec.py --repo . --exe <orig>                         # 81 script + 7 exe PASS
+python -X utf8 tools\parity\fix12_condition_default_probe.py --repo . --exe <orig>                       # 11 offline + 7 exe PASS
+python -X utf8 tools\gameplay\check_duplicate_dg_tests.py                                                # 144 files/466 tests/0 dup PASS
+python -X utf8 tools\parity\p20_build_av_cue_table.py --repo . --check                                   # OK 5c38fa85... 25213 B
+python -X utf8 tools\parity\fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir ... --work-dir ... --out ... # 26/26
+powershell -File tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 -BuildDir ... -CandidateRoot . -OutJson ... # 61/61
+
+# --- OPEN findings reproduced on e4803e4d ---
+python -X utf8 C:\dgps4-a43\work\a43_tmp\a1_restart_audit.py --repo . --exe <orig>
+# -> exit 1; Summary: 23/31 checks passed, 8 failed (6 actor-status resets + regression test + placement)
+python -X utf8 tools\assets\compile_story.py --check
+# -> exit 1; ERROR: mismatch story_bundle.json / story_index.json (schema LF vs CRLF pin)
+```
+
+## Handoff / Next steps
+
+- **Owner a20 (required before final closure):**
+  1. Integrate the T27 actor-status reset: cherry-pick `95606468`
+     (`agent-1/help-fix12a`) or `289db2bc` from
+     `origin/agent-49/help-fix12` @ `e5a7726d` into `agent-20/fix12`. It adds
+     six mirror resets inside `BustBothState`'s `runs_restart_main_game`
+     block plus regression test
+     `fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags`;
+     a1/a49 report trace pins unchanged, a1 audit becomes 38/38.
+  2. Integrate the `compile_story.py --check` LF<->CRLF schema-equivalent
+     check (`3a820486`, from a8 `4dbe1b6f`, also on `e5a7726d`), or document
+     that Windows checkouts must run with LF schema; re-run `python -X utf8
+     tools\assets\compile_story.py --check` (expect exit 0).
+  3. Rebuild; re-run `ctest` (expect 206/206 or +1 if a new test binary),
+     `dg_gameplay_session_tests` (expect 72/72), pin audit (expect 54/0 or 55+
+     with new pins if a49 registers any), a1 audit (expect 38/38), r15
+     `84d8b725...`, p20 `a079ce1b...`, ref-flow `e11f4bbe...`, par03/p16/p07.
+     Then `fleet-board.py validate fix12 --agent 20` / `done fix12 --agent 20`.
+- **Integrator:** after those two commits, `agent-20/fix12` can be merged (no
+  pin refresh expected; re-run `fix12_pin_consistency_audit.py` on the merged
+  tree). Remain honest on PS4 hardware 0/12 and P93-48/P95-19 fixed-ELF
+  candidate rebuild + console run.
+- **Continuation:** no helper branch conflict; this report/evidence is
+  appended on top of earlier Round 5 material.
+
+---
+
+## Round 5 (history) - independent verification of owner candidate `c73d1677`
+
 
 **Verification target:** `origin/agent-20/fix12` @ `c73d1677c4c6c4899ca7c4a5e1b8a4956802057c` ("integrate base a57 R3 F3/F4 F5 F7 + F1/F2 union (a50/a30 polarity+gates, out_coin_ui sink); build OK"), fetched into a fresh detached worktree `work/wt_a43_verify` and freshly built in `work/build_a43` (CMake + Ninja + `C:/mingw64/bin/g++.exe`, Release, `-DDG_BUILD_TESTS=ON`, 135/135 steps). Original exe identity verified at each step: `sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, size `151393064`, image base `0x140000000`. Owner head did not move during the verification window (checked repeatedly with `git ls-remote origin refs/heads/agent-20/fix12`). Round 4 material below is retained as history.
 

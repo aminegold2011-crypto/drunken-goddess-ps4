@@ -1,0 +1,99 @@
+exe=C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+image_base=0x140000000 entry=0x1467cb628
+
+=== VA 0x144df5ed0 rva 0x4df5ed0 file_off 0x4df54d0 ===
+0x144df5ed0: push     rdi
+0x144df5ed2: sub      rsp, 0x30
+0x144df5ed6: cmp      byte ptr [rcx + 0x58], 0
+0x144df5eda: mov      rdi, rcx
+0x144df5edd: je       0x144df5f95
+0x144df5ee3: cmp      byte ptr [rcx + 0x458], 0
+0x144df5eea: jne      0x144df5f95
+0x144df5ef0: mov      rax, qword ptr [rcx]
+0x144df5ef3: mov      qword ptr [rsp + 0x40], rbx
+0x144df5ef8: mov      byte ptr [rcx + 0x459], 1
+0x144df5eff: call     qword ptr [rax + 0x2f8]
+0x144df5f05: mov      rax, qword ptr [rdi + 0xb0]
+0x144df5f0c: lea      rbx, [rsp + 0x20]
+0x144df5f11: mov      qword ptr [rsp + 0x20], rax
+0x144df5f16: mov      rax, qword ptr [rdi + 0xb8]
+0x144df5f1d: mov      qword ptr [rsp + 0x28], rax
+0x144df5f22: mov      rcx, qword ptr [rbx]
+0x144df5f25: test     rcx, rcx
+0x144df5f28: je       0x144df5f4e
+0x144df5f2a: mov      rax, qword ptr [rcx + 0x340]
+0x144df5f31: test     rax, rax
+0x144df5f34: je       0x144df5f4e
+0x144df5f36: mov      byte ptr [rax + 0x120], 0
+0x144df5f3d: xor      r8d, r8d
+0x144df5f40: mov      rcx, qword ptr [rcx + 0x340]
+0x144df5f47: xor      edx, edx
+0x144df5f49: call     0x144dab010
+0x144df5f4e: add      rbx, 8
+0x144df5f52: lea      rax, [rsp + 0x30]
+0x144df5f57: cmp      rbx, rax
+0x144df5f5a: jne      0x144df5f22
+0x144df5f5c: cmp      byte ptr [rdi + 0x58], 0
+0x144df5f60: mov      rbx, qword ptr [rsp + 0x40]
+0x144df5f65: je       0x144df5f75
+0x144df5f67: xor      al, al
+0x144df5f69: mov      byte ptr [rdi + 0x459], al
+0x144df5f6f: add      rsp, 0x30
+0x144df5f73: pop      rdi
+0x144df5f74: ret      
+0x144df5f75: mov      rax, qword ptr [rdi]
+0x144df5f78: mov      rcx, rdi
+0x144df5f7b: mov      byte ptr [rdi + 0x458], 0
+0x144df5f82: call     qword ptr [rax + 0x2f0]
+0x144df5f88: mov      byte ptr [rdi + 0x459], 0
+0x144df5f8f: add      rsp, 0x30
+0x144df5f93: pop      rdi
+0x144df5f94: ret      
+0x144df5f95: xor      al, al
+0x144df5f97: add      rsp, 0x30
+0x144df5f9b: pop      rdi
+0x144df5f9c: ret      
+
+=== VA 0x144dab010 rva 0x4dab010 file_off 0x4daa610 ===
+0x144dab010: push     rbx
+0x144dab012: sub      rsp, 0x20
+0x144dab016: mov      eax, dword ptr [rcx + 0x124]
+0x144dab01c: mov      rbx, rcx
+0x144dab01f: mov      dword ptr [rcx + 0x128], eax
+0x144dab025: xor      eax, eax
+0x144dab027: test     edx, edx
+0x144dab029: cmovg    eax, edx
+0x144dab02c: mov      dword ptr [rcx + 0x124], eax
+0x144dab032: test     r8b, r8b
+0x144dab035: jne      0x144dab03d
+0x144dab037: mov      dword ptr [rcx + 0x128], eax
+0x144dab03d: mov      ecx, dword ptr [rcx + 0x12c]
+0x144dab043: test     ecx, ecx
+0x144dab045: jle      0x144dab08d
+0x144dab047: movd     xmm1, eax
+0x144dab04b: cvtdq2ps xmm1, xmm1
+0x144dab04e: movd     xmm0, ecx
+0x144dab052: cvtdq2ps xmm0, xmm0
+0x144dab055: divss    xmm1, xmm0
+0x144dab059: minss    xmm1, dword ptr [rip + 0x1b7b2d7]
+0x144dab061: comiss   xmm1, dword ptr [rip + 0x1c67964]
+0x144dab068: movss    dword ptr [rbx + 0x130], xmm1
+0x144dab070: jbe      0x144dab07b
+0x144dab072: mov      byte ptr [rbx + 0x1a0], 2
+0x144dab079: jmp      0x144dab09f
+0x144dab07b: comiss   xmm1, dword ptr [rip + 0x1bbe81e]
+0x144dab082: jbe      0x144dab098
+0x144dab084: mov      byte ptr [rbx + 0x1a0], 1
+0x144dab08b: jmp      0x144dab09f
+0x144dab08d: xorps    xmm0, xmm0
+0x144dab090: movss    dword ptr [rbx + 0x130], xmm0
+0x144dab098: mov      byte ptr [rbx + 0x1a0], 0
+0x144dab09f: lea      rcx, [rbx + 0x1c8]
+0x144dab0a6: call     0x141504aa0
+0x144dab0ab: lea      rcx, [rbx + 0xd0]
+0x144dab0b2: mov      qword ptr [rsp + 0x30], rax
+0x144dab0b7: lea      rdx, [rsp + 0x30]
+0x144dab0bc: call     0x142302eb0
+0x144dab0c1: add      rsp, 0x20
+0x144dab0c5: pop      rbx
+0x144dab0c6: ret      

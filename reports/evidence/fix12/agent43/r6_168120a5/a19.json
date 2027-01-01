@@ -1,0 +1,327 @@
+{
+  "tool": "fix12a_agent19_result_command_audit.py",
+  "schema": "fix12a.agent19.result_command_audit.v1",
+  "source": {
+    "scripts_json": "C:\\dgps4-a43\\work\\wt_a43_preview\\analysis\\gameplay\\event_scripts_decoded.json",
+    "scripts_json_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "trace": "C:\\dgps4-a43\\work\\wt_a43_preview\\analysis\\gameplay\\r15_full_round_trace.txt",
+    "trace_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+  },
+  "trace_summary": {
+    "scenario": "full_round",
+    "ticks": 153,
+    "hash": "84d8b725fc947348",
+    "rows": 541,
+    "observed_scripts": [
+      "CS_EVENT_010_00"
+    ]
+  },
+  "decoded_oracle": {
+    "CS_EVENT_010_00": {
+      "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+      "root_export_index": 60,
+      "expected_tokens_overkill_true": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "expected_tokens_overkill_false": [
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "expected_details_overkill_true": [
+        {
+          "token": "ShowOverkillBonus",
+          "export": "BCS_ChobiCommand_ShowOverkillBonus_0",
+          "export_index": 27,
+          "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+          "guard": null
+        },
+        {
+          "token": "AddCoinBattleWin",
+          "export": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+          "export_index": 34,
+          "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "guard": null
+        },
+        {
+          "token": "HideCoinUI",
+          "export": "BP_ChobiCommand_HideCoinUI_C_2",
+          "export_index": 35,
+          "class_name": "BP_ChobiCommand_HideCoinUI_C",
+          "guard": null
+        },
+        {
+          "token": "HideOverkillBonus",
+          "export": "BCS_ChobiCommand_HideOverkillBonus_1",
+          "export_index": 14,
+          "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+          "guard": null
+        },
+        {
+          "token": "HideCoinUI",
+          "export": "BP_ChobiCommand_HideCoinUI_C_3",
+          "export_index": 36,
+          "class_name": "BP_ChobiCommand_HideCoinUI_C",
+          "guard": null
+        },
+        {
+          "token": "ShowLevelUp",
+          "export": "BCS_ChobiCommand_ShowLevelUp_0",
+          "export_index": 26,
+          "class_name": "BCS_ChobiCommand_ShowLevelUp",
+          "guard": null
+        },
+        {
+          "token": "StartSearchMode",
+          "export": "BCS_ChobiCommand_StartSearchMode_1",
+          "export_index": 28,
+          "class_name": "BCS_ChobiCommand_StartSearchMode",
+          "guard": null
+        }
+      ],
+      "unmodeled_conditionals": []
+    },
+    "CS_Battle_Win": {
+      "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+      "root_export_index": 324,
+      "expected_tokens_overkill_true": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "expected_tokens_overkill_false": [
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "expected_details_overkill_true": [
+        {
+          "token": "ShowOverkillBonus",
+          "export": "BCS_ChobiCommand_ShowOverkillBonus_0",
+          "export_index": 66,
+          "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+          "guard": null
+        },
+        {
+          "token": "AddCoinBattleWin",
+          "export": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+          "export_index": 125,
+          "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "guard": null
+        },
+        {
+          "token": "HideCoinUI",
+          "export": "BP_ChobiCommand_HideCoinUI_C_1",
+          "export_index": 126,
+          "class_name": "BP_ChobiCommand_HideCoinUI_C",
+          "guard": null
+        },
+        {
+          "token": "HideOverkillBonus",
+          "export": "BCS_ChobiCommand_HideOverkillBonus_1",
+          "export_index": 43,
+          "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+          "guard": null
+        },
+        {
+          "token": "ShowLevelUp",
+          "export": "BCS_ChobiCommand_ShowLevelUp_1",
+          "export_index": 65,
+          "class_name": "BCS_ChobiCommand_ShowLevelUp",
+          "guard": null
+        },
+        {
+          "token": "StartSearchMode",
+          "export": "BCS_ChobiCommand_StartSearchMode_1",
+          "export_index": 70,
+          "class_name": "BCS_ChobiCommand_StartSearchMode",
+          "guard": null
+        }
+      ],
+      "unmodeled_conditionals": []
+    },
+    "CS_Battle_Draw": {
+      "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+      "root_export_index": 63,
+      "expected_tokens_overkill_true": [
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "RestartMainGame"
+      ],
+      "expected_tokens_overkill_false": [
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "RestartMainGame"
+      ],
+      "expected_details_overkill_true": [
+        {
+          "token": "AddCoinBattleWin",
+          "export": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+          "export_index": 26,
+          "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "guard": null
+        },
+        {
+          "token": "HideCoinUI",
+          "export": "BP_ChobiCommand_HideCoinUI_C_1",
+          "export_index": 27,
+          "class_name": "BP_ChobiCommand_HideCoinUI_C",
+          "guard": null
+        },
+        {
+          "token": "RestartMainGame",
+          "export": "BCS_ChobiCommand_RestartMainGame_1",
+          "export_index": 18,
+          "class_name": "BCS_ChobiCommand_RestartMainGame",
+          "guard": null
+        }
+      ],
+      "unmodeled_conditionals": []
+    }
+  },
+  "runs": [
+    {
+      "script": "CS_EVENT_010_00",
+      "state": "BustBartender",
+      "script_row_seq": 362,
+      "script_row_tick": 20,
+      "overkill_before_run": true,
+      "observed_commands": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode win=true"
+      ],
+      "observed_tokens": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "script_completed_row_seqs": [
+        373
+      ],
+      "script_aborted_row_seq": null,
+      "script_failed_row_seq": null,
+      "commands_before_script_completed": true,
+      "expected_tokens": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "kind": "decoded_oracle",
+      "script": "CS_EVENT_010_00",
+      "ok": true,
+      "note": "no unmodeled conditionals gate result commands"
+    },
+    {
+      "kind": "decoded_oracle",
+      "script": "CS_Battle_Win",
+      "ok": true,
+      "note": "no unmodeled conditionals gate result commands"
+    },
+    {
+      "kind": "decoded_oracle",
+      "script": "CS_Battle_Draw",
+      "ok": true,
+      "note": "no unmodeled conditionals gate result commands"
+    },
+    {
+      "kind": "observed_script_run",
+      "script": "CS_EVENT_010_00",
+      "state": "BustBartender",
+      "script_row_seq": 362,
+      "script_row_tick": 20,
+      "overkill_before_run": true,
+      "ok": true,
+      "expected_tokens": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "observed_tokens": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode"
+      ],
+      "observed_commands": [
+        "ShowOverkillBonus",
+        "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+        "HideCoinUI",
+        "HideOverkillBonus",
+        "HideCoinUI",
+        "ShowLevelUp",
+        "StartSearchMode win=true"
+      ],
+      "commands_before_script_completed": true
+    },
+    {
+      "kind": "script_observed_in_trace",
+      "script": "CS_EVENT_010_00",
+      "ok": true,
+      "observed": true,
+      "required": false,
+      "note": "observed"
+    },
+    {
+      "kind": "script_observed_in_trace",
+      "script": "CS_Battle_Win",
+      "ok": true,
+      "observed": false,
+      "required": false,
+      "note": "not reached by this trace seed (covered by fix12a_result_script_command_order_matches_decoded)"
+    },
+    {
+      "kind": "script_observed_in_trace",
+      "script": "CS_Battle_Draw",
+      "ok": true,
+      "observed": false,
+      "required": false,
+      "note": "not reached by this trace seed (covered by fix12a_result_script_command_order_matches_decoded)"
+    }
+  ],
+  "passed": true,
+  "summary": {
+    "checks_total": 7,
+    "checks_failed": 0,
+    "runs_observed": 1,
+    "runs_failed": 0
+  }
+}

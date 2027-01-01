@@ -1,0 +1,6 @@
+evaluate_overkill(16,6,busted=0): overkill=1 excess=10 margin=10
+  reward(alcohol_score=31, overkill_excess=0, busted=0): base=62 coins=62 resolved=1
+  reward(alcohol_score=31, overkill_excess=10, busted=0): base=112 coins=112 resolved=1
+evaluate_overkill(16,6,busted=1): overkill=0 excess=10 margin=10
+  reward(alcohol_score=31, overkill_excess=0, busted=1): base=62 coins=62 resolved=1
+  reward(alcohol_score=31, overkill_excess=10, busted=1): base=62 coins=62 resolved=1
