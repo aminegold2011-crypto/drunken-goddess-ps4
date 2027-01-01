@@ -30,6 +30,12 @@ set(DG_OPENH264_INCLUDE_DIR "" CACHE PATH
     "OpenH264 include directory (contains codec_api.h)")
 set(DG_OPENH264_LIBRARY "" CACHE STRING
     "OpenH264 static library path(s) (semicolon-separated list allowed)")
+option(DG_VIDEO_ENABLE_AAC
+       "Compile the in-tree FDK-AAC AAC-LC decoder wrapper" OFF)
+set(DG_AAC_INCLUDE_DIR "" CACHE PATH
+    "FDK-AAC include directory (contains aacdecoder_lib.h)")
+set(DG_AAC_LIBRARY "" CACHE STRING
+    "FDK-AAC static library path(s) (semicolon-separated list allowed)")
 
 if(NOT TARGET dg_video)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/video
@@ -48,6 +54,7 @@ endif()
 add_test(NAME dg_video_tests COMMAND dg_video_tests)
 add_executable(dg_video_ps4_tests
   ps4_test_main.cpp
+  aac_decode_tests.cpp
   ps4_core_tests.cpp
   ps4_videoout_tests.cpp
   ps4_backend_tests.cpp

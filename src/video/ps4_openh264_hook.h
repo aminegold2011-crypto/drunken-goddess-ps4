@@ -9,10 +9,15 @@
 // NV12 according to Ps4DecoderConfig::outputFormat.
 //
 // Frame indexing follows the VideoPlayer contract: frame index n is presented
-// at n / fps seconds. Random access resets the decoder at the preceding stss
-// sync sample and decodes forward; exact repeats are served from the last
-// decoded frame cache. The uniform720 pack has no B-frames (no ctts), so
-// display order equals sample order.
+// at n / fps seconds (presentation order). The demuxer's ctts composition
+// offsets are resolved to a presentation-order permutation (fix05 agent-8);
+// OpenH264 emits frames in display order and echoes the per-access-unit
+// timestamp (sampleIndex + 1), so decoded frames are mapped back to their
+// presentation index. This keeps B-frame originals such as
+// T_EVENT_010_090.mp4 decodable while the uniform720 pack (no ctts) maps
+// identity. Random access resets the decoder at the preceding stss sync
+// sample (in decode order) and decodes forward; exact repeats are served from
+// the last decoded frame cache.
 #pragma once
 
 #include <memory>

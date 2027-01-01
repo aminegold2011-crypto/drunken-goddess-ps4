@@ -28,6 +28,12 @@
 #                          DG_OPENH264_LIBRARY (static archive built by
 #                          scripts/ps4/ci/build-openh264.sh; semicolon-separated
 #                          list also accepted).
+#   DG_VIDEO_ENABLE_AAC=ON compiles the in-tree AAC-LC decoder wrapper
+#                          (aac_decoder.cpp) around the FDK-AAC v2.0.3 decoder
+#                          subset. Requires DG_AAC_INCLUDE_DIR (contains
+#                          aacdecoder_lib.h) and DG_AAC_LIBRARY (static archive
+#                          built by scripts/ps4/ci/build-aac.sh). Without it the
+#                          wrapper is a fail-closed stub.
 set(_dg_video_ps4_orbis_default OFF)
 if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR CMAKE_SYSTEM_NAME STREQUAL "PS4" OR DG_TARGET_PS4)
   if((PS4_TOOLCHAIN AND EXISTS "${PS4_TOOLCHAIN}/include/orbis/VideoOut.h") OR
@@ -56,8 +62,15 @@ set(DG_OPENH264_INCLUDE_DIR "" CACHE PATH
     "OpenH264 include directory (contains codec_api.h)")
 set(DG_OPENH264_LIBRARY "" CACHE STRING
     "OpenH264 static library path(s) (semicolon-separated list allowed)")
+option(DG_VIDEO_ENABLE_AAC
+       "Compile the in-tree FDK-AAC AAC-LC decoder wrapper" OFF)
+set(DG_AAC_INCLUDE_DIR "" CACHE PATH
+    "FDK-AAC include directory (contains aacdecoder_lib.h)")
+set(DG_AAC_LIBRARY "" CACHE STRING
+    "FDK-AAC static library path(s) (semicolon-separated list allowed)")
 
 set(_dg_video_sources
+  aac_decoder.cpp
   audio_clock.cpp
   host_sources.cpp
   mp4_demuxer.cpp
@@ -221,4 +234,84 @@ if (DG_VIDEO_ENABLE_OPENH264)
     target_link_libraries(dg_video PRIVATE Threads::Threads)
   endif()
   message(STATUS "dg_video: OpenH264 software decode hook enabled (${DG_OPENH264_API_INCLUDE_DIR})")
+endif()
+
+if (DG_VIDEO_ENABLE_AAC)
+  # Accept either the FDK-AAC source root (<root>/libAACdec/include +
+  # <root>/libSYS/include), the libAACdec include directory, or an explicit
+  # semicolon list of include directories.
+  set(DG_AAC_INCLUDE_DIRS "")
+  set(_dg_aac_have_api OFF)
+  set(_dg_aac_have_sys OFF)
+  foreach(_dg_aac_inc IN LISTS DG_AAC_INCLUDE_DIR)
+    if (EXISTS "${_dg_aac_inc}/libAACdec/include/aacdecoder_lib.h")
+      list(APPEND DG_AAC_INCLUDE_DIRS
+           "${_dg_aac_inc}/libAACdec/include" "${_dg_aac_inc}/libSYS/include")
+    else()
+      if (EXISTS "${_dg_aac_inc}/aacdecoder_lib.h")
+        list(APPEND DG_AAC_INCLUDE_DIRS "${_dg_aac_inc}")
+      endif()
+      if (EXISTS "${_dg_aac_inc}/machine_type.h")
+        list(APPEND DG_AAC_INCLUDE_DIRS "${_dg_aac_inc}")
+      endif()
+      # If only libAACdec/include was given, derive the libSYS sibling.
+      if (EXISTS "${_dg_aac_inc}/aacdecoder_lib.h")
+        get_filename_component(_dg_aac_p1 "${_dg_aac_inc}" DIRECTORY)
+        get_filename_component(_dg_aac_p2 "${_dg_aac_p1}" DIRECTORY)
+        if (EXISTS "${_dg_aac_p2}/libSYS/include/machine_type.h")
+          list(APPEND DG_AAC_INCLUDE_DIRS "${_dg_aac_p2}/libSYS/include")
+        endif()
+      endif()
+    endif()
+  endforeach()
+  list(REMOVE_DUPLICATES DG_AAC_INCLUDE_DIRS)
+  foreach(_dg_aac_inc IN LISTS DG_AAC_INCLUDE_DIRS)
+    if (EXISTS "${_dg_aac_inc}/aacdecoder_lib.h")
+      set(_dg_aac_have_api ON)
+    endif()
+    if (EXISTS "${_dg_aac_inc}/machine_type.h")
+      set(_dg_aac_have_sys ON)
+    endif()
+  endforeach()
+  if (NOT _dg_aac_have_api)
+    find_path(DG_AAC_API_INCLUDE_DIR
+      NAMES aacdecoder_lib.h
+      HINTS ${DG_AAC_INCLUDE_DIR}
+      PATH_SUFFIXES libAACdec/include include
+      NO_CMAKE_FIND_ROOT_PATH)
+    if (DG_AAC_API_INCLUDE_DIR)
+      list(APPEND DG_AAC_INCLUDE_DIRS "${DG_AAC_API_INCLUDE_DIR}")
+      set(_dg_aac_have_api ON)
+    endif()
+  endif()
+  if (NOT _dg_aac_have_sys)
+    find_path(DG_AAC_SYS_INCLUDE_DIR
+      NAMES machine_type.h
+      HINTS ${DG_AAC_INCLUDE_DIR}
+      PATH_SUFFIXES libSYS/include include
+      NO_CMAKE_FIND_ROOT_PATH)
+    if (DG_AAC_SYS_INCLUDE_DIR)
+      list(APPEND DG_AAC_INCLUDE_DIRS "${DG_AAC_SYS_INCLUDE_DIR}")
+      set(_dg_aac_have_sys ON)
+    endif()
+  endif()
+  if (NOT _dg_aac_have_api OR NOT _dg_aac_have_sys)
+    message(FATAL_ERROR
+      "DG_VIDEO_ENABLE_AAC=ON requires -DDG_AAC_INCLUDE_DIR=<FDK-AAC source root or include dirs containing aacdecoder_lib.h and machine_type.h>")
+  endif()
+  if (NOT DG_AAC_LIBRARY)
+    message(FATAL_ERROR
+      "DG_VIDEO_ENABLE_AAC=ON requires -DDG_AAC_LIBRARY=<libdg_aac.a> (built by scripts/ps4/ci/build-aac.sh)")
+  endif()
+  foreach(_dg_aac_lib IN LISTS DG_AAC_LIBRARY)
+    if (NOT EXISTS "${_dg_aac_lib}")
+      message(FATAL_ERROR
+        "DG_AAC_LIBRARY entry does not exist: ${_dg_aac_lib}")
+    endif()
+  endforeach()
+  list(REMOVE_DUPLICATES DG_AAC_INCLUDE_DIRS)
+  target_compile_definitions(dg_video PRIVATE DG_VIDEO_ENABLE_AAC=1)
+  target_include_directories(dg_video SYSTEM PRIVATE ${DG_AAC_INCLUDE_DIRS})
+  target_link_libraries(dg_video PRIVATE ${DG_AAC_LIBRARY})
+  message(STATUS "dg_video: FDK-AAC software audio decoder enabled (${DG_AAC_INCLUDE_DIRS})")
 endif()

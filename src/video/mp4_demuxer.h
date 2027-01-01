@@ -59,6 +59,16 @@ struct Mp4AudioTrackInfo {
   uint32_t channels = 0;
   uint32_t audioObjectType = 0;
   bool aacLc = false;
+  int64_t editMediaTime = 0;  // first elst media_time (media ticks, 0 if none)
+  // First elst segment_duration converted to seconds with the mvhd movie
+  // timescale (0 when the track has no edit list). This is the presentation
+  // length: for AAC it excludes encoder padding after the last sample.
+  double editDurationSeconds = 0.0;
+  // Raw AudioSpecificConfig bytes from the esds DecoderSpecificInfo
+  // (passed unchanged to aacDecoder_ConfigRaw / the AAC decoder).
+  std::vector<uint8_t> audioSpecificConfig;
+  // Presentation duration (editDurationSeconds when an edit list is present,
+  // otherwise the mdhd track duration; never the sum of padded AU durations).
   double durationSeconds = 0.0;
 };
 
@@ -85,6 +95,10 @@ class Mp4Demuxer {
   const std::vector<Mp4Sample>& videoSamples() const noexcept {
     return samples_;
   }
+  // Audio sample table (empty when the file has no AAC/mp4a track).
+  const std::vector<Mp4Sample>& audioSamples() const noexcept {
+    return audioSamples_;
+  }
   const uint8_t* data() const noexcept { return data_.data(); }
   size_t size() const noexcept { return data_.size(); }
 
@@ -96,11 +110,23 @@ class Mp4Demuxer {
   bool readVideoSample(uint32_t index, std::vector<uint8_t>* out,
                        std::string* error = nullptr) const;
 
+  // Returns a non-owning pointer to the raw bytes of audio sample `index`
+  // (a single raw AAC access unit, no ADTS header). Pointer stays valid
+  // until close().
+  bool audioSampleData(uint32_t index, const uint8_t** data, uint32_t* size,
+                       std::string* error = nullptr) const;
+  bool readAudioSample(uint32_t index, std::vector<uint8_t>* out,
+                       std::string* error = nullptr) const;
+
   // Largest keyframe sample index <= index. Returns 0 when there is no
   // sync sample at or before index.
   uint32_t keyframeAtOrBefore(uint32_t index) const noexcept;
   double videoPtsSeconds(uint32_t index) const noexcept;
   double videoDtsSeconds(uint32_t index) const noexcept;
+  // Audio presentation/decode time in seconds relative to the track edit
+  // list (elst media_time subtracted, matching videoPtsSeconds semantics).
+  double audioPtsSeconds(uint32_t index) const noexcept;
+  double audioDtsSeconds(uint32_t index) const noexcept;
 
  private:
   bool parse(std::string* error);
@@ -111,6 +137,7 @@ class Mp4Demuxer {
   Mp4VideoTrackInfo video_;
   Mp4AudioTrackInfo audio_;
   std::vector<Mp4Sample> samples_;
+  std::vector<Mp4Sample> audioSamples_;
 };
 
 }  // namespace dg::video

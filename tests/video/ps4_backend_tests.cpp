@@ -814,6 +814,176 @@ void testPs4OpenH264RealMovies() {
   CHECK(failedMovies == 0u);
 }
 
+// Env-gated original-media validation (fix05 agent-8): decodes the shipping
+// original movie set (e.g. the 85 MP4s extracted from the original pak under
+// DG_VIDEO_ORIGINAL_DIR) through the OpenH264 software hook. Unlike
+// testPs4OpenH264RealMovies (uniform720 prepared pack: 1280x720, movie_*.mp4
+// only, no B-frames) this walks every *.mp4 recursively with its native
+// dimensions, including 2560x1440 Main@L5.0 clips, the non-faststart
+// T_FAM_RULE_CUTIN.mp4 and the B-frame/ctts clip T_EVENT_010_090.mp4 (movie 0).
+// Per clip: open, frame 0, last frame, frame 0 reseek (determinism), plus a
+// full sequential decode for clips <= 60 frames. Skipped when
+// DG_VIDEO_ORIGINAL_DIR is unset or OpenH264 is not compiled in.
+void testPs4OpenH264OriginalMovies() {
+  const bool openh264 = ps4OpenH264HookCompiled();
+  const char* dirEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+  if (!openh264 || dirEnv == nullptr || dirEnv[0] == '\0') {
+    std::cout << "ps4_openh264_original_movies: skipped ("
+              << (!openh264 ? "DG_VIDEO_ENABLE_OPENH264=OFF"
+                            : "DG_VIDEO_ORIGINAL_DIR unset")
+              << ")\n";
+    return;
+  }
+  namespace fs = std::filesystem;
+  const auto start = std::chrono::steady_clock::now();
+  std::error_code ec;
+  const fs::path dir(dirEnv);
+  CHECK_MSG(fs::is_directory(dir, ec),
+            std::string("DG_VIDEO_ORIGINAL_DIR is not a directory: ") +
+                dirEnv);
+  if (!fs::is_directory(dir, ec)) {
+    return;
+  }
+  std::vector<fs::path> movies;
+  for (const fs::directory_entry& entry :
+       fs::recursive_directory_iterator(dir, ec)) {
+    if (entry.is_regular_file(ec) && entry.path().extension() == ".mp4") {
+      movies.push_back(entry.path());
+    }
+  }
+  CHECK_MSG(ec.value() == 0,
+            "recursive_directory_iterator error: " + ec.message());
+  std::sort(movies.begin(), movies.end());
+  CHECK_MSG(!movies.empty(),
+            std::string("no *.mp4 files under DG_VIDEO_ORIGINAL_DIR: ") +
+                dirEnv);
+  if (movies.empty()) {
+    return;
+  }
+
+  size_t failedMovies = 0;
+  size_t bframeMovies = 0;
+  uint64_t totalFramesDecoded = 0;
+  for (const fs::path& path : movies) {
+    std::error_code relEc;
+    const std::string rel = fs::relative(path, dir, relEc).generic_string();
+    const int failuresBefore = g_failures;
+    std::string error;
+    std::unique_ptr<Ps4VideoDecodeHook> hook =
+        createPs4OpenH264DecodeHook();
+    CHECK(hook != nullptr);
+    if (hook == nullptr) {
+      ++failedMovies;
+      continue;
+    }
+    Ps4DecoderConfig cfg;
+    cfg.streamUri = path.string();
+    cfg.outputFormat = PixelFormat::Yuv420p;
+    VideoInfo info;
+    const bool opened = hook->open(cfg, &info, &error);
+    CHECK_MSG(opened, rel + ": " + error);
+    if (!opened) {
+      ++failedMovies;
+      continue;
+    }
+    CHECK(info.valid());
+    CHECK(info.width > 0u && info.height > 0u);
+    CHECK((info.width & 1u) == 0u && (info.height & 1u) == 0u);
+    CHECK(info.width <= 4096u && info.height <= 4096u);
+    CHECK(info.fps > 0.0);
+    CHECK(info.frameCount > 0u);
+    const size_t expectedBytes = info.frameBytes();
+    CHECK(expectedBytes ==
+          static_cast<size_t>(info.width) * info.height * 3u / 2u);
+
+    // Detect ctts composition offsets (B-frames) so the log records that the
+    // presentation-order path was exercised.
+    {
+      Mp4Demuxer demux;
+      std::string demuxError;
+      if (demux.openFile(path.string(), &demuxError)) {
+        for (const Mp4Sample& sample : demux.videoSamples()) {
+          if (sample.pts != sample.dts) {
+            ++bframeMovies;
+            break;
+          }
+        }
+      }
+    }
+
+    std::vector<uint8_t> frame0;
+    std::vector<uint8_t> last;
+    std::vector<uint8_t> again;
+    error.clear();
+    const bool ok0 = hook->readFrame(0u, frame0, &error);
+    CHECK_MSG(ok0, rel + " frame 0: " + error);
+    if (ok0) {
+      CHECK(frame0.size() == expectedBytes);
+    }
+    error.clear();
+    const bool okLast =
+        hook->readFrame(info.frameCount - 1u, last, &error);
+    CHECK_MSG(okLast, rel + " last frame: " + error);
+    if (okLast) {
+      CHECK(last.size() == expectedBytes);
+    }
+    error.clear();
+    const bool okAgain = hook->readFrame(0u, again, &error);
+    CHECK_MSG(okAgain, rel + " frame 0 reseek: " + error);
+    if (ok0 && okAgain) {
+      CHECK(again == frame0);
+    }
+    totalFramesDecoded += 3;
+
+    uint64_t fullHash = 1469598103934665603ULL;
+    if (info.frameCount <= 60u) {
+      std::vector<uint8_t> seq;
+      bool seqOk = true;
+      for (uint32_t i = 0; i < info.frameCount; ++i) {
+        error.clear();
+        if (!hook->readFrame(i, seq, &error) ||
+            seq.size() != expectedBytes) {
+          CHECK_MSG(false, rel + " sequential frame " + std::to_string(i) +
+                               ": " + error);
+          seqOk = false;
+          break;
+        }
+        fullHash = digestBytes(fullHash, seq.data(), seq.size());
+        ++totalFramesDecoded;
+      }
+      CHECK(seqOk);
+    }
+    hook->close();
+
+    const uint64_t frame0Hash =
+        frame0.empty() ? 0
+                       : digestBytes(1469598103934665603ULL, frame0.data(),
+                                     frame0.size());
+    if (g_failures != failuresBefore) {
+      ++failedMovies;
+    }
+    std::cout << "original-movie: " << rel << " " << info.width << "x"
+              << info.height << " fps=" << info.fps
+              << " frames=" << info.frameCount
+              << " f0=" << hex64(frame0Hash);
+    if (info.frameCount <= 60u) {
+      std::cout << " full=" << hex64(fullHash);
+    }
+    std::cout << (g_failures == failuresBefore ? " OK" : " FAIL") << "\n";
+  }
+
+  const auto elapsedMs =
+      std::chrono::duration_cast<std::chrono::milliseconds>(
+          std::chrono::steady_clock::now() - start)
+          .count();
+  std::cout << "original-movies: movies=" << movies.size()
+            << " failed_movies=" << failedMovies
+            << " bframe_movies=" << bframeMovies
+            << " frames_decoded=" << totalFramesDecoded
+            << " elapsed_ms=" << elapsedMs << "\n";
+  CHECK(failedMovies == 0u);
+}
+
 void testPs4HeapAllocator() {
   HeapPs4VideoOutBufferAllocator alloc;
   CHECK(alloc.liveBytes() == 0u);

@@ -174,8 +174,9 @@ bool parseTkhd(const uint8_t* d, const Box& box, uint32_t* trackId,
 }
 
 bool parseElst(const uint8_t* d, const Box& box, int64_t* editMediaTime,
-               std::string* error) {
+               uint64_t* editSegmentDuration, std::string* error) {
   *editMediaTime = 0;
+  if (editSegmentDuration != nullptr) *editSegmentDuration = 0;
   const uint64_t payloadSize = box.end - box.payload;
   if (payloadSize < 8) {
     return fail(error, "MP4: elst box truncated");
@@ -193,8 +194,14 @@ bool parseElst(const uint8_t* d, const Box& box, int64_t* editMediaTime,
   }
   if (entryCount > 0) {
     if (version == 0) {
+      if (editSegmentDuration != nullptr) {
+        *editSegmentDuration = be32(p + 8);
+      }
       *editMediaTime = static_cast<int32_t>(be32(p + 12));
     } else {
+      if (editSegmentDuration != nullptr) {
+        *editSegmentDuration = be64(p + 8);
+      }
       *editMediaTime = static_cast<int64_t>(be64(p + 16));
     }
     if (*editMediaTime < 0) {
@@ -823,6 +830,7 @@ bool parseAudioStsd(const uint8_t* d, uint64_t size, const Box& stsd,
     if (!readAudioSpecificConfig(asc, audio, error)) {
       return false;
     }
+    audio->audioSpecificConfig = asc;
     audio->codec = audio->aacLc ? "aac-lc" : "aac";
     audio->present = true;
     return true;
@@ -838,6 +846,7 @@ struct ParsedTrack {
   uint32_t tkhdHeight = 0;
   uint32_t timescale = 0;
   uint64_t mdhdDuration = 0;
+  uint64_t editSegmentDuration = 0;  // elst movie-timescale ticks
   int64_t editMediaTime = 0;
   StblTables tables;
 };
@@ -871,7 +880,8 @@ bool parseTrack(const uint8_t* d, uint64_t size, const Box& trak,
     }
     const Box* elst = findBox(edtsKids, fcc('e', 'l', 's', 't'));
     if (elst != nullptr &&
-        !parseElst(d, *elst, &out->editMediaTime, error)) {
+        !parseElst(d, *elst, &out->editMediaTime, &out->editSegmentDuration,
+                   error)) {
       return false;
     }
   }
@@ -930,6 +940,7 @@ void Mp4Demuxer::close() {
   video_ = Mp4VideoTrackInfo{};
   audio_ = Mp4AudioTrackInfo{};
   samples_.clear();
+  audioSamples_.clear();
 }
 
 bool Mp4Demuxer::openFile(const std::string& path, std::string* error) {
@@ -1091,6 +1102,7 @@ bool Mp4Demuxer::parse(std::string* error) {
       Mp4AudioTrackInfo info;
       info.trackId = track.trackId;
       info.timescale = track.timescale;
+      info.editMediaTime = track.editMediaTime;
       std::string stsdError;
       if (!parseAudioStsd(d, size, track.tables.stsd, &info, &stsdError)) {
         // Audio metadata is optional for video playback; keep the video
@@ -1109,11 +1121,29 @@ bool Mp4Demuxer::parse(std::string* error) {
         return false;
       }
       info.sampleCount = static_cast<uint32_t>(audioSamples.size());
-      info.durationSeconds = track.timescale != 0
-                                 ? static_cast<double>(totalTicks) /
-                                       static_cast<double>(track.timescale)
-                                 : 0.0;
+      // Presentation duration: the edit-list segment duration (converted via
+      // the mvhd movie timescale) trims encoder padding after the final AAC
+      // sample (e.g. logo 40.541667 s = 1,946,000 PCM frames), while the mdhd
+      // duration keeps whole 1024-sample access units (1,947,648). Fall back
+      // to mdhd when no edit list is present.
+      if (track.editSegmentDuration != 0 && movieTimescale != 0) {
+        info.editDurationSeconds =
+            static_cast<double>(track.editSegmentDuration) /
+            static_cast<double>(movieTimescale);
+      }
+      const uint64_t audioDurationTicks =
+          track.mdhdDuration != 0 ? track.mdhdDuration : totalTicks;
+      if (info.editDurationSeconds > 0.0) {
+        info.durationSeconds = info.editDurationSeconds;
+      } else {
+        info.durationSeconds =
+            track.timescale != 0
+                ? static_cast<double>(audioDurationTicks) /
+                      static_cast<double>(track.timescale)
+                : 0.0;
+      }
       audio_ = std::move(info);
+      audioSamples_ = std::move(audioSamples);
       haveAudio = true;
     }
   }
@@ -1169,6 +1199,46 @@ bool Mp4Demuxer::readVideoSample(uint32_t index, std::vector<uint8_t>* out,
   return true;
 }
 
+bool Mp4Demuxer::audioSampleData(uint32_t index, const uint8_t** data,
+                                 uint32_t* size, std::string* error) const {
+  if (data == nullptr || size == nullptr) {
+    return fail(error, "MP4: null audio sample output pointer");
+  }
+  *data = nullptr;
+  *size = 0;
+  if (!open_) {
+    return fail(error, "MP4: demuxer is not open");
+  }
+  if (!audio_.present || index >= audioSamples_.size()) {
+    return fail(error, "MP4: audio sample index " + std::to_string(index) +
+                           " out of range (" +
+                           std::to_string(audioSamples_.size()) + " samples)");
+  }
+  const Mp4Sample& sample = audioSamples_[index];
+  if (sample.offset > data_.size() ||
+      sample.size > data_.size() - sample.offset) {
+    return fail(error, "MP4: audio sample out of file bounds");
+  }
+  *data = data_.data() + sample.offset;
+  *size = sample.size;
+  return true;
+}
+
+bool Mp4Demuxer::readAudioSample(uint32_t index, std::vector<uint8_t>* out,
+                                 std::string* error) const {
+  if (out == nullptr) {
+    return fail(error, "MP4: null audio sample output vector");
+  }
+  out->clear();
+  const uint8_t* data = nullptr;
+  uint32_t size = 0;
+  if (!audioSampleData(index, &data, &size, error)) {
+    return false;
+  }
+  out->assign(data, data + size);
+  return true;
+}
+
 uint32_t Mp4Demuxer::keyframeAtOrBefore(uint32_t index) const noexcept {
   if (samples_.empty()) {
     return 0;
@@ -1194,6 +1264,22 @@ double Mp4Demuxer::videoPtsSeconds(uint32_t index) const noexcept {
   }
   return static_cast<double>(samples_[index].pts - video_.editMediaTime) /
          static_cast<double>(video_.timescale);
+}
+
+double Mp4Demuxer::audioPtsSeconds(uint32_t index) const noexcept {
+  if (!open_ || index >= audioSamples_.size() || audio_.timescale == 0) {
+    return 0.0;
+  }
+  return static_cast<double>(audioSamples_[index].pts - audio_.editMediaTime) /
+         static_cast<double>(audio_.timescale);
+}
+
+double Mp4Demuxer::audioDtsSeconds(uint32_t index) const noexcept {
+  if (!open_ || index >= audioSamples_.size() || audio_.timescale == 0) {
+    return 0.0;
+  }
+  return static_cast<double>(audioSamples_[index].dts - audio_.editMediaTime) /
+         static_cast<double>(audio_.timescale);
 }
 
 }  // namespace dg::video
