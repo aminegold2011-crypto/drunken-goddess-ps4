@@ -692,7 +692,8 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
         config.shared_video_service->hasCatalog()) {
       options.logo_backend =
           std::make_shared<dg::ps4app::VideoServiceBootLogoBackend>(
-              *config.shared_video_service, config.shared_video_preload);
+              *config.shared_video_service, config.shared_video_preload,
+              config.shared_video_tick);
     }
     boot_result = dg::bootslice::run_boot_slice(options);
 
