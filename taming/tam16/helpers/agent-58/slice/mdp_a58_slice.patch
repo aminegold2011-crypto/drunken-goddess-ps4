@@ -1,0 +1,130 @@
+--- a/WRMY/Lobby/MeasureDetailPage.cs
++++ b/WRMY/Lobby/MeasureDetailPage.cs
+@@ -2494,76 +2494,69 @@
+ 
+ 		private static Image FindImage(Transform parent, string path)
+ 		{
+-			if ((object)parent != null)
+-			{
+-				Transform transform = parent.Find(path);
+-				if (!(transform != null))
+-				{
+-					return null;
+-				}
+-				if ((object)transform != null)
+-				{
+-					return transform.GetComponent<Image>();
+-				}
+-			}
+-			return (Image)(object)new NullReferenceException();
++			// HYPOTHESIS: raw IL dump lines 10168-10243. Cpp2IL emitted the two IL2CPP null
++			// guards as "new NullReferenceException(); return" (IL_0073-0080); the real shape
++			// is an unguarded parent.Find(path) (throws on a null parent) followed by the
++			// Unity transform != null check (op_Inequality) and a null return (IL_0071).
++			Transform transform = parent.Find(path);
++			if (transform != null)
++			{
++				return transform.GetComponent<Image>();
++			}
++			return null;
+ 		}
+ 
+ 		private static Text FindText(Transform parent, string path)
+ 		{
+-			if ((object)parent != null)
+-			{
+-				Transform transform = parent.Find(path);
+-				if (!(transform != null))
+-				{
+-					return null;
+-				}
+-				if ((object)transform != null)
+-				{
+-					return transform.GetComponent<Text>();
+-				}
+-			}
+-			return (Text)(object)new NullReferenceException();
++			// HYPOTHESIS: raw IL dump lines 10245-10320, same shape as FindImage above
++			// (Component.GetComponent<Text>() at IL_0063, null return at IL_0071).
++			Transform transform = parent.Find(path);
++			if (transform != null)
++			{
++				return transform.GetComponent<Text>();
++			}
++			return null;
+ 		}
+ 
+ 		private static void OnClick(Image image, Action action)
+ 		{
+-			// ILSpy could not decompile this member: Error decompiling @06000F4D WRMY.Lobby.MeasureDetailPage.OnClick: Index was outside the bounds of the array.
+-			// Please report the exception below,
+-			// along with the assembly it came from, at https://github.com/icsharpcode/ILSpy/issues/new
+-			// Error decompiling @06000F4D WRMY.Lobby.MeasureDetailPage.OnClick
+-			// in assembly "Assembly-CSharp"
+-			//  ---> System.IndexOutOfRangeException: Index was outside the bounds of the array.
+-			//    at Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException() in offset 5
+-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadBlock(ImportedBlock block, CancellationToken cancellationToken) in ILReader.cs:line 523
+-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadInstructions(CancellationToken cancellationToken) in ILReader.cs:line 506
+-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadIL(MethodDefinitionHandle method, MethodBodyBlock body, GenericContext genericContext, ILFunctionKind kind, CancellationToken cancellationToken) in ILReader.cs:line 726
+-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.TransformDelegateConstruction(ILInstruction value, IMethod targetMethod, ILInstruction target, IType delegateType) in DelegateConstruction.cs:line 205
+-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.ICSharpCode.Decompiler.IL.Transforms.IILTransform.Run(ILFunction function, ILTransformContext context) in DelegateConstruction.cs:line 62
+-			//    at ICSharpCode.Decompiler.IL.ILFunction.RunTransforms(IEnumerable`1 transforms, ILTransformContext context) in ILFunction.cs:line 421
+-			//    at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2459
+-			// -- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
+-			// 
++			// HYPOTHESIS: ILSpy 11 could not decompile this member (delegate-construction
++			// crash), reconstructed from the raw IL dump lines 10322-10419 plus the
++			// compiler-generated display class 78_0 lambda at lines 249-286. The lambda body
++			// was reduced to an unresolved "Indirect jump" (delegate invoke) call on the
++			// captured Action; it is written here as action().
++			if (image != null)
++			{
++				Button button = image.GetComponent<Button>();
++				if (button == null)
++				{
++					button = image.gameObject.AddComponent<Button>();
++				}
++				button.transition = Selectable.Transition.None;
++				button.onClick.AddListener(() => action());
++			}
+ 		}
+ 
+ 		private static void OnEvent(GameObject go, EventTriggerType type, Action action)
+ 		{
+-			// ILSpy could not decompile this member: Error decompiling @06000F4E WRMY.Lobby.MeasureDetailPage.OnEvent: Index was outside the bounds of the array.
+-			// Please report the exception below,
+-			// along with the assembly it came from, at https://github.com/icsharpcode/ILSpy/issues/new
+-			// Error decompiling @06000F4E WRMY.Lobby.MeasureDetailPage.OnEvent
+-			// in assembly "Assembly-CSharp"
+-			//  ---> System.IndexOutOfRangeException: Index was outside the bounds of the array.
+-			//    at Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException() in offset 5
+-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadBlock(ImportedBlock block, CancellationToken cancellationToken) in ILReader.cs:line 523
+-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadInstructions(CancellationToken cancellationToken) in ILReader.cs:line 506
+-			//    at ICSharpCode.Decompiler.IL.ILReader.ReadIL(MethodDefinitionHandle method, MethodBodyBlock body, GenericContext genericContext, ILFunctionKind kind, CancellationToken cancellationToken) in ILReader.cs:line 726
+-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.TransformDelegateConstruction(ILInstruction value, IMethod targetMethod, ILInstruction target, IType delegateType) in DelegateConstruction.cs:line 205
+-			//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.ICSharpCode.Decompiler.IL.Transforms.IILTransform.Run(ILFunction function, ILTransformContext context) in DelegateConstruction.cs:line 62
+-			//    at ICSharpCode.Decompiler.IL.ILFunction.RunTransforms(IEnumerable`1 transforms, ILTransformContext context) in ILFunction.cs:line 421
+-			//    at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2459
+-			// -- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
+-			// 
++			// HYPOTHESIS: ILSpy 11 could not decompile this member, reconstructed from the
++			// raw IL dump lines 10421-10564 plus display class 79_0 lambda lines 316-355.
++			// The lifted List<Entry>.Add sequence (IL_00af-015f: _version++, _items[_size++]
++			// or AddWithResize) is the inlined EventTrigger.triggers.Add(entry); the lambda
++			// body was an unresolved delegate invoke on the captured Action, written as
++			// action().
++			EventTrigger eventTrigger = go.GetComponent<EventTrigger>();
++			if (eventTrigger == null)
++			{
++				eventTrigger = go.AddComponent<EventTrigger>();
++			}
++			EventTrigger.Entry entry = new EventTrigger.Entry();
++			entry.eventID = type;
++			entry.callback.AddListener(delegate(BaseEventData _)
++			{
++				action();
++			});
++			eventTrigger.triggers.Add(entry);
+ 		}
+ 
+ 		public unsafe RectTransform CreateLayout(Font font)

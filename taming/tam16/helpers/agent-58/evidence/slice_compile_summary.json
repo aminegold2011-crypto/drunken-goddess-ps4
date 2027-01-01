@@ -1,0 +1,62 @@
+{
+  "task": "tam16",
+  "helper": "agent-58",
+  "slice": "MeasureDetailPage.OnClick/OnEvent recovery + FindImage/FindText null-artifact fix",
+  "compiler": "Roslyn csc via C:/taming/tools/compile_real.py (Unity 6000.0.85f1 refs2, 271 refs + real Unsafe.dll)",
+  "harness_provenance": {
+    "baseline_wave3_sources": 388,
+    "baseline_wave3_errors": 12849,
+    "baseline_wave3_files_with_errors": 111,
+    "baseline_wave3_markers_total": 23496,
+    "compiler_script_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+    "assembly_csharp_dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+    "real_unsafe_dll_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9"
+  },
+  "a7_base_compile": {
+    "sources": 388,
+    "refs": 271,
+    "errors": 12741,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 276,
+    "markers_total": 22779,
+    "target": "WRMY/Lobby/MeasureDetailPage.cs",
+    "target_errors": 295,
+    "target_markers": 0
+  },
+  "slice_compile": {
+    "sources": 388,
+    "refs": 271,
+    "errors": 12741,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 276,
+    "markers_total": 22779,
+    "target": "WRMY/Lobby/MeasureDetailPage.cs",
+    "target_errors": 295,
+    "target_markers": 0
+  },
+  "a7_base_tree": {
+    "candidate_sha256": "248878816fc186f1dcf21a737c12f41551d1e410c164b1542ccc2ae3cc27b7af",
+    "log_sha256": "880413f3f594e48538e67f231d915620f6dbea9051fd10c92159bfd42ce9583d"
+  },
+  "slice_tree": {
+    "candidate_sha256": "f937e1e72ec0b30957399fc62d21e4dfca0dca3c422236f643b7a8baea53c863",
+    "log_sha256": "508d11c4ee9edcd7281de5ae0dfbe43b72f70cc28a771d617b657de5dca4f688",
+    "bytes": 108060
+  },
+  "slice_vs_a7_base": {
+    "total_error_delta": 0,
+    "target_error_delta": 0,
+    "target_marker_delta": 0,
+    "per_file_error_deltas": {},
+    "non_target_files_changed": {},
+    "markers_total_delta": 0
+  },
+  "verification": {
+    "a7_base_target_errors": 295,
+    "slice_target_errors": 295,
+    "slice_target_markers": 0,
+    "note": "Compile totals differ only by the target file's pre-existing 295 errors (Bind/CreateLayout/Refresh still owned by a51/a52); this slice adds 0 errors, removes 0 active markers (the recovered stubs had comment-only bodies), and removes 4 forbidden 'ILSpy could not decompile' comment blocks + 2 runtime InvalidCastException bugs in FindImage/FindText."
+  }
+}
