@@ -1,0 +1,132 @@
+{
+ "task": "tam11",
+ "owner": "agent-18",
+ "branch": "agent-18/tam11",
+ "unity_version": "6000.0.85f1 (ee7790f1426a)",
+ "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+ "recovered_dll_bytes": 3724800,
+ "baseline": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "integrated_8_summary": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13804,
+  "files_with_errors": 133,
+  "files_zero_error": 255,
+  "files_zero_error_zero_markers": 233
+ },
+ "regressions": [],
+ "marker_regressions": [],
+ "targets": [
+  {
+   "target": "GambleRoulette.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+   "bytes": 5258,
+   "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd",
+   "baseline_errors": 2,
+   "after_errors": 0,
+   "baseline_markers": 20,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "agent-37 helper (d1edef51) + agent-42 PickStop Min/IL patch",
+   "notes": "Roll.MoveNext RVA 0x1c2ec8 unresolved indirect jump (HYPOTHESIS); SetNeedle lost Vector2 local (HYPOTHESIS); PickStop Min per IL 0x60480; ctor/Awake/PickStop/SetNeedle/Fade/SetText from IL"
+  },
+  {
+   "target": "LockerMiniGame/LockerHotspot.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+   "bytes": 1465,
+   "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+   "baseline_errors": 0,
+   "after_errors": 0,
+   "baseline_markers": 0,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "agent-37 helper (d1edef51)",
+   "notes": "Standalone clean; event bodies delegate to public LockerCutscene.OnHotspotHover/OnHotspotClick matching inlined IL 0x138580/0x138680/0x138740"
+  },
+  {
+   "target": "LockerMiniGame/LockerCutscene.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerCutscene.cs",
+   "bytes": 23101,
+   "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab",
+   "baseline_errors": 32,
+   "after_errors": 0,
+   "baseline_markers": 127,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "owner agent-18 (a56b9825 + HYPOTHESIS labels)",
+   "notes": "ClearedRoutine RVA 0x210c0c 106-B stub HYPOTHESIS; OpenRoutine RVA 0x2122c4 lost Vector2 home/offset HYPOTHESIS; ctor defaults/state machine/SetVisible/_state from IL"
+  },
+  {
+   "target": "Reception/Controllers/TouchMenuBuilder.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchMenuBuilder.cs",
+   "bytes": 3427,
+   "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6",
+   "baseline_errors": 2,
+   "after_errors": 0,
+   "baseline_markers": 8,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "owner agent-18 (a56b9825 + HYPOTHESIS label)",
+   "notes": "Build RVA 0x11d460 code size 0x97, four invalid jump targets (0x1804882CF/0x1804885D5/0x18048853B/0x1804882C5), tail ldc.i8 6442450944; HYPOTHESIS reconstruction; private helpers match IL"
+  },
+  {
+   "target": "Reception/UI/HeartGauge.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+   "bytes": 3327,
+   "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+   "baseline_errors": 1,
+   "after_errors": 0,
+   "baseline_markers": 12,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "agent-55 helper (61df69ec), adopted by owner (bcb6b6e8)",
+   "notes": "private float shownValue + public ShownValue getter per IL (get_ShownValue RVA 0xd8558); tweenNumber=true/OutQuad per IL+metadata; @180433350 inferred Mathf.Approximately"
+  },
+  {
+   "target": "Reception/UI/StatusHeartsUI.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/StatusHeartsUI.cs",
+   "bytes": 6871,
+   "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+   "baseline_errors": 0,
+   "after_errors": 0,
+   "baseline_markers": 40,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "agent-55 helper (61df69ec), adopted by owner (bcb6b6e8)",
+   "notes": "Companion of HeartGauge (must merge as a pair); uses ShownValue; @1803EDE40 inferred Mathf.RoundToInt"
+  },
+  {
+   "target": "WRMY/Lobby/HintTooltip.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HintTooltip.cs",
+   "bytes": 6704,
+   "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce",
+   "baseline_errors": 75,
+   "after_errors": 0,
+   "baseline_markers": 167,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "owner agent-18 (19dca64e + bcb6b6e8 + comment fix)",
+   "notes": ".cctor RVA 0x17b92c lost Bg/Ink Color ctor args; Ink=(0.95,0.96,0.97,1) matches tam02-reconstructed XwitterPage.Ink (sibling-override corroboration only); Bg=(0.10,0.08,0.07,0.92) UNRECOVERED placeholder hypothesis; Follow truncated; Rounded @1804A2640 inferred Sqrt"
+  },
+  {
+   "target": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "bytes": 17892,
+   "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+   "baseline_errors": 52,
+   "after_errors": 0,
+   "baseline_markers": 119,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "owner agent-18 (676b2f8f + bcb6b6e8 + agent-42 SetUpPot patch + HYPOTHESIS labels)",
+   "notes": "FlickerSteps from FieldRVA 0x23b0 {0.07,0.06,0.12,0.05,0.22,0.08,0.06}; PotBase (1196,1450) from cctor immediates; SetUpPot has NO CreateOutline/PotOutline (fixed per IL 0x15bcfc); loc-15 Vector2 substitutions HYPOTHESIS; LampBox/PotBox/SparkleBox native statics + ToLocal stub UNRECOVERED"
+  }
+ ]
+}

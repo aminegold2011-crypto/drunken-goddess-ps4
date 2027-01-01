@@ -9,9 +9,11 @@ namespace WRMY.Lobby
 	/// Reconstructed from the recovered managed-assembly IL (tam11 evidence):
 	/// RVA 0x179d88 Show, 0x179fd0 Follow, 0x17b618 Rounded, 0x17b92c .cctor.
 	/// The .cctor lost both Color constructor argument lists in the recovered IL;
-	/// Ink is corroborated by the recovered same-namespace WRMY/Lobby/XwitterPage.cs
-	/// Ink palette constant, while Bg is an explicitly uncorroborated reconstruction
-	/// (see reports/taming/tam11.md, unrecovered-constants ledger).
+	/// Ink matches the Ink palette constant used by the tam02-reconstructed sibling
+	/// WRMY/Lobby/XwitterPage.cs (whose own .cctor colors are lost in raw IL, so this
+	/// is sibling-override corroboration only, not IL-byte proof), while Bg is an
+	/// explicitly uncorroborated reconstruction (see reports/taming/tam11.md,
+	/// unrecovered-constants ledger).
 	/// </summary>
 	public class HintTooltip : MonoBehaviour
 	{
@@ -31,8 +33,9 @@ namespace WRMY.Lobby
 		// NOTE: The Color ctor arguments for Bg/Ink were lost in the recovered
 		// assembly (.cctor RVA 0x17b92c: "ldloc 2; stsfld Bg" where the Color
 		// local was never constructed; no Color ldc.r4 survives in the file).
-		// - Ink = (0.95, 0.96, 0.97, 1): corroborated by the DLL-recovered sibling
-		//   WRMY/Lobby/XwitterPage.cs static Ink palette constant.
+		// - Ink = (0.95, 0.96, 0.97, 1): matches the static Ink palette constant in
+		//   the tam02-reconstructed sibling WRMY/Lobby/XwitterPage.cs (its own .cctor
+		//   colors are also lost in raw IL; corroboration is sibling-override only).
 		// - Bg = (0.10, 0.08, 0.07, 0.92): UNRECOVERED and uncorroborated - an
 		//   arbitrary placeholder palette value, NOT an IL-recovered constant.
 		// Documented in reports/taming/tam11.md (unrecovered-constants ledger).

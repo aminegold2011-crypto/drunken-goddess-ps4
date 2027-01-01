@@ -635,6 +635,13 @@ namespace LockerMiniGame
 			{
 			}
 
+			// HYPOTHESIS (tam11): the recovered MoveNext for OpenRoutine (RVA 0x2122c4)
+			// loses the Vector2 static load at IL_0431..IL_0455 and the call target
+			// @1803B2060. The pop-in loop below (home = panel.anchoredPosition,
+			// panel.anchoredPosition = home + Vector2.down * (popInOffset * num),
+			// t += deltaTime / popInTime) is reconstructed from the surviving fields
+			// and iterator states; it is not IL-proven. Defensive null guards are
+			// safe deltas.
 			private bool MoveNext()
 			{
 				LockerCutscene owner = _003C_003E4__this;

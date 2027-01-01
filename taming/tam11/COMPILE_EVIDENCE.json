@@ -1,0 +1,121 @@
+{
+ "harness": {
+  "compile_real": "repo/taming/tam02/compile_real.py (tam08 harness copy: C:\\taming\\tools\\compile_real.py)",
+  "check": "taming/tam11/tools/check_overrides.py",
+  "csc": "dotnet 9.0.321 Roslyn csc.dll 4.14.0-3.26064.1 (450493a9)",
+  "refs": "166 DLLs unityrefs/refs2 + real System.Runtime.CompilerServices.Unsafe.dll (19336 B)",
+  "sources": 388,
+  "baseline_tree": "C:\\taming\\combined (raw Cpp2IL + tam02 overrides + tam02 wip_partial)"
+ },
+ "baseline": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "integrated_8": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13804,
+  "files_with_errors": 133,
+  "files_zero_error": 255,
+  "files_zero_error_zero_markers": 233
+ },
+ "integrated_8_regressions": [],
+ "integrated_8_marker_regressions": [],
+ "integrated_8_per_target": [
+  {
+   "target": "GambleRoulette.cs",
+   "errors": "2->0",
+   "markers": "20->0"
+  },
+  {
+   "target": "LockerMiniGame/LockerHotspot.cs",
+   "errors": "0->0",
+   "markers": "0->0"
+  },
+  {
+   "target": "LockerMiniGame/LockerCutscene.cs",
+   "errors": "32->0",
+   "markers": "127->0"
+  },
+  {
+   "target": "Reception/Controllers/TouchMenuBuilder.cs",
+   "errors": "2->0",
+   "markers": "8->0"
+  },
+  {
+   "target": "Reception/UI/HeartGauge.cs",
+   "errors": "1->0",
+   "markers": "12->0"
+  },
+  {
+   "target": "Reception/UI/StatusHeartsUI.cs",
+   "errors": "0->0",
+   "markers": "40->0"
+  },
+  {
+   "target": "WRMY/Lobby/HintTooltip.cs",
+   "errors": "75->0",
+   "markers": "167->0"
+  },
+  {
+   "target": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "errors": "52->0",
+   "markers": "119->0"
+  }
+ ],
+ "standalone_overlay_checks": {
+  "a37two": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13966,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "hearts2": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13967,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 228
+  },
+  "hint1": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13893,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "eggs1": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13916,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "touch1": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13966,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "lockcut1": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13936,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  }
+ },
+ "standalone_note": "a37two = GambleRoulette+LockerHotspot; hearts2 = HeartGauge+StatusHeartsUI (must merge as a pair; HeartGauge alone against baseline StatusHeartsUI regresses 2 CS0122); the other four are single-file overlays. All 0 regressions and 0 marker regressions."
+}

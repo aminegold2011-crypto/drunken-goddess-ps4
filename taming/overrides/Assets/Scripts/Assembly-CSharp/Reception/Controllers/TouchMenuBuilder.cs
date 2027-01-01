@@ -5,7 +5,7 @@ namespace Reception.Controllers;
 
 public static class TouchMenuBuilder
 {
-	// NOTE (tam11): the recovered IL for Build() is truncated after the prologue
+	// HYPOTHESIS (tam11 reconstruction; unrecoverable IL): the recovered IL for Build() is truncated after the prologue
 	// (code size 0x97, four invalid jump targets 0x1804882CF / 0x1804885D5 /
 	// 0x18048853B / 0x1804882C5, tail returns the 6442450944 sentinel). The
 	// surviving prologue allocates the MenuEntry list and evaluates

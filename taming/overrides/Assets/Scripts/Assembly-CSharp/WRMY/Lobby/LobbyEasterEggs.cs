@@ -31,6 +31,8 @@ namespace WRMY.Lobby
 	///   - ToLocal body is truncated in the recovered assembly (only "ldloc 0; ret").
 	///     Reconstructed as pixel -> centered layer coordinates using LayerWidth/LayerHeight.
 	///   - Sparkle Update pulse values and the lost CreateOutline sprite paths.
+	///   - SetUpPot loc-15 Vector2 substitutions (pot/sparkle rect anchoredPosition and
+	///     sizeDelta; see HYPOTHESIS comment in SetUpPot).
 	/// </summary>
 	public class LobbyEasterEggs : MonoBehaviour
 	{
@@ -260,13 +262,25 @@ namespace WRMY.Lobby
 			_potBroken = broken.gameObject;
 			_potPivot = NewRect("PotPivot", pot);
 			Vector2 potPos = ToLocal(PotBase);
+			// HYPOTHESIS (tam11 IL audit): SetUpPot IL (RVA 0x15bcfc, 681 B) loads one
+			// uninitialised Vector2 local (loc 15) for _potPivot.anchoredPosition/
+			// sizeDelta and reuses that same lost local for the sparkle rect below,
+			// while ToLocal itself is a 5-byte stub. potPos / Vector2.zero / SparkleBox
+			// sizes are reconstruction estimates, not recovered values.
 			_potPivot.anchoredPosition = potPos;
 			_potPivot.sizeDelta = Vector2.zero;
 			normal.SetParent(_potPivot, true);
 			broken.SetParent(_potPivot, true);
-			// UNRECOVERED sprite path (see Init); reconstruction estimate only.
-			GameObject outline = CreateOutline("PotOutline", _potPivot, PotBox, potPos, "LobbyProps/pot_outline");
-			_potHit = CreateHit("PotHit", _potPivot, PotBox, potPos, OnPotClick, outline);
+			// Recovered IL (RVA 0x15bcfc, code size 681) contains NO CreateOutline
+			// call in SetUpPot and no "PotOutline" string (assembly #US strings:
+			// only "LampOutline" and "LobbyProps/pot_sparkle"). Local 19 (outline)
+			// is uninitialized at the CreateHit call (IL_012e; ldstr "PotHit" at
+			// IL_0113), so
+			// pass null instead of an invented outline object / nonexistent
+			// Resources path. Exported Resources/lobbyprops holds lamp_ptover.png
+			// and pot_ptover.png (both unreferenced by any recovered string) -
+			// candidate only, not proof.
+			_potHit = CreateHit("PotHit", _potPivot, PotBox, potPos, OnPotClick, null);
 			RectTransform sparkleRt = NewRect("PotSparkle", _potPivot);
 			sparkleRt.anchoredPosition = Vector2.zero;
 			sparkleRt.sizeDelta = new Vector2(SparkleBox.width, SparkleBox.height);
