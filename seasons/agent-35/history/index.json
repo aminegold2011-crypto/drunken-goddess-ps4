@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-35",
   "branch": "agent-35/session-log",
-  "latest": "20270101T020907Z-sesd30fe",
-  "updated_at": "2027-01-01T02:09:08Z",
+  "latest": "20270101T024719Z-sesd30f6",
+  "updated_at": "2027-01-01T02:47:20Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -60,6 +60,20 @@
       "json": "history/20270101T020907Z-sesd30fe.json",
       "md_bytes": 6454,
       "json_bytes": 6542
+    },
+    {
+      "id": "20270101T024719Z-sesd30f6",
+      "archived_at": "2027-01-01T02:47:19Z",
+      "session_id": "ses_d30f65055ffekt4I10aejLfxO5",
+      "title": "Par02 ELF and recompile parity",
+      "reason": "task_complete:par02",
+      "run_id": "53073843623",
+      "session_updated": "2027-01-01T02:46:27Z",
+      "message_count": 106,
+      "md": "history/20270101T024719Z-sesd30f6.md",
+      "json": "history/20270101T024719Z-sesd30f6.json",
+      "md_bytes": 915486,
+      "json_bytes": 963735
     }
   ]
 }
