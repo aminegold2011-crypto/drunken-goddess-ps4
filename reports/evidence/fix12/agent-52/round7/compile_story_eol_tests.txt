@@ -1,0 +1,9 @@
+test_committed_repository_passes_check (tests.assets.test_compile_story_eol_check.CompileStoryEolCheckTests.test_committed_repository_passes_check) ... ok
+test_explicit_lf_schema_is_accepted_byte_exact (tests.assets.test_compile_story_eol_check.CompileStoryEolCheckTests.test_explicit_lf_schema_is_accepted_byte_exact) ... ok
+test_semantic_schema_drift_still_fails (tests.assets.test_compile_story_eol_check.CompileStoryEolCheckTests.test_semantic_schema_drift_still_fails) ... ok
+test_tampered_committed_bundle_fails (tests.assets.test_compile_story_eol_check.CompileStoryEolCheckTests.test_tampered_committed_bundle_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.425s
+
+OK
