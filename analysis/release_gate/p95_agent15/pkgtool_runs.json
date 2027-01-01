@@ -1,0 +1,61 @@
+{
+ "schema": "dgps4.p95.agent15-pkgtool-runs/1",
+ "tool": "OpenOrbis PkgTool (LibOrbisPkg 0.2.231.0)",
+ "version_lines": [
+  "PkgTool (c) 2020 Maxton",
+  "LibOrbisPkg version 0.2.231.0",
+  "PkgTool version 0.2.231.0"
+ ],
+ "env_required_on_windows": [
+  "DOTNET_ROLL_FORWARD=Major",
+  "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1"
+ ],
+ "final_fresh_download_v2_run": {
+  "source_json": "delivery_verify_final_v2.json",
+  "download_http": 200,
+  "download_host": "store-eu-par-22.gofile.io",
+  "download_elapsed_seconds": 26.358,
+  "validate": {
+   "rc": 0,
+   "ok_lines": 28,
+   "fail_lines": 0,
+   "elapsed_seconds": 4.6
+  },
+  "listentries": {
+   "rc": 0,
+   "entry_lines": 14,
+   "elapsed_seconds": 0.1
+  },
+  "extract": {
+   "rc": 0,
+   "file_count": 422,
+   "elapsed_seconds": 28.19
+  }
+ },
+ "final_first_extract_run": {
+  "package": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg (sha256 c1d9a22a...)",
+  "validate_ok_lines": 28,
+  "validate_fail_lines": 0,
+  "listentries_entries": 14,
+  "extract_rc": 0,
+  "extract_files": 422,
+  "logs": [
+   "pkgtool_logs/final_pkg_validate.txt",
+   "pkgtool_logs/final_pkg_listentries.txt"
+  ],
+  "note": "same bytes as final_fresh_download_v2_run; extract tree used for audit_final_pkg_agent15.json"
+ },
+ "interim_extract_run": {
+  "package": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg (sha256 6c411665...)",
+  "validate_ok_lines": 28,
+  "validate_fail_lines": 0,
+  "listentries_entries": 14,
+  "extract_rc": 0,
+  "extract_files": 419,
+  "logs": [
+   "pkgtool_logs/interim_pkg_validate.txt",
+   "pkgtool_logs/interim_pkg_listentries.txt"
+  ]
+ },
+ "note": "PkgTool validates package container/signature metadata only (28 checks); payload/crash-fix truth is established by audit_final_pkg_agent15.json."
+}

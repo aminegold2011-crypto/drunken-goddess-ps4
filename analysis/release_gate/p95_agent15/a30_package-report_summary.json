@@ -1,0 +1,141 @@
+{
+ "schema": "dgps4.p95.agent15-a30-report-summary/1",
+ "note": "Trimmed summary of C:/dgps4-a30/work/p93_a44_final_p95p87/out/package-report.json (raw 272190 B not committed); owned evidence from builder agent-44/agent-30, independently cross-checked against fresh official-link bytes in audit_final_pkg_agent15.json.",
+ "source_report": {
+  "bytes": 272190,
+  "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+ },
+ "report_schema": "dg.ps4-package-report/1",
+ "generated_utc": "2027-01-01T00:26:57Z",
+ "status": "ok",
+ "mode": "full",
+ "dry_run": false,
+ "extra_asset_file_count": 321,
+ "extra_asset_total_bytes": 191388946,
+ "metadata": {
+  "app_type": 1,
+  "attribute": 0,
+  "category": "gd",
+  "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+  "download_data_size": 0,
+  "system_ver": 0,
+  "title": "Drunken Goddess Reflux",
+  "title_id": "DGOD00001",
+  "version": "1.00"
+ },
+ "package": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "magic": "7f434e54",
+  "gp4": {
+   "bytes": 53818,
+   "sha256": "5a7e923507cb4799c9a8440f97db4d27e5d89d3f055f06bd983522cb0e54e8b8"
+  }
+ },
+ "app": {
+  "fself": "created-from-elf",
+  "eboot": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "magic": "4f153d1d",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin"
+  },
+  "elf": {
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "magic": "7f454c46",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf"
+  }
+ },
+ "bundle": {
+  "lock": {
+   "build_id": "game-bundle-v2",
+   "complete": true,
+   "fragment_count": 12,
+   "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+  },
+  "manifest": {
+   "bytes": 1131680,
+   "build_id": "game-bundle-v2",
+   "game_id": "drunken-goddess-reflux",
+   "path": "manifest.json",
+   "schema": "dg.asset-manifest/1"
+  },
+  "counts": {
+   "entries": 2681,
+   "loose_entries": 85,
+   "loose_hashes_verified": 85,
+   "packed_entries": 2596,
+   "packs": 10
+  },
+  "totals": {
+   "budget_bytes": 2684354560,
+   "budget_compliant": true,
+   "budget_headroom": 121164769,
+   "loose_bytes": 118386369,
+   "pack_bytes": 2444803422,
+   "total_bytes": 2563189791
+  },
+  "validator": {
+   "exit_code": 0,
+   "line": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+   "script": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\tree\\tools\\ps4\\validate_asset_manifest.py",
+   "verify_payloads": true
+  },
+  "reference": {
+   "is_reference_bundle": false,
+   "reference_kind": "versioned-reference-json",
+   "reference_label": "bundle-uniform720-v2",
+   "reference_verified": true
+  }
+ },
+ "staging": {
+  "asset_file_count": 96,
+  "asset_total_bytes": 2564321471,
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "file_count": 423,
+  "total_bytes": 2762861862,
+  "planned": true,
+  "methods": {
+   "copy": 0,
+   "hardlink": 417
+  }
+ },
+ "validation": {
+  "pkg_validate": {
+   "exit_code": 0,
+   "ok_checks": 28,
+   "fail_checks": 0,
+   "ok_types": {
+    "Hash": 25,
+    "Limit": 1,
+    "Signature": 2
+   }
+  },
+  "pkg_listentries": {
+   "entries": 14,
+   "has_param_sfo": true,
+   "has_icon0_png": true
+  },
+  "pkg_extract": {
+   "exit_code": 0,
+   "checked_files": 421,
+   "matched_files": 421,
+   "mismatches": []
+  },
+  "budget": {
+   "budget_bytes": 2684354560,
+   "compliant": true,
+   "headroom_bytes": 121164769,
+   "total_bytes": 2563189791
+  },
+  "bundle_manifest": {
+   "exit_code": 0,
+   "line": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+   "verify_payloads": true
+  },
+  "reference_verified": true
+ }
+}

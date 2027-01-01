@@ -1,0 +1,22 @@
+source: agent-30 C:/dgps4-a30/work/p93_a44_final_p95p87/out/reproduce.sh
+  bytes=96268 sha256=7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c (matches a30_SHA256SUMS.txt)
+  line 12: # repo_commit_at_build='5ad3c14af19980e608cbaf7f840f82773c52d967'
+  line 18: # prepared_movies_manifest_at_build='C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json'
+  line 199: # extra_file_at_build='C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json' -> 'analysis/video/prepared_movies_manifest.json'
+  line 328: # extra_file_at_build='C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json' -> 'movies/prepared_movies_manifest.json'
+  line 382: export PS4_PREPARED_MOVIES_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json}"
+
+source: agent-30 C:/dgps4-a30/work/p93_a44_final_p95p87/out/full-package.pkg-build.txt
+  bytes=25667 sha256=5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b (matches a30_SHA256SUMS.txt)
+  create-gp4 staging command line=23 (length 17888 chars)
+  analysis/video/prepared_movies_manifest.json: found_in_create_gp4_line=True offset=11838
+  assets/prepared_movies_manifest.json: found_in_create_gp4_line=True offset=12210
+  movies/prepared_movies_manifest.json: found_in_create_gp4_line=True offset=17742
+  assets/shaders/clear.frag.sb: found_in_create_gp4_line=True offset=12247
+  sce_sys/param.sfo: found_in_create_gp4_line=True offset=17869
+
+repo build script (5ad3c14a scripts/ps4/ci/build-ps4-full-package.sh):
+  line 56-57: PS4_PREPARED_MOVIES_MANIFEST optional host path ... staged at assets/prepared_movies_manifest.json
+  line 58-59: PS4_EXTRA_FILES optional newline-separated HOST<TAB>STAGE_REL entries staged via --extra-file (assets/ or movies/)
+  line 92: PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
+  line 443-444: if [[ -n "$PREPARED_MANIFEST" ]]; then PKG_ARGS+=(--extra-file "$(native "$PREPARED_MANIFEST")" "assets/prepared_movies_manifest.json"); fi

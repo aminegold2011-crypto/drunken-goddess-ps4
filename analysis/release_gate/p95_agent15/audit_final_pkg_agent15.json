@@ -1,0 +1,634 @@
+{
+ "schema": "dgps4.p95.agent15-final-pkg-audit/1",
+ "tool": "tools/ps4/p95/agent15/audit_final_pkg_agent15.py",
+ "final_pkg": {
+  "path": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "bytes": 2784952320
+ },
+ "interim_pkg": {
+  "path": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+  "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+  "bytes": 2783248384
+ },
+ "build_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+ "candidate_rev": "origin/agent-2/p95",
+ "verdict": "BLOCKED",
+ "checks_verdict": "PASS",
+ "checks_total": 70,
+ "checks_passed": 70,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "final_pkg.sha256",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "final_pkg.bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "final_pkg.magic_7f434e54",
+   "ok": true,
+   "detail": "7f434e54"
+  },
+  {
+   "name": "final_pkg.filename_no_TEST_INTERIM",
+   "ok": true,
+   "detail": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  {
+   "name": "interim_pkg.sha256",
+   "ok": true,
+   "detail": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+  },
+  {
+   "name": "interim_pkg.bytes",
+   "ok": true,
+   "detail": "2783248384"
+  },
+  {
+   "name": "pkgtool_validate_28_ok_0_fail",
+   "ok": true,
+   "detail": "ok=28 fail=0"
+  },
+  {
+   "name": "pkgtool_interim_validate_28_ok_0_fail",
+   "ok": true,
+   "detail": "ok=28 fail=0"
+  },
+  {
+   "name": "pkgtool_listentries_14_entries",
+   "ok": true,
+   "detail": "entries=14 named=['PARAM_SFO', 'ICON0_PNG', 'PLAYGO_MANIFEST_XML', 'LICENSE_DAT', 'METAS', 'ENTRY_NAMES']"
+  },
+  {
+   "name": "build_info.pinned_fields_match_package",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "final_extract_files_422",
+   "ok": true,
+   "detail": "422"
+  },
+  {
+   "name": "final_extras_321",
+   "ok": true,
+   "detail": "321"
+  },
+  {
+   "name": "final_assets_payload_96",
+   "ok": true,
+   "detail": "96"
+  },
+  {
+   "name": "final_top_counts",
+   "ok": true,
+   "detail": "{'.': 1, 'analysis': 184, 'assets': 104, 'data': 43, 'movies': 86, 'sce_module': 2, 'sce_sys': 2}"
+  },
+  {
+   "name": "interim_extract_files_419",
+   "ok": true,
+   "detail": "419"
+  },
+  {
+   "name": "interim_extras_318",
+   "ok": true,
+   "detail": "318"
+  },
+  {
+   "name": "final_packs_10",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "final_video_both_dirs_85_each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "final_bootpin.blueprint_probe.json",
+   "ok": true,
+   "detail": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 119926"
+  },
+  {
+   "name": "final_bootpin.title.json",
+   "ok": true,
+   "detail": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d 8457"
+  },
+  {
+   "name": "final_bootpin.video_inventory.json",
+   "ok": true,
+   "detail": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 491557"
+  },
+  {
+   "name": "final_boot_pins_3_of_3",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "interim_boot_pins_0_of_3_confirming_crash_cause",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "final_manifest.movies/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f 292017"
+  },
+  {
+   "name": "interim_stale_manifest.movies/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab 165744"
+  },
+  {
+   "name": "final_manifest.assets/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f 292017"
+  },
+  {
+   "name": "interim_stale_manifest.assets/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab 165744"
+  },
+  {
+   "name": "final_manifest.analysis/video/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f 292017"
+  },
+  {
+   "name": "interim_stale_manifest.analysis/video/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab 165744"
+  },
+  {
+   "name": "manifest.policy_uniform720",
+   "ok": true,
+   "detail": "uniform720"
+  },
+  {
+   "name": "manifest.85_videos",
+   "ok": true,
+   "detail": "85"
+  },
+  {
+   "name": "manifest.summary_85_pass",
+   "ok": true,
+   "detail": "85/85/0"
+  },
+  {
+   "name": "manifest.input_output_bytes",
+   "ok": true,
+   "detail": "484012981 118386369 a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  {
+   "name": "manifest.resolutions_profiles",
+   "ok": true,
+   "detail": "{'1280x720': 85} {'High@L4.0': 85}"
+  },
+  {
+   "name": "manifest.pack_digest_recomputed_from_recipe",
+   "ok": true,
+   "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  {
+   "name": "manifest.all_85_transcode_actions",
+   "ok": true,
+   "detail": "['transcode']"
+  },
+  {
+   "name": "movies.85_outputs_match_manifest_and_dual_locations",
+   "ok": true,
+   "detail": "matched_original_inputs=85 total_out=118386369 problems=[]"
+  },
+  {
+   "name": "movies.total_output_bytes",
+   "ok": true,
+   "detail": "118386369"
+  },
+  {
+   "name": "movies.85_map_to_original_video_inventory",
+   "ok": true,
+   "detail": "85/85"
+  },
+  {
+   "name": "movies.mp4_all_faststart_1280x720",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "shaders.7_pinned_files_only",
+   "ok": true,
+   "detail": "([], ['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'])"
+  },
+  {
+   "name": "assets.manifest_pin",
+   "ok": true,
+   "detail": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+  },
+  {
+   "name": "final_eboot.bytes_sha",
+   "ok": true,
+   "detail": "6904240 38ff5b9ef7352b13"
+  },
+  {
+   "name": "final_eboot.self_magic",
+   "ok": true,
+   "detail": "4f153d1d"
+  },
+  {
+   "name": "final_eboot.no_host_shader_path_token",
+   "ok": true,
+   "detail": "host=0"
+  },
+  {
+   "name": "final_eboot.NUL_wrapped_clean_shader_token_once",
+   "ok": true,
+   "detail": "nul=1"
+  },
+  {
+   "name": "final_eboot.only_C_drive_is_create_fself_metadata",
+   "ok": true,
+   "detail": "C:/=1"
+  },
+  {
+   "name": "interim_eboot.host_mangled_shader_dir_present",
+   "ok": true,
+   "detail": "host=1 nul=0 size=6372928"
+  },
+  {
+   "name": "standalone_elf.pin_a1b86d9f",
+   "ok": true,
+   "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 8561560"
+  },
+  {
+   "name": "standalone_elf.no_host_token_clean_token_once",
+   "ok": true,
+   "detail": "host=0 nul=1 C:=0"
+  },
+  {
+   "name": "final_eboot.embedded_elf_header",
+   "ok": true,
+   "detail": "7f454c46020101090000000000000000"
+  },
+  {
+   "name": "final_eboot.self_payload_equals_standalone_elf_0x4000_0x638000",
+   "ok": true,
+   "detail": "len=6504448"
+  },
+  {
+   "name": "elf.ps4OpenH264HookCompiled_symbol_present",
+   "ok": true,
+   "detail": "0x4bce10"
+  },
+  {
+   "name": "original.exe_sha_9c657b78",
+   "ok": true,
+   "detail": "9c657b7870bdf0cb"
+  },
+  {
+   "name": "original.pak_sha_matches_video_inventory_source",
+   "ok": true,
+   "detail": "5ce71aed856d5d41"
+  },
+  {
+   "name": "original.video_inventory_85_total_bytes",
+   "ok": true,
+   "detail": "85 484012981"
+  },
+  {
+   "name": "original.title_scripts_4",
+   "ok": true,
+   "detail": "['CS_Title_Continue', 'CS_Title_Exit', 'CS_Title_NewGame', 'CS_Title_Settings']"
+  },
+  {
+   "name": "original.exe_u10_can_advance_64bit_sum_after_32bit_wrap",
+   "ok": true,
+   "detail": "exe_seq=15/15 first=eax, dword ptr [rdi + 0x274] last=5450531391"
+  },
+  {
+   "name": "build_commit.can_advance_source_has_old_32bit_int_gate",
+   "ok": true,
+   "detail": "build=5ad3c14a len(block)=1013"
+  },
+  {
+   "name": "build_commit.advance_rounds_source_already_uses_wrap_plus_64bit",
+   "ok": true,
+   "detail": "len(block)=3418"
+  },
+  {
+   "name": "p16_head.can_advance_source_has_u10_wrap_plus_64bit_fix",
+   "ok": true,
+   "detail": "origin/agent-28/help-p16"
+  },
+  {
+   "name": "provenance.build_commit_is_ancestor_of_latest_p95_candidate",
+   "ok": true,
+   "detail": "5ad3c14a -> origin/agent-2/p95"
+  },
+  {
+   "name": "source_tree.build_commit_tracked_files_match_except_manifest_override",
+   "ok": true,
+   "detail": "{\"matched\": 179, \"differ_count\": 1, \"not_in_git_count\": 57} differ=['analysis/video/prepared_movies_manifest.json']"
+  },
+  {
+   "name": "source_tree.build_commit_tracked_manifest_is_stale_1df0c144",
+   "ok": true,
+   "detail": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab 165744 blob=99087cb22172597373e300e9ca11b9c0bb2d3f65"
+  },
+  {
+   "name": "source_tree.candidate_head_tracked_manifest_also_stale",
+   "ok": true,
+   "detail": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab 165744 blob=99087cb22172597373e300e9ca11b9c0bb2d3f65"
+  },
+  {
+   "name": "data_gameplay.index_self_hashes_match_packaged_files",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "candidate_refresh.data_gameplay_content_identical_ignoring_source_pins",
+   "ok": true,
+   "detail": "metadata_only=25 content_changed=[] other_changed=[]"
+  },
+  {
+   "name": "runtime_inputs.required_files_present",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "runtime_inputs.font_atlas_nonempty",
+   "ok": true,
+   "detail": "47"
+  },
+  {
+   "name": "runtime_inputs.packs_present",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "release_findings": [
+  {
+   "name": "elf.openh264_decode_hook_compiled",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "bytes=554889e531c05dc3 -> ps4OpenH264HookCompiled returns false => OpenH264 OFF (BLOCKER) in shipped ELF; 85 uniform720 H.264 movies cannot be decoded on PS4"
+  },
+  {
+   "name": "provenance.p16_postclosure_u10_fix_in_package_source",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "build 5ad3c14a can_advance has old 32-bit gate=True; candidate origin/agent-2/p95 head still has old gate=True; p16 fix e8abe700 is ancestor of build=False -> shipped ELF a1b86d9f keeps pre-fix U10 gate that diverges from original exe"
+  },
+  {
+   "name": "provenance.build_commit_merged_to_main",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "build commit 5ad3c14a in origin/main: False; candidate origin/agent-2/p95 in origin/main: False"
+  },
+  {
+   "name": "provenance.p87_slice_in_package_source",
+   "ok": true,
+   "severity": "OK",
+   "detail": "p87 385fbe40 ancestor of 5ad3c14a: True"
+  },
+  {
+   "name": "source_tree.repo_default_manifest_stale_rebuild_hazard",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "tracked analysis/video/prepared_movies_manifest.json at build 5ad3c14a and candidate origin/agent-2/p95 is STALE action-policy 1df0c144 (165744 B); final PKG carries uniform720 370f53cf (292017 B) in all 3 copies only because the packaging override staged an external host file for assets/ + movies/ + analysis/video/ (a30 final_inputs + extra_files TSV lines 181/310 + reproduce.sh); a rebuild using repo defaults re-embeds 1df0c144 (the interim 6c411665 defect). Commit 370f53cf into the tracked path and pin it in build/verify."
+  },
+  {
+   "name": "source_tree.generated_runtime_inputs_staged_from_external_host_paths",
+   "ok": false,
+   "severity": "WARN",
+   "detail": "57 of 237 non-payload packaged files are not tracked in git at build commit 5ad3c14a: 47 analysis/fonts/atlas/*.r8, 7 assets/shaders/*.sb, assets/manifest.json, assets/prepared_movies_manifest.json, movies/prepared_movies_manifest.json; they were injected from host staging dirs (a30 PS4_EXTRA_FILES TSV + PS4_SHADER_DIR + PS4_PREPARED_MOVIES_MANIFEST; binary game-derived font/atlas/shaders are excluded from git by policy). They are hash-verified in this audit where pinned (shaders 7/7, asset manifest, 3x manifest, font atlas manifest) but the external staging list is not in-repo -> clean CI rebuild from repo alone is not reproducible without regenerating them from the original cache."
+  },
+  {
+   "name": "source_tree.candidate_head_ahead_of_shipped_build",
+   "ok": false,
+   "severity": "WARN",
+   "detail": "candidate origin/agent-2/p95 vs package build 5ad3c14a: 26 files differ (25 data/gameplay pin-only files + stale manifest); package data/gameplay/index.json self-consistent at build commit; candidate refresh not built into the official PKG"
+  },
+  {
+   "name": "console.ps4_hardware_boot_and_crash_fix_verified",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "no physical PS4 console run evidence for c1d9a22a (or any candidate) exists in this audit; crash-fix closure is proven only at payload/ELF/host-boot-slice level, so the user-reported PS4 crash cannot be declared console-verified from a Windows host"
+  }
+ ],
+ "release_blockers": [
+  {
+   "name": "elf.openh264_decode_hook_compiled",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "bytes=554889e531c05dc3 -> ps4OpenH264HookCompiled returns false => OpenH264 OFF (BLOCKER) in shipped ELF; 85 uniform720 H.264 movies cannot be decoded on PS4"
+  },
+  {
+   "name": "provenance.p16_postclosure_u10_fix_in_package_source",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "build 5ad3c14a can_advance has old 32-bit gate=True; candidate origin/agent-2/p95 head still has old gate=True; p16 fix e8abe700 is ancestor of build=False -> shipped ELF a1b86d9f keeps pre-fix U10 gate that diverges from original exe"
+  },
+  {
+   "name": "provenance.build_commit_merged_to_main",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "build commit 5ad3c14a in origin/main: False; candidate origin/agent-2/p95 in origin/main: False"
+  },
+  {
+   "name": "source_tree.repo_default_manifest_stale_rebuild_hazard",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "tracked analysis/video/prepared_movies_manifest.json at build 5ad3c14a and candidate origin/agent-2/p95 is STALE action-policy 1df0c144 (165744 B); final PKG carries uniform720 370f53cf (292017 B) in all 3 copies only because the packaging override staged an external host file for assets/ + movies/ + analysis/video/ (a30 final_inputs + extra_files TSV lines 181/310 + reproduce.sh); a rebuild using repo defaults re-embeds 1df0c144 (the interim 6c411665 defect). Commit 370f53cf into the tracked path and pin it in build/verify."
+  },
+  {
+   "name": "console.ps4_hardware_boot_and_crash_fix_verified",
+   "ok": false,
+   "severity": "BLOCKER",
+   "detail": "no physical PS4 console run evidence for c1d9a22a (or any candidate) exists in this audit; crash-fix closure is proven only at payload/ELF/host-boot-slice level, so the user-reported PS4 crash cannot be declared console-verified from a Windows host"
+  }
+ ],
+ "release_warnings": [
+  {
+   "name": "source_tree.generated_runtime_inputs_staged_from_external_host_paths",
+   "ok": false,
+   "severity": "WARN",
+   "detail": "57 of 237 non-payload packaged files are not tracked in git at build commit 5ad3c14a: 47 analysis/fonts/atlas/*.r8, 7 assets/shaders/*.sb, assets/manifest.json, assets/prepared_movies_manifest.json, movies/prepared_movies_manifest.json; they were injected from host staging dirs (a30 PS4_EXTRA_FILES TSV + PS4_SHADER_DIR + PS4_PREPARED_MOVIES_MANIFEST; binary game-derived font/atlas/shaders are excluded from git by policy). They are hash-verified in this audit where pinned (shaders 7/7, asset manifest, 3x manifest, font atlas manifest) but the external staging list is not in-repo -> clean CI rebuild from repo alone is not reproducible without regenerating them from the original cache."
+  },
+  {
+   "name": "source_tree.candidate_head_ahead_of_shipped_build",
+   "ok": false,
+   "severity": "WARN",
+   "detail": "candidate origin/agent-2/p95 vs package build 5ad3c14a: 26 files differ (25 data/gameplay pin-only files + stale manifest); package data/gameplay/index.json self-consistent at build commit; candidate refresh not built into the official PKG"
+  }
+ ],
+ "advisory": {
+  "console_ps4_boot_crash_fix_verified": false,
+  "note": "Payload-level crash causes are fixed in c1d9a22a (A/B vs interim 6c411665); physical PS4 console run evidence remains PENDING and cannot be produced on Windows hosts."
+ },
+ "source_tree_vs_build_commit": {
+  "rev": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "matched": 179,
+  "differ_count": 1,
+  "differ": [
+   "analysis/video/prepared_movies_manifest.json"
+  ],
+  "not_in_git_count": 57,
+  "not_in_git": [
+   "analysis/fonts/atlas/font_atlas_000.r8",
+   "analysis/fonts/atlas/font_atlas_001.r8",
+   "analysis/fonts/atlas/font_atlas_002.r8",
+   "analysis/fonts/atlas/font_atlas_003.r8",
+   "analysis/fonts/atlas/font_atlas_004.r8",
+   "analysis/fonts/atlas/font_atlas_005.r8",
+   "analysis/fonts/atlas/font_atlas_006.r8",
+   "analysis/fonts/atlas/font_atlas_007.r8",
+   "analysis/fonts/atlas/font_atlas_008.r8",
+   "analysis/fonts/atlas/font_atlas_009.r8",
+   "analysis/fonts/atlas/font_atlas_010.r8",
+   "analysis/fonts/atlas/font_atlas_011.r8",
+   "analysis/fonts/atlas/font_atlas_012.r8",
+   "analysis/fonts/atlas/font_atlas_013.r8",
+   "analysis/fonts/atlas/font_atlas_014.r8",
+   "analysis/fonts/atlas/font_atlas_015.r8",
+   "analysis/fonts/atlas/font_atlas_016.r8",
+   "analysis/fonts/atlas/font_atlas_017.r8",
+   "analysis/fonts/atlas/font_atlas_018.r8",
+   "analysis/fonts/atlas/font_atlas_019.r8",
+   "analysis/fonts/atlas/font_atlas_020.r8",
+   "analysis/fonts/atlas/font_atlas_021.r8",
+   "analysis/fonts/atlas/font_atlas_022.r8",
+   "analysis/fonts/atlas/font_atlas_023.r8",
+   "analysis/fonts/atlas/font_atlas_024.r8",
+   "analysis/fonts/atlas/font_atlas_025.r8",
+   "analysis/fonts/atlas/font_atlas_026.r8",
+   "analysis/fonts/atlas/font_atlas_027.r8",
+   "analysis/fonts/atlas/font_atlas_028.r8",
+   "analysis/fonts/atlas/font_atlas_029.r8",
+   "analysis/fonts/atlas/font_atlas_030.r8",
+   "analysis/fonts/atlas/font_atlas_031.r8",
+   "analysis/fonts/atlas/font_atlas_032.r8",
+   "analysis/fonts/atlas/font_atlas_033.r8",
+   "analysis/fonts/atlas/font_atlas_034.r8",
+   "analysis/fonts/atlas/font_atlas_035.r8",
+   "analysis/fonts/atlas/font_atlas_036.r8",
+   "analysis/fonts/atlas/font_atlas_037.r8",
+   "analysis/fonts/atlas/font_atlas_038.r8",
+   "analysis/fonts/atlas/font_atlas_039.r8",
+   "analysis/fonts/atlas/font_atlas_040.r8",
+   "analysis/fonts/atlas/font_atlas_041.r8",
+   "analysis/fonts/atlas/font_atlas_042.r8",
+   "analysis/fonts/atlas/font_atlas_043.r8",
+   "analysis/fonts/atlas/font_atlas_044.r8",
+   "analysis/fonts/atlas/font_atlas_045.r8",
+   "analysis/fonts/atlas/font_atlas_046.r8",
+   "assets/manifest.json",
+   "assets/prepared_movies_manifest.json",
+   "assets/shaders/clear.frag.sb",
+   "assets/shaders/dg_2d.frag.sb",
+   "assets/shaders/dg_2d.vert.sb",
+   "assets/shaders/dg_scene3d.frag.sb",
+   "assets/shaders/dg_scene3d.vert.sb",
+   "assets/shaders/tri_static.frag.sb",
+   "assets/shaders/tri_static.vert.sb",
+   "movies/prepared_movies_manifest.json"
+  ]
+ },
+ "source_tree_vs_candidate": {
+  "rev": "origin/agent-2/p95",
+  "matched": 154,
+  "differ_count": 26,
+  "differ": [
+   "analysis/video/prepared_movies_manifest.json",
+   "data/gameplay/asset_census.json",
+   "data/gameplay/audio_metadata.json",
+   "data/gameplay/bar_rules.json",
+   "data/gameplay/chobi_assets.json",
+   "data/gameplay/config.json",
+   "data/gameplay/curves.json",
+   "data/gameplay/decks.json",
+   "data/gameplay/diagnostics.json",
+   "data/gameplay/drinks.json",
+   "data/gameplay/fam_animations.json",
+   "data/gameplay/fam_mouth_table.json",
+   "data/gameplay/fam_rules.json",
+   "data/gameplay/index.json",
+   "data/gameplay/levels.json",
+   "data/gameplay/level_looks.json",
+   "data/gameplay/localization_keys.json",
+   "data/gameplay/nega_pulse.json",
+   "data/gameplay/scoring.json",
+   "data/gameplay/script_metadata.json",
+   "data/gameplay/search_mode.json",
+   "data/gameplay/skill_items.json",
+   "data/gameplay/souls.json",
+   "data/gameplay/text.json",
+   "data/gameplay/tips.json",
+   "data/gameplay/ui_metadata.json"
+  ],
+  "not_in_git_count": 57,
+  "not_in_git": [
+   "analysis/fonts/atlas/font_atlas_000.r8",
+   "analysis/fonts/atlas/font_atlas_001.r8",
+   "analysis/fonts/atlas/font_atlas_002.r8",
+   "analysis/fonts/atlas/font_atlas_003.r8",
+   "analysis/fonts/atlas/font_atlas_004.r8",
+   "analysis/fonts/atlas/font_atlas_005.r8",
+   "analysis/fonts/atlas/font_atlas_006.r8",
+   "analysis/fonts/atlas/font_atlas_007.r8",
+   "analysis/fonts/atlas/font_atlas_008.r8",
+   "analysis/fonts/atlas/font_atlas_009.r8",
+   "analysis/fonts/atlas/font_atlas_010.r8",
+   "analysis/fonts/atlas/font_atlas_011.r8",
+   "analysis/fonts/atlas/font_atlas_012.r8",
+   "analysis/fonts/atlas/font_atlas_013.r8",
+   "analysis/fonts/atlas/font_atlas_014.r8",
+   "analysis/fonts/atlas/font_atlas_015.r8",
+   "analysis/fonts/atlas/font_atlas_016.r8",
+   "analysis/fonts/atlas/font_atlas_017.r8",
+   "analysis/fonts/atlas/font_atlas_018.r8",
+   "analysis/fonts/atlas/font_atlas_019.r8",
+   "analysis/fonts/atlas/font_atlas_020.r8",
+   "analysis/fonts/atlas/font_atlas_021.r8",
+   "analysis/fonts/atlas/font_atlas_022.r8",
+   "analysis/fonts/atlas/font_atlas_023.r8",
+   "analysis/fonts/atlas/font_atlas_024.r8",
+   "analysis/fonts/atlas/font_atlas_025.r8",
+   "analysis/fonts/atlas/font_atlas_026.r8",
+   "analysis/fonts/atlas/font_atlas_027.r8",
+   "analysis/fonts/atlas/font_atlas_028.r8",
+   "analysis/fonts/atlas/font_atlas_029.r8",
+   "analysis/fonts/atlas/font_atlas_030.r8",
+   "analysis/fonts/atlas/font_atlas_031.r8",
+   "analysis/fonts/atlas/font_atlas_032.r8",
+   "analysis/fonts/atlas/font_atlas_033.r8",
+   "analysis/fonts/atlas/font_atlas_034.r8",
+   "analysis/fonts/atlas/font_atlas_035.r8",
+   "analysis/fonts/atlas/font_atlas_036.r8",
+   "analysis/fonts/atlas/font_atlas_037.r8",
+   "analysis/fonts/atlas/font_atlas_038.r8",
+   "analysis/fonts/atlas/font_atlas_039.r8",
+   "analysis/fonts/atlas/font_atlas_040.r8",
+   "analysis/fonts/atlas/font_atlas_041.r8",
+   "analysis/fonts/atlas/font_atlas_042.r8",
+   "analysis/fonts/atlas/font_atlas_043.r8",
+   "analysis/fonts/atlas/font_atlas_044.r8",
+   "analysis/fonts/atlas/font_atlas_045.r8",
+   "analysis/fonts/atlas/font_atlas_046.r8",
+   "assets/manifest.json",
+   "assets/prepared_movies_manifest.json",
+   "assets/shaders/clear.frag.sb",
+   "assets/shaders/dg_2d.frag.sb",
+   "assets/shaders/dg_2d.vert.sb",
+   "assets/shaders/dg_scene3d.frag.sb",
+   "assets/shaders/dg_scene3d.vert.sb",
+   "assets/shaders/tri_static.frag.sb",
+   "assets/shaders/tri_static.vert.sb",
+   "movies/prepared_movies_manifest.json"
+  ]
+ }
+}

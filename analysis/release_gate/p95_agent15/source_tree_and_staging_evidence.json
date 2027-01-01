@@ -1,0 +1,140 @@
+{
+ "schema": "dgps4.p95.agent15-source-staging-evidence/1",
+ "refs": {
+  "origin_main": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+  "p95_candidate": "393df311c31d61910f020ac22d059e5ecaea4d24",
+  "p93_release_branch": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "tag_ps4_fake_pkg_v2_1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+  "build_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "p16_fix": "e8abe700fb398d22467f3f246e5db62ebc650d16"
+ },
+ "tracked_manifest": {
+  "package_three_copies": {
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017,
+   "policy": "uniform720",
+   "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "paths": [
+    "movies/prepared_movies_manifest.json",
+    "assets/prepared_movies_manifest.json",
+    "analysis/video/prepared_movies_manifest.json"
+   ],
+   "staged_from": "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json"
+  },
+  "git_5ad3c14a_build_commit": {
+   "present": true,
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "git_blob_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+  },
+  "git_393df311_p95_candidate": {
+   "present": true,
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "git_blob_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+  },
+  "git_origin_main": {
+   "present": true,
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "git_blob_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+  }
+ },
+ "staging": {
+  "note": "a30 staging lines observed via ssh findstr on agent-30 at 2027-01-01T00:5xZ; full TSV external to repo",
+  "a30_extra_files_tsv_line_181": "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json\tanalysis/video/prepared_movies_manifest.json",
+  "a30_extra_files_tsv_line_310": "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json\tmovies/prepared_movies_manifest.json",
+  "a30_reproduce_sh_line_382": "export PS4_PREPARED_MOVIES_MANIFEST=\"${PS4_PREPARED_MOVIES_MANIFEST:-C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json}\"",
+  "build_script_repo_5ad3c14a": {
+   "path": "scripts/ps4/ci/build-ps4-full-package.sh",
+   "lines_54_59": [
+    "PS4_SHADER_DIR optional host dir ...",
+    "PS4_PREPARED_MOVIES_MANIFEST optional host path ... staged at assets/prepared_movies_manifest.json",
+    "PS4_EXTRA_FILES optional newline-separated HOST<TAB>STAGE_REL entries staged via --extra-file (assets/ or movies/)"
+   ],
+   "line_92": "PREPARED_MANIFEST=\"${PS4_PREPARED_MOVIES_MANIFEST:-}\" (empty default)",
+   "lines_443_445": "if [[ -n \"$PREPARED_MANIFEST\" ]]; then PKG_ARGS+=(--extra-file \"$(native \"$PREPARED_MANIFEST\")\" \"assets/prepared_movies_manifest.json\"); fi"
+  },
+  "ci_workflow_inputs_5ad3c14a": ".github/workflows/build-ps4.yml workflow_dispatch inputs: shader_dir (default ''), prepared_movies_manifest (default ''), bundle_dir, package_mode, reference_dir; no input for PS4_EXTRA_FILES",
+  "package_full_py_extra_stages_5ad3c14a": "ALLOWED_EXTRA_STAGE_PREFIXES = ('assets/', 'movies/') ; extra files only from --shader-dir + repeatable --extra-file; no automatic repo analysis/ or data/ collection"
+ },
+ "source_tree_checks": {
+  "package_vs_git_build_commit_5ad3c14a": {
+   "non_payload_packaged_files": 237,
+   "matched": 179,
+   "differ": 1,
+   "differ_paths": [
+    "analysis/video/prepared_movies_manifest.json"
+   ],
+   "not_in_git": 57,
+   "not_in_git_breakdown": {
+    "analysis/fonts/atlas/*.r8": 47,
+    "assets/shaders/*.sb": 7,
+    "assets/manifest.json": 1,
+    "assets/prepared_movies_manifest.json": 1,
+    "movies/prepared_movies_manifest.json": 1
+   }
+  },
+  "package_vs_git_candidate_393df311": {
+   "non_payload_packaged_files": 237,
+   "matched": 154,
+   "differ": 26,
+   "differ_breakdown": {
+    "data/gameplay pin-only files": 25,
+    "analysis/video/prepared_movies_manifest.json": 1
+   },
+   "not_in_git": 57,
+   "data_gameplay_content_identical_ignoring_source_pins": true,
+   "recipe_pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "package_data_gameplay_index_self_hashes": {
+   "datasets": 25,
+   "mismatches": 0
+  }
+ },
+ "ancestry": {
+  "5ad3c14a_is_ancestor_of_origin_agent-2-p95_393df311": true,
+  "5ad3c14a_is_ancestor_of_origin_main_71fa26fe": false,
+  "393df311_is_ancestor_of_origin_main": false,
+  "5ad3c14a_is_ancestor_of_tag_ps4-fake-pkg-v2.1_35e15dee": false,
+  "e8abe700_p16_u10_fix_is_ancestor_of_5ad3c14a": false,
+  "385fbe40_p87_is_ancestor_of_5ad3c14a": true
+ },
+ "copied_files": {
+  "audit_json": {
+   "file": "audit_final_pkg_agent15.json",
+   "bytes": 23279,
+   "sha256": "e807450f712d3eeb9f0cb619e4acefd4545931d672ee72e84404bfa9845fc5b5"
+  },
+  "audit_log": {
+   "file": "audit_run_agent15.log",
+   "bytes": 9808,
+   "sha256": "4ac77d2808466790c0f7ab7bc8cad68980cbecb996a4d2a10fbc96e65e2f45f6"
+  },
+  "delivery_final_v2": {
+   "file": "delivery_verify_final_v2.json",
+   "bytes": 23822,
+   "sha256": "e88d77331b20340bc363c01c0f6e1eaa3b92b9f3044fac102b93bd8a83292625"
+  },
+  "delivery_interim": {
+   "file": "delivery_verify_interim.json",
+   "bytes": 7402,
+   "sha256": "7458255dc5433b342aa434eda46dc1a33540c0f219c0252a89224438bd1ab390"
+  },
+  "build_info": {
+   "file": "a30_build-info.txt",
+   "bytes": 2776,
+   "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+  },
+  "sha256sums": {
+   "file": "a30_SHA256SUMS.txt",
+   "bytes": 1482,
+   "sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+  },
+  "u10_disasm": {
+   "file": "original_exe_u10_disasm_agent15.txt",
+   "bytes": 3292,
+   "sha256": "4cb202bf79db0fba98e19f67ed7d1ad9f6ecc60fe2f4be433bbea2363760569d"
+  }
+ }
+}

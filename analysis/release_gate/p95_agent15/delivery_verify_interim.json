@@ -1,0 +1,225 @@
+{
+  "schema": "dgps4.p93.agent38-delivery-download/1",
+  "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+  "tool_version": "1.3.0",
+  "generated_utc": "2027-01-01T00:57:14Z",
+  "mode": "interim",
+  "work_dir": "C:\\dgps4-a15\\work\\p95_a15\\interim",
+  "expectations": {
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "bytes": 2783248384,
+    "filename": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "source": {
+    "kind": "gofile_page",
+    "url": "https://gofile.io/d/izfkEH6A"
+  },
+  "resolve": {
+    "page_url": "https://gofile.io/d/izfkEH6A",
+    "stage": "resolved",
+    "content_code": "izfkEH6A",
+    "account": {
+      "http_status": 200,
+      "api_status": "ok",
+      "tier": "guest",
+      "account_id_present": true
+    },
+    "wt": {
+      "scripts_url": "https://gofile.io/js/wt.obf.js",
+      "script_bytes": 32074,
+      "script_sha256": "faef13520ba620fecdf41943884f072050a9abedd387885a0bdf2592a13d0963",
+      "script_path_basename": "wt.obf.faef13520ba6.js"
+    },
+    "contents_http_status": 200,
+    "api_data_type": "folder",
+    "api_can_access": true,
+    "folder_children": [
+      {
+        "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+        "type": "file",
+        "size": 2783248384,
+        "md5": "b969116a7c79717b5c768f4bb501d628",
+        "id": "786d9496-5335-458a-90e4-f586e373f8c4"
+      }
+    ],
+    "ok": true,
+    "file": {
+      "id": "786d9496-5335-458a-90e4-f586e373f8c4",
+      "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+      "type": "file",
+      "size_advertised": 2783248384,
+      "md5_advertised": "b969116a7c79717b5c768f4bb501d628",
+      "create_time": 1798659678,
+      "download_count": 9,
+      "servers": [
+        "store-eu-par-20"
+      ],
+      "server_selected": "store-eu-par-20"
+    },
+    "download_link_host": "store-eu-par-20.gofile.io",
+    "download_link_redacted": "https://store-eu-par-20.gofile.io/download/web/786d9496-5335-458a-90e4-f586e373f8c4/TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg"
+  },
+  "resolved_file": {
+    "id": "786d9496-5335-458a-90e4-f586e373f8c4",
+    "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "type": "file",
+    "size_advertised": 2783248384,
+    "md5_advertised": "b969116a7c79717b5c768f4bb501d628",
+    "create_time": 1798659678,
+    "download_count": 9,
+    "servers": [
+      "store-eu-par-20"
+    ],
+    "server_selected": "store-eu-par-20"
+  },
+  "download_dest": "C:\\dgps4-a15\\work\\p95_a15\\interim\\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+  "download": {
+    "resumed_from": 0,
+    "http_status": 200,
+    "final_host": "store-eu-par-20.gofile.io",
+    "final_url_redacted": "https://store-eu-par-20.gofile.io/download/web/786d9496-5335-458a-90e4-f586e373f8c4/TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "content_length": "2783248384",
+    "content_range": null,
+    "content_disposition": "attachment; filename*=UTF-8''TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "content_type": "application/x-xar",
+    "accept_ranges": "bytes",
+    "server": "nginx",
+    "etag": null,
+    "last_modified": "Wed, 30 Dec 2026 19:41:18 GMT",
+    "ok": true,
+    "bytes": 2783248384,
+    "body_bytes_this_request": 2783248384,
+    "body_bytes_expected": 2783248384,
+    "declared_total_from_response": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "magic": "7f434e54",
+    "elapsed_seconds": 25.597,
+    "throughput_mib_per_s": 103.69,
+    "partial_kept": "C:\\dgps4-a15\\work\\p95_a15\\interim\\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg.part",
+    "partial_finalized": true
+  },
+  "observed": {
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "magic": "7f434e54",
+    "filename": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg"
+  },
+  "checks": [
+    {
+      "group": "resolve",
+      "name": "gofile_page_code_parsed",
+      "ok": true,
+      "detail": "izfkEH6A"
+    },
+    {
+      "group": "resolve",
+      "name": "guest_account_created",
+      "ok": true,
+      "detail": "{\"http_status\": 200, \"api_status\": \"ok\", \"tier\": \"guest\", \"account_id_present\": true}"
+    },
+    {
+      "group": "resolve",
+      "name": "wt_script_fetched",
+      "ok": true,
+      "detail": "script_sha256=faef13520ba620fecdf41943884f072050a9abedd387885a0bdf2592a13d0963"
+    },
+    {
+      "group": "resolve",
+      "name": "contents_api_ok",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "group": "resolve",
+      "name": "single_file_selected",
+      "ok": true,
+      "detail": "name='TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg'"
+    },
+    {
+      "group": "resolve",
+      "name": "folder_has_exactly_one_file",
+      "ok": true,
+      "detail": "children=['TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg']"
+    },
+    {
+      "group": "download",
+      "name": "http_download_ok",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "group": "download",
+      "name": "download_status_200_or_206",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "group": "download",
+      "name": "download_from_gofile_host",
+      "ok": true,
+      "detail": "final_host=store-eu-par-20.gofile.io"
+    },
+    {
+      "group": "download",
+      "name": "content_disposition_provided",
+      "ok": true,
+      "detail": "attachment; filename*=UTF-8''TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg"
+    },
+    {
+      "group": "identity",
+      "name": "sha256_wellformed",
+      "ok": true,
+      "detail": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+    },
+    {
+      "group": "identity",
+      "name": "sha256_matches_expected",
+      "ok": true,
+      "detail": "got='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191' want='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191'"
+    },
+    {
+      "group": "identity",
+      "name": "bytes_match_expected",
+      "ok": true,
+      "detail": "got=2783248384 want=2783248384"
+    },
+    {
+      "group": "identity",
+      "name": "filename_matches_expected",
+      "ok": true,
+      "detail": "got='TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg' want='TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg'"
+    },
+    {
+      "group": "identity",
+      "name": "pkg_magic_7f434e54",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "group": "label",
+      "name": "interim_filename_carries_test_incomplete_label",
+      "ok": true,
+      "detail": "name=TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg"
+    },
+    {
+      "group": "label",
+      "name": "interim_md5_pin",
+      "ok": true,
+      "detail": "got='b969116a7c79717b5c768f4bb501d628' want='b969116a7c79717b5c768f4bb501d628'"
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "failures": [],
+  "elapsed_seconds": 26.66,
+  "verdict": "DELIVERY_DOWNLOAD_PASS"
+}
