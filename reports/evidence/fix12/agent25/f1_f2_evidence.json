@@ -1,38 +1,85 @@
 {
-  "schema": "dgps4.fix12.agent25.f1-f2-evidence/1",
+  "schema": "dgps4.fix12.agent25.f1-f2-evidence/2",
   "task": "fix12",
   "agent": "agent-25",
   "role": "helper",
-  "scope": [
-    "F1: BustBoth/T27 CS_Battle_Draw real AddCoinBattleWin / HideCoinUI / RestartMainGame flow wired to production StateIndex::BustBoth",
-    "F2: BustBartender/T26 original result/script order (MarkFamWon -> single RunScriptAsync(CS_EVENT_010_00 when fam already won else CS_Battle_Win) -> WB_CoinFlip -> decoded result commands -> Delay(3.0)/Out Coin UI/OnPressedAccept -> Turn.End -> T26)"
-  ],
-  "base": {
+  "round": 3,
+  "supersedes": {
     "branch": "agent-25/help-fix12",
+    "round2_commit": "0bec5b2a",
     "base_ref": "origin/agent-31/fix12",
-    "base_commit": "e2019bb3"
-  },
-  "original_verification": {
-    "method": "tools/gameplay/state_probe (CUE4Parse, GAME_UE5_8) on original UE5.8 shipping assets in C:\\dgps4-cache\\original",
-    "assets": [
-      "GA_MainGameState_BustBartender",
-      "GA_MainGameState_BustBoth",
-      "GA_MainGameState_BustPlayer",
-      "GA_MainGameState_GameOver"
+    "base_commit": "e2019bb3",
+    "superseded_claims": [
+      "Round 2 ran CS_Battle_Win for a first win (fam_won=false) and CS_EVENT_010_00 only when fam_won was already true: INVERTED vs original MarkFamWon 0x144e0d530 (returns TRUE when newly won) + SwitchValue @4546 (True -> CS_EVENT_010_00, False -> CS_Battle_Win).",
+      "Round 2 showed WB_CoinFlip on the default bIsRecoverCoinFlip=false Bust path: WRONG. WB_CoinFlip Create @4963 / AddToViewport @5035 are only reached through Start CoinFlip @6153 (bIsRecoverCoinFlip=true, GA_SkillEffect_RecoverByCoinFlip); the default Bust path @6168->@6909->@4319 MarkFamWon @4349 -> RunScriptAsync @4546 -> Activate @4926 -> PopExecutionFlow @4962 has no WB_CoinFlip.",
+      "Round 2 HideCoinUI hid WB_MainGame: WRONG. BP_ChobiCommand_HideCoinUI enumerates WB_MainGame_C and calls Out Coin UI (WB_MainGame ubergraph pc15 = WB_Coin.End()); port now calls hide_widget(\"WB_Coin\").",
+      "Round 2 played CurveFloat_WinItemDrop from award_victory_coin: removed. @3758 is in the unreachable Start Select Reward Item @7302 / ChoiseSkillItem hover subgraph.",
+      "Round 2 gated HideOverkillBonus behind FamOverkill: WRONG. HideOverkillBonus is an unconditional decoded command (CS_Battle_Win export order 54, CS_EVENT_010_00 order 21, absent CS_EVENT_110_00); only ShowOverkillBonus is behind the FamOverkill If (CS_Battle_Win If_9 @25, CS_EVENT_010_00 If_1 @7)."
     ],
-    "loaded": 4,
-    "failed": 0,
-    "bytes": 422175,
-    "sha256": "8b5cded8ceb769d719403cd239a61e98743140aec06c42143ebfae79312eca2b",
+    "peer_warning": "agent-30 branch 29e276e0 also implements the inverted polarity (was_fam_won ? CS_EVENT_010_00 : CS_Battle_Win after mark; test expects MarkFamWon=false -> CS_Battle_Win), hides WB_MainGame, keeps WB_CoinFlip on the default path and plays WinItemDrop. Do not copy those F2 parts."
+  },
+  "scope": [
+    "F1: BustBoth/T27 CS_Battle_Draw real AddCoinBattleWin / HideCoinUI / RestartMainGame flow wired to production StateIndex::BustBoth (unchanged shape from round 2; HideCoinUI now targets WB_Coin; no WinItemDrop)",
+    "F2: BustBartender/T26 original result flow: default bIsRecoverCoinFlip=false -> MarkFamWon 0x144e0d530 -> @4546 SwitchValue (newly won TRUE -> CS_EVENT_010_00; already won FALSE -> CS_Battle_Win) single async RunScriptAsync -> Activate @4926 -> PopExecutionFlow @4962 (no WB_CoinFlip) -> decoded commands in export order -> documented host-model coin-UI continuation Delay(3.0)/Out Coin UI OnPressedAccept -> Turn.End -> ChoiseSkillItem T26; bIsRecoverCoinFlip=true Start CoinFlip @6153 -> WB_CoinFlip -> OnPressed @7170/@7235 -> Result @7282 -> RandomBool @6919 -> WB_CoinFlipResult @6959/@7012 -> Delay(2.0, SkipOffset=15) @7100 -> true: Shuffle(false)@95 / RestartGlassLoop@150 / Turn.End@875 / ChoiseSkillItem@1088 / EndAbility@1278; false: Bust @830"
+  ],
+  "original_verification": {
+    "executable": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000",
+      "mark_fam_won_va": "0x144e0d530",
+      "mark_fam_won_evidence": "reports/evidence/fix12/agent25/markfamwon_0x144e0d530_disasm.txt (cmp byte [rbx+0x1b8],0; je 0x144e0d5e8 -> mov byte [rbx+0x1b8],1 ... mov al,1; already set -> xor al,al; returns TRUE only when newly won)"
+    },
+    "kismet_dump": {
+      "tool": "tools/gameplay/state_probe (CUE4Parse 1.2.2.202612, GAME_UE5_8)",
+      "work_file": "C:\\dgps4-a25\\work\\a25_state_probe_k.json",
+      "work_file_bytes": 950958,
+      "work_file_sha256": "f9276ae7df1b20bc3ee751715dea42fe60e02aa527dbb56d08737bfd1af9882e",
+      "assets": [
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Ending.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Ending_01.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Ending_02.uasset",
+        "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+        "Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset",
+        "Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.uasset",
+        "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.uasset",
+        "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.uasset",
+        "Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+        "Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset"
+      ],
+      "requested": 14,
+      "loaded": 11,
+      "failed": 3,
+      "failed_detail": "GA_MainGameState_Ending, GA_MainGameState_Ending_01, GA_MainGameState_Ending_02: package not found at Bacchus/Gameplay/MainGame/State/ (ending assets are outside this slice; F7 owner a60)",
+      "key_loaded_assets": ["GA_MainGameState_BustBartender", "GA_MainGameState_BustBoth", "GA_MainGameState_BustPlayer", "GA_MainGameState_GameOver", "WB_CoinFlip", "WB_CoinFlipResult", "BP_ChobiCommand_AddCoinBattleWin", "BP_ChobiCommand_HideCoinUI"]
+    },
+    "r3_command_probe": {
+      "work_file": "C:\\dgps4-a25\\work\\a25_r3_probe.json",
+      "work_file_bytes": 82783,
+      "work_file_sha256": "fd7807f78088e933b5818837da5e86e3cb2e6cd9ad8eb72b813369b6a47f93d9",
+      "assets": [
+        "Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+        "Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+        "Bacchus/Art/UI/MainGame/WB_MainGame.uasset"
+      ],
+      "loaded": 4,
+      "failed": 0,
+      "hide_coin_ui_finding": "BP_ChobiCommand_HideCoinUI export names include GetAllWidgetsOfClass(WB_MainGame_C), Array_IsNotEmpty, Array_Get_Item and writes 'Out Coin UI'; WB_MainGame::Out Coin UI ubergraph pc15 calls WB_Coin.End(). It collapses the coin widget, not the whole WB_MainGame HUD."
+    },
     "bust_bartender_checks": {
-      "gate": "@6117 bIsRecoverCoinFlip; true -> Start CoinFlip @6153; false -> Bust @6168 -> @6909",
-      "mark_fam_won": "@4319 PlayerProgress -> @4349 MarkFamWon()",
-      "single_script_switch": "@4410 CS_EVENT_010_00 / @4429 CS_Battle_Win -> @4546 RunScriptAsync(EX_SwitchValue(False->CS_Battle_Win, True->CS_EVENT_010_00))",
-      "activate_pop": "@4926 Activate -> @4962 Pop (does not fall through into @4963)",
-      "wb_coinflip": "@4963 Create WB_CoinFlip_C -> @5035 AddToViewport(0)",
-      "pop_coin_continuation": "PopCoin @8364: @8482 Pop Coin UI -> @8518 Delay(0.5, SkipOffset=1536) -> @1596 CalcVictoryCoinReward -> @1646 AddCoin -> @1687 Delay(3.0, SkipOffset=1367) -> @1485 Out Coin UI -> @1521 OnPressedAccept -> fade @5895/Delay(2.0)@5982 -> cleanup @1742 -> EndAbility @2423",
+      "gate": "@6117 bIsRecoverCoinFlip; false -> Bust @6168 -> @6909; true -> Start CoinFlip @6153",
+      "default_path": "@4319 PlayerProgress -> @4349 MarkFamWon() (returns TRUE when newly won, sets save+0x1b8=1) -> @4391 Temp_bool_Variable = MarkFamWon return -> @4410 Temp_object_Variable_1 = CS_EVENT_010_00, @4429 Temp_object_Variable_2 = CS_Battle_Win -> @4546 SwitchValue IndexTerm=Temp_bool_Variable: CaseIndexValueTerm False -> Temp_object_Variable_2 (CS_Battle_Win), True -> Temp_object_Variable_1 (CS_EVENT_010_00) -> single RunScriptAsync @4546 with empty CBS_ScriptArgs @4448 -> @4926 Activate -> @4962 PopExecutionFlow (no fall-through to @4963)",
+      "default_path_consequence": "First win (fam_won was false): MarkFamWon returns TRUE -> CS_EVENT_010_00. Already won: MarkFamWon returns FALSE -> CS_Battle_Win.",
+      "recover_path": "bIsRecoverCoinFlip=true -> @6153 Start CoinFlip -> @4963 Create WB_CoinFlip_C -> @5016 store instance -> @5035 AddToViewport(0); OnPressed @7170/@7235 -> Result @7282 -> RandomBool @6919 stored 'CoinFlip Result' @6939 -> Create WB_CoinFlipResult @6959 -> SetBoolPropertyByName IsFront @7012 -> Delay(2.0, SkipOffset=15) @7100 resume@15 -> @51 JumpIfNot CoinFlip Result CodeOffset=830: true -> @95 Shuffle(false) -> glass Restart loop @150/@793/@1293 -> @875 Turn.End -> @1088 ChoiseSkillItem_C -> @1278 K2_EndAbility (no MarkFamWon, no result script); false -> @830 localcall Bust -> default flow",
+      "pop_coin_continuation": "PopCoin @8364: @8482 Pop Coin UI -> @8518 Delay(0.5, SkipOffset=1536) -> @1596 CalcVictoryCoinReward -> @1646 AddCoin -> @1687 Delay(3.0, SkipOffset=1367) -> @1485 Out Coin UI -> @1521 OnPressedAccept -> fade @5895/Delay(2.0)@5982 -> cleanup @1742 -> EndAbility @2423 (host-model continuation in port)",
       "selected_branch": "Selected @5625: bIsSpecial @5755 true -> ChoiseSkillItem @5813; false -> PopCoin @5828",
-      "timeline": "TimelineFloat(CurveFloat_WinItemDrop) @3758 from ChoiseSkillItem/hover paths (@2438/@6375/@6653)"
+      "win_item_drop_timeline": "TimelineFloat(CurveFloat_WinItemDrop) @3758 only reachable from ChoiseSkillItem hover / Start Select Reward Item @7302; not in result flow; removed from award_victory_coin",
+      "excerpt_file": "reports/evidence/fix12/agent25/original_bustbartender_result_kismet_excerpt.txt"
     },
     "bust_both_checks": {
       "entry": "K2_ActivateAbility @604 -> @127 RunScriptAsync(CS_Battle_Draw), binds OnStarted/OnCompleted/OnAborted/OnFailed @211-426 -> Activate @467",
@@ -40,102 +87,97 @@
       "ending": "no WB_Ending_Kari creation and no GameOver transition in BustBoth"
     },
     "decoded_script_flows": {
-      "tool": "tools/parity/fix12_script_command_spec.py --skip-exe",
+      "tool": "tools/parity/fix12_script_command_spec.py --skip-exe --quiet",
       "script_checks": "81/81",
-      "spec_canonical_sha256": "e0b38ab08613db958f0aabc12a68b6c77181b73812d4198d2f5d83f21d62c32f",
-      "CS_Battle_Draw": "result_flow=[Wait@16, AddCoinBattleWin@26, Wait@27, HideCoinUI@30, Wait@34, Wait@38, RestartMainGame@45, Wait@46]",
-      "CS_Battle_Win": "result_flow=[Wait@20 x4, ShowOverkillBonus@25, AddCoinBattleWin@26, Wait@33, Wait@45, Wait@49, HideCoinUI@53, HideOverkillBonus@54, Wait@57, ShowLevelUp@60, StartSearchMode@66, Wait@67, StartSearchMode@79, Wait@80, StartSearchMode@92, Wait@96]",
-      "CS_EVENT_010_00": "result_flow=[ShowOverkillBonus@7, AddCoinBattleWin@8, Wait@9, HideCoinUI@20, HideOverkillBonus@21, Wait@29, Wait@38, HideCoinUI@41, ShowLevelUp@44, StartSearchMode@46, Wait@49]"
-    }
-  },
-  "independent_lifecycle_probe": {
-    "source": "agent-23 tools/gameplay/fix12_lifecycle_probe (origin/agent-23/help-fix12)",
-    "build_dir": "C:/dgps4-a25/work/build_fix12_r2",
-    "totals": {"checks": 36, "passed": 30, "failed": 6},
-    "scenarios": {
-      "f1_f7_bustboth_t27": {"passed": 6, "failed": 0},
-      "f2_bustbartender_t26": {"passed": 8, "failed": 0},
-      "f2_bustbartender_t26_fam_already_won": {"passed": 8, "failed": 0},
-      "f5_gameover": {
-        "passed": 6,
-        "failed": 2,
-        "failed_checks": ["wb_gameover_absent_before_completion", "growth_absent_before_completion"],
-        "owner": "agent-18 F5"
-      },
-      "f7_ending_01": {
-        "passed": 2,
-        "failed": 4,
-        "failed_checks": ["ending_script_once", "ending_script_sync", "ending_wb_gameover_shown_once", "ending_no_gameover_state_transition"],
-        "owner": "agent-60 F7"
-      }
+      "CS_Battle_Draw": "exec=48 result_flow=[Wait@16, AddCoinBattleWin@26, Wait@27, HideCoinUI@30, Wait@34, Wait@38, RestartMainGame@45, Wait@46]",
+      "CS_Battle_Win": "exec=103 result_flow=[Wait@20 x4, ShowOverkillBonus@25 (FamOverkill If_9), AddCoinBattleWin@26, Wait@33, Wait@45, Wait@49, HideCoinUI@53, HideOverkillBonus@54, Wait@57, ShowLevelUp@60, StartSearchMode@66, Wait@67, StartSearchMode@79, Wait@80, StartSearchMode@92, Wait@96]",
+      "CS_EVENT_010_00": "exec=57 result_flow=[ShowOverkillBonus@7 (FamOverkill If_1), AddCoinBattleWin@8, Wait@9, HideCoinUI@20, HideOverkillBonus@21, Wait@29, Wait@38, HideCoinUI@41, ShowLevelUp@44, StartSearchMode@46, Wait@49]",
+      "CS_EVENT_110_00": "AddCoinBattleWin + ShowOverkillBonus; no HideCoinUI / HideOverkillBonus",
+      "CS_Battle_Lose / CS_EVENT_000_00": "no HideCoinUI / HideOverkillBonus / AddCoinBattleWin"
     }
   },
   "build_and_tests": {
-    "build": "Release, Ninja, C:/mingw64 gcc/c++",
-    "ctest": "198/198 tests passed",
+    "build": "Release Ninja, fresh build dir C:/dgps4-a25/work/build_fix12_r3 configured from C:/dgps4-a25/repo with C:/mingw64/bin/c++.exe (367 targets clean; earlier work/build_fix12_a25 was cached against stale worktree work/wt_fix12_a25 and discarded)",
+    "ctest": "198/198 tests passed, 0 failed (27.38 s)",
     "dg_gameplay_session_tests": "40/40 tests passed, 0 failed checks",
+    "dg_playthrough_tests": "2/2 tests passed",
+    "dg_ps4_runtime_engine_tests": "PASS",
+    "dg_ps4_runtime_real_flow_tests": "all checks passed (round_hash=336ead691079b1da)",
     "r15_full_round_trace": {
       "seed_20261229": {
         "entries": 577,
         "ticks": 32,
-        "hash": "9f4a407c8322093e",
-        "bytes": 34833,
-        "sha256": "d92d89a523105622353918d7bce99ae94e63dd6faa4461e3e41b36906379dbb8",
-        "pre_f1_f2_owner_tree": {"entries": 568, "hash": "aa251774ca587d40", "entries_delta": 9, "reason": "T26 block 10 -> 19 rows"}
+        "hash": "336ead691079b1da",
+        "bytes": 34843,
+        "sha256": "3bc3bdb38cf8b4bf844d951e33c1a72997a38b894ff5fa28e5be84484e1ac93e",
+        "matches_committed_analysis_file": true
       },
       "seed_12345": {
         "entries": 577,
-        "hash": "c8e8f9c22cebcee7",
-        "bytes": 34833,
-        "sha256": "4d594249ccdd9bdca164c0b336097058c8c5a7f0fdfbb333a8ebeebeee78dd62"
-      }
+        "hash": "3b18311a63c61123",
+        "bytes": 34843,
+        "sha256": "d3e32268afcd2690a2a14deff1337453dd4cd992bd4a3c5cd680f51217511f14"
+      },
+      "delta_vs_round2_0bec5b2a": "same 577 entries: -1 coin_flip_ui row on default T26 path, +1 CS_EVENT_010_00 second HideCoinUI row (export order 41); T26 runs CS_EVENT_010_00 instead of CS_Battle_Win (57 vs 103 decoded commands)",
+      "delta_vs_owner_base_e2019bb3": {"entries": [568, 577], "hash": ["aa251774ca587d40", "336ead691079b1da"]}
     },
     "playthrough": {
+      "runs": 2,
       "runs_identical": true,
       "ok": true,
-      "records": 748,
-      "body_records": 746,
-      "bytes": 101876,
-      "sha256": "96f5f5e84a4534cdfc37e82378953ac633a3a5b0434a9ff6112d4f57b93e2d6a",
+      "records": 749,
+      "body_records": 747,
+      "bytes": 101990,
+      "sha256": "3563c417b3cce4ea5a883c0c0372f01e83cea13ddffddc7b05cb942679534771",
       "counters": {
         "session_entries": 577,
         "session_ticks": 32,
-        "session_trace_hash": "9f4a407c8322093e",
         "script_dispatches": 56,
         "script_executions": 56,
-        "script_commands_executed": 1032,
+        "script_commands_executed": 972,
         "script_faults": 0,
-        "audio_cue_records": 12,
+        "audio_cue_records": 13,
         "audio_cue_bgm": 4,
-        "audio_cue_one_shot": 8,
-        "audio_cue_scripts": 4
+        "audio_cue_one_shot": 9,
+        "audio_cue_scripts": 4,
+        "result_status_rows": 4,
+        "search_coins": 50
       },
-      "expected_after_w1_bridge": {
-        "script_commands_executed": 1037,
-        "delta": 5,
-        "reason": "agent-51 W1 adds CS_Battle_Win FamOverkill branches (+5: If_0 export 235 +5 cmds, If_9 export 237 TiltBoard/ShowOverkillBonus); CS_EVENT_010_00 (+2) is not executed in the full-round scenario after F2"
-      },
-      "p20_agent47_scoring_flow_audit": "79/79 PASS on committed analysis/parity/p20_full_playthrough.trace.jsonl",
-      "p20_trace_tool": "validate PASS; check-golden PASS; determinism PASS (two fresh runs byte-identical)"
+      "audio_cues": {"me/me002": 1, "bgm/bgm130": 1, "bgm/bgm010": 1, "se/ArtNext": 2, "bgm/bgm070": 1, "se/CloseBarDoor": 1, "se/JustLocked": 1, "se/Blackout": 1, "se/Playerlimit": 1, "bgm/bgm200": 1, "me/me004": 2},
+      "delta_vs_round2_0bec5b2a": "CS_EVENT_010_00 now runs at T26, adding its p13 cues me/me002 (one_shot) + bgm/bgm130 (bgm): audio_cue_records 12 -> 13 (bgm 4, one_shot 9); script_commands_executed 1032 -> 972 (103 CS_Battle_Win decoded cmds replaced by 57 CS_EVENT_010_00 cmds, minus non-command resume/delay events); records 748 -> 749"
     },
-    "script_command_spec": "81/81 script checks, exe checks skipped",
-    "p20_agent47_unit_tests": "9/9 PASS (unittest)"
+    "p20_trace_tool": "validate PASS; determinism PASS runs=2 identical=true; check-golden PASS golden=p20.full_playthrough sha256=3563c417... bytes=101990 records=749",
+    "p20_agent47_scoring_flow_audit": "79/79 PASS on committed analysis/parity/p20_full_playthrough.trace.jsonl",
+    "p20_agent47_unit_tests": "9/9 OK",
+    "p20_related_parity_unittests": "tests.parity.test_p20_trace_tool + test_p20_agent21_reference_flow + test_p20_agent31_acceptance + test_p20_agent9_host_integration + test_fix12_script_command_spec: 130 tests OK (skipped=2)",
+    "script_command_spec": "PASS: 81 script checks, 0 exe checks (exe skipped)",
+    "pre_existing_unrelated_failures": [
+      "tests.parity.test_p16_agent38_parity: 3 failures (test_write_corpus_regenerates_committed_files_byte_for_byte, test_replays_execute_byte_identically_to_goldens, test_separate_manifest_gate_passes_with_documented_coverage_gaps) caused by KeyError 'coins' at tools/parity/p16_agent38_emit.py:812 build_search_flow; files untouched by this branch slice",
+      "tests.parity.test_p16_agent38_host.HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged: p16_agent38_fam_flow runner rc=1; compiles scoring_recovered/fam_skill_runtime/search_collection/json untouched by this slice"
+    ],
+    "lifecycle_probe_note": "agent-23 fix12_lifecycle_probe (origin/agent-23/help-fix12) asserted round-2 expectations (first-win CS_Battle_Win with MarkFamWon=false, WB_CoinFlip at entry, hide WB_MainGame, WinItemDrop) and is now stale; its round-2 output JSON fix12_lifecycle_probe_after_f1_f2.json was removed from this evidence dir pending owner/a23 update."
   },
   "pin_refresh_on_branch": {
-    "tests/gameplay/test_main_game_session_scenario.cpp": {"entries": [562, 577], "hash_seed20261229": ["0518e3a233655d38", "9f4a407c8322093e"], "hash_seed12345": ["41db792585b3d4c9", "c8e8f9c22cebcee7"], "t26_reward": ["base=0 coins=0", "base=800 coins=1600"], "t26_add_coin": ["amount=0 coin=0->0", "amount=1600 coin=0->1600"]},
-    "tests/gameplay/test_story_script_runner.cpp": {"entries": [562, 577], "hash": ["0518e3a233655d38", "9f4a407c8322093e"], "script_rows_calls": [57, 56]},
-    "tests/ps4_app/test_runtime_engine.cpp": {"hash": ["0518e3a233655d38", "9f4a407c8322093e"], "executions": [57, 56], "commands": [1089, 1032], "note": "becomes 1037 after merging agent-51 W1 (62699dbe)"},
-    "tests/ps4_app/test_runtime_real_flow.cpp": {"trace_size": [562, 577]},
-    "tests/playthrough/test_playthrough.cpp": {"audio_cue_records": [14, 12], "audio_cue_bgm": [5, 4], "audio_cue_one_shot": [9, 8], "audio_cue_scripts": [5, 4], "bgm130": [2, 1], "me002": [1, 0]},
-    "tests/playthrough/CMakeLists.txt": {"cli_regex": ["ok=1 records=735 body_records=733", "ok=1 records=748 body_records=746"]},
-    "analysis/gameplay/r15_full_round_trace.txt": {"entries": [562, 577], "hash": ["0518e3a233655d38", "9f4a407c8322093e"], "bytes": [33488, 34833], "sha256": ["cb9172e4275c6c8fceb994a55127aceee427fc003ffc9aa84f7d931ab7827343", "d92d89a523105622353918d7bce99ae94e63dd6faa4461e3e41b36906379dbb8"]},
-    "analysis/parity/p20_full_playthrough.trace.jsonl": {"records": [739, 748], "body_records": [737, 746], "bytes": [100266, 101876], "sha256": ["0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b", "96f5f5e84a4534cdfc37e82378953ac633a3a5b0434a9ff6112d4f57b93e2d6a"], "session_entries": [566, 577], "session_trace_hash": ["1f78bbcd77032a08", "9f4a407c8322093e"], "note": "base e2019bb3 committed trace; a32/a52 integrated refresh baseline on e2019bb3+a22 is 741 rec/739 body/100664 B/f18f77d0 with session_entries 568/aa251774ca587d40"},
-    "tools/parity/p20_agent47_scoring_flow_audit.py": {"session_trace_hash": ["1f78bbcd77032a08", "9f4a407c8322093e"], "session_entries": [566, 577], "seed12345_hash": ["5f1362b3cb90180d", "c8e8f9c22cebcee7"]},
-    "notes": "Pre-F1/F2 'before' values are the stale pins present on owner e2019bb3 (a16 pins 562/0518 etc.) or the P03-C pins in the p20 audit tool; a32/a52 integrated refresh owns docs/gameplay/session_controller.md, docs/parity_playthrough.md and non-scoring p20 evidence JSONs after F1/F2+F5/F7+W1 are merged."
+    "tests/gameplay/test_main_game_session_results.cpp": "r15 first-win block -> CS_EVENT_010_00, no WB_CoinFlip/coin_flip_ui, second HideCoinUI row, hide_widget WB_Coin, no WB_MainGame hide, no WinItemDrop, search trace <- CS_EVENT_010_00 StartSearchMode; fix12 tail tests: F1 draw flow, F2 default first-win + already-won (MarkFamWon=false -> CS_Battle_Win), abort, recover=true, recover=false, RNG source=rng, plan assertions (win hide_coin_ui_count=1 runs_hide_overkill_bonus=false; event010 2/true; event110 0/false)",
+    "tests/gameplay/test_scoring.cpp": "victory_coin_reward_and_battle_flow adds hide_coin_ui_count and runs_hide_overkill_bonus assertions for win/draw/lose/event010/event110/event000/gold/silver",
+    "tests/gameplay/test_main_game_session_evidence.cpp": "SessionContext defaults: b_is_recover_coin_flip=false, recover_coin_flip_result=false, recover_coin_flip_fix_result=false",
+    "tests/gameplay/test_main_game_session_scenario.cpp": {"entries": 577, "ticks": 32, "hash_seed20261229": "336ead691079b1da", "hash_seed12345": "3b18311a63c61123"},
+    "tests/gameplay/test_story_script_runner.cpp": {"entries": 577, "hash": "336ead691079b1da", "win_calls": 0, "event_010_calls": 1, "executed_commands": 972, "CS_EVENT_010_00_class_counts": {"AddCoinBattleWin": ">=1", "HideCoinUI": 2, "HideOverkillBonus": 1, "ShowLevelUp": 1, "StartSearchMode": 1}},
+    "tests/ps4_app/test_runtime_engine.cpp": {"hash": "336ead691079b1da", "executions": 56, "commands": 972},
+    "tests/ps4_app/test_runtime_real_flow.cpp": {"trace_size": 577, "trace_hash": "336ead691079b1da"},
+    "tests/playthrough/test_playthrough.cpp": {"audio_cue_records": 13, "audio_cue_bgm": 4, "audio_cue_one_shot": 9, "audio_cue_scripts": 4, "me002": 1, "bgm130": 1},
+    "tests/playthrough/CMakeLists.txt": {"cli_regex": "ok=1 records=749 body_records=747 .* final_screen=load"},
+    "analysis/gameplay/r15_full_round_trace.txt": {"entries": 577, "hash": "336ead691079b1da", "bytes": 34843, "sha256": "3bc3bdb38cf8b4bf844d951e33c1a72997a38b894ff5fa28e5be84484e1ac93e"},
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {"records": 749, "body_records": 747, "bytes": 101990, "sha256": "3563c417b3cce4ea5a883c0c0372f01e83cea13ddffddc7b05cb942679534771"},
+    "analysis/parity/p20_trace_golden.json": {"bytes": 2596, "sha256": "2df4eda34851ce548c03e0d082aa6a9598e9db44f50c41c0c784af51b4dee221"},
+    "tools/parity/p20_agent47_scoring_flow_audit.py": {"session_trace_hash": "336ead691079b1da", "session_entries": 577, "seed12345_hash": "3b18311a63c61123"},
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py": {"session_trace_hash": "336ead691079b1da"},
+    "notes": "Owner a31 / pin owners a32/a52: docs and non-agent25 evidence were not found to contain the round-2 hashes (git grep for 9f4a407c8322093e / c8e8f9c22cebcee7 / d92d89a523105622 / 96f5f5e84a4534cd returned only this slice's files and a historical comment in test_main_game_session_scenario.cpp)."
   },
   "residual_blockers": [
-    "Double-award of victory coin between CS_Battle_Win/CS_EVENT_010_00 AddCoinBattleWin and BustBartender coin-UI continuation remains BLOCKED on live original runtime capture (B_RUNTIME_CAPTURE/B_BUST_BRANCH). Port awards once per decoded AddCoinBattleWin command (single award), documented in code and report.",
-    "Live-original runtime capture BLOCKED; PS4 console verification PENDING.",
-    "F1/F2 effect hook is direct in MainGameSession states; agent-20 R2-3 ScriptEffect bridge and agent-60 F7 decoded-ending handling on their branches must be reconciled by owner without double-applying CS_Battle_GameOver effects."
+    "Double-award multiplicity between script AddCoinBattleWin and BustBartender PopCoin @1596/@1646 continuation remains BLOCKED on live-original runtime capture (B_RUNTIME_CAPTURE/B_BUST_BRANCH); port awards once per decoded AddCoinBattleWin command and labels the Delay(3.0)/Out Coin UI continuation as host model.",
+    "Live-original runtime capture BLOCKED; PS4 console verification PENDING (host/static evidence only).",
+    "Recover=true Start CoinFlip flow is implemented from static Kismet + probe evidence; live verification of GlassShuffle/Turn.End ordering BLOCKED.",
+    "F1/F2 effect hook is direct in MainGameSession states; agent-20 R2-3 ScriptEffect bridge and agent-60 F7 decoded-ending handling on their branches must be reconciled by owner without double-applying effects."
   ]
 }

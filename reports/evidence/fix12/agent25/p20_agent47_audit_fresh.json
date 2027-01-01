@@ -112,7 +112,7 @@
       "ok": true
     },
     {
-      "detail": "expected 566, got 566",
+      "detail": "expected 577, got 577",
       "id": "session.entries",
       "ok": true
     },
@@ -122,7 +122,7 @@
       "ok": true
     },
     {
-      "detail": "expected '1f78bbcd77032a08', got '1f78bbcd77032a08'",
+      "detail": "expected '336ead691079b1da', got '336ead691079b1da'",
       "id": "session.trace_hash",
       "ok": true
     },
@@ -418,16 +418,16 @@
     "summary_counters": {
       "result_bound": 37,
       "result_status_rows": 4,
-      "session_entries": 566,
+      "session_entries": 577,
       "session_ticks": 32,
-      "session_trace_hash": "1f78bbcd77032a08"
+      "session_trace_hash": "336ead691079b1da"
     }
   },
   "ok": true,
   "trace": {
-    "bytes": 100266,
+    "bytes": 101990,
     "path": "analysis\\parity\\p20_full_playthrough.trace.jsonl",
-    "records": 739,
-    "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+    "records": 749,
+    "sha256": "3563c417b3cce4ea5a883c0c0372f01e83cea13ddffddc7b05cb942679534771"
   }
 }

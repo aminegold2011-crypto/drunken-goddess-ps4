@@ -373,12 +373,14 @@ int main() {
   CHECK(round.ticks == 32);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
-  // flow): 577 trace entries, 32 ticks, hash 9f4a407c8322093e. fix12 F1/F2
-  // (agent-25) rebuilds T26/T27 from the original Kismet and decoded scripts
-  // (+9 rows vs the 568-entry pre-F1/F2 trace: single async CS_Battle_Win at
-  // T26, decoded result commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw
-  // completion drives AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
+  // flow): 577 trace entries, 32 ticks, hash 336ead691079b1da. fix12 F1/F2
+  // (agent-25 round 3) rebuilds T26/T27 from the original Kismet and decoded
+  // scripts: T26 MarkFamWon (first win TRUE) -> @4546 SwitchValue ->
+  // CS_EVENT_010_00 (two HideCoinUI rows, no coin_flip_ui row), then the
+  // documented host-model coin-UI continuation; T27 CS_Battle_Draw
+  // completion drives AddCoinBattleWin/HideCoinUI/RestartMainGame.
   CHECK(round.trace.size() == 577);
+  CHECK(round.trace_hash == std::string("336ead691079b1da"));
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

@@ -784,6 +784,11 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     // (ctx.rng) unless the host fixes it with bust_coin_flip_fix_result.
     DG_CHECK(!ctx.bust_coin_flip_fix_result);
     DG_CHECK(!ctx.bust_coin_flip_result);
+    // fix12 F2 (agent-25 round 3): bIsRecoverCoinFlip default false (Bust
+    // path, no WB_CoinFlip); true is the Start CoinFlip @6153 recover branch.
+    DG_CHECK(!ctx.b_is_recover_coin_flip);
+    DG_CHECK(!ctx.recover_coin_flip_result);
+    DG_CHECK(!ctx.recover_coin_flip_fix_result);
     DG_CHECK(!ctx.start_game_phase_finished_opening);
 
     SessionDependencies deps;

@@ -736,6 +736,20 @@ struct SessionContext {
     // inject a recovered/deterministic input (host tests).
     bool bust_coin_flip_result = false;
     bool bust_coin_flip_fix_result = false;
+    // fix12 F2 (agent-25 round 3): BCS_MainGameSubsystem.bIsRecoverCoinFlip.
+    // GA_MainGameState_BustBartender K2_ActivateAbility @6087/@6117 JumpIfNot
+    // bIsRecoverCoinFlip (CodeOffset=6168). Original live-snapshot default is
+    // false: @6168 Bust -> @6909 Jump 6183 -> @4319 MarkFamWon @4349 ->
+    // @4546 SwitchValue -> single RunScriptAsync; no WB_CoinFlip_C @4963.
+    // True: @6153 Start CoinFlip -> WB_CoinFlip_C @4963/@5035 -> OnPressed
+    // @7170 -> Result @7282 -> RandomBool @6919 -> CoinFlip Result @6939 ->
+    // WB_CoinFlipResult @6959 (IsFront @7012) -> Delay(2s) @7100 -> @51
+    // JumpIfNot CoinFlip Result -> false @830 Bust / true @95 Shuffle(false)
+    // -> @875 Turn.End -> @1088 ChoiseSkillItem_C. Host tests can fix the
+    // RandomBool @6919 outcome through recover_coin_flip_fix_result.
+    bool b_is_recover_coin_flip = false;
+    bool recover_coin_flip_result = false;
+    bool recover_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
     bool start_game_phase_finished_opening = false;
 
