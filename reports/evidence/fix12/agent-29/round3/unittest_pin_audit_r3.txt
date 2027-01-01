@@ -1,0 +1,21 @@
+test_parse_summary_counters (tests.parity.test_fix12_pin_consistency_audit.ParseP20Tests.test_parse_summary_counters) ... ok
+test_rejects_non_summary_tail (tests.parity.test_fix12_pin_consistency_audit.ParseP20Tests.test_rejects_non_summary_tail) ... ok
+test_parse_full_round_output (tests.parity.test_fix12_pin_consistency_audit.ParseR15Tests.test_parse_full_round_output) ... ok
+test_rejects_wrong_scenario_or_missing_tail (tests.parity.test_fix12_pin_consistency_audit.ParseR15Tests.test_rejects_wrong_scenario_or_missing_tail) ... ok
+test_missing_pattern_and_missing_file_reported (tests.parity.test_fix12_pin_consistency_audit.PinRefreshTests.test_missing_pattern_and_missing_file_reported) ... ok
+test_stale_pins_reported_then_refreshed (tests.parity.test_fix12_pin_consistency_audit.PinRefreshTests.test_stale_pins_reported_then_refreshed) ... ok
+test_build_ready_requires_mingw_archive_and_boot_harness (tests.parity.test_fix12_pin_consistency_audit.ReferenceFlowRefreshTests.test_build_ready_requires_mingw_archive_and_boot_harness) ... ok
+test_refresh_failure_restores_prepatched_tool (tests.parity.test_fix12_pin_consistency_audit.ReferenceFlowRefreshTests.test_refresh_failure_restores_prepatched_tool) ... ok
+test_refresh_prepatches_tool_oracle_pins_before_running_it (tests.parity.test_fix12_pin_consistency_audit.ReferenceFlowRefreshTests.test_refresh_prepatches_tool_oracle_pins_before_running_it) ... ok
+test_refresh_reference_flow_pins_rewrites_all_five_literals (tests.parity.test_fix12_pin_consistency_audit.ReferenceFlowRefreshTests.test_refresh_reference_flow_pins_rewrites_all_five_literals) ... ok
+test_verify_reference_flow_evidence_matches_fresh_r15 (tests.parity.test_fix12_pin_consistency_audit.ReferenceFlowRefreshTests.test_verify_reference_flow_evidence_matches_fresh_r15) ... ok
+test_reference_flow_patterns_compile (tests.parity.test_fix12_pin_consistency_audit.RegistryTests.test_reference_flow_patterns_compile) ... ok
+test_reference_flow_patterns_match_repository_files (tests.parity.test_fix12_pin_consistency_audit.RegistryTests.test_reference_flow_patterns_match_repository_files) ... ok
+test_registry_covers_a9_saved_progress_bridge_and_audit (tests.parity.test_fix12_pin_consistency_audit.RegistryTests.test_registry_covers_a9_saved_progress_bridge_and_audit) ... ok
+test_registry_matches_repository_files (tests.parity.test_fix12_pin_consistency_audit.RegistryTests.test_registry_matches_repository_files) ... ok
+test_registry_patterns_compile_and_group_counts_match (tests.parity.test_fix12_pin_consistency_audit.RegistryTests.test_registry_patterns_compile_and_group_counts_match) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.055s
+
+OK
