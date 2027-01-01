@@ -1,0 +1,1165 @@
+{
+  "conventions": {
+    "confidence": "Serialized rules are read directly from cooked WidgetNavigation export properties via CUE4Parse; runtime overrides are read from cooked UFunction bytecode via CUE4Parse.",
+    "directions": [
+      "Left",
+      "Right",
+      "Up",
+      "Down"
+    ],
+    "directions_configured": "Only directions carrying an explicit cooked FWidgetNavigationData property are listed (Rule + WidgetToFocus target for Explicit/Custom; Wrap/Stop/Escape have null target).",
+    "directions_unset": "Directions without a serialized property. Runtime UINav defaults decide these; not invented here.",
+    "eu_navigation_enum_values": {
+      "Down": 3,
+      "Left": 0,
+      "Right": 1,
+      "Up": 2
+    },
+    "json_encoding": "UTF-8, ensure_ascii=false, indent=2, sorted keys, LF newlines, single trailing newline; no timestamps or absolute host paths",
+    "runtime_overrides": "SetNavigationRuleExplicit calls executed by Blueprint bytecode at runtime; local: targets are array elements resolved at runtime and therefore have target_widget=null plus the raw target_expr."
+  },
+  "diagnostics": [],
+  "explicit_edges": [
+    {
+      "bytecode_offset": 3802,
+      "direction": "Left",
+      "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "owner_widget": "local:CallFunc_Array_Get_Item_1",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "source": "runtime SetNavigationRuleExplicit",
+      "target_expr": "local:CallFunc_Array_Get_Item_2",
+      "target_widget": null
+    },
+    {
+      "bytecode_offset": 4217,
+      "direction": "Right",
+      "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "owner_widget": "local:CallFunc_Array_Get_Item_1",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "source": "runtime SetNavigationRuleExplicit",
+      "target_expr": "local:CallFunc_Array_Get_Item_3",
+      "target_widget": null
+    },
+    {
+      "bytecode_offset": 4370,
+      "direction": "Right",
+      "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "owner_widget": "local:CallFunc_Array_Get_Item_1",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "source": "runtime SetNavigationRuleExplicit",
+      "target_expr": "var:WB_ChoiseHandItem_Right",
+      "target_widget": "WB_ChoiseHandItem_Right"
+    },
+    {
+      "direction": "Up",
+      "owner_widget": "Row_Quality",
+      "package": "WB_Setting",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "DefaultButton"
+    },
+    {
+      "direction": "Up",
+      "owner_widget": "Row_VolumeMaster",
+      "package": "WB_Setting",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "DefaultButton"
+    },
+    {
+      "direction": "Down",
+      "owner_widget": "Button_Credits",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_StreamGuide"
+    },
+    {
+      "direction": "Left",
+      "owner_widget": "Button_DeleteSaveGame",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_NewGame"
+    },
+    {
+      "direction": "Up",
+      "owner_widget": "Button_Discord",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_StreamGuide"
+    },
+    {
+      "direction": "Down",
+      "owner_widget": "Button_Exit",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_NewGame"
+    },
+    {
+      "direction": "Up",
+      "owner_widget": "Button_NewGame",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_Exit"
+    },
+    {
+      "direction": "Right",
+      "owner_widget": "Button_StreamGuide",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_NewGame"
+    },
+    {
+      "direction": "Up",
+      "owner_widget": "Button_StreamGuide",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_Credits"
+    },
+    {
+      "direction": "Down",
+      "owner_widget": "Button_StreamGuide",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_Discord"
+    },
+    {
+      "direction": "Left",
+      "owner_widget": "VerticalBox_0",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_Discord"
+    },
+    {
+      "direction": "Right",
+      "owner_widget": "VerticalBox_0",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_DeleteSaveGame"
+    },
+    {
+      "direction": "Right",
+      "owner_widget": "VerticalBox_1",
+      "package": "WB_Title",
+      "source": "serialized WidgetNavigation",
+      "target_widget": "Button_NewGame"
+    },
+    {
+      "bytecode_offset": 294,
+      "direction": "Down",
+      "function": "ExecuteUbergraph_WB_Title",
+      "owner_widget": "var:Button_Credits",
+      "package": "WB_Title",
+      "source": "runtime SetNavigationRuleExplicit",
+      "target_expr": "var:Button_Discord",
+      "target_widget": "Button_Discord"
+    },
+    {
+      "bytecode_offset": 251,
+      "direction": "Up",
+      "function": "ExecuteUbergraph_WB_Title",
+      "owner_widget": "var:Button_Discord",
+      "package": "WB_Title",
+      "source": "runtime SetNavigationRuleExplicit",
+      "target_expr": "var:Button_Credits",
+      "target_widget": "Button_Credits"
+    }
+  ],
+  "inputs": {
+    "blueprint_behavior": {
+      "path": "analysis/rev/ui_blueprint_behavior.json",
+      "present": true,
+      "schema": "dgps4.rev.ui_blueprint_behavior/1",
+      "sha256": "75b02cb3768499ef76b201823d9a69957cd16b9bda0b4884ad4684bf303dd5f6",
+      "size": 679613
+    },
+    "ui_probe": {
+      "cue4parse_version": "1.2.2.202612",
+      "path": "$DGPS4_CACHE/work/ui_probe_raw.json",
+      "schema": "dgps4.ui_probe/1",
+      "sha256": "10d8ba07e56ab82dbfa1244df0350255368efe9f7ef330d31d943d509b4a437a",
+      "size": 4285985
+    }
+  },
+  "package_summary": [
+    {
+      "directions_configured": 4,
+      "navigation_widget_count": 2,
+      "owners": [
+        "Card_11",
+        "WB_ChoiseHandItem_Right"
+      ],
+      "package": "WB_MainGame_BeforeStart_V2"
+    },
+    {
+      "directions_configured": 3,
+      "navigation_widget_count": 4,
+      "owners": [
+        "DefaultButton",
+        "LanguageButtonPanel",
+        "Row_Quality",
+        "Row_VolumeMaster"
+      ],
+      "package": "WB_Setting"
+    },
+    {
+      "directions_configured": 15,
+      "navigation_widget_count": 8,
+      "owners": [
+        "Button_Credits",
+        "Button_DeleteSaveGame",
+        "Button_Discord",
+        "Button_Exit",
+        "Button_NewGame",
+        "Button_StreamGuide",
+        "VerticalBox_0",
+        "VerticalBox_1"
+      ],
+      "package": "WB_Title"
+    }
+  ],
+  "reproduction": [
+    "python tools/rev/summarize_ui_blueprints.py --kismet C:/dgps4-cache/work/ui_kismet_allpackages.json",
+    "python tools/rev/extract_ui_nav_rules.py --ui-probe C:/dgps4-cache/work/ui_probe_raw.json --blueprint analysis/rev/ui_blueprint_behavior.json --out analysis/rev/ui_nav_rules.json"
+  ],
+  "rules": [
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.uasset",
+      "blueprint_class": "WB_MainGame_BeforeStart_V2_C",
+      "blueprint_export_index": 174,
+      "directions_configured": {
+        "Left": {
+          "rule": "Custom",
+          "target_widget": "CustomNav_ToHand"
+        },
+        "Right": {
+          "rule": "Custom",
+          "target_widget": "CustomNav_ToHand"
+        }
+      },
+      "directions_unset": [
+        "Up",
+        "Down"
+      ],
+      "navigation_export_index": 175,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_MainGame_SkillCard_C",
+          "export_index": 116,
+          "export_type": "WB_MainGame_SkillCard_C",
+          "name": "Card_11"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 190,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 174,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_MainGame_BeforeStart_V2_C"
+        }
+      ],
+      "outer_path": "WB_MainGame_BeforeStart_V2_C.WidgetTree.Card_11",
+      "owner_class": "WB_MainGame_SkillCard_C",
+      "owner_export_index": 116,
+      "owner_widget": "Card_11",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "raw_properties": [
+        {
+          "name": "Left",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Custom",
+            "WidgetToFocus": "CustomNav_ToHand"
+          }
+        },
+        {
+          "name": "Right",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Custom",
+            "WidgetToFocus": "CustomNav_ToHand"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 190
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.uasset",
+      "blueprint_class": "WB_MainGame_BeforeStart_V2_C",
+      "blueprint_export_index": 174,
+      "directions_configured": {
+        "Left": {
+          "rule": "Custom",
+          "target_widget": "CustomNav_ToCard"
+        },
+        "Right": {
+          "rule": "Custom",
+          "target_widget": "CustomNav_ToCard"
+        }
+      },
+      "directions_unset": [
+        "Up",
+        "Down"
+      ],
+      "navigation_export_index": 176,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_ChoiseHandItem_Right_C",
+          "export_index": 105,
+          "export_type": "WB_ChoiseHandItem_Right_C",
+          "name": "WB_ChoiseHandItem_Right"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 190,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 174,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_MainGame_BeforeStart_V2_C"
+        }
+      ],
+      "outer_path": "WB_MainGame_BeforeStart_V2_C.WidgetTree.WB_ChoiseHandItem_Right",
+      "owner_class": "WB_ChoiseHandItem_Right_C",
+      "owner_export_index": 105,
+      "owner_widget": "WB_ChoiseHandItem_Right",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "raw_properties": [
+        {
+          "name": "Left",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Custom",
+            "WidgetToFocus": "CustomNav_ToCard"
+          }
+        },
+        {
+          "name": "Right",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Custom",
+            "WidgetToFocus": "CustomNav_ToCard"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 190
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.uasset",
+      "blueprint_class": "WB_Setting_C",
+      "blueprint_export_index": 84,
+      "directions_configured": {
+        "Up": {
+          "rule": "Stop",
+          "target_widget": null
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Down"
+      ],
+      "navigation_export_index": 85,
+      "navigation_export_name": "WidgetNavigation_1",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_Text_C",
+          "export_index": 83,
+          "export_type": "WB_UINavButton_Text_C",
+          "name": "DefaultButton"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 93,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 84,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Setting_C"
+        }
+      ],
+      "outer_path": "WB_Setting_C.WidgetTree.DefaultButton",
+      "owner_class": "WB_UINavButton_Text_C",
+      "owner_export_index": 83,
+      "owner_widget": "DefaultButton",
+      "package": "WB_Setting",
+      "raw_properties": [
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Stop"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 93
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.uasset",
+      "blueprint_class": "WB_Setting_C",
+      "blueprint_export_index": 84,
+      "directions_configured": {},
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Up",
+        "Down"
+      ],
+      "navigation_export_index": 86,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "UniformGridPanel",
+          "export_index": 34,
+          "export_type": "UniformGridPanel",
+          "name": "LanguageButtonPanel"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 93,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 84,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Setting_C"
+        }
+      ],
+      "outer_path": "WB_Setting_C.WidgetTree.LanguageButtonPanel",
+      "owner_class": "UniformGridPanel",
+      "owner_export_index": 34,
+      "owner_widget": "LanguageButtonPanel",
+      "package": "WB_Setting",
+      "raw_properties": [],
+      "rules_extracted": true,
+      "widget_tree_export_index": 93
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.uasset",
+      "blueprint_class": "WB_Setting_C",
+      "blueprint_export_index": 84,
+      "directions_configured": {
+        "Up": {
+          "rule": "Explicit",
+          "target_widget": "DefaultButton"
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Down"
+      ],
+      "navigation_export_index": 87,
+      "navigation_export_name": "WidgetNavigation_1",
+      "outer_chain": [
+        {
+          "class": "WB_Setting_OptionRow_C",
+          "export_index": 66,
+          "export_type": "WB_Setting_OptionRow_C",
+          "name": "Row_Quality"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 93,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 84,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Setting_C"
+        }
+      ],
+      "outer_path": "WB_Setting_C.WidgetTree.Row_Quality",
+      "owner_class": "WB_Setting_OptionRow_C",
+      "owner_export_index": 66,
+      "owner_widget": "Row_Quality",
+      "package": "WB_Setting",
+      "raw_properties": [
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "DefaultButton"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 93
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.uasset",
+      "blueprint_class": "WB_Setting_C",
+      "blueprint_export_index": 84,
+      "directions_configured": {
+        "Up": {
+          "rule": "Explicit",
+          "target_widget": "DefaultButton"
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Down"
+      ],
+      "navigation_export_index": 88,
+      "navigation_export_name": "WidgetNavigation_1",
+      "outer_chain": [
+        {
+          "class": "WB_Setting_VolumeRow_C",
+          "export_index": 78,
+          "export_type": "WB_Setting_VolumeRow_C",
+          "name": "Row_VolumeMaster"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 93,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 84,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Setting_C"
+        }
+      ],
+      "outer_path": "WB_Setting_C.WidgetTree.Row_VolumeMaster",
+      "owner_class": "WB_Setting_VolumeRow_C",
+      "owner_export_index": 78,
+      "owner_widget": "Row_VolumeMaster",
+      "package": "WB_Setting",
+      "raw_properties": [
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "DefaultButton"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 93
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Down": {
+          "rule": "Explicit",
+          "target_widget": "Button_StreamGuide"
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Up"
+      ],
+      "navigation_export_index": 222,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_UseImage_C",
+          "export_index": 209,
+          "export_type": "WB_UINavButton_UseImage_C",
+          "name": "Button_Credits"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.Button_Credits",
+      "owner_class": "WB_UINavButton_UseImage_C",
+      "owner_export_index": 209,
+      "owner_widget": "Button_Credits",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Down",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_StreamGuide"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Left": {
+          "rule": "Explicit",
+          "target_widget": "Button_NewGame"
+        }
+      },
+      "directions_unset": [
+        "Right",
+        "Up",
+        "Down"
+      ],
+      "navigation_export_index": 223,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_UseImage_C",
+          "export_index": 210,
+          "export_type": "WB_UINavButton_UseImage_C",
+          "name": "Button_DeleteSaveGame"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.Button_DeleteSaveGame",
+      "owner_class": "WB_UINavButton_UseImage_C",
+      "owner_export_index": 210,
+      "owner_widget": "Button_DeleteSaveGame",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Left",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_NewGame"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Up": {
+          "rule": "Explicit",
+          "target_widget": "Button_StreamGuide"
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Down"
+      ],
+      "navigation_export_index": 224,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_UseImage_C",
+          "export_index": 211,
+          "export_type": "WB_UINavButton_UseImage_C",
+          "name": "Button_Discord"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.Button_Discord",
+      "owner_class": "WB_UINavButton_UseImage_C",
+      "owner_export_index": 211,
+      "owner_widget": "Button_Discord",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_StreamGuide"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Down": {
+          "rule": "Explicit",
+          "target_widget": "Button_NewGame"
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Up"
+      ],
+      "navigation_export_index": 225,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_UseImage_C",
+          "export_index": 212,
+          "export_type": "WB_UINavButton_UseImage_C",
+          "name": "Button_Exit"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.Button_Exit",
+      "owner_class": "WB_UINavButton_UseImage_C",
+      "owner_export_index": 212,
+      "owner_widget": "Button_Exit",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Down",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_NewGame"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Up": {
+          "rule": "Explicit",
+          "target_widget": "Button_Exit"
+        }
+      },
+      "directions_unset": [
+        "Left",
+        "Right",
+        "Down"
+      ],
+      "navigation_export_index": 226,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_UseImage_C",
+          "export_index": 214,
+          "export_type": "WB_UINavButton_UseImage_C",
+          "name": "Button_NewGame"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.Button_NewGame",
+      "owner_class": "WB_UINavButton_UseImage_C",
+      "owner_export_index": 214,
+      "owner_widget": "Button_NewGame",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_Exit"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Down": {
+          "rule": "Explicit",
+          "target_widget": "Button_Discord"
+        },
+        "Right": {
+          "rule": "Explicit",
+          "target_widget": "Button_NewGame"
+        },
+        "Up": {
+          "rule": "Explicit",
+          "target_widget": "Button_Credits"
+        }
+      },
+      "directions_unset": [
+        "Left"
+      ],
+      "navigation_export_index": 227,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "WB_UINavButton_UseImage_C",
+          "export_index": 216,
+          "export_type": "WB_UINavButton_UseImage_C",
+          "name": "Button_StreamGuide"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.Button_StreamGuide",
+      "owner_class": "WB_UINavButton_UseImage_C",
+      "owner_export_index": 216,
+      "owner_widget": "Button_StreamGuide",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Down",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_Discord"
+          }
+        },
+        {
+          "name": "Right",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_NewGame"
+          }
+        },
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_Credits"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Down": {
+          "rule": "Wrap",
+          "target_widget": null
+        },
+        "Left": {
+          "rule": "Explicit",
+          "target_widget": "Button_Discord"
+        },
+        "Right": {
+          "rule": "Explicit",
+          "target_widget": "Button_DeleteSaveGame"
+        },
+        "Up": {
+          "rule": "Wrap",
+          "target_widget": null
+        }
+      },
+      "directions_unset": [],
+      "navigation_export_index": 228,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "VerticalBox",
+          "export_index": 192,
+          "export_type": "VerticalBox",
+          "name": "VerticalBox_0"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.VerticalBox_0",
+      "owner_class": "VerticalBox",
+      "owner_export_index": 192,
+      "owner_widget": "VerticalBox_0",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Down",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Wrap"
+          }
+        },
+        {
+          "name": "Left",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_Discord"
+          }
+        },
+        {
+          "name": "Right",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_DeleteSaveGame"
+          }
+        },
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Wrap"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    },
+    {
+      "asset_path": "/Game/Bacchus/Art/UI/Title/WB_Title.uasset",
+      "blueprint_class": "WB_Title_C",
+      "blueprint_export_index": 221,
+      "directions_configured": {
+        "Down": {
+          "rule": "Wrap",
+          "target_widget": null
+        },
+        "Right": {
+          "rule": "Explicit",
+          "target_widget": "Button_NewGame"
+        },
+        "Up": {
+          "rule": "Wrap",
+          "target_widget": null
+        }
+      },
+      "directions_unset": [
+        "Left"
+      ],
+      "navigation_export_index": 229,
+      "navigation_export_name": "WidgetNavigation_0",
+      "outer_chain": [
+        {
+          "class": "VerticalBox",
+          "export_index": 193,
+          "export_type": "VerticalBox",
+          "name": "VerticalBox_1"
+        },
+        {
+          "class": "WidgetTree",
+          "export_index": 230,
+          "export_type": "WidgetTree",
+          "name": "WidgetTree"
+        },
+        {
+          "class": "WidgetBlueprintGeneratedClass",
+          "export_index": 221,
+          "export_type": "WidgetBlueprintGeneratedClass",
+          "name": "WB_Title_C"
+        }
+      ],
+      "outer_path": "WB_Title_C.WidgetTree.VerticalBox_1",
+      "owner_class": "VerticalBox",
+      "owner_export_index": 193,
+      "owner_widget": "VerticalBox_1",
+      "package": "WB_Title",
+      "raw_properties": [
+        {
+          "name": "Down",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Wrap"
+          }
+        },
+        {
+          "name": "Right",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Explicit",
+            "WidgetToFocus": "Button_NewGame"
+          }
+        },
+        {
+          "name": "Up",
+          "type": "StructProperty",
+          "value": {
+            "Rule": "EUINavigationRule::Wrap"
+          }
+        }
+      ],
+      "rules_extracted": true,
+      "widget_tree_export_index": 230
+    }
+  ],
+  "runtime_overrides": [
+    {
+      "bytecode_offset": 3802,
+      "direction": "Left",
+      "direction_enum_value": 0,
+      "evidence": "cooked Blueprint bytecode (CUE4Parse Kismet dump)",
+      "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "is_local_array_item": true,
+      "owner_expr": "local:CallFunc_Array_Get_Item_1",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "raw_line": "@3802: Context(local:CallFunc_Array_Get_Item_1 |prop=?| CallFinal SetNavigationRuleExplicit(0, local:CallFunc_Array_Get_Item_2))",
+      "target_expr": "local:CallFunc_Array_Get_Item_2",
+      "target_widget": null
+    },
+    {
+      "bytecode_offset": 4217,
+      "direction": "Right",
+      "direction_enum_value": 1,
+      "evidence": "cooked Blueprint bytecode (CUE4Parse Kismet dump)",
+      "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "is_local_array_item": true,
+      "owner_expr": "local:CallFunc_Array_Get_Item_1",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "raw_line": "@4217: Context(local:CallFunc_Array_Get_Item_1 |prop=?| CallFinal SetNavigationRuleExplicit(1, local:CallFunc_Array_Get_Item_3))",
+      "target_expr": "local:CallFunc_Array_Get_Item_3",
+      "target_widget": null
+    },
+    {
+      "bytecode_offset": 4370,
+      "direction": "Right",
+      "direction_enum_value": 1,
+      "evidence": "cooked Blueprint bytecode (CUE4Parse Kismet dump)",
+      "function": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "is_local_array_item": false,
+      "owner_expr": "local:CallFunc_Array_Get_Item_1",
+      "package": "WB_MainGame_BeforeStart_V2",
+      "raw_line": "@4370: Context(local:CallFunc_Array_Get_Item_1 |prop=?| CallFinal SetNavigationRuleExplicit(1, var:WB_ChoiseHandItem_Right))",
+      "target_expr": "var:WB_ChoiseHandItem_Right",
+      "target_widget": "WB_ChoiseHandItem_Right"
+    },
+    {
+      "bytecode_offset": 251,
+      "direction": "Up",
+      "direction_enum_value": 2,
+      "evidence": "cooked Blueprint bytecode (CUE4Parse Kismet dump)",
+      "function": "ExecuteUbergraph_WB_Title",
+      "is_local_array_item": false,
+      "owner_expr": "var:Button_Discord",
+      "package": "WB_Title",
+      "raw_line": "@251: Context(var:Button_Discord |prop=?| CallFinal SetNavigationRuleExplicit(2, var:Button_Credits))",
+      "target_expr": "var:Button_Credits",
+      "target_widget": "Button_Credits"
+    },
+    {
+      "bytecode_offset": 294,
+      "direction": "Down",
+      "direction_enum_value": 3,
+      "evidence": "cooked Blueprint bytecode (CUE4Parse Kismet dump)",
+      "function": "ExecuteUbergraph_WB_Title",
+      "is_local_array_item": false,
+      "owner_expr": "var:Button_Credits",
+      "package": "WB_Title",
+      "raw_line": "@294: Context(var:Button_Credits |prop=?| CallFinal SetNavigationRuleExplicit(3, var:Button_Discord))",
+      "target_expr": "var:Button_Discord",
+      "target_widget": "Button_Discord"
+    }
+  ],
+  "schema": "dgps4.rev.ui_nav_rules/1",
+  "summary": {
+    "diagnostics": 0,
+    "directions_configured": 22,
+    "directions_unset": 34,
+    "explicit_edges_runtime": 5,
+    "explicit_edges_serialized": 13,
+    "explicit_edges_total": 18,
+    "navigation_export_count": 14,
+    "navigation_owner_count": 14,
+    "owners_with_rules": 13,
+    "owners_without_properties": 1,
+    "packages_with_navigation": 3,
+    "rules_by_kind": {
+      "Custom": 4,
+      "Explicit": 13,
+      "Stop": 1,
+      "Wrap": 4
+    },
+    "runtime_override_calls": 5,
+    "ui_packages_scanned": 218
+  },
+  "tool": "tools/rev/extract_ui_nav_rules.py",
+  "tool_version": "1.0.0"
+}

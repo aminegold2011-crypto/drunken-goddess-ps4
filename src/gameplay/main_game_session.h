@@ -1,22 +1,32 @@
-// Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+// Drunken Goddess Reflux PS4 port - recovered main-game session controller
+// (p86 owner conformance pass; originally r15).
 //
-// Implements the b05-reconstructed main-game state machine (analysis/gameplay/
-// state_machine.json + docs/gameplay/state_machine.md): 22 BCS_MainGameStateAbility
-// states installed on the d08 StateMachine, plus the LV_Sandbox_MainGame map
-// entry flow (G06-G08) and the hypothesized StartGamePhase -> Start link (G09).
+// Implements the main-game state machine recovered from the shipping build
+// (analysis/gameplay/state_machine.json + docs/gameplay/state_machine.md and
+// docs/gameplay/session_controller.md): 22 BCS_MainGameStateAbility states
+// installed on the d08 StateMachine, plus the LV_Sandbox_MainGame map entry
+// flow (G06-G08) and the StartGamePhase -> Start link (G09).
 //
-// Design boundaries (task r15):
+// Design boundaries (task r15 / p86):
 //   * This module does NOT re-implement the r14 story/script VM.  Scripts named
-//     by b05 (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, ...) are dispatched
-//     through the ScriptRunner service so r14's ScriptVm adapter can run them.
+//     by the recovered scripts (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, ...)
+//     are dispatched through the ScriptRunner service so r14's ScriptVm adapter
+//     can run them.
 //   * This module does NOT own the r11 title/boot flow.  WB_Title actions are
 //     summarized by begin_new_game_from_title() / begin_continue_from_title()
 //     and the map-entry parser parse_map_entry_options().
-//   * Every unresolved b05 branch (open questions Q1-Q8, mixed-confidence
-//     transitions) is isolated behind SessionPolicies or a service interface,
-//     never hard-wired as if confirmed.  TransitionSpec::hook names the policy.
-//   * Pure rules come from the g01 bar/drink module (bar_rules.h) and the g02
-//     scoring module (scoring.h); no formulas are re-derived here.
+//   * Recovered p07/p16 scoring/result logic comes from scoring.{h,cpp} and
+//     scoring_recovered.{h,cpp} (victory coin U08, growth/retry U16, FX/XP);
+//     this module never re-derives those formulas.
+//   * Remaining policy-gated branches are isolated behind SessionPolicies or a
+//     service interface with explicit confidence and policy names. The only
+//     remaining hypotheses are: T06 player_glass_reselect, T08 both_glass_selected
+//     dynamic-class policy, T10 should_launch_cheer, T19 coin_flip_bartender_first,
+//     T23-T25 bust_player_decision LP==0 branch, T27 BustBoth terminal resume,
+//     T29 ending trigger, G09 start_game_phase and G13 debug shortcut; T12/T13
+//     fast-path/accept predicates remain policy-gated until probed.
+//   * Pure drink rules come from the g01 bar/drink module (bar_rules.h) and the
+//     recovered scoring module (scoring.h); no formulas are re-derived here.
 //
 // Subsystem mirrors (BCS_MainGameSubsystem fields, analysis I5) live in
 // SessionContext so UI/r14 adapters can observe them without touching state
@@ -45,7 +55,7 @@ namespace dg::gameplay::session {
 
 namespace session_events {
 
-// Gameplay tags broadcast by the reconstructed abilities (b05 evidence).
+// Gameplay tags broadcast by the recovered abilities (b05 evidence).
 inline constexpr dg::core::EventType kShuffleStart = 1000;      // ShuffleDrinksOnBoard K[76] @2893
 inline constexpr dg::core::EventType kShuffleEnd = 1001;        // ShuffleDrinksOnBoard K[5] @130
 inline constexpr dg::core::EventType kSkillMovieEnd = 1002;     // SelectTrickCard K[224] @5709
@@ -142,8 +152,13 @@ const char* status_check_phase_name(StatusCheckPhase phase);
 
 enum class TransitionConfidence : std::uint8_t {
     Confirmed = 0,
+    // Legacy b05 names retained for API compatibility; p05 rows use the
+    // recovered statuses below.
     ConfirmedCallHypothesizedCondition = 1,
     Hypothesized = 2,
+    ConfirmedCallPartialGuard = 3, // p05 T12: call/action confirmed, guard partial
+    BlockedReclassified = 4,       // p05 T29: no inbound Blueprint ending trigger observed
+    ConfirmedDevPath = 5,          // p05 G13: DevelopmentBuild InpActEvt_Two shortcut
 };
 const char* transition_confidence_name(TransitionConfidence value);
 
@@ -474,35 +489,22 @@ const char* bust_player_decision_name(BustPlayerDecision decision);
 struct SessionContext;
 
 struct SessionPolicies {
-    // T10: SelectedGlassBoth optionally activates Cheer (K[103]). Condition is
-    // hypothesized; default launches Cheer once per SelectedGlassBoth entry.
-    std::function<bool(const SessionContext&)> should_launch_cheer;
-    // T06: SelectGlassPlayer re-enters itself (reverse / second pick) instead
-    // of T05 SelectGlassBartender. Default false.
-    std::function<bool(const SessionContext&)> player_glass_reselect;
-    // T07/T08: SelectGlassBartender -> SelectedGlassBoth when both selected;
-    // false selects the hypothesized dynamic fallback SelectGlassPlayer (T08).
-    std::function<bool(const SessionContext&)> both_glass_selected;
-    // T19: CoinFlip finish -> SelectGlassBartender (T19) when true, otherwise
-    // the confirmed T18 SelectGlassPlayer. Default false (T18).
-    std::function<bool(const SessionContext&)> coin_flip_bartender_first;
-    // T23/T24/T25: BustPlayer LP branch. Default: lp<=0 -> GameOver, else
-    // ChoiceSkillItem unless ctx.bust_player_search_mode is set -> SearchMode.
-    std::function<BustPlayerDecision(const SessionContext&)> bust_player_decision;
-    // T12 fast path vs T13 main path in SuggestChangeRules. The native
-    // predicate is not decoded in b05 (T12 condition); default always takes
-    // the main path (T13) because the confirmed T12 bytecode resets the gauge.
+    // T12/T13: the recovered Kismet predicate is
+    // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
+    // the exact native helper semantics / ForceSuggest writer remain a
+    // documented partial guard, so the host seam is retained. Default false.
     std::function<bool(const SessionContext&)> suggest_rules_fast_path;
-    // T13: accept/reject the randomly selected Fam rule suggestion (Pay cost /
-    // IsFamRuleGaugeFull predicate is unresolved). Default accepts.
+    // T13 accept/pay decision (PayFamRuleChangeCost / coin/cost predicate is
+    // unresolved beyond the recovered Kismet call sites). Default accepts.
     std::function<bool(const SessionContext&, int suggested_rule_id)> accept_fam_rule_suggestion;
-    // G10: GetRetryOpenLevelOptions() string (native body unresolved). Default "".
+    // G10: GetRetryOpenLevelOptions() recovered p07 U16 (0x144e65a70).
+    // Default resolves challenge_choice_only -> "" else "From=NewGame?".
     std::function<std::string(const SessionContext&)> retry_open_level_options;
-    // G09: StartGamePhase -> GA_MainGameState_Start. Default queues a replace
-    // with the Start state via request_start_state().
-    std::function<void(SessionContext&, dg::core::StateMachine&)> start_game_phase;
     // U16: ResolveRetryButtonText override key for WB_GameOver choice dialog.
     std::function<std::string(const SessionContext&)> retry_text_override_key;
+    // U16: ResolveRetryButtonText hide byte (+0x340): when true the retry
+    // button text resolves to empty regardless of override/default.
+    std::function<bool(const SessionContext&)> retry_text_hidden;
     // Optional observer invoked after each gameplay state enter.
     std::function<void(SessionContext&, StateIndex)> on_state_entered;
 };
@@ -578,9 +580,29 @@ struct SessionContext {
     std::string last_script;
     std::string last_script_completed;
     std::string last_achievement_stat;
+    // p87: round_index is 1-based after StartState increments 0->1 (native
+    // Ctx+0x274 is the 0-based cursor = max(round_index - 1, 0)).
     int round_index = 0;
-    int reroll_cost = 0;
+    // p87: recovered GetRoundCostBase(level, round) for the current level/round
+    // (replaces the CDO RerollCost placeholder; CDO RerollCost=10 matches L1R1).
+    int reroll_cost = 10;
     int reroll_count = 0;
+
+    // p87: recovered level/round runtime mirrors (BCS_PlayerProgressSubsystem
+    // + BCS_GameLevelDataAsset via p87_agent43_fam_level_state.h). Refreshed on
+    // StartState, PlayDrinkToBoard and CustomDeck from the cooked level data.
+    // Native Ctx+0x37c epoch and +0x66c/+0x670 reroll cache start
+    // zero-initialized; free reroll counts (+0x2b4/+0x24c) and price scale
+    // (+0x39c) are exposed for item/UI hooks.
+    int level_epoch = 0;
+    int reroll_epoch_cache = 0;
+    int reroll_cached_max = 0;
+    int free_reroll_base = 0;
+    int free_reroll_bonus = 0;
+    float price_scale = 1.0f;
+    int level_fam_alcohol_max = 6; // natural round FamAlcoholMax (before Hard x1.5)
+    int level_round_count = 0;     // cooked rounds in the current level asset
+    bool hard_modifiers_active = false; // 0x144e0ab30 Hard/final-level table
     int total_tp = 0;
     int hovered_skill_item = 0;
     int selected_skill_item = 0;
@@ -603,9 +625,13 @@ struct SessionContext {
 
     // Drinker status.
     int player_intoxication = 0;
-    int player_alcohol_max = 14;
+    int player_alcohol_max = 14; // DA_MainGameRule.InitialAlcoholMax = 14
     int fam_intoxication = 0;
-    int fam_alcohol_max = 14;
+    // p87: recovered GetCurrentFamAlcoholMax (0x144df0df0). Default is the
+    // recovered L1R1 natural value (DA_GameLevel_01 round 1 FamAlcoholMax=6);
+    // StartState/PlayDrinkToBoard refresh it from the current level/round
+    // (Hard modifier x1.5 applies on Hard or the final level).
+    int fam_alcohol_max = 6;
 
     // Results.
     bool last_player_busted = false;
@@ -621,8 +647,24 @@ struct SessionContext {
     int overkill_excess = 0;
     int battle_alcohol_score = 0;
 
-    // Host flags used by default policies / scenarios.
-    bool bust_player_search_mode = false; // route T24 instead of T25 when LP > 0
+    // Recovered tag / handler / RNG inputs for deterministic host tests.
+    // T06: HasGameplayTag(Bacchus.SkillEffect.Drink.Twice.Player) @1753.
+    bool glass_twice_player_tag = false;
+    // T05/T07/T08: HasGameplayTag(Skip.Player) fast path / unconditional T07.
+    bool glass_skip_player_tag = false;
+    // T07/T08: HasGameplayTag(Twice.Fam) re-grant loop.
+    bool glass_twice_fam_tag = false;
+    // T07/T08: GlassPlacementHandler::IsSelectedByPlayerAndBartender() switch @1722.
+    bool glass_is_selected_by_player_and_bartender = true;
+    // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
+    int coin_flip_rand_result = 6;
+    bool coin_flip_fix_result_front = false;
+    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
+    // (OnFinish_37D1): true -> T25 Turn.End/ChoiseSkillItem, false -> T24
+    // SearchModeSubsystem::Start(false,false).
+    bool bust_coin_flip_result = true;
+    // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
+    bool start_game_phase_finished_opening = false;
 
     // Trace.
     std::uint64_t trace_sequence = 0;
@@ -647,15 +689,24 @@ std::unique_ptr<dg::core::State> make_state(StateIndex index,
 std::unique_ptr<dg::core::State> make_map_entry_state(std::shared_ptr<SessionContext> context,
                                                       std::string options_string);
 
-// G09: applies policy.start_game_phase (or the default Start replace) once map
-// entry scripts are idle. MainGameSession::pump() calls this after deferred
-// async completion; MapEntryState calls it at the end of on_enter.
+// G09: native BCS_MainGameSubsystem::StartGamePhase (0x144dd6b90) guard/set
+// +0x58, broadcast OnStartGamePhase(+0x38), then the BP_Drinker_Player
+// handler grants GA_MainGameState_Start with Level=FinishedOpening. Called once
+// map entry scripts are idle (MainGameSession::pump after deferred async
+// completion; MapEntryState at the end of on_enter).
 void maybe_start_game_phase(SessionContext& context, dg::core::StateMachine& machine,
                             const std::shared_ptr<SessionContext>& self);
 
 // Title handoff helpers for r11 (WB_Title G02/G03/G12 stay in boot/title flow).
 std::string begin_new_game_from_title(SessionContext& context, scoring::Difficulty difficulty);
 std::string begin_continue_from_title(SessionContext& context);
+
+// p87: recovered cost of the next reroll (ordinal reroll_count + 1) from
+// GetRerollCost 0x144df0c30 (D1 cache, free rerolls, difficulty multiplier)
+// plus the active Fam rule MultiplyCostCoin multiplier (rule 0001 x2 /
+// rule 0002 x3; SYS_01RUL_01_01/02_01 "Coins earned and spent are doubled/
+// tripled"). Pure preview: does not mutate the session runtime cache.
+int recovered_next_reroll_cost(const SessionContext& context);
 
 // ---------------------------------------------------------------------------
 // Session wrapper

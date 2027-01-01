@@ -1,0 +1,540 @@
+{
+  "schema": "p93.agent27.closure_ledger/1",
+  "tool": "agent-27/p93/P93-38/audit_blocker_closure_agent27",
+  "generated_utc": "2027-01-01T00:45:31Z",
+  "candidate_audit_summary": {
+    "artifact_checks": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "gap_checks": 1,
+    "open_gaps": 1,
+    "verdict": "PASS"
+  },
+  "pins": {
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  "ref_tips": {
+    "origin/agent-51/p93": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "origin/main": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+    "origin/agent-38/help-p93": "4a4506c13187b8b9e3e0a69ddc82ab5de99e6ca9",
+    "origin/agent-25/help-p93": "662de10d75d2f3491d82d86a449ad6caa8e5c4f1",
+    "origin/agent-12/help-p93": "165d518f8ff82a52647f5d40ced46e2f6da920ac",
+    "origin/agent-40/help-p93": "83dc861be53998a1612b79d7ed53c61b5308f037",
+    "origin/agent-58/help-p93": "3ca8518de6a111a9a7768c43b88877e36ab58d09",
+    "origin/agent-24/help-p93": "b5653c1432bb5a51fd2bf09aa9d51f800f509542"
+  },
+  "rows": [
+    {
+      "id": "CR-1",
+      "area": "crash",
+      "title": "Interim PS4 crash cause 1: 3 boot-required /app0 inputs missing (Boot.umap -> CS_Title_NewGame -> MediaPlaybackFailed logo)",
+      "status": "CLOSED",
+      "evidence": {
+        "boot_pins": {
+          "analysis/gameplay/blueprint_probe.json": {
+            "bytes": 119926,
+            "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+          },
+          "analysis/gameplay/extracted/event_scripts/title.json": {
+            "bytes": 8457,
+            "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+          },
+          "analysis/video/video_inventory.json": {
+            "bytes": 491557,
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+          }
+        },
+        "a10": "PASS"
+      },
+      "residual": ""
+    },
+    {
+      "id": "CR-2",
+      "area": "crash",
+      "title": "Interim crash cause 2: stale action-policy prepared_movies_manifest (1df0c144, 19/85 policy mismatch) instead of uniform720",
+      "status": "CLOSED",
+      "evidence": {
+        "manifests": {
+          "analysis/video/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "movies/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "assets/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "manifest_semantics": {
+          "evaluated": true,
+          "schema": "dgps4.prepared-movies.v1",
+          "policy": "uniform720",
+          "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+          "source_manifest_videos": 85,
+          "videos": 85,
+          "indexes_0_to_84": true,
+          "all_videos_ok": true,
+          "output_bytes_sum": 118386369,
+          "resolutions": [
+            "1280x720"
+          ],
+          "summary_outputs": 85,
+          "summary_passed": 85,
+          "summary_failed": 0,
+          "summary_output_bytes": 118386369,
+          "summary_output_resolutions": {
+            "1280x720": 85
+          },
+          "declared_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+          "recomputed_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+        }
+      },
+      "residual": ""
+    },
+    {
+      "id": "CR-3",
+      "area": "crash",
+      "title": "Interim crash cause 3: MSYS-mangled shader default path in ELF (be81fbd2 'C:/Program Files/Git/app0/assets/shaders')",
+      "status": "CLOSED",
+      "evidence": {
+        "elf": {
+          "bytes": 8561560,
+          "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+          "magic": "7f454c46"
+        },
+        "elf_tokens": {
+          "forbidden": {
+            "C:/Program Files": 0,
+            "C:\\Program Files": 0,
+            "Program Files/Git": 0,
+            "C:/": 0,
+            "C:\\": 0,
+            "dgps4-a": 0,
+            "dgps4-cache": 0
+          },
+          "shader_token_count": 1,
+          "shader_hits": [
+            {
+              "offset": 5527989,
+              "before": 0,
+              "after": 0
+            }
+          ]
+        },
+        "eboot_tokens": {
+          "forbidden": {
+            "Program Files": 0,
+            "C:\\": 0,
+            "dgps4-cache": 0
+          },
+          "shader_token_count": 1,
+          "c_drive_count": 1,
+          "benign_create_fself_input": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+        }
+      },
+      "residual": ""
+    },
+    {
+      "id": "CR-4",
+      "area": "console",
+      "title": "Physical PS4 console boot/crash verification of the final package",
+      "status": "OPEN",
+      "evidence": {
+        "console_evidence": []
+      },
+      "residual": "no committed PASS verification artifact referencing the canonical artifact with console/hardware in path"
+    },
+    {
+      "id": "REL-1",
+      "area": "release",
+      "title": "Canonical artifact truth (PKG/ELF/eboot bytes+hashes, build-info, package-report, SHA256SUMS)",
+      "status": "CLOSED",
+      "evidence": {
+        "A01": "PASS",
+        "A02": "PASS",
+        "A03": "PASS",
+        "A07": "PASS",
+        "A08": "PASS",
+        "A09": "PASS"
+      },
+      "residual": ""
+    },
+    {
+      "id": "REL-2",
+      "area": "release",
+      "title": "reproduce.sh build provenance: 40-hex repo_commit_at_build == canonical source commit",
+      "status": "CLOSED",
+      "evidence": {
+        "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+        "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "split_release_zero": true,
+        "unknown_marker": false
+      },
+      "residual": ""
+    },
+    {
+      "id": "REL-3",
+      "area": "release",
+      "title": "Owner committed release evidence refreshed to canonical artifact (no stale be81fbd2 / split 50899a05 PASS artifacts)",
+      "status": "OPEN",
+      "evidence": {
+        "stale_evidence_files": [
+          {
+            "ref": "origin/agent-51/p93",
+            "path": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+            "status": "STALE",
+            "stale_markers": [
+              "be81fbd2",
+              "50899a05"
+            ],
+            "contains_canonical": false,
+            "sha256": "727998171806058635907e0085917931d0a7a7d551c8050ab786e44fa77b403b"
+          },
+          {
+            "ref": "origin/agent-51/p93",
+            "path": "reports/evidence/p93/final_elf_build_info.json",
+            "status": "STALE",
+            "stale_markers": [
+              "be81fbd2",
+              "d6942f9a"
+            ],
+            "contains_canonical": false,
+            "sha256": "18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f"
+          },
+          {
+            "ref": "origin/agent-51/p93",
+            "path": "reports/evidence/p93/release_metadata/release-manifest.json",
+            "status": "STALE",
+            "stale_markers": [
+              "50899a05"
+            ],
+            "contains_canonical": false,
+            "sha256": "38375f7563c86f2c5de0715c1067ed9fad58942e01831c0cce5f0a72bbf8a30d"
+          },
+          {
+            "ref": "origin/agent-51/p93",
+            "path": "reports/evidence/p93/release_metadata/build-info.txt",
+            "status": "STALE",
+            "stale_markers": [
+              "be81fbd2",
+              "50899a05"
+            ],
+            "contains_canonical": false,
+            "sha256": "41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3"
+          }
+        ],
+        "canonical_evidence_files": []
+      },
+      "residual": "committed owner evidence still pins stale bad-ELF/split artifact or lacks canonical evidence"
+    },
+    {
+      "id": "REL-4",
+      "area": "release",
+      "title": "Live fresh-download verification of the published canonical PKG link (committed machine-readable PASS JSON referencing canonical PKG)",
+      "status": "OPEN",
+      "evidence": {
+        "live_evidence": [],
+        "canonical_claim_files": [
+          {
+            "ref": "origin/agent-25/help-p93",
+            "path": "reports/evidence/p93/agent25/final_p95p87_a44_audit_a30.json",
+            "json_verdict_pass": false,
+            "verdict": null,
+            "mentions_gofile": true,
+            "sha256": "4064dc4de1aa02d6d463a8f12e2559cae3d2558e65ca032690d8e1c7255774ed"
+          },
+          {
+            "ref": "origin/agent-25/help-p93",
+            "path": "reports/evidence/p93/agent25/fixed_elf_artifact_audit_a30.json",
+            "json_verdict_pass": false,
+            "verdict": null,
+            "mentions_gofile": false,
+            "sha256": "bbeff4d3bdfdf35c40fe95f95ca91455c5f9160e0ab77030f4d8ed61a2eb752b"
+          },
+          {
+            "ref": "origin/agent-25/help-p93",
+            "path": "reports/helpers/p93-agent-25.md",
+            "json_verdict_pass": false,
+            "verdict": null,
+            "mentions_gofile": true,
+            "sha256": "b0a2d35f3fd8f8fd0f4d8b6a035ef0a6bd51710410729cfd966cc3f96bfcc722"
+          },
+          {
+            "ref": "origin/agent-24/help-p93",
+            "path": "reports/evidence/p93/agent24/build-info.a44_p95p87.txt",
+            "json_verdict_pass": false,
+            "verdict": null,
+            "mentions_gofile": false,
+            "sha256": "7e32086d4d610eca01ebbb3da335cbedadce093c5f8b66326747f3ca7db6c849"
+          },
+          {
+            "ref": "origin/agent-24/help-p93",
+            "path": "reports/evidence/p93/agent24/package-report.a44_p95p87.json",
+            "json_verdict_pass": false,
+            "verdict": null,
+            "mentions_gofile": false,
+            "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+          },
+          {
+            "ref": "origin/agent-24/help-p93",
+            "path": "reports/helpers/p93-agent-24.md",
+            "json_verdict_pass": false,
+            "verdict": null,
+            "mentions_gofile": false,
+            "sha256": "2cbb5eb1be99c6b746282e016e477e693f8314c7c6bafdcd1bf57cca1a912c11"
+          }
+        ]
+      },
+      "residual": "no committed PASS live/download verification JSON referencing the canonical PKG at audit time"
+    },
+    {
+      "id": "REL-5",
+      "area": "release",
+      "title": "ps4-fake-pkg-v2.1 tag + owner p93 report/evidence on main refreshed to canonical artifact",
+      "status": "OPEN",
+      "evidence": {
+        "tag_name": "ps4-fake-pkg-v2.1",
+        "tag_present": false,
+        "tag_commit": null,
+        "owner_report_present": false,
+        "owner_report_canonical": false
+      },
+      "residual": "release tag ps4-fake-pkg-v2.1 absent and/or reports/tasks/p93.md on origin/main does not cite the canonical artifact"
+    },
+    {
+      "id": "GAP-1",
+      "area": "gap",
+      "title": "PS4 video decode hook unavailable (DG_VIDEO_ENABLE_OPENH264=OFF; null decode-hook factory)",
+      "status": "OPEN",
+      "evidence": {
+        "wels_create_decoder_tokens": 0,
+        "null_decode_hook_error_tokens": 1,
+        "openh264_off_marker_tokens": 1,
+        "openh264_on_marker_tokens": 1,
+        "decoder_hook_linked": false,
+        "gap_observed": true
+      },
+      "residual": "non-crash console gap: boot/title does not hit the video decode hook path (agent-9 review); PS4 movie/cut-in playback not functional in this ELF"
+    },
+    {
+      "id": "GAP-2",
+      "area": "gap",
+      "title": "p16 post-closure search rules absent from canonical source tree (search_native_rules.{h,cpp}, U10 CanAdvanceChallenge fix)",
+      "status": "OPEN",
+      "evidence": {
+        "source_ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "source_ref_resolvable": true,
+        "search_native_rules_present": false,
+        "search_collection_blob": "92c5a4807e6ecfba413a1e79473aeafb73b522c8",
+        "p16_ref_resolvable": true,
+        "p16_search_collection_blob": "5227ec7319b335a48400ceb581c12c0fcfe0a25b",
+        "p16_search_collection_differs": true
+      },
+      "residual": "canonical source is missing p16 search-rule fix merged on agent-28/help-p16 @ b713d4ef"
+    }
+  ],
+  "committed_evidence": {
+    "evidence_files": [
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+        "status": "STALE",
+        "stale_markers": [
+          "be81fbd2",
+          "50899a05"
+        ],
+        "contains_canonical": false,
+        "sha256": "727998171806058635907e0085917931d0a7a7d551c8050ab786e44fa77b403b"
+      },
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/final_elf_build_info.json",
+        "status": "STALE",
+        "stale_markers": [
+          "be81fbd2",
+          "d6942f9a"
+        ],
+        "contains_canonical": false,
+        "sha256": "18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f"
+      },
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/release_metadata/release-manifest.json",
+        "status": "STALE",
+        "stale_markers": [
+          "50899a05"
+        ],
+        "contains_canonical": false,
+        "sha256": "38375f7563c86f2c5de0715c1067ed9fad58942e01831c0cce5f0a72bbf8a30d"
+      },
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/release_metadata/build-info.txt",
+        "status": "STALE",
+        "stale_markers": [
+          "be81fbd2",
+          "50899a05"
+        ],
+        "contains_canonical": false,
+        "sha256": "41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3"
+      }
+    ],
+    "canonical_claim_files": [
+      {
+        "ref": "origin/agent-25/help-p93",
+        "path": "reports/evidence/p93/agent25/final_p95p87_a44_audit_a30.json",
+        "json_verdict_pass": false,
+        "verdict": null,
+        "mentions_gofile": true,
+        "sha256": "4064dc4de1aa02d6d463a8f12e2559cae3d2558e65ca032690d8e1c7255774ed"
+      },
+      {
+        "ref": "origin/agent-25/help-p93",
+        "path": "reports/evidence/p93/agent25/fixed_elf_artifact_audit_a30.json",
+        "json_verdict_pass": false,
+        "verdict": null,
+        "mentions_gofile": false,
+        "sha256": "bbeff4d3bdfdf35c40fe95f95ca91455c5f9160e0ab77030f4d8ed61a2eb752b"
+      },
+      {
+        "ref": "origin/agent-25/help-p93",
+        "path": "reports/helpers/p93-agent-25.md",
+        "json_verdict_pass": false,
+        "verdict": null,
+        "mentions_gofile": true,
+        "sha256": "b0a2d35f3fd8f8fd0f4d8b6a035ef0a6bd51710410729cfd966cc3f96bfcc722"
+      },
+      {
+        "ref": "origin/agent-24/help-p93",
+        "path": "reports/evidence/p93/agent24/build-info.a44_p95p87.txt",
+        "json_verdict_pass": false,
+        "verdict": null,
+        "mentions_gofile": false,
+        "sha256": "7e32086d4d610eca01ebbb3da335cbedadce093c5f8b66326747f3ca7db6c849"
+      },
+      {
+        "ref": "origin/agent-24/help-p93",
+        "path": "reports/evidence/p93/agent24/package-report.a44_p95p87.json",
+        "json_verdict_pass": false,
+        "verdict": null,
+        "mentions_gofile": false,
+        "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+      },
+      {
+        "ref": "origin/agent-24/help-p93",
+        "path": "reports/helpers/p93-agent-24.md",
+        "json_verdict_pass": false,
+        "verdict": null,
+        "mentions_gofile": false,
+        "sha256": "2cbb5eb1be99c6b746282e016e477e693f8314c7c6bafdcd1bf57cca1a912c11"
+      }
+    ],
+    "live_evidence": [],
+    "console_evidence": [],
+    "stale_evidence_files": [
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+        "status": "STALE",
+        "stale_markers": [
+          "be81fbd2",
+          "50899a05"
+        ],
+        "contains_canonical": false,
+        "sha256": "727998171806058635907e0085917931d0a7a7d551c8050ab786e44fa77b403b"
+      },
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/final_elf_build_info.json",
+        "status": "STALE",
+        "stale_markers": [
+          "be81fbd2",
+          "d6942f9a"
+        ],
+        "contains_canonical": false,
+        "sha256": "18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f"
+      },
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/release_metadata/release-manifest.json",
+        "status": "STALE",
+        "stale_markers": [
+          "50899a05"
+        ],
+        "contains_canonical": false,
+        "sha256": "38375f7563c86f2c5de0715c1067ed9fad58942e01831c0cce5f0a72bbf8a30d"
+      },
+      {
+        "ref": "origin/agent-51/p93",
+        "path": "reports/evidence/p93/release_metadata/build-info.txt",
+        "status": "STALE",
+        "stale_markers": [
+          "be81fbd2",
+          "50899a05"
+        ],
+        "contains_canonical": false,
+        "sha256": "41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3"
+      }
+    ],
+    "canonical_evidence_files": []
+  },
+  "source_gaps": {
+    "source_ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "source_ref_resolvable": true,
+    "search_native_rules_present": false,
+    "search_collection_blob": "92c5a4807e6ecfba413a1e79473aeafb73b522c8",
+    "p16_ref_resolvable": true,
+    "p16_search_collection_blob": "5227ec7319b335a48400ceb581c12c0fcfe0a25b",
+    "p16_search_collection_differs": true
+  },
+  "release": {
+    "tag_name": "ps4-fake-pkg-v2.1",
+    "tag_present": false,
+    "tag_commit": null,
+    "owner_report_present": false,
+    "owner_report_canonical": false
+  },
+  "summary": {
+    "artifact_verdict": "PASS",
+    "closed": [
+      "CR-1",
+      "CR-2",
+      "CR-3",
+      "REL-1",
+      "REL-2"
+    ],
+    "open": [
+      "CR-4",
+      "REL-3",
+      "REL-4",
+      "REL-5",
+      "GAP-1",
+      "GAP-2"
+    ],
+    "open_release_rows": [
+      "CR-4",
+      "REL-3",
+      "REL-4",
+      "REL-5"
+    ],
+    "open_gap_rows": [
+      "GAP-1",
+      "GAP-2"
+    ],
+    "overall": "CANDIDATE_VERIFIED_PENDING_RELEASE_CLOSURE"
+  },
+  "notes": [
+    "GAP rows are declared product/release gaps, not artifact-integrity failures.",
+    "Rows owned by other p93/p95 agents (p20 golden drift, parity_original, console gate table) are intentionally not scored here; consult P93-40/P93-33/P95 reports."
+  ]
+}

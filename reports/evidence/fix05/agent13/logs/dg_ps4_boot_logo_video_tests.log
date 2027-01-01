@@ -1,0 +1,6 @@
+[test] ConvertedBootMediaPlayer delegates to BootLogoVideoBackend
+[test] VideoServiceBootLogoBackend drives VideoService (fake PS4 hook)
+[test] RuntimeEngine reuses single shared VideoService and boot logo backend
+[test] real original boot logo decode through shared VideoService + RuntimeEngine
+real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 presented=973 uploads=973 ends=1 elapsed_ms=50722 frame0_rgba_sha256=32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df last_rgba_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99
+dg_ps4_boot_logo_video_tests: PASS checks=168

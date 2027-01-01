@@ -1,0 +1,173 @@
+{
+  "tool": "tools/ps4/fix05/agent10/extract_audio_pcm.py",
+  "ffmpeg": "ffmpeg version N-131233-gbb18a56c46-20261231 Copyright (c) 2000-2026 the FFmpeg developers",
+  "format": {
+    "container": "raw",
+    "codec": "pcm_s16le",
+    "sampleRate": 48000,
+    "channels": 2,
+    "interleaved": true
+  },
+  "contentRoot": "C:\\dgps4-a10\\work\\orig_movies\\PUKEY_GODDESS_SHOT_TRICK\\Content",
+  "cases": [
+    {
+      "output": "logo_en.s16le",
+      "status": "OK",
+      "original": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "originalBytes": 83715183,
+      "originalSha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "frames": 1946000,
+      "bytes": 7784000,
+      "durationSeconds": 40.541667,
+      "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "expectedFrames": 1946000,
+      "expectedPcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "command": [
+        "C:\\tools\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "C:\\dgps4-a10\\work\\orig_movies\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+        "-map",
+        "0:a:0",
+        "-f",
+        "s16le",
+        "-acodec",
+        "pcm_s16le",
+        "-ac",
+        "2",
+        "-ar",
+        "48000",
+        "C:\\dgps4-a10\\work\\pcm_repo\\logo_en.s16le"
+      ],
+      "originalAudioStream": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "output": "logo_jp.s16le",
+      "status": "OK",
+      "original": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+      "originalBytes": 83685215,
+      "originalSha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "frames": 1946000,
+      "bytes": 7784000,
+      "durationSeconds": 40.541667,
+      "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "expectedFrames": 1946000,
+      "expectedPcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "command": [
+        "C:\\tools\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "C:\\dgps4-a10\\work\\orig_movies\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+        "-map",
+        "0:a:0",
+        "-f",
+        "s16le",
+        "-acodec",
+        "pcm_s16le",
+        "-ac",
+        "2",
+        "-ar",
+        "48000",
+        "C:\\dgps4-a10\\work\\pcm_repo\\logo_jp.s16le"
+      ],
+      "originalAudioStream": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "output": "logo_sc.s16le",
+      "status": "OK",
+      "original": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+      "originalBytes": 53918832,
+      "originalSha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "frames": 1946000,
+      "bytes": 7784000,
+      "durationSeconds": 40.541667,
+      "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "expectedFrames": 1946000,
+      "expectedPcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "command": [
+        "C:\\tools\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "C:\\dgps4-a10\\work\\orig_movies\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+        "-map",
+        "0:a:0",
+        "-f",
+        "s16le",
+        "-acodec",
+        "pcm_s16le",
+        "-ac",
+        "2",
+        "-ar",
+        "48000",
+        "C:\\dgps4-a10\\work\\pcm_repo\\logo_sc.s16le"
+      ],
+      "originalAudioStream": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "output": "movie0.s16le",
+      "status": "OK",
+      "original": "Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+      "originalBytes": 1265876,
+      "originalSha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+      "frames": 52000,
+      "bytes": 208000,
+      "durationSeconds": 1.083333,
+      "pcmSha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+      "expectedFrames": 52000,
+      "expectedPcmSha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+      "command": [
+        "C:\\tools\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "C:\\dgps4-a10\\work\\orig_movies\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Event\\T_EVENT_010_090.mp4",
+        "-map",
+        "0:a:0",
+        "-f",
+        "s16le",
+        "-acodec",
+        "pcm_s16le",
+        "-ac",
+        "2",
+        "-ar",
+        "48000",
+        "C:\\dgps4-a10\\work\\pcm_repo\\movie0.s16le"
+      ],
+      "originalAudioStream": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    }
+  ],
+  "noAudio": [
+    {
+      "status": "OK",
+      "original": "Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+      "originalBytes": 653707,
+      "originalSha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+      "audioStreams": 0,
+      "expectedAudioStreams": 0
+    }
+  ],
+  "failures": 0
+}

@@ -20,7 +20,13 @@ set(DG_SAVE_SOURCES
   src/store.cpp
   src/settings_store.cpp
   src/paths.cpp
+  src/gvas.cpp
+  src/bcs_save.cpp
+  src/bcs_settings_ini.cpp
+  src/bcs_paths.cpp
 )
+
+set(DG_SAVE_BCS_FIXTURE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
 
 set(DG_SAVE_WARNINGS)
 if(MSVC)
@@ -72,4 +78,28 @@ if(DG_SAVE_BUILD_TESTS)
     target_compile_definitions(dg_save_tests_ps4sim PRIVATE _CRT_SECURE_NO_WARNINGS)
   endif()
   add_test(NAME dg_save_tests_ps4sim COMMAND dg_save_tests_ps4sim)
+
+  # Recovered UE 5.8 GVAS / BCS save + GameUserSettings.ini + path tests.
+  add_executable(dg_save_bcs_tests tests/test_bcs_save.cpp)
+  target_link_libraries(dg_save_bcs_tests PRIVATE dg_save)
+  target_compile_features(dg_save_bcs_tests PRIVATE cxx_std_17)
+  target_compile_options(dg_save_bcs_tests PRIVATE ${DG_SAVE_WARNINGS})
+  target_compile_definitions(dg_save_bcs_tests PRIVATE
+    DG_SAVE_FIXTURE_DIR="${DG_SAVE_BCS_FIXTURE_DIR}")
+  if(WIN32)
+    target_compile_definitions(dg_save_bcs_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
+  endif()
+  add_test(NAME dg_save_bcs_tests COMMAND dg_save_bcs_tests)
+
+  add_executable(dg_save_bcs_tests_ps4sim tests/test_bcs_save.cpp)
+  target_link_libraries(dg_save_bcs_tests_ps4sim PRIVATE dg_save_ps4sim)
+  target_compile_features(dg_save_bcs_tests_ps4sim PRIVATE cxx_std_17)
+  target_compile_options(dg_save_bcs_tests_ps4sim PRIVATE ${DG_SAVE_WARNINGS})
+  target_compile_definitions(dg_save_bcs_tests_ps4sim PRIVATE
+    DG_PLATFORM_PS4=1
+    DG_SAVE_FIXTURE_DIR="${DG_SAVE_BCS_FIXTURE_DIR}")
+  if(WIN32)
+    target_compile_definitions(dg_save_bcs_tests_ps4sim PRIVATE _CRT_SECURE_NO_WARNINGS)
+  endif()
+  add_test(NAME dg_save_bcs_tests_ps4sim COMMAND dg_save_bcs_tests_ps4sim)
 endif()

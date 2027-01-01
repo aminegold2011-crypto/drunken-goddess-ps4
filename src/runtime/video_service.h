@@ -551,6 +551,12 @@ class VideoService {
   const PreparedMovieInfo* currentMovie() const noexcept {
     return currentMovie_;
   }
+  // Last movie successfully preloaded by this service. Unlike currentMovie()
+  // this stays valid after stop()/end so device markers and diagnostics can
+  // report the real movie dimensions/counts of a playback that already ended
+  // (for example the synchronous boot logo). Points into the service-owned
+  // catalog; reset when the catalog is replaced.
+  const PreparedMovieInfo* lastMovie() const noexcept { return lastMovie_; }
   const ResolvedMoviePath& currentPath() const noexcept { return currentPath_; }
   const std::string& currentKey() const noexcept { return currentKey_; }
   const std::string& currentUri() const noexcept;
@@ -633,6 +639,7 @@ class VideoService {
   bool endReported_ = false;
 
   const PreparedMovieInfo* currentMovie_ = nullptr;
+  const PreparedMovieInfo* lastMovie_ = nullptr;
   ResolvedMoviePath currentPath_;
   std::string currentKey_;
   std::string lastError_;

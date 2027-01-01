@@ -137,29 +137,89 @@ int LocalizationStore::load_tables_from_dir(const std::string& dir,
     return loaded;
 }
 
+bool LocalizationStore::load_combined_file(const std::string& path, std::string* error)
+{
+    JsonValue doc;
+    std::string err;
+    if (!load_json_file(path, &doc, &err)) {
+        set_error(error, err);
+        return false;
+    }
+    const JsonValue* entries = doc.find("entries");
+    if (!doc.is_object() || !entries || !entries->is_object()) {
+        set_error(error, path + ": combined localization file has no entries object");
+        return false;
+    }
+    std::size_t parsed = 0;
+    for (const auto& kv : entries->object_items) {
+        const std::size_t dot = kv.first.find('.');
+        if (dot == std::string::npos || dot == 0 || dot + 1 >= kv.first.size() ||
+            !kv.second.is_object()) {
+            continue;
+        }
+        const std::string table = normalize_table(kv.first.substr(0, dot));
+        const std::string key = kv.first.substr(dot + 1);
+        Entry e;
+        for (const auto& tkv : kv.second.object_items) {
+            if (tkv.second.is_string()) {
+                e.texts[normalize_language(tkv.first)] = tkv.second.string_value;
+            }
+        }
+        if (!e.texts.empty()) {
+            tables_[table].emplace(key, std::move(e));
+            ++parsed;
+        }
+    }
+    if (parsed == 0) {
+        set_error(error, path + ": combined localization file has no usable entries");
+        return false;
+    }
+    return true;
+}
+
 std::string LocalizationStore::resolve(const std::string& table, const std::string& key,
                                        const std::string& language) const
 {
     if (key.empty()) {
         return {};
     }
-    const auto t = tables_.find(normalize_table(table));
-    if (t == tables_.end()) {
-        return {};
-    }
-    const auto k = t->second.find(key);
-    if (k == t->second.end()) {
-        return {};
-    }
     const std::string lang = normalize_language(language.empty() ? "en" : language);
-    const auto it = k->second.texts.find(lang);
-    if (it != k->second.texts.end()) {
-        return it->second;
+    const auto pick = [&lang](const Entry& entry) -> std::string {
+        const auto it = entry.texts.find(lang);
+        if (it != entry.texts.end()) {
+            return it->second;
+        }
+        if (lang != "en") {
+            const auto en = entry.texts.find("en");
+            if (en != entry.texts.end()) {
+                return en->second;
+            }
+        }
+        return {};
+    };
+    const auto t = tables_.find(normalize_table(table));
+    if (t != tables_.end()) {
+        const auto k = t->second.find(key);
+        if (k != t->second.end()) {
+            const std::string text = pick(k->second);
+            if (!text.empty()) {
+                return text;
+            }
+        }
     }
-    if (lang != "en") {
-        const auto en = k->second.texts.find("en");
-        if (en != k->second.texts.end()) {
-            return en->second;
+    // Fallback: the widget extractor records a generic table path for some
+    // FTexts whose strings live under a different locres namespace; search the
+    // remaining loaded tables for the exact key.
+    for (const auto& tv : tables_) {
+        if (t != tables_.end() && &tv == &*t) {
+            continue;
+        }
+        const auto k = tv.second.find(key);
+        if (k != tv.second.end()) {
+            const std::string text = pick(k->second);
+            if (!text.empty()) {
+                return text;
+            }
         }
     }
     return {};
@@ -221,6 +281,11 @@ bool WidgetCatalog::load_repo(const std::string& repo_root, std::string* error)
     if (!load_text_tables(join_path(repo_root, "analysis/gameplay/extracted/text"),
                           {"UI", "System"}, &loc_error)) {
         warnings_.push_back("localization: " + loc_error);
+    }
+    std::string combined_error;
+    const std::string combined = join_path(repo_root, "data/localization/localization.json");
+    if (!localization_.load_combined_file(combined, &combined_error)) {
+        warnings_.push_back("localization combined: " + combined_error);
     }
     return true;
 }

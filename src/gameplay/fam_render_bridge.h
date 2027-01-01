@@ -1,4 +1,4 @@
-// r19 Fam render bridge (clean-room): x09 flipbook descriptors -> d04 renderer
+// r19 Fam render bridge: x09 flipbook descriptors -> d04 renderer
 // draw commands, plus fullscreen video texture layers for character media and
 // cut-in movies.
 //

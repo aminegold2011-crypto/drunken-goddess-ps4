@@ -5,7 +5,10 @@
 # Pipeline (task s14; see docs/ps4/packaging.md section 8):
 #   1. Obtain the app binary: prebuilt PS4_EBOOT, prebuilt PS4_ELF, or build
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
-#      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld.
+#      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld. When
+#      building the ELF the pinned OpenH264 v2.6.0 Orbis subset is compiled/
+#      linked with DG_VIDEO_ENABLE_OPENH264=ON; any ELF is checked for the real
+#      decode backend closure markers/symbols (fix05; never a decode stub).
 #   2. Convert ELF -> fSELF eboot.bin + oelf with create-fself (unless a
 #      prebuilt PS4_EBOOT was supplied or PS4_PACKAGE_DRY_RUN=1).
 #   3. Run scripts/ps4/package_full.py:
@@ -29,12 +32,18 @@
 #   PS4_OUT_DIR                        artifact output dir (default ./artifacts)
 #   PS4_BUILD_ROOT                     scratch dir (default $RUNNER_TEMP/dgps4-ps4-full-package)
 #   PS4_PACKAGE_MODE                   fixture (default) or full
+#   PS4_REPO_COMMIT                    override repo commit recorded in reproduce.sh
 #   PS4_BUNDLE_DIR                     x12 bundle dir (required for full mode)
 #   PS4_ELF                            optional prebuilt app ELF
 #   PS4_EBOOT                          optional prebuilt fSELF eboot.bin
 #   PS4_PACKAGE_DRY_RUN                1 = validate/plan only (no PKG/extract)
 #   PS4_CMAKE_TARGET                   CMake target to build (default drunken_goddess)
 #   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default OFF)
+#   OPENH264_SRC                       pinned OpenH264 v2.6.0 source tree
+#                                      (run fetch-openh264-ci.sh; required
+#                                      when building the app ELF)
+#   OPENH264_ORBIS_LIBRARY             optional prebuilt Orbis libdg_openh264.a
+#                                      (otherwise built via build_openh264.py)
 #   PS4_CLANG / PS4_CXX / PS4_LD / PS4_AR / PS4_RANLIB
 #                                      host LLVM tools (default clang-18/..., ld.lld-18/...)
 #   PS4_CMAKE_GENERATOR                optional CMake generator override
@@ -46,6 +55,17 @@
 #   PS4_ALLOW_NONREFERENCE_BUNDLE      1 = full mode accepts another valid bundle
 #   PS4_PACKAGE_KEEP_EXTRACT           1 = keep verified pkg_extract tree in scratch
 #   PS4_PACKAGE_NO_HARDLINK            1 = copy bundle payloads into staging
+#   PS4_SPLIT_RELEASE                  1 = run scripts/ps4/release_split.py split after
+#                                      packaging and verify the <2 GiB release parts
+#                                      (default 0)
+#   PS4_SPLIT_CHUNK_BYTES              max bytes per split part (default 1992294400
+#                                      = 1,900 MiB; must be < 2 GiB)
+#   PS4_SHADER_DIR                     optional host dir of compiled GNM *.sb shaders
+#                                      staged at assets/shaders/<name>
+#   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
+#                                      staged at assets/prepared_movies_manifest.json
+#   PS4_EXTRA_FILES                    optional newline-separated HOST<TAB>STAGE_REL
+#                                      entries staged via --extra-file (assets/ or movies/)
 #   PS4_COMPAT_LIBDIR                  optional libssl.so.1.1/libcrypto.so.1.1 dir
 #                                      for PkgTool.Core (Linux CI default below)
 set -euo pipefail
@@ -75,6 +95,21 @@ ELF_INPUT="${PS4_ELF:-}"
 EBOOT_INPUT="${PS4_EBOOT:-}"
 CMAKE_TARGET="${PS4_CMAKE_TARGET:-drunken_goddess}"
 RENDER_GNM="${PS4_RENDER_PS4_GNM:-OFF}"
+OPENH264_SRC="${OPENH264_SRC:-}"
+OPENH264_ORBIS_LIBRARY="${OPENH264_ORBIS_LIBRARY:-}"
+LIBOPENH264=""
+VIDEO_CLOSURE_STATUS="not-checked"
+SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
+SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
+SHADER_DIR="${PS4_SHADER_DIR:-}"
+PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
+EXTRA_FILES="${PS4_EXTRA_FILES:-}"
+EXTRA_FILE_LIST="${PS4_EXTRA_FILE_LIST:-}"
+REFERENCE_DIR="${PS4_REFERENCE_DIR:-}"
+if [[ -n "$REFERENCE_DIR" && ! -d "$REFERENCE_DIR" && -d "$REPO_ROOT/$REFERENCE_DIR" ]]; then
+    # Allow relative CI inputs such as analysis/bundle_v2 regardless of cwd.
+    REFERENCE_DIR="$REPO_ROOT/$REFERENCE_DIR"
+fi
 
 case "$MODE" in
     fixture | full) ;;
@@ -84,6 +119,32 @@ case "$DRY_RUN" in
     0 | 1) ;;
     *) die "PS4_PACKAGE_DRY_RUN must be 0 or 1 (got '$DRY_RUN')" ;;
 esac
+case "$SPLIT_RELEASE" in
+    0 | 1) ;;
+    *) die "PS4_SPLIT_RELEASE must be 0 or 1 (got '$SPLIT_RELEASE')" ;;
+esac
+[[ "$SPLIT_CHUNK_BYTES" =~ ^[0-9]+$ ]] || die "PS4_SPLIT_CHUNK_BYTES must be a positive integer (got '$SPLIT_CHUNK_BYTES')"
+if [[ -n "$SHADER_DIR" && ! -d "$SHADER_DIR" ]]; then
+    die "PS4_SHADER_DIR='$SHADER_DIR' is not a directory"
+fi
+if [[ -n "$PREPARED_MANIFEST" && ! -f "$PREPARED_MANIFEST" ]]; then
+    die "PS4_PREPARED_MOVIES_MANIFEST='$PREPARED_MANIFEST' not found"
+fi
+EXTRA_HOSTS=()
+EXTRA_STAGES=()
+if [[ -n "$EXTRA_FILES" ]]; then
+    while IFS=$'\t' read -r extra_host extra_stage; do
+        [[ -z "$extra_host" && -z "$extra_stage" ]] && continue
+        [[ -n "$extra_host" && -n "$extra_stage" ]] \
+            || die "PS4_EXTRA_FILES entries must be 'HOST<TAB>STAGE_REL' (got '$extra_host' / '$extra_stage')"
+        [[ -f "$extra_host" ]] || die "PS4_EXTRA_FILES host file not found: $extra_host"
+        EXTRA_HOSTS+=("$extra_host")
+        EXTRA_STAGES+=("$extra_stage")
+    done <<< "$EXTRA_FILES"
+fi
+if [[ -n "$EXTRA_FILE_LIST" && ! -f "$EXTRA_FILE_LIST" ]]; then
+    die "PS4_EXTRA_FILE_LIST='$EXTRA_FILE_LIST' not found"
+fi
 if [[ "$MODE" == full ]]; then
     [[ -n "$BUNDLE_DIR" ]] || die "PS4_PACKAGE_MODE=full requires PS4_BUNDLE_DIR=<x12 bundle dir>"
     [[ -d "$BUNDLE_DIR" ]] || die "PS4_BUNDLE_DIR='$BUNDLE_DIR' is not a directory"
@@ -150,6 +211,16 @@ choose_tool() {
     else
         pick_tool "$@" || die "required host tool not found on PATH: $names"
     fi
+}
+
+run_logged() {
+    local logfile="$1"
+    shift
+    set +e
+    "$@" 2>&1 | tee "$logfile"
+    local rc=${PIPESTATUS[0]}
+    set -e
+    return "$rc"
 }
 
 PYTHON_BIN="$(choose_tool "${PYTHON:-}" python3 python)"
@@ -264,6 +335,38 @@ if [[ -n "$ELF_INPUT" ]]; then
     cp "$ELF_INPUT" "$APP_ELF"
     HAVE_ELF=1
 elif [[ "$NEED_BUILD" == 1 ]]; then
+    # fix05 production video closure: build/locate the pinned OpenH264 v2.6.0
+    # Orbis software decoder before configuring CMake.
+    OPENH264_PS4="$BUILD_ROOT/openh264-orbis"
+    LIBOPENH264="$OUT_DIR/libdg_openh264_orbis.a"
+    if [[ -z "$OPENH264_SRC" || ! -d "$OPENH264_SRC" ]]; then
+        die "OPENH264_SRC must point to the pinned OpenH264 v2.6.0 source tree (run scripts/ps4/ci/fetch-openh264-ci.sh or pass OPENH264_SRC)"
+    fi
+    if [[ ! -f "$OPENH264_SRC/codec/api/wels/codec_api.h" ]]; then
+        die "OPENH264_SRC=$OPENH264_SRC does not look like an OpenH264 checkout (missing codec/api/wels/codec_api.h)"
+    fi
+    if [[ -n "$OPENH264_ORBIS_LIBRARY" ]]; then
+        [[ -s "$OPENH264_ORBIS_LIBRARY" ]] || die "OPENH264_ORBIS_LIBRARY does not exist or is empty: $OPENH264_ORBIS_LIBRARY"
+        cp "$OPENH264_ORBIS_LIBRARY" "$LIBOPENH264"
+        log "using prebuilt OpenH264 Orbis archive: $OPENH264_ORBIS_LIBRARY"
+    else
+        log "building OpenH264 v2.6.0 Orbis subset libdg_openh264.a (scripts/ps4/ci/build_openh264.py)"
+        if ! run_logged "$OUT_DIR/openh264-orbis-build.log" \
+            "$PYTHON_BIN" "$REPO_ROOT/scripts/ps4/ci/build_openh264.py" \
+            --variant orbis \
+            --src "$(native "$OPENH264_SRC")" \
+            --out-dir "$(native "$OPENH264_PS4")" \
+            --toolchain "$TOOLCHAIN_NATIVE" \
+            --cxx "$(native "$CXX_BIN")" \
+            --ar "$(native "$AR_BIN")" \
+            --jobs "$JOBS"; then
+            die "OpenH264 Orbis library build failed (log: $OUT_DIR/openh264-orbis-build.log)"
+        fi
+        cp "$OPENH264_PS4/libdg_openh264.a" "$LIBOPENH264"
+        cp "$OPENH264_PS4/openh264-orbis-build-info.txt" "$OUT_DIR/openh264-orbis-build-info.txt"
+    fi
+    [[ -s "$LIBOPENH264" ]] || die "OpenH264 Orbis archive missing: $LIBOPENH264"
+    log "OpenH264 Orbis archive ready: $LIBOPENH264 ($(sha256sum "$LIBOPENH264" | awk '{print $1}'))"
     GEN_ARGS=()
     if [[ -n "${PS4_CMAKE_GENERATOR:-}" ]]; then
         GEN_ARGS=(-G "$PS4_CMAKE_GENERATOR")
@@ -290,6 +393,9 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DCMAKE_BUILD_TYPE=Release" \
         "-DDG_BUILD_TESTS=OFF" \
         "-DDG_RENDER_PS4_GNM=$RENDER_GNM" \
+        "-DDG_VIDEO_ENABLE_OPENH264=ON" \
+        "-DDG_OPENH264_INCLUDE_DIR=$(native "$OPENH264_SRC/codec/api/wels")" \
+        "-DDG_OPENH264_LIBRARY=$(native "$LIBOPENH264")" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -320,6 +426,39 @@ if [[ "$HAVE_ELF" == 1 ]]; then
     grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not an ELF64 file"
     grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not x86-64"
     grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not a PIE/DYN executable"
+    # fix05: never package an ELF whose video decoder is the return-false stub.
+    # Built or supplied ELFs must carry the real OpenH264 decode backend.
+    grep -aq 'ps4-openh264-software-decode' "$APP_ELF" \
+        || die "$APP_ELF is missing the ps4-openh264-software-decode backend marker (real OpenH264 decode hook was not linked)"
+    if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+        | awk '$7 != "UND" && $8 ~ /createPs4OpenH264DecodeHook/ { found = 1 }
+               END { exit found ? 0 : 1 }'; then
+        die "$APP_ELF does not define createPs4OpenH264DecodeHook (OpenH264 decode hook object not linked)"
+    fi
+    if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+        | awk '$7 != "UND" && $8 == "WelsCreateDecoder" { found = 1 }
+               END { exit found ? 0 : 1 }'; then
+        die "$APP_ELF does not define WelsCreateDecoder (libdg_openh264 was not linked)"
+    fi
+    grep -aq 'OpenH264 WelsCreateDecoder failed rc=' "$APP_ELF" \
+        || die "$APP_ELF is missing the real OpenH264 decode hook error path"
+    {
+        printf 'video_decoder_backend=ps4-openh264-software-decode\n'
+        printf 'backend_marker_string=present\n'
+        printf 'symbol_createPs4OpenH264DecodeHook=defined\n'
+        printf 'symbol_WelsCreateDecoder=defined\n'
+        printf 'decode_hook_error_path=present\n'
+        if [[ -n "$LIBOPENH264" && -s "$LIBOPENH264" ]]; then
+            printf 'libdg_openh264_orbis_bytes=%s\n' "$(wc -c < "$LIBOPENH264" | tr -d ' \r\n')"
+            printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256sum "$LIBOPENH264" | awk '{print $1}')"
+        fi
+        printf 'elf_bytes=%s\n' "$(wc -c < "$APP_ELF" | tr -d ' \r\n')"
+        printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
+    } > "$OUT_DIR/video-closure.txt"
+    VIDEO_CLOSURE_STATUS="ps4-openh264-software-decode"
+else
+    log "WARNING: only a prebuilt PS4_EBOOT was supplied; OpenH264 decode closure cannot be verified without the ELF"
+    VIDEO_CLOSURE_STATUS="not-checked-prebuilt-eboot"
 fi
 
 CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
@@ -381,8 +520,8 @@ if [[ "$DRY_RUN" == 1 ]]; then
     # With only an ELF input package_full.py records the planned create-fself step.
     PKG_ARGS+=(--dry-run)
 fi
-if [[ -n "${PS4_REFERENCE_DIR:-}" ]]; then
-    PKG_ARGS+=(--reference-dir "$PS4_REFERENCE_DIR")
+if [[ -n "$REFERENCE_DIR" ]]; then
+    PKG_ARGS+=(--reference-dir "$(native "$REFERENCE_DIR")")
 fi
 if [[ "${PS4_ALLOW_NONREFERENCE_BUNDLE:-0}" == 1 ]]; then
     PKG_ARGS+=(--allow-nonreference-bundle)
@@ -392,6 +531,20 @@ if [[ "${PS4_PACKAGE_KEEP_EXTRACT:-0}" == 1 ]]; then
 fi
 if [[ "${PS4_PACKAGE_NO_HARDLINK:-0}" == 1 ]]; then
     PKG_ARGS+=(--no-hardlink)
+fi
+if [[ -n "$SHADER_DIR" ]]; then
+    PKG_ARGS+=(--shader-dir "$(native "$SHADER_DIR")")
+fi
+if [[ -n "$PREPARED_MANIFEST" ]]; then
+    PKG_ARGS+=(--extra-file "$(native "$PREPARED_MANIFEST")" "assets/prepared_movies_manifest.json")
+fi
+if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+    for i in "${!EXTRA_HOSTS[@]}"; do
+        PKG_ARGS+=(--extra-file "$(native "${EXTRA_HOSTS[$i]}")" "${EXTRA_STAGES[$i]}")
+    done
+fi
+if [[ -n "$EXTRA_FILE_LIST" ]]; then
+    PKG_ARGS+=(--extra-file-list "$(native "$EXTRA_FILE_LIST")")
 fi
 
 log "script: scripts/ps4/package_full.py"
@@ -448,7 +601,7 @@ sha256_of() {
 }
 
 # ---------------------------------------------------------------------------
-# 3. build-info.txt + SHA256SUMS.txt
+# 3. reproduce.sh + build-info.txt + optional split release + SHA256SUMS.txt
 # ---------------------------------------------------------------------------
 compiler_line="unused"
 linker_line="unused"
@@ -458,6 +611,73 @@ if [[ -n "$CXX_BIN" ]]; then
     linker_line="$("$LD_BIN" --version | sed -n '1p')"
     cmake_line="$("$CMAKE_BIN" --version | sed -n '1p')"
 fi
+
+toolchain_meta_value() {
+    local key env_val val
+    key="$1"
+    env_val="$2"
+    if [[ -n "$env_val" ]]; then
+        printf '%s\n' "$env_val"
+        return 0
+    fi
+    if [[ -f "$TOOLCHAIN/.dgps4-openorbis-ci" ]]; then
+        val="$(awk -F= -v k="$key" '$1 == k {print substr($0, index($0, "=") + 1); exit}' "$TOOLCHAIN/.dgps4-openorbis-ci" 2>/dev/null || true)"
+        if [[ -n "$val" ]]; then
+            printf '%s\n' "$val"
+            return 0
+        fi
+    fi
+    printf 'unknown\n'
+}
+TOOLCHAIN_VERSION="$(toolchain_meta_value openorbis_version "${OPENORBIS_VERSION:-}")"
+TOOLCHAIN_SHA256="$(toolchain_meta_value openorbis_sha256 "${OPENORBIS_SHA256:-}")"
+
+REPO_COMMIT="${PS4_REPO_COMMIT:-$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unknown')}"
+REPRO_ARGS=(
+    --out "$(native "$OUT_DIR/reproduce.sh")"
+    --repo-root "$REPO_ROOT"
+    --repo-commit "$REPO_COMMIT"
+    --mode "$MODE"
+    --dry-run "$DRY_RUN"
+    --content-id "$CONTENT_ID"
+    --title-id "$TITLE_ID"
+    --title "$TITLE"
+    --version "$VERSION"
+    --toolchain "$TOOLCHAIN_NATIVE"
+    --toolchain-version "$TOOLCHAIN_VERSION"
+    --toolchain-sha256 "$TOOLCHAIN_SHA256"
+    --split-release "$SPLIT_RELEASE"
+    --split-chunk-bytes "$SPLIT_CHUNK_BYTES"
+    --python "$PYTHON_BIN"
+)
+if [[ -n "$BUNDLE_DIR" ]]; then
+    REPRO_ARGS+=(--bundle-dir "$BUNDLE_DIR")
+fi
+if [[ "$MODE" == full ]]; then
+    REPRO_ARGS+=(--reference-dir "${REFERENCE_DIR:-$REPO_ROOT/analysis/bundle}")
+elif [[ -n "$REFERENCE_DIR" ]]; then
+    REPRO_ARGS+=(--reference-dir "$REFERENCE_DIR")
+fi
+if [[ -n "$SHADER_DIR" ]]; then
+    REPRO_ARGS+=(--shader-dir "$SHADER_DIR")
+fi
+if [[ -n "$PREPARED_MANIFEST" ]]; then
+    REPRO_ARGS+=(--prepared-movies-manifest "$PREPARED_MANIFEST")
+fi
+if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+    for i in "${!EXTRA_HOSTS[@]}"; do
+        REPRO_ARGS+=(--extra-file "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}")
+    done
+fi
+if [[ -n "$EXTRA_FILE_LIST" ]]; then
+    REPRO_ARGS+=(--extra-file-list "$EXTRA_FILE_LIST")
+fi
+if [[ -s "$OUT_DIR/package-report.json" ]]; then
+    REPRO_ARGS+=(--build-report "$(native "$OUT_DIR/package-report.json")")
+fi
+log "writing reproduce.sh"
+"$PYTHON_BIN" "$(native "$REPO_ROOT/scripts/ps4/ci/write_reproduce.py")" "${REPRO_ARGS[@]}"
+
 {
     if [[ -f "$TOOLCHAIN/.dgps4-openorbis-ci" ]]; then
         awk '{print}' "$TOOLCHAIN/.dgps4-openorbis-ci"
@@ -475,6 +695,11 @@ fi
     printf 'cmake_generator=%s\n' "$GENERATOR_LABEL"
     printf 'cmake_target=%s\n' "$CMAKE_TARGET"
     printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    printf 'video_decoder_backend=%s\n' "$VIDEO_CLOSURE_STATUS"
+    if [[ -n "$LIBOPENH264" && -s "$LIBOPENH264" ]]; then
+        printf 'libdg_openh264_orbis_bytes=%s\n' "$(size_of "$LIBOPENH264")"
+        printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256_of "$LIBOPENH264")"
+    fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
     printf 'content_id=%s\n' "$CONTENT_ID"
@@ -495,6 +720,36 @@ fi
     printf 'pkg_bytes=%s\n' "$(size_of "$OUT_DIR/$PKG_NAME")"
     printf 'pkg_sha256=%s\n' "$(sha256_of "$OUT_DIR/$PKG_NAME")"
     printf 'packaging=%s\n' "$packaging_status"
+    printf 'split_release=%s\n' "$SPLIT_RELEASE"
+    printf 'split_chunk_bytes=%s\n' "$SPLIT_CHUNK_BYTES"
+    printf 'reproduce_script=reproduce.sh\n'
+    printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
+    printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
+    if [[ -n "$PREPARED_MANIFEST" ]]; then
+        printf 'prepared_movies_manifest_sha256=%s\n' "$(sha256sum "$PREPARED_MANIFEST" | awk '{print $1}')"
+    fi
+    if [[ -s "$OUT_DIR/package-report.json" ]]; then
+        extra_total="$("$PYTHON_BIN" - "$(native "$OUT_DIR/package-report.json")" <<'PY'
+import json
+import sys
+
+report = json.load(open(sys.argv[1], encoding="utf-8"))
+print((report.get("staging") or {}).get("extra_asset_file_count", 0))
+PY
+)"
+    else
+        extra_total="${#EXTRA_HOSTS[@]}"
+    fi
+    printf 'extra_file_count=%s\n' "$extra_total"
+    if [[ -n "$EXTRA_FILE_LIST" ]]; then
+        printf 'extra_file_list=%s\n' "$EXTRA_FILE_LIST"
+        printf 'extra_file_list_count=%s\n' "$(grep -c . "$EXTRA_FILE_LIST" || true)"
+    fi
+    if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
+        for i in "${!EXTRA_HOSTS[@]}"; do
+            printf 'extra_file_%s=%s -> %s\n' "$((i + 1))" "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}"
+        done
+    fi
     if [[ -f "$OUT_DIR/package-report.json" ]]; then
         "$PYTHON_BIN" - "$(native "$OUT_DIR/package-report.json")" <<'PY'
 import json
@@ -509,6 +764,7 @@ package = report.get("package") or {}
 pv = package.get("pkg_validate") or {}
 pl = package.get("pkg_listentries") or {}
 extract = (report.get("validation") or {}).get("pkg_extract") or {}
+staging = report.get("staging") or {}
 
 
 def emit(key, value):
@@ -533,7 +789,11 @@ emit("bundle_budget_bytes", totals.get("budget_bytes"))
 emit("bundle_budget_headroom", totals.get("budget_headroom"))
 emit("bundle_budget_compliant", totals.get("budget_compliant"))
 emit("bundle_reference_verified", bundle["reference"].get("reference_verified"))
+emit("bundle_reference_kind", bundle["reference"].get("reference_kind"))
+emit("bundle_reference_label", bundle["reference"].get("reference_label"))
 emit("bundle_manifest_validator", (bundle.get("validator") or {}).get("line"))
+emit("extra_asset_file_count", staging.get("extra_asset_file_count"))
+emit("extra_asset_total_bytes", staging.get("extra_asset_total_bytes"))
 emit("app_fself", app.get("fself"))
 emit("app_eboot_sha256", (app.get("eboot") or {}).get("sha256"))
 emit("pkg_report_sha256", package.get("sha256"))
@@ -546,6 +806,32 @@ emit("pkg_extract_matched_files", extract.get("matched_files"))
 PY
     fi
 } > "$OUT_DIR/build-info.txt"
+
+split_status="skipped"
+if [[ "$SPLIT_RELEASE" == 1 ]]; then
+    if [[ "$packaging_status" == "ok" ]]; then
+        RELEASE_DIR="$OUT_DIR/release"
+        log "splitting PKG into <2 GiB parts -> $RELEASE_DIR"
+        set +e
+        "$PYTHON_BIN" "$(native "$REPO_ROOT/scripts/ps4/release_split.py")" split \
+            --pkg "$(native "$OUT_DIR/$PKG_NAME")" \
+            --report "$(native "$OUT_DIR/package-report.json")" \
+            --build-info "$(native "$OUT_DIR/build-info.txt")" \
+            --reproduce "$(native "$OUT_DIR/reproduce.sh")" \
+            --chunk-size "$SPLIT_CHUNK_BYTES" \
+            --out "$(native "$RELEASE_DIR")" \
+            2>&1 | tee "$OUT_DIR/release-split.log"
+        split_rc=${PIPESTATUS[0]}
+        set -e
+        if [[ "$split_rc" -eq 0 ]]; then
+            split_status="ok"
+        else
+            split_status="failed(exit=$split_rc)"
+        fi
+    else
+        log "release split skipped because packaging status is '$packaging_status'"
+    fi
+fi
 
 checksum_files=()
 while IFS= read -r name; do
@@ -563,11 +849,18 @@ ls -l "$OUT_DIR"
 log "SHA256SUMS:"
 cat "$OUT_DIR/SHA256SUMS.txt"
 
+if [[ "$split_status" != "skipped" && "$split_status" != "ok" ]]; then
+    die "release split failed: $split_status (see $OUT_DIR/release-split.log)"
+fi
 if [[ "$packaging_status" != "ok" && "$packaging_status" != "dry-run-ok" ]]; then
     die "full package build failed: $packaging_status (see $OUT_DIR/package-full.log); artifacts and logs were still written to $OUT_DIR"
 fi
 if [[ "$packaging_status" == "dry-run-ok" ]]; then
     log "dry-run validation complete (mode=$MODE; no staging/PKG/extract created)"
 else
-    log "full package complete (mode=$MODE, 28 pkg_validate checks OK, extract hashes verified, checksums written)"
+    if [[ "$SPLIT_RELEASE" == 1 ]]; then
+        log "full package complete (mode=$MODE, 28 pkg_validate checks OK, extract hashes verified, split release verified, checksums written)"
+    else
+        log "full package complete (mode=$MODE, 28 pkg_validate checks OK, extract hashes verified, checksums written)"
+    fi
 fi

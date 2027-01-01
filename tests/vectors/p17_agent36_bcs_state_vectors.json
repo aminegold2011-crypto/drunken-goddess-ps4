@@ -1,0 +1,6359 @@
+{
+ "agent": 36,
+ "builder": "tools/gameplay/p17_agent36_bcs_state_probe.py",
+ "count": 146,
+ "handler_count": 33,
+ "oracle": "independent Python mirror of Execute semantics; shared canonical trace format with test_p17_agent36_bcs_state_handlers.cpp",
+ "schema": "p17_agent36_bcs_state_vectors/v1",
+ "task": "p17",
+ "vectors": [
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 2147483647
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x80000000",
+     "call 0x144e12810 [h:0x2, u32:0xffffffff] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": -2147483648,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__i32_min_plus_max"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": -250
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x64",
+     "call 0x144e12810 [h:0x2, u32:0xffffff6a] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 100,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__negative"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x7fffffff",
+     "call 0x144e12810 [h:0x2, u32:0x7fffffff] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 2147483647,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__overflow_boundary"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x7fffffff",
+     "call 0x144e12810 [h:0x2, u32:0x7fffffff] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 2147483647,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__overflow_exact"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 2000000000
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x77359400",
+     "call 0x144e12810 [h:0x2, u32:0x7fffffff] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 2000000000,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__overflow_max"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 50
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x64",
+     "call 0x144e12810 [h:0x2, u32:0x96] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 100,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__positive"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 50
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 50
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 5
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0xfffffffb",
+     "call 0x144e12810 [h:0x2, u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": -5,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__to_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": -1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x80000000",
+     "call 0x144e12810 [h:0x2, u32:0x80000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": -2147483648,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__underflow_boundary"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x80000000",
+     "call 0x144e12810 [h:0x2, u32:0x80000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": -2147483648,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__underflow_exact"
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": -2000000000
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "load32 h:0x2 +0x238 -> u32:0x88ca6c00",
+     "call 0x144e12810 [h:0x2, u32:0x80000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AddCoin",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": -2000000000,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AddCoin__underflow_min"
+  },
+  {
+   "class": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 5
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e0a690 [h:0x2, i32:5] -> 0x3",
+     "call 0x144e13590 [h:0x2, i32:5, u32:0x3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AdvanceChallengeRounds",
+   "host": {
+    "advance_count": 3,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AdvanceChallengeRounds__count_5_prev_3"
+  },
+  {
+   "class": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": -1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e0a690 [h:0x2, i32:-1] -> 0xffffffff",
+     "call 0x144e13590 [h:0x2, i32:-1, u32:0xffffffff] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AdvanceChallengeRounds",
+   "host": {
+    "advance_count": 4294967295,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AdvanceChallengeRounds__count_neg1_prev_ffff"
+  },
+  {
+   "class": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 5
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AdvanceChallengeRounds",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AdvanceChallengeRounds__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 5
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "AdvanceChallengeRounds",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "AdvanceChallengeRounds__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ApplyBattleStartBonus",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ApplyBattleStartBonus",
+   "host": {
+    "advance_count": 0,
+    "board": 0,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ApplyBattleStartBonus__ctx_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ApplyBattleStartBonus",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "call 0x144deb400 [h:0x4] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ApplyBattleStartBonus",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ApplyBattleStartBonus__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ApplyBattleStartBonus",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ApplyBattleStartBonus",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ApplyBattleStartBonus__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_BoardEndFaceToCamera",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x141304720 [local+0x38, str:0x147938b18:\"EndFaceToCamera\"] -> 0x147938b18",
+     "call 0x144d72770 [cmd, fname:0x147938b18] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "BoardEndFaceToCamera",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "BoardEndFaceToCamera__ignores_host"
+  },
+  {
+   "class": "BCS_ChobiCommand_BoardEndFaceToCamera",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x141304720 [local+0x38, str:0x147938b18:\"EndFaceToCamera\"] -> 0x147938b18",
+     "call 0x144d72770 [cmd, fname:0x147938b18] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "BoardEndFaceToCamera",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "BoardEndFaceToCamera__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_BoardFaceToCamera",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x141304720 [local+0x38, str:0x147938af0:\"StartFaceToCamera\"] -> 0x147938af0",
+     "call 0x144d72770 [cmd, fname:0x147938af0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "BoardFaceToCamera",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "BoardFaceToCamera__ignores_host"
+  },
+  {
+   "class": "BCS_ChobiCommand_BoardFaceToCamera",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x141304720 [local+0x38, str:0x147938af0:\"StartFaceToCamera\"] -> 0x147938af0",
+     "call 0x144d72770 [cmd, fname:0x147938af0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "BoardFaceToCamera",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "BoardFaceToCamera__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ClearFamRoomMorningTalk",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e08aa0 [h:0x2] -> 0x0",
+     "call 0x144e06500 [h:0x2] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ClearFamRoomMorningTalk",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ClearFamRoomMorningTalk__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ClearFamRoomMorningTalk",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ClearFamRoomMorningTalk",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ClearFamRoomMorningTalk__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ClearFamRoomMorningTalk",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ClearFamRoomMorningTalk",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ClearFamRoomMorningTalk__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_EndBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e189a0 [h:0x3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "EndBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "EndBoardDrinkPreview__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_EndBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "EndBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "EndBoardDrinkPreview__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_EndBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "EndBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "EndBoardDrinkPreview__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_EndMainGame",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "EndMainGame",
+   "host": {
+    "advance_count": 0,
+    "board": 0,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "EndMainGame__ctx_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_EndMainGame",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "call 0x144defc00 [h:0x4] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "EndMainGame",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "EndMainGame__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_EndMainGame",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "EndMainGame",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "EndMainGame__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d573c0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "HideSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": false,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "HideSearchFam__gate_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d573c0 [h:0x1] -> 0x1",
+     "call 0x144d56c10 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "HideSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 0,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "HideSearchFam__obj_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d573c0 [h:0x1] -> 0x1",
+     "call 0x144d56c10 [h:0x1] -> 0x6",
+     "vcall h:0x6 0x348 [u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "HideSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "HideSearchFam__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "HideSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "HideSearchFam__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0x3e800000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144de49e0 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 0,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__controller_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0x3fc00000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144de49e0 [] -> 0xb",
+     "call 0x141304720 [local+0x58, str:0x1471a29b8:\"Script\"] -> 0x1471a29b8",
+     "call 0x144de5440 [h:0xb, local+0x50, h:0xb, fname:0x1471a29b8, f32:0x3fc00000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__seconds_1_5"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0x7f800000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144de49e0 [] -> 0xb",
+     "call 0x141304720 [local+0x58, str:0x1471a29b8:\"Script\"] -> 0x1471a29b8",
+     "call 0x144de5440 [h:0xb, local+0x50, h:0xb, fname:0x1471a29b8, f32:0x7f800000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__seconds_inf"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0x7fc00000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144de49e0 [] -> 0xb",
+     "call 0x141304720 [local+0x58, str:0x1471a29b8:\"Script\"] -> 0x1471a29b8",
+     "call 0x144de5440 [h:0xb, local+0x50, h:0xb, fname:0x1471a29b8, f32:0x7fc00000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__seconds_nan"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0xbf800000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__seconds_negative"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0x00000001",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144de49e0 [] -> 0xb",
+     "call 0x141304720 [local+0x58, str:0x1471a29b8:\"Script\"] -> 0x1471a29b8",
+     "call 0x144de5440 [h:0xb, local+0x50, h:0xb, fname:0x1471a29b8, f32:0x00000001] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__seconds_tiny_positive"
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "cmd_fields": [
+    {
+     "bits": "0x00000000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [],
+    "yield": false
+   },
+   "handler": "LockInput",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "LockInput__seconds_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkPaintingSeen",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x0000002a00000001"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144e1aa10 [u64:0x2a00000001] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e0d7d0 [h:0x2, u64:0x2a00000001] -> 0x1",
+     "call 0x144e06500 [h:0x2] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkPaintingSeen",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkPaintingSeen__applied"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkPaintingSeen",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x0000002a00000001"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144e1aa10 [u64:0x2a00000001] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkPaintingSeen",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": false,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkPaintingSeen__invalid"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkPaintingSeen",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x0000002a00000001"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144e1aa10 [u64:0x2a00000001] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e0d7d0 [h:0x2, u64:0x2a00000001] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkPaintingSeen",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": false,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkPaintingSeen__not_applied"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkPaintingSeen",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x0000002a00000001"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144e1aa10 [u64:0x2a00000001] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkPaintingSeen",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkPaintingSeen__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkPaintingSeen",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x0000002a00000001"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144e1aa10 [u64:0x2a00000001] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkPaintingSeen",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkPaintingSeen__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkTipAcquired",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x123456789abcdef0"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e0dc30 [h:0x2, u64:0x123456789abcdef0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkTipAcquired",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkTipAcquired__name"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkTipAcquired",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x123456789abcdef0"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkTipAcquired",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkTipAcquired__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkTipAcquired",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x123456789abcdef0"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "MarkTipAcquired",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "MarkTipAcquired__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_PrepareBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e1b770 [h:0x3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "PrepareBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "PrepareBoardDrinkPreview__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_PrepareBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "PrepareBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "PrepareBoardDrinkPreview__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_PrepareBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "PrepareBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "PrepareBoardDrinkPreview__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_RecordOneNight",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e0f100 [h:0x2] -> 0x0",
+     "call 0x144e06500 [h:0x2] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "RecordOneNight",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "RecordOneNight__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_RecordOneNight",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "RecordOneNight",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "RecordOneNight__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_RecordOneNight",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "RecordOneNight",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "RecordOneNight__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x7fc00000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5cc0 [h:0x8, f32:0x7fc00000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__duration_nan"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0xbf800000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5cc0 [h:0x8, f32:0xbf800000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__duration_negative"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x00000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5cc0 [h:0x8, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__duration_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 0,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__target_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5cc0 [h:0x8, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__wait_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5cc0 [h:0x8, f32:0x3f000000] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__wait_ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> false"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": false,
+    "world": 7
+   },
+   "id": "ResetDepthOfField__weak_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x0",
+     "call 0x142884850 [h:0x0, u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetDepthOfField",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 0,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 0
+   },
+   "id": "ResetDepthOfField__world_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x00000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5d80 [h:0x8, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetScreenDark__duration_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 0,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetScreenDark__target_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5d80 [h:0x8, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetScreenDark__wait_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5d80 [h:0x8, f32:0x3f000000] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "ResetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetScreenDark__wait_ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> false"
+    ],
+    "yield": false
+   },
+   "handler": "ResetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": false,
+    "world": 7
+   },
+   "id": "ResetScreenDark__weak_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0xbf800000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5dd0 [h:0x8, f32:0xbf800000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetVignette__duration_negative"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5dd0 [h:0x8, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetVignette__wait_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5dd0 [h:0x8, f32:0x3f000000] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "ResetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResetVignette__wait_ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "kind": "u8",
+     "offset": "0x9c",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> false"
+    ],
+    "yield": false
+   },
+   "handler": "ResetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": false,
+    "world": 7
+   },
+   "id": "ResetVignette__weak_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_RestartMainGame",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "RestartMainGame",
+   "host": {
+    "advance_count": 0,
+    "board": 0,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "RestartMainGame__ctx_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_RestartMainGame",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "call 0x144df5ed0 [h:0x4] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "RestartMainGame",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "RestartMainGame__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_RestartMainGame",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "RestartMainGame",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "RestartMainGame__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResumeSearchMode",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e1e040 [h:0x3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResumeSearchMode",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResumeSearchMode__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResumeSearchMode",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResumeSearchMode",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResumeSearchMode__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ResumeSearchMode",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ResumeSearchMode",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ResumeSearchMode__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0x428c0000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "storef32 h:0x8 +0x29a0 = f32:0x428c0000"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetCameraFOV__fov_70"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0x7fc00000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "storef32 h:0x8 +0x29a0 = f32:0x00000000"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetCameraFOV__fov_nan_clamped"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0xc0a00000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "storef32 h:0x8 +0x29a0 = f32:0x00000000"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetCameraFOV__fov_negative_clamped"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0x00000001",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "storef32 h:0x8 +0x29a0 = f32:0x00000001"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetCameraFOV__fov_small_positive"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0x00000000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "storef32 h:0x8 +0x29a0 = f32:0x00000000"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetCameraFOV__fov_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0x428c0000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 0,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetCameraFOV__target_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "cmd_fields": [
+    {
+     "bits": "0x428c0000",
+     "kind": "f32",
+     "offset": "0x98"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> false"
+    ],
+    "yield": false
+   },
+   "handler": "SetCameraFOV",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": false,
+    "world": 7
+   },
+   "id": "SetCameraFOV__weak_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetChallengeBGMLevel",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 3
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e12700 [h:0x2, i32:3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetChallengeBGMLevel",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetChallengeBGMLevel__level_3"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetChallengeBGMLevel",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": -1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e12700 [h:0x2, i32:-1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetChallengeBGMLevel",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetChallengeBGMLevel__level_neg1"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetChallengeBGMLevel",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 3
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetChallengeBGMLevel",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetChallengeBGMLevel__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetChallengeBGMLevel",
+   "cmd_fields": [
+    {
+     "kind": "i32",
+     "offset": "0x98",
+     "value": 3
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetChallengeBGMLevel",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetChallengeBGMLevel__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamInRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamInRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamInRoom__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamInRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamInRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamInRoom__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamInRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e12aa0 [h:0x2, u8:0x1] -> 0x0",
+     "call 0x144e06500 [h:0x2] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamInRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamInRoom__true"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamInRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "call 0x144e12aa0 [h:0x2, u8:0x0] -> 0x0",
+     "call 0x144e06500 [h:0x2] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamInRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamInRoom__zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 127
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e1f400 [h:0x3, u8:0x7f] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamRoomDocumentsRead",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamRoomDocumentsRead__nonzero_byte"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamRoomDocumentsRead",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamRoomDocumentsRead__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e1f400 [h:0x3, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamRoomDocumentsRead",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamRoomDocumentsRead__true"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamRoomDocumentsRead",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamRoomDocumentsRead__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e1f400 [h:0x3, u8:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetFamRoomDocumentsRead",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetFamRoomDocumentsRead__zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "store8 h:0x3 +0x228 = u8:0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetGoddessFragmentDisplayHidden",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetGoddessFragmentDisplayHidden__hidden_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "store8 h:0x3 +0x228 = u8:0x1"
+    ],
+    "yield": false
+   },
+   "handler": "SetGoddessFragmentDisplayHidden",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetGoddessFragmentDisplayHidden__hidden_true"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetGoddessFragmentDisplayHidden",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetGoddessFragmentDisplayHidden__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetGoddessFragmentDisplayHidden",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetGoddessFragmentDisplayHidden__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerInFamRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e200d0 [h:0x3, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetPlayerInFamRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetPlayerInFamRoom__true"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerInFamRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetPlayerInFamRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetPlayerInFamRoom__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerInFamRoom",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e200d0 [h:0x3, u8:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetPlayerInFamRoom",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetPlayerInFamRoom__zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerLocation",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x4014000000000000"
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": "0x4000000000000000"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ae0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetPlayerLocation",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 0,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetPlayerLocation__actor_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerLocation",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x4014000000000000"
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": "0x4000000000000000"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ae0 [h:0x1] -> 0x5",
+     "call 0x14240a3b0 [h:0x5, cmd+0x98, u32:0x0, u32:0x0, u8:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetPlayerLocation",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetPlayerLocation__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerLocation",
+   "cmd_fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": "0x4014000000000000"
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": "0x4000000000000000"
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetPlayerLocation",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetPlayerLocation__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3eb33333",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x7fc00000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5fa0 [h:0x8, f32:0x3eb33333, f32:0x7fc00000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetScreenDark__duration_nan"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3eb33333",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x00000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5fa0 [h:0x8, f32:0x3eb33333, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetScreenDark__duration_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0xbf800000",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5fa0 [h:0x8, f32:0xbf800000, f32:0x3f000000] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetScreenDark__negative_value"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3eb33333",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 0,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetScreenDark__target_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3eb33333",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5fa0 [h:0x8, f32:0x3eb33333, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetScreenDark__wait_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3eb33333",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db5fa0 [h:0x8, f32:0x3eb33333, f32:0x3f000000] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetScreenDark__wait_ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "cmd_fields": [
+    {
+     "bits": "0x3eb33333",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> false"
+    ],
+    "yield": false
+   },
+   "handler": "SetScreenDark",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": false,
+    "world": 7
+   },
+   "id": "SetScreenDark__weak_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3ecccccd",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x00000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db6010 [h:0x8, f32:0x3ecccccd, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetVignette__duration_zero"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3ecccccd",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db6010 [h:0x8, f32:0x3ecccccd, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "SetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetVignette__wait_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3ecccccd",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> true",
+     "call 0x144db6010 [h:0x8, f32:0x3ecccccd, f32:0x3f000000] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "SetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "SetVignette__wait_ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_SetVignette",
+   "cmd_fields": [
+    {
+     "bits": "0x3ecccccd",
+     "kind": "f32",
+     "offset": "0x98"
+    },
+    {
+     "bits": "0x3f000000",
+     "kind": "f32",
+     "offset": "0x9c"
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "vcmd 0x170 -> 0x7",
+     "call 0x142884850 [h:0x7, u32:0x0] -> 0x8",
+     "call 0x144cfbcb0 [u32:0x0] -> 0x9",
+     "weak h:0x8 h:0x9 -> false"
+    ],
+    "yield": false
+   },
+   "handler": "SetVignette",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": false,
+    "world": 7
+   },
+   "id": "SetVignette__weak_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144e17740 [h:0x3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowBoardDrinkPreview__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowBoardDrinkPreview__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBoardDrinkPreview",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowBoardDrinkPreview",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowBoardDrinkPreview__ui_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d573c0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": false,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowSearchFam__gate_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d573c0 [h:0x1] -> 0x1",
+     "call 0x144d56c10 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 0,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowSearchFam__obj_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d573c0 [h:0x1] -> 0x1",
+     "call 0x144d56c10 [h:0x1] -> 0x6",
+     "vcall h:0x6 0x348 [u8:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowSearchFam__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSearchFam",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "ShowSearchFam",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "ShowSearchFam__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_StartComicNoSkip",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d8be60 [cmd] -> 0x1",
+     "call 0x144d55f90 [cmd] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "StartComicNoSkip",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 0,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "StartComicNoSkip__manager_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_StartComicNoSkip",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d8be60 [cmd] -> 0x0",
+     "call 0x144d55f90 [cmd] -> 0xa",
+     "call 0x141304720 [local+0x38, str:0x1479397b8:\"StartComicNoSkip\"] -> 0x1479397b8",
+     "call 0x144d56170 [h:0xa, fname:0x1479397b8] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "StartComicNoSkip",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": false,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "StartComicNoSkip__yield_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_StartComicNoSkip",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d8be60 [cmd] -> 0x0",
+     "call 0x144d55f90 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "StartComicNoSkip",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": false,
+    "comic_manager": 0,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "StartComicNoSkip__yield_false_manager_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_StartComicNoSkip",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d8be60 [cmd] -> 0x1",
+     "call 0x144d55f90 [cmd] -> 0xa",
+     "call 0x141304720 [local+0x38, str:0x1479397b8:\"StartComicNoSkip\"] -> 0x1479397b8",
+     "call 0x144d56170 [h:0xa, fname:0x1479397b8] -> 0x0"
+    ],
+    "yield": true
+   },
+   "handler": "StartComicNoSkip",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "StartComicNoSkip__yield_true"
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "load64 h:0x4 +0x2a8 -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "TiltBoard",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 0,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "TiltBoard__actor_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "TiltBoard",
+   "host": {
+    "advance_count": 0,
+    "board": 0,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "TiltBoard__board_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 128
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "load64 h:0x4 +0x2a8 -> 0xc",
+     "call 0x144e42f40 [h:0xc] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "TiltBoard",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "TiltBoard__nonzero_byte"
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "load64 h:0x4 +0x2a8 -> 0xc",
+     "call 0x144e428b0 [h:0xc] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "TiltBoard",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "TiltBoard__reset_false"
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56ca0 [h:0x1] -> 0x4",
+     "load64 h:0x4 +0x2a8 -> 0xc",
+     "call 0x144e42f40 [h:0xc] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "TiltBoard",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "TiltBoard__reset_true"
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "cmd_fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 1
+    }
+   ],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "TiltBoard",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "TiltBoard__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "vcall h:0x3 0x2e8 [] -> 0x1",
+     "load8 h:0x3 +0xc8 -> u8:0x0",
+     "load8 h:0x3 +0x212 -> u8:0x0",
+     "call 0x144e0f760 [h:0x2] -> 0x0",
+     "call 0x144e1f3d0 [h:0x3, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__ok"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 0,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__root_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144d56d30 [h:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 0,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__save_null"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "vcall h:0x3 0x2e8 [] -> 0x1",
+     "load8 h:0x3 +0xc8 -> u8:0x0",
+     "load8 h:0x3 +0x212 -> u8:0x1"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 1,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__ui_212_blocked"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "vcall h:0x3 0x2e8 [] -> 0x1",
+     "load8 h:0x3 +0xc8 -> u8:0x2"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 2,
+    "ui_c8": 2,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__ui_c8_and_212"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "vcall h:0x3 0x2e8 [] -> 0x1",
+     "load8 h:0x3 +0xc8 -> u8:0x1"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 1,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__ui_c8_blocked"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x3",
+     "call 0x144d56d30 [h:0x1] -> 0x2",
+     "vcall h:0x3 0x2e8 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 3,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": false,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__ui_not_ready"
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "cmd_fields": [],
+   "expect": {
+    "trace": [
+     "call 0x144d56740 [cmd] -> 0x1",
+     "call 0x144d56dc0 [h:0x1] -> 0x0",
+     "call 0x144d56d30 [h:0x1] -> 0x2"
+    ],
+    "yield": false
+   },
+   "handler": "UseBarDrink",
+   "host": {
+    "advance_count": 0,
+    "board": 4,
+    "comic_bool": true,
+    "comic_manager": 10,
+    "ctx_actor": 12,
+    "fade_candidate": 9,
+    "fade_target": 8,
+    "lock_controller": 11,
+    "painting_applied": true,
+    "painting_valid": true,
+    "player": 5,
+    "root": 1,
+    "save": 2,
+    "save_coin": 0,
+    "searchfam": 6,
+    "searchfam_gate": true,
+    "ui": 0,
+    "ui_212": 0,
+    "ui_c8": 0,
+    "ui_ready": true,
+    "weak_alive": true,
+    "world": 7
+   },
+   "id": "UseBarDrink__ui_null"
+  }
+ ]
+}

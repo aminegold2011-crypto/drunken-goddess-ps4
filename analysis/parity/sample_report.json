@@ -1,0 +1,642 @@
+{
+  "expectation_mismatches": 0,
+  "failed": 12,
+  "pairs": [
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "identical/heatmap.png",
+      "id": "identical",
+      "metrics": {
+        "changed_pixel_fraction": 0.0,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.0,
+        "psnr_db": null,
+        "ssim_luma": 1.0,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "byte-identical reference/candidate",
+      "regions_failed": [],
+      "report": "identical/report.json",
+      "verdict": "PASS"
+    },
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "noise_small/heatmap.png",
+      "id": "noise_small",
+      "metrics": {
+        "changed_pixel_fraction": 0.0,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.336034,
+        "psnr_db": 52.857478,
+        "ssim_luma": 0.998729,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "per-channel +-2 uniform noise (GPU dither/AA tolerance)",
+      "regions_failed": [],
+      "report": "noise_small/report.json",
+      "verdict": "PASS"
+    },
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "blur_soft/heatmap.png",
+      "id": "blur_soft",
+      "metrics": {
+        "changed_pixel_fraction": 0.000703,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.546998,
+        "psnr_db": 42.549806,
+        "ssim_luma": 0.996154,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "binomial radius-1 blur (sigma~0.71, filter/text AA tolerance)",
+      "regions_failed": [],
+      "report": "blur_soft/report.json",
+      "verdict": "PASS"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "blur_strong/heatmap.png",
+      "id": "blur_strong",
+      "metrics": {
+        "changed_pixel_fraction": 0.011398,
+        "failing_tile_fraction": 0.00125,
+        "failing_tiles": 18,
+        "hard_fail_tiles": 18,
+        "mae_rgb": 0.813397,
+        "psnr_db": 39.111195,
+        "ssim_luma": 0.991299,
+        "tile_reason_counts": {
+          "color_mismatch": 18,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "binomial radius-2 blur (sigma~1.0, exceeds filtering tolerance)",
+      "regions_failed": [
+        "r0c0",
+        "r0c1"
+      ],
+      "report": "blur_strong/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "brightness_plus6/heatmap.png",
+      "id": "brightness_plus6",
+      "metrics": {
+        "changed_pixel_fraction": 0.0,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 5.980626,
+        "psnr_db": 32.590257,
+        "ssim_luma": 0.98407,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "uniform +6/255 brightness/tone shift",
+      "regions_failed": [],
+      "report": "brightness_plus6/report.json",
+      "verdict": "PASS"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "global_ssim_below_tolerance",
+        "global_mae_above_tolerance",
+        "psnr_below_tolerance",
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "brightness_plus24/heatmap.png",
+      "id": "brightness_plus24",
+      "metrics": {
+        "changed_pixel_fraction": 0.993077,
+        "failing_tile_fraction": 0.99,
+        "failing_tiles": 14256,
+        "hard_fail_tiles": 14256,
+        "mae_rgb": 23.830755,
+        "psnr_db": 20.576494,
+        "ssim_luma": 0.859436,
+        "tile_reason_counts": {
+          "color_mismatch": 14256,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "uniform +24/255 brightness shift (visible colour mismatch)",
+      "regions_failed": [
+        "r0c0",
+        "r0c1",
+        "r0c2",
+        "r1c0",
+        "r1c1",
+        "r1c2",
+        "r2c0",
+        "r2c1",
+        "r2c2"
+      ],
+      "report": "brightness_plus24/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "missing_text/heatmap.png",
+      "id": "missing_text",
+      "metrics": {
+        "changed_pixel_fraction": 0.002096,
+        "failing_tile_fraction": 0.004931,
+        "failing_tiles": 71,
+        "hard_fail_tiles": 71,
+        "mae_rgb": 0.148527,
+        "psnr_db": 37.482928,
+        "ssim_luma": 0.996674,
+        "tile_reason_counts": {
+          "color_mismatch": 32,
+          "content_missing": 71,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 54
+        }
+      },
+      "notes": "score line text removed from main panel",
+      "regions_failed": [
+        "r0c0"
+      ],
+      "report": "missing_text/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "small_label_missing/heatmap.png",
+      "id": "small_label_missing",
+      "metrics": {
+        "changed_pixel_fraction": 0.001003,
+        "failing_tile_fraction": 0.002361,
+        "failing_tiles": 34,
+        "hard_fail_tiles": 34,
+        "mae_rgb": 0.058835,
+        "psnr_db": 41.690844,
+        "ssim_luma": 0.998411,
+        "tile_reason_counts": {
+          "color_mismatch": 15,
+          "content_missing": 34,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 23
+        }
+      },
+      "notes": "small 'RANK A' label removed from sidebar",
+      "regions_failed": [
+        "r1c2",
+        "r2c2"
+      ],
+      "report": "small_label_missing/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "wrong_text/heatmap.png",
+      "id": "wrong_text",
+      "metrics": {
+        "changed_pixel_fraction": 0.000807,
+        "failing_tile_fraction": 0.001528,
+        "failing_tiles": 22,
+        "hard_fail_tiles": 18,
+        "mae_rgb": 0.043657,
+        "psnr_db": 44.13873,
+        "ssim_luma": 0.998961,
+        "tile_reason_counts": {
+          "color_mismatch": 12,
+          "content_missing": 2,
+          "structure_mismatch": 4,
+          "unexpected_content": 1,
+          "wrong_structure": 16
+        }
+      },
+      "notes": "score digits changed (wrong glyphs, same position)",
+      "regions_failed": [
+        "r0c0"
+      ],
+      "report": "wrong_text/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "hard_tile_mismatches"
+      ],
+      "heatmap": "wrong_digit_single/heatmap.png",
+      "id": "wrong_digit_single",
+      "metrics": {
+        "changed_pixel_fraction": 0.00013,
+        "failing_tile_fraction": 0.000417,
+        "failing_tiles": 6,
+        "hard_fail_tiles": 5,
+        "mae_rgb": 0.006916,
+        "psnr_db": 52.621835,
+        "ssim_luma": 0.999894,
+        "tile_reason_counts": {
+          "color_mismatch": 3,
+          "content_missing": 2,
+          "structure_mismatch": 1,
+          "unexpected_content": 0,
+          "wrong_structure": 1
+        }
+      },
+      "notes": "single digit changed (last 5 -> 6), same position",
+      "regions_failed": [
+        "r0c0"
+      ],
+      "report": "wrong_digit_single/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "layout_shift_1px/heatmap.png",
+      "id": "layout_shift_1px",
+      "metrics": {
+        "changed_pixel_fraction": 0.014032,
+        "failing_tile_fraction": 0.013542,
+        "failing_tiles": 195,
+        "hard_fail_tiles": 87,
+        "mae_rgb": 0.379955,
+        "psnr_db": 39.380954,
+        "ssim_luma": 0.990816,
+        "tile_reason_counts": {
+          "color_mismatch": 38,
+          "content_missing": 0,
+          "structure_mismatch": 108,
+          "unexpected_content": 0,
+          "wrong_structure": 52
+        }
+      },
+      "notes": "button column shifted by (+1,+1) px (sub-tile layout shift boundary)",
+      "regions_failed": [
+        "main_panel",
+        "buttons"
+      ],
+      "report": "layout_shift_1px/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "layout_shift/heatmap.png",
+      "id": "layout_shift",
+      "metrics": {
+        "changed_pixel_fraction": 0.03122,
+        "failing_tile_fraction": 0.052222,
+        "failing_tiles": 752,
+        "hard_fail_tiles": 752,
+        "mae_rgb": 1.352228,
+        "psnr_db": 29.083161,
+        "ssim_luma": 0.949902,
+        "tile_reason_counts": {
+          "color_mismatch": 400,
+          "content_missing": 316,
+          "structure_mismatch": 0,
+          "unexpected_content": 66,
+          "wrong_structure": 730
+        }
+      },
+      "notes": "button column shifted by (+6,+4) px",
+      "regions_failed": [
+        "main_panel",
+        "buttons"
+      ],
+      "report": "layout_shift/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "missing_element/heatmap.png",
+      "id": "missing_element",
+      "metrics": {
+        "changed_pixel_fraction": 0.025955,
+        "failing_tile_fraction": 0.031111,
+        "failing_tiles": 448,
+        "hard_fail_tiles": 448,
+        "mae_rgb": 0.9964,
+        "psnr_db": 31.124437,
+        "ssim_luma": 0.985129,
+        "tile_reason_counts": {
+          "color_mismatch": 352,
+          "content_missing": 238,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 226
+        }
+      },
+      "notes": "SEARCH button removed from button column",
+      "regions_failed": [
+        "main_panel",
+        "buttons"
+      ],
+      "report": "missing_element/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "global_mae_above_tolerance",
+        "psnr_below_tolerance",
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "background_changed/heatmap.png",
+      "id": "background_changed",
+      "metrics": {
+        "changed_pixel_fraction": 0.501042,
+        "failing_tile_fraction": 0.495972,
+        "failing_tiles": 7142,
+        "hard_fail_tiles": 7058,
+        "mae_rgb": 13.230191,
+        "psnr_db": 21.434589,
+        "ssim_luma": 0.928902,
+        "tile_reason_counts": {
+          "color_mismatch": 7058,
+          "content_missing": 0,
+          "structure_mismatch": 84,
+          "unexpected_content": 0,
+          "wrong_structure": 92
+        }
+      },
+      "notes": "main panel + sidebar fill colours changed",
+      "regions_failed": [
+        "r0c0",
+        "r0c1",
+        "r0c2",
+        "r1c0",
+        "r1c1",
+        "r1c2",
+        "r2c0",
+        "r2c1",
+        "r2c2"
+      ],
+      "report": "background_changed/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "global_ssim_below_tolerance",
+        "global_mae_above_tolerance",
+        "psnr_below_tolerance",
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "different_screen/heatmap.png",
+      "id": "different_screen",
+      "metrics": {
+        "changed_pixel_fraction": 0.936345,
+        "failing_tile_fraction": 0.944167,
+        "failing_tiles": 13596,
+        "hard_fail_tiles": 13596,
+        "mae_rgb": 20.374148,
+        "psnr_db": 17.6214,
+        "ssim_luma": 0.764946,
+        "tile_reason_counts": {
+          "color_mismatch": 13471,
+          "content_missing": 2326,
+          "structure_mismatch": 0,
+          "unexpected_content": 1275,
+          "wrong_structure": 3637
+        }
+      },
+      "notes": "result screen layout instead of bar screen",
+      "regions_failed": [
+        "r0c0",
+        "r0c1",
+        "r0c2",
+        "r1c0",
+        "r1c1",
+        "r1c2",
+        "r2c0",
+        "r2c1",
+        "r2c2"
+      ],
+      "report": "different_screen/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "strict_identical/heatmap.png",
+      "id": "strict_identical",
+      "metrics": {
+        "changed_pixel_fraction": 0.0,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.0,
+        "psnr_db": null,
+        "ssim_luma": 1.0,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "byte-identical under strict profile",
+      "regions_failed": [],
+      "report": "strict_identical/report.json",
+      "verdict": "PASS"
+    },
+    {
+      "expectation_met": true,
+      "expected": "FAIL",
+      "failure_reasons": [
+        "global_ssim_below_tolerance",
+        "global_mae_above_tolerance",
+        "psnr_below_tolerance",
+        "changed_pixel_fraction_above_tolerance",
+        "hard_tile_mismatches",
+        "failing_tile_fraction_above_tolerance"
+      ],
+      "heatmap": "strict_blur_soft/heatmap.png",
+      "id": "strict_blur_soft",
+      "metrics": {
+        "changed_pixel_fraction": 0.061089,
+        "failing_tile_fraction": 0.209861,
+        "failing_tiles": 3022,
+        "hard_fail_tiles": 2923,
+        "mae_rgb": 1.812575,
+        "psnr_db": 31.101867,
+        "ssim_luma": 0.96493,
+        "tile_reason_counts": {
+          "color_mismatch": 2728,
+          "content_missing": 1579,
+          "structure_mismatch": 99,
+          "unexpected_content": 257,
+          "wrong_structure": 1146
+        }
+      },
+      "notes": "binomial radius-1 blur under strict profile",
+      "regions_failed": [
+        "r0c0",
+        "r0c1",
+        "r0c2",
+        "r1c0",
+        "r1c1",
+        "r1c2",
+        "r2c0",
+        "r2c1",
+        "r2c2"
+      ],
+      "report": "strict_blur_soft/report.json",
+      "verdict": "FAIL"
+    },
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "resolution_1080p/heatmap.png",
+      "id": "resolution_1080p",
+      "metrics": {
+        "changed_pixel_fraction": 0.00184,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.339701,
+        "psnr_db": 43.059801,
+        "ssim_luma": 0.995373,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "native 1920x1080 candidate rendered at 1.5x vs 1280x720 reference, normalised to 1280x720",
+      "regions_failed": [],
+      "report": "resolution_1080p/report.json",
+      "verdict": "PASS"
+    },
+    {
+      "expectation_met": true,
+      "expected": "PASS",
+      "failure_reasons": [],
+      "heatmap": "resolution_720p_to_1080p_canvas/heatmap.png",
+      "id": "resolution_720p_to_1080p_canvas",
+      "metrics": {
+        "changed_pixel_fraction": 0.001766,
+        "failing_tile_fraction": 0.0,
+        "failing_tiles": 0,
+        "hard_fail_tiles": 0,
+        "mae_rgb": 0.5199,
+        "psnr_db": 43.078391,
+        "ssim_luma": 0.995951,
+        "tile_reason_counts": {
+          "color_mismatch": 0,
+          "content_missing": 0,
+          "structure_mismatch": 0,
+          "unexpected_content": 0,
+          "wrong_structure": 0
+        }
+      },
+      "notes": "1280x720 candidate normalised up to 1920x1080 reference canvas",
+      "regions_failed": [],
+      "report": "resolution_720p_to_1080p_canvas/report.json",
+      "verdict": "PASS"
+    }
+  ],
+  "passed": 7,
+  "schema": "dgps4.screenshot_batch/1",
+  "tool": {
+    "name": "tools/parity/imgdiff.py",
+    "version": "1.0.0"
+  },
+  "total": 19,
+  "verdict": "PASS"
+}
