@@ -1,0 +1,135 @@
+{
+  "schema": "fix12b.agent22.helper_verification.v1",
+  "task": "fix12b",
+  "agent": 22,
+  "role": "helper",
+  "verified_owner_branch": "agent-13/fix12b",
+  "verified_owner_head": "1ea063f7aa87a5b5e5d80b530395ee380f9b9cd0",
+  "owner_base": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+  "prior_owner_head_with_compile_blocker": "40c8da8bf3f1548e02076b4cd139afc46f1b2d5f",
+  "helper_branch": "agent-22/help-fix12b",
+  "helper_main_base": "71435aa6",
+  "dates_utc": "2027-01-01",
+  "build": {
+    "tree": "work/verify-a13b at 1ea063f7aa87a5b5e5d80b530395ee380f9b9cd0 (clean)",
+    "command": "cmake -S work/verify-a13b -B work/build-a22-1ea -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe && cmake --build work/build-a22-1ea -j 8",
+    "result": "rc=0; ninja recheck: no work to do",
+    "ctest_command": "ctest --test-dir work/build-a22-1ea --output-on-failure -j 8",
+    "ctest_result": "100% tests passed, 0 tests failed out of 201",
+    "ctest_seconds": 24.99
+  },
+  "compile_blocker_prior_head": {
+    "file": "tests/gameplay/test_story_script_runner.cpp",
+    "duplicate_test": "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+    "duplicate_lines": "559-602 and 604-648 at 40c8da8b",
+    "error": "redefinition of dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion / redefinition of void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()",
+    "temporary_patch": "reports/evidence/fix12b/agent-22/duplicate_test_40c8da8b.patch (45-line deletion, applied in detached worktree only)",
+    "resolution": "owner commit 1ea063f7 removed the second copy; git diff c73d1677..1ea063f7 -- tests/gameplay/test_story_script_runner.cpp has exactly one +45-line DG_TEST addition and updated pins"
+  },
+  "host_checks_exact_head": {
+    "dg_gameplay_session_tests": "53/53 tests passed, 0 failed checks",
+    "dg_scoring_tests": "18/18 tests passed, 0 failed checks",
+    "dg_playthrough_tests": "2 test(s) run, 0 failed",
+    "dg_ps4_runtime_engine_tests": "PASS",
+    "dg_ps4_runtime_real_flow_tests": "all checks passed (round_hash=d4693f732f73531a)",
+    "dg_fix12_agent51_overkill_bridge_tests": "PASS",
+    "dg_p16_agent47_scoring_facade_tests": "8/8 tests passed, 0 failed checks",
+    "dg_runtime_app_tests": "26/26 tests passed, 0 failed checks",
+    "dg_p20_edge_flows_tests": "5 test(s) run, 0 failed",
+    "python_test_p20_glob": "Ran 150 tests, OK (skipped=1)",
+    "python_test_fix12_glob": "Ran 28 tests, OK",
+    "python_test_fix12_agent54_glob": "Ran 9 tests, OK"
+  },
+  "artifacts_exact_head": {
+    "lifecycle_probe_v2": {
+      "bytes": 31950,
+      "sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711",
+      "checks": "61/61 passed",
+      "matches_committed_owner_evidence": true
+    },
+    "f5_evidence_audit": {
+      "bytes": 1982,
+      "sha256": "01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537",
+      "checks": "154/154 passed, 0 failed, skipped=[] (66+49+33+6)",
+      "matches_committed_owner_evidence": true
+    },
+    "a54_bust_player_cfg": {
+      "generated_bytes": 100606,
+      "generated_sha256": "13541e091ff4e42e1f68ca0094dcfa889d954a5476984890ada04b52e8e723fb",
+      "witnesses": "27/27",
+      "invariants": "20/20",
+      "digest": "791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+      "dead_statements": [851, 862, 3661, 3672],
+      "matches_committed_owner_evidence": true
+    },
+    "r15_full_round_trace": {
+      "bytes": 37533,
+      "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "hash": "d4693f732f73531a",
+      "matches_committed_trace": true
+    },
+    "r15_seed12345_trace": {
+      "bytes": 37533,
+      "sha256": "31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf",
+      "hash": "d0bde3b8aeb579cc"
+    },
+    "p20_playthrough": {
+      "summary": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load",
+      "trace_bytes": 106311,
+      "trace_sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "matches_committed_trace": true,
+      "validate": "PASS",
+      "check_golden": "PASS",
+      "golden_sha256": "034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228",
+      "agent47_audit": "79/79 checks passed, RESULT: PASS"
+    },
+    "p20_agent21_reference_flow": {
+      "records": 817,
+      "trace_bytes": 146282,
+      "trace_sha256": "6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125",
+      "runs": 2,
+      "deterministic": true,
+      "checks": "63/63",
+      "evidence_json_bytes": 7960,
+      "evidence_json_sha256": "c9d81fa4cdad0d2b12f5431c5f0f39c646b576d87170d2d63241d6b37ec83768",
+      "evidence_matches_committed": true
+    }
+  },
+  "original_game_probe": {
+    "original_exe": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "original_exe_bytes": 151393064,
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "probe_9_assets": {
+      "bytes": 668996,
+      "sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+      "loaded": 9,
+      "failed": 0,
+      "matches_committed_a21_raw_probe_sha256": true
+    },
+    "probe_10_assets": {
+      "bytes": 910539,
+      "sha256": "fe388cc861a6c734ae993c7a0dac4a4807e49f1121bff507195dada2ef6a87c6",
+      "loaded": 10,
+      "failed": 0,
+      "assets": [
+        "GA_MainGameState_GameOver.uasset",
+        "GA_MainGameState_BustPlayer.uasset",
+        "GA_MainGameState_BustBoth.uasset",
+        "GA_MainGameState_BustBartender.uasset",
+        "WB_Ending_Kari.uasset",
+        "GA_MainGameState_Ending_01.uasset",
+        "WB_GameOver.uasset",
+        "WB_GameOver_Gauge.uasset",
+        "WB_CoinFlip.uasset",
+        "WB_CoinFlipResult.uasset"
+      ]
+    },
+    "probe_bustplayer_single": {
+      "bytes": 122642,
+      "sha256": "efcee2833f12791831f58aa9ca63f28e9424f1fc1a195bdaf2373db67bdb34f7"
+    }
+  },
+  "source_unchanged_between_40c8da8b_and_1ea063f7": true,
+  "source_change_summary": "1ea063f7 differs from 40c8da8b only in reports/tasks/fix12b.md and deletion of the duplicate 45-line test in tests/gameplay/test_story_script_runner.cpp",
+  "verdict": "PASS for host F3/F4/F5 verification on exact head 1ea063f7aa87a5b5e5d80b530395ee380f9b9cd0; runtime-capture residuals remain BLOCKED as documented"
+}
