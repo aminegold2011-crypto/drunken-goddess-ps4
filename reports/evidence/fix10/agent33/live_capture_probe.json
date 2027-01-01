@@ -1,0 +1,821 @@
+{
+ "cpp": {
+  "cpp_corrupt_bad_magic": {
+   "error_code": "InvalidEnvelope",
+   "error_message": "bad GVAS magic (expected 47 56 41 53)",
+   "input_bytes": "2190",
+   "input_sha256": "fb9bc63121ad9945f832993adabbc899b80f37869b14f05ebc42964547e901ca",
+   "ok": "0"
+  },
+  "cpp_corrupt_truncated": {
+   "error_code": "ParseError",
+   "error_message": "invalid custom version count",
+   "input_bytes": "100",
+   "input_sha256": "6df5e2046390992a92e1821763f3fac8357e5f41bea17beae241e87172942f76",
+   "ok": "0"
+  },
+  "cpp_fixture_file_version4": {
+   "error_code": "UnsupportedVersion",
+   "error_message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)",
+   "input_bytes": "1763",
+   "input_sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+   "ok": "0"
+  },
+  "cpp_fixture_future_data_version": {
+   "error_code": "UnsupportedVersion",
+   "error_message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported version 3",
+   "input_bytes": "1812",
+   "input_sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+   "ok": "0"
+  },
+  "cpp_fixture_scalars": {
+   "alcohol_max": "0",
+   "coins": "0",
+   "error_code": "Ok",
+   "header_file_version": "3",
+   "input_bytes": "2327",
+   "input_sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be",
+   "last_saved_time_ticks": "81985529216486895",
+   "ok": "1",
+   "roundtrip_byte_exact": "1",
+   "roundtrip_bytes": "2327",
+   "roundtrip_sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be",
+   "save_data_version": "3",
+   "save_ok": "1",
+   "seen_skill_ranks": "",
+   "unknown_fields": "0",
+   "unlocked_drink_ids": "1,2,3"
+  },
+  "cpp_fixture_system_culture": {
+   "culture_name": "en-US",
+   "error_code": "Ok",
+   "input_bytes": "1869",
+   "input_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+   "ok": "1",
+   "roundtrip_byte_exact": "1",
+   "roundtrip_bytes": "1869",
+   "roundtrip_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+   "save_data_version": "3",
+   "save_ok": "1",
+   "unknown_fields": "0"
+  },
+  "cpp_ini_fixture_corrupt": {
+   "error_code": "ParseError",
+   "error_message": "INI line missing '=' on line 3",
+   "input_bytes": "74",
+   "input_sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589",
+   "parse_ok": "0"
+  },
+  "cpp_ini_fixture_minimal": {
+   "bcs_paths_host_ini": "C:/Users/runneradmin/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+   "bcs_paths_host_legacy_root": "C:/Users/runneradmin/AppData/Local/../LocalLow/AllianceArts/DrunkenGoddessReflux",
+   "bcs_paths_host_root": "C:/Users/runneradmin/AppData/Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+   "bcs_paths_ps4_challenge_data": "./ChallengeData.sav",
+   "bcs_paths_ps4_default_legacy_root": "",
+   "bcs_paths_ps4_default_root": "/data/DrunkenGoddessReflux",
+   "bcs_paths_ps4_game_data": "./GameData.sav",
+   "bcs_paths_ps4_ini": "./GameUserSettings.ini",
+   "bcs_paths_ps4_legacy_root": "",
+   "bcs_paths_ps4_root": ".",
+   "bcs_paths_ps4_system_data": "./SystemData.sav",
+   "bcs_section_keys": "3",
+   "borderless_x": "0",
+   "borderless_y": "0",
+   "crlf_lines": "0",
+   "has_metadata_comment": "0",
+   "input_bytes": "124",
+   "input_sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85",
+   "key_values": "3",
+   "lf_lines": "4",
+   "lines": "4",
+   "look_sensitivity_mouse": "3",
+   "move_key_preset": "WASD",
+   "parse_ok": "1",
+   "reserialize_byte_exact": "1",
+   "reserialize_ok": "1",
+   "search_field_of_view": "80",
+   "sections": "1",
+   "sound_volume_master": "55",
+   "typed_ok": "1",
+   "unknown_keys": "0"
+  },
+  "cpp_ini_original_live": {
+   "bcs_paths_host_ini": "C:/Users/runneradmin/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+   "bcs_paths_host_legacy_root": "C:/Users/runneradmin/AppData/Local/../LocalLow/AllianceArts/DrunkenGoddessReflux",
+   "bcs_paths_host_root": "C:/Users/runneradmin/AppData/Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+   "bcs_paths_ps4_challenge_data": "./ChallengeData.sav",
+   "bcs_paths_ps4_default_legacy_root": "",
+   "bcs_paths_ps4_default_root": "/data/DrunkenGoddessReflux",
+   "bcs_paths_ps4_game_data": "./GameData.sav",
+   "bcs_paths_ps4_ini": "./GameUserSettings.ini",
+   "bcs_paths_ps4_legacy_root": "",
+   "bcs_paths_ps4_root": ".",
+   "bcs_paths_ps4_system_data": "./SystemData.sav",
+   "bcs_section_keys": "58",
+   "borderless_x": "960",
+   "borderless_y": "720",
+   "crlf_lines": "81",
+   "has_metadata_comment": "1",
+   "input_bytes": "2232",
+   "input_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "key_values": "72",
+   "lf_lines": "0",
+   "lines": "81",
+   "look_sensitivity_mouse": "3",
+   "move_key_preset": "WASD",
+   "parse_ok": "1",
+   "reserialize_byte_exact": "1",
+   "reserialize_ok": "1",
+   "search_field_of_view": "80",
+   "sections": "4",
+   "sound_volume_master": "100",
+   "typed_ok": "1",
+   "unknown_keys": "42"
+  },
+  "cpp_live_game_run1": {
+   "error_code": "UnsupportedVersion",
+   "error_message": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3",
+   "input_bytes": "2190",
+   "input_sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+   "ok": "0"
+  },
+  "cpp_live_game_run2": {
+   "error_code": "UnsupportedVersion",
+   "error_message": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3",
+   "input_bytes": "2190",
+   "input_sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+   "ok": "0"
+  },
+  "cpp_live_system": {
+   "culture_name": "en",
+   "error_code": "Ok",
+   "input_bytes": "1866",
+   "input_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "ok": "1",
+   "roundtrip_byte_exact": "1",
+   "roundtrip_bytes": "1866",
+   "roundtrip_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "save_data_version": "1",
+   "save_ok": "1",
+   "unknown_fields": "0"
+  },
+  "meta": {
+   "cxx_standard": "202002"
+  },
+  "rt_fresh": {
+   "file_count": "2",
+   "init_boot_language": "",
+   "init_boot_phase": "",
+   "init_error": "",
+   "init_has_game_save": "0",
+   "init_last_error": "",
+   "init_persistence_disk": "1",
+   "init_persistence_loads": "1",
+   "init_persistence_ready": "1",
+   "init_persistence_saves": "0",
+   "initialize_ok": "1",
+   "new_game_boot_language": "en",
+   "new_game_boot_phase": "title",
+   "new_game_error": "",
+   "new_game_has_game_save": "1",
+   "new_game_last_error": "",
+   "new_game_ok": "1",
+   "new_game_persistence_disk": "1",
+   "new_game_persistence_loads": "1",
+   "new_game_persistence_ready": "1",
+   "new_game_persistence_saves": "1",
+   "save_load_boot_language": "en",
+   "save_load_boot_phase": "title",
+   "save_load_error": "",
+   "save_load_has_game_save": "1",
+   "save_load_last_error": "",
+   "save_load_ok": "1",
+   "save_load_persistence_disk": "1",
+   "save_load_persistence_loads": "2",
+   "save_load_persistence_ready": "1",
+   "save_load_persistence_saves": "2",
+   "start_boot_language": "en",
+   "start_boot_phase": "title",
+   "start_error": "",
+   "start_has_game_save": "0",
+   "start_last_error": "",
+   "start_ok": "1",
+   "start_persistence_disk": "1",
+   "start_persistence_loads": "1",
+   "start_persistence_ready": "1",
+   "start_persistence_saves": "0"
+  },
+  "rt_seeded_legacy": {
+   "copied_from": "seeded DGRS root: rt_fresh_root",
+   "copy_ok": "1",
+   "file_count": "2",
+   "init_boot_language": "",
+   "init_boot_phase": "",
+   "init_error": "",
+   "init_has_game_save": "1",
+   "init_last_error": "",
+   "init_persistence_disk": "1",
+   "init_persistence_loads": "1",
+   "init_persistence_ready": "1",
+   "init_persistence_saves": "0",
+   "initialize_ok": "1",
+   "start_boot_language": "en",
+   "start_boot_phase": "title",
+   "start_error": "",
+   "start_has_game_save": "1",
+   "start_last_error": "",
+   "start_ok": "1",
+   "start_persistence_disk": "1",
+   "start_persistence_loads": "1",
+   "start_persistence_ready": "1",
+   "start_persistence_saves": "0"
+  },
+  "rt_seeded_legacy_before": {
+   "file_count": "2"
+  },
+  "rt_seeded_original": {
+   "after_game_sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+   "after_ini_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "after_system_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "file_count": "3",
+   "init_boot_language": "",
+   "init_boot_phase": "",
+   "init_error": "",
+   "init_has_game_save": "0",
+   "init_last_error": "",
+   "init_persistence_disk": "1",
+   "init_persistence_loads": "1",
+   "init_persistence_ready": "1",
+   "init_persistence_saves": "0",
+   "initialize_ok": "1",
+   "seed_game_sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+   "seed_ini_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "seed_system_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "start_boot_language": "en",
+   "start_boot_phase": "title",
+   "start_error": "",
+   "start_has_game_save": "0",
+   "start_last_error": "",
+   "start_ok": "1",
+   "start_persistence_disk": "1",
+   "start_persistence_loads": "1",
+   "start_persistence_ready": "1",
+   "start_persistence_saves": "0"
+  }
+ },
+ "cpp_runtime_files": {
+  "rt_fresh": [
+   {
+    "bytes": 2623,
+    "magic4": "44475253",
+    "path": "save/profile.sav",
+    "sha256": "b9e4323e1fc7a50f79761ee2443581a5dcc13c62af8794ef551cfc9fe74debf0"
+   },
+   {
+    "bytes": 2623,
+    "magic4": "44475253",
+    "path": "save/profile.sav.bak",
+    "sha256": "b9e4323e1fc7a50f79761ee2443581a5dcc13c62af8794ef551cfc9fe74debf0"
+   }
+  ],
+  "rt_seeded_legacy": [
+   {
+    "bytes": 2623,
+    "magic4": "44475253",
+    "path": "save/profile.sav",
+    "sha256": "b9e4323e1fc7a50f79761ee2443581a5dcc13c62af8794ef551cfc9fe74debf0"
+   },
+   {
+    "bytes": 2623,
+    "magic4": "44475253",
+    "path": "save/profile.sav.bak",
+    "sha256": "b9e4323e1fc7a50f79761ee2443581a5dcc13c62af8794ef551cfc9fe74debf0"
+   }
+  ],
+  "rt_seeded_legacy_before": [
+   {
+    "bytes": 2623,
+    "magic4": "44475253",
+    "path": "save/profile.sav",
+    "sha256": "b9e4323e1fc7a50f79761ee2443581a5dcc13c62af8794ef551cfc9fe74debf0"
+   },
+   {
+    "bytes": 2623,
+    "magic4": "44475253",
+    "path": "save/profile.sav.bak",
+    "sha256": "b9e4323e1fc7a50f79761ee2443581a5dcc13c62af8794ef551cfc9fe74debf0"
+   }
+  ],
+  "rt_seeded_original": [
+   {
+    "bytes": 2190,
+    "magic4": "47564153",
+    "path": "GameData.sav",
+    "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+   },
+   {
+    "bytes": 2232,
+    "magic4": "3b4d4554",
+    "path": "GameUserSettings.ini",
+    "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+   },
+   {
+    "bytes": 1866,
+    "magic4": "47564153",
+    "path": "SystemData.sav",
+    "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+   }
+  ]
+ },
+ "manifest": {
+  "bytes": 7799,
+  "path": "reports/evidence/fix10/agent33/live_original_captures.json",
+  "sha256": "217659be5fcdb5151e2ff5f7f0a119aebe18a6ced3c14fc6e97e4bad1f229cfe"
+ },
+ "parity_rows": [
+  {
+   "actual_port": "strict load_ok=False tolerant load_ok=False err=UNSUPPORTED_VERSION: UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3",
+   "area": "P07-A/B live original GameData (v19) Python codec",
+   "evidence": "py_live_game_run1",
+   "expected_original": "loads live original BCS_SaveGame v19 (Coins=100, AlcoholMax=15, UnlockedDrinkIDs=[10,20], SeenSkillRanks {1:0,2:0,3:0}) and re-saves byte-exact",
+   "fix": "accept/write original SaveDataVersion (v19 GameData, v1 SystemData); preserve all properties byte-exact",
+   "id": "LIVE-GD-PY",
+   "root_cause": "tools/gameplay/bcs_save_codec.py _validate_save_data_version hardcodes SaveDataVersion cap 3 (real original live save is v19)",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "parse_ok=True roundtrip_byte_exact=True props=['SaveDataVersion', 'UnlockedDrinkIDs', 'SeenSkillRanks', 'AlcoholMax', 'Coins', 'LastSavedTime']",
+   "area": "P07-A live original GameData GVAS container (Python generic)",
+   "evidence": "py_live_game_run1",
+   "expected_original": "valid GVAS with 6 ordered properties; generic parse+serialize byte-exact",
+   "fix": null,
+   "id": "LIVE-GD-CONTAINER",
+   "root_cause": null,
+   "severity": null,
+   "verdict": "PASS"
+  },
+  {
+   "actual_port": "ok=0 UnsupportedVersion: BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3",
+   "area": "P07-A/B live original GameData (v19) C++ dg_save codec",
+   "evidence": "cpp_live_game_run1",
+   "expected_original": "load_bcs_savegame_file accepts the live original v19 capture and save_bcs_savegame_file reproduces it byte-exact",
+   "fix": "make C++ BCS_SaveGame v19 load/save original-faithful (preserve properties + byte-exact round-trip)",
+   "id": "LIVE-GD-CPP",
+   "root_cause": "C++ typed loader refuses SaveDataVersion 19 (bcs_save.cpp kCurrentBcsSaveDataVersion=3) and serializer refuses >3",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "ok=0 version=None ticks=None roundtrip_byte_exact=None err=UnsupportedVersion",
+   "area": "P07-A/B live original GameData run2 C++ codec",
+   "evidence": "cpp_live_game_run2",
+   "expected_original": "run2 (only LastSavedTime 5 bytes differ: ticks=639343730284250000) loads and re-saves byte-exact",
+   "fix": "same fix as LIVE-GD-CPP",
+   "id": "LIVE-GD-RUN2-CPP",
+   "root_cause": "same SaveDataVersion cap as run1",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "ok=1 version=1 culture=en roundtrip_byte_exact=1 sha=7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "area": "P07-A live original SystemData (v1/en) C++ codec",
+   "evidence": "cpp_live_system",
+   "expected_original": "loads v1 CultureName=en and re-saves the 1,866 B live original byte-exact",
+   "fix": null,
+   "id": "LIVE-SYS-CPP",
+   "root_cause": null,
+   "severity": null,
+   "verdict": "PASS"
+  },
+  {
+   "actual_port": "load_ok=True version=1 culture=en roundtrip_byte_exact=True",
+   "area": "P07-A live original SystemData (v1/en) Python codec",
+   "evidence": "py_live_system",
+   "expected_original": "loads v1/en and round-trips byte-exact",
+   "fix": null,
+   "id": "LIVE-SYS-PY",
+   "root_cause": null,
+   "severity": null,
+   "verdict": "PASS"
+  },
+  {
+   "actual_port": "ok=0 version=None roundtrip_byte_exact=None err=UnsupportedVersion: unsupported GVAS FileVersion 4 (host loader accepts only 3)",
+   "area": "P07-D/A GVAS FileVersion=4 C++ loader policy",
+   "evidence": "cpp_fixture_file_version4",
+   "expected_original": "original loader 0x142890130 accepts FileVersion>=3 with no ==3/upper bound (agent-46 probe 47/47); v4 fixture loads and re-saves byte-exact",
+   "fix": "add an original-tolerant GVAS LoadPolicy/loader path accepting FileVersion>=3 while preserving header file_version",
+   "id": "FILEVERSION4-CPP",
+   "root_cause": "src/save/src/gvas.cpp:910 checks file_version != kGvasFileVersion (3) and gvas.hpp exposes no tolerant LoadPolicy",
+   "severity": "medium",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "strict_ok=False strict_err=UNSUPPORTED_VERSION tolerant_ok=True roundtrip_byte_exact=True",
+   "area": "P07-D/A GVAS FileVersion=4 Python tolerant policy",
+   "evidence": "py_fixture_file_version4",
+   "expected_original": "strict policy refuses; ORIGINAL_TOLERANT_POLICY accepts FileVersion=4 and round-trips byte-exact",
+   "fix": null,
+   "id": "FILEVERSION4-PY-TOLERANT",
+   "root_cause": null,
+   "severity": null,
+   "verdict": "PASS"
+  },
+  {
+   "actual_port": "ok=0 version=None err=UnsupportedVersion: BCS_SaveGame.SaveDataVersion 4 is newer than supported version 3",
+   "area": "P07-A SaveDataVersion>3 C++ loader policy",
+   "evidence": "cpp_fixture_future_data_version",
+   "expected_original": "original live writer emits SaveDataVersion 19 / SystemData 1; fixture SaveDataVersion=4 must not be refused by an artificial cap 3",
+   "fix": "remove/lift the SaveDataVersion>3 refusal on load and preserve the stored value on save",
+   "id": "FUTURE-DATAVERSION-CPP",
+   "root_cause": "kCurrentBcsSaveDataVersion = 3 used as a hard load/save refusal (port-only invention; original wrote v19)",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "strict_ok=False err=UNSUPPORTED_VERSION",
+   "area": "P07-A SaveDataVersion>3 Python loader policy",
+   "evidence": "py_fixture_future_data_version",
+   "expected_original": "SaveDataVersion=4 loads (no artificial cap 3)",
+   "fix": "lift the cap; preserve SaveDataVersion value on save",
+   "id": "FUTURE-DATAVERSION-PY",
+   "root_cause": "bcs_save_codec.py _validate_save_data_version raises UNSUPPORTED_VERSION for >3",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "truncated=ParseError bad_magic=InvalidEnvelope corrupt_ini_parse_ok=False",
+   "area": "P07-D corrupt inputs negative controls (C++ GVAS + corrupt INI)",
+   "evidence": "cpp_corrupt_truncated,cpp_corrupt_bad_magic,py_fixture_corrupt_ini",
+   "expected_original": "truncated GVAS, bad-magic GVAS and malformed INI are rejected with explicit errors (no crash/accept)",
+   "fix": null,
+   "id": "CORRUPT-NEGATIVE",
+   "root_cause": null,
+   "severity": null,
+   "verdict": "PASS"
+  },
+  {
+   "actual_port": "parse_ok=1 lines=81 sections=4 keys=72 bcs_section_keys=58 unknown_keys=42 crlf=81 metadata=1 reserialize_exact=1 typed_ok=1 borderless=960x720",
+   "area": "P07-A live original GameUserSettings.ini C++ parser",
+   "evidence": "cpp_ini_original_live",
+   "expected_original": "parses 81 CRLF lines/4 sections/72 keys/58 keys in the BCS_GameUserSettings section (16 typed + 42 inherited UGameUserSettings keys reported unknown)/;METADATA, byte-exact reserialize, typed BCS values (Borderless 960x720)",
+   "fix": null,
+   "id": "INI-ORIGINAL-LOAD",
+   "root_cause": null,
+   "severity": null,
+   "verdict": "PASS"
+  },
+  {
+   "actual_port": "port default write: 464 B lines=17 sections=1 keys=16 crlf=17 metadata=False borderless=[0, 0]",
+   "area": "P07-A GameUserSettings.ini port writer vs live original",
+   "evidence": "py_ini_port_default_write",
+   "expected_original": "original live INI: 81 lines/4 sections/72 keys/;METADATA/CRLF; writer should preserve/emit original-faithful structure and reflect active resolution",
+   "fix": "decide/document original-faithful INI writer (header/engine sections/active resolution) or record as explicit byte-layout deviation; at minimum do not claim byte parity",
+   "id": "INI-PORT-WRITE",
+   "root_cause": "Python/C++ apply_bcs_game_user_settings_to_ini only emits the 16 BCS keys in one section and no ;METADATA/ScalabilityGroups/engine keys; BorderlessRenderResolution remains class default (0,0)",
+   "severity": "medium",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "init_ok=1 save_load_ok=1 files=['save/profile.sav:44475253', 'save/profile.sav.bak:44475253'] dgrs_files=2 saves=2 loads=2",
+   "area": "P07-A PS4 RuntimeEngine fresh save/load persistence backend",
+   "evidence": "rt_fresh,rt_fresh.files",
+   "expected_original": "RuntimeEngine persists original BCS files at the configured save root: GameData.sav (GVAS), SystemData.sav (GVAS), GameUserSettings.ini; no legacy DGRS files",
+   "fix": "wire RuntimeEngine persistence onto the recovered BCS GVAS/INI codec + PS4 BCS paths (GameData/ChallengeData/SystemData.sav, GameUserSettings.ini); remove DGRS backend from the PS4 runtime path",
+   "id": "RT-FRESH-BCS",
+   "root_cause": "src/ps4_app/runtime_engine.cpp builds dg::persistence::PersistenceService over DGRS stores (legacy clean-room schema/paths); zero BCS/GVAS references under src/ps4_app",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "no SystemData.sav at save root (fresh RuntimeEngine wrote DGRS legacy files only)",
+   "area": "P07-A PS4 fresh SystemData vs live original (v1/en 1,866 B)",
+   "evidence": "rt_fresh,py_live_system",
+   "expected_original": "SystemData.sav matches live original schema/value: SaveDataVersion=1, CultureName='en'",
+   "fix": "write original-compatible SystemData (SaveDataVersion=1, CultureName='en') and keep boot culture acceptance in sync",
+   "id": "RT-FRESH-SYSTEMDATA",
+   "root_cause": "port writes v3 en-US / bcs_system_culture.sav fixture; original live writes v1 en",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "no GameUserSettings.ini at save root (fresh RuntimeEngine wrote DGRS legacy files only)",
+   "area": "P07-A PS4 fresh GameUserSettings.ini vs live original (2,232 B/4 sections/72 keys)",
+   "evidence": "rt_fresh,py_ini_original_live",
+   "expected_original": "original-faithful INI structure (with ;METADATA, ScalabilityGroups and engine/subsystem sections)",
+   "fix": "write/read BCS GameUserSettings.ini through the recovered INI codec",
+   "id": "RT-FRESH-INI",
+   "root_cause": "PS4 runtime uses legacy DGRS config/settings.sav instead of GameUserSettings.ini",
+   "severity": "medium",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "init_ok=1 start_ok=1 init_has_game_save=0 loads=1 boot_phase=title boot_language=en last_error='' files=['GameData.sav:47564153', 'GameUserSettings.ini:3b4d4554', 'SystemData.sav:47564153']",
+   "area": "P07-A/D PS4 RuntimeEngine startup over original live GameData/SystemData/INI",
+   "evidence": "rt_seeded_original,rt_seeded_original.files",
+   "expected_original": "RuntimeEngine sees the original live BCS saves (has_game_save=true) and boots to title with saved CultureName=en (no spurious language picker)",
+   "fix": "load BCS GameData/SystemData/INI from PS4 BCS root; accept v19/v1; preserve original files (no destructive rewrite)",
+   "id": "RT-SEEDED-ORIGINAL",
+   "root_cause": "PersistenceService probes only legacy DGRS paths (save/save/profile.sav); the live original GameData.sav/SystemData.sav at the BCS root are ignored/unreadable, and GameData v19 is refused by the cap-3 gate",
+   "severity": "high",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "init_ok=1 init_has_game_save=1 files=['save/profile.sav:44475253', 'save/profile.sav.bak:44475253']",
+   "area": "P07-D legacy DrunkenGoddessReflux/DGRS save transition",
+   "evidence": "rt_seeded_legacy,rt_seeded_legacy.files",
+   "expected_original": "legacy DGRS profile/challenge/system data from an existing PS4 install is migrated/converted to BCS GameData.sav (GVAS) on first boot (or an explicit documented policy)",
+   "fix": "implement explicit legacy DGRS -> BCS conversion/migration with defaults for the 5 BCS-only fields and sentinel/inversion rules (agent-46 mapping audit), or document deprecated legacy state with evidence",
+   "id": "RT-SEEDED-LEGACY",
+   "root_cause": "no BCS<->legacy conversion/migration exists; RuntimeEngine only reads DGRS files (original Windows legacy scan 0x1461b0cf0 is a pure file move, not a DGRS loader)",
+   "severity": "medium",
+   "verdict": "MISMATCH"
+  },
+  {
+   "actual_port": "bcs_paths_for_ps4(override='.').legacy_save_root=''",
+   "area": "P07-D PS4 BCS path builder legacy_save_root wiring",
+   "evidence": "cpp_ini_original_live",
+   "expected_original": "original Windows builder 0x1461b1090 populates the legacy root and runs scan 0x1461b0cf0 once; PS4 path builder must at least define the legacy location/policy",
+   "fix": "populate legacy_save_root / document the PS4-specific legacy scan policy (console path is console-PENDING)",
+   "id": "PS4-PATHS-LEGACY-SCAN",
+   "root_cause": "src/save/src/bcs_paths.cpp leaves legacy_save_root empty on PS4; no runtime consumer of legacy scan exists",
+   "severity": "medium",
+   "verdict": "MISMATCH"
+  }
+ ],
+ "python": {
+  "py_fixture_corrupt_ini": {
+   "error": {
+    "code": "PARSE_ERROR",
+    "message": "PARSE_ERROR: INI line 3: malformed line 'this line has no equals sign' (expected section, key=value, comment or blank)"
+   },
+   "parse_ok": false
+  },
+  "py_fixture_file_version4": {
+   "input_bytes": 1763,
+   "input_sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+   "strict_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: FileVersion 4 refused by strict policy (expected 3)"
+   },
+   "strict_load_ok": false,
+   "tolerant_file_version": 4,
+   "tolerant_load_ok": true,
+   "tolerant_save_data_version": 0,
+   "tolerant_save_roundtrip_byte_exact": true
+  },
+  "py_fixture_future_data_version": {
+   "input_bytes": 1812,
+   "input_sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+   "strict_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+   },
+   "strict_load_ok": false,
+   "tolerant_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+   },
+   "tolerant_load_ok": false
+  },
+  "py_fixture_unknown_field": {
+   "error": null,
+   "load_ok": true,
+   "roundtrip_byte_exact": true,
+   "unknown_fields": [
+    "FutureFlag"
+   ]
+  },
+  "py_ini_original_live": {
+   "borderless_render_resolution": [
+    960,
+    720
+   ],
+   "crlf_lines": 81,
+   "has_metadata_comment": true,
+   "input_bytes": 2232,
+   "input_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "key_value_lines": 72,
+   "lines": 81,
+   "look_sensitivity_mouse": 3,
+   "move_key_preset": "WASD",
+   "parse_ok": true,
+   "reserialize_byte_exact": true,
+   "search_field_of_view": 80,
+   "section_count": 4,
+   "sections": [
+    "ScalabilityGroups",
+    "/Script/Bacchus.BCS_GameUserSettings",
+    "/Script/Engine.GameUserSettings",
+    "/Script/Bacchus.BCS_UserSettingsSubsystem"
+   ],
+   "sound_volume_master": 100,
+   "typed_ok": true,
+   "unknown_keys": [
+    "bUseVSync",
+    "bUseDynamicResolution",
+    "ResolutionSizeX",
+    "ResolutionSizeY",
+    "LastUserConfirmedResolutionSizeX",
+    "LastUserConfirmedResolutionSizeY",
+    "FullscreenMode",
+    "LastConfirmedFullscreenMode",
+    "PreferredFullscreenMode",
+    "DisplayID",
+    "DisplayIndex",
+    "LastUserConfirmedDisplayID",
+    "LastUserConfirmedDisplayIndex",
+    "Version",
+    "AudioQualityLevel",
+    "LastConfirmedAudioQualityLevel",
+    "FrameRateLimit",
+    "DynamicResolutionFrameTarget",
+    "DesiredScreenWidth",
+    "DesiredScreenHeight",
+    "LastUserConfirmedDesiredScreenWidth",
+    "LastUserConfirmedDesiredScreenHeight",
+    "LastRecommendedScreenWidth",
+    "LastRecommendedScreenHeight",
+    "LastCPUBenchmarkResult",
+    "LastGPUBenchmarkResult",
+    "LastCPUBenchmarkSteps",
+    "LastGPUBenchmarkSteps",
+    "LastGPUBenchmarkMultiplier",
+    "bUseHDRDisplayOutput",
+    "bUseHDRDisplayCalibration",
+    "HDRDisplayOutputNits",
+    "HDRPaperWhiteNits",
+    "HDRUILuminanceNits",
+    "bIsHDRUILuminanceSeparate"
+   ]
+  },
+  "py_ini_port_default_write": {
+   "borderless_render_resolution": [
+    0,
+    0
+   ],
+   "bytes": 464,
+   "crlf_lines": 17,
+   "has_metadata_comment": false,
+   "key_value_lines": 16,
+   "lines": 17,
+   "section_count": 1,
+   "sections": [
+    "/Script/Bacchus.BCS_GameUserSettings"
+   ],
+   "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+  },
+  "py_live_game_run1": {
+   "generic_parse_ok": true,
+   "generic_property_names": [
+    "SaveDataVersion",
+    "UnlockedDrinkIDs",
+    "SeenSkillRanks",
+    "AlcoholMax",
+    "Coins",
+    "LastSavedTime"
+   ],
+   "generic_reserialize_byte_exact": true,
+   "input_bytes": 2190,
+   "input_sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+   "strict_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+   },
+   "strict_load_ok": false,
+   "tolerant_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+   },
+   "tolerant_load_ok": false
+  },
+  "py_live_game_run2": {
+   "generic_parse_ok": true,
+   "generic_property_names": [
+    "SaveDataVersion",
+    "UnlockedDrinkIDs",
+    "SeenSkillRanks",
+    "AlcoholMax",
+    "Coins",
+    "LastSavedTime"
+   ],
+   "generic_reserialize_byte_exact": true,
+   "input_bytes": 2190,
+   "input_sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+   "strict_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+   },
+   "strict_load_ok": false,
+   "tolerant_load_error": {
+    "code": "UNSUPPORTED_VERSION",
+    "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+   },
+   "tolerant_load_ok": false
+  },
+  "py_live_system": {
+   "culture_name": "en",
+   "input_bytes": 1866,
+   "input_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "load_ok": true,
+   "roundtrip_byte_exact": true,
+   "roundtrip_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "save_data_version": 1,
+   "save_ok": true,
+   "unknown_fields": []
+  },
+  "py_ps4_paths": {
+   "legacy_candidates": [
+    "C:/Users/runneradmin/AppData/LocalLow/AllianceArts/DrunkenGoddessReflux/GameData.sav",
+    "C:/Users/runneradmin/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/GameData.sav"
+   ],
+   "settings_path": "/data/DrunkenGoddessReflux/GameUserSettings.ini",
+   "slot_path": "/data/DrunkenGoddessReflux/GameData.sav"
+  }
+ },
+ "reconstructed_live": {
+  "captures": {
+   "GameData_live_run1.sav": {
+    "bytes": 2190,
+    "matches_recorded_live": true,
+    "recorded_live_sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+    "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+   },
+   "GameData_live_run2.sav": {
+    "bytes": 2190,
+    "matches_recorded_live": true,
+    "recorded_live_sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+    "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+   },
+   "SystemData_live.sav": {
+    "bytes": 1866,
+    "matches_recorded_live": true,
+    "recorded_live_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+    "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+   }
+  },
+  "ini_crlf": {
+   "bytes": 2232,
+   "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+  }
+ },
+ "schema": "fix10-agent33.live-capture-probe/1",
+ "summary": {
+  "mismatch": 13,
+  "pass": 6,
+  "rows": 19,
+  "verdict": "MISMATCH"
+ },
+ "tree": {
+  "audited_sources": {
+   "src/persistence/src/paths.cpp": {
+    "bytes": 3358,
+    "sha256": "0342d39bb943b87767248a02a8c8701bee1ff4a31f71b390dba7215c73c06a84"
+   },
+   "src/persistence/src/service.cpp": {
+    "bytes": 64183,
+    "sha256": "7f17d2dfd328e82ff47da5bbf2c5ff6e7eb38eac2fdb8f7e6dacc641866ff819"
+   },
+   "src/ps4_app/runtime_engine.cpp": {
+    "bytes": 37888,
+    "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+   },
+   "src/ps4_app/runtime_engine.h": {
+    "bytes": 10205,
+    "sha256": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+   },
+   "src/save/include/dg/save/bcs_paths.hpp": {
+    "bytes": 3248,
+    "sha256": "70bc4561e439fd3e5ef466d7644e897027ffc1bd8a2a9c057700001cc476df41"
+   },
+   "src/save/include/dg/save/bcs_save.hpp": {
+    "bytes": 16110,
+    "sha256": "ad34a41e10a5eb768f2687748bbcbabe74047c8d6cded7d53e3019a593b96e9c"
+   },
+   "src/save/include/dg/save/gvas.hpp": {
+    "bytes": 7868,
+    "sha256": "e95a9e4c0a6e5e1c08111ed0ed8e9e0696600352c0cca952f9db0d8faf0abed5"
+   },
+   "src/save/src/bcs_paths.cpp": {
+    "bytes": 3682,
+    "sha256": "f64152a9413b0416defa9ad9e2863bf457a7e36381b47ef385ca4fb274efff2e"
+   },
+   "src/save/src/bcs_save.cpp": {
+    "bytes": 71929,
+    "sha256": "41cc89ad942d3ede48e46b19adfb933a4ca5f99c23cd7e518baf4c7f1043d536"
+   },
+   "src/save/src/bcs_settings_ini.cpp": {
+    "bytes": 22164,
+    "sha256": "0709b7c44429a80a82a16539924b65f3bb980746a71f750c2d48f2beb778c077"
+   },
+   "src/save/src/gvas.cpp": {
+    "bytes": 46350,
+    "sha256": "67a36d346132380087bcb34b7a7ca91c0a1b182144879c1fa1af8a5e610ae0a3"
+   },
+   "tools/gameplay/bcs_save_codec.py": {
+    "bytes": 81811,
+    "sha256": "7330025dd32aad82cb2d6fa4215b70352f47c2b4b384631797c628f4fb61361f"
+   }
+  }
+ }
+}

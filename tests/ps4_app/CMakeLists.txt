@@ -65,6 +65,24 @@ if(NOT DG_TARGET_PS4 AND TARGET dg_runtime_app AND TARGET dg_gameplay_session)
   add_test(NAME dg_ps4_runtime_real_flow_tests COMMAND dg_ps4_runtime_real_flow_tests)
 endif()
 
+# fix10 helper agent-33: independent original-vs-port BCS save/persistence
+# probe (evidence-gathering executable, deliberately NOT registered with
+# ctest because it reports MISMATCH rows on an unfixed tree). Drives the real
+# dg_save BCS codec and the real RuntimeEngine persistence flow.
+add_executable(dg_fix10_agent33_live_save_probe test_fix10_agent33_live_save_probe.cpp)
+target_link_libraries(dg_fix10_agent33_live_save_probe PRIVATE
+  dg_ps4_app
+  dg_save
+  dg_warnings
+)
+target_compile_features(dg_fix10_agent33_live_save_probe PRIVATE cxx_std_17)
+set_target_properties(dg_fix10_agent33_live_save_probe PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+  target_compile_options(dg_fix10_agent33_live_save_probe PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_fix10_agent33_live_save_probe PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+
 # p28 RuntimeEngine host test (owner): composes the real recovered modules
 # behind RuntimeEngine, drives all nine canonical flow states, checks the
 # recovered EventScript/persistence paths and the explicit no-assets overlay
