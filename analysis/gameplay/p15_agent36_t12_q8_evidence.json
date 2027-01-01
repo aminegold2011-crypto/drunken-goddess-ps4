@@ -1,0 +1,2100 @@
+{
+  "q8": {
+    "exe_verification": {
+      "calls": {
+        "AchieveEnding.exec.call_AchieveEnding": {
+          "call_va": 5449917329,
+          "expected_va": 5450518944,
+          "ok": true,
+          "target_va": 5450518944
+        },
+        "HideEnding.exec.call_wait_bind": {
+          "call_va": 5449970114,
+          "expected_va": 5440559936,
+          "ok": true,
+          "target_va": 5440559936
+        },
+        "HideEnding.exec.call_widget_hide": {
+          "call_va": 5449970034,
+          "expected_va": 5450078064,
+          "ok": true,
+          "target_va": 5450078064
+        },
+        "ShowEnding.exec.call_wait_bind": {
+          "call_va": 5450000659,
+          "expected_va": 5440559936,
+          "ok": true,
+          "target_va": 5440559936
+        },
+        "ShowEnding.exec.call_widget_show": {
+          "call_va": 5450000580,
+          "expected_va": 5450079856,
+          "ok": true,
+          "target_va": 5450079856
+        }
+      },
+      "counts": {
+        "calls": 5,
+        "functions": 37,
+        "patterns": 22,
+        "vtable_slots": 13,
+        "vtables": 5
+      },
+      "functions": {
+        "AchieveEnding_class_reg": {
+          "ok": true,
+          "sha256": "0c5c78340f0573724f60b75d0c6c9a274deeb819ae6ed05c7dd5b9b01cbdb054",
+          "size": 221,
+          "va": 5449184512
+        },
+        "AchieveEnding_ctor": {
+          "ok": true,
+          "sha256": "d1e4b54b72971a2be3ea5c199a3a18b9fe348830661f5eedef89172e9b7f377c",
+          "size": 32,
+          "va": 5449916768
+        },
+        "AchieveEnding_exec": {
+          "ok": true,
+          "sha256": "470dfcd08d3572ec4ed0426d1c7d3b5bc997754e64c7a223401388473e45a436",
+          "size": 32,
+          "va": 5449916816
+        },
+        "AchievementSubsystem_static_class": {
+          "ok": true,
+          "sha256": "8a3a2a84176b0b55152089615b5c87b40cf7b02f4ec869896299e40b73f0b308",
+          "size": 225,
+          "va": 5449184944
+        },
+        "AssetSource_resolve": {
+          "ok": true,
+          "sha256": "3cb0c3314a532d21577b8d6c17bc89d9346bb59d05cb8dd6004c8bfbe22434a3",
+          "size": 32,
+          "va": 5440523184
+        },
+        "BCS_ChobiCommand_class_reg": {
+          "ok": true,
+          "sha256": "fa89945d27d046e9d31288651045b2ab29f2af6a9b9cd54eacd07a75067969e1",
+          "size": 225,
+          "va": 5449182624
+        },
+        "BCS_ChobiCommand_ctor": {
+          "ok": true,
+          "sha256": "120c8bb75b0d4ac788d5f792bef378ac36c1b5773cca14e229e667c8e5a98b2b",
+          "size": 32,
+          "va": 5449802544
+        },
+        "Base_exec_slot84": {
+          "ok": true,
+          "sha256": "4d3f4816cc6b78e085eec7f838a20bac98aa8937acdca772f7ff64a8723b2098",
+          "size": 32,
+          "va": 5440562944
+        },
+        "CBS_Command_wait_complete": {
+          "ok": true,
+          "sha256": "891b37bbaf140e863ae4abad8686db879f1030cd611793b7e7ac257badb88148",
+          "size": 32,
+          "va": 5449803520
+        },
+        "ChobiSettings_singleton": {
+          "ok": true,
+          "sha256": "e69b89c87f86c1514c895b2537f964eac351b42f8a2e7d45aa55287766e62259",
+          "size": 32,
+          "va": 5449376144
+        },
+        "Delegate_unbind": {
+          "ok": true,
+          "sha256": "bd6792097299608f18bdaa97b937b2c27a7f7bb5982ce01967b7fe323719d51d",
+          "size": 32,
+          "va": 5387021504
+        },
+        "EndingWidget_register_check": {
+          "ok": true,
+          "sha256": "2687a434ed4000192381cdf7be00f73131633a271b5bf800abbf317c91288275",
+          "size": 32,
+          "va": 5433478976
+        },
+        "EndingWidget_static_class": {
+          "ok": true,
+          "sha256": "8e8f9862f0cca8e87ffad579dd201d04920012ab95df730d3e95e183eefe072a",
+          "size": 32,
+          "va": 5449351824
+        },
+        "HideEnding_callback": {
+          "ok": true,
+          "sha256": "a6968be5c64c5b36b4a7764adb3e76788c86b9620fe6fd1eee77ba559293a8c2",
+          "size": 32,
+          "va": 5449970160
+        },
+        "HideEnding_class_reg": {
+          "ok": true,
+          "sha256": "03ef065d311ae3f22e01d4fa6033b436f83d1a7c47bdcf0aef65eae92270233e",
+          "size": 221,
+          "va": 5449202368
+        },
+        "HideEnding_ctor": {
+          "ok": true,
+          "sha256": "79a0cc1f64bf6682d1e951e4acaf85f423e5a4bbabeaeea6d323f72ec0573491",
+          "size": 32,
+          "va": 5449969536
+        },
+        "HideEnding_exec": {
+          "ok": true,
+          "sha256": "c54e75f58c85a928f3591796132d663d0a93b3c1bd71216e6da22132fc7d48d7",
+          "size": 32,
+          "va": 5449969680
+        },
+        "HideEnding_widget_hide": {
+          "ok": true,
+          "sha256": "fc215eaf4b569276bb766d9efc5de5c91dfa60b27b1492bcf529ab118de252ff",
+          "size": 32,
+          "va": 5450078064
+        },
+        "Image_instanced_resolve": {
+          "ok": true,
+          "sha256": "2bab277cba66049e3d6fc1caedea03cb2f2a6342f3491eb7d8af97bd358e291a",
+          "size": 32,
+          "va": 5440553872
+        },
+        "Image_instanced_resolve_impl": {
+          "ok": true,
+          "sha256": "96ac49870de765a5e5220e3779b27e135a612cac567fcf584a4955c71f52ff89",
+          "size": 32,
+          "va": 5440554352
+        },
+        "Key_build_helper": {
+          "ok": true,
+          "sha256": "31a20ff47a98b10c8fc0ed889fe8964409cbe27aad3a8abeae95f10fe781ff3c",
+          "size": 32,
+          "va": 5447765856
+        },
+        "PlayerProgressSubsystem_class_reg": {
+          "ok": true,
+          "sha256": "8b5b0bca68df94a109675a00689bf7ae1362cfcc210cce537bf13072686f5f4a",
+          "size": 225,
+          "va": 5449431616
+        },
+        "PlayerProgress_AchieveEnding": {
+          "ok": true,
+          "sha256": "5cb85668e5441aaccde90fbc1694a671e02d35dd8fde6a20294164072107e33f",
+          "size": 32,
+          "va": 5450518944
+        },
+        "ShowEnding_callback": {
+          "ok": true,
+          "sha256": "f441a04625b2847b1614003014ee10e0fa221b0b7e55a9011b06cf98e31d349a",
+          "size": 32,
+          "va": 5450000704
+        },
+        "ShowEnding_class_reg": {
+          "ok": true,
+          "sha256": "1213f50ba50bb8d1ad3752eb662f9ae059decd1dd6771e421868655355dc1dd8",
+          "size": 221,
+          "va": 5449267824
+        },
+        "ShowEnding_ctor": {
+          "ok": true,
+          "sha256": "f74120b5f31a2f1d54d208ecc6a1d26142bae83a38b3abb22adb5104c58895b3",
+          "size": 32,
+          "va": 5449999648
+        },
+        "ShowEnding_exec": {
+          "ok": true,
+          "sha256": "25b5b2dd94e2747636df3ff00e4f1ebcf3cbff6b05cf70323d8e1705fc5f0d34",
+          "size": 32,
+          "va": 5449999888
+        },
+        "ShowEnding_widget_show": {
+          "ok": true,
+          "sha256": "08f366366d5a872b6399e99eb35d5196c55dc6fb8c665337e0ebec1afffca7c3",
+          "size": 32,
+          "va": 5450079856
+        },
+        "StartSearchMode_class_reg": {
+          "ok": true,
+          "sha256": "310763b0c103b4b1c3679ff01573c54d8930b848a96d3d8353fe7a07f9b0e1bd",
+          "size": 221,
+          "va": 5449311536
+        },
+        "Subsystem_lookup": {
+          "ok": true,
+          "sha256": "68a332ca0c1a96c7ca7451f31650f1bf8b480cde66e1c9ef114f7f22d203c09d",
+          "size": 32,
+          "va": 5418021600
+        },
+        "Texture2D_static_class": {
+          "ok": true,
+          "sha256": "390a0e2faeb866d0df2551e7dbc26b77b9190570ea0580bfa93bcdceff2c0d05",
+          "size": 32,
+          "va": 5418116096
+        },
+        "UserWidget_static_class": {
+          "ok": true,
+          "sha256": "b5cab3e37ef51525e4aecfc60fc446febd285946afe1cc5b5fd4e481b5f181ce",
+          "size": 32,
+          "va": 5433450656
+        },
+        "Wait_bind_helper": {
+          "ok": true,
+          "sha256": "c38a1c7670e23be99695263cced24c8884e1fcd0fc526f922ee26e83d55d7ab9",
+          "size": 32,
+          "va": 5440559936
+        },
+        "Wait_start": {
+          "ok": true,
+          "sha256": "5310cdcc55c49435b0a02a2758c6027fd5673c7119b6be1d42c9e3dff0e827d9",
+          "size": 32,
+          "va": 5449802704
+        },
+        "Widget_create_helper": {
+          "ok": true,
+          "sha256": "4c1fd0a6fa7f7f0e632a36110110b486375e061b42989da37e5f28a56a8bb1cd",
+          "size": 32,
+          "va": 5449850000
+        },
+        "Widget_find_by_name": {
+          "ok": true,
+          "sha256": "d6e3464081f304b03488569032a64384596e5fad9dce67984c94c28331e88775",
+          "size": 32,
+          "va": 5449850720
+        },
+        "Widget_get_or_create": {
+          "ok": true,
+          "sha256": "b9fbe5ac845ea416bcd68f8d3fa9542ff0f05bf34560649fc7d297b9078c0db4",
+          "size": 32,
+          "va": 5449850176
+        }
+      },
+      "patterns": {
+        "AchieveEnding.ctor.EndingID_default_0": {
+          "bytes": "c7839800000000000000",
+          "ok": true,
+          "va": 5449916789
+        },
+        "AchieveEnding.exec.ActiveEndingID_load": {
+          "bytes": "8bbe98000000",
+          "ok": true,
+          "va": 5449917105
+        },
+        "AchieveEnding.exec.EndingID_gt_zero_guard": {
+          "bytes": "85ff0f8e",
+          "ok": true,
+          "va": 5449917111
+        },
+        "AchieveEnding.exec.entry_flag_byte": {
+          "bytes": "3859187505",
+          "ok": true,
+          "va": 5449917236
+        },
+        "AchieveEnding.exec.entry_id_cmp": {
+          "bytes": "3979207410",
+          "ok": true,
+          "va": 5449917241
+        },
+        "AchieveEnding.exec.getworld_vtable": {
+          "bytes": "ff90700100",
+          "ok": true,
+          "va": 5449916846
+        },
+        "HideEnding.ctor.FadeKeep_zero": {
+          "bytes": "48898398000000",
+          "ok": true,
+          "va": 5449969569
+        },
+        "HideEnding.ctor.Wait_default_true": {
+          "bytes": "c683a000000001",
+          "ok": true,
+          "va": 5449969557
+        },
+        "HideEnding.exec.FadeSeconds_xmm1": {
+          "bytes": "f30f108b98000000",
+          "ok": true,
+          "va": 5449970026
+        },
+        "HideEnding.exec.KeepBackSeconds_xmm2": {
+          "bytes": "f30f10939c000000",
+          "ok": true,
+          "va": 5449970015
+        },
+        "HideEnding.exec.Wait_test": {
+          "bytes": "80bba00000",
+          "ok": true,
+          "va": 5449970039
+        },
+        "HideEnding.exec.widget_instant_test": {
+          "bytes": "80bfb40300",
+          "ok": true,
+          "va": 5449970048
+        },
+        "ShowEnding.ctor.FadeSeconds_default_0.5": {
+          "bytes": "c783d80000000000003f",
+          "ok": true,
+          "va": 5449999722
+        },
+        "ShowEnding.ctor.FocusX_default_0.5": {
+          "bytes": "c783e40000000000003f",
+          "ok": true,
+          "va": 5449999766
+        },
+        "ShowEnding.ctor.FocusY_default_0.5": {
+          "bytes": "c783e80000000000003f",
+          "ok": true,
+          "va": 5449999776
+        },
+        "ShowEnding.ctor.Layout_default_0": {
+          "bytes": "c683dc00000000",
+          "ok": true,
+          "va": 5449999749
+        },
+        "ShowEnding.ctor.Wait_default_true": {
+          "bytes": "c683ec00000001",
+          "ok": true,
+          "va": 5449999786
+        },
+        "ShowEnding.ctor.Zoom_default_1.0": {
+          "bytes": "c783e00000000000803f",
+          "ok": true,
+          "va": 5449999756
+        },
+        "ShowEnding.exec.Focus_pair_cvtps2pd": {
+          "bytes": "0f5a83e400000048",
+          "ok": true,
+          "va": 5450000489
+        },
+        "ShowEnding.exec.Wait_test": {
+          "bytes": "4438b3ec00",
+          "ok": true,
+          "va": 5450000585
+        },
+        "ShowEnding.exec.store_ActiveWidget": {
+          "bytes": "4889bbf000000048",
+          "ok": true,
+          "va": 5450000623
+        },
+        "ShowEnding.exec.widget_instant_test": {
+          "bytes": "4438b7b403",
+          "ok": true,
+          "va": 5450000594
+        }
+      },
+      "vtables": {
+        "AchieveEnding": {
+          "ok": true,
+          "slots": {
+            "0": {
+              "expected_va": 5449235232,
+              "offset": 0,
+              "ok": true,
+              "target_va": 5449235232
+            },
+            "84": {
+              "expected_va": 5449916816,
+              "offset": 672,
+              "ok": true,
+              "target_va": 5449916816
+            },
+            "85": {
+              "expected_va": 5449802656,
+              "offset": 680,
+              "ok": true,
+              "target_va": 5449802656
+            }
+          },
+          "vtable_va": 5494923976
+        },
+        "BCS_ChobiCommand": {
+          "ok": true,
+          "slots": {
+            "84": {
+              "expected_va": 5440562944,
+              "offset": 672,
+              "ok": true,
+              "target_va": 5440562944
+            },
+            "85": {
+              "expected_va": 5449802656,
+              "offset": 680,
+              "ok": true,
+              "target_va": 5449802656
+            }
+          },
+          "vtable_va": 5494923176
+        },
+        "CBS_Command": {
+          "ok": true,
+          "slots": {
+            "84": {
+              "expected_va": 5440562944,
+              "offset": 672,
+              "ok": true,
+              "target_va": 5440562944
+            },
+            "85": {
+              "expected_va": 5440561856,
+              "offset": 680,
+              "ok": true,
+              "target_va": 5440561856
+            }
+          },
+          "vtable_va": 5491795224
+        },
+        "HideEnding": {
+          "ok": true,
+          "slots": {
+            "0": {
+              "expected_va": 5449236160,
+              "offset": 0,
+              "ok": true,
+              "target_va": 5449236160
+            },
+            "84": {
+              "expected_va": 5449969680,
+              "offset": 672,
+              "ok": true,
+              "target_va": 5449969680
+            },
+            "85": {
+              "expected_va": 5449969600,
+              "offset": 680,
+              "ok": true,
+              "target_va": 5449969600
+            }
+          },
+          "vtable_va": 5494955968
+        },
+        "ShowEnding": {
+          "ok": true,
+          "slots": {
+            "0": {
+              "expected_va": 5449300000,
+              "offset": 0,
+              "ok": true,
+              "target_va": 5449300000
+            },
+            "84": {
+              "expected_va": 5449999888,
+              "offset": 672,
+              "ok": true,
+              "target_va": 5449999888
+            },
+            "85": {
+              "expected_va": 5449999808,
+              "offset": 680,
+              "ok": true,
+              "target_va": 5449999808
+            }
+          },
+          "vtable_va": 5495068760
+        }
+      }
+    },
+    "semantics": {
+      "classes": {
+        "BCS_ChobiCommand_AchieveEnding": {
+          "callback_va": null,
+          "class_slot_va": 5514436352,
+          "ctor_va": 5449916768,
+          "exec_flow": [
+            "1. If this->GetWorld() (vtable[0x170]) is null -> return false; gameInstance=[world+0x228]; null -> return false; subsystem collection = [gameInstance+0x100].",
+            "2. progress = SubsystemLookup(collection, BCS_PlayerProgressSubsystem::StaticClass 0x144cfba40) via 0x142f072e0; achievement = SubsystemLookup(collection, BCS_AchievementSubsystem::StaticClass 0x144cbf6b0); if either null -> return false.",
+            "3. EndingID = dword[this+0x98]; if <= 0 skip scan.",
+            "4. Copy BCS_AchievementSubsystem TArray (data [ach+0x68], count [ach+0x70], 0x38-byte elements) with 0x14115d520/0x144cc7d10; scan copy for entry with byte[+0x18]==0 && dword[+0x20]==EndingID; free copy with 0x144cc7f10.",
+            "5. Only if a matching entry was found: call 0x144e051a0(progress, EndingID) = BCS_PlayerProgressSubsystem::AchieveEnding (early-returns if EndingID==0; appends ID to progress+0x158 and [progress+0x3d8]+0x168 TArrays with dedup, sets dirty flag [progress+0x41a], broadcasts, calls 0x14211c740(progress+0xe0, EndingID)).",
+            "6. Wrapper always returns false (al=0)."
+          ],
+          "exec_va": 5449916816,
+          "lookup_name": null,
+          "parent": "BCS_ChobiCommand",
+          "property_layout": [
+            {
+              "default": 0,
+              "name": "EndingID",
+              "offset": 152,
+              "reflected": true,
+              "size": 4,
+              "type": "IntProperty"
+            }
+          ],
+          "record_file_offset": 126090472,
+          "record_name": "UBCS_ChobiCommand_AchieveEnding",
+          "registration_size": 221,
+          "registration_va": 5449184512,
+          "vtable_slot0_va": 5449235232,
+          "vtable_va": 5494923976
+        },
+        "BCS_ChobiCommand_HideEnding": {
+          "callback_va": 5449970160,
+          "class_slot_va": 5514437936,
+          "ctor_va": 5449969536,
+          "exec_flow": [
+            "1. Clear prior wait binding: if ActiveWidget[+0xa8] && handle[+0xb0] -> 0x141176cc0(widget+0x380, handle); zero both.",
+            "2. Widget lookup: settings singleton 0x144cee190 -> lazy [+0x118]; require [mgr+0x118] nonnull and [mgr+0x390]!=0; 0x144d61f60(out, mgr+0x388, 'HideEnding'); result nonnull and IsA UserWidget (0x143dbe0a0).",
+            "3. World resolve: weakref; GetWorld via vtable[0x170]; 0x144d61d40(world,&weak,'HideEnding'); null -> return false (no create fallback); result must be nonnull and IsA BCS_EndingWidget (0x144ce8290).",
+            "4. Call widget hide 0x144d99770(widget, FadeSeconds[+0x98], KeepBackSeconds[+0x9c]); callee sets [+0x3a8]=max(fade,0), [+0x3b0]=max(keepback,0), [+0x3b4]=(fade<=0 instant flag), [+0x3b8]=3 if keepback>0 else 2, computes end time and broadcasts widget+0x380 when instant/non-fade.",
+            "5. Wait: if Wait[+0xa0]==0 -> return false; if widget instant flag [+0x3b4]!=0 -> return false; else ActiveWidget[+0xa8]=widget; 0x144d563d0(this,0.0); 0x144485b40(widget+0x380,&handle,this,0x144d7f1f0); handle->[+0xb0]; return true. Default FadeSeconds=0 => instant => returns false.",
+            "6. Callback 0x144d7f1f0: unbind/zero ActiveWidget+handle, tail-jmp 0x144d56700 (wait-complete notifier)."
+          ],
+          "exec_va": 5449969680,
+          "lookup_name": "HideEnding",
+          "parent": "BCS_ChobiCommand",
+          "property_layout": [
+            {
+              "default": 0.0,
+              "name": "FadeSeconds",
+              "offset": 152,
+              "reflected": true,
+              "size": 4,
+              "type": "FloatProperty"
+            },
+            {
+              "default": 0.0,
+              "name": "KeepBackSeconds",
+              "offset": 156,
+              "reflected": true,
+              "size": 4,
+              "type": "FloatProperty"
+            },
+            {
+              "default": true,
+              "name": "Wait",
+              "offset": 160,
+              "reflected": true,
+              "size": 1,
+              "type": "BoolProperty"
+            },
+            {
+              "default": null,
+              "name": "ActiveWidget",
+              "offset": 168,
+              "reflected": true,
+              "size": 8,
+              "type": "ObjectProperty"
+            },
+            {
+              "default": 0,
+              "name": "WaitDelegateHandle",
+              "offset": 176,
+              "reflected": false,
+              "size": 8,
+              "type": "delegate_handle_private"
+            }
+          ],
+          "record_file_offset": 126129152,
+          "record_name": "UBCS_ChobiCommand_HideEnding",
+          "registration_size": 221,
+          "registration_va": 5449202368,
+          "vtable_slot0_va": 5449236160,
+          "vtable_va": 5494955968
+        },
+        "BCS_ChobiCommand_ShowEnding": {
+          "callback_va": 5450000704,
+          "class_slot_va": 5514440744,
+          "ctor_va": 5449999648,
+          "exec_flow": [
+            "1. Clear prior wait binding: if ActiveWidget[+0xf0] && handle[+0xf8] -> 0x141176cc0(widget+0x380, handle); zero both.",
+            "2. Guard Image: texture = 0x144484390(&this+0x98, this, UTexture2D::StaticClass 0x142f1e400); null -> return false; class-slot IsA check against Texture2D -> fail return false.",
+            "3. Widget lookup: settings singleton 0x144cee190 -> lazy [singleton+0x118] via 0x1413ee610; if present build key 0x144b64f60([mgr+0x118]+0x388) and 0x144d61f60(out,key,'ShowEnding'), else zero-key 0x141178c10 + 0x144d61f60; result must be nonnull and IsA UserWidget (StaticClass 0x143dbe0a0).",
+            "4. World resolve: weakref to found widget; GetWorld via this->vtable[0x170]; 0x144d61d40(world,&weak,'ShowEnding'); if null 0x144d61c90(world,&weak,'ShowEnding') then 0x143dc4f40(widget,0); result must be nonnull and IsA BCS_EndingWidget (StaticClass 0x144ce8290).",
+            "5. Call widget show 0x144d99e70(widget, texture, &Heading[+0xa8], &Voice[+0xb8], &Name[+0xc8], FadeSeconds[+0xd8], (u8)Layout[+0xdc], Zoom[+0xe0], &(double pair from cvtps2pd of {FocusX[+0xe4],FocusY[+0xe8]})); callee stores FadeSeconds/mode/instant flag and starts fade/timers.",
+            "6. Wait: if Wait[+0xec]==0 -> return false; if widget instant flag [+0x3b4]!=0 -> return false; else ActiveWidget[+0xf0]=widget; 0x144d563d0(this,0.0); 0x144485b40(widget+0x380,&handle,this,0x144d86940); handle->[+0xf8]; return true.",
+            "7. Callback 0x144d86940: unbind/zero ActiveWidget+handle, tail-jmp 0x144d56700 (wait-complete notifier)."
+          ],
+          "exec_va": 5449999888,
+          "lookup_name": "ShowEnding",
+          "parent": "BCS_ChobiCommand",
+          "property_layout": [
+            {
+              "default": "empty (ctor 0x14115eda0)",
+              "name": "Image",
+              "offset": 152,
+              "reflected": true,
+              "resolution": "0x144484390(&Image,this,UTexture2D::StaticClass 0x142f1e400) -> UObject* (impl 0x144484570); IsA Texture2D required",
+              "size": 16,
+              "type": "StructProperty<InstancedStruct>"
+            },
+            {
+              "default": "empty FText (ctor 0x1411e5940)",
+              "name": "Heading",
+              "offset": 168,
+              "reflected": true,
+              "size": 16,
+              "type": "TextProperty"
+            },
+            {
+              "default": "empty FText",
+              "name": "Voice",
+              "offset": 184,
+              "reflected": true,
+              "size": 16,
+              "type": "TextProperty"
+            },
+            {
+              "default": "empty FText",
+              "name": "Name",
+              "offset": 200,
+              "reflected": true,
+              "size": 16,
+              "type": "TextProperty"
+            },
+            {
+              "default": 0.5,
+              "name": "FadeSeconds",
+              "offset": 216,
+              "reflected": true,
+              "size": 4,
+              "type": "FloatProperty"
+            },
+            {
+              "default": 0,
+              "name": "Layout",
+              "offset": 220,
+              "reflected": true,
+              "size": 1,
+              "type": "EnumProperty<EBCS_EndingLayout>"
+            },
+            {
+              "default": 1.0,
+              "name": "Zoom",
+              "offset": 224,
+              "reflected": true,
+              "size": 4,
+              "type": "FloatProperty"
+            },
+            {
+              "default": 0.5,
+              "name": "FocusX",
+              "offset": 228,
+              "reflected": true,
+              "size": 4,
+              "type": "FloatProperty"
+            },
+            {
+              "default": 0.5,
+              "name": "FocusY",
+              "offset": 232,
+              "reflected": true,
+              "size": 4,
+              "type": "FloatProperty"
+            },
+            {
+              "default": true,
+              "name": "Wait",
+              "offset": 236,
+              "reflected": true,
+              "size": 1,
+              "type": "BoolProperty"
+            },
+            {
+              "default": null,
+              "name": "ActiveWidget",
+              "offset": 240,
+              "reflected": true,
+              "size": 8,
+              "type": "ObjectProperty"
+            },
+            {
+              "default": 0,
+              "name": "WaitDelegateHandle",
+              "offset": 248,
+              "reflected": false,
+              "size": 8,
+              "type": "delegate_handle_private"
+            }
+          ],
+          "record_file_offset": 126249040,
+          "record_name": "UBCS_ChobiCommand_ShowEnding",
+          "registration_size": 221,
+          "registration_va": 5449267824,
+          "vtable_slot0_va": 5449300000,
+          "vtable_va": 5495068760
+        }
+      },
+      "dispatch": {
+        "base_chobi_slot84_effect": "returns true (al=1) after calling 0x1444807a0",
+        "base_chobi_slot84_va": 5440562944,
+        "base_class": "CBS_Command",
+        "base_vtable_va": 5491795224,
+        "note": "Exec dispatch is vtable slot 84 with rcx=command object. Ending overrides read typed UPROPERTY fields at fixed offsets; all three wrappers return bool al (Show/Hide true only when Wait callback bound, Achieve always false).",
+        "owner_class": "BCS_ChobiCommand",
+        "owner_vtable_va": 5494923176,
+        "slot": 84,
+        "slot_byte_offset": 672
+      },
+      "related_classes": {
+        "BCS_ChobiCommand_StartSearchMode": {
+          "class_slot_va": 5514444128,
+          "note": "Observed via StateProbe --dump-mappings only (property mapping owned by agent-52).",
+          "properties": [
+            "Win:BoolProperty",
+            "EventScene:BoolProperty"
+          ],
+          "record_file_offset": 126371576,
+          "registration_va": 5449311536
+        }
+      },
+      "wait_plumbing": {
+        "bind_helper_va": 5440559936,
+        "note": "Bind helper 0x144485b40(container=widget+0x380, out_handle, object=this, callback) creates a small UObject delegate (size 0x28, vtable 0x14756c100) storing object at +0x18 and callback at +0x20; the handle lands in the wrapper's private non-reflected qword (ShowEnding +0xf8 / HideEnding +0xb0). Unbind 0x141176cc0(container, handle). Wait start 0x144d563d0(this, 0.0) resets [this+0x90]=0. Callbacks clear ActiveWidget/handle and tail-jmp 0x144d56700 (command wait-complete notifier).",
+        "start_wait_va": 5449802704,
+        "unbind_va": 5387021504,
+        "wait_complete_va": 5449803520
+      },
+      "widget_internal": {
+        "hide_core_va": 5450078064,
+        "properties": [
+          {
+            "meaning": "1 when FadeSeconds <= 0 (no fade running; set by 0x144d99e70 show and 0x144d99770 hide)",
+            "name": "InstantFlag_0x3b4",
+            "offset": 948,
+            "type": "bool_byte"
+          },
+          {
+            "meaning": "delegate container bound/unbound via 0x144485b40 / 0x141176cc0",
+            "name": "OnFinishedDelegate_0x380",
+            "offset": 896,
+            "type": "delegate_container"
+          },
+          {
+            "name": "ShowFadeSeconds_0x3a8",
+            "offset": 936,
+            "type": "float"
+          },
+          {
+            "name": "HideKeepBackSeconds_0x3b0",
+            "offset": 944,
+            "type": "float"
+          }
+        ],
+        "related_blueprint": "/Game/Bacchus/Art/UI/Ending/WB_Ending",
+        "show_core_va": 5450079856,
+        "widget_class": "BCS_EndingWidget",
+        "widget_static_class_reg_va": 5449351824,
+        "widget_static_class_va": 5449351824
+      }
+    },
+    "status": "confirmed_from_exe_disassembly_and_cooked_usmap"
+  },
+  "schema": "dgps4.p15_agent36.t12_ending/1",
+  "sources": {
+    "exe": {
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size": 151393064
+    },
+    "kismet_dump": {
+      "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+      "json_bytes": 182122,
+      "json_sha256": "2b86906a461c049f08b4a983900b803c505b30c63fb950d6b36e2ca2160640e5",
+      "note": "raw dump not committed; pass --kismet to re-derive",
+      "package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules",
+      "probe_schema": "dgps4.state_probe/1",
+      "probe_tool": "tools/gameplay/state_probe"
+    }
+  },
+  "t12": {
+    "derived": {
+      "anchors": [
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "GetWorldSubsystem",
+            "BCS_MainGameSubsystem"
+          ],
+          "offset": 5673,
+          "sha256": "f6a353ff731639ea803e3d70036df96a0ab3ad4a8fce3b6ab78879853ccb33a6"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetBool",
+          "must_contain": [
+            "IsFamRuleGaugeFull",
+            "BCS_MainGameSubsystem:IsFamRuleGaugeFull"
+          ],
+          "offset": 5703,
+          "sha256": "2d77d1701ebbd7f305cd4afe07f77787ca3b7027cd69156a9b30df94ce2e9226"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetBool",
+          "must_contain": [
+            "BooleanOR",
+            "ForceSuggest",
+            "CallFunc_IsFamRuleGaugeFull_ReturnValue"
+          ],
+          "offset": 5745,
+          "sha256": "6270958ae67467f78aa64545438aad2d0e2b847368c5dcf94e48c9f3da2cb46e"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_JumpIfNot",
+          "must_contain": [
+            "EX_JumpIfNot",
+            "CallFunc_BooleanOR_ReturnValue",
+            "CodeOffset=2641"
+          ],
+          "offset": 5783,
+          "sha256": "fad5bb29204e8ab49a9dd9b9aa4a88cd6a459997f4850d54f8723fc62dfff892"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "BeginFamTrickSuggestGlow"
+          ],
+          "offset": 5797,
+          "sha256": "d36118a0ce9221dbfcbfa92b6f280f11ab85452b736b8376758bd83f4a2c84d8"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LocalVirtualFunction",
+          "must_contain": [
+            "Suggest Rule"
+          ],
+          "offset": 5808,
+          "sha256": "b7d37c0af9feb3cc8c5206ddbe46f28f55cd73f9ebe1720184ade82a8227aab6"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Jump",
+          "must_contain": [
+            "CodeOffset=5308"
+          ],
+          "offset": 5823,
+          "sha256": "5aeaee16a5e2c3f71a2bea16287458742fb48628edaaac70facf62785b44c35d"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "RemoveFromParent",
+            "WB_Choise"
+          ],
+          "offset": 5828,
+          "sha256": "b1d8e24a03d04a7da751beafa523e477b3ba2f1214260af6f1908c88bc460d6c"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_PushExecutionFlow",
+          "must_contain": [
+            "PushingAddress=5318"
+          ],
+          "offset": 5308,
+          "sha256": "9e1fd1476b4cc8fda3e5f02dc76a609ecacbc01c9faa4b2f170817638cee7f63"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Jump",
+          "must_contain": [
+            "CodeOffset=2321"
+          ],
+          "offset": 5318,
+          "sha256": "1d0ac723de816d44e3c58b1bd8f3624fb454a15e83db4b640c2449e5b4939a79"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "SelectRandomFamSkillItem"
+          ],
+          "offset": 3002,
+          "sha256": "1281eda6eb4cb755d2508cd255c35502ef603843699615630a9ceb93bc1e518f"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetBool",
+          "must_contain": [
+            "MarkFamRuleSuggestSeen"
+          ],
+          "offset": 3093,
+          "sha256": "7fd6774934dc15014b1a3d9478fb748f0e37395522654310d0eb78c170ff9d0b"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "GetSuggestedFamSkillPartnerID"
+          ],
+          "offset": 3172,
+          "sha256": "7726838087151a0d5498ff45ec824632adf7410db920efc3fb8804ad39e8f341"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_PopExecutionFlow",
+          "must_contain": [
+            "EX_PopExecutionFlow"
+          ],
+          "offset": 3394,
+          "sha256": "87f8e9cd65adf7baff1cfad02c5e1fd9b79e259d451fe86e2c41584c7eb5c036"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "GetWorldSubsystem",
+            "BCS_MainGameSubsystem"
+          ],
+          "offset": 3395,
+          "sha256": "63a4f14540dc26c51d59f259de9e950784c4bdcce6fbf3e1b4c80fa405263887"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "CS_Battle_FamRule_Suggest",
+            "CBS_ScriptLibrary:RunScript"
+          ],
+          "offset": 3354,
+          "sha256": "6f91ca6f0058c50687f18df0a6d300d051e2cbe71b1c58979c33ac6b458c82d4"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "PlayFamAnimaiton",
+            "Bacchus.Anim.Fam.MainGame.Suggest"
+          ],
+          "offset": 2321,
+          "sha256": "7ebf3174e9df396233b2e2d5f40c5d23cd486fb057cb9f5dbdfc711a132efe52"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "ReadyForActivation"
+          ],
+          "offset": 2605,
+          "sha256": "4e4fa13bfa378ed11ae7aef6be092d7c13455b38acad85c44eb94307095d384c"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "PlayFamAnimaiton",
+            "Bacchus.Anim.Fam.MainGame.Idle"
+          ],
+          "offset": 2641,
+          "sha256": "2300b83546eedf3807710d3332f776aefeab4fd1681e279abbb345cd6cbd2ca8"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_FinalFunction",
+          "must_contain": [
+            "TransitionToNextState"
+          ],
+          "offset": 2961,
+          "sha256": "a0e460cfa947d9ab20c3d54ca210f460939b447096c45ee2d79dc8b5fc256c91"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "GetWorldSubsystem",
+            "BCS_MainGameSubsystem"
+          ],
+          "offset": 2972,
+          "sha256": "d65177abaa8cf2ddd9eb3a5fe130a635c78723ba46150d04678e275563bc5395"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetBool",
+          "must_contain": [
+            "IsValid",
+            "WB_Choise"
+          ],
+          "offset": 3910,
+          "sha256": "46cba48d995f43401c5467e1d5207f43f3fb3f5ff6327a00384d149d87e2b40d"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "SYS_05BTN_ING_050"
+          ],
+          "offset": 4007,
+          "sha256": "cf8a8dc7af25c7a20f7714cbaf461c4827664ca3c26079036c8ce75637196aa5"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "SYS_05BTN_ING_051"
+          ],
+          "offset": 4119,
+          "sha256": "e64a221d8ee83a4ae374482cf460e83f9948758a317ffa3a47771a4adbe2ec84"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "IsNoLoop"
+          ],
+          "offset": 4231,
+          "sha256": "be1aa612039aa3171ece283a5f25437526aba1852058f518686e6308e3847e1c"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_BindDelegate",
+          "must_contain": [
+            "FunctionName=Change"
+          ],
+          "offset": 4498,
+          "sha256": "cd977ad443d16166614bd2b28acaab17f5d9d32439284684efd3f4f449892794"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_AddMulticastDelegate",
+          "must_contain": [
+            "OnPressedLeft"
+          ],
+          "offset": 4521,
+          "sha256": "cb1b4718ab1fc738a6972904a8ab2f22a13731a96fde7d471113d1e1155749f4"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_BindDelegate",
+          "must_contain": [
+            "FunctionName=Accept"
+          ],
+          "offset": 4562,
+          "sha256": "72290d962682018abad93d749f26ac439f373fd1a4ad9e15ecd92ec928429c92"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_AddMulticastDelegate",
+          "must_contain": [
+            "OnPressedRightFast"
+          ],
+          "offset": 4585,
+          "sha256": "0498623a5bd43dfd50a855701f99f88d249da36e4e8850e1438ec65d76c0fe8c"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_BindDelegate",
+          "must_contain": [
+            "FunctionName=On"
+          ],
+          "offset": 4626,
+          "sha256": "fcbd4d7a60adc7f2e678990e5ddd4dd6074f89919ea14c844b7236b1e4e96c79"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_AddMulticastDelegate",
+          "must_contain": [
+            "OnPressedRight"
+          ],
+          "offset": 4649,
+          "sha256": "260f5658f925ba130623404a70287af39b8287e43cf93768f0383bfac22cbd97"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_SetArray",
+          "must_contain": [
+            "GetAllWidgetsOfClass_FoundWidgets"
+          ],
+          "offset": 4691,
+          "sha256": "38081e37959e231ab20d59686a3d6d3a30bf67a5b972b9fdc2857140ec0ab3bd"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "WB_MainGame_C",
+            "GetAllWidgetsOfClass"
+          ],
+          "offset": 4702,
+          "sha256": "e6cb4a20a1898aaf0cfed3b5e66843757d2bded1b7687c7b5feedefadd0f93e1"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "Pop Coin UI"
+          ],
+          "offset": 4809,
+          "sha256": "0de7319d40bde7cfb0fac96f6b9f4a602eae83f28e3626608dbdfab98ec339f2"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_BindDelegate",
+          "must_contain": [
+            "On Pressed Right Fast"
+          ],
+          "offset": 4846,
+          "sha256": "cb6e8952c3631f74e461b67994f4aacbc9cdb666a557fae48513d578311219f7"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_AddMulticastDelegate",
+          "must_contain": [
+            "OnPressedRightFast"
+          ],
+          "offset": 4869,
+          "sha256": "f38651a9ae04c5f1069d03e6b211ec493ff410038aa4236ac66581ab19a7b303"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_SetArray",
+          "must_contain": [
+            "GetAllWidgetsOfClass_FoundWidgets_1"
+          ],
+          "offset": 5323,
+          "sha256": "44596515ecb75ce14403359551e2f5b961da4e8f2d0c616da261e8181e463158"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "WB_MainGame_SuggestFamRule",
+            "WidgetBlueprintLibrary:Create"
+          ],
+          "offset": 5478,
+          "sha256": "cc87a27b326935bb5d2975799b4249d962edfc34e691a84707daed4942bbe532"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "ShowSuggestPartnerDialog"
+          ],
+          "offset": 5638,
+          "sha256": "aee4ca20c0d9ea717dd54b49bfe1c175f43d7ebe11ce8f6dcfc43f06a4b0887e"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "GetWorldSubsystem",
+            "BCS_MainGameSubsystem"
+          ],
+          "offset": 1257,
+          "sha256": "08896cce386b6b109fb03002566259b97fee4dea36b414efb7316a03629a0e01"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "PlayFamAnimaiton",
+            "Bacchus.Anim.Fam.MainGame.Suggest.Yes"
+          ],
+          "offset": 940,
+          "sha256": "3591fc4d2af7ba5eaa2a70d13ad0773197e6e81137a1451181cae084fb8a913f"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "ApplyFamSkill"
+          ],
+          "offset": 1287,
+          "sha256": "064cbed970c70186e8bb7e8747a616490aa4395127fb8cd90ce57dbd897dadb0"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "PlayFamTrickActivateGlow"
+          ],
+          "offset": 1328,
+          "sha256": "6ae9d12fc15ec5b097c241be92557b18c7884f58686d98f1079a634c537a0bed"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_PushExecutionFlow",
+          "must_contain": [
+            "PushingAddress=477"
+          ],
+          "offset": 1637,
+          "sha256": "a91b317fa4d80668a6e89234649b1cc96513b90957247dbdf1de7ab3c6b6302d"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "WaitDelay"
+          ],
+          "offset": 477,
+          "sha256": "f40aed14181eb33d50e7b2f2ec578b910bf9f9a2f6ae4723c37a5cde253b9413"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_PushExecutionFlow",
+          "must_contain": [
+            "PushingAddress=1257"
+          ],
+          "offset": 935,
+          "sha256": "50adbbad8b488d469eb641b13216ba88ac7d60361503eaa63dc2e187e83de68f"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "WaitDelay"
+          ],
+          "offset": 1340,
+          "sha256": "bbb3d0c9a3a54a45579cb6c96e65275e1297a2ad3bd122f1e37409de2d901fd7"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "PayFamRuleChangeCost"
+          ],
+          "offset": 3425,
+          "sha256": "051e9cf3375df46870f964f5a3f6b0bd89b37c8fbea7606839f2f1dba289f8c5"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "GetFamRuleChangeCost"
+          ],
+          "offset": 3505,
+          "sha256": "663a56f18ac676ae5d3d743ff405e6a580fa966bb46861b68755cf144f90ad8a"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "GetFamRuleChangeCost"
+          ],
+          "offset": 3555,
+          "sha256": "008da256872e7e399271fcfb2957ee1d418c277b352c9c4d352eee256fd6d20d"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "GetCoin"
+          ],
+          "offset": 3710,
+          "sha256": "0ea4b05f775881a546d3931e49073a44ef4e27ab2b5940cb596120a3fbcaec47"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetBool",
+          "must_contain": [
+            "GetCoin",
+            "GetFamRuleChangeCost"
+          ],
+          "offset": 3760,
+          "sha256": "1a1965cd276f4995eec80a12ddd9a34a52e5c498deea4486eda146d9cdfa7336"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "Disable Press Left"
+          ],
+          "offset": 3812,
+          "sha256": "d21663bb7326ef5c4834ad8e76f711957d4ff3e8bbd3a7f215868592850fb3a7"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "RemoveFromParent",
+            "WB_Skill"
+          ],
+          "offset": 3848,
+          "sha256": "2595efeb54fa0fee05acc87ead90f95ca1b0175851c4547fb7c86f1ce1e93425"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "NotifyFamTrickSuggestChanged"
+          ],
+          "offset": 3884,
+          "sha256": "3bca4b58e16e21a22040b49e8249be60a332a1b9524dafd0b8342e0cb5a1a701"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "Multiply_DoubleDouble",
+            "0.041667"
+          ],
+          "offset": 1502,
+          "sha256": "663fe5d4d75a00a9ed4bcd71ec90698b04bde69d5a7ab5a1a035125af3b031ef"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "KismetSystemLibrary:Delay",
+            "EX_SkipOffsetConst(Value=15)"
+          ],
+          "offset": 1577,
+          "sha256": "006bbdf5c5bb1060c06ffe0931f8449b5cad6a6133a927ccfe15102feba5dad4"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Let",
+          "must_contain": [
+            "Multiply_DoubleDouble",
+            "0.041667"
+          ],
+          "offset": 15,
+          "sha256": "4c64fadd5bc34f85ac4c1ef9aaf881371f303f096afb4a0d1e986a789f4b03ed"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "DelayFrames",
+            "EX_SkipOffsetConst(Value=204)"
+          ],
+          "offset": 149,
+          "sha256": "4db9e9692cc74bb3525ddd1364621c89b0a4f99456c2995c4717d008b4cc4d9b"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "GetWorldSubsystem",
+            "BCS_MainGameSubsystem"
+          ],
+          "offset": 204,
+          "sha256": "2febef90218dd9009d48691ef1da5c370501568174fe43ba785cb9db0cc123f9"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "ResetFamRuleGauge"
+          ],
+          "offset": 234,
+          "sha256": "0ec757ab7f94d65c0e3192233d809d237b19ba0e5c86f3fd5339e8905ce498a8"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_FinalFunction",
+          "must_contain": [
+            "TransitionToNextState"
+          ],
+          "offset": 266,
+          "sha256": "4188fd9461d3b21505f8c5e38ef0851c6550bcc21ecb5002865955bbf42bdf07"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_LetObj",
+          "must_contain": [
+            "GetWorldSubsystem",
+            "BCS_MainGameSubsystem"
+          ],
+          "offset": 4911,
+          "sha256": "ac246fe406e4d9f3c65ec8ee2a2f1e5eb70af8004d56edcf0c03ed6bb93ca936"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "AddCurrentTurn"
+          ],
+          "offset": 4941,
+          "sha256": "05d43278dd2f23dae1771700369c89d8a16fb6741b7c7c7aa43ee79735e9c0e6"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "SendGameplayEventToAll",
+            "Bacchus.Event.CoolOff.Finish"
+          ],
+          "offset": 5008,
+          "sha256": "bcc8ca1a6b7e85d88e05aafffb18cf5da9e6f940b650052710a1f1efb07806e5"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_CallMath",
+          "must_contain": [
+            "EndFamTrickSuggestGlow"
+          ],
+          "offset": 5201,
+          "sha256": "90522c06634d89373d307fef9f9d99f12231b075b3001385bb12b138c50dadee"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Context",
+          "must_contain": [
+            "RemoveFromParent",
+            "WB_Skill"
+          ],
+          "offset": 5864,
+          "sha256": "a4351d82861500ade2276df389b638ce291eedda9e464009adacdc4265d4f1e0"
+        },
+        {
+          "all_present": true,
+          "kind": "EX_Return",
+          "must_contain": [
+            "EX_Return"
+          ],
+          "offset": 5922,
+          "sha256": "2ffc9c3d49b00d5a97d48b0ff2930606b64e82e3a5fe5adcba35fa03b191109a"
+        }
+      ],
+      "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+      "delay_chain": [
+        {
+          "kind": "EX_Let",
+          "offset": 1502,
+          "stack_nodes": [
+            "/Script/Engine.KismetMathLibrary:Multiply_DoubleDouble"
+          ]
+        },
+        {
+          "kind": "EX_CallMath",
+          "offset": 1577,
+          "skip_offset": 15,
+          "stack_nodes": [
+            "/Script/Engine.KismetSystemLibrary:Delay"
+          ]
+        },
+        {
+          "kind": "EX_Let",
+          "offset": 15,
+          "stack_nodes": [
+            "/Script/Engine.KismetMathLibrary:Multiply_DoubleDouble"
+          ]
+        },
+        {
+          "kind": "EX_CallMath",
+          "offset": 149,
+          "skip_offset": 204,
+          "stack_nodes": [
+            "/Script/LowEntryExtendedStandardLibrary.LowEntryExtendedStandardLibrary:DelayFrames"
+          ]
+        },
+        {
+          "kind": "EX_LetObj",
+          "offset": 204,
+          "stack_nodes": [
+            "/Script/Engine.SubsystemBlueprintLibrary:GetWorldSubsystem"
+          ]
+        },
+        {
+          "kind": "EX_Context",
+          "offset": 234,
+          "stack_nodes": [
+            "/Script/Bacchus.BCS_MainGameSubsystem:ResetFamRuleGauge"
+          ]
+        },
+        {
+          "kind": "EX_FinalFunction",
+          "offset": 266,
+          "stack_nodes": [
+            "/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState"
+          ]
+        },
+        {
+          "kind": "EX_PopExecutionFlow",
+          "offset": 276
+        }
+      ],
+      "entry_states": [
+        {
+          "entry_offset": 5298,
+          "jump_target": 1340,
+          "kind": "EX_Jump",
+          "name": "Accept"
+        },
+        {
+          "entry_offset": 5293,
+          "jump_target": 3395,
+          "kind": "EX_Jump",
+          "name": "Change"
+        },
+        {
+          "entry_offset": 5906,
+          "jump_target": 5673,
+          "kind": "EX_Jump",
+          "name": "K2_ActivateAbility"
+        },
+        {
+          "entry_offset": 5901,
+          "jump_target": 4911,
+          "kind": "EX_Jump",
+          "name": "K2_OnEndAbility"
+        },
+        {
+          "entry_offset": 5828,
+          "kind": "EX_Context",
+          "name": "On Accept Slow"
+        },
+        {
+          "entry_offset": 5323,
+          "kind": "EX_SetArray",
+          "name": "On Pressed Right Fast"
+        },
+        {
+          "entry_offset": 5233,
+          "kind": "EX_LetObj",
+          "name": "OnAborted_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 5253,
+          "kind": "EX_LetObj",
+          "name": "OnCompleted_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 5213,
+          "kind": "EX_LetObj",
+          "name": "OnFailed_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 935,
+          "kind": "EX_PushExecutionFlow",
+          "name": "OnFinish_347A07654BCF6520A1C1FB9B7D3359F7"
+        },
+        {
+          "entry_offset": 5303,
+          "jump_target": 1502,
+          "kind": "EX_Jump",
+          "name": "OnFinish_8EAEC39545520C19D3A511AEE3DAC817"
+        },
+        {
+          "entry_offset": 5912,
+          "jump_target": 3910,
+          "kind": "EX_Jump",
+          "name": "OnFinish_A5D0DFBF4C0CFA17204718A784EDCFBD"
+        },
+        {
+          "entry_offset": 5917,
+          "jump_target": 5478,
+          "kind": "EX_Jump",
+          "name": "OnFinish_E1EB912B412C8B3AA70240A997F9BBA1"
+        },
+        {
+          "entry_offset": 2639,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnFinished_9BAB3FB14254D0C1243F9B9F39FBEFBD"
+        },
+        {
+          "entry_offset": 1637,
+          "kind": "EX_PushExecutionFlow",
+          "name": "OnFinished_AE9CA91D47942381A591AF8B66C2C95E"
+        },
+        {
+          "entry_offset": 2115,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnFinished_FFB99B584B7F69788AD42A800176344D"
+        },
+        {
+          "entry_offset": 2640,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnPlayed_9BAB3FB14254D0C1243F9B9F39FBEFBD"
+        },
+        {
+          "entry_offset": 2113,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnPlayed_AE9CA91D47942381A591AF8B66C2C95E"
+        },
+        {
+          "entry_offset": 2116,
+          "kind": "EX_PushExecutionFlow",
+          "name": "OnPlayed_FFB99B584B7F69788AD42A800176344D"
+        },
+        {
+          "entry_offset": 5911,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnPressedRightFast_Event"
+        },
+        {
+          "entry_offset": 2638,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnResumed_9BAB3FB14254D0C1243F9B9F39FBEFBD"
+        },
+        {
+          "entry_offset": 1636,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnResumed_AE9CA91D47942381A591AF8B66C2C95E"
+        },
+        {
+          "entry_offset": 2114,
+          "kind": "EX_PopExecutionFlow",
+          "name": "OnResumed_FFB99B584B7F69788AD42A800176344D"
+        },
+        {
+          "entry_offset": 5273,
+          "kind": "EX_LetObj",
+          "name": "OnStarted_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 5823,
+          "jump_target": 5308,
+          "kind": "EX_Jump",
+          "name": "Suggest Rule"
+        }
+      ],
+      "export_count": 28,
+      "function_count": 26,
+      "functions": [
+        {
+          "entry_offset": 5298,
+          "export_index": 1,
+          "name": "Accept"
+        },
+        {
+          "entry_offset": 5293,
+          "export_index": 2,
+          "name": "Change"
+        },
+        {
+          "entry_offset": 5906,
+          "export_index": 4,
+          "name": "K2_ActivateAbility"
+        },
+        {
+          "entry_offset": 5901,
+          "export_index": 5,
+          "name": "K2_OnEndAbility"
+        },
+        {
+          "entry_offset": 5828,
+          "export_index": 6,
+          "name": "On Accept Slow"
+        },
+        {
+          "entry_offset": 5323,
+          "export_index": 7,
+          "name": "On Pressed Right Fast"
+        },
+        {
+          "entry_offset": 5233,
+          "export_index": 8,
+          "name": "OnAborted_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 5253,
+          "export_index": 9,
+          "name": "OnCompleted_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 5213,
+          "export_index": 10,
+          "name": "OnFailed_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 935,
+          "export_index": 11,
+          "name": "OnFinish_347A07654BCF6520A1C1FB9B7D3359F7"
+        },
+        {
+          "entry_offset": 5303,
+          "export_index": 12,
+          "name": "OnFinish_8EAEC39545520C19D3A511AEE3DAC817"
+        },
+        {
+          "entry_offset": 5912,
+          "export_index": 13,
+          "name": "OnFinish_A5D0DFBF4C0CFA17204718A784EDCFBD"
+        },
+        {
+          "entry_offset": 5917,
+          "export_index": 14,
+          "name": "OnFinish_E1EB912B412C8B3AA70240A997F9BBA1"
+        },
+        {
+          "entry_offset": 2639,
+          "export_index": 15,
+          "name": "OnFinished_9BAB3FB14254D0C1243F9B9F39FBEFBD"
+        },
+        {
+          "entry_offset": 1637,
+          "export_index": 16,
+          "name": "OnFinished_AE9CA91D47942381A591AF8B66C2C95E"
+        },
+        {
+          "entry_offset": 2115,
+          "export_index": 17,
+          "name": "OnFinished_FFB99B584B7F69788AD42A800176344D"
+        },
+        {
+          "entry_offset": 2640,
+          "export_index": 18,
+          "name": "OnPlayed_9BAB3FB14254D0C1243F9B9F39FBEFBD"
+        },
+        {
+          "entry_offset": 2113,
+          "export_index": 19,
+          "name": "OnPlayed_AE9CA91D47942381A591AF8B66C2C95E"
+        },
+        {
+          "entry_offset": 2116,
+          "export_index": 20,
+          "name": "OnPlayed_FFB99B584B7F69788AD42A800176344D"
+        },
+        {
+          "entry_offset": 5911,
+          "export_index": 21,
+          "name": "OnPressedRightFast_Event"
+        },
+        {
+          "entry_offset": 2638,
+          "export_index": 22,
+          "name": "OnResumed_9BAB3FB14254D0C1243F9B9F39FBEFBD"
+        },
+        {
+          "entry_offset": 1636,
+          "export_index": 23,
+          "name": "OnResumed_AE9CA91D47942381A591AF8B66C2C95E"
+        },
+        {
+          "entry_offset": 2114,
+          "export_index": 24,
+          "name": "OnResumed_FFB99B584B7F69788AD42A800176344D"
+        },
+        {
+          "entry_offset": 5273,
+          "export_index": 25,
+          "name": "OnStarted_5A112B87419BA4FE0D133E85590BF438"
+        },
+        {
+          "entry_offset": 5823,
+          "export_index": 26,
+          "name": "Suggest Rule"
+        }
+      ],
+      "jump_edges": [
+        {
+          "at": 0,
+          "kind": "EX_PushExecutionFlow",
+          "target": 5922
+        },
+        {
+          "at": 532,
+          "kind": "EX_JumpIfNot",
+          "target": 642
+        },
+        {
+          "at": 935,
+          "kind": "EX_PushExecutionFlow",
+          "target": 1257
+        },
+        {
+          "at": 1637,
+          "kind": "EX_PushExecutionFlow",
+          "target": 477
+        },
+        {
+          "at": 2116,
+          "kind": "EX_PushExecutionFlow",
+          "target": 277
+        },
+        {
+          "at": 2723,
+          "kind": "EX_JumpIfNot",
+          "target": 2961
+        },
+        {
+          "at": 3798,
+          "kind": "EX_JumpIfNot",
+          "target": 3848
+        },
+        {
+          "at": 3939,
+          "kind": "EX_JumpIfNot",
+          "target": 3954
+        },
+        {
+          "at": 4488,
+          "kind": "EX_PushExecutionFlow",
+          "target": 4846
+        },
+        {
+          "at": 4493,
+          "kind": "EX_PushExecutionFlow",
+          "target": 4691
+        },
+        {
+          "at": 5293,
+          "kind": "EX_Jump",
+          "target": 3395
+        },
+        {
+          "at": 5298,
+          "kind": "EX_Jump",
+          "target": 1340
+        },
+        {
+          "at": 5303,
+          "kind": "EX_Jump",
+          "target": 1502
+        },
+        {
+          "at": 5308,
+          "kind": "EX_PushExecutionFlow",
+          "target": 5318
+        },
+        {
+          "at": 5313,
+          "kind": "EX_Jump",
+          "target": 2972
+        },
+        {
+          "at": 5318,
+          "kind": "EX_Jump",
+          "target": 2321
+        },
+        {
+          "at": 5783,
+          "kind": "EX_JumpIfNot",
+          "target": 2641
+        },
+        {
+          "at": 5823,
+          "kind": "EX_Jump",
+          "target": 5308
+        },
+        {
+          "at": 5901,
+          "kind": "EX_Jump",
+          "target": 4911
+        },
+        {
+          "at": 5906,
+          "kind": "EX_Jump",
+          "target": 5673
+        },
+        {
+          "at": 5912,
+          "kind": "EX_Jump",
+          "target": 3910
+        },
+        {
+          "at": 5917,
+          "kind": "EX_Jump",
+          "target": 5478
+        }
+      ],
+      "name_offsets": {
+        "AddCurrentTurn": [
+          4941
+        ],
+        "ApplyFamSkill": [
+          1287
+        ],
+        "Bacchus.Anim.Fam.MainGame.Idle": [
+          2641
+        ],
+        "Bacchus.Anim.Fam.MainGame.Suggest": [
+          940,
+          2321
+        ],
+        "Bacchus.Anim.Fam.MainGame.Suggest.Yes": [
+          940
+        ],
+        "Bacchus.Event.CoolOff.Finish": [
+          5008
+        ],
+        "BeginFamTrickSuggestGlow": [
+          5797
+        ],
+        "BooleanOR": [
+          5745,
+          5783
+        ],
+        "CS_Battle_FamRule_CutIn": [
+          1740
+        ],
+        "CS_Battle_FamRule_Suggest": [
+          3354
+        ],
+        "DelayFrames": [
+          149
+        ],
+        "Disable Press Left": [
+          3812
+        ],
+        "EndFamTrickSuggestGlow": [
+          5201
+        ],
+        "Fam Skill Data": [
+          789,
+          880,
+          1287,
+          3044,
+          3201,
+          5531
+        ],
+        "ForceSuggest": [
+          5745
+        ],
+        "GetCoin": [
+          3710,
+          3760
+        ],
+        "GetFamRuleChangeCost": [
+          3505,
+          3555,
+          3630,
+          3760,
+          4346,
+          4396
+        ],
+        "GetFamTrickSuggestUIDelay": [
+          277,
+          311,
+          2121,
+          2155
+        ],
+        "GetSuggestedFamSkillPartnerID": [
+          3172,
+          3201
+        ],
+        "IsFamRuleGaugeFull": [
+          5703,
+          5745
+        ],
+        "IsNoLoop": [
+          4231
+        ],
+        "JumpIfNot": [
+          532,
+          2723,
+          3798,
+          3939,
+          5783
+        ],
+        "KismetSystemLibrary:Delay": [
+          90,
+          1577
+        ],
+        "MarkFamRuleSuggestSeen": [
+          3093,
+          3135
+        ],
+        "Multiply_DoubleDouble": [
+          15,
+          61,
+          1502,
+          1548
+        ],
+        "NotifyFamTrickSuggestChanged": [
+          3884
+        ],
+        "OnPressedLeft": [
+          4521
+        ],
+        "OnPressedRight": [
+          4585,
+          4649,
+          4869
+        ],
+        "OnPressedRightFast": [
+          4585,
+          4869
+        ],
+        "PayFamRuleChangeCost": [
+          3425
+        ],
+        "PlayFamAnimaiton": [
+          940,
+          993,
+          1055,
+          1119,
+          1183,
+          1224,
+          2321,
+          2374,
+          2436,
+          2500,
+          2564,
+          2605,
+          2641,
+          2694,
+          2760,
+          2824,
+          2888,
+          2929
+        ],
+        "PlayFamTrickActivateGlow": [
+          1328
+        ],
+        "Pop Coin UI": [
+          4809
+        ],
+        "RemoveFromParent": [
+          3848,
+          5828,
+          5864
+        ],
+        "ResetFamRuleGauge": [
+          234
+        ],
+        "SYS_05BTN_ING_050": [
+          4007
+        ],
+        "SYS_05BTN_ING_051": [
+          4119
+        ],
+        "SelectRandomFamSkillItem": [
+          3002,
+          3044
+        ],
+        "SendGameplayEventToAll": [
+          5008
+        ],
+        "ShowSuggestPartnerDialog": [
+          5638
+        ],
+        "Suggest Rule": [
+          3895,
+          5808
+        ],
+        "TransitionToNextState": [
+          266,
+          2961
+        ],
+        "WB_Choise": [
+          3555,
+          3812,
+          3910,
+          3954,
+          4264,
+          4283,
+          4396,
+          4521,
+          4585,
+          4649,
+          4869,
+          5828
+        ],
+        "WB_MainGame_C": [
+          4702,
+          5334
+        ],
+        "WB_MainGame_SuggestFamRule": [
+          5478
+        ],
+        "WaitDelay": [
+          311,
+          341,
+          403,
+          444,
+          477,
+          503,
+          569,
+          610,
+          1340,
+          1366,
+          1428,
+          1469,
+          2155,
+          2185,
+          2247,
+          2288
+        ]
+      },
+      "package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules",
+      "ubergraph_expression_count": 224
+    },
+    "derived_canonical_sha256": "8b956f9a5d699ed1905d4fac752b92a9bd013e19bad3ae04a21488660b915829",
+    "status": "confirmed_from_kismet",
+    "summary": "K2_ActivateAbility entry 5906->5673 computes predicate BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(), this.ForceSuggest) @5703/@5745 and JumpIfNot->2641 @5783. FALSE (no gauge-full and !ForceSuggest): @2641 PlayFamAnimaiton(Idle,0) -> bind 9BAB callbacks -> ReadyForActivation -> @2961 TransitionToNextState -> Pop (this is the idle/skip branch, not the suggestion main path). TRUE: @5797 BeginFamTrickSuggestGlow -> LocalVirtualFunction 'Suggest Rule' (5823->5308 push 5318 / jump 2972 SelectRandomFamSkillItem -> Fam Skill Data, MarkFamRuleSuggestSeen -> IsFirst, GetSuggestedFamSkillPartnerID, MakeMap{IsFirst; FamSkillID, PartnerFamSkillID}, @3354 RunScript(CS_Battle_FamRule_Suggest) -> pop 5318 -> @2321 PlayFamAnimaiton(Suggest,0)); OnPlayed_FFB9 schedules UI delays 0.2s/0.4s -> WB_MainGame_SuggestFamRule + WB_Choise; Accept -> WaitDelay(0.5) -> PlayFamAnimaiton(Suggest.Yes,0) -> ApplyFamSkill + PlayFamTrickActivateGlow -> OnFinished_AE9C RunScriptAsync(CS_Battle_FamRule_CutIn) + WaitDelay(0.9) -> OnFinish_8EAE delay chain @1502/1577 0.166668s -> @15 0.083334s -> @149 DelayFrames(2) -> @204/234 ResetFamRuleGauge -> @266 TransitionToNextState. Change re-rolls via Suggest Rule; K2_OnEndAbility AddCurrentTurn(1) + SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish) + EndFamTrickSuggestGlow."
+  },
+  "tool": {
+    "name": "tools/gameplay/p15_agent36_t12_ending_probe.py",
+    "version": "1.0.0"
+  }
+}

@@ -6,8 +6,8 @@
 // This adapter does not implement or replace any of that. It only exposes the
 // replay hooks the shell needs:
 //
-//   * recordBuiltinDemo(): deterministic placeholder-demo recording used by a
-//     headless/scripted shell mode before shell-specific scenes exist;
+//   * recordBootFlowScenario(): deterministic recording of the recovered
+//     BootFlow state machine used by headless/scripted shell modes;
 //   * replayOnMachine(): replay a ReplayData on a shell-prepared
 //     core::StateMachine (the shell queues the exact initial state stack before
 //     calling) and return trace hash/metrics for verification;
@@ -59,9 +59,9 @@ public:
     // or headless CLI mode; no window/backend is created.
     GoldenVerifySummary verifyGolden(const std::string& entry_id = {}) const;
 
-    // Records the built-in r07 placeholder demo (optionally overriding the
-    // header scenario for a shell-specific name) exactly as dg_replay does.
-    static DemoRecordResult recordBuiltinDemo(const std::string& scenario = {});
+    // Records the built-in recovered BootFlow scenario (optionally overriding
+    // the header scenario for a shell-specific name) exactly as dg_replay does.
+    static BootFlowRecordResult recordBootFlowScenario(const std::string& scenario = {});
 
     // Replays `data` on the shell-prepared state machine. The machine must be
     // queued with the identical initial state stack used when recording; the
@@ -69,7 +69,7 @@ public:
     // previous observer when it returns. `bridge` must match the recording.
     static ShellReplayOutcome replayOnMachine(
         const ReplayData& data, core::StateMachine& machine,
-        InputBridge bridge = default_menu_bridge);
+        InputBridge bridge = boot_flow_input_bridge);
 
     // SHA-256 (64 lowercase hex) of canonical output text, matching the hash
     // function used for golden traces/reports.

@@ -7,9 +7,9 @@ metadata and UI metadata. Produced by `tools/gameplay/GameplayExtractor` from
 committed.
 
 - Root: `analysis/gameplay/extracted/`
-- Files: **60** (59 data/report files + `index.json`), **4,656,493 bytes**
+- Files: **60** (59 data/report files + `index.json`), **4,655,703 bytes**
 - Manifest: `index.json` (`schemaVersion: 1`), SHA-256
-  `6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad`
+  `1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56`
 - Coverage: **3,651 / 3,651** `/Game/Bacchus` `.uasset` packages scanned
   (`loadFailures=0`, `rootUnavailable=0`), **1,294** in-scope records, **368**
   packages with CUE4Parse decode logs (all listed in `undecodable_assets.json`).

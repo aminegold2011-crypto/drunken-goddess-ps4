@@ -1,0 +1,549 @@
+{
+  "schema": "dgps4.release-gate.parity-placeholder.v1",
+  "task": "p85",
+  "slice": "S2b host parity / no-placeholder baseline",
+  "agent": "agent-21",
+  "generated_utc": "2026-12-30T13:55:00Z",
+  "base_main": {
+    "commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "previous_main_commit": "1a767a9f540716248a88ca96141c12643216caa7",
+    "note": "Branch agent-21/help-p85 fast-forwarded to origin/main b4cdd43 (one fleet-harness commit ahead of 1a767a9, agent-kit only; no src/scripts/docs delta). Wave-5 deliverables p28-p34 are on unmerged task branches; their verification is S6/S1/S2 scope. All checks below ran on detached worktrees of the committed task branches listed per section and on main b4cdd43."
+  },
+  "host_build_reference": {
+    "purpose": "Local clean host build used to exercise p14/p51 runtime smoke paths; not the release ELF/PKG.",
+    "toolchain": {
+      "compiler": "g++ (MinGW-Builds) 14.2.0",
+      "cmake": "3.31.6",
+      "generator": "Ninja",
+      "python": "3.12.10"
+    },
+    "configure_command": "cmake -S repo -B %TEMP%\\p85_host_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=g++",
+    "build_command": "cmake --build %TEMP%\\p85_host_build --parallel",
+    "build_steps": 456,
+    "executables_built": 69,
+    "ctest_command": "ctest --test-dir %TEMP%\\p85_host_build --output-on-failure --no-tests=error",
+    "ctest_result": "100% tests passed, 0 tests failed out of 141",
+    "ctest_seconds": 39.16,
+    "ctest_exit_code": 0,
+    "inventory_command": "python tools\\ci\\host_test_inventory.py --build-dir %TEMP%\\p85_host_build --cxx-standard 20",
+    "inventory_result": "host-test-inventory: OK 22 modules, 131 required, 141 registered, C++20",
+    "inventory_exit_code": 0
+  },
+  "p77_no_placeholder_gate": {
+    "branch": "agent-9/p77",
+    "commit": "19a454afdb91c10483fef2ee384a68323d0e431e",
+    "tool_path": "tools/qa/placeholder_scan.py",
+    "tool_bytes": 47852,
+    "tool_sha256": "ef735d88b310ffc385987327076b24016321238b465d5dbb959ef270cb6ee012",
+    "baseline_path": "analysis/placeholder_scan.json",
+    "baseline_bytes": 364089,
+    "baseline_sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+    "rule_count": 15,
+    "allowlist_entries": 10,
+    "tests": {
+      "command": "python tools/qa/test_placeholder_scan.py",
+      "result": "Ran 35 tests in 0.303s / OK",
+      "exit_code": 0
+    },
+    "unit_gate_on_task_branch": {
+      "command": "python tools/qa/placeholder_scan.py --gate --strict-stale --baseline analysis/placeholder_scan.json",
+      "result": "placeholder gate: PASS",
+      "current_findings": 716,
+      "files_scanned": 520,
+      "new": 0,
+      "stale": 0,
+      "config_matched": true,
+      "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "suppressed_benign": 136,
+      "exit_code": 0
+    },
+    "scan_of_main": {
+      "command": "python %TEMP%\\wt_p77\\tools\\qa\\placeholder_scan.py --root C:\\dgps4-a21\\repo --json-out %TEMP%\\p85_main_placeholder_scan.json",
+      "scan_roots": [
+        "src",
+        "scripts/ps4"
+      ],
+      "files_scanned": 520,
+      "genuine_findings": 716,
+      "suppressed_benign": 136,
+      "files_with_findings": 104,
+      "by_severity": {
+        "blocker": 137,
+        "high": 525,
+        "medium": 54
+      },
+      "by_rule": {
+        "CLAIM-UNVERIFIED": 18,
+        "GAME-CLEANROOM-MARKER": 25,
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 102,
+        "GAME-RULEHOOK": 245,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 31,
+        "PH-HASHED-BLOCK": 20,
+        "PH-PLACEHOLDER-STATE": 119,
+        "STUB-BLACK-FRAME-SHELL": 3,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-PS4-BUILD-GNM-OFF": 8,
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "by_category": {
+        "clean-room-reimplementation": 25,
+        "clean-room-rulehook": 245,
+        "decode-stub": 17,
+        "diagnostic-continue": 40,
+        "fallback-glyph": 44,
+        "hashed-placeholder-block": 20,
+        "hypothesis": 102,
+        "placeholder": 31,
+        "placeholder-flow": 119,
+        "renderer-stub": 47,
+        "runtime-shell-stub": 3,
+        "todo-placeholder": 5,
+        "unchecked-claim": 18
+      },
+      "suppressed_by_rule": {
+        "PH-GENERIC-PLACEHOLDER": 133,
+        "PH-PLACEHOLDER-STATE": 1,
+        "STUB-DECODE-HOOK": 1,
+        "STUB-RENDER-BACKEND": 1
+      },
+      "suppressed_by_allowlist": {
+        "AL-01": 115,
+        "AL-02": 1,
+        "AL-03": 6,
+        "AL-04": 6,
+        "AL-05": 1,
+        "AL-06": 1,
+        "AL-07": 1,
+        "AL-08": 3,
+        "AL-09": 1,
+        "AL-10": 1
+      },
+      "top_finding_files": [
+        {
+          "path": "src/gameplay/scoring.cpp",
+          "findings": 81
+        },
+        {
+          "path": "src/gameplay/bar_rules.cpp",
+          "findings": 61
+        },
+        {
+          "path": "src/gameplay/scoring.h",
+          "findings": 41
+        },
+        {
+          "path": "src/gameplay/main_game_session.cpp",
+          "findings": 33
+        },
+        {
+          "path": "src/gameplay/search_collection.cpp",
+          "findings": 31
+        },
+        {
+          "path": "src/gameplay/bar_rules.h",
+          "findings": 23
+        },
+        {
+          "path": "src/ui/runtime/ui_screen_renderer.cpp",
+          "findings": 22
+        },
+        {
+          "path": "src/gameplay/scoring_data.inc",
+          "findings": 21
+        },
+        {
+          "path": "src/gameplay/search_collection.h",
+          "findings": 21
+        },
+        {
+          "path": "src/slice/vertical_slice.cpp",
+          "findings": 19
+        },
+        {
+          "path": "src/core/placeholder_states.cpp",
+          "findings": 18
+        },
+        {
+          "path": "src/gameplay/main_game_session.h",
+          "findings": 18
+        }
+      ],
+      "representative_rule_samples": [
+        {
+          "rule": "GAME-RULEHOOK",
+          "location": "src/gameplay/bar_rules.cpp:7",
+          "severity": "high",
+          "text": "// * Every ambiguous or untraced formula is isolated behind RuleHooks and/or",
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "SEARCH-01",
+            "SCORE-01",
+            "SEARCH-03"
+          ]
+        },
+        {
+          "rule": "PH-PLACEHOLDER-STATE",
+          "location": "src/core/placeholder_states.h:1",
+          "severity": "blocker",
+          "text": "// Drunken Goddess Reflux PS4 port - minimal placeholder state sequence",
+          "gaps": [
+            "BOOT-01",
+            "INPUT-01",
+            "UI-01"
+          ]
+        },
+        {
+          "rule": "GAME-HYPOTHESIS",
+          "location": "src/gameplay/bar_rules.cpp:154",
+          "severity": "high",
+          "text": "case Confidence::Low:",
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "SCORE-01",
+            "EVT-03"
+          ]
+        },
+        {
+          "rule": "PH-5X7-FALLBACK-GLYPH",
+          "location": "src/ui/bitmap_fallback_font.h:1",
+          "severity": "high",
+          "text": "// Built-in generated 5x7 bitmap fallback font (ASCII 0x20..0x7E).",
+          "gaps": [
+            "LOC-04",
+            "UI-01"
+          ]
+        },
+        {
+          "rule": "GAME-DIAGNOSTIC-CONTINUE",
+          "location": "src/story/src/vm.cpp:365",
+          "severity": "high",
+          "text": "add_diagnostic(\"missing export reference \" + std::to_string(command_id));",
+          "gaps": [
+            "EVT-01",
+            "EVT-02",
+            "EVT-03"
+          ]
+        },
+        {
+          "rule": "STUB-RENDER-BACKEND",
+          "location": "src/render/ps4/gnm_backend.cpp:4",
+          "severity": "high",
+          "text": "// * Host build (DG_PS4_GNM undefined): compiles a stub whose init() fails",
+          "gaps": [
+            "REND-01",
+            "REND-02",
+            "REND-03",
+            "INPUT-03"
+          ]
+        },
+        {
+          "rule": "PH-HASHED-BLOCK",
+          "location": "src/ui/runtime/ui_screen_renderer.cpp:12",
+          "severity": "high",
+          "text": "uint64_t fnv1a64(const std::string& text)",
+          "gaps": [
+            "LOC-04",
+            "UI-01"
+          ]
+        },
+        {
+          "rule": "STUB-DECODE-HOOK",
+          "location": "src/video/ps4_decode_hook.cpp:17",
+          "severity": "blocker",
+          "text": "// Host-build stub. Replace / extend under DGPS4_PLATFORM_PS4:",
+          "gaps": [
+            "VID-01"
+          ]
+        },
+        {
+          "rule": "STUB-PS4-BUILD-GNM-OFF",
+          "location": "scripts/ps4/ci/build-ps4-runtime.sh:214",
+          "severity": "high",
+          "text": "# headers/libopengnm.a (not part of OpenOrbis), so keep the nullptr GCM hook",
+          "gaps": [
+            "REND-02",
+            "PKG-05"
+          ]
+        },
+        {
+          "rule": "STUB-BLACK-FRAME-SHELL",
+          "location": "src/ps4_app/ps4_runtime_ports.cpp:181",
+          "severity": "blocker",
+          "text": "// default PS4 shell backend and Null is available for minimal bring-up.",
+          "gaps": [
+            "BOOT-01"
+          ]
+        },
+        {
+          "rule": "STUB-VIDEO-FFMPEG-DEFAULT-OFF",
+          "location": "src/video/CMakeLists.txt:31",
+          "severity": "high",
+          "text": "option(DG_VIDEO_ENABLE_FFMPEG",
+          "gaps": [
+            "VID-01"
+          ]
+        },
+        {
+          "rule": "GAME-CLEANROOM-MARKER",
+          "location": "src/gameplay/bar_rules.cpp:1",
+          "severity": "high",
+          "text": "// Drunken Goddess Reflux PS4 port - clean-room bar, drink and skill-item rules (task g01).",
+          "gaps": [
+            "GAME-01",
+            "GAME-02",
+            "GAME-03"
+          ]
+        }
+      ],
+      "gate_against_p77_baseline": {
+        "command": "python %TEMP%\\wt_p77\\tools\\qa\\placeholder_scan.py --root C:\\dgps4-a21\\repo --gate --strict-stale --baseline %TEMP%\\wt_p77\\analysis\\placeholder_scan.json",
+        "result": "placeholder gate: PASS",
+        "new": 0,
+        "stale": 0,
+        "config_matched": true,
+        "exit_code": 0
+      }
+    },
+    "truth": "PASS is a ratchet-only result (0 new / 0 stale vs the committed baseline). It does NOT mean the tree is placeholder-free: main b4cdd43 still carries 716 genuine wave-4 placeholder/stub/hypothesis lines (137 blocker, 525 high, 54 medium) across 104 files in src/ and scripts/ps4 (520 scanned files, 136 benign allowlisted matches). The wave-5 no-placeholder criterion is NOT met on main."
+  },
+  "p14_golden_trace_parity": {
+    "branch": "agent-17/p14",
+    "commit": "99ff3779f67166f948140ed3be3b3d2b92ff76f5",
+    "tool_path": "tools/parity/run_parity.py",
+    "tool_sha256": "53aead20570409ae540fce551929ea520fb057ee704a7b83c17bdfa9bad5b83e",
+    "golden_manifest": {
+      "path": "tools/parity/goldens/manifest.json",
+      "sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+      "entries": 6,
+      "sources": {
+        "original": 0,
+        "synthetic": 6
+      }
+    },
+    "tests": {
+      "command": "python -m unittest discover -s tests/parity -p \"test_*.py\"",
+      "result": "Ran 54 tests in 1.194s / OK",
+      "exit_code": 0
+    },
+    "gate_with_host_smoke": {
+      "command": "python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --host-smoke (with locally built main dg_runtime.exe copied to build/host/bin)",
+      "result": "PARITY GATE PASS",
+      "entries_total": 6,
+      "gate_passed": 6,
+      "gate_failed": 0,
+      "loaded_only": 0,
+      "sources": {
+        "original": 0,
+        "synthetic": 6
+      },
+      "coverage_ok": true,
+      "coverage_gaps": [],
+      "host_smoke": {
+        "status": "PASS",
+        "ticks": 24,
+        "records": 41,
+        "sha256": "e9210538688b4df64787c0d92b2ce69df92f77c9038c4243c88ae25aa7f44460",
+        "deterministic": true
+      },
+      "exit_code": 0
+    },
+    "require_original_negative_control": {
+      "command": "python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --require-original",
+      "exit_code": 1,
+      "meaning": "Confirms zero original-source goldens exist in the corpus; the default gate passes only because it accepts synthetic vectors."
+    },
+    "truth": "Host parity against the original game is NOT demonstrated on main: the corpus is 6 synthetic fixtures (provenance synthetic-unit-vector), original=0. Harness plumbing + deterministic host smoke pass; original capture goldens (p02/p49/p50) are not ingested."
+  },
+  "p51_replay_and_jsonl_trace": {
+    "branch": "agent-35/p51",
+    "commit": "72a234d92114b8fa9a31c7be6281f78e22ab44f8",
+    "tool_path": "tools/parity/replay.py",
+    "tool_sha256": "9226a2e823dd139869016dac583e175f22c94e25c832c241ef43910747fc8477",
+    "samples_manifest": {
+      "path": "tests/parity/samples/manifest.json",
+      "sha256": "584b3ac50e6c8ef4eb095d83f2952682404abb4f5e1e2949366ed9bccd395708",
+      "samples": 3,
+      "synthetic": true
+    },
+    "tests_without_runtime": {
+      "command": "python tests\\parity\\test_trace_contract.py",
+      "result": "Ran 19 tests in 0.303s / OK (skipped=1)",
+      "exit_code": 0
+    },
+    "runtime_build": {
+      "command": "cmake -S %TEMP%\\wt_p51 -B %TEMP%\\p85_p51_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=g++ && cmake --build %TEMP%\\p85_p51_build --target dg_runtime --parallel",
+      "steps": 214,
+      "binary_bytes": 4230160,
+      "binary_sha256": "835e647986bf8fe5ef631bbc152b5a18c97fa4c7f01ee4f5ad2933c436c46cfd",
+      "note": "Local scratch build of the p51 branch runtime; not a release ELF."
+    },
+    "tests_with_runtime": {
+      "command": "DG_RUNTIME=%TEMP%\\p85_p51_build\\bin\\dg_runtime.exe python tests\\parity\\test_trace_contract.py",
+      "result": "Ran 19 tests in 0.553s / OK (0 skipped)",
+      "exit_code": 0
+    },
+    "samples_check": {
+      "command": "python tools\\parity\\replay.py check tests\\parity\\samples",
+      "result": "PASS samples manifest=tests\\parity\\samples\\manifest.json count=3 manifest_sha256=584b3ac50e6c8ef4eb095d83f2952682404abb4f5e1e2949366ed9bccd395708",
+      "traces": [
+        {
+          "file": "ds4_boot_to_settings.jsonl",
+          "records": 259,
+          "sha256": "8c16b58d45dc47655920f4f3004ea848d5a7f38e750e7e19e14a6cf06455cd6c"
+        },
+        {
+          "file": "keyboard_fast_flow.jsonl",
+          "records": 69,
+          "sha256": "b7f7889c12f182dc95ec3fa7f06b6bb93b684a6fd42130d1f6d94a584210ed01"
+        },
+        {
+          "file": "rng_probe_seed42.jsonl",
+          "records": 19,
+          "sha256": "3459090c10ce24d32cd7240c00e4f54956d69d100e81f48207f3817cb1027aa5"
+        }
+      ],
+      "exit_code": 0
+    },
+    "emit_samples_check": {
+      "command": "DG_RUNTIME=%TEMP%\\p85_p51_build\\bin\\dg_runtime.exe python tools\\parity\\replay.py emit-samples --check",
+      "result": "samples: OK 3 scenario(s)",
+      "exit_code": 0
+    },
+    "documented_limitations": [
+      "Samples are synthetic host traces (3 scenarios), not original-exe captures.",
+      "Normal host gameplay is not wired to recovered gameplay RNG draws: non-probe runs emit zero rng records; --rng-probe is a plumbing probe only.",
+      "audio_cue covers only ui_confirm/ui_cancel; video_cue covers boot logo play/complete/stop; save_event covers boot system saves only."
+    ],
+    "truth": "Replay/trace emitter contract works and is deterministic on host with the p51 runtime (19/19 tests, 3/3 sample traces, emit-samples check OK); coverage is a subset of the flow and not yet parity against original traces."
+  },
+  "p52_screenshot_diff": {
+    "branch": "agent-29/p52",
+    "commit": "6095b02fd751be827c0d37f005ff0caf634fa07f",
+    "tool_path": "tools/parity/imgdiff.py",
+    "tool_sha256": "44319e5c804acf506d1d349c97f1129a86cc7fde990acc0c611e6c5e1ab1beed",
+    "sample_report": {
+      "path": "analysis/parity/sample_report.json",
+      "sha256": "c389f52751fd564c1295981a484267a2eeee87c47e9334938cf10b47939ebea7",
+      "bytes": 18405
+    },
+    "tests": [
+      {
+        "command": "python tests\\parity\\test_imgdiff.py",
+        "result": "Ran 32 tests in 44.390s / OK",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m unittest tests.parity.test_capture -v",
+        "result": "Ran 14 tests in 27.058s / OK",
+        "exit_code": 0
+      }
+    ],
+    "sample_regeneration_check": {
+      "command": "python tools\\parity\\run_sample.py --check --quiet",
+      "result": "run_sample: OK - analysis\\parity\\sample_report.json matches regenerated batch (18405 bytes, 19 pairs)",
+      "pairs": 19,
+      "passed": 7,
+      "failed": 12,
+      "expectation_mismatches": 0,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "note": "PASS is the calibration expectation of the 19-pair fixture matrix (7 expected-equal PASS, 12 expected-different FAIL), not a pass rate on real game frames."
+    },
+    "truth": "Pure-stdlib capture + perceptual/layout comparator calibrated on synthetic 1280x720 fixtures only; no real original-vs-port frame pairs exist on main, so screenshot parity vs the original is NOT demonstrated."
+  },
+  "p82_device_marker_spec_no_pass": {
+    "branch": "agent-32/p82",
+    "commit": "26ee996267f1d6571ad7a3ce171b3bd4a851409f",
+    "spec_path": "analysis/ps4/device_markers.json",
+    "spec_sha256": "163e2e1763b2cca56c733df8e1d0a098a26be794468e908d5e61c19957056993",
+    "validator_path": "scripts/ps4/device/device_markers.py",
+    "validator_sha256": "6d79620003c99d09703e460f6a082b52021314e83b31717abb36024478425731",
+    "selftest_path": "scripts/ps4/device/marker_selftest.py",
+    "selftest_sha256": "2075b726a02b0b68a766c18a0ad546d8fd08ab2033331d3b7c4bee6c3b3d8e8e",
+    "checks": {
+      "validate_spec": {
+        "command": "python scripts\\ps4\\device\\device_markers.py validate-spec",
+        "result": "VALIDATE-SPEC OK passed=16 failed=0",
+        "exit_code": 0
+      },
+      "marker_selftest": {
+        "command": "python scripts\\ps4\\device\\marker_selftest.py",
+        "result": "MARKER-SELFTEST 118/118 checks passed",
+        "exit_code": 0
+      },
+      "device_selftest": {
+        "command": "python scripts\\ps4\\device\\selftest.py",
+        "result": "SELFTEST 90/90 checks passed",
+        "exit_code": 0
+      },
+      "probe_run_selftest": {
+        "command": "python scripts\\ps4\\device\\probe_run.py selftest",
+        "result": "probe_run selftest: 18/18 checks passed",
+        "exit_code": 0
+      }
+    },
+    "contract_counts": {
+      "gates": 12,
+      "subsystem_gates": 10,
+      "manifest_workflow_gates": 2,
+      "markers": 48,
+      "stale_wave1_4_entries": 16,
+      "stale_wave1_4_by_severity": {
+        "high": 4,
+        "medium": 9,
+        "low": 3
+      }
+    },
+    "hardware_status_in_spec": "PENDING",
+    "emitter_status_on_main": {
+      "canonical_markers_implemented": [
+        "src/render/ps4/ps4_firstlight_main.cpp",
+        "src/probe/ps4_probe_core.cpp"
+      ],
+      "namespace_mismatch": [
+        "src/ui/ps4/ps4_ui2d_main.cpp (prints ui2d:, evaluator requires ui_2d:)",
+        "src/render/ps4/ps4_video_smoke_main.cpp (prints video-smoke:, evaluator requires video:)"
+      ],
+      "implemented": [
+        "src/core/telemetry.cpp + src/core/log.cpp + src/core/app_telemetry.cpp"
+      ],
+      "real_entry_shell_pending_p28": [
+        "src/ps4_app/ps4_entry.cpp"
+      ]
+    },
+    "missing_emitters": [
+      "saves:/save: RESULT (no source emits)",
+      "console_commands: RESULT (no source emits)",
+      "fatal injection PS4 ELF path (dg_telemetry_demo is host-only)",
+      "PS4 entry MEMORY_TOTAL/MEMORY snapshot schedule"
+    ],
+    "truth": "No gate can be claimed PASS on main from offline evidence. Offline selftests (16/16, 118/118, 90/90, 18/18) validate only the spec/evaluator contract; real console evidence count on main is 0, all 12 hardware gates are PENDING, and the emitters listed above must land in p28/p29 before any console run can pass."
+  },
+  "truth_verdict": {
+    "slice_status": "BASELINE_COMPLETE_BLOCKED_NOT_RELEASE_READY",
+    "parity_vs_original": "NOT_DEMONSTRATED — 0 original goldens (p14 sources original:0 synthetic:6), 0 real screenshot pairs (p52 synthetic fixtures only); only harness/self-tests pass.",
+    "no_placeholder_wave5": "NOT_MET on main b4cdd43 — 716 genuine findings (137 blocker / 525 high / 54 medium) across 104 files; p77 ratchet gate PASS means 0 new vs baseline only.",
+    "p51_trace_coverage": "HOST_SUBSET_ONLY — deterministic 3 synthetic scenarios pass; normal gameplay RNG/audio/video/save events not wired.",
+    "device_hardware_gates": "0/12 PASS, 12 PENDING (no console evidence); p82 emitter mismatches/missing markers remain on main.",
+    "wave5_p28_p34_on_main": "NOT_MERGED at audit time; S2b results are the wave-4 main baseline. Re-run after p18/p20/p22/p23/p25/p28/p29 land.",
+    "blockers": [
+      "BLK-P85-PARITY-01: original-vs-port golden trace parity has 0 original goldens ingested; only 6 synthetic fixtures pass.",
+      "BLK-P85-SCREEN-01: screenshot comparator has no real original-vs-port frame pairs; only synthetic fixture matrix.",
+      "BLK-P85-PLACEHOLDER-01: main b4cdd43 retains 716 genuine placeholder/stub/hypothesis findings (137 blocker) — wave-5 no-placeholder gate not met until wave-5 branches are integrated and baseline ratcheted to zero.",
+      "BLK-P85-HW-01: 0/12 hardware sign-off gates PASS; no console available; p29 emitter gaps block device_run gates even with console.",
+      "BLK-P85-MERGE-01: wave-5 deliverables p18/p20/p22/p23/p25/p28/p29/p30 not merged into main at audit time."
+    ],
+    "next_steps": [
+      "After p28-p34 and p18-p25 are merged to main, re-run p77 scanner with --root on the integrated tree and require the wave-5 no-placeholder baseline to reach 0 genuine findings (or an explicitly owner-approved, documented allowlist).",
+      "Ingest original capture goldens (p02/p49/p50) into the p14 manifest and re-run `run_parity.py gate --require-original`; require original>0 and 100% replay match.",
+      "Capture real original and port frames and compare with p52 imgdiff default profile; record per-screen report.",
+      "Re-run p82 validate-spec + marker_selftest after p29 fixes ui2d/video namespaces and adds saves/console_commands emitters; run console validation per release_signoff.md (hardware required; keep PENDING without it)."
+    ]
+  }
+}
