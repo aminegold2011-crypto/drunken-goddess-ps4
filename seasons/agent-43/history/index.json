@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-43",
   "branch": "agent-43/session-log",
-  "latest": "20270101T055300Z-sesd305b",
-  "updated_at": "2027-01-01T05:53:01Z",
+  "latest": "20270101T061808Z-sesd302d",
+  "updated_at": "2027-01-01T06:18:19Z",
   "seasons": [
     {
       "id": "20261231T134059Z-sesd33ab",
@@ -158,6 +158,20 @@
       "json": "history/20270101T055300Z-sesd305b.json",
       "md_bytes": 1883030,
       "json_bytes": 1986148
+    },
+    {
+      "id": "20270101T061808Z-sesd302d",
+      "archived_at": "2027-01-01T06:18:08Z",
+      "session_id": "ses_d302dbf1affeLpeXuXaAF8bb10",
+      "title": "fix03 scoring core emulation mismatches",
+      "reason": "free_limit_replace",
+      "run_id": "53089912912",
+      "session_updated": "2027-01-01T06:17:59Z",
+      "message_count": 74,
+      "md": "history/20270101T061808Z-sesd302d.md",
+      "json": "history/20270101T061808Z-sesd302d.json",
+      "md_bytes": 416580,
+      "json_bytes": 448501
     }
   ]
 }
