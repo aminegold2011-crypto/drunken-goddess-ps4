@@ -1,0 +1,385 @@
+{
+  "schema": "dgps4.p95.p93-crash-closure-audit.v1",
+  "generated_utc": "2027-01-01T00:55:15Z",
+  "tool": "tools/ps4/release_gate/audit_p93_crash_closure_agent53.py",
+  "root": "C:\\dgps4-a53\\work\\wt_p95_a1merge",
+  "head": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "dirty": true,
+  "constants": {
+    "interim_sha": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "interim_bytes": 2783248384,
+    "final_elf_sha": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "final_elf_bytes": 8561560,
+    "bad_elf_shas": [
+      "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+      "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208"
+    ],
+    "superseded_elfs": {
+      "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8": "P0 unshippable: embeds 'C:/Program Files/Git/app0/assets/shaders' (MSYS path rewrite; agent-45/agent-59) instead of '/app0/assets/shaders'",
+      "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35": "old p92 interim ELF (TEST-ONLY 6c411665 package)",
+      "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c": "old p21 ELF from PKG v2.0",
+      "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208": "stale ef7b95f4 tree: synthetic victory_coin_reward=100 hook, lacks p86/p87/p90/p20 (agent-6/agent-35/agent-51 owner decision: NOT shippable)",
+      "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8": "p95-tip a900566a rebuild without p87 merge; superseded by canonical 5ad3c14a ELF a1b86d9f",
+      "277b75e1": "old pre-final candidate ELF (agent-38 p92 candidate, 8,422,760 B)"
+    },
+    "shader_manifest_sha": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "volatile_raw_pin": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+    "uniform720_semantic": {
+      "bytes": 292017,
+      "entries": 85,
+      "policy": "uniform720",
+      "resolution": "1280x720",
+      "output_bytes": 118386369,
+      "pack_digest_prefix": "a670e088"
+    }
+  },
+  "boot_files": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "path": "analysis/gameplay/blueprint_probe.json",
+      "present": true,
+      "expected_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "expected_bytes": 119926,
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "ok": true
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "path": "analysis/gameplay/extracted/event_scripts/title.json",
+      "present": true,
+      "expected_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "expected_bytes": 8457,
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "ok": true
+    },
+    "analysis/video/video_inventory.json": {
+      "path": "analysis/video/video_inventory.json",
+      "present": true,
+      "expected_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "expected_bytes": 491557,
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "ok": true
+    }
+  },
+  "interim_root_cause": {
+    "hits": {
+      "mentions_interim_sha": false,
+      "mentions_blueprint_probe": false,
+      "mentions_title_json": false,
+      "mentions_video_inventory": false,
+      "mentions_boot_cause": true,
+      "mentions_stale_manifest": false,
+      "mentions_interim_elf": true,
+      "mentions_interim_shader_path_cause": true
+    },
+    "ok": false
+  },
+  "final_evidence": {
+    "text_files_scanned": 10,
+    "json_files_scanned": 7,
+    "text_facts": {
+      "final_elf_mentioned": false,
+      "old_bad_elf_mentioned": true,
+      "shader_dir_p0_documented": false,
+      "canonical_elf_mentioned": false,
+      "canonical_pkg_mentioned": false,
+      "canonical_tree_mentioned": true,
+      "shader_manifest_mentioned": true,
+      "has_321": false,
+      "has_uniform720": true,
+      "mentions_interim_sha": false,
+      "mentions_old_interim_elf": true,
+      "mentions_old_p21_elf": false,
+      "mentions_stale_manifest": false,
+      "mentions_volatile_pin": false,
+      "mentions_pack_digest_a670e088": false,
+      "mentions_output_bytes": true,
+      "mentions_292017": false,
+      "mentions_1280x720": false
+    },
+    "declared_final_pkg": null,
+    "declared_final_elf": {
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "path": "elf.sha256",
+      "file": "reports/evidence/p93/final_elf_build_info.json"
+    },
+    "pkg_candidates_total": 2,
+    "final_named_candidates": [],
+    "elf_mentions": [
+      {
+        "file": "reports/evidence/p93/final_elf_build_info.json",
+        "path": "elf.sha256",
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+      },
+      {
+        "file": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+        "path": "summary.build_info.elf_sha256",
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+      },
+      {
+        "file": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+        "path": "summary.report.app.elf_sha256",
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+      }
+    ],
+    "shader_mentions": [
+      {
+        "file": "reports/evidence/p93/final_elf_build_info.json",
+        "path": "shaders.manifest_sha256"
+      }
+    ],
+    "extra_counts": [],
+    "uniform720": {
+      "fields": {
+        "policy": [],
+        "entries": [],
+        "resolution": [],
+        "output_bytes": [],
+        "bytes": [],
+        "pack_digest": []
+      },
+      "semantic_ok": false,
+      "text_facts": {
+        "final_elf_mentioned": false,
+        "old_bad_elf_mentioned": true,
+        "shader_dir_p0_documented": false,
+        "canonical_elf_mentioned": false,
+        "canonical_pkg_mentioned": false,
+        "canonical_tree_mentioned": true,
+        "shader_manifest_mentioned": true,
+        "has_321": false,
+        "has_uniform720": true,
+        "mentions_interim_sha": false,
+        "mentions_old_interim_elf": true,
+        "mentions_old_p21_elf": false,
+        "mentions_stale_manifest": false,
+        "mentions_volatile_pin": false,
+        "mentions_pack_digest_a670e088": false,
+        "mentions_output_bytes": true,
+        "mentions_292017": false,
+        "mentions_1280x720": false
+      }
+    },
+    "label_issues": [],
+    "stale_markers": []
+  },
+  "volatile_pin_tool_hits": [],
+  "local_pkg": {
+    "path": "C:\\dgps4-a53\\work\\p93_canonical\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "exists": true,
+    "ok": false,
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "magic": "7f434e54",
+    "magic_ok": true,
+    "interim": false,
+    "known_old": false,
+    "stale_reason": null,
+    "canonical_candidate": true,
+    "canonical_candidate_bytes_ok": true
+  },
+  "github": {
+    "checked": true,
+    "slug": "aminegold2011-crypto/drunken-goddess-ps4",
+    "errors": [],
+    "v21_tag": false,
+    "v21_release": null,
+    "pkg_assets": [],
+    "split_assets": [],
+    "releases_summary": [
+      {
+        "tag_name": "ps4-fake-pkg-v2.0",
+        "name": "ps4-fake-pkg-v2.0 (full-asset unsigned fake PKG)",
+        "published_at": "2026-12-30T14:24:03Z",
+        "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/ps4-fake-pkg-v2.0",
+        "asset_count": 7,
+        "pkg_like_assets": [
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+            "size": 1992294400,
+            "digest": "sha256:56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74"
+          },
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+            "size": 582549504,
+            "digest": "sha256:350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7"
+          }
+        ]
+      },
+      {
+        "tag_name": "bundle-uniform720-v2",
+        "name": "bundle-uniform720-v2 (uniform720 x13 asset bundle)",
+        "published_at": "2026-12-30T14:44:14Z",
+        "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/bundle-uniform720-v2",
+        "asset_count": 102,
+        "pkg_like_assets": []
+      },
+      {
+        "tag_name": "ps4-fake-pkg-v1.0",
+        "name": "ps4-fake-pkg-v1.0 (full-asset unsigned fake PKG)",
+        "published_at": "2026-12-29T22:36:33Z",
+        "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/ps4-fake-pkg-v1.0",
+        "asset_count": 5,
+        "pkg_like_assets": [
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+            "size": 1992294400,
+            "digest": "sha256:5e4c492b8fc1825a054a94c7119ccb220260c1bbef39c79fdbbafca32ac2b58a"
+          },
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+            "size": 561840128,
+            "digest": "sha256:1402f61f7eb8dcfdd8910d27bbd87dbea814f2a767b9197cb41149ce4c093ef1"
+          }
+        ]
+      },
+      {
+        "tag_name": "originals",
+        "name": "Original UE5 core archive (canonical input)",
+        "published_at": "2026-12-29T09:35:22Z",
+        "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/originals",
+        "asset_count": 1,
+        "pkg_like_assets": []
+      },
+      {
+        "tag_name": "bundle-uniform720-v1",
+        "name": "bundle-uniform720-v1 (uniform720 x12 asset bundle)",
+        "published_at": "2026-12-29T22:31:25Z",
+        "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/bundle-uniform720-v1",
+        "asset_count": 102,
+        "pkg_like_assets": []
+      },
+      {
+        "tag_name": "agent-state",
+        "name": "Agent state checkpoints",
+        "published_at": "2026-12-29T10:18:58Z",
+        "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/agent-state",
+        "asset_count": 543,
+        "pkg_like_assets": []
+      }
+    ],
+    "tags": [
+      "ps4-fake-pkg-v2.0",
+      "ps4-fake-pkg-v1.0",
+      "originals",
+      "bundle-uniform720-v2",
+      "bundle-uniform720-v1",
+      "agent-state"
+    ]
+  },
+  "checks": [
+    {
+      "id": "boot_file:analysis/gameplay/blueprint_probe.json",
+      "status": "PASS",
+      "detail": "119926 B sha256 f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    {
+      "id": "boot_file:analysis/gameplay/extracted/event_scripts/title.json",
+      "status": "PASS",
+      "detail": "8457 B sha256 f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    {
+      "id": "boot_file:analysis/video/video_inventory.json",
+      "status": "PASS",
+      "detail": "491557 B sha256 a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    {
+      "id": "interim_root_cause_documented",
+      "status": "PENDING",
+      "detail": "missing hits=['mentions_interim_sha', 'mentions_blueprint_probe', 'mentions_title_json', 'mentions_video_inventory']; hits={'mentions_interim_sha': False, 'mentions_blueprint_probe': False, 'mentions_title_json': False, 'mentions_video_inventory': False, 'mentions_boot_cause': True, 'mentions_stale_manifest': False, 'mentions_interim_elf': True, 'mentions_interim_shader_path_cause': True}"
+    },
+    {
+      "id": "interim_secondary_causes_documented",
+      "status": "PASS",
+      "detail": "stale_manifest=False old_elf=True"
+    },
+    {
+      "id": "interim_shader_path_cause_documented",
+      "status": "PASS",
+      "detail": "interim mangled shader-dir cause documented"
+    },
+    {
+      "id": "stale_pre_fix_pkg_evidence_remains",
+      "status": "WARN",
+      "detail": "positive-context package sha classified known_old_stale in reports/evidence/p93/verify_p30_release_v21_artifact.json (summary.build_info.pkg_sha256): 50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e (pre-fix evidence; must be superseded by final v2.1 verification)"
+    },
+    {
+      "id": "final_label_not_test_incomplete",
+      "status": "PENDING",
+      "detail": "no declared final pkg yet"
+    },
+    {
+      "id": "declared_final_pkg_present",
+      "status": "PENDING",
+      "detail": "no final single-file v2.1 PKG evidence record found in tree"
+    },
+    {
+      "id": "final_elf_not_superseded",
+      "status": "FAIL",
+      "detail": "declared final ELF be81fbd26f89799e... is superseded/unshippable: P0 unshippable: embeds 'C:/Program Files/Git/app0/assets/shaders' (MSYS path rewrite; agent-45/agent-59) instead of '/app0/assets/shaders'"
+    },
+    {
+      "id": "shader_dir_p0_documented",
+      "status": "WARN",
+      "detail": "p93 docs/evidence do not mention the be81fbd2 C:/Program Files/Git shader-dir P0 / corrected ELF"
+    },
+    {
+      "id": "uniform720_semantic_identity",
+      "status": "PENDING",
+      "detail": "no final pkg evidence yet (uniform720 manifest semantic identity unverified)"
+    },
+    {
+      "id": "volatile_manifest_pin_not_hard_required",
+      "status": "PASS",
+      "detail": "raw pin 4525faa9 not hard-required in tree tools"
+    },
+    {
+      "id": "reports_tasks_p93_md",
+      "status": "PENDING",
+      "detail": "reports/tasks/p93.md missing on candidate tree"
+    },
+    {
+      "id": "local_pkg_magic",
+      "status": "PASS",
+      "detail": "magic=7f434e54"
+    },
+    {
+      "id": "local_pkg_not_interim",
+      "status": "PASS",
+      "detail": "sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 bytes=2784952320"
+    },
+    {
+      "id": "local_pkg_is_canonical_candidate",
+      "status": "PASS",
+      "detail": "canonical a44 build c1d9a22a bytes=2784952320"
+    },
+    {
+      "id": "local_pkg_matches_declared",
+      "status": "PENDING",
+      "detail": "no declared final evidence sha to compare local pkg against"
+    },
+    {
+      "id": "github_v21_tag_release",
+      "status": "PENDING",
+      "detail": "no ps4-fake-pkg-v2.1 release or tag on GitHub (tags=6, releases=6)"
+    }
+  ],
+  "blockers": [
+    "p93 docs/evidence do not fully record the interim 6c411665 crash root cause (3 boot files)",
+    "final_label_not_test_incomplete: no declared final pkg yet",
+    "declared_final_pkg_present: no final single-file v2.1 PKG evidence record found in tree",
+    "declared final ELF be81fbd26f89799e... is superseded/unshippable: P0 unshippable: embeds 'C:/Program Files/Git/app0/assets/shaders' (MSYS path rewrite; agent-45/agent-59) instead of '/app0/assets/shaders'",
+    "uniform720_semantic_identity: no final pkg evidence yet (uniform720 manifest semantic identity unverified)",
+    "reports_tasks_p93_md: reports/tasks/p93.md missing on candidate tree",
+    "local_pkg_matches_declared: no declared final evidence sha to compare local pkg against",
+    "no ps4-fake-pkg-v2.1 release/tag published on GitHub yet"
+  ],
+  "warnings": [
+    "stale_pre_fix_pkg_evidence_remains: positive-context package sha classified known_old_stale in reports/evidence/p93/verify_p30_release_v21_artifact.json (summary.build_info.pkg_sha256): 50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e (pre-fix evidence; must be superseded by final v2.1 verification)",
+    "shader_dir_p0_documented: p93 docs/evidence do not mention the be81fbd2 C:/Program Files/Git shader-dir P0 / corrected ELF"
+  ],
+  "verdict": "CRASH_FIX_EVIDENCE_INCONSISTENT",
+  "exit_code": 1
+}

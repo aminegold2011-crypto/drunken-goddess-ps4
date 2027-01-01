@@ -1,0 +1,354 @@
+{
+  "schema": "dgps4.p93.agent53-local-extraction-evidence/2",
+  "generated_utc": "2027-01-01T01:04:26Z",
+  "agent": 53,
+  "task": "p93",
+  "row": "P93-49 (a53: Semantic bundle/freshness audit on fixed-ELF candidate)",
+  "package": {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "obtained": "scp copy (42.9 s, rc=0) of a38 fresh-downloaded artifact D:/work/p93_agent38/final_a25/ (a25 gofile mirror shdjU7So; own-RDP fresh-download PASS 64/64 reported by a38/a59 on official mIkbc6ge, a57/a34/a40/a35 independently)",
+    "local_path": "C:/dgps4-a53/work/p93_canonical/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "local_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "local_bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5_reported_by_owner": "2ff15c6578807a96f54cb398f18ca41a",
+    "matches_owner_canonical_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "pkgtool": {
+    "version": "PkgTool.Core 0.2.231.0 (LibOrbisPkg.Core 0.2.231.0), copied from a38 OpenOrbis PS4Toolchain bin/windows",
+    "pkgtool_exe_sha256": "0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65",
+    "liborbispkg_core_sha256": "b021437c1079e83a26c2f23b8d54d852d4b7d668e306f6b04999150b78e58654",
+    "pkg_validate": {
+      "exit_code": 0,
+      "ok_checks": 28,
+      "fail_checks": 0
+    },
+    "pkg_listentries": {
+      "exit_code": 0,
+      "entries": 14,
+      "log_lines": 15
+    },
+    "pkg_extract": {
+      "exit_code": 0,
+      "files": 422,
+      "bytes": 2762823233,
+      "note": "PkgTool creates uroot/ inside output dir; extracted tree is uroot/uroot"
+    },
+    "logs_sha256": {
+      "pkg_validate.log": "0ba34f9861d22322bdbd8f29febe858083199bbb6b54f39223d374768933b3e9",
+      "pkg_listentries.log": "7c4a71d558dc0c59e5880abef5b7706a72089a220495cecd824af1067d970e5b",
+      "pkg_extract.log": "435bd7e039117a95ffda352f0eafdeebcfc4c1540408cc50a5ec803d36a0cd40"
+    }
+  },
+  "extract_verifier": {
+    "tool": "tools/ps4/release_gate/verify_p93_extract_agent53.py",
+    "tool_sha256": "14db4a671b55ec3f7ab7ae953df84a0adf9eaa5022335080796c4249b89d5760",
+    "tests": "tests/ps4/test_verify_p93_extract_agent53.py (4 tests) + tests/ps4/test_audit_p93_crash_closure_agent53.py (20 tests) = 24 offline tests OK",
+    "result": "analysis/release_gate/agent53/canonical_c1d9a22a_extract_verify.json",
+    "verdict": "PASS",
+    "checks": 35,
+    "passed": 35,
+    "failed": 0,
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "shaders": {
+      "assets/shaders/clear.frag.sb": {
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+      },
+      "assets/shaders/dg_2d.frag.sb": {
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+      },
+      "assets/shaders/dg_2d.vert.sb": {
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+      },
+      "assets/shaders/dg_scene3d.frag.sb": {
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+      },
+      "assets/shaders/dg_scene3d.vert.sb": {
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+      },
+      "assets/shaders/tri_static.frag.sb": {
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+      },
+      "assets/shaders/tri_static.vert.sb": {
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+      }
+    },
+    "movie_manifest": {
+      "copies": {
+        "analysis/video/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "ok": true
+        },
+        "assets/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "ok": true
+        },
+        "movies/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "ok": true
+        }
+      },
+      "semantic": {
+        "schema": "dgps4.prepared-movies.v1",
+        "policy": "uniform720",
+        "videos": 85,
+        "summary_output_bytes": 118386369,
+        "summary_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "recomputed_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "sum_output_bytes": 118386369,
+        "missing_movie_copies": 0,
+        "mismatched_movie_copies": 0,
+        "problems": []
+      },
+      "videos_checked": 170
+    },
+    "bundle": {
+      "manifest": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "packs": 10,
+      "pack_entries_verified": 2596,
+      "loose_entries_verified": 85,
+      "pack_entry_sha_mismatches": [],
+      "loose_problems": [],
+      "note": "10/10 packs hashed; 2596 pack entries re-read from packs (510 zlib-decompressed) and sha256 matched to manifest; 85 loose movies hashed and matched; 2681 entries total."
+    },
+    "stale_manifest_hits": [],
+    "elf": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "host_token_count": 0,
+      "host_token_offsets": {},
+      "shader_token_nul_offsets": [
+        "0x5459b5"
+      ],
+      "shader_token_nul_count": 1,
+      "shader_token_any_count": 1
+    },
+    "eboot": {
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "host_token_count": 1,
+      "host_token_offsets": {
+        "C:/": [
+          "0x65c1a9"
+        ]
+      },
+      "c_path_values": [
+        "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+      ],
+      "shader_token_nul_offsets": [
+        "0x5452f5"
+      ],
+      "shader_token_nul_count": 1,
+      "shader_token_any_count": 1,
+      "segment_matches_elf": true
+    },
+    "package_report_cross_check": {
+      "package_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "package_bytes": 2784952320,
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "extra_asset_file_count": 321,
+      "staging_files_checked": 421,
+      "mismatched": [],
+      "missing_in_extract": [
+        "sce_sys/icon0.png",
+        "sce_sys/param.sfo"
+      ],
+      "extra_in_extract": [
+        "sce_sys/keystone"
+      ]
+    }
+  },
+  "boot_slice": {
+    "tool": "dg_boot_slice_cli_a25.exe (copied from a30 work/dg_boot_slice_cli_a25.exe)",
+    "tool_sha256": "42a6821cd98c5fcb5e9e8e85c356981a3dccc634b6db14031d7a55507173773c",
+    "positive_on_extracted_canonical_uroot": {
+      "exit_code": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "logo_played": true,
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "warnings": [],
+      "trace_hash_self": "f476557f2ade1144",
+      "summary_sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d",
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "trace_file_bytes": 1323
+    },
+    "negative_control_remove_only_3_boot_files": {
+      "exit_code": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_code": "AssetMissing",
+      "summary_sha256": "a8e985d1b8e83be13d2b479ae7bbc66752b43018da51a4cf0863313fdfdcb898",
+      "note": "Same extracted canonical tree with ONLY blueprint_probe.json + title.json + video_inventory.json temporarily renamed; boot slice fails at tick 0/1 AssetMissing Boot.umap. Files restored and sha256 re-verified (f65d1295/f393fbe3/a706f8b9).",
+      "trace_hash_self": "8aa089cfd8f274bd",
+      "trace_lines": 9,
+      "trace_entries": 9,
+      "warnings": [
+        "media: load analysis/video/video_inventory.json: cannot open file (file renamed for control)"
+      ]
+    }
+  },
+  "closure_auditor": {
+    "tool": "tools/ps4/release_gate/audit_p93_crash_closure_agent53.py",
+    "tool_sha256": "66c79b29bca37886b08bd59896622e9d0f304f97aacac4839549791ea70e1aec",
+    "selftest": "10/10 checks passed",
+    "pre_owner_delivery_run": {
+      "result": "analysis/release_gate/agent53/canonical_c1d9a22a_closure_audit_5ad3c14a.json",
+      "root": "work/wt_p95_a1merge @ 5ad3c14a (canonical source tree, before owner evidence refresh)",
+      "verdict": "CRASH_FIX_EVIDENCE_INCONSISTENT",
+      "exit_code": 1,
+      "blockers": 8,
+      "warnings": 2,
+      "finding": "stale committed p93 evidence pinned old split PKG 50899a05 / bad ELF be81fbd2; reports/tasks/p93.md absent; no v2.1 release/tag yet. Local PKG bytes PASS all local checks incl canonical candidate."
+    },
+    "post_owner_delivery_run": {
+      "result": "analysis/release_gate/agent53/canonical_c1d9a22a_closure_audit_owner35e15dee.json",
+      "root": "work/wt_p93_owner_35e15dee @ origin/agent-51/p93 35e15deebadc136b9ad76ed51be3d407c6d2afa2 (clean checkout)",
+      "verdict": "CRASH_FIX_CLOSURE_VERIFIED",
+      "exit_code": 0,
+      "blockers": 0,
+      "warnings": 1,
+      "checks_total": 27,
+      "checks_passed": 26,
+      "warnings_detail": [
+        "stale_manifest_1df0c144_absent_from_final: stale manifest 1df0c144 mentioned in p93 texts (ensure labelled superseded)"
+      ],
+      "note": "Owner 35e15dee committed refreshed p93 evidence + reports/tasks/p93.md; GitHub release/tag ps4-fake-pkg-v2.1 live (marked prerelease=true; 8 metadata/verifier assets; 2.78 GB PKG hosted externally via gofile as body declares sha+URL; no split parts). Local canonical PKG sha c1d9a22a matches declared final."
+    }
+  },
+  "artifact_metadata_checked": {
+    "a44_out_hashes": {
+      "drunken_goddess.elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "drunken_goddess.eboot.bin": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "SHA256SUMS.txt": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+    },
+    "sha256sums": {
+      "bytes": 1482,
+      "lines": 17,
+      "sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+      "note": "a30 on-disk out/SHA256SUMS.txt has 17 entries; a44 chat/earlier evidence copy claimed 19 entries b7e43bc2 (included agent6 audit files) - metadata-only discrepancy; local 7/7 present files match their lines. Owner release_metadata/SHA256SUMS.txt is a separate 646 B 5-entry manifest ff70bcb4 for release metadata."
+    },
+    "build_info": {
+      "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "packaging": "ok",
+      "split_release": 0,
+      "extra_file_count": 321,
+      "extra_file_list_count": 313,
+      "note": "extra_file_list_count=313 is the non-shader list; 313 + 7 shaders + 1 prepared_movies_manifest.json = 321 extras. pkg_report_sha256 key in build-info actually holds PKG sha c1d9a22a (misleading key name; package-report.json is acecfb6f)."
+    },
+    "package_report": {
+      "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "status": "ok",
+      "mode": "full",
+      "extra_asset_file_count": 321,
+      "extra_asset_total_bytes": 191388946,
+      "staging_files": 423,
+      "staging_assets": 96,
+      "staging_extras": 321,
+      "extras_kinds": {
+        "extra": 314,
+        "shader": 7
+      },
+      "staging_only_system": [
+        "sce_sys/icon0.png",
+        "sce_sys/param.sfo"
+      ],
+      "extract_only_system": [
+        "sce_sys/keystone"
+      ]
+    },
+    "reproduce_sh": {
+      "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    "release_manifest_owner": {
+      "sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+      "keys": [
+        "files",
+        "generated_utc",
+        "package",
+        "schema"
+      ],
+      "package": {
+        "bytes": 2784952320,
+        "magic": "7f434e54",
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+      }
+    },
+    "owner_report": {
+      "path": "reports/tasks/p93.md",
+      "bytes": 15995,
+      "sha256": "81b0ab33610e1fd1d8ee0a7193a5e1153fc4339a0ce7375af6d999371efc82be"
+    }
+  },
+  "owner_release": {
+    "branch_head": "35e15deebadc136b9ad76ed51be3d407c6d2afa2 (origin/agent-51/p93, committed 2027-01-01T00:59:59Z)",
+    "release_tag": "ps4-fake-pkg-v2.1",
+    "release_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/ps4-fake-pkg-v2.1",
+    "prerelease": true,
+    "github_assets": [
+      "build-info.txt",
+      "final_delivery.json",
+      "live_release_verification_v21.json",
+      "package-report.json",
+      "release-manifest.json",
+      "reproduce.sh",
+      "SHA256SUMS.txt",
+      "verify_p30_release_v21_artifact.json"
+    ],
+    "pkg_hosting": "external gofile https://gofile.io/d/mIkbc6ge (content EEzPvoWF); release body declares c1d9a22a and link; no split parts. 2.78 GiB exceeds GitHub 2 GiB asset cap.",
+    "mirrors": [
+      "https://gofile.io/d/shdjU7So",
+      "https://gofile.io/d/bIQhZEZ8"
+    ]
+  },
+  "open_items_honest": [
+    "PS4 physical console boot of c1d9a22a is PENDING (no hardware evidence); host boot-slice/title proof is not console proof.",
+    "Canonical ELF a1b86d9f was built with DG_VIDEO_ENABLE_OPENH264=OFF (decode hook factory null; movie catalog loads; PS4 movie/cut-in playback non-functional). a29 OPENH264=ON ELF 8a3b199b (9,092,056 B) and a19 combined ELF 881542f9 are available options for a future authorized rebuild.",
+    "p16 post-closure delta (b713d4ef search rules) is absent from canonical tree 5ad3c14a / ELF a1b86d9f; a19 9f39fd06 / 881542f9 are future-rebuild options.",
+    "Owner tree still tracks stale action-policy analysis/video/prepared_movies_manifest.json 1df0c144 (165,744 B) while packaged manifests are uniform720 370f53cf (292,017 B); repo-main tracked file drift remains.",
+    "GitHub release ps4-fake-pkg-v2.1 is flagged prerelease=true and carries metadata/verifier assets only (PKG hosted on gofile per GitHub 2 GiB limit).",
+    "a30 out/SHA256SUMS.txt is 17 entries 769eb36c (1,482 B) vs earlier a44 claim of 19 entries b7e43bc2 (1,664 B) - metadata discrepancy; release_metadata uses its own 646 B 5-entry SHA256SUMS ff70bcb4.",
+    "build-info.txt pkg_report_sha256 key actually stores PKG sha c1d9a22a, not package-report.json sha acecfb6f (misleading key name)."
+  ],
+  "files": {
+    "extract_verify": "repo/analysis/release_gate/agent53/canonical_c1d9a22a_extract_verify.json",
+    "closure_pre": "repo/analysis/release_gate/agent53/canonical_c1d9a22a_closure_audit_5ad3c14a.json",
+    "closure_post": "repo/analysis/release_gate/agent53/canonical_c1d9a22a_closure_audit_owner35e15dee.json",
+    "this": "repo/analysis/release_gate/agent53/canonical_c1d9a22a_local_extraction_evidence.json"
+  }
+}
