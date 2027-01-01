@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-27",
   "branch": "agent-27/session-log",
-  "latest": "20270101T101423Z-sesd2f57",
-  "updated_at": "2027-01-01T10:14:25Z",
+  "latest": "20270101T110021Z-sesd2f37",
+  "updated_at": "2027-01-01T11:00:23Z",
   "seasons": [
     {
       "id": "20261231T134120Z-sesd33aa",
@@ -214,6 +214,20 @@
       "json": "history/20270101T101423Z-sesd2f57.json",
       "md_bytes": 1014798,
       "json_bytes": 1104837
+    },
+    {
+      "id": "20270101T110021Z-sesd2f37",
+      "archived_at": "2027-01-01T11:00:21Z",
+      "session_id": "ses_d2f377ef8ffewv2neDpPD8y17n",
+      "title": "Wave 5 recompile crash fix",
+      "reason": "task_complete:tam13",
+      "run_id": "53124262164",
+      "session_updated": "2027-01-01T10:59:07Z",
+      "message_count": 208,
+      "md": "history/20270101T110021Z-sesd2f37.md",
+      "json": "history/20270101T110021Z-sesd2f37.json",
+      "md_bytes": 1234675,
+      "json_bytes": 1333328
     }
   ]
 }
