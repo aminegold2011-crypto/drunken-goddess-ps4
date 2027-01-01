@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-26",
   "branch": "agent-26/session-log",
-  "latest": "20270101T025433Z-sesd30ff",
-  "updated_at": "2027-01-01T02:54:33Z",
+  "latest": "20270101T030532Z-sesd30d1",
+  "updated_at": "2027-01-01T03:05:32Z",
   "seasons": [
     {
       "id": "20261231T134149Z-sesd33aa",
@@ -60,6 +60,20 @@
       "json": "history/20270101T025433Z-sesd30ff.json",
       "md_bytes": 1424981,
       "json_bytes": 1523157
+    },
+    {
+      "id": "20270101T030532Z-sesd30d1",
+      "archived_at": "2027-01-01T03:05:32Z",
+      "session_id": "ses_d30d1cd2bffes8xTGn353wTuUq",
+      "title": "PS4 fix02 runtime wiring crash",
+      "reason": "free_limit_replace",
+      "run_id": "53056572009",
+      "session_updated": "2027-01-01T03:03:23Z",
+      "message_count": 24,
+      "md": "history/20270101T030532Z-sesd30d1.md",
+      "json": "history/20270101T030532Z-sesd30d1.json",
+      "md_bytes": 123879,
+      "json_bytes": 131845
     }
   ]
 }
