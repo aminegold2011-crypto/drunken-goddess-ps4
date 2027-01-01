@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-23",
   "branch": "agent-23/session-log",
-  "latest": "20270101T014754Z-sesd3132",
-  "updated_at": "2027-01-01T01:47:55Z",
+  "latest": "20270101T022924Z-sesd30fd",
+  "updated_at": "2027-01-01T02:29:25Z",
   "seasons": [
     {
       "id": "20261231T134113Z-sesd33aa",
@@ -60,6 +60,20 @@
       "json": "history/20270101T014754Z-sesd3132.json",
       "md_bytes": 718424,
       "json_bytes": 764891
+    },
+    {
+      "id": "20270101T022924Z-sesd30fd",
+      "archived_at": "2027-01-01T02:29:24Z",
+      "session_id": "ses_d30fdc44cffe4UPaXi7R0je2Ti",
+      "title": "par02 ELF/recompile integrity",
+      "reason": "free_limit_replace",
+      "run_id": "53057092672",
+      "session_updated": "2027-01-01T02:29:21Z",
+      "message_count": 39,
+      "md": "history/20270101T022924Z-sesd30fd.md",
+      "json": "history/20270101T022924Z-sesd30fd.json",
+      "md_bytes": 443964,
+      "json_bytes": 469217
     }
   ]
 }
