@@ -59,6 +59,7 @@ constexpr double kEps = 1e-9;
 
 BootConfig fast_config() {
     BootConfig config;
+    config.timing.splash_lead_in_seconds = 0.05;
     config.timing.splash_seconds = 0.05;
     config.timing.min_loading_seconds = 0.05;
     config.timing.load_timeout_seconds = 1.0;
@@ -76,6 +77,15 @@ BootSystemData played_data(bool has_game_save = false, std::string language = "e
     data.has_saved_language = true;
     data.language_code = std::move(language);
     data.has_game_save = has_game_save;
+    return data;
+}
+
+// Saved language but has_played_boot_flow=false: runs the full boot flow
+// (Legal Notice -> Alliance Arts splash -> logo -> Title) without the first-run
+// language picker.  Matches the original replay_boot_flow profile.
+BootSystemData bootflow_data(bool has_game_save = false, std::string language = "en") {
+    BootSystemData data = played_data(has_game_save, std::move(language));
+    data.has_played_boot_flow = false;
     return data;
 }
 
@@ -111,6 +121,43 @@ int run_until(StateMachine& machine, Predicate predicate, int max_steps = 2000) 
 void send_event(StateMachine& machine, EventType type) {
     machine.events().push(type);
     machine.step(kDt);
+}
+
+// Confirm the Legal Notice once its 0.5 s min-input gate has elapsed.
+void pass_notice(StateMachine& machine, const std::shared_ptr<BootContext>& ctx,
+                 const BootConfig& config) {
+    run_until(machine, [&]() { return ctx->phase == BootPhase::Notice; }, 200);
+    if (ctx->phase != BootPhase::Notice) return;
+    run_until(machine,
+              [&]() {
+                  return ctx->phase != BootPhase::Notice ||
+                         ctx->phase_elapsed + kEps >= config.timing.min_input_seconds;
+              },
+              200);
+    if (ctx->phase == BootPhase::Notice) {
+        send_event(machine, boot_events::kConfirm);
+    }
+}
+
+// Advance the Alliance Arts splash: either skip it after the dark lead-in or
+// let the timed lead-in + white card finish.
+void pass_splash(StateMachine& machine, const std::shared_ptr<BootContext>& ctx,
+                 const BootConfig& config, bool skip = true) {
+    run_until(machine, [&]() { return ctx->phase == BootPhase::Splash; }, 200);
+    if (ctx->phase != BootPhase::Splash) return;
+    if (skip) {
+        run_until(machine,
+                  [&]() {
+                      return ctx->phase != BootPhase::Splash ||
+                             ctx->phase_elapsed + kEps >= config.timing.splash_lead_in_seconds;
+                  },
+                  200);
+        if (ctx->phase == BootPhase::Splash) {
+            send_event(machine, boot_events::kConfirm);
+        }
+    } else {
+        run_until(machine, [&]() { return ctx->phase != BootPhase::Splash; }, 200);
+    }
 }
 
 std::string entered_states_joined(const BootContext& ctx) {
@@ -328,9 +375,14 @@ DG_TEST(default_config_matches_b15_b18_evidence_and_validates) {
     DG_CHECK_EQ(config.logo_movie_en, std::string("Movie/Logo/T_PRERENDER_OP_EN.mp4"));
     DG_CHECK_EQ(config.logo_movie_jp, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
     DG_CHECK_EQ(config.logo_movie_sc, std::string("Movie/Logo/T_PRERENDER_OP_SC.mp4"));
-    DG_CHECK(!config.show_splash); // b15: optional clean-room splash only
+    DG_CHECK(config.show_splash); // observed original p49/a34: Alliance Arts splash runs
     DG_CHECK(config.splash_skippable);
-    DG_CHECK(config.notice_auto_advance);
+    DG_CHECK(!config.notice_auto_advance); // original Legal Notice waits for ENTER
+    DG_CHECK_EQ(config.timing.splash_lead_in_seconds, 4.0);
+    DG_CHECK_EQ(config.timing.splash_seconds, 11.5);
+    DG_CHECK_EQ(config.timing.min_input_seconds, 0.50);
+    DG_CHECK_EQ(config.timing.min_loading_seconds, 0.05);
+    DG_CHECK_EQ(config.timing.load_timeout_seconds, 10.0);
     DG_CHECK_EQ(config.languages.size(), std::size_t{15});
     DG_CHECK_EQ(config.required_assets.size(), std::size_t{12});
     const std::vector<std::string> expected_assets = {
@@ -410,7 +462,17 @@ DG_TEST(default_config_matches_b15_b18_evidence_and_validates) {
     }
     {
         BootConfig c = config;
-        c.timing.fade_in_seconds = 2.0;
+        c.timing.fade_in_seconds = 5.0; // > hold_seconds 4.5
+        expect_invalid(c);
+    }
+    {
+        BootConfig c = config;
+        c.timing.splash_lead_in_seconds = -0.1;
+        expect_invalid(c);
+    }
+    {
+        BootConfig c = config;
+        c.timing.splash_seconds = -1.0;
         expect_invalid(c);
     }
     {
@@ -631,13 +693,16 @@ DG_TEST(first_run_full_sequence_and_saves) {
     StateMachine machine;
     flow.install(machine);
 
+    // Observed original p49/a34 fresh order: boot_checks -> loading ->
+    // language_select (first visible screen) -> boot_notice -> splash ->
+    // boot_logo -> title.
     const int to_language = run_until(
         machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
-    DG_CHECK_EQ(to_language, 15);
+    DG_CHECK_EQ(to_language, 3);
     DG_CHECK_EQ(std::string(machine.top_name()), std::string("language_select"));
     DG_CHECK(machine.stack_names() == std::vector<std::string>{"language_select"});
     DG_CHECK_EQ(entered_states_joined(*ctx),
-                std::string("boot_checks,loading,boot_notice,boot_logo,language_select"));
+                std::string("boot_checks,loading,language_select"));
     DG_CHECK_EQ(ctx->assets_loaded, std::size_t{12});
     DG_CHECK_EQ(ctx->assets_total, std::size_t{12});
     DG_CHECK_EQ(rig.assets->poll_calls(), 3);
@@ -645,53 +710,106 @@ DG_TEST(first_run_full_sequence_and_saves) {
     DG_CHECK_EQ(rig.assets->begin_load_calls("WB_Title"), 1);
     DG_CHECK(ctx->should_play_boot_flow);
     DG_CHECK(ctx->needs_language_select);
-    DG_CHECK(ctx->boot_flow_persisted);
+    DG_CHECK(!ctx->boot_flow_persisted);
     DG_CHECK(ctx->save_recovered == false);
-    DG_CHECK(ctx->system_data.has_played_boot_flow);
+    DG_CHECK(!ctx->system_data.has_played_boot_flow);
     DG_CHECK(!ctx->system_data.has_saved_language);
     DG_CHECK_EQ(rig.save->load_calls(), 1);
-    DG_CHECK_EQ(rig.save->save_calls(), 1);
-    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
-    DG_CHECK(rig.save->stored_data().has_played_boot_flow);
+    DG_CHECK_EQ(rig.save->save_calls(), 0);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
+    DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
     DG_CHECK(!rig.save->stored_data().has_saved_language);
-    DG_CHECK_EQ(rig.media->play_calls(), 1);
-    DG_CHECK_EQ(rig.media->stop_calls(), 0);
-    DG_CHECK(rig.media->status() == BootMediaStatus::Finished);
-    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
-    DG_CHECK(ctx->logo_variant == LogoVariant::EN);
+    DG_CHECK_EQ(rig.media->play_calls(), 0);
     DG_CHECK_EQ(ctx->active_language_code, std::string("en"));
     DG_CHECK_EQ(ctx->selected_language_index, 0);
     DG_CHECK_EQ(ctx->notice_skips, std::uint64_t{0});
+    DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{0});
     DG_CHECK_EQ(ctx->logo_skips, std::uint64_t{0});
     DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{0});
+    DG_CHECK(has_trace(*ctx, "gate", "boot_checks",
+                       "boot_flow=play language_select=show splash=show"));
+    DG_CHECK(has_trace(*ctx, "highlight", "language_select", "en"));
+
+    // Confirm language: saves language, then Legal Notice (manual ENTER only).
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK_EQ(std::string(machine.top_name()), std::string("boot_notice"));
+    DG_CHECK_EQ(entered_states_joined(*ctx),
+                std::string("boot_checks,loading,language_select,boot_notice"));
+    DG_CHECK_EQ(rig.save->save_calls(), 1);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+    DG_CHECK(rig.save->stored_data().has_saved_language);
+    DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
+    DG_CHECK(!ctx->boot_flow_persisted);
+    DG_CHECK_EQ(rig.media->play_calls(), 0);
+    DG_CHECK(has_trace(*ctx, "language_selected", "language_select", "en"));
     DG_CHECK(has_trace(*ctx, "notice_text", "boot_notice",
                        "table=DA_LocalizeTextData_UI heading=SYS_ATTENTION_010 "
                        "body=SYS_ATTENTION_020"));
-    DG_CHECK(has_trace(*ctx, "advance", "boot_notice", "hold_time"));
-    DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=EN"));
-    DG_CHECK(has_trace(*ctx, "logo_finished", "boot_logo"));
-    DG_CHECK(has_trace(*ctx, "complete_flow", "boot_logo", "media_finished"));
-    DG_CHECK(has_trace(*ctx, "save", "boot_logo", "has_played_boot_flow=1"));
-    DG_CHECK(has_trace(*ctx, "highlight", "language_select", "en"));
+    DG_CHECK(has_trace(*ctx, "auto_advance", "boot_notice", "off"));
 
+    // Legal Notice waits for ENTER; confirm after the min-input gate.
+    run_until(machine,
+              [&ctx, &config]() {
+                  return ctx->phase == BootPhase::Notice &&
+                         ctx->phase_elapsed + kEps >= config.timing.min_input_seconds;
+              },
+              50);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
     send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    DG_CHECK_EQ(std::string(machine.top_name()), std::string("splash"));
+    DG_CHECK_EQ(ctx->notice_skips, std::uint64_t{1});
+    DG_CHECK(!has_trace(*ctx, "advance", "boot_notice", "hold_time"));
+    DG_CHECK(has_trace(*ctx, "skip", "boot_notice", "input"));
+
+    // Splash ignores input during the dark lead-in, then Confirm skips it.
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{1});
+    DG_CHECK(has_trace(*ctx, "ignored", "splash", "before_lead_in"));
+    run_until(machine,
+              [&ctx, &config]() {
+                  return ctx->phase == BootPhase::Splash &&
+                         ctx->phase_elapsed + kEps >= config.timing.splash_lead_in_seconds;
+              },
+              50);
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Logo);
+    DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{1});
+    DG_CHECK(ctx->splash_completed);
+    DG_CHECK(has_trace(*ctx, "skip", "splash", "input"));
+    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
+    DG_CHECK(ctx->logo_variant == LogoVariant::EN);
+    DG_CHECK(rig.media->status() == BootMediaStatus::Playing);
+
+    // Logo runs to media_finished; completion persists has_played_boot_flow.
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(std::string(machine.top_name()), std::string("title"));
-    DG_CHECK_EQ(machine.tick_index(), std::uint64_t{16});
     DG_CHECK_EQ(entered_states_joined(*ctx),
-                std::string("boot_checks,loading,boot_notice,boot_logo,language_select,title"));
+                std::string("boot_checks,loading,language_select,boot_notice,"
+                            "splash,boot_logo,title"));
     DG_CHECK(ctx->title_reached);
     DG_CHECK(!ctx->title_continue_enabled);
     DG_CHECK(ctx->title_selected_action == TitleAction::NewGame);
     DG_CHECK(!ctx->has_title_action);
     DG_CHECK_EQ(ctx->active_language_code, std::string("en"));
     DG_CHECK(!ctx->needs_language_select);
+    DG_CHECK(ctx->logo_completed);
+    DG_CHECK(ctx->boot_flow_persisted);
     DG_CHECK_EQ(ctx->save_writes, std::uint64_t{2});
     DG_CHECK_EQ(rig.save->save_calls(), 2);
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
     DG_CHECK(rig.save->stored_data().has_saved_language);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("en"));
-    DG_CHECK(has_trace(*ctx, "language_selected", "language_select", "en"));
+    DG_CHECK(rig.media->status() == BootMediaStatus::Finished);
+    DG_CHECK_EQ(rig.media->stop_calls(), 0);
+    DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=EN"));
+    DG_CHECK(has_trace(*ctx, "logo_finished", "boot_logo"));
+    DG_CHECK(has_trace(*ctx, "complete_flow", "boot_logo", "media_finished"));
+    DG_CHECK(has_trace(*ctx, "save", "boot_logo", "has_played_boot_flow=1"));
     DG_CHECK(has_trace(*ctx, "title_ready", "title", "language=en continue=disabled"));
 }
 
@@ -720,7 +838,8 @@ DG_TEST(subsequent_run_goes_straight_to_title_with_saved_language) {
     DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
     DG_CHECK_EQ(rig.save->save_calls(), 0);
     DG_CHECK_EQ(rig.media->play_calls(), 0);
-    DG_CHECK(has_trace(*ctx, "gate", "boot_checks", "boot_flow=skip language_select=skip"));
+    DG_CHECK(has_trace(*ctx, "gate", "boot_checks",
+                       "boot_flow=skip language_select=skip splash=show"));
     DG_CHECK(has_trace(*ctx, "title_ready", "title", "language=ja continue=enabled"));
 }
 
@@ -735,10 +854,14 @@ DG_TEST(replay_switch_replays_logo_without_language_picker) {
     StateMachine machine;
     flow.install(machine);
 
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Logo);
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(entered_states_joined(*ctx),
-                std::string("boot_checks,loading,boot_notice,boot_logo,title"));
+                std::string("boot_checks,loading,boot_notice,splash,boot_logo,title"));
     DG_CHECK(ctx->should_play_boot_flow);
     DG_CHECK(!ctx->needs_language_select);
     DG_CHECK_EQ(ctx->active_language_code, std::string("fr"));
@@ -815,10 +938,13 @@ DG_TEST(saved_language_zh_hans_plays_sc_logo_and_skips_picker) {
     StateMachine machine;
     flow.install(machine);
 
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(entered_states_joined(*ctx),
-                std::string("boot_checks,loading,boot_notice,boot_logo,title"));
+                std::string("boot_checks,loading,boot_notice,splash,boot_logo,title"));
     DG_CHECK(ctx->needs_language_select == false);
     DG_CHECK(ctx->logo_variant == LogoVariant::SC);
     DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_sc);
@@ -826,6 +952,7 @@ DG_TEST(saved_language_zh_hans_plays_sc_logo_and_skips_picker) {
     DG_CHECK_EQ(ctx->active_language_code, std::string("zh-Hans"));
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("zh-Hans"));
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
 }
 
 DG_TEST(saved_zh_hant_language_falls_back_to_en_logo) {
@@ -841,10 +968,13 @@ DG_TEST(saved_zh_hant_language_falls_back_to_en_logo) {
     StateMachine machine;
     flow.install(machine);
 
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(entered_states_joined(*ctx),
-                std::string("boot_checks,loading,boot_notice,boot_logo,title"));
+                std::string("boot_checks,loading,boot_notice,splash,boot_logo,title"));
     DG_CHECK(ctx->needs_language_select == false);
     DG_CHECK(ctx->logo_variant == LogoVariant::EN);
     DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
@@ -853,6 +983,7 @@ DG_TEST(saved_zh_hant_language_falls_back_to_en_logo) {
     DG_CHECK_EQ(ctx->active_language_code, std::string("zh-Hant"));
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("zh-Hant"));
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
 }
 
 DG_TEST(system_language_seeds_first_run_highlight_and_jp_logo) {
@@ -871,12 +1002,18 @@ DG_TEST(system_language_seeds_first_run_highlight_and_jp_logo) {
     DG_CHECK_EQ(ctx->selected_language_index, 1);
     DG_CHECK_EQ(ctx->active_language_code, std::string("ja"));
     DG_CHECK(ctx->logo_variant == LogoVariant::JP);
+    DG_CHECK(ctx->logo_uri.empty()); // logo plays only after notice + splash
+    DG_CHECK_EQ(rig.media->play_calls(), 0);
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("ja"));
+    pass_notice(machine, ctx, config);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
+    DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_jp);
     DG_CHECK_EQ(rig.media->current_uri(), config.logo_movie_jp);
     DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=JP"));
-    send_event(machine, boot_events::kConfirm);
-    DG_CHECK(ctx->phase == BootPhase::Title);
-    DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("ja"));
 }
 
 DG_TEST(default_language_used_when_system_language_unsupported) {
@@ -894,6 +1031,13 @@ DG_TEST(default_language_used_when_system_language_unsupported) {
     DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
     DG_CHECK_EQ(ctx->selected_language_index, 6);
     DG_CHECK_EQ(ctx->active_language_code, std::string("fr"));
+    DG_CHECK(ctx->logo_variant == LogoVariant::EN);
+    DG_CHECK(ctx->logo_uri.empty());
+    send_event(machine, boot_events::kConfirm);
+    pass_notice(machine, ctx, config);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
+    DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
 }
 
@@ -913,10 +1057,16 @@ DG_TEST(phase_callback_and_notice_text_passthrough) {
 
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
     send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(ctx->notice_text, std::string("Custom notice supplied by localization"));
     DG_CHECK_EQ(join_ints(phases),
-                std::string("1,3,4,5,6,7")); // Checks, Loading, Notice, Logo, Language, Title
+                std::string("1,3,6,4,2,5,7"));
+    // Checks, Loading, LanguageSelect, Notice, Splash, Logo, Title
     DG_CHECK(has_trace(*ctx, "notice_text", "boot_notice",
                        "text=Custom notice supplied by localization"));
 }
@@ -975,23 +1125,30 @@ DG_TEST(deterministic_repeat_and_hash_diff_on_input_change) {
 DG_TEST(optional_splash_times_out_and_skip_switch_bypasses_it) {
     BootConfig config = fast_config();
     config.show_splash = true;
-    config.timing.splash_seconds = 0.05; // 3 ticks at 60 Hz
+    // Full boot flow with saved language (should_play_boot_flow=true):
+    // Legal Notice confirmed -> splash runs its timed lead-in + white card ->
+    // logo -> Title.
     {
-        auto store = std::make_shared<MemoryBootSaveStore>(played_data());
+        auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
         Rig rig = make_rig(config, store);
         BootFlow flow(config, BootOptions{}, std::move(rig.deps));
         auto ctx = flow.context();
         StateMachine machine;
         flow.install(machine);
-        const int steps =
-            run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 100);
-        DG_CHECK_EQ(steps, 6); // splash 3 + loading 3 + (no notice/language)
-        DG_CHECK_EQ(entered_states_joined(*ctx), std::string("boot_checks,splash,loading,title"));
+        pass_notice(machine, ctx, config);
+        DG_CHECK(ctx->phase == BootPhase::Splash);
+        pass_splash(machine, ctx, config, /*skip=*/false);
+        DG_CHECK(ctx->phase == BootPhase::Logo);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 100);
+        DG_CHECK(ctx->phase == BootPhase::Title);
+        DG_CHECK_EQ(entered_states_joined(*ctx),
+                    std::string("boot_checks,loading,boot_notice,splash,boot_logo,title"));
         DG_CHECK(has_trace(*ctx, "advance", "splash", "splash_timeout"));
         DG_CHECK(has_trace(*ctx, "gate", "boot_checks", "splash=show"));
+        DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{0});
     }
     {
-        auto store = std::make_shared<MemoryBootSaveStore>(played_data());
+        auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
         Rig rig = make_rig(config, store);
         BootOptions options;
         options.switches.skip_splash = true;
@@ -999,11 +1156,29 @@ DG_TEST(optional_splash_times_out_and_skip_switch_bypasses_it) {
         auto ctx = flow.context();
         StateMachine machine;
         flow.install(machine);
-        const int steps =
-            run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 100);
-        DG_CHECK_EQ(steps, 3);
-        DG_CHECK_EQ(entered_states_joined(*ctx), std::string("boot_checks,loading,title"));
+        pass_notice(machine, ctx, config);
+        DG_CHECK(ctx->phase == BootPhase::Logo);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 100);
+        DG_CHECK(ctx->phase == BootPhase::Title);
+        DG_CHECK_EQ(entered_states_joined(*ctx),
+                    std::string("boot_checks,loading,boot_notice,boot_logo,title"));
         DG_CHECK(has_trace(*ctx, "gate", "boot_checks", "splash=skip"));
+        DG_CHECK(!has_trace(*ctx, "splash_timing", "splash"));
+    }
+    // Returning profile (has_played_boot_flow=true): straight to Title and no
+    // splash even though show_splash is enabled.
+    {
+        auto store = std::make_shared<MemoryBootSaveStore>(played_data());
+        Rig rig = make_rig(config, store);
+        BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+        auto ctx = flow.context();
+        StateMachine machine;
+        flow.install(machine);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 50);
+        DG_CHECK(ctx->phase == BootPhase::Title);
+        DG_CHECK_EQ(entered_states_joined(*ctx), std::string("boot_checks,loading,title"));
+        DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{0});
+        DG_CHECK_EQ(rig.media->play_calls(), 0);
     }
 }
 
@@ -1012,32 +1187,58 @@ DG_TEST(splash_input_skip_and_non_skippable_gate) {
     config.show_splash = true;
     config.timing.splash_seconds = 10.0;
     {
-        auto store = std::make_shared<MemoryBootSaveStore>(played_data());
+        auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
         Rig rig = make_rig(config, store);
         BootFlow flow(config, BootOptions{}, std::move(rig.deps));
         auto ctx = flow.context();
         StateMachine machine;
         flow.install(machine);
-        machine.step(kDt); // enter splash
+        pass_notice(machine, ctx, config);
         DG_CHECK(ctx->phase == BootPhase::Splash);
-        send_event(machine, boot_events::kConfirm);
-        DG_CHECK(ctx->phase == BootPhase::Loading);
-        DG_CHECK(has_trace(*ctx, "skip", "splash", "input"));
-        DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{0});
-    }
-    {
-        config.splash_skippable = false;
-        auto store = std::make_shared<MemoryBootSaveStore>(played_data());
-        Rig rig = make_rig(config, store);
-        BootFlow flow(config, BootOptions{}, std::move(rig.deps));
-        auto ctx = flow.context();
-        StateMachine machine;
-        flow.install(machine);
-        machine.step(kDt);
+        // During the dark lead-in input is ignored.
         send_event(machine, boot_events::kConfirm);
         DG_CHECK(ctx->phase == BootPhase::Splash);
         DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{1});
+        DG_CHECK(has_trace(*ctx, "ignored", "splash", "before_lead_in"));
+        // After the lead-in the white card accepts Confirm to skip to Logo.
+        run_until(machine,
+                  [&ctx, &config]() {
+                      return ctx->phase == BootPhase::Splash &&
+                             ctx->phase_elapsed + kEps >= config.timing.splash_lead_in_seconds;
+                  },
+                  50);
+        send_event(machine, boot_events::kConfirm);
+        DG_CHECK(ctx->phase == BootPhase::Logo);
+        DG_CHECK(ctx->splash_completed);
+        DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{1});
+        DG_CHECK(has_trace(*ctx, "skip", "splash", "input"));
+        DG_CHECK_EQ(rig.media->play_calls(), 1);
+    }
+    {
+        config.splash_skippable = false;
+        auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+        Rig rig = make_rig(config, store);
+        BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+        auto ctx = flow.context();
+        StateMachine machine;
+        flow.install(machine);
+        pass_notice(machine, ctx, config);
+        DG_CHECK(ctx->phase == BootPhase::Splash);
+        run_until(machine,
+                  [&ctx, &config]() {
+                      return ctx->phase == BootPhase::Splash &&
+                             ctx->phase_elapsed + kEps >= config.timing.splash_lead_in_seconds;
+                  },
+                  50);
+        send_event(machine, boot_events::kConfirm);
+        DG_CHECK(ctx->phase == BootPhase::Splash);
+        DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{0});
+        DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{1});
         DG_CHECK(has_trace(*ctx, "ignored", "splash", "splash_not_skippable"));
+        // Non-skippable: only the timed lead-in + white card advances.
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Logo; }, 1000);
+        DG_CHECK(ctx->phase == BootPhase::Logo);
+        DG_CHECK(has_trace(*ctx, "advance", "splash", "splash_timeout"));
     }
 }
 
@@ -1065,10 +1266,11 @@ DG_TEST(loading_pending_assets_poll_until_loaded) {
     DG_CHECK(rig.assets->is_loaded("WB_Title"));
 }
 
-DG_TEST(notice_early_input_ignored_then_skip_advances_to_logo) {
+DG_TEST(notice_early_input_ignored_then_skip_advances_to_splash) {
     BootConfig config = fast_config();
     config.timing.min_input_seconds = 0.05;
-    Rig rig = make_rig(config);
+    auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+    Rig rig = make_rig(config, store);
     BootFlow flow(config, BootOptions{}, std::move(rig.deps));
     auto ctx = flow.context();
     StateMachine machine;
@@ -1088,48 +1290,75 @@ DG_TEST(notice_early_input_ignored_then_skip_advances_to_logo) {
               20);
     DG_CHECK(ctx->phase == BootPhase::Notice);
     send_event(machine, boot_events::kCancel);
-    DG_CHECK(ctx->phase == BootPhase::Logo);
+    // Splash now runs between the Legal Notice and the localized logo movie.
+    DG_CHECK(ctx->phase == BootPhase::Splash);
     DG_CHECK_EQ(ctx->notice_skips, std::uint64_t{1});
     DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{1});
-    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(rig.media->play_calls(), 0);
     DG_CHECK_EQ(rig.save->save_calls(), 0);
     DG_CHECK(has_trace(*ctx, "skip", "boot_notice", "input"));
+    pass_splash(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Logo);
+    DG_CHECK_EQ(rig.media->play_calls(), 1);
 }
 
-DG_TEST(notice_auto_advance_off_waits_for_timeout) {
+DG_TEST(notice_auto_advance_off_waits_for_input) {
     BootConfig config = fast_config();
     config.notice_auto_advance = false;
     config.timing.hold_seconds = 0.1;
     config.timing.timeout_seconds = 0.4;
-    Rig rig = make_rig(config);
+    auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+    Rig rig = make_rig(config, store);
     BootFlow flow(config, BootOptions{}, std::move(rig.deps));
     auto ctx = flow.context();
     StateMachine machine;
     flow.install(machine);
 
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Notice; }, 50);
-    for (int i = 0; i < 9; ++i) { // 0.15 s: past hold, before timeout
+    for (int i = 0; i < 60; ++i) { // 1.0 s: far past hold/timeout values
         machine.step(kDt);
     }
     DG_CHECK(ctx->phase == BootPhase::Notice);
-    DG_CHECK(ctx->phase_elapsed + kEps < config.timing.timeout_seconds);
-    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Logo; }, 50);
-    DG_CHECK(ctx->phase == BootPhase::Logo);
+    DG_CHECK(ctx->phase_elapsed + kEps >= config.timing.timeout_seconds);
     DG_CHECK(has_trace(*ctx, "auto_advance", "boot_notice", "off"));
-    DG_CHECK(has_trace(*ctx, "advance", "boot_notice", "timeout"));
     DG_CHECK(!has_trace(*ctx, "advance", "boot_notice", "hold_time"));
+    DG_CHECK(!has_trace(*ctx, "advance", "boot_notice", "timeout"));
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    DG_CHECK_EQ(ctx->notice_skips, std::uint64_t{1});
 }
 
-DG_TEST(logo_early_input_ignored_then_skip_completes_flow) {
+DG_TEST(notice_auto_advance_config_enabled_uses_hold_time) {
     BootConfig config = fast_config();
-    config.timing.logo_fallback_duration_seconds = 2.0;
-    Rig rig = make_rig(config);
+    config.notice_auto_advance = true;
+    config.timing.hold_seconds = 0.1;
+    auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+    Rig rig = make_rig(config, store);
     BootFlow flow(config, BootOptions{}, std::move(rig.deps));
     auto ctx = flow.context();
     StateMachine machine;
     flow.install(machine);
 
-    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Logo; }, 100);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Notice; }, 50);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    run_until(machine, [&ctx]() { return ctx->phase != BootPhase::Notice; }, 50);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    DG_CHECK(ctx->notice_completed);
+    DG_CHECK(has_trace(*ctx, "advance", "boot_notice", "hold_time"));
+}
+
+DG_TEST(logo_early_input_ignored_then_skip_completes_flow) {
+    BootConfig config = fast_config();
+    config.timing.logo_fallback_duration_seconds = 2.0;
+    auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+    Rig rig = make_rig(config, store);
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    pass_notice(machine, ctx, config);
+    pass_splash(machine, ctx, config);
     DG_CHECK(ctx->phase == BootPhase::Logo);
     send_event(machine, boot_events::kConfirm); // elapsed 0 -> ignored
     DG_CHECK(ctx->phase == BootPhase::Logo);
@@ -1143,7 +1372,9 @@ DG_TEST(logo_early_input_ignored_then_skip_completes_flow) {
     DG_CHECK(ctx->phase == BootPhase::Logo);
     DG_CHECK(rig.media->status() == BootMediaStatus::Playing);
     send_event(machine, boot_events::kConfirm);
-    DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+    // Saved-language returning profile with should_play_boot_flow=true routes
+    // to Title after logo completion.
+    DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(ctx->logo_skips, std::uint64_t{1});
     DG_CHECK_EQ(rig.media->stop_calls(), 1);
     DG_CHECK(rig.media->status() == BootMediaStatus::Stopped);
@@ -1155,7 +1386,8 @@ DG_TEST(logo_early_input_ignored_then_skip_completes_flow) {
 
 DG_TEST(media_update_failure_enters_error) {
     BootConfig config = fast_config();
-    Rig rig = make_rig(config);
+    auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+    Rig rig = make_rig(config, store);
     auto failing = std::make_shared<FailingUpdateMedia>();
     rig.deps.media = failing;
     BootFlow flow(config, BootOptions{}, std::move(rig.deps));
@@ -1163,12 +1395,14 @@ DG_TEST(media_update_failure_enters_error) {
     StateMachine machine;
     flow.install(machine);
 
+    pass_notice(machine, ctx, config);
+    pass_splash(machine, ctx, config);
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 100);
     DG_CHECK(ctx->phase == BootPhase::Error);
     DG_CHECK(ctx->error.code == BootErrorCode::MediaPlaybackFailed);
     DG_CHECK(ctx->error.detail.find("decode error from fake backend") != std::string::npos);
     DG_CHECK_EQ(entered_states_joined(*ctx),
-                std::string("boot_checks,loading,boot_notice,boot_logo,error"));
+                std::string("boot_checks,loading,boot_notice,splash,boot_logo,error"));
     DG_CHECK_EQ(failing->uri_, config.logo_movie_en);
 }
 
@@ -1245,29 +1479,133 @@ DG_TEST(language_apply_rejection_errors_and_retry_succeeds) {
     flow.install(machine);
 
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
-    DG_CHECK_EQ(rig.save->save_calls(), 1); // boot flow completion saved
+    DG_CHECK_EQ(rig.save->save_calls(), 0); // nothing persisted before the user confirms
     send_event(machine, boot_events::kConfirm);
     DG_CHECK(ctx->phase == BootPhase::Error);
     DG_CHECK(ctx->error.code == BootErrorCode::LanguageApplyFailed);
     DG_CHECK_EQ(errors.size(), std::size_t{1});
     DG_CHECK(errors[0] == BootErrorCode::LanguageApplyFailed);
     DG_CHECK_EQ(apply_calls, 1);
-    DG_CHECK_EQ(rig.save->save_calls(), 1); // rejected language was not saved
+    DG_CHECK_EQ(rig.save->save_calls(), 0); // rejected language was not saved
     DG_CHECK(!rig.save->stored_data().has_saved_language);
-    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
 
     *accept = true;
-    send_event(machine, boot_events::kConfirm); // error retry
+    send_event(machine, boot_events::kConfirm); // error retry -> boot_checks
     DG_CHECK_EQ(ctx->error_retries, std::uint64_t{1});
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 50);
     DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
     send_event(machine, boot_events::kConfirm);
-    DG_CHECK(ctx->phase == BootPhase::Title);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
     DG_CHECK_EQ(apply_calls, 2);
-    DG_CHECK_EQ(rig.save->save_calls(), 2);
+    DG_CHECK_EQ(rig.save->save_calls(), 1); // language persisted once
     DG_CHECK(rig.save->stored_data().has_saved_language);
+    DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("en"));
     DG_CHECK_EQ(ctx->active_language_code, std::string("en"));
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
+    DG_CHECK(ctx->phase == BootPhase::Title);
+    DG_CHECK_EQ(rig.save->save_calls(), 2);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{2});
+    DG_CHECK(rig.save->stored_data().has_played_boot_flow);
+}
+
+// ---------------------------------------------------------------------------
+// Original-evidence regression: user gates and deterministic timing
+// ---------------------------------------------------------------------------
+
+DG_TEST(fresh_flow_never_auto_advances_language_select_or_notice) {
+    BootConfig config; // real game_defaults (show_splash=true, notice_auto_advance=false)
+    Rig rig = make_rig(config);
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 50);
+    DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+    for (int i = 0; i < 3000; ++i) { // 50 s: first visible screen waits for input
+        machine.step(kDt);
+    }
+    DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+    DG_CHECK(ctx->needs_language_select);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
+    DG_CHECK_EQ(rig.save->save_calls(), 0);
+
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    for (int i = 0; i < 3600; ++i) { // 60 s: Legal Notice never auto-advances
+        machine.step(kDt);
+    }
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK(!ctx->notice_completed);
+    DG_CHECK_EQ(rig.media->play_calls(), 0);
+    DG_CHECK_EQ(rig.save->save_calls(), 1); // language only
+    DG_CHECK(has_trace(*ctx, "auto_advance", "boot_notice", "off"));
+    DG_CHECK(!has_trace(*ctx, "advance", "boot_notice", "timeout"));
+}
+
+DG_TEST(default_timing_splash_and_logo_ticks_match_original_evidence) {
+    BootConfig config; // real game_defaults: 4.0 s lead-in + 11.5 s white card
+    auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+    Rig rig = make_rig(config, store);
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Notice; }, 50);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    run_until(machine,
+              [&ctx, &config]() {
+                  return ctx->phase == BootPhase::Notice &&
+                         ctx->phase_elapsed + kEps >= config.timing.min_input_seconds;
+              },
+              100);
+    send_event(machine, boot_events::kConfirm); // dismiss Legal Notice
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    const double splash_elapsed_at_entry = ctx->phase_elapsed;
+    // Confirm during the 4.0 s dark lead-in is ignored, not a skip.
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{1});
+    DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{0});
+    // Lead-in (4.0 s) + white card (11.5 s) = 15.5 s = 930 ticks at 60 Hz.
+    const int lead_remaining = run_until(
+        machine,
+        [&ctx, &config]() {
+            return ctx->phase != BootPhase::Splash ||
+                   ctx->phase_elapsed + kEps >= config.timing.splash_lead_in_seconds;
+        },
+        1200);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    DG_CHECK(lead_remaining >= 235 && lead_remaining <= 242);
+    DG_CHECK(splash_elapsed_at_entry < config.timing.splash_lead_in_seconds);
+    const int splash_total = run_until(
+        machine, [&ctx]() { return ctx->phase == BootPhase::Logo; }, 1200);
+    DG_CHECK(ctx->phase == BootPhase::Logo);
+    // Total splash lifetime from entry to Logo is 930 ticks (+/- transition).
+    const int approx_total = lead_remaining + splash_total + 1;
+    DG_CHECK(approx_total >= 926 && approx_total <= 934);
+    DG_CHECK(ctx->splash_completed);
+    DG_CHECK_EQ(ctx->splash_skips, std::uint64_t{0});
+    DG_CHECK(has_trace(*ctx, "advance", "splash", "splash_timeout"));
+    DG_CHECK(ctx->phase == BootPhase::Logo);
+    // T_PRERENDER_OP container duration 40.541667 s = 2432.5 ticks at 60 Hz.
+    const int logo_ticks =
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 3000);
+    DG_CHECK(ctx->phase == BootPhase::Title);
+    DG_CHECK(logo_ticks >= 2428 && logo_ticks <= 2440);
+    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
+    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK(ctx->boot_flow_persisted);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+    DG_CHECK(rig.save->stored_data().has_played_boot_flow);
 }
 
 // ---------------------------------------------------------------------------
@@ -1312,7 +1650,13 @@ DG_TEST(missing_asset_errors_and_retry_recovers_after_add) {
     DG_CHECK(ctx->error.code == BootErrorCode::None);
     DG_CHECK_EQ(rig.assets->begin_load_calls("Boot.umap"), 1);
     run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
+    DG_CHECK_EQ(rig.save->save_calls(), 0);
     send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK_EQ(rig.save->save_calls(), 1);
+    pass_notice(machine, ctx, config);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(rig.save->save_calls(), 2);
 }
@@ -1382,7 +1726,13 @@ DG_TEST(corrupt_save_recovers_defaults_and_overwrites) {
     DG_CHECK(has_trace(*ctx, "load_system_data", "boot_checks",
                        "recovered_corrupt:bad checksum"));
 
+    DG_CHECK_EQ(rig.save->save_calls(), 0);
     send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK_EQ(rig.save->save_calls(), 1);
+    pass_notice(machine, ctx, config);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(rig.save->save_calls(), 2);
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
@@ -1410,40 +1760,89 @@ DG_TEST(io_error_save_also_recovers_defaults) {
 }
 
 DG_TEST(flow_save_failure_errors_then_retry_succeeds) {
-    BootConfig config = fast_config();
-    Rig rig = make_rig(config);
-    rig.save->set_fail_saves(true, "disk full");
-    std::vector<BootErrorCode> errors;
-    rig.deps.callbacks.on_error = [&errors](const BootError& error) {
-        errors.push_back(error.code);
-    };
-    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
-    auto ctx = flow.context();
-    StateMachine machine;
-    flow.install(machine);
+    // Fresh profile: the first write is the language save on Language Select.
+    {
+        BootConfig config = fast_config();
+        Rig rig = make_rig(config);
+        rig.save->set_fail_saves(true, "disk full");
+        std::vector<BootErrorCode> errors;
+        rig.deps.callbacks.on_error = [&errors](const BootError& error) {
+            errors.push_back(error.code);
+        };
+        BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+        auto ctx = flow.context();
+        StateMachine machine;
+        flow.install(machine);
 
-    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 200);
-    DG_CHECK(ctx->phase == BootPhase::Error);
-    DG_CHECK(ctx->error.code == BootErrorCode::SaveWriteFailed);
-    DG_CHECK(ctx->error.detail.find("disk full") != std::string::npos);
-    DG_CHECK_EQ(rig.save->save_calls(), 1);
-    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
-    DG_CHECK(!ctx->boot_flow_persisted);
-    DG_CHECK(!ctx->system_data.has_played_boot_flow);
-    DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
-    DG_CHECK_EQ(errors.size(), std::size_t{1});
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
+        DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+        send_event(machine, boot_events::kConfirm);
+        DG_CHECK(ctx->phase == BootPhase::Error);
+        DG_CHECK(ctx->error.code == BootErrorCode::SaveWriteFailed);
+        DG_CHECK(ctx->error.detail.find("disk full") != std::string::npos);
+        DG_CHECK_EQ(rig.save->save_calls(), 1);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
+        DG_CHECK(!ctx->boot_flow_persisted);
+        DG_CHECK(!ctx->system_data.has_played_boot_flow);
+        DG_CHECK(!ctx->system_data.has_saved_language);
+        DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
+        DG_CHECK_EQ(errors.size(), std::size_t{1});
+        DG_CHECK(errors[0] == BootErrorCode::SaveWriteFailed);
 
-    rig.save->set_fail_saves(false);
-    send_event(machine, boot_events::kConfirm);
-    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
-    DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
-    DG_CHECK_EQ(ctx->error_retries, std::uint64_t{1});
-    send_event(machine, boot_events::kConfirm);
-    DG_CHECK(ctx->phase == BootPhase::Title);
-    DG_CHECK_EQ(rig.save->save_calls(), 3); // failed + retried flow save + language save
-    DG_CHECK(rig.save->stored_data().has_played_boot_flow);
-    DG_CHECK(rig.save->stored_data().has_saved_language);
-    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{2});
+        rig.save->set_fail_saves(false);
+        send_event(machine, boot_events::kConfirm); // retry -> boot_checks
+        DG_CHECK_EQ(ctx->error_retries, std::uint64_t{1});
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
+        DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+        send_event(machine, boot_events::kConfirm);
+        DG_CHECK(ctx->phase == BootPhase::Notice);
+        DG_CHECK_EQ(rig.save->save_calls(), 2); // failed + retried language save
+        DG_CHECK(rig.save->stored_data().has_saved_language);
+        DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+        pass_notice(machine, ctx, config);
+        pass_splash(machine, ctx, config);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
+        DG_CHECK(ctx->phase == BootPhase::Title);
+        DG_CHECK_EQ(rig.save->save_calls(), 3); // + flow-completion save
+        DG_CHECK(rig.save->stored_data().has_played_boot_flow);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{2});
+    }
+    // Returning-but-unflagged profile: failure at logo completion persists
+    // has_played_boot_flow; retry replays notice -> splash -> logo and saves.
+    {
+        BootConfig config = fast_config();
+        auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+        Rig rig = make_rig(config, store);
+        BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+        auto ctx = flow.context();
+        StateMachine machine;
+        flow.install(machine);
+
+        pass_notice(machine, ctx, config);
+        pass_splash(machine, ctx, config);
+        DG_CHECK(ctx->phase == BootPhase::Logo);
+        rig.save->set_fail_saves(true, "disk full");
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 200);
+        DG_CHECK(ctx->phase == BootPhase::Error);
+        DG_CHECK(ctx->error.code == BootErrorCode::SaveWriteFailed);
+        DG_CHECK(ctx->error.detail.find("disk full") != std::string::npos);
+        DG_CHECK_EQ(rig.save->save_calls(), 1);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
+        DG_CHECK(!ctx->boot_flow_persisted);
+        DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
+
+        rig.save->set_fail_saves(false);
+        send_event(machine, boot_events::kConfirm);
+        DG_CHECK_EQ(ctx->error_retries, std::uint64_t{1});
+        pass_notice(machine, ctx, config);
+        pass_splash(machine, ctx, config);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
+        DG_CHECK(ctx->phase == BootPhase::Title);
+        DG_CHECK_EQ(rig.save->save_calls(), 2);
+        DG_CHECK(rig.save->stored_data().has_played_boot_flow);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+    }
 }
 
 DG_TEST(language_save_failure_is_transactional_and_retryable) {
@@ -1492,12 +1891,21 @@ DG_TEST(media_play_failure_enters_error) {
     StateMachine machine;
     flow.install(machine);
 
-    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 100);
+    // The logo is played only after language confirm, Legal Notice and splash.
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 100);
+    DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 10);
     DG_CHECK(ctx->phase == BootPhase::Error);
     DG_CHECK(ctx->error.code == BootErrorCode::MediaPlaybackFailed);
     DG_CHECK(ctx->error.detail.find("decoder unavailable") != std::string::npos);
     DG_CHECK_EQ(rig.media->play_calls(), 1);
-    DG_CHECK_EQ(rig.save->save_calls(), 0);
+    DG_CHECK_EQ(rig.save->save_calls(), 1); // language was saved; flow flag was not
+    DG_CHECK(!rig.save->stored_data().has_played_boot_flow);
     DG_CHECK_EQ(errors.size(), std::size_t{1});
     DG_CHECK(errors[0] == BootErrorCode::MediaPlaybackFailed);
 }
@@ -1550,12 +1958,22 @@ DG_TEST(missing_dependencies_and_missing_media_report_errors) {
     {
         StateMachine machine;
         auto ctx = std::make_shared<BootContext>();
-        ctx->config = fast_config();
+        const BootConfig config = fast_config();
+        ctx->config = config;
         ctx->assets = std::make_shared<MemoryBootAssetSource>(ctx->config.required_assets);
         ctx->save_store = std::make_shared<MemoryBootSaveStore>();
-        // media intentionally missing; only needed when the logo flow starts
+        // media intentionally missing; only needed when the logo flow starts.
+        // Fresh profile: the logo follows language select, Legal Notice and
+        // the splash card, so drive through those user/presentation gates.
         install_boot_flow(machine, ctx);
-        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 100);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 50);
+        DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+        send_event(machine, boot_events::kConfirm);
+        DG_CHECK(ctx->phase == BootPhase::Notice);
+        pass_notice(machine, ctx, config);
+        DG_CHECK(ctx->phase == BootPhase::Splash);
+        pass_splash(machine, ctx, config);
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Error; }, 20);
         DG_CHECK(ctx->phase == BootPhase::Error);
         DG_CHECK(ctx->error.code == BootErrorCode::MissingDependency);
         DG_CHECK(ctx->error.detail.find("BootMediaPlayer") != std::string::npos);
@@ -1740,12 +2158,16 @@ DG_TEST(app_quit_event_clears_and_quits_from_loading_notice_and_title) {
         DG_CHECK(has_trace(*ctx, "quit", "loading", "app_quit"));
     }
     {
-        Rig rig = make_rig(config);
+        // Saved language but boot flow not yet played: loading routes straight
+        // to the Legal Notice, where a global quit must still be honoured.
+        auto store = std::make_shared<MemoryBootSaveStore>(bootflow_data());
+        Rig rig = make_rig(config, store);
         BootFlow flow(config, BootOptions{}, std::move(rig.deps));
         auto ctx = flow.context();
         StateMachine machine;
         flow.install(machine);
         run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Notice; }, 50);
+        DG_CHECK(ctx->phase == BootPhase::Notice);
         send_event(machine, boot_events::kQuit);
         DG_CHECK(machine.empty());
         DG_CHECK(machine.quit_requested());
@@ -1781,11 +2203,17 @@ DG_TEST(default_dependencies_drive_a_full_first_run) {
     DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
     DG_CHECK(ctx->needs_language_select);
     DG_CHECK(ctx->should_play_boot_flow);
-    DG_CHECK(ctx->boot_flow_persisted);
+    DG_CHECK(!ctx->boot_flow_persisted);
     DG_CHECK_EQ(ctx->assets_loaded, std::size_t{12});
     send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    pass_notice(machine, ctx, config);
+    DG_CHECK(ctx->phase == BootPhase::Splash);
+    pass_splash(machine, ctx, config);
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK(ctx->title_reached);
+    DG_CHECK(ctx->boot_flow_persisted);
     DG_CHECK_EQ(ctx->active_language_code, std::string("en"));
     DG_CHECK_EQ(ctx->save_writes, std::uint64_t{2});
 

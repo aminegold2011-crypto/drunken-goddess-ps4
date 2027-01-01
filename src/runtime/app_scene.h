@@ -83,6 +83,17 @@ class AppScene {
                      const std::string& line1, const std::string& line2,
                      dg::render::Color accent, float progress = -1.0f);
 
+  // Minimal dark boot screen (Language Select / Legal Notice parity): only a
+  // thin accent rule, centered text rows and a small footer label over the
+  // already-cleared near-black frame (observed original mean luma ~6.5-8.2).
+  void drawTextScreen(const std::string& state_label, const std::string& title,
+                      const std::string& line1, const std::string& line2,
+                      dg::render::Color accent);
+
+  // Alliance Arts splash card (observed original p49/a34): white background
+  // cleared by beginFrame, cyan wordmark centered, Skip label bottom-right.
+  void drawSplashCard(bool show_skip);
+
   SceneFrameStats lastFrameStats() const { return last_frame_; }
 
  private:

@@ -243,7 +243,8 @@ bool validate_boot_config(const BootConfig& config, std::string* error) {
         return false;
     }
     const BootTiming& t = config.timing;
-    if (!finite_non_negative(t.splash_seconds) || !finite_non_negative(t.min_loading_seconds) ||
+    if (!finite_non_negative(t.splash_lead_in_seconds) ||
+        !finite_non_negative(t.splash_seconds) || !finite_non_negative(t.min_loading_seconds) ||
         !std::isfinite(t.load_timeout_seconds) || t.load_timeout_seconds <= 0.0 ||
         t.load_timeout_seconds < t.min_loading_seconds - kTimeEpsilon) {
         set_error(error, "invalid loading/splash timing values");
@@ -608,6 +609,39 @@ void enter_phase(BootContext& ctx, BootPhase phase, std::string_view state,
     }
 }
 
+bool splash_enabled(const BootContext& ctx) {
+    return ctx.config.show_splash && !ctx.switches.skip_splash;
+}
+
+// Routes to the next pending boot-flow stage in the observed original order:
+// boot_notice -> [splash] -> boot_logo -> [language_select if still needed]
+// -> title.  Returning profiles with should_play_boot_flow=false go straight
+// to title (LanguageSelect is only entered earlier when needs_language_select
+// is set by Checks/Loading).
+void route_to_boot_stage(dg::core::StateMachine& sm, const std::shared_ptr<BootContext>& ctx) {
+    if (!ctx->should_play_boot_flow) {
+        sm.request_replace(make_title_state(ctx));
+        return;
+    }
+    if (!ctx->notice_completed) {
+        sm.request_replace(make_notice_state(ctx));
+        return;
+    }
+    if (splash_enabled(*ctx) && !ctx->splash_completed) {
+        sm.request_replace(make_splash_state(ctx));
+        return;
+    }
+    if (!ctx->logo_completed) {
+        sm.request_replace(make_logo_state(ctx));
+        return;
+    }
+    if (ctx->needs_language_select) {
+        sm.request_replace(make_language_state(ctx));
+        return;
+    }
+    sm.request_replace(make_title_state(ctx));
+}
+
 std::string error_detail(const BootError& error) {
     std::string out = boot_error_code_name(error.code);
     if (!error.detail.empty()) {
@@ -666,6 +700,9 @@ public:
         ctx.assets_total = 0;
         ctx.save_recovered = false;
         ctx.online_available = false;
+        ctx.notice_completed = false;
+        ctx.splash_completed = false;
+        ctx.logo_completed = false;
         ctx.logo_uri.clear();
 
         if (!ctx.assets || !ctx.save_store) {
@@ -753,14 +790,9 @@ public:
                    std::string("boot_flow=") +
                        (ctx.should_play_boot_flow ? "play" : "skip") +
                        " language_select=" + (ctx.needs_language_select ? "show" : "skip") +
-                       " splash=" +
-                       ((config.show_splash && !ctx.switches.skip_splash) ? "show" : "skip"));
+                       " splash=" + (splash_enabled(ctx) ? "show" : "skip"));
 
-        if (config.show_splash && !ctx.switches.skip_splash) {
-            sm.request_replace(make_splash_state(ctx_));
-        } else {
-            sm.request_replace(make_loading_state(ctx_));
-        }
+        sm.request_replace(make_loading_state(ctx_));
     }
 
     dg::core::EventResult handle_event(dg::core::StateMachine& sm,
@@ -773,7 +805,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// optional splash
+// Alliance Arts splash: dark lead-in, then the white logo card
 // ---------------------------------------------------------------------------
 
 class SplashState final : public BootStateBase {
@@ -783,7 +815,11 @@ public:
     std::string_view name() const override { return states::kSplash; }
 
     void on_enter(dg::core::StateMachine& sm) override {
-        enter_phase(*ctx_, BootPhase::Splash, name(), sm);
+        BootContext& ctx = *ctx_;
+        enter_phase(ctx, BootPhase::Splash, name(), sm);
+        ctx.record("splash_timing", name(), sm.tick_index(),
+                   "lead_in=" + std::to_string(ctx.config.timing.splash_lead_in_seconds) +
+                       " white=" + std::to_string(ctx.config.timing.splash_seconds));
     }
 
     dg::core::EventResult handle_event(dg::core::StateMachine& sm,
@@ -792,12 +828,19 @@ public:
             return dg::core::EventResult::Consumed;
         }
         if (event.type == boot_events::kConfirm || event.type == boot_events::kCancel) {
-            if (ctx_->config.splash_skippable) {
-                ctx_->record("skip", name(), sm.tick_index(), "input");
-                sm.request_replace(make_loading_state(ctx_));
+            BootContext& ctx = *ctx_;
+            if (ctx.phase_elapsed + kTimeEpsilon <
+                ctx.config.timing.splash_lead_in_seconds) {
+                ++ctx.ignored_inputs;
+                ctx.record("ignored", name(), sm.tick_index(), "before_lead_in");
+            } else if (ctx.config.splash_skippable) {
+                ++ctx.splash_skips;
+                ctx.record("skip", name(), sm.tick_index(), "input");
+                ctx.splash_completed = true;
+                route_to_boot_stage(sm, ctx_);
             } else {
-                ++ctx_->ignored_inputs;
-                ctx_->record("ignored", name(), sm.tick_index(), "splash_not_skippable");
+                ++ctx.ignored_inputs;
+                ctx.record("ignored", name(), sm.tick_index(), "splash_not_skippable");
             }
             return dg::core::EventResult::Consumed;
         }
@@ -805,10 +848,14 @@ public:
     }
 
     void update(dg::core::StateMachine& sm, const dg::core::TickContext& tick) override {
-        ctx_->phase_elapsed += positive_dt(tick.dt);
-        if (ctx_->phase_elapsed + kTimeEpsilon >= ctx_->config.timing.splash_seconds) {
-            ctx_->record("advance", name(), sm.tick_index(), "splash_timeout");
-            sm.request_replace(make_loading_state(ctx_));
+        BootContext& ctx = *ctx_;
+        ctx.phase_elapsed += positive_dt(tick.dt);
+        const double total = ctx.config.timing.splash_lead_in_seconds +
+                             ctx.config.timing.splash_seconds;
+        if (ctx.phase_elapsed + kTimeEpsilon >= total) {
+            ctx.record("advance", name(), sm.tick_index(), "splash_timeout");
+            ctx.splash_completed = true;
+            route_to_boot_stage(sm, ctx_);
         }
     }
 };
@@ -885,12 +932,10 @@ public:
             ctx.record("advance", name(), sm.tick_index(),
                        "assets_loaded=" + std::to_string(loaded) + "/" +
                            std::to_string(ctx.assets_total));
-            if (ctx.should_play_boot_flow) {
-                sm.request_replace(make_notice_state(ctx_));
-            } else if (ctx.needs_language_select) {
+            if (ctx.needs_language_select) {
                 sm.request_replace(make_language_state(ctx_));
             } else {
-                sm.request_replace(make_title_state(ctx_));
+                route_to_boot_stage(sm, ctx_);
             }
             return;
         }
@@ -938,7 +983,8 @@ public:
             } else {
                 ++ctx_->notice_skips;
                 ctx_->record("skip", name(), sm.tick_index(), "input");
-                sm.request_replace(make_logo_state(ctx_));
+                ctx_->notice_completed = true;
+                route_to_boot_stage(sm, ctx_);
             }
             return dg::core::EventResult::Consumed;
         }
@@ -948,13 +994,16 @@ public:
     void update(dg::core::StateMachine& sm, const dg::core::TickContext& tick) override {
         BootContext& ctx = *ctx_;
         ctx.phase_elapsed += positive_dt(tick.dt);
-        const BootTiming& timing = ctx.config.timing;
-        const bool auto_advance = ctx.config.notice_auto_advance;
-        const double gate = auto_advance ? timing.hold_seconds : timing.timeout_seconds;
-        if (ctx.phase_elapsed + kTimeEpsilon >= gate) {
-            ctx.record("advance", name(), sm.tick_index(),
-                       auto_advance ? "hold_time" : "timeout");
-            sm.request_replace(make_logo_state(ctx_));
+        // The original Legal Notice waits for ENTER.  Auto-advance is an
+        // explicit opt-in only and uses the confirmed hold portion of the
+        // WB_Boot Start_INST timeline; when disabled there is no timeout.
+        if (!ctx.config.notice_auto_advance) {
+            return;
+        }
+        if (ctx.phase_elapsed + kTimeEpsilon >= ctx.config.timing.hold_seconds) {
+            ctx.record("advance", name(), sm.tick_index(), "hold_time");
+            ctx.notice_completed = true;
+            route_to_boot_stage(sm, ctx_);
         }
     }
 };
@@ -1068,11 +1117,8 @@ private:
             ctx.callbacks.on_system_data_saved(ctx.system_data);
         }
 
-        if (ctx.needs_language_select) {
-            sm.request_replace(make_language_state(ctx_));
-        } else {
-            sm.request_replace(make_title_state(ctx_));
-        }
+        ctx.logo_completed = true;
+        route_to_boot_stage(sm, ctx_);
     }
 };
 
@@ -1102,6 +1148,13 @@ public:
                    std::string(ctx.config.languages[static_cast<std::size_t>(
                                    ctx.selected_language_index)]
                                    .code));
+    }
+
+    void update(dg::core::StateMachine&, const dg::core::TickContext& tick) override {
+        // Language Select waits for explicit user input; track elapsed time so
+        // scripted headless inputs can honour the same min-input gate as the
+        // other screens and so frame-step timing stays observable.
+        ctx_->phase_elapsed += positive_dt(tick.dt);
     }
 
     dg::core::EventResult handle_event(dg::core::StateMachine& sm,
@@ -1174,7 +1227,7 @@ private:
         if (ctx.callbacks.on_system_data_saved) {
             ctx.callbacks.on_system_data_saved(ctx.system_data);
         }
-        sm.request_replace(make_title_state(ctx_));
+        route_to_boot_stage(sm, ctx_);
     }
 };
 

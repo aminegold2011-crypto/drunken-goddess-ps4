@@ -475,15 +475,18 @@ TEST_CASE("boot_harness.first_run_flow") {
     CHECK(result.error.empty());
     CHECK_EQ(result.final_state, std::string("title"));
     CHECK_EQ(result.final_screen, std::string("title"));
-    CHECK_EQ(result.ticks, 161);
-    CHECK_EQ(result.last_tick, 160);
+    // Deterministic 60 Hz timeline: Language Select (min-input 30 ticks) ->
+    // Legal Notice (Enter at 30 ticks) -> Alliance Arts splash (4.0 s lead-in,
+    // skipped after min_ticks 250) -> JP logo (Enter at 30 ticks) -> Title.
+    CHECK_EQ(result.ticks, 411);
+    CHECK_EQ(result.last_tick, 410);
     CHECK_EQ(result.save_mode, std::string("memory"));
     CHECK_EQ(result.active_language, std::string("ja"));
     CHECK_EQ(result.settings_final_language, std::string("ja"));
     CHECK(result.pause_final_action.empty());
     const std::vector<std::string> expected_sequence = {
-        "boot_checks", "language_select", "boot_notice", "boot_logo", "title",
-        "settings", "title"};
+        "boot_checks", "language_select", "boot_notice", "splash", "boot_logo",
+        "title", "settings", "title"};
     CHECK(result.state_sequence == expected_sequence);
     CHECK(!result.title_continue_enabled);
     CHECK_EQ(result.title_actions, 2);
@@ -494,6 +497,8 @@ TEST_CASE("boot_harness.first_run_flow") {
     CHECK_EQ(result.logo_variant, std::string("JP"));
     CHECK_EQ(result.logo_uri, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
     CHECK_EQ(result.logo_finish_reason, std::string("input_skip"));
+    CHECK_EQ(result.logo_play_tick, 311);
+    CHECK_EQ(result.logo_finish_tick, 341);
     CHECK(!result.system_save_present);
     CHECK(result.settings_save_present);
     CHECK_EQ(result.settings_save_bytes, static_cast<std::uint64_t>(1142));
@@ -502,7 +507,16 @@ TEST_CASE("boot_harness.first_run_flow") {
     CHECK_EQ(counter_value(result, "logo_skips"), 1);
     CHECK_EQ(counter_value(result, "save_writes"), 2);
     CHECK_EQ(counter_value(result, "ignored_inputs"), 0);
-    CHECK_EQ(result.script_notes.size(), static_cast<std::size_t>(15));
+    CHECK_EQ(result.script_notes.size(), static_cast<std::size_t>(16));
+    // Splash timing contract recorded in the trace: 240-tick (4.0 s) lead-in,
+    // 930-tick (15.5 s) total, 11.5 s white card; skipped only after lead-in.
+    CHECK(contains_text(result.trace_text, "\"name\":\"splash_started\""));
+    CHECK(contains_text(result.trace_text, "\"lead_in_ticks\":240"));
+    CHECK(contains_text(result.trace_text, "\"ticks\":930"));
+    CHECK(contains_text(result.trace_text, "\"name\":\"splash_finished\""));
+    CHECK(contains_text(result.trace_text, "\"skipped\":true"));
+    CHECK(contains_text(result.trace_text, "\"ticks_in_state\":250"));
+    CHECK(contains_text(result.trace_text, "\"auto_advance\":false"));
     CHECK(result.script_errors.empty());
     CHECK(result.warnings.empty());
 
@@ -550,14 +564,16 @@ TEST_CASE("boot_harness.replay_boot_flow") {
     if (!result.ok) return;
     CHECK_EQ(result.result, std::string("quit"));
     CHECK_EQ(result.final_state, std::string("title"));
-    CHECK_EQ(result.ticks, 2556);
-    CHECK_EQ(result.last_tick, 2555);
+    // 41 ticks to Enter on the Legal Notice; 930 ticks splash (240 lead-in +
+    // 690 white card at 60 Hz); 2433 ticks logo container (40.541667 s).
+    CHECK_EQ(result.ticks, 3471);
+    CHECK_EQ(result.last_tick, 3470);
     CHECK_EQ(result.save_mode, std::string("memory"));
     CHECK_EQ(result.active_language, std::string("en"));
     CHECK_EQ(result.settings_final_language, std::string("en"));
     CHECK_EQ(result.pause_final_action, std::string("return_to_title"));
     const std::vector<std::string> expected_sequence = {
-        "boot_checks", "boot_notice", "boot_logo", "title", "gameplay", "pause",
+        "boot_checks", "boot_notice", "splash", "boot_logo", "title", "gameplay", "pause",
         "settings", "pause", "gameplay", "pause", "title"};
     CHECK(result.state_sequence == expected_sequence);
     CHECK(result.title_continue_enabled);
@@ -568,16 +584,24 @@ TEST_CASE("boot_harness.replay_boot_flow") {
     CHECK_EQ(result.logo_asset, std::string("T_PRERENDER_OP_EN"));
     CHECK_EQ(result.logo_variant, std::string("EN"));
     CHECK_EQ(result.logo_finish_reason, std::string("media_end"));
-    CHECK_EQ(result.logo_play_tick, 56);
-    CHECK_EQ(result.logo_finish_tick, 2489);
-    CHECK_EQ(counter_value(result, "notice_skips"), 0);
+    CHECK_EQ(result.logo_play_tick, 971);
+    CHECK_EQ(result.logo_finish_tick, 3404);
+    CHECK_EQ(counter_value(result, "notice_skips"), 1);
     CHECK_EQ(counter_value(result, "logo_skips"), 0);
     CHECK_EQ(counter_value(result, "pause_opens"), 2);
     CHECK_EQ(counter_value(result, "settings_opens"), 1);
     CHECK_EQ(counter_value(result, "trick_list_requests"), 1);
     CHECK_EQ(counter_value(result, "save_writes"), 1);
     CHECK_EQ(counter_value(result, "ignored_inputs"), 0);
-    CHECK_EQ(result.script_notes.size(), static_cast<std::size_t>(23));
+    CHECK_EQ(result.script_notes.size(), static_cast<std::size_t>(25));
+    // Splash is auto-advanced only after the full 15.5 s (930 ticks); the EN
+    // logo container runs 40.541667 s (2433 ticks) to media_end.
+    CHECK(contains_text(result.trace_text, "\"lead_in_ticks\":240"));
+    CHECK(contains_text(result.trace_text, "\"ticks\":930"));
+    CHECK(contains_text(result.trace_text, "\"skipped\":false"));
+    CHECK(contains_text(result.trace_text, "\"ticks_in_state\":930"));
+    CHECK(contains_text(result.trace_text, "\"duration_ticks\":2433"));
+    CHECK(contains_text(result.trace_text, "\"reason\":\"media_end\""));
     CHECK(result.script_errors.empty());
     CHECK(result.warnings.empty());
 
@@ -664,7 +688,8 @@ TEST_CASE("boot_harness.seed_options_and_language_variants") {
         CHECK_EQ(result.logo_asset, std::string("T_PRERENDER_OP_SC"));
         CHECK_EQ(result.logo_finish_reason, std::string("input_skip"));
         CHECK(result.state_sequence ==
-              std::vector<std::string>({"boot_checks", "boot_notice", "boot_logo", "title"}));
+              std::vector<std::string>({"boot_checks", "boot_notice", "splash",
+                                        "boot_logo", "title"}));
         CHECK(!result.title_continue_enabled);
         check_trace_envelope(dg_ctx, result);
     }
@@ -694,7 +719,8 @@ TEST_CASE("boot_harness.seed_options_and_language_variants") {
         CHECK_EQ(result.notice_language, std::string("es"));
         CHECK_EQ(result.logo_variant, std::string("EN"));
         CHECK(result.state_sequence ==
-              std::vector<std::string>({"boot_checks", "boot_notice", "boot_logo", "title"}));
+              std::vector<std::string>({"boot_checks", "boot_notice", "splash",
+                                        "boot_logo", "title"}));
         CHECK_EQ(std::count(result.state_sequence.begin(), result.state_sequence.end(),
                             std::string("language_select")),
                  0);

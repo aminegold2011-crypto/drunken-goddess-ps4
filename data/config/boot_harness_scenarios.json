@@ -3,7 +3,7 @@
   "scenarios": [
     {
       "name": "first_run",
-      "description": "Fresh profile (no save): first-run 15-language selection (ja) -> notice skipped at the min-input gate -> JP logo skipped -> Title in ja -> Settings (Text Speed Normal -> Fast, Apply YES, settings save) -> Title -> Quit Game. Memory boot save store; real r28 settings store.",
+      "description": "Fresh profile (no save), order from original p49/a34 captures: 15-language select (ja, Confirm) -> Legal Notice Confirm at 0.5 s min-input -> Alliance Arts splash skipped after 4.0 s lead-in -> JP logo skipped -> Title in ja -> Settings (Text Speed Normal -> Fast, Apply YES) -> Title -> Quit Game. Memory boot save; real r28 settings store.",
       "seed": {
         "has_played_boot_flow": false,
         "has_saved_language": false,
@@ -42,7 +42,15 @@
           "keys": [
             "Enter"
           ],
-          "note": "Confirm at the 0.5 s (30 tick) min-input gate skips the WB_Boot notice"
+          "note": "Legal Notice waits for ENTER (auto-advance off): Confirm at the 0.5 s (30 tick) min-input gate"
+        },
+        {
+          "wait": "splash",
+          "min_ticks": 250,
+          "keys": [
+            "Enter"
+          ],
+          "note": "Alliance Arts splash: Confirm after the 4.0 s (240 tick) dark lead-in skips the white card"
         },
         {
           "wait": "boot_logo",
@@ -149,7 +157,7 @@
     },
     {
       "name": "replay_boot_flow",
-      "description": "Returning profile with game save, ShouldPlayBootFlow forced true: no language select -> notice auto-advances (0.75 s gate) -> EN logo media_end (40.541667 s, 2433 updates) -> Title -> Continue -> gameplay boundary -> Pause (Trick List, embedded Settings then cancel/resync, ReturnToTitle confirm Cancel, Back resume, reopen Pause, ReturnToTitle OK) -> Title -> Quit Game.",
+      "description": "Returning profile with game save, replay_boot_flow=true (original p49/a34 order): no language select -> Legal Notice Confirm at 0.5 s min-input -> splash timed 15.5 s (4.0 s lead-in + 11.5 s white card) -> EN logo media_end (40.541667 s) -> Title -> Continue -> Pause (Trick List, Settings cancel/resync, ReturnToTitle Cancel/OK) -> Title -> Quit Game.",
       "seed": {
         "has_played_boot_flow": true,
         "has_saved_language": true,
@@ -166,15 +174,27 @@
       "steps": [
         {
           "wait": "boot_notice",
-          "note": "replay_boot_flow forces ShouldPlayBootFlow=true; saved en skips language select"
+          "note": "replay_boot_flow forces ShouldPlayBootFlow=true; saved en skips language select; Legal Notice waits for ENTER (auto-advance off)"
+        },
+        {
+          "wait": "boot_notice",
+          "min_ticks": 30,
+          "keys": [
+            "Enter"
+          ],
+          "note": "Confirm at the 0.5 s (30 tick) min-input gate dismisses the Legal Notice"
+        },
+        {
+          "wait": "splash",
+          "note": "Alliance Arts splash: 4.0 s dark lead-in + 11.5 s white card auto-advance (15.5 s = 930 ticks)"
         },
         {
           "wait": "boot_logo",
-          "note": "notice auto-advances after the 0.75 s (45 tick) auto gate"
+          "note": "splash timed out; localized EN logo movie starts"
         },
         {
           "wait": "title",
-          "timeout_ticks": 3500,
+          "timeout_ticks": 5000,
           "note": "EN logo movie runs to media_end (2433 updates = 40.541667 s)"
         },
         {

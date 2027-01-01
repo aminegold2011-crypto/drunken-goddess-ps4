@@ -2,9 +2,10 @@
 //
 // Deterministic fixed-step (60 Hz) driver over the committed converted data.
 // See boot_harness.h for the module overview. This file contains:
-//   * the harness phase machine following the Boot.umap order evidenced by
-//     task p48/p02 (documented deviations from g06 BootFlow in
-//     docs/gameplay/boot_host_harness.md);
+//   * the harness phase machine following the observed original fresh-launch
+//     order (p49/a34: language_select -> boot_notice -> splash -> boot_logo
+//     -> title; documented deviations from g06 BootFlow in
+//     docs/ps4/boot_host_harness.md);
 //   * real ScreenRuntime builds of WB_LanguageSelect (+ appended
 //     WB_Setting_ChoiceButtonLang children), WB_Boot, WB_Title_Logo and
 //     WB_Title, plus the r23 settings/pause controllers;
@@ -447,6 +448,7 @@ private:
     bool save_boot_data(const char* context);
     void emit_persistence_save_records(bool include_system);
     Phase next_boot_after_entry();
+    Phase next_boot_after_notice();
     bool driver_prepare(int tick, TickInput* out);
     bool script_condition_met(const ScriptStep& step, int tick) const;
     const dg::ui::ScreenRuntime* active_runtime() const;
@@ -478,12 +480,14 @@ private:
     bool saved_language_valid_ = false;
     std::string active_language_ = "en";
     bool title_continue_enabled_ = false;
+    bool notice_done_ = false;
     bool splash_done_ = false;
     bool assets_loaded_emitted_ = false;
     int assets_launched_ = 0;
     int highlighted_language_ = 0;
     int min_input_ticks_ = 30;
     int auto_gate_ticks_ = 45;
+    int splash_lead_in_ticks_ = 0;
     int splash_ticks_ = 6;
 
     std::unique_ptr<input::InputManager> input_;
@@ -815,13 +819,14 @@ bool Harness::setup(std::string* error) {
 
     min_input_ticks_ = std::max(
         1, static_cast<int>(std::llround(config_.timing.min_input_seconds * kTickRate)));
+    splash_lead_in_ticks_ = std::max(
+        0, static_cast<int>(std::ceil(config_.timing.splash_lead_in_seconds * kTickRate)));
     splash_ticks_ = std::max(
-        1, static_cast<int>(std::ceil(config_.timing.splash_seconds * kTickRate)));
-    auto_gate_ticks_ = std::max(
-        1, static_cast<int>(std::llround(
-               (config_.notice_auto_advance ? config_.timing.hold_seconds
-                                            : config_.timing.timeout_seconds) *
+        1, static_cast<int>(std::ceil(
+               (config_.timing.splash_lead_in_seconds + config_.timing.splash_seconds) *
                kTickRate)));
+    auto_gate_ticks_ = std::max(
+        1, static_cast<int>(std::llround(config_.timing.hold_seconds * kTickRate)));
     return true;
 }
 
@@ -856,13 +861,23 @@ void Harness::finish(const std::string& result, const std::string& error) {
     final_error_ = trim_detail(error, 480);
 }
 
+// After BootChecks / Loading / LanguageSelect: the observed original order is
+// Legal Notice first, then the Alliance Arts splash (when enabled), then the
+// localized logo movie.  A profile with ShouldPlayBootFlow=false goes straight
+// to Title.
 Phase Harness::next_boot_after_entry() {
     if (!should_play_) return Phase::Title;
+    if (!notice_done_) return Phase::BootNotice;
+    return next_boot_after_notice();
+}
+
+// After the Legal Notice is confirmed: dark lead-in + white splash card when
+// enabled and not explicitly skipped, then the localized logo movie.
+Phase Harness::next_boot_after_notice() {
     if (config_.show_splash && !scenario_.options.skip_splash && !splash_done_) {
         return Phase::Splash;
     }
-    splash_done_ = true;
-    return Phase::BootNotice;
+    return Phase::BootLogo;
 }
 
 void Harness::apply_transitions(int tick) {
@@ -933,6 +948,7 @@ void Harness::enter_boot_checks(int tick) {
     (void)tick;
     assets_launched_ = 0;
     assets_loaded_emitted_ = false;
+    notice_done_ = false;
     splash_done_ = false;
     error_code_.clear();
     error_detail_.clear();
@@ -1193,6 +1209,7 @@ void Harness::enter_splash(int tick) {
     (void)tick;
     std::map<std::string, JVal> data;
     data["ticks"] = JVal::integer(splash_ticks_);
+    data["lead_in_ticks"] = JVal::integer(splash_lead_in_ticks_);
     data["skippable"] = JVal::boolean(config_.splash_skippable);
     add_event("splash_started", std::move(data));
 }
@@ -1202,15 +1219,35 @@ void Harness::update_splash(int tick, const std::vector<input::LogicalAction>& p
     for (input::LogicalAction action : pressed) {
         if (action == input::LogicalAction::Confirm || action == input::LogicalAction::Cancel ||
             action == input::LogicalAction::Menu) {
+            // The splash cannot be skipped during the dark lead-in (observed
+            // original: Skip only accepts input once the white card shows).
+            if (tick_in_phase_ < splash_lead_in_ticks_) {
+                ++ignored_inputs_;
+                ++counters_["ignored_inputs"];
+                std::map<std::string, JVal> data;
+                data["phase"] = JVal::str("splash");
+                data["action"] = JVal::str(input::logical_action_name(action));
+                data["ticks_in_state"] = JVal::integer(tick_in_phase_);
+                add_event("input_ignored", std::move(data));
+                return;
+            }
             if (config_.splash_skippable) {
                 splash_done_ = true;
                 std::map<std::string, JVal> data;
                 data["skipped"] = JVal::boolean(true);
                 data["ticks_in_state"] = JVal::integer(tick_in_phase_);
                 add_event("splash_finished", std::move(data));
-                go(TransitionKind::Replace, next_boot_after_entry());
+                go(TransitionKind::Replace, Phase::BootLogo);
                 return;
             }
+            ++ignored_inputs_;
+            ++counters_["ignored_inputs"];
+            std::map<std::string, JVal> data;
+            data["phase"] = JVal::str("splash");
+            data["action"] = JVal::str(input::logical_action_name(action));
+            data["ticks_in_state"] = JVal::integer(tick_in_phase_);
+            add_event("input_ignored", std::move(data));
+            return;
         }
     }
     if (tick_in_phase_ >= splash_ticks_) {
@@ -1219,7 +1256,7 @@ void Harness::update_splash(int tick, const std::vector<input::LogicalAction>& p
         data["skipped"] = JVal::boolean(false);
         data["ticks_in_state"] = JVal::integer(tick_in_phase_);
         add_event("splash_finished", std::move(data));
-        go(TransitionKind::Replace, next_boot_after_entry());
+        go(TransitionKind::Replace, Phase::BootLogo);
     }
 }
 
@@ -1256,7 +1293,8 @@ void Harness::enter_notice(int tick) {
     data["heading_key"] = JVal::str(config_.notice_heading_key);
     data["body_key"] = JVal::str(config_.notice_body_key);
     data["min_input_ticks"] = JVal::integer(min_input_ticks_);
-    data["auto_gate_ticks"] = JVal::integer(auto_gate_ticks_);
+    data["auto_gate_ticks"] =
+        JVal::integer(config_.notice_auto_advance ? auto_gate_ticks_ : 0);
     data["auto_advance"] = JVal::boolean(config_.notice_auto_advance);
     data["language"] = JVal::str(loc_->selected_language());
     add_event("notice_entered", std::move(data));
@@ -1281,20 +1319,25 @@ void Harness::update_notice(int tick, const std::vector<input::LogicalAction>& p
             return;
         }
         ++counters_["notice_skips"];
+        notice_done_ = true;
         std::map<std::string, JVal> data;
         data["source"] = JVal::str("input");
         data["action"] = JVal::str(input::logical_action_name(action));
         data["ticks_in_state"] = JVal::integer(tick_in_phase_);
         add_event("notice_skipped", std::move(data));
-        go(TransitionKind::Replace, Phase::BootLogo);
+        go(TransitionKind::Replace, next_boot_after_notice());
         return;
     }
-    if (tick_in_phase_ >= auto_gate_ticks_) {
+    // The original Legal Notice waits for ENTER; auto-advance is an explicit
+    // opt-in only (config notice_auto_advance) and uses the confirmed hold
+    // portion of the WB_Boot Start_INST timeline.
+    if (config_.notice_auto_advance && tick_in_phase_ >= auto_gate_ticks_) {
+        notice_done_ = true;
         std::map<std::string, JVal> data;
         data["source"] = JVal::str("auto");
         data["ticks_in_state"] = JVal::integer(tick_in_phase_);
         add_event("notice_auto_advanced", std::move(data));
-        go(TransitionKind::Replace, Phase::BootLogo);
+        go(TransitionKind::Replace, next_boot_after_notice());
     }
 }
 
@@ -2099,8 +2142,10 @@ void Harness::finalize_result() {
         "Host state-flow harness (p75) driven by committed converted data: "
         "data/config/boot_config.json, analysis/gameplay + analysis/ui/layouts "
         "converted records, r22 localization, r23 settings/pause screens, r28 "
-        "persistence and r07 input. State order follows the Boot.umap flow "
-        "evidenced by p48/p02; not captured from the original runtime.");
+        "persistence and r07 input. Fresh-launch state order corrected (fix01) "
+        "from the observed original shipping-build captures p49/a34: language "
+        "select -> legal notice (user-gated) -> splash -> localized logo -> "
+        "title; not captured from the original runtime.");
     std::vector<JVal> screens;
     for (const std::string& screen : screens_seen_) screens.push_back(JVal::str(screen));
     header["screens"] = JVal::array(std::move(screens));
@@ -2114,9 +2159,12 @@ void Harness::finalize_result() {
         "SaveCurrentLanguageIfNotSaved 0x144dc19c0; HandleLanguageDecided 0x144ccf200; "
         "BeginLogoMovie 0x144ccd5a0; HandleLogoMovieEndReached 0x144ccf220; "
         "GetLocalizedLogoMovie 0x144cce4a0 ja->JP zh-Hans/zh-CN/zh-SG->SC else EN). "
-        "Fresh-launch observed order (p02): language select -> Alliance Arts splash -> "
-        "notice SYS_ATTENTION_010/020 -> localized logo -> title. Timings from "
-        "data/config/boot_config.json (u2/u5 synthetic except logo 40.541667 s). "
+        "Fresh-launch observed order (p49/a34 captures, fix01): language select -> "
+        "Legal Notice SYS_ATTENTION_010/020 (waits for ENTER) -> Alliance Arts splash "
+        "(dark lead-in then white card) -> localized logo -> title. Timings from "
+        "data/config/boot_config.json (splash lead-in 4.0 s + white card 11.5 s "
+        "bounded by p49/a34 observations; logo 40.541667 s confirmed from MP4 "
+        "containers; remaining values host-deterministic defaults). "
         "r23 settings/pause screens are code-generated with real localization keys and "
         "no true-type fonts (5x7 fallback); snapshots are structural, not pixel captures.");
     header["capture_tool"] = JVal::str("dg_boot_harness_cli (p75 host, fixed 60 Hz)");

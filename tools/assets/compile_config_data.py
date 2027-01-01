@@ -918,13 +918,20 @@ BOOT_REQUIRED_ASSETS = [
 ]
 
 BOOT_TIMING_DEFAULTS = {
-    "splash_seconds": 0.10,
+    # Dark gap before the white Alliance Arts splash card.  Observed original
+    # p49/a34 lead-in 4.0-4.8 s after ENTER; deterministic default 4.0 s.
+    "splash_lead_in_seconds": 4.0,
+    # White splash card display time.  Observed p49/a34 white card ~9.4-12.5 s
+    # (poll quantization); deterministic default 11.5 s.
+    "splash_seconds": 11.5,
     "min_loading_seconds": 0.05,
     "load_timeout_seconds": 10.0,
-    "fade_in_seconds": 0.25,
-    "hold_seconds": 0.75,
+    # WB_Boot Start_INST confirmed notice timeline: 0.5 fade-in + 4.5 hold
+    # + 0.5 fade-out = 5.5 s total (used only when auto-advance is enabled).
+    "fade_in_seconds": 0.5,
+    "hold_seconds": 4.5,
     "min_input_seconds": 0.50,
-    "timeout_seconds": 5.0,
+    "timeout_seconds": 5.5,
     # Confirmed T_PRERENDER_OP_* container duration (b18).
     "logo_fallback_duration_seconds": 40.541667,
 }
@@ -997,13 +1004,14 @@ def _logo_variant_for_language(code: str) -> str:
 
 def build_boot_config(repo_root: Path) -> dict[str, Any]:
     h_tokens = [
-        "double splash_seconds = 0.10;",
+        "double splash_lead_in_seconds = 4.0;",
+        "double splash_seconds = 11.5;",
         "double min_loading_seconds = 0.05;",
         "double load_timeout_seconds = 10.0;",
-        "double fade_in_seconds = 0.25;",
-        "double hold_seconds = 0.75;",
+        "double fade_in_seconds = 0.5;",
+        "double hold_seconds = 4.5;",
         "double min_input_seconds = 0.50;",
-        "double timeout_seconds = 5.0;",
+        "double timeout_seconds = 5.5;",
         "double logo_fallback_duration_seconds = 40.541667;",
         "double fam_clip_seconds = 1.0;",
         "int ticks_per_second = 60000;",
@@ -1021,9 +1029,9 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         'std::string notice_text_table = "DA_LocalizeTextData_UI";',
         'std::string notice_heading_key = "SYS_ATTENTION_010";',
         'std::string notice_body_key = "SYS_ATTENTION_020";',
-        "bool show_splash = false;",
+        "bool show_splash = true;",
         "bool splash_skippable = true;",
-        "bool notice_auto_advance = true;",
+        "bool notice_auto_advance = false;",
         'std::string logo_movie_en = "Movie/Logo/T_PRERENDER_OP_EN.mp4";',
         'std::string logo_movie_jp = "Movie/Logo/T_PRERENDER_OP_JP.mp4";',
         'std::string logo_movie_sc = "Movie/Logo/T_PRERENDER_OP_SC.mp4";',
@@ -1181,6 +1189,61 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
     if not all(cross_references["checks"].values()):
         raise CompileError(f"boot config cross-reference failure: {cross_references['checks']}")
 
+    # Correct the b15 hypothesis narrative with the observed original launch
+    # order from the committed p49/a34 captures (fix01).
+    first_run_summary = copy.deepcopy(analysis["first_run_vs_subsequent_run"])
+    first_run_summary["first_run"]["confidence"] = (
+        "observed order in original p49/a34 fresh-launch captures; background startup "
+        "black period is Windows/WARP-dependent and not a fixed game timer"
+    )
+    first_run_summary["first_run"]["expected"] = [
+        "Startup black period then load Boot.Boot (original p49/a34: ~33.6-35.8 s black under Windows WARP)",
+        "Show first-run language selection WB_LanguageSelect (15 languages) because NeedsFirstLanguageSelect is true; waits for user Confirm (no auto-confirm)",
+        "On Confirm show Legal Notice BCS_BootNoticeWidget ('A Request from Hell's Bar'); waits for user ENTER/Confirm (no auto-advance)",
+        "After ENTER, dark gap ~4.0-4.8 s then white Alliance Arts splash card (~9.4-12.5 s, skippable)",
+        "Play localized logo movie T_PRERENDER_OP_* (JP for ja, SC for zh-Hans, EN otherwise; 40.541667 s, skippable)",
+        "Save chosen language and HasPlayedBootFlow=true, then show WB_Title with New Game, Continue, Settings, Exit",
+    ]
+    checklist_corrected = copy.deepcopy(analysis["ps4_clean_room_checklist"])
+    checklist_updates = {
+        5: (
+            "Start from a black frame during startup and route the first visible host frame to "
+            "Language Select on a fresh profile; do not present Title or Notice first.",
+            "Observed p49/a34 original first visible frame is Language Select (mean luma ~7-8).",
+        ),
+        9: (
+            "On first run show WB_LanguageSelect first (15 languages, waits for user Confirm), then "
+            "BCS_BootNoticeWidget with the localized Legal Notice (waits for user ENTER/Confirm; no "
+            "auto-advance by default), then the Alliance Arts splash (dark lead-in ~4.0 s followed by "
+            "the white logo card ~11.5 s, skippable).",
+            "Observed p49/a34 original fresh-launch order: Language Select -> Legal Notice -> splash; "
+            "the recovered notice timeline is 0.5/4.5/0.5 s but is not an auto-advance timer.",
+        ),
+        10: (
+            "After the Legal Notice is acknowledged, render the white splash lead-in/card, then play "
+            "the localized BACCHUS/Alliance Arts/Zen logo movie (JP for ja, SC for zh-Hans, EN "
+            "otherwise) with a skip gate, then persist HasPlayedBootFlow=true and enter WB_Title.",
+            "Observed p49/a34 original order and b18 WB_Title_Logo culture switch.",
+        ),
+        11: (
+            "On language decision apply culture (fonts/UI/logo variant), persist language via "
+            "SaveCurrentLanguageIfNotSaved path; persist HasPlayedBootFlow only after the logo phase "
+            "completes, then enter Title with media/audio (WB_Title, WB_Title_Logo, BP_TitleMediaSound).",
+            "SaveCurrentLanguageIfNotSaved, HandleLanguageDecided, boot-flow flags and title assets "
+            "confirmed; order corrected from p49/a34 captures.",
+        ),
+        17: (
+            "Write host/PS4 tests: first-run snapshot (language select -> legal notice -> splash -> "
+            "logo -> title), user-gated transitions, second-run shortcut, each of 15 language choices "
+            "including logo variant selection, skip input gating, save corruption recovery, settings "
+            "persistence and reset.",
+            "Acceptance for identical first-run experience requires deterministic observable state transitions.",
+        ),
+    }
+    for item in checklist_corrected:
+        if item.get("step") in checklist_updates:
+            item["action"], item["why"] = checklist_updates[item["step"]]
+
     body = {
         "maps": {
             "boot_map": "/Game/Bacchus/Maps/Boot.Boot",
@@ -1210,15 +1273,23 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         "save_system_class": save_system_class,
         "window_title": window_title,
         "engine_media_notes": engine_media_notes,
-        "show_splash": False,
+        "show_splash": True,
         "splash_skippable": True,
-        "notice_auto_advance": True,
+        "notice_auto_advance": False,
         "timing_seconds": copy.deepcopy(BOOT_TIMING_DEFAULTS),
         "timing_status": (
-            "logo_fallback_duration_seconds=40.541667 confirmed from T_PRERENDER_OP_* "
-            "containers (b18); remaining BootTiming values are synthetic/inferred "
-            "deterministic defaults from g06 and BCS_GameUserSettings/BootNotice CDO "
-            "defaults remain unresolved (b18 u2/u5)"
+            "Fresh-launch order and splash presence corrected from observed p49/a34 "
+            "shipping-build captures (fix01): whitish Alliance Arts splash card follows "
+            "the Legal Notice and the launch switch -nosplash did not suppress it. "
+            "logo_fallback_duration_seconds=40.541667 is confirmed from T_PRERENDER_OP_* "
+            "containers (b18); notice fade_in/hold/timeout = 0.5/4.5/5.5 s follow the "
+            "confirmed WB_Boot Start_INST timeline but auto-advance is off by default "
+            "because the original notice waits for ENTER. splash_lead_in_seconds=4.0 "
+            "and splash_seconds=11.5 are deterministic host defaults bounded by the "
+            "observed original lead-in 4.0-4.8 s and white-card 9.4-12.5 s (poll "
+            "quantization); remaining values are synthetic/inferred deterministic "
+            "defaults from g06 and BCS_GameUserSettings/BootNotice CDO numeric defaults "
+            "remain unresolved (b18 u2/u5)"
         ),
         "required_assets": copy.deepcopy(BOOT_REQUIRED_ASSETS),
         "switches": {
@@ -1265,9 +1336,9 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
                 "and CultureName (b18 u4)"
             ),
         },
-        "first_run_vs_subsequent_run": copy.deepcopy(analysis["first_run_vs_subsequent_run"]),
+        "first_run_vs_subsequent_run": first_run_summary,
         "default_settings_summary": copy.deepcopy(analysis["default_settings_summary"]),
-        "ps4_clean_room_checklist": copy.deepcopy(analysis["ps4_clean_room_checklist"]),
+        "ps4_clean_room_checklist": checklist_corrected,
         "sequence_digest": sequence_digest,
         "open_questions": open_questions,
         "question_resolution": question_resolution,
@@ -1281,6 +1352,7 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
             "logo_fallback_duration_seconds is confirmed from the T_PRERENDER_OP_* containers (b18); other timing values are synthetic/inferred defaults and are labelled as such.",
             "Confirmed notice text keys/strings, WB_Boot Start_INST timeline, logo media, WB_Title_Logo culture switch, save-system class reflection, window-title strings and engine media notes are copied from analysis/gameplay/boot_b18_evidence.json (b18).",
             "Open questions u1..u7 and evidence summaries are copied from analysis/gameplay/boot_sequence.json (b15); b18 resolution/narrowing status is recorded in question_resolution.",
+            "fix01: show_splash/notice_auto_advance defaults, splash timings, first-run order narrative and PS4 checklist steps 5/9/10/11/17 are corrected from the observed original p49/a34 fresh-launch captures and p75 exe-derived flow (Language Select -> Legal Notice -> dark gap/white splash -> logo video -> Title).",
         ],
     )
     return _payload("boot_config", provenance, body)

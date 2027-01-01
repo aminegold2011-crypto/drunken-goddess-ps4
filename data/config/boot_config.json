@@ -206,14 +206,14 @@
   },
   "first_run_vs_subsequent_run": {
     "first_run": {
-      "confidence": "hypothesis grounded in confirmed strings/assets",
+      "confidence": "observed order in original p49/a34 fresh-launch captures; background startup black period is Windows/WARP-dependent and not a fixed game timer",
       "expected": [
-        "Startup engine sequence and optional platform splash",
-        "Load Boot.Boot",
-        "Play BCS_BootFlowSubsystem one-time boot flow: BCS_BootNoticeWidget message/notice + localized logo movie (JP/EN/SC)",
-        "Show first-run language selection WB_LanguageSelect (15 languages) because NeedsFirstLanguageSelect is true",
-        "Save chosen language/system data and HasPlayedBootFlow=true",
-        "Show WB_Title with New Game, Continue, Settings, Exit"
+        "Startup black period then load Boot.Boot (original p49/a34: ~33.6-35.8 s black under Windows WARP)",
+        "Show first-run language selection WB_LanguageSelect (15 languages) because NeedsFirstLanguageSelect is true; waits for user Confirm (no auto-confirm)",
+        "On Confirm show Legal Notice BCS_BootNoticeWidget ('A Request from Hell's Bar'); waits for user ENTER/Confirm (no auto-advance)",
+        "After ENTER, dark gap ~4.0-4.8 s then white Alliance Arts splash card (~9.4-12.5 s, skippable)",
+        "Play localized logo movie T_PRERENDER_OP_* (JP for ja, SC for zh-Hans, EN otherwise; 40.541667 s, skippable)",
+        "Save chosen language and HasPlayedBootFlow=true, then show WB_Title with New Game, Continue, Settings, Exit"
       ],
       "unresolved": [
         "Exact disclaimer/notice text",
@@ -418,7 +418,7 @@
     "title_map": "/Game/Bacchus/Maps/Boot.Boot"
   },
   "maps_status": "confirmed from DefaultEngine.ini:2 and DefaultGame.ini:526-527 as recorded by b15",
-  "notice_auto_advance": true,
+  "notice_auto_advance": false,
   "notice_text": {
     "body_en": "This game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell.",
     "body_key": "SYS_ATTENTION_020",
@@ -551,18 +551,19 @@
       "Constants, language table, logo mapping, switches, events and asset IDs are mirrored from src/gameplay/boot_sequence.{h,cpp} (g06).",
       "logo_fallback_duration_seconds is confirmed from the T_PRERENDER_OP_* containers (b18); other timing values are synthetic/inferred defaults and are labelled as such.",
       "Confirmed notice text keys/strings, WB_Boot Start_INST timeline, logo media, WB_Title_Logo culture switch, save-system class reflection, window-title strings and engine media notes are copied from analysis/gameplay/boot_b18_evidence.json (b18).",
-      "Open questions u1..u7 and evidence summaries are copied from analysis/gameplay/boot_sequence.json (b15); b18 resolution/narrowing status is recorded in question_resolution."
+      "Open questions u1..u7 and evidence summaries are copied from analysis/gameplay/boot_sequence.json (b15); b18 resolution/narrowing status is recorded in question_resolution.",
+      "fix01: show_splash/notice_auto_advance defaults, splash timings, first-run order narrative and PS4 checklist steps 5/9/10/11/17 are corrected from the observed original p49/a34 fresh-launch captures and p75 exe-derived flow (Language Select -> Legal Notice -> dark gap/white splash -> logo video -> Title)."
     ],
     "sources": [
       {
-        "bytes": 19435,
+        "bytes": 20744,
         "path": "src/gameplay/boot_sequence.h",
-        "sha256": "23c8a0c9823e8ce791181455fcede9db6f025e28214dc41b99dac24ae3c42e17"
+        "sha256": "1728017798f6fa5364b738d38cca27e3840f7baf0202e68764bae553a95144c9"
       },
       {
-        "bytes": 52332,
+        "bytes": 54162,
         "path": "src/gameplay/boot_sequence.cpp",
-        "sha256": "0d7556e084634623b7140f21868a5e86075c29fcb9ceb45b28e3a7d65357310c"
+        "sha256": "13217776945915b0a69addf364de0e000e4eec69a5333adb02d00583b530a20e"
       },
       {
         "bytes": 83037,
@@ -603,9 +604,9 @@
       "why": "DefaultEngine UI/audio/font settings; PS4 UI must match layout proportions and first-frame readiness."
     },
     {
-      "action": "Show optional clean-room splash/black frame (skippable) and immediately proceed to boot state; do not wait on any Windows/Unreal logo movie.",
+      "action": "Start from a black frame during startup and route the first visible host frame to Language Select on a fresh profile; do not present Title or Notice first.",
       "step": 5,
-      "why": "No project StartupMovies/splash asset found; game-authored experience starts in Boot map."
+      "why": "Observed p49/a34 original first visible frame is Language Select (mean luma ~7-8)."
     },
     {
       "action": "Implement or stub media playback for MP4 (H.264/AAC or extracted streams) and image-sequence/UMG logo rendering; load Boot assets (Boot.umap equivalents, BP_GameMode_Boot, BP_PlayerController_Boot, WB_Boot).",
@@ -623,19 +624,19 @@
       "why": "Confirmed class/method/flag names in exe and global.ucas."
     },
     {
-      "action": "On first run show BCS_BootNoticeWidget: localized notice message from extracted text assets, localized BACCHUS/Alliance Arts/Zen logo sequence (JP for ja, SC for zh-Hans/zh-Hant, EN otherwise), HoldTime/FadeInEndTime/MinInputTime gates, Skip button/any-input after minimum time, auto-advance timeout.",
+      "action": "On first run show WB_LanguageSelect first (15 languages, waits for user Confirm), then BCS_BootNoticeWidget with the localized Legal Notice (waits for user ENTER/Confirm; no auto-advance by default), then the Alliance Arts splash (dark lead-in ~4.0 s followed by the white logo card ~11.5 s, skippable).",
       "step": 9,
-      "why": "Exe properties and logo assets confirm a notice + localized logo phase; exact constants/text still need asset extraction."
+      "why": "Observed p49/a34 original fresh-launch order: Language Select -> Legal Notice -> splash; the recovered notice timeline is 0.5/4.5/0.5 s but is not an auto-advance timer."
     },
     {
-      "action": "After logo/notice, run FirstLanguageSelect async flow: if NeedsFirstLanguageSelect, open WB_LanguageSelect listing all 15 supported languages with localized display names, default highlight from PS4 system language or first entry, confirm with controller/keyboard.",
+      "action": "After the Legal Notice is acknowledged, render the white splash lead-in/card, then play the localized BACCHUS/Alliance Arts/Zen logo movie (JP for ja, SC for zh-Hans, EN otherwise) with a skip gate, then persist HasPlayedBootFlow=true and enter WB_Title.",
       "step": 10,
-      "why": "Dedicated async action, widget, 15-language config and subsystem methods confirmed."
+      "why": "Observed p49/a34 original order and b18 WB_Title_Logo culture switch."
     },
     {
-      "action": "On language decision apply culture (fonts/UI/logo variant), persist language via SaveCurrentLanguageIfNotSaved path, mark HasPlayedBootFlow complete, and play title media/audio (WB_Title, WB_Title_Logo, BP_TitleMediaSound).",
+      "action": "On language decision apply culture (fonts/UI/logo variant), persist language via SaveCurrentLanguageIfNotSaved path; persist HasPlayedBootFlow only after the logo phase completes, then enter Title with media/audio (WB_Title, WB_Title_Logo, BP_TitleMediaSound).",
       "step": 11,
-      "why": "SaveCurrentLanguageIfNotSaved, HandleLanguageDecided, boot-flow flags and title assets confirmed."
+      "why": "SaveCurrentLanguageIfNotSaved, HandleLanguageDecided, boot-flow flags and title assets confirmed; order corrected from p49/a34 captures."
     },
     {
       "action": "Render title menu with New Game, Continue (disabled without save), Settings and Exit; controller focus navigation using IMC_Menu-equivalent actions; confirm transitions to MainGameMap placeholder or actual gameplay scene.",
@@ -663,7 +664,7 @@
       "why": "Steam/EOS configured on Windows but not required for boot/title; -NoEOS switch observed."
     },
     {
-      "action": "Write host/PS4 tests: first-run snapshot (boot notice -> language -> title), second-run shortcut, each of 15 language choices including logo variant selection, skip input gating, save corruption recovery, settings persistence and reset.",
+      "action": "Write host/PS4 tests: first-run snapshot (language select -> legal notice -> splash -> logo -> title), user-gated transitions, second-run shortcut, each of 15 language choices including logo variant selection, skip input gating, save corruption recovery, settings persistence and reset.",
       "step": 17,
       "why": "Acceptance for identical first-run experience requires deterministic observable state transitions."
     }
@@ -929,7 +930,7 @@
       "title": "Later launches skip one-time boot flow and show title with saved language"
     }
   ],
-  "show_splash": false,
+  "show_splash": true,
   "splash_skippable": true,
   "states": [
     "boot_checks",
@@ -969,16 +970,17 @@
     "parse_rule": "arguments starting with '-' are matched after stripping all leading dashes and ASCII-lowercasing; unknown arguments are ignored"
   },
   "timing_seconds": {
-    "fade_in_seconds": 0.25,
-    "hold_seconds": 0.75,
+    "fade_in_seconds": 0.5,
+    "hold_seconds": 4.5,
     "load_timeout_seconds": 10.0,
     "logo_fallback_duration_seconds": 40.541667,
     "min_input_seconds": 0.5,
     "min_loading_seconds": 0.05,
-    "splash_seconds": 0.1,
-    "timeout_seconds": 5.0
+    "splash_lead_in_seconds": 4.0,
+    "splash_seconds": 11.5,
+    "timeout_seconds": 5.5
   },
-  "timing_status": "logo_fallback_duration_seconds=40.541667 confirmed from T_PRERENDER_OP_* containers (b18); remaining BootTiming values are synthetic/inferred deterministic defaults from g06 and BCS_GameUserSettings/BootNotice CDO defaults remain unresolved (b18 u2/u5)",
+  "timing_status": "Fresh-launch order and splash presence corrected from observed p49/a34 shipping-build captures (fix01): whitish Alliance Arts splash card follows the Legal Notice and the launch switch -nosplash did not suppress it. logo_fallback_duration_seconds=40.541667 is confirmed from T_PRERENDER_OP_* containers (b18); notice fade_in/hold/timeout = 0.5/4.5/5.5 s follow the confirmed WB_Boot Start_INST timeline but auto-advance is off by default because the original notice waits for ENTER. splash_lead_in_seconds=4.0 and splash_seconds=11.5 are deterministic host defaults bounded by the observed original lead-in 4.0-4.8 s and white-card 9.4-12.5 s (poll quantization); remaining values are synthetic/inferred deterministic defaults from g06 and BCS_GameUserSettings/BootNotice CDO numeric defaults remain unresolved (b18 u2/u5)",
   "title_actions": [
     "NewGame",
     "Continue",

@@ -122,8 +122,17 @@ bool is_app_state(const std::string& name) {
   return name == "gameplay" || name == "pause" || name == "settings";
 }
 
+enum class CardStyle {
+  Panel,    // translucent dark panel card (title/settings/error/app states)
+  Blank,    // internal engine states: cleared to black, no UI drawn
+  DarkText, // minimal near-black text screen (language select / legal notice)
+  Splash,   // Alliance Arts white card (dark lead-in handled by caller)
+};
+
 struct CardSpec {
+  CardStyle style = CardStyle::Panel;
   dg::render::Color accent{150, 150, 170, 255};
+  dg::render::Color background{6, 8, 12, 255};
   std::string title;
   std::string line1;
   std::string line2;
@@ -144,6 +153,13 @@ float clamped_progress(double elapsed, double total) {
   return static_cast<float>(ratio);
 }
 
+dg::render::Color clear_color_for(const dg::render::Color& accent) {
+  return dg::render::Color(
+      static_cast<std::uint8_t>(6 + accent.r / 12),
+      static_cast<std::uint8_t>(8 + accent.g / 12),
+      static_cast<std::uint8_t>(12 + accent.b / 12), 255);
+}
+
 CardSpec card_for_state(const std::string& top_name,
                         const dg::gameplay::boot::BootContext* ctx) {
   CardSpec card;
@@ -152,18 +168,22 @@ CardSpec card_for_state(const std::string& top_name,
                                : "-";
   if (top_name == "gameplay") {
     card.accent = dg::render::Color(110, 230, 140, 255);
+    card.background = clear_color_for(card.accent);
     return card;
   }
   if (top_name == "pause") {
     card.accent = dg::render::Color(255, 200, 90, 255);
+    card.background = clear_color_for(card.accent);
     return card;
   }
   if (top_name == "settings") {
     card.accent = dg::render::Color(150, 200, 255, 255);
+    card.background = clear_color_for(card.accent);
     return card;
   }
   if (top_name.empty()) {
     card.accent = dg::render::Color(90, 90, 100, 255);
+    card.background = clear_color_for(card.accent);
     card.title = "STOPPED";
     card.line1 = "STACK EMPTY";
     card.line2 = "-";
@@ -171,6 +191,7 @@ CardSpec card_for_state(const std::string& top_name,
   }
   if (ctx == nullptr) {
     card.accent = dg::render::Color(150, 150, 170, 255);
+    card.background = clear_color_for(card.accent);
     card.title = top_name;
     card.line1 = "HOST RUNTIME";
     card.line2 = "NO BOOT CONTEXT";
@@ -178,6 +199,7 @@ CardSpec card_for_state(const std::string& top_name,
   }
   if (top_name == "title") {
     card.accent = dg::render::Color(255, 200, 90, 255);
+    card.background = clear_color_for(card.accent);
     card.title = "DRUNKEN GODDESS REFLUX";
     std::string action = dg::gameplay::boot::title_action_name(
         ctx->title_selected_action);
@@ -189,54 +211,54 @@ CardSpec card_for_state(const std::string& top_name,
     card.line2 = "LANG " + lang;
     return card;
   }
-  if (top_name == std::string(dg::gameplay::boot::states::kBootChecks)) {
-    card.accent = dg::render::Color(150, 150, 170, 255);
-    card.title = "BOOT CHECKS";
-    card.line1 = "CHECKING SYSTEM";
-    card.line2 = "LANG " + lang;
+  if (top_name == std::string(dg::gameplay::boot::states::kBootChecks) ||
+      top_name == std::string(dg::gameplay::boot::states::kLoading)) {
+    // Internal engine checks/asset loading are not user-visible screens; the
+    // original first visible frame is Language Select (p49/a34).  Keep these
+    // frames black and draw no card.
+    card.style = CardStyle::Blank;
+    card.background = dg::render::Color(0, 0, 0, 255);
+    card.accent = dg::render::Color(110, 200, 160, 255);
     return card;
   }
   if (top_name == std::string(dg::gameplay::boot::states::kSplash)) {
-    card.accent = dg::render::Color(150, 150, 170, 255);
-    card.title = "SPLASH";
-    card.line1 = "STARTUP";
-    card.line2 = "LANG " + lang;
-    return card;
-  }
-  if (top_name == std::string(dg::gameplay::boot::states::kLoading)) {
-    card.accent = dg::render::Color(110, 200, 160, 255);
-    card.title = "LOADING";
-    card.line1 = "ASSETS " + std::to_string(ctx->assets_loaded) + "/" +
-                 std::to_string(ctx->assets_total);
-    card.line2 = "LANG " + lang;
-    if (ctx->assets_total > 0) {
-      card.progress = static_cast<float>(ctx->assets_loaded) /
-                      static_cast<float>(ctx->assets_total);
-    }
+    // White Alliance Arts card after the dark lead-in (lead-in rendered
+    // black by the caller using splash_lead_in_seconds).
+    card.style = CardStyle::Splash;
+    card.accent = dg::render::Color(0, 150, 214, 255);
+    card.background = dg::render::Color(248, 248, 246, 255);
+    card.title = "ALLIANCE ARTS";
+    card.line1 = "Skip";
+    card.line2 = "";
     return card;
   }
   if (top_name == std::string(dg::gameplay::boot::states::kNotice)) {
+    card.style = CardStyle::DarkText;
     card.accent = dg::render::Color(90, 200, 255, 255);
-    card.title = "NOTICE";
+    card.background = dg::render::Color(2, 4, 8, 255);
     const std::string notice_line = first_line(ctx->notice_text);
-    card.line1 = notice_line.empty() ? "BOOT NOTICE" : notice_line;
+    card.title = notice_line.empty() ? "NOTICE" : notice_line;
+    card.line1 = "PRESS CONFIRM";
     card.line2 = "LANG " + lang;
-    card.progress = clamped_progress(ctx->phase_elapsed,
-                                     ctx->config.timing.hold_seconds);
     return card;
   }
   if (top_name == std::string(dg::gameplay::boot::states::kLogo)) {
-    card.accent = dg::render::Color(200, 120, 255, 255);
-    card.title = "BOOT LOGO";
-    card.line1 = std::string("VARIANT ") +
+    // Synthetic host stand-in for the localized logo movie (real MP4 decode
+    // remains a tracked residual; duration/order come from the BootFlow).
+    card.accent = dg::render::Color(220, 96, 96, 255);
+    card.background = dg::render::Color(14, 26, 20, 255);
+    card.title = "DRUNKEN GODDESS REFLUX";
+    card.line1 = std::string("BOOT VIDEO ") +
                  dg::gameplay::boot::logo_variant_name(ctx->logo_variant);
-    card.line2 = "LANG " + lang;
+    card.line2 = "PRESS CONFIRM TO SKIP";
     card.progress = clamped_progress(ctx->phase_elapsed,
                                      ctx->config.timing.logo_fallback_duration_seconds);
     return card;
   }
   if (top_name == std::string(dg::gameplay::boot::states::kLanguageSelect)) {
-    card.accent = dg::render::Color(255, 170, 90, 255);
+    card.style = CardStyle::DarkText;
+    card.accent = dg::render::Color(240, 170, 96, 255);
+    card.background = dg::render::Color(2, 4, 8, 255);
     card.title = "SELECT LANGUAGE";
     std::string code = "-";
     if (ctx->selected_language_index >= 0 &&
@@ -247,28 +269,23 @@ CardSpec card_for_state(const std::string& top_name,
                              .code);
     }
     card.line1 = "> " + code;
-    card.line2 = "ENTER CONFIRM";
+    card.line2 = "CONFIRM ENTER";
     return card;
   }
   if (top_name == std::string(dg::gameplay::boot::states::kError)) {
     card.accent = dg::render::Color(255, 90, 90, 255);
+    card.background = clear_color_for(card.accent);
     card.title = "BOOT ERROR";
     card.line1 = dg::gameplay::boot::boot_error_code_name(ctx->error.code);
     card.line2 = single_line(ctx->error.detail, 72);
     return card;
   }
   card.accent = dg::render::Color(150, 150, 170, 255);
+  card.background = clear_color_for(card.accent);
   card.title = top_name;
   card.line1 = "HOST RUNTIME";
   card.line2 = "LANG " + lang;
   return card;
-}
-
-dg::render::Color clear_color_for(const dg::render::Color& accent) {
-  return dg::render::Color(
-      static_cast<std::uint8_t>(6 + accent.r / 12),
-      static_cast<std::uint8_t>(8 + accent.g / 12),
-      static_cast<std::uint8_t>(12 + accent.b / 12), 255);
 }
 
 std::string normalize_newlines(const std::string& text) {
@@ -931,6 +948,12 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
   std::uint64_t prev_title_actions = 0;
   std::uint64_t last_score = 0;
   std::size_t boot_trace_cursor = 0;
+  std::string first_visible_state = "-";
+  std::uint64_t first_visible_tick = 0;
+  std::uint64_t first_visible_frame = 0;
+  std::uint64_t first_visible_draws = 0;
+  double first_visible_luma = 0.0;
+  std::string first_visible_framebuffer_sha256;
   std::string failure;
   bool failed = false;
   bool replay_verify_failed = false;
@@ -1140,21 +1163,45 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
     }
 
     const std::string top = std::string(sm.top_name());
-    const CardSpec card = card_for_state(top, boot.context().get());
+    const dg::gameplay::boot::BootContext* boot_ctx = boot.context().get();
+    const CardSpec card = card_for_state(top, boot_ctx);
+    bool splash_white = false;
+    if (card.style == CardStyle::Splash && boot_ctx != nullptr) {
+      splash_white = boot_ctx->phase_elapsed + 1.0e-9 >=
+                     boot_ctx->config.timing.splash_lead_in_seconds;
+    }
+    const bool dark_splash_lead_in =
+        card.style == CardStyle::Splash && !splash_white;
+    const dg::render::Color clear_color =
+        dark_splash_lead_in ? dg::render::Color(0, 0, 0, 255) : card.background;
     const dg::render::RenderStats render_before =
         perf ? renderer.stats() : dg::render::RenderStats{};
     {
       dg::perf::FrameProfiler::StageScope render_stage(
           perf ? &perf->frames() : nullptr, dg::perf::FrameStage::RenderRecord);
-      if (!scene.beginFrame(clear_color_for(card.accent))) {
+      if (!scene.beginFrame(clear_color)) {
         failure = "beginFrame failed: " + scene.lastError();
         failed = true;
         break;
       }
       sm.render(1.0);
       if (!is_app_state(top)) {
-        scene.drawStateCard(top.empty() ? "stopped" : top, card.title, card.line1,
-                            card.line2, card.accent, card.progress);
+        if (card.style == CardStyle::Blank) {
+          // Internal boot checks/loading: black frame only, no UI.
+        } else if (card.style == CardStyle::Splash) {
+          if (splash_white) {
+            const bool show_skip =
+                boot_ctx != nullptr && boot_ctx->config.splash_skippable;
+            scene.drawSplashCard(show_skip);
+          }
+        } else if (card.style == CardStyle::DarkText) {
+          scene.drawTextScreen(top.empty() ? "stopped" : top, card.title,
+                               card.line1, card.line2, card.accent);
+        } else {
+          scene.drawStateCard(top.empty() ? "stopped" : top, card.title,
+                              card.line1, card.line2, card.accent,
+                              card.progress);
+        }
       }
       if (!scene.endFrame()) {
         failure = "endFrame failed: " + scene.lastError();
@@ -1163,6 +1210,32 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
       }
     }
     const SceneFrameStats frame_stats = scene.lastFrameStats();
+    const bool visible_content =
+        card.style != CardStyle::Blank && !dark_splash_lead_in;
+    if (visible_content && first_visible_tick == 0 && frame_stats.rendered) {
+      first_visible_tick = report.tick;
+      first_visible_frame = t + 1;
+      first_visible_state = top.empty() ? "-" : top;
+      first_visible_draws = frame_stats.draw_calls;
+      if (options.backend == AppBackend::Software) {
+        std::vector<std::uint8_t> rgba;
+        std::string capture_error;
+        if (renderer.captureFrame(rgba, &capture_error) && !rgba.empty()) {
+          first_visible_framebuffer_sha256 =
+              dg::runtime::sha256Hex(rgba.data(), rgba.size());
+          const std::size_t pixels = rgba.size() / 4;
+          double sum = 0.0;
+          for (std::size_t i = 0; i < pixels; ++i) {
+            sum += 0.299 * static_cast<double>(rgba[i * 4 + 0]) +
+                   0.587 * static_cast<double>(rgba[i * 4 + 1]) +
+                   0.114 * static_cast<double>(rgba[i * 4 + 2]);
+          }
+          if (pixels > 0) {
+            first_visible_luma = sum / static_cast<double>(pixels);
+          }
+        }
+      }
+    }
     if (perf) {
       const dg::render::RenderStats render_after = renderer.stats();
       dg::perf::DrawCounters draws;
@@ -1272,6 +1345,12 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
   res.boot_error_code = dg::gameplay::boot::boot_error_code_name(boot_ctx->error.code);
   res.boot_error_detail = boot_ctx->error.detail;
   res.boot_active_language = boot_ctx->active_language_code;
+  res.first_visible_state = first_visible_state;
+  res.first_visible_tick = first_visible_tick;
+  res.first_visible_frame = first_visible_frame;
+  res.first_visible_draws = first_visible_draws;
+  res.first_visible_luma = first_visible_luma;
+  res.first_visible_framebuffer_sha256 = first_visible_framebuffer_sha256;
 
   res.score = shared->score;
   res.confirms = shared->confirms;
@@ -1412,7 +1491,17 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
         << " windowed=" << (res.windowed_requested ? 1 : 0)
         << " window_active=" << (res.windowed_active ? 1 : 0)
         << " window_events=" << res.window_events
-        << " window_resizes=" << res.window_resizes << "\n";
+        << " window_resizes=" << res.window_resizes
+        << " first_visible_state=" << token_value(res.first_visible_state)
+        << " first_visible_tick=" << res.first_visible_tick
+        << " first_visible_frame=" << res.first_visible_frame
+        << " first_visible_draws=" << res.first_visible_draws
+        << " first_visible_luma=" << format_double(res.first_visible_luma, 3)
+        << " first_visible_sha256="
+        << (res.first_visible_framebuffer_sha256.empty()
+                ? std::string("-")
+                : res.first_visible_framebuffer_sha256)
+        << "\n";
   trace << "summary_save kind=" << (res.persistence_disk ? "disk" : "memory")
         << " loads=" << res.save_store_loads
         << " saves=" << res.save_store_saves

@@ -56,6 +56,15 @@ struct RuntimeRunResult {
   std::string boot_trace_hash = "-";
   std::string boot_error_code = "None";
   std::string boot_error_detail;
+  // First presented UI frame (p49/a34 first-visible-frame parity).
+  // Internal boot_checks/loading frames are present-background-black and do
+  // not count as a visible screen.
+  std::string first_visible_state = "-";
+  std::uint64_t first_visible_tick = 0;
+  std::uint64_t first_visible_frame = 0;
+  std::uint64_t first_visible_draws = 0;
+  double first_visible_luma = 0.0;
+  std::string first_visible_framebuffer_sha256;
 
   // AssetRegistry seam.
   bool assets_mounted = false;

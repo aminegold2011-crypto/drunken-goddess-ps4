@@ -185,8 +185,19 @@ TEST_CASE("bootslice.config_and_mapping") {
     CHECK_EQ(config.logo_movie_en, std::string("Movie/Logo/T_PRERENDER_OP_EN.mp4"));
     CHECK_EQ(config.logo_movie_jp, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
     CHECK_EQ(config.logo_movie_sc, std::string("Movie/Logo/T_PRERENDER_OP_SC.mp4"));
-    CHECK_EQ(config.show_splash, false);
-    CHECK_EQ(config.notice_auto_advance, true);
+    // Observed original p49/a34 boot flow: Alliance Arts splash card runs
+    // (4.0 s dark lead-in + 11.5 s white card) and the Legal Notice waits for
+    // the user (no auto-advance).
+    CHECK_EQ(config.show_splash, true);
+    CHECK_EQ(config.splash_skippable, true);
+    CHECK_EQ(config.notice_auto_advance, false);
+    CHECK_EQ(config.timing.splash_lead_in_seconds, 4.0);
+    CHECK_EQ(config.timing.splash_seconds, 11.5);
+    CHECK_EQ(config.timing.min_input_seconds, 0.5);
+    CHECK_EQ(config.timing.fade_in_seconds, 0.5);
+    CHECK_EQ(config.timing.hold_seconds, 4.5);
+    CHECK_EQ(config.timing.timeout_seconds, 5.5);
+    CHECK_EQ(config.timing.load_timeout_seconds, 10.0);
     CHECK(config.timing.min_loading_seconds > 0.0);
     CHECK(config.timing.logo_fallback_duration_seconds > 40.0);
 
@@ -439,11 +450,28 @@ TEST_CASE("bootslice.fresh_asset_backed_run") {
     CHECK(result.error_detail.empty());
     CHECK_EQ(result.final_phase, std::string("title"));
     CHECK_EQ(result.entered_states_joined,
-             std::string("boot_checks,loading,boot_notice,boot_logo,language_select,title"));
-    CHECK(result.ticks > 2400);
-    CHECK(result.simulated_seconds > 40.0);
+             std::string("boot_checks,loading,language_select,boot_notice,splash,"
+                         "boot_logo,title"));
+    // Deterministic 60 Hz timeline: 0.5 s language-select min-input reaction +
+    // 0.5 s Legal Notice reaction + 4.0 s splash lead-in + 11.5 s white splash
+    // card + 40.541667 s logo container = ~57.1 s (3426 ticks).
+    CHECK_EQ(result.ticks, 3426);
+    CHECK(result.simulated_seconds > 57.0);
+    CHECK(result.simulated_seconds < 57.2);
     CHECK_EQ(result.simulated_seconds,
              static_cast<double>(result.ticks) * dg::bootslice::kBootSliceFixedDt);
+    // Legal Notice and splash are entered in the observed original order and
+    // never auto-advance silently: trace shows the scripted user confirms and
+    // the full timed splash duration.
+    CHECK(contains_text(result.trace_text, "input_script|language_select|confirm language=en"));
+    CHECK(contains_text(result.trace_text, "auto_advance|boot_notice|off"));
+    CHECK(contains_text(result.trace_text, "input_script|boot_notice|confirm"));
+    CHECK(contains_text(result.trace_text,
+                        "splash_timing|splash|lead_in=4.000000 white=11.500000"));
+    CHECK(contains_text(result.trace_text, "advance|splash|splash_timeout"));
+    CHECK(contains_text(result.trace_text, "play_media|boot_logo|uri=Movie/Logo/"
+                                           "T_PRERENDER_OP_EN.mp4 variant=EN"));
+    CHECK(!contains_text(result.trace_text, "skip|splash|input"));
     CHECK_EQ(result.active_language, std::string("en"));
     CHECK_EQ(result.ui_language, std::string("en"));
 
@@ -643,7 +671,8 @@ TEST_CASE("bootslice.corrupt_save_recovers") {
     CHECK(second.save_recovered);
     CHECK(contains_text(second.trace_text, "recovered_corrupt"));
     CHECK_EQ(second.entered_states_joined,
-             std::string("boot_checks,loading,boot_notice,boot_logo,language_select,title"));
+             std::string("boot_checks,loading,language_select,boot_notice,splash,"
+                         "boot_logo,title"));
     CHECK_EQ(second.active_language, std::string("en"));
     CHECK_EQ(second.ui_language, std::string("en"));
     CHECK_EQ(second.saved_language, std::string("en"));
@@ -664,9 +693,11 @@ TEST_CASE("bootslice.language_select_ja_persists_and_reuses") {
     CHECK_EQ(first.saved_language, std::string("ja"));
     CHECK(first.has_saved_language);
     CHECK(first.has_played_boot_flow);
-    CHECK_EQ(first.logo_variant, std::string("EN"));
-    CHECK_EQ(first.logo_uri, std::string("Movie/Logo/T_PRERENDER_OP_EN.mp4"));
-    CHECK_EQ(first.notice_heading, std::string("A Request from Hell's Bar"));
+    // Language Select now runs first, so the confirmed ja drives the JP logo
+    // container and the localized Japanese Legal Notice.
+    CHECK_EQ(first.logo_variant, std::string("JP"));
+    CHECK_EQ(first.logo_uri, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
+    CHECK_EQ(first.notice_heading, std::string("地獄のバーからのお願い"));
     check_title_labels(dg_ctx, first, kJaTitleLabels);
     const BootSliceUiScreen* title_ui = find_screen(first, "title");
     REQUIRE(title_ui != nullptr);
@@ -774,10 +805,11 @@ TEST_CASE("bootslice.zh_hans_select_and_replay_sc_logo") {
     CHECK_EQ(first.active_language, std::string("zh-Hans"));
     CHECK_EQ(first.ui_language, std::string("zh-Hans"));
     CHECK_EQ(first.saved_language, std::string("zh-Hans"));
-    // Logo plays before LanguageSelect, so the first run uses the initial EN
-    // variant even though the confirmed language is zh-Hans.
-    CHECK_EQ(first.logo_variant, std::string("EN"));
-    CHECK_EQ(first.logo_uri, std::string("Movie/Logo/T_PRERENDER_OP_EN.mp4"));
+    // Language Select runs before the Legal Notice and logo, so confirming
+    // zh-Hans selects the SC logo variant and Chinese notice text.
+    CHECK_EQ(first.logo_variant, std::string("SC"));
+    CHECK_EQ(first.logo_uri, std::string("Movie/Logo/T_PRERENDER_OP_SC.mp4"));
+    CHECK_EQ(first.notice_heading, std::string("来自地狱酒吧的请求"));
     check_title_labels(dg_ctx, first, kZhTitleLabels);
     const BootSliceUiScreen* ls = find_screen(first, "language_select");
     REQUIRE(ls != nullptr);
@@ -793,7 +825,7 @@ TEST_CASE("bootslice.zh_hans_select_and_replay_sc_logo") {
     CHECK(replay.ok);
     CHECK(replay.reached_title);
     CHECK_EQ(replay.entered_states_joined,
-             std::string("boot_checks,loading,boot_notice,boot_logo,title"));
+             std::string("boot_checks,loading,boot_notice,splash,boot_logo,title"));
     CHECK_EQ(replay.active_language, std::string("zh-Hans"));
     CHECK_EQ(replay.ui_language, std::string("zh-Hans"));
     CHECK_EQ(replay.logo_variant, std::string("SC"));
@@ -854,7 +886,11 @@ TEST_CASE("bootslice.faults_and_error_contract") {
         CHECK(contains_text(result.error_detail, "injected media playback failure"));
         CHECK(result.logo_played);
         CHECK(!result.logo_finished);
-        CHECK(!result.system_save_present);
+        // The confirmed language was already saved before the logo media
+        // failed, but the boot-flow completion flag was never written.
+        CHECK(result.system_save_present);
+        CHECK(result.has_saved_language);
+        CHECK(!result.has_played_boot_flow);
     }
     // Tick budget exhaustion.
     {

@@ -4,9 +4,17 @@
 // (docs/gameplay/boot_sequence.md + analysis/gameplay/boot_sequence.json on
 // branch agent-44/b15) on top of the d08 StateMachine:
 //
-//   boot_checks -> [splash] -> loading -> [boot_notice -> boot_logo]
-//       -> [language_select] -> title
+//   boot_checks -> loading -> [language_select] -> [boot_notice -> splash
+//       -> boot_logo] -> title
 //   any failure -> error -> retry (boot_checks) or cancel/quit
+//
+// Fresh launch order follows the observed original shipping build (p49/a34
+// captures): first visible frame Language Select, then Legal Notice (waits
+// for user Confirm/Cancel; never auto-advances by default), then the Alliance
+// Arts splash (dark lead-in followed by the white logo card) and the localized
+// logo movie, then Title.  A returning profile with the boot-flow flag already
+// set goes straight from loading to Title; the explicit replay switch runs
+// notice -> splash -> logo without the language picker.
 //
 // Permanent entry conditions (HasPlayedBootFlow / NeedsFirstLanguageSelect)
 // come from the save service supplied through BootSaveStore.  Notice keys,
@@ -115,17 +123,23 @@ struct BootNoticeTimelineEvidence {
 };
 
 struct BootTiming {
-    // Scheduling defaults (seconds); fade_in_seconds is the ramp portion of
-    // hold_seconds.  Only logo_fallback_duration_seconds is confirmed from the
-    // original containers (T_PRERENDER_OP_* = 40.541667 s, b18); the remaining
-    // values are synthetic host defaults (u2/u5).
-    double splash_seconds = 0.10;
+    // Scheduling defaults (seconds).  splash_lead_in_seconds is the dark gap
+    // between dismissing the Legal Notice and the white splash card;
+    // splash_seconds is the white-card display time.  Notice fade_in/hold/
+    // timeout follow the confirmed WB_Boot Start_INST timeline (0.5/4.5/0.5
+    // = 5.5 s total); logo_fallback_duration_seconds is the confirmed
+    // T_PRERENDER_OP_* container duration (40.541667 s, b18).  Splash values
+    // are bounded by the observed p49/a34 captures: lead-in 4.0-4.8 s after
+    // ENTER and white card ~9.4-12.5 s (poll quantization); deterministic
+    // defaults pick 4.0 s lead-in + 11.5 s white card.
+    double splash_lead_in_seconds = 4.0;
+    double splash_seconds = 11.5;
     double min_loading_seconds = 0.05;
     double load_timeout_seconds = 10.0;
-    double fade_in_seconds = 0.25;
-    double hold_seconds = 0.75;
+    double fade_in_seconds = 0.5;
+    double hold_seconds = 4.5;
     double min_input_seconds = 0.50;
-    double timeout_seconds = 5.0;
+    double timeout_seconds = 5.5;
     double logo_fallback_duration_seconds = 40.541667;
 };
 
@@ -157,12 +171,15 @@ struct BootConfig {
     // 15-language table copied from DefaultGame.ini SupportedLanguages.
     std::vector<BootLanguage> languages = default_languages();
 
-    // b15 found FPlatformSplash::Show() and no project splash asset; the
-    // clean-room splash is therefore optional and off by default.
-    bool show_splash = false;
+    // The original shipping build shows the white Alliance Arts splash card
+    // after the Legal Notice (observed p49/a34; the launch flag -nosplash did
+    // not suppress it).  Explicit --skip-splash still bypasses it.
+    bool show_splash = true;
     bool splash_skippable = true;
-    // BCS_BootNoticeWidget::BootNoticeAutoAdvance (exact value unresolved).
-    bool notice_auto_advance = true;
+    // The original Legal Notice waits for ENTER/user Confirm; it does not
+    // auto-advance (p49/a34; notice timing is the confirmed 0.5/4.5/0.5 s
+    // Start_INST timeline, used only when auto-advance is explicitly enabled).
+    bool notice_auto_advance = false;
 
     BootTiming timing;
     BootNoticeTimelineEvidence confirmed_notice_timeline;
@@ -418,6 +435,9 @@ struct BootContext {
     BootSystemData system_data;
     bool should_play_boot_flow = false;
     bool needs_language_select = false;
+    bool notice_completed = false;
+    bool splash_completed = false;
+    bool logo_completed = false;
     bool save_recovered = false;
     bool online_available = false;
     bool title_reached = false;
@@ -437,6 +457,7 @@ struct BootContext {
     double phase_elapsed = 0.0;
 
     std::uint64_t notice_skips = 0;
+    std::uint64_t splash_skips = 0;
     std::uint64_t logo_skips = 0;
     std::uint64_t ignored_inputs = 0;
     std::uint64_t error_retries = 0;

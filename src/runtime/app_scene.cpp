@@ -521,6 +521,59 @@ void AppScene::drawStateCard(const std::string& state_label,
   }
 }
 
+void AppScene::drawTextScreen(const std::string& state_label,
+                              const std::string& title, const std::string& line1,
+                              const std::string& line2,
+                              dg::render::Color accent) {
+  if (!in_frame_) {
+    return;
+  }
+  const float w = static_cast<float>(width_);
+  const float h = static_cast<float>(height_);
+  const float title_size = clamp_size(h * 0.11f, 7.0f, 26.0f);
+  const float body_size = clamp_size(h * 0.07f, 7.0f, 13.0f);
+  const float label_size = clamp_size(h * 0.055f, 7.0f, 11.0f);
+  const float rule_w = std::max(8.0f, w * 0.22f);
+  drawRect((w - rule_w) * 0.5f, h * 0.30f, rule_w, std::max(1.0f, h * 0.006f),
+           with_alpha(accent, 170));
+  drawText(title, w * 0.08f, h * 0.36f, w * 0.84f, h * 0.16f,
+           dg::render::Color::white(), title_size,
+           dg::ui::TextStyle::HAlign::Center, dg::ui::TextStyle::VAlign::Middle,
+           false);
+  drawText(line1, w * 0.08f, h * 0.54f, w * 0.84f, h * 0.11f,
+           dg::render::Color(196, 206, 220), body_size,
+           dg::ui::TextStyle::HAlign::Center, dg::ui::TextStyle::VAlign::Middle,
+           false);
+  if (!line2.empty() && h >= 48.0f) {
+    drawText(line2, w * 0.08f, h * 0.66f, w * 0.84f, h * 0.09f,
+             dg::render::Color(130, 144, 160), label_size,
+             dg::ui::TextStyle::HAlign::Center,
+             dg::ui::TextStyle::VAlign::Middle, false);
+  }
+  drawText(state_label, w * 0.06f, h * 0.88f, w * 0.5f, h * 0.08f, accent,
+           label_size, dg::ui::TextStyle::HAlign::Left,
+           dg::ui::TextStyle::VAlign::Middle, false);
+}
+
+void AppScene::drawSplashCard(bool show_skip) {
+  if (!in_frame_) {
+    return;
+  }
+  const float w = static_cast<float>(width_);
+  const float h = static_cast<float>(height_);
+  const dg::render::Color cyan(0, 150, 214, 255);
+  const float word_size = clamp_size(h * 0.24f, 10.0f, 46.0f);
+  drawText("ALLIANCE ARTS", w * 0.05f, h * 0.34f, w * 0.90f, h * 0.30f, cyan,
+           word_size, dg::ui::TextStyle::HAlign::Center,
+           dg::ui::TextStyle::VAlign::Middle, false);
+  if (show_skip) {
+    const float skip_size = clamp_size(h * 0.08f, 7.0f, 15.0f);
+    drawText("Skip", w * 0.78f, h * 0.85f, w * 0.17f, h * 0.10f, cyan,
+             skip_size, dg::ui::TextStyle::HAlign::Right,
+             dg::ui::TextStyle::VAlign::Middle, false);
+  }
+}
+
 std::unique_ptr<dg::core::State> make_gameplay_state(
     std::shared_ptr<AppSharedState> shared) {
   return std::unique_ptr<dg::core::State>(

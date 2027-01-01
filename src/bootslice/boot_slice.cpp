@@ -522,6 +522,7 @@ bool load_boot_config_from_repo(const std::string& repo_root,
         double* target;
     };
     const TimingField timing_fields[] = {
+        {"splash_lead_in_seconds", &cfg.timing.splash_lead_in_seconds},
         {"splash_seconds", &cfg.timing.splash_seconds},
         {"min_loading_seconds", &cfg.timing.min_loading_seconds},
         {"load_timeout_seconds", &cfg.timing.load_timeout_seconds},
@@ -2205,23 +2206,48 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
         const int target_index = options.select_language.empty()
                                      ? -1
                                      : boot::language_index(options.select_language);
-        bool confirm_sent = false;
+        bool language_confirm_sent = false;
+        bool notice_confirm_sent = false;
+        // The headless slice has no interactive window, so it scripts explicit
+        // user-gated input after the same minimum reaction time the original
+        // screens wait for.  Every scripted input is recorded in the trace as
+        // `input_script` so it is never confused with a silent auto-confirm.
+        const double scripted_input_delay = config.timing.min_input_seconds;
         for (int tick = 0; tick < options.max_ticks; ++tick) {
             // BootFlow::install() queues the initial Checks push, so the stack
             // is still empty before the first step. Only stop on an empty
             // machine when there is no pending transition to apply.
             if (machine.quit_requested()) break;
             if (machine.empty() && !machine.has_pending_transitions()) break;
+            const bool min_delay_elapsed =
+                ctx.phase_elapsed + 1.0e-9 >= scripted_input_delay;
             if (machine.top_name() == boot::states::kLanguageSelect &&
-                ctx.phase == boot::BootPhase::LanguageSelect && !confirm_sent) {
+                ctx.phase == boot::BootPhase::LanguageSelect &&
+                min_delay_elapsed && !language_confirm_sent) {
                 if (target_index < 0 || ctx.selected_language_index == target_index) {
+                    ctx.record("input_script", "language_select", machine.tick_index(),
+                               "confirm language=" +
+                                   std::string(ctx.config.languages[static_cast<std::size_t>(
+                                       ctx.selected_language_index)].code));
                     machine.events().push(boot::boot_events::kConfirm);
-                    confirm_sent = true;
+                    language_confirm_sent = true;
                 } else if (ctx.selected_language_index < target_index) {
+                    ctx.record("input_script", "language_select", machine.tick_index(),
+                               "navigate_down");
                     machine.events().push(boot::boot_events::kNavigateDown);
                 } else {
+                    ctx.record("input_script", "language_select", machine.tick_index(),
+                               "navigate_up");
                     machine.events().push(boot::boot_events::kNavigateUp);
                 }
+            } else if (machine.top_name() == boot::states::kNotice &&
+                       ctx.phase == boot::BootPhase::Notice && min_delay_elapsed &&
+                       !notice_confirm_sent) {
+                // The original Legal Notice waits for ENTER; script that user
+                // Confirm after the min-input gate.
+                ctx.record("input_script", "boot_notice", machine.tick_index(), "confirm");
+                machine.events().push(boot::boot_events::kConfirm);
+                notice_confirm_sent = true;
             }
             machine.step(kBootSliceFixedDt);
             if (ctx.phase == boot::BootPhase::Title && ctx.title_reached) break;

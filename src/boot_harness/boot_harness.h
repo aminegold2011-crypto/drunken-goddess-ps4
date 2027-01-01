@@ -15,12 +15,16 @@
 //     persistence (PersistenceService / PersistenceBootSaveStore) and the
 //     r07 InputManager driven by scripted raw keyboard frames.
 //
-// The state machine follows the Boot.umap order evidenced by p48/p02:
-//   boot_checks -> [language_select] -> [splash?] -> [boot_notice -> boot_logo]
+// The state machine follows the observed original shipping-build order
+// (p49/a34 fresh-launch captures; Boot.umap flow cross-checked against p48):
+//   boot_checks -> [language_select] -> [boot_notice -> [splash?] -> boot_logo]
 //       -> title -> [settings | gameplay boundary -> pause -> settings]
 //   any failure -> error -> retry (boot_checks) or quit
-// where notice/logo only run when ShouldPlayBootFlow is true
-// (--replay-boot-flow or !HasPlayedBootFlow).
+// where notice/splash/logo only run when ShouldPlayBootFlow is true
+// (--replay-boot-flow or !HasPlayedBootFlow), LanguageSelect runs first on a
+// fresh profile, the Legal Notice waits for user Confirm/Cancel (auto-advance
+// only when notice_auto_advance is explicitly enabled), and the splash has a
+// dark lead-in before the white card and before it can be skipped.
 //
 // Trace output is canonical `dg-parity-trace-v1` JSONL (sorted keys, compact,
 // ASCII, LF, header first, summary last) as defined by task p14
