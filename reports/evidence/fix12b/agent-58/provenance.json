@@ -1,0 +1,100 @@
+{
+  "schema": "fix12b.agent58.provenance.v1",
+  "task": "fix12b",
+  "agent": 58,
+  "role": "helper",
+  "round": 1,
+  "verified_base": {
+    "branch": "agent-58/help-fix12b",
+    "base_commit": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+    "base_branch": "agent-20/fix12",
+    "owner_branch_requested": "agent-13/fix12b",
+    "owner_branch_pushed_at_verification": false,
+    "checked_at_utc": "2027-01-01T10:05:00Z",
+    "note": "git ls-remote origin refs/heads/agent-13/fix12b returned no ref; verification is on the designated fix12b base c73d1677. Re-run on owner head when pushed."
+  },
+  "toolchain": {
+    "compiler": "g++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+    "cmake": "4.5.0",
+    "ninja": "1.13.2",
+    "python": "3.12.10",
+    "build_type": "Release",
+    "build_dir": "C:\\dgps4-a58\\work\\a58_fix12b_build"
+  },
+  "original_evidence_regeneration": {
+    "host": "agent-32 (Tailscale SSH); agent-58 RDP has no C:\\dgps4-cache\\original",
+    "original_root": "C:\\dgps4-cache\\original",
+    "source_branch": "origin/agent-23/help-fix12",
+    "source_sha": "b1dd7501e7f30e098f4fe4f92a6a84a5ca7be0b5",
+    "extractor": "reports/evidence/fix12/agent-23/extract_original_kismet_evidence.py (blob sha1 ea1a552a7838)",
+    "command": "python extract.py --original-root C:\\dgps4-cache\\original --out C:\\dgps4-a32\\work\\a58_orig\\regen_kismet.json",
+    "stdout_summary": "running state_probe over 9 original assets ... wrote regen_kismet.json (114635 bytes): 142 pinned statements, 23 function entries verified",
+    "regen_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+    "committed_agent23_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+    "identical": true,
+    "bytes": 114635,
+    "assets_probed": 9,
+    "pinned_statements": 142,
+    "function_entries_verified": 23,
+    "original_asset_hashes_on_agent32": {
+      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {"size": 151393064, "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"},
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {"size": 592471391, "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"},
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {"size": 390163568, "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"},
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {"size": 849459, "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"},
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {"size": 3485872, "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"},
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc": {"size": 842, "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"}
+    }
+  },
+  "probe_v2": {
+    "source_branch": "origin/agent-23/help-fix12",
+    "source_sha": "b1dd7501e7f30e098f4fe4f92a6a84a5ca7be0b5",
+    "source_blob_sha1": {
+      "tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp": "b3ad98ee7fad",
+      "tools/gameplay/fix12_lifecycle_probe/run_probe.ps1": "36c63c37374c",
+      "tools/gameplay/fix12_lifecycle_probe/README.md": "a92d3066789f"
+    },
+    "probe_version": 2,
+    "summary": {"checks": 61, "passed": 61, "failed": 0},
+    "scenarios": {
+      "f5_gameover": "8/8",
+      "f7_ending_01": "6/6",
+      "f1_f7_bustboth_t27": "11/11",
+      "f2_bustbartender_t26": "18/18",
+      "f2_bustbartender_t26_fam_already_won": "18/18"
+    },
+    "output_json": "reports/evidence/fix12b/agent-58/probe_c73d1677.json",
+    "output_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711"
+  },
+  "audit_tool": {
+    "path": "tools/gameplay/fix12_f5_evidence_audit.py",
+    "sha256": "c4023415b5c66141f473f70c9edfe94bce4b0dc6067441524b547a0e6c7772c3",
+    "origin": "copied unmodified from agent-58/help-fix12 @ 3cbaa573",
+    "verdict": "PASS",
+    "total": "154/154",
+    "sections": {
+      "wb_gameover_bytecode_lift": "66/66",
+      "gameover_kismet_agent23": "49/49",
+      "candidate_implementation": "33/33",
+      "candidate_tests": "6/6"
+    },
+    "output_json": "reports/evidence/fix12b/agent-58/f5_evidence_audit.json",
+    "output_sha256": "5c9f4ab232f96a21f0b9a6352469266c062215b38f115ac3e993c168bc8bd311"
+  },
+  "build_outputs_on_c73d1677": {
+    "session_tests": {"summary": "48/50 tests passed, 12 failed checks", "f5_checks_passed": "6/6 present fix12_f5_* tests"},
+    "ctest": {"passed": 195, "total": 201, "failed": ["137 gameplay.session_controller", "185 dg_ps4_runtime_real_flow_tests", "186 dg_ps4_runtime_engine_tests", "190 dg_fix12_agent51_overkill_bridge_tests", "199 dg_playthrough_tests", "200 dg_playthrough_cli"], "cause": "stale a20-r2 pins on c73d1677 (all 19 unique failing checks reference 576/32/3a80607ffc002bcb/4e4b5d9d06901372 or 748/746)"},
+    "trace_full_round": {"rows": 597, "ticks": 153, "hash": "d4693f732f73531a"},
+    "trace_seed12345": {"rows": 597, "ticks": 153, "hash": "d0bde3b8aeb579cc"},
+    "playthrough": {"records": 769, "body_records": 767, "final_tick": 2795, "final_screen": "load", "trace_bytes": 106311, "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"}
+  },
+  "a21_delta_analysis": {
+    "branch": "origin/agent-21/help-fix12b",
+    "sha": "029976d660ed26b52f997bfbe8d8476f62eaa48f",
+    "source_hunks": ["run_script(..., on_done, on_done) distinct on_failed", "flow->started_tick = sm.tick_index() at completion"],
+    "tests_added": ["fix12_f5_gameover_missing_script_runs_on_failed_shared_completion", "fix12_f5_gameover_script_failure_runs_shared_completion_once", "fix12_f5_gameover_deferred_completion_pause_window"],
+    "applies_cleanly_on_c73d1677": true,
+    "test_only_on_c73d1677": {"summary": "49/53 tests passed, 16 failed checks", "result": "missing_script_* and script_failure_* fail (script_aborted instead of script_failed); deferred_completion_pause_window passes"},
+    "full_delta_on_c73d1677": {"summary": "51/53 tests passed, 12 failed checks", "result": "all 9 fix12_f5_gameover_* tests pass; full_round hash unchanged d4693f732f73531a"},
+    "pause_fix_only_vs_no_fix": {"summary": "50/52 in both runs", "output_diff_lines": 0}
+  }
+}
