@@ -322,6 +322,12 @@ void BcsPersistence::legacy_scan() {
   legacy_scan_detail_.clear();
   const std::string& legacy = paths_.legacy_save_root;
   if (legacy.empty()) return;
+  // Copy-only legacy top-level *.sav scan into a missing active root.  On the
+  // PS4 path layout (bcs_paths_for_ps4) legacy_save_root is <save_root>/save,
+  // a child of the active root, so when the active root exists this scan is a
+  // no-op (DGRS files under save/ are left untouched and ignored).  Real
+  // DGRS->BCS migration for the nested PS4 layout is console-PENDING; this
+  // scan only handles sibling legacy directories (e.g. Windows default paths).
   if (dg::save::directory_exists(paths_.save_root)) return;
   if (!dg::save::directory_exists(legacy)) return;
   const dg::save::DirectoryListResult listed = dg::save::list_directory(legacy);
