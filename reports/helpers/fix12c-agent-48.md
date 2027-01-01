@@ -123,7 +123,7 @@ disassembly re-read for this slice:
 
 - Live a22 reader probe at `04cb1fcf` (evidence
   `reports/evidence/fix12c/agent-48/a22_reader_live_probe.json` and
-  `a22_reader_probe_live.log`): exe pins OK, `byte_checks: 65/65`,
+  `a22_reader_probe_live.txt`): exe pins OK, `byte_checks: 65/65`,
   `call_checks: 10/10`, `lea_checks: 2/2`, pdata entries for
   thunk `0x144d208e0`, impl `0x144e65a70..0x144e65be6`, ChallengeCheck
   `0x144e0c370`, `truth_table counts {"From=NewGame?": 17, "From=Continue?": 4,
@@ -132,7 +132,7 @@ disassembly re-read for this slice:
   (sha256 `62c14341...`); the JSON differs from committed
   `reports/evidence/fix12/agent22/retry_open_level_options_probe.json` only in
   `u16_vector_crosscheck.path` (local repo path).
-- Live a40 writer probe at `04cb1fcf` (log `a40_writers_probe_live.log`):
+- Live a40 writer probe at `04cb1fcf` (log `a40_writers_probe_live.txt`):
   `named_entries=7/7 byte_anchors=115/115 call_checks=19/19 pdata_chunks=9/9
   xrefs=10/10 writer_scan=CHECKED(10/10 funcs)`, writer_sites=35,
   decoy_writes=15, outcome_rows=16, outcome_counts `{"": 8, "From=NewGame?": 6,
@@ -206,9 +206,9 @@ disassembly re-read for this slice:
     `2cad39ab039ca7230266e52c39f7861103efcff49dff016f83a68c6df862b4f0`
   - `a22_reader_live_probe.json` 27,748 B sha256
     `fe27d5824cee75fbd071d953ba82d66561a73fd9332e96f2bdb3d47d30d68ef6`
-  - `a22_reader_probe_live.log` 1,479 B sha256
+  - `a22_reader_probe_live.txt` 1,479 B sha256
     `2e996c88ae98fdf898ce47b9125e6af3d2b86b0ef2f8b5ce45779d79cdf13f64`
-  - `a40_writers_probe_live.log` 1,067 B sha256
+  - `a40_writers_probe_live.txt` 1,067 B sha256
     `cfcefebdd4350ef4e33d0ebd6e47eae81ebe05bd1aa8510d2e7d0add81d0c33a`
   - `p07_validate_exe.txt` 392 B sha256
     `b1465a75a585a8b6f921d6d25d6a9c6441d0b9ce3b145dd36ad3d1757aec391d`
