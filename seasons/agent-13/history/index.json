@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-13",
   "branch": "agent-13/session-log",
-  "latest": "20270101T053243Z-sesd3054",
-  "updated_at": "2027-01-01T05:32:44Z",
+  "latest": "20270101T060350Z-sesd3041",
+  "updated_at": "2027-01-01T06:03:52Z",
   "seasons": [
     {
       "id": "20261231T134251Z-sesd33a9",
@@ -130,6 +130,20 @@
       "json": "history/20270101T053243Z-sesd3054.json",
       "md_bytes": 747914,
       "json_bytes": 806990
+    },
+    {
+      "id": "20270101T060350Z-sesd3041",
+      "archived_at": "2027-01-01T06:03:50Z",
+      "session_id": "ses_d3041457effesZOgEWwcKBB79B",
+      "title": "Fix03 scoring and PS4 crash",
+      "reason": "task_complete:fix03",
+      "run_id": "53092067415",
+      "session_updated": "2027-01-01T06:02:45Z",
+      "message_count": 119,
+      "md": "history/20270101T060350Z-sesd3041.md",
+      "json": "history/20270101T060350Z-sesd3041.json",
+      "md_bytes": 720446,
+      "json_bytes": 768960
     }
   ]
 }
