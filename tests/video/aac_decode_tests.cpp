@@ -24,6 +24,7 @@ using dg::video::AacDecoder;
 using dg::video::AacDecoderInfo;
 using dg::video::Mp4Demuxer;
 using dg::video::Mp4Sample;
+using dg::video::aacDecoderBackend;
 using dg::video::aacDecoderCompiled;
 using namespace dg::video::test;
 
@@ -156,6 +157,11 @@ DecodedPcmSummary decodeTrack(const Mp4Demuxer& demux) {
 void testPs4AacDecoderContract() {
   AacDecoder decoder;
   std::string error;
+  // Backend identity marker used by the fix05 PS4 build-closure checks in
+  // scripts/ps4/ci/build-ps4-runtime.sh / build-ps4-full-package.sh.
+  CHECK(std::string(aacDecoderBackend()) ==
+        (aacDecoderCompiled() ? "ps4-fdk-aac-software-decode"
+                              : "aac-stub-fail-closed"));
   if (!aacDecoderCompiled()) {
     CHECK(!decoder.open({0x11, 0x90}, &error));
     CHECK(contains(error, "not compiled"));

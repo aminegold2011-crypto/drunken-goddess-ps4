@@ -23,6 +23,15 @@ namespace dg::video {
 // and therefore links a real AAC decoder.
 bool aacDecoderCompiled() noexcept;
 
+// Identity marker of the compiled AAC backend:
+//   "ps4-fdk-aac-software-decode" when DG_VIDEO_ENABLE_AAC=1 (real FDK-AAC
+//   v2.0.3 decoder subset linked),
+//   "aac-stub-fail-closed" otherwise.
+// The PS4 runtime/full-package build scripts assert that the production ELF
+// contains the real marker string, defines aacDecoder_Open/DecodeFrame and has
+// none of the fail-closed stub diagnostics (fix05 build closure).
+const char* aacDecoderBackend() noexcept;
+
 struct AacDecoderInfo {
   uint32_t sampleRate = 0;
   uint32_t channels = 0;

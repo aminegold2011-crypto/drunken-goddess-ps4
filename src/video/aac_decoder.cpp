@@ -136,6 +136,10 @@ constexpr size_t kHistoryLimit = 8;
 
 bool aacDecoderCompiled() noexcept { return true; }
 
+const char* aacDecoderBackend() noexcept {
+  return "ps4-fdk-aac-software-decode";
+}
+
 struct AacDecoder::Impl {
   HANDLE_AACDECODER handle = nullptr;
   // Output staging: FDK writes up to frameSize*channels INT_PCM samples.
@@ -170,7 +174,12 @@ struct AacDecoder::Impl {
     }
     HANDLE_AACDECODER h = aacDecoder_Open(TT_MP4_RAW, 1);
     if (h == nullptr) {
-      if (error != nullptr) *error = "AAC: aacDecoder_Open failed";
+      // Reference the backend marker from a live error path so the string is
+      // retained in the linked ELF for the fix05 build-closure checks.
+      if (error != nullptr) {
+        *error = std::string("AAC: aacDecoder_Open failed (backend ") +
+                 aacDecoderBackend() + ")";
+      }
       return false;
     }
     // FDK auto-enables its signal limiter for non-lowdelay streams, which adds
@@ -470,6 +479,8 @@ AacDecoderInfo AacDecoder::info() const noexcept {
 #else  // !DG_VIDEO_ENABLE_AAC
 
 bool aacDecoderCompiled() noexcept { return false; }
+
+const char* aacDecoderBackend() noexcept { return "aac-stub-fail-closed"; }
 
 struct AacDecoder::Impl {
   bool open = false;

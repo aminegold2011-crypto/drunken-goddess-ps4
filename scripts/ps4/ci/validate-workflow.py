@@ -41,6 +41,7 @@ CROSS_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-cross-compile.sh")
 CROSS_AUDIT_REL = Path("scripts/ps4/ci/ps4_cross_compile_audit.py")
 GNM_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-gnm.sh")
 OPENH264_FETCH_REL = Path("scripts/ps4/ci/fetch-openh264-ci.sh")
+AAC_FETCH_REL = Path("scripts/ps4/ci/fetch-aac-ci.sh")
 GLSLANG_INSTALLER_REL = Path("scripts/ps4/ci/install-glslang-ci.sh")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
@@ -56,6 +57,7 @@ EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-glslang-ci.sh",
     "scripts/ps4/ci/build-ps4-gnm.sh",
     "scripts/ps4/ci/fetch-openh264-ci.sh",
+    "scripts/ps4/ci/fetch-aac-ci.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
     "scripts/ps4/ci/build-ps4-full-package.sh",
 )
@@ -77,6 +79,13 @@ OPENH264_URL = (
     "652bdb7719f30b52b08e506645a7322ff1b2cc6f.tar.gz"
 )
 OPENH264_SRC = "/opt/pacbrew/ps4/openh264-2.6.0"
+AAC_VERSION = "v2.0.3"
+AAC_SHA256 = "e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78"
+AAC_URL = (
+    "https://github.com/mstorsjo/fdk-aac/archive/"
+    "refs/tags/v2.0.3.tar.gz"
+)
+AAC_SRC = "/opt/pacbrew/ps4/fdk-aac-2.0.3"
 LIBSSL11_URL = (
     "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/"
     "libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
@@ -278,6 +287,46 @@ def validate(root: Path) -> list[str]:
                 f"{OPENH264_FETCH_REL} does not build the pinned OpenH264 archive URL"
             )
 
+    # Pinned FDK-AAC v2.0.3 used by the PS4 Orbis software AAC-LC decoder
+    # (fix05 production runtime/full-package ELFs).
+    aac_version = str(env.get("AAC_VERSION", ""))
+    aac_sha = str(env.get("AAC_SHA256", ""))
+    aac_url = str(env.get("AAC_URL", ""))
+    aac_src = str(env.get("AAC_SRC", ""))
+    if aac_version != AAC_VERSION:
+        errors.append(f"AAC_VERSION must be {AAC_VERSION}, got {aac_version!r}")
+    if aac_sha != AAC_SHA256:
+        errors.append(f"AAC_SHA256 must be {AAC_SHA256}, got {aac_sha!r}")
+    if aac_url != AAC_URL:
+        errors.append(f"AAC_URL must be {AAC_URL}, got {aac_url!r}")
+    if aac_url != (
+        f"https://github.com/mstorsjo/fdk-aac/archive/refs/tags/{aac_version}.tar.gz"
+    ):
+        errors.append("AAC_URL must match the pinned AAC_VERSION")
+    if aac_src != AAC_SRC:
+        errors.append(f"AAC_SRC must be {AAC_SRC}, got {aac_src!r}")
+    aac_fetcher = root / AAC_FETCH_REL
+    if not aac_fetcher.is_file():
+        errors.append(f"missing FDK-AAC fetcher script: {AAC_FETCH_REL}")
+    else:
+        aac_text = aac_fetcher.read_text(encoding="utf-8")
+        for var, val in (
+            ("AAC_VERSION", aac_version),
+            ("AAC_SHA256", aac_sha),
+            ("AAC_SRC", aac_src),
+        ):
+            if f'${{{var}:-{val}}}' not in aac_text:
+                errors.append(
+                    f"{AAC_FETCH_REL} default {var} does not match workflow ({val})"
+                )
+        if (
+            "https://github.com/mstorsjo/fdk-aac/archive/refs/tags/${AAC_VERSION}.tar.gz"
+            not in aac_text
+        ):
+            errors.append(
+                f"{AAC_FETCH_REL} does not build the pinned FDK-AAC archive URL"
+            )
+
     gnm_builder = root / GNM_BUILDER_REL
     if gnm_builder.is_file():
         gnm_text = gnm_builder.read_text(encoding="utf-8")
@@ -472,6 +521,45 @@ def validate(root: Path) -> list[str]:
                 if needle not in builder_text:
                     errors.append(
                         f"{rel} does not enforce the OpenH264 decode closure: "
+                        f"missing {needle}"
+                    )
+
+    # fix05: the production runtime/full-package jobs must fetch the pinned
+    # FDK-AAC source; those builders must configure DG_VIDEO_ENABLE_AAC=ON and
+    # enforce the AAC decode closure in the linked ELF.
+    for job_id in ("ps4-runtime", "ps4-full-package"):
+        job = jobs.get(job_id)
+        if isinstance(job, dict):
+            runs = [
+                str(step.get("run", ""))
+                for step in (job.get("steps") or [])
+                if isinstance(step, dict)
+            ]
+            if not any("scripts/ps4/ci/fetch-aac-ci.sh" in run for run in runs):
+                errors.append(
+                    f"{job_id} job does not fetch the pinned FDK-AAC source "
+                    "(scripts/ps4/ci/fetch-aac-ci.sh)"
+                )
+    for rel in (RUNTIME_BUILDER_REL, FULL_PACKAGE_BUILDER_REL):
+        builder = root / rel
+        if builder.is_file():
+            builder_text = builder.read_text(encoding="utf-8")
+            for needle in (
+                "AAC_SRC",
+                "AAC_ORBIS_LIBRARY",
+                "build_aac.py",
+                "-DDG_VIDEO_ENABLE_AAC=ON",
+                "-DDG_AAC_INCLUDE_DIR=",
+                "-DDG_AAC_LIBRARY=",
+                "grep -aq 'ps4-fdk-aac-software-decode'",
+                "AAC: decoder is not compiled in this build",
+                "for aac_symbol in aacDecoder_Open aacDecoder_DecodeFrame",
+                "audio_decoder_backend=ps4-fdk-aac-software-decode",
+                "aac-closure.txt",
+            ):
+                if needle not in builder_text:
+                    errors.append(
+                        f"{rel} does not enforce the FDK-AAC decode closure: "
                         f"missing {needle}"
                     )
 

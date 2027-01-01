@@ -240,6 +240,24 @@ SHA-256 `bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a`.
   adds the pinned OpenH264 fetch step to the `ps4-runtime` and
   `ps4-full-package` jobs, and `validate-workflow.py` rejects any regression
   that drops the fetch step, flags, or closure checks.
+- fix05 production AAC closure: `scripts/ps4/ci/fetch-aac-ci.sh` fetches and
+  verifies the pinned FDK-AAC v2.0.3 tarball (`e25671cd...`, env `AAC_VERSION`
+  / `AAC_SHA256` / `AAC_URL` / `AAC_SRC` in the workflow); `build-ps4-runtime.sh`
+  and `build-ps4-full-package.sh` require `AAC_SRC`, build/reuse the Orbis
+  decoder subset via `scripts/ps4/ci/build_aac.py --variant orbis`
+  (`AAC_ORBIS_LIBRARY` optional), configure CMake with `DG_VIDEO_ENABLE_AAC=ON`
+  plus `DG_AAC_INCLUDE_DIR` / `DG_AAC_LIBRARY`, and fail closed unless the ELF
+  contains the `ps4-fdk-aac-software-decode` marker, defines
+  `aacDecoder_Open` / `aacDecoder_DecodeFrame`, and carries none of the
+  `AAC: decoder is not compiled in this build` stub diagnostic. Evidence goes
+  to `aac-closure.txt`; `build-info.txt` records `libdg_aac_orbis_{bytes,sha256}`
+  + `audio_decoder_backend`; `libdg_aac_orbis.a` and `aac-closure.txt` are in
+  `SHA256SUMS.txt`. The workflow adds the pinned FDK-AAC fetch step to the
+  `ps4-runtime` and `ps4-full-package` jobs and `validate-workflow.py` guards
+  the pins, fetch steps, CMake flags and closure checks. Host validation of the
+  closure assertions used synthetic ELF files (marker + defined symbols pass,
+  stub ELF fails); a real Orbis link of the production ELF is PENDING on CI or
+  a host with the OpenOrbis toolchain (console verification PENDING).
 - `dg_ps4_video_smoke` options (real-movie mode): `--movie PATH`,
   `--format yuv420p|nv12|rgba8`, `--loop/--no-loop`, `--frames N`,
   `--seek-tick T --seek-seconds S`, `--pause-tick T --pause-ticks N`,

@@ -7,8 +7,10 @@
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
 #      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld. When
 #      building the ELF the pinned OpenH264 v2.6.0 Orbis subset is compiled/
-#      linked with DG_VIDEO_ENABLE_OPENH264=ON; any ELF is checked for the real
-#      decode backend closure markers/symbols (fix05; never a decode stub).
+#      linked with DG_VIDEO_ENABLE_OPENH264=ON and the pinned FDK-AAC v2.0.3
+#      Orbis subset is compiled/linked with DG_VIDEO_ENABLE_AAC=ON; any ELF is
+#      checked for the real video + AAC decode backend closure markers/symbols
+#      (fix05; never a decode stub).
 #   2. Convert ELF -> fSELF eboot.bin + oelf with create-fself (unless a
 #      prebuilt PS4_EBOOT was supplied or PS4_PACKAGE_DRY_RUN=1).
 #   3. Run scripts/ps4/package_full.py:
@@ -44,6 +46,11 @@
 #                                      when building the app ELF)
 #   OPENH264_ORBIS_LIBRARY             optional prebuilt Orbis libdg_openh264.a
 #                                      (otherwise built via build_openh264.py)
+#   AAC_SRC                            pinned FDK-AAC v2.0.3 source tree
+#                                      (run fetch-aac-ci.sh; required when
+#                                      building the app ELF)
+#   AAC_ORBIS_LIBRARY                  optional prebuilt Orbis libdg_aac.a
+#                                      (otherwise built via build_aac.py)
 #   PS4_CLANG / PS4_CXX / PS4_LD / PS4_AR / PS4_RANLIB
 #                                      host LLVM tools (default clang-18/..., ld.lld-18/...)
 #   PS4_CMAKE_GENERATOR                optional CMake generator override
@@ -99,6 +106,10 @@ OPENH264_SRC="${OPENH264_SRC:-}"
 OPENH264_ORBIS_LIBRARY="${OPENH264_ORBIS_LIBRARY:-}"
 LIBOPENH264=""
 VIDEO_CLOSURE_STATUS="not-checked"
+AAC_SRC="${AAC_SRC:-}"
+AAC_ORBIS_LIBRARY="${AAC_ORBIS_LIBRARY:-}"
+LIBAAC=""
+AUDIO_CLOSURE_STATUS="not-checked"
 SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
 SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
 SHADER_DIR="${PS4_SHADER_DIR:-}"
@@ -367,6 +378,39 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
     fi
     [[ -s "$LIBOPENH264" ]] || die "OpenH264 Orbis archive missing: $LIBOPENH264"
     log "OpenH264 Orbis archive ready: $LIBOPENH264 ($(sha256sum "$LIBOPENH264" | awk '{print $1}'))"
+
+    # fix05 production audio closure: build/locate the pinned FDK-AAC v2.0.3
+    # Orbis software AAC-LC decoder before configuring CMake.
+    AAC_PS4="$BUILD_ROOT/aac-orbis"
+    LIBAAC="$OUT_DIR/libdg_aac_orbis.a"
+    if [[ -z "$AAC_SRC" || ! -d "$AAC_SRC" ]]; then
+        die "AAC_SRC must point to the pinned FDK-AAC v2.0.3 source tree (run scripts/ps4/ci/fetch-aac-ci.sh or pass AAC_SRC)"
+    fi
+    if [[ ! -f "$AAC_SRC/libAACdec/include/aacdecoder_lib.h" ]]; then
+        die "AAC_SRC=$AAC_SRC does not look like an FDK-AAC v2.0.3 source tree (missing libAACdec/include/aacdecoder_lib.h)"
+    fi
+    if [[ -n "$AAC_ORBIS_LIBRARY" ]]; then
+        [[ -s "$AAC_ORBIS_LIBRARY" ]] || die "AAC_ORBIS_LIBRARY does not exist or is empty: $AAC_ORBIS_LIBRARY"
+        cp "$AAC_ORBIS_LIBRARY" "$LIBAAC"
+        log "using prebuilt FDK-AAC Orbis archive: $AAC_ORBIS_LIBRARY"
+    else
+        log "building FDK-AAC v2.0.3 Orbis decoder subset libdg_aac.a (scripts/ps4/ci/build_aac.py)"
+        if ! run_logged "$OUT_DIR/aac-orbis-build.log" \
+            "$PYTHON_BIN" "$REPO_ROOT/scripts/ps4/ci/build_aac.py" \
+            --variant orbis \
+            --src "$(native "$AAC_SRC")" \
+            --out-dir "$(native "$AAC_PS4")" \
+            --toolchain "$TOOLCHAIN_NATIVE" \
+            --cxx "$(native "$CXX_BIN")" \
+            --ar "$(native "$AR_BIN")" \
+            --jobs "$JOBS"; then
+            die "FDK-AAC Orbis library build failed (log: $OUT_DIR/aac-orbis-build.log)"
+        fi
+        cp "$AAC_PS4/libdg_aac.a" "$LIBAAC"
+        cp "$AAC_PS4/aac-orbis-build-info.txt" "$OUT_DIR/aac-orbis-build-info.txt"
+    fi
+    [[ -s "$LIBAAC" ]] || die "FDK-AAC Orbis archive missing: $LIBAAC"
+    log "FDK-AAC Orbis archive ready: $LIBAAC ($(sha256sum "$LIBAAC" | awk '{print $1}'))"
     GEN_ARGS=()
     if [[ -n "${PS4_CMAKE_GENERATOR:-}" ]]; then
         GEN_ARGS=(-G "$PS4_CMAKE_GENERATOR")
@@ -396,6 +440,9 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DDG_VIDEO_ENABLE_OPENH264=ON" \
         "-DDG_OPENH264_INCLUDE_DIR=$(native "$OPENH264_SRC/codec/api/wels")" \
         "-DDG_OPENH264_LIBRARY=$(native "$LIBOPENH264")" \
+        "-DDG_VIDEO_ENABLE_AAC=ON" \
+        "-DDG_AAC_INCLUDE_DIR=$(native "$AAC_SRC")" \
+        "-DDG_AAC_LIBRARY=$(native "$LIBAAC")" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -456,9 +503,38 @@ if [[ "$HAVE_ELF" == 1 ]]; then
         printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
     } > "$OUT_DIR/video-closure.txt"
     VIDEO_CLOSURE_STATUS="ps4-openh264-software-decode"
+    # fix05: the packaged ELF must also link the real FDK-AAC AAC-LC decoder
+    # (never the DG_VIDEO_ENABLE_AAC=OFF fail-closed stub).
+    grep -aq 'ps4-fdk-aac-software-decode' "$APP_ELF" \
+        || die "$APP_ELF is missing the ps4-fdk-aac-software-decode backend marker (real FDK-AAC decoder was not linked)"
+    if grep -aq 'AAC: decoder is not compiled in this build' "$APP_ELF"; then
+        die "$APP_ELF contains the fail-closed AAC stub diagnostic (DG_VIDEO_ENABLE_AAC=OFF stub was linked)"
+    fi
+    for aac_symbol in aacDecoder_Open aacDecoder_DecodeFrame; do
+        if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+            | awk -v sym="$aac_symbol" '$7 != "UND" && $8 == sym { found = 1 }
+                   END { exit found ? 0 : 1 }'; then
+            die "$APP_ELF does not define $aac_symbol (libdg_aac was not linked)"
+        fi
+    done
+    {
+        printf 'audio_decoder_backend=ps4-fdk-aac-software-decode\n'
+        printf 'backend_marker_string=present\n'
+        printf 'stub_diagnostic=absent\n'
+        printf 'symbol_aacDecoder_Open=defined\n'
+        printf 'symbol_aacDecoder_DecodeFrame=defined\n'
+        if [[ -n "$LIBAAC" && -s "$LIBAAC" ]]; then
+            printf 'libdg_aac_orbis_bytes=%s\n' "$(wc -c < "$LIBAAC" | tr -d ' \r\n')"
+            printf 'libdg_aac_orbis_sha256=%s\n' "$(sha256sum "$LIBAAC" | awk '{print $1}')"
+        fi
+        printf 'elf_bytes=%s\n' "$(wc -c < "$APP_ELF" | tr -d ' \r\n')"
+        printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
+    } > "$OUT_DIR/aac-closure.txt"
+    AUDIO_CLOSURE_STATUS="ps4-fdk-aac-software-decode"
 else
-    log "WARNING: only a prebuilt PS4_EBOOT was supplied; OpenH264 decode closure cannot be verified without the ELF"
+    log "WARNING: only a prebuilt PS4_EBOOT was supplied; OpenH264/AAC decode closure cannot be verified without the ELF"
     VIDEO_CLOSURE_STATUS="not-checked-prebuilt-eboot"
+    AUDIO_CLOSURE_STATUS="not-checked-prebuilt-eboot"
 fi
 
 CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
@@ -699,6 +775,11 @@ log "writing reproduce.sh"
     if [[ -n "$LIBOPENH264" && -s "$LIBOPENH264" ]]; then
         printf 'libdg_openh264_orbis_bytes=%s\n' "$(size_of "$LIBOPENH264")"
         printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256_of "$LIBOPENH264")"
+    fi
+    printf 'audio_decoder_backend=%s\n' "$AUDIO_CLOSURE_STATUS"
+    if [[ -n "$LIBAAC" && -s "$LIBAAC" ]]; then
+        printf 'libdg_aac_orbis_bytes=%s\n' "$(size_of "$LIBAAC")"
+        printf 'libdg_aac_orbis_sha256=%s\n' "$(sha256_of "$LIBAAC")"
     fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
