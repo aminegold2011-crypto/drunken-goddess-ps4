@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_source_hash_matches_current_source (tests.ps4.test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a51\work\p95_a51\tests\ps4\test_p34_ps4_build_evidence.py", line 186, in test_source_hash_matches_current_source
+    self.assertEqual(self.data["source"]["sha256"], digest)
+AssertionError: '80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc' != '7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8'
+- 80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc
++ 7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

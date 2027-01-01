@@ -1,0 +1,12 @@
+# a51 fresh verify_p29.py --repo . --ref HEAD (candidate 2c594d42)
+# rc=1 overall=FAIL summary={'PASS': 5, 'FAIL': 1, 'PENDING': 0, 'SKIP': 0, 'BLOCKED': 0}
+CHECK p29_report PASS reports/tasks/p29.md (15973 bytes) has all required headings, no unchecked boxes
+CHECK selftests PASS 2 passed, 0 failed, 2 skipped
+CHECK evaluator_truth PASS 4 passed, 0 failed, 1 skipped
+CHECK emitter_contract PASS 12 passed, 0 failed
+CHECK docs_stale_contract FAIL 12 resolved, 3 p29-owned staleness failures, 1 shared-owner pending
+  ITEM STALE-10 FAIL stale text still present at docs/ps4/release_signoff.md:78 (owners p29)
+  ITEM STALE-11 FAIL stale text still present at docs/ps4/release_signoff.md:57 (owners p29)
+  ITEM STALE-13 FAIL stale text still present at docs/ps4/runtime_constraints.md:10 (owners p29)
+  ITEM STALE-16 PENDING stale text still present at scripts/ps4/device/device_run.py:58 (owners p29,p30,p31)
+CHECK signoff_truth PASS 12 gate rows present and all PENDING; sign-off record remains an unfilled template

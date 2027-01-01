@@ -1,0 +1,727 @@
+{
+  "schema": "dgps4.p93.agent38-delivery-download/1",
+  "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+  "tool_version": "1.3.0",
+  "generated_utc": "2027-01-01T02:28:41Z",
+  "mode": "final",
+  "work_dir": "C:\\dgps4-a51\\work\\a51_dlverify_fresh",
+  "expectations": {
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320,
+    "filename": null
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "source": {
+    "kind": "gofile_page",
+    "url": "https://gofile.io/d/mIkbc6ge"
+  },
+  "resolve": {
+    "page_url": "https://gofile.io/d/mIkbc6ge",
+    "stage": "resolved",
+    "content_code": "mIkbc6ge",
+    "account": {
+      "http_status": 200,
+      "api_status": "ok",
+      "tier": "guest",
+      "account_id_present": true
+    },
+    "wt": {
+      "scripts_url": "https://gofile.io/js/wt.obf.js",
+      "script_bytes": 46012,
+      "script_sha256": "db9ddf45742b624ecd1773088f857964aca26e58957a42aac9c83f7ad29d43fa",
+      "script_path_basename": "wt.obf.db9ddf45742b.js"
+    },
+    "contents_http_status": 200,
+    "api_data_type": "folder",
+    "api_can_access": true,
+    "folder_children": [
+      {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "type": "file",
+        "size": 2784952320,
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773"
+      }
+    ],
+    "ok": true,
+    "file": {
+      "id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "type": "file",
+      "size_advertised": 2784952320,
+      "md5_advertised": "2ff15c6578807a96f54cb398f18ca41a",
+      "create_time": 1798764262,
+      "download_count": 27,
+      "servers": [
+        "store-eu-par-22"
+      ],
+      "server_selected": "store-eu-par-22"
+    },
+    "download_link_host": "store-eu-par-22.gofile.io",
+    "download_link_redacted": "https://store-eu-par-22.gofile.io/download/web/e0e540b3-c54d-4588-8dbd-55a3aa9aa773/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  "resolved_file": {
+    "id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "type": "file",
+    "size_advertised": 2784952320,
+    "md5_advertised": "2ff15c6578807a96f54cb398f18ca41a",
+    "create_time": 1798764262,
+    "download_count": 27,
+    "servers": [
+      "store-eu-par-22"
+    ],
+    "server_selected": "store-eu-par-22"
+  },
+  "download_dest": "C:\\dgps4-a51\\work\\a51_dlverify_fresh\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "download": {
+    "resumed_from": 0,
+    "http_status": 200,
+    "final_host": "store-eu-par-22.gofile.io",
+    "final_url_redacted": "https://store-eu-par-22.gofile.io/download/web/e0e540b3-c54d-4588-8dbd-55a3aa9aa773/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "content_length": "2784952320",
+    "content_range": null,
+    "content_disposition": "attachment; filename*=UTF-8''IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "content_type": "application/x-xar",
+    "accept_ranges": "bytes",
+    "server": "nginx",
+    "etag": null,
+    "last_modified": "Fri, 01 Jan 2027 00:44:22 GMT",
+    "ok": true,
+    "bytes": 2784952320,
+    "body_bytes_this_request": 2784952320,
+    "body_bytes_expected": 2784952320,
+    "declared_total_from_response": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54",
+    "elapsed_seconds": 20.007,
+    "throughput_mib_per_s": 132.75,
+    "partial_kept": "C:\\dgps4-a51\\work\\a51_dlverify_fresh\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part",
+    "partial_finalized": true
+  },
+  "observed": {
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54",
+    "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  "pkgtool": {
+    "pkgtool": "C:\\dgps4-a51\\work\\pkgtool\\PkgTool.Core.exe",
+    "version": [
+      "PkgTool (c) 2020 Maxton",
+      "LibOrbisPkg version 0.2.231.0",
+      "PkgTool version 0.2.231.0"
+    ],
+    "validate": {
+      "label": "pkg_validate",
+      "rc": 0,
+      "elapsed_seconds": 2.97,
+      "ok_lines": 28,
+      "fail_lines": 0,
+      "warn_lines": 0,
+      "tail": "[OK]    (Hash) Digest Table Hash @ 0x140\n[OK]    (Hash) SC Entries Hash 1 @ 0x100\n[OK]    (Hash) SC Entries Hash 2 @ 0x120\n[OK]    (Hash) PKG Header Digest @ 0xFE0\n[OK]    (Signature) PKG Header Signature @ 0x1000\n[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+    },
+    "listentries": {
+      "label": "pkg_listentries",
+      "rc": 0,
+      "elapsed_seconds": 0.21,
+      "entry_lines": 14,
+      "tail": "0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT\n0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA\n0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML\n0x2F3B0     0x954D    00000000   13         ICON0_PNG"
+    },
+    "extract": {
+      "label": "pkg_extract",
+      "rc": 0,
+      "elapsed_seconds": 19.15,
+      "extract_dir": "C:\\dgps4-a51\\work\\a51_dlverify_fresh\\extract",
+      "file_count": 422,
+      "tail": "Extracting in parallel..."
+    }
+  },
+  "payload": {
+    "uroot": "C:\\dgps4-a51\\work\\a51_dlverify_fresh\\extract\\uroot",
+    "uroot_present": true,
+    "boot_pins": [
+      {
+        "rel": "analysis/gameplay/blueprint_probe.json",
+        "want_bytes": 119926,
+        "want_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "exists": true,
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "analysis/gameplay/extracted/event_scripts/title.json",
+        "want_bytes": 8457,
+        "want_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "exists": true,
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "analysis/video/video_inventory.json",
+        "want_bytes": 491557,
+        "want_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "exists": true,
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "ok": true,
+        "absent": false
+      }
+    ],
+    "shaders": [
+      {
+        "rel": "assets/shaders/clear.frag.sb",
+        "want_bytes": 240,
+        "want_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+        "exists": true,
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "assets/shaders/dg_2d.frag.sb",
+        "want_bytes": 340,
+        "want_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+        "exists": true,
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "assets/shaders/dg_2d.vert.sb",
+        "want_bytes": 228,
+        "want_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+        "exists": true,
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "assets/shaders/dg_scene3d.frag.sb",
+        "want_bytes": 384,
+        "want_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+        "exists": true,
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "assets/shaders/dg_scene3d.vert.sb",
+        "want_bytes": 308,
+        "want_sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+        "exists": true,
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "assets/shaders/tri_static.frag.sb",
+        "want_bytes": 248,
+        "want_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+        "exists": true,
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+        "ok": true,
+        "absent": false
+      },
+      {
+        "rel": "assets/shaders/tri_static.vert.sb",
+        "want_bytes": 304,
+        "want_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+        "exists": true,
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+        "ok": true,
+        "absent": false
+      }
+    ],
+    "movie_manifests": [
+      {
+        "rel": "assets/prepared_movies_manifest.json",
+        "exists": true,
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "raw_pin": "agent12-regenerated-uniform720-370f53cf",
+        "semantic_ok": true,
+        "semantic_problems": [],
+        "is_uniform720": true,
+        "matched_pin": "agent12-regenerated-uniform720-370f53cf",
+        "is_stale_action_policy": false
+      },
+      {
+        "rel": "analysis/video/prepared_movies_manifest.json",
+        "exists": true,
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "raw_pin": "agent12-regenerated-uniform720-370f53cf",
+        "semantic_ok": true,
+        "semantic_problems": [],
+        "is_uniform720": true,
+        "matched_pin": "agent12-regenerated-uniform720-370f53cf",
+        "is_stale_action_policy": false
+      },
+      {
+        "rel": "movies/prepared_movies_manifest.json",
+        "exists": true,
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "raw_pin": "agent12-regenerated-uniform720-370f53cf",
+        "semantic_ok": true,
+        "semantic_problems": [],
+        "is_uniform720": true,
+        "matched_pin": "agent12-regenerated-uniform720-370f53cf",
+        "is_stale_action_policy": false
+      }
+    ],
+    "movie_manifest_parsed": {
+      "schema": "dgps4.prepared-movies.v1",
+      "policy": "uniform720",
+      "inputs": 85,
+      "outputs": 85,
+      "passed": 85,
+      "failed": 0,
+      "escalated": 0,
+      "actions": {
+        "transcode": 85
+      },
+      "output_resolutions": {
+        "1280x720": 85
+      },
+      "output_video_profiles": {
+        "High@L4.0": 85
+      },
+      "input_bytes": 484012981,
+      "output_bytes": 118386369,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+      "videos_len": 85
+    },
+    "eboot": {
+      "exists": true,
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "magic": "4f153d1d",
+      "clean_app0_shader_default_token_present": true,
+      "bad_git_shader_path_present": false,
+      "drive_qualified_app0_shader_path_count": 0,
+      "c_drive_token_count": 1
+    },
+    "extras_counts": {
+      "analysis": 184,
+      "movies": 86,
+      "data": 43,
+      "assets": 8
+    },
+    "extras_total": 321,
+    "asset_files": 96,
+    "total_files": 422
+  },
+  "checks": [
+    {
+      "group": "resolve",
+      "name": "gofile_page_code_parsed",
+      "ok": true,
+      "detail": "mIkbc6ge"
+    },
+    {
+      "group": "resolve",
+      "name": "guest_account_created",
+      "ok": true,
+      "detail": "{\"http_status\": 200, \"api_status\": \"ok\", \"tier\": \"guest\", \"account_id_present\": true}"
+    },
+    {
+      "group": "resolve",
+      "name": "wt_script_fetched",
+      "ok": true,
+      "detail": "script_sha256=db9ddf45742b624ecd1773088f857964aca26e58957a42aac9c83f7ad29d43fa"
+    },
+    {
+      "group": "resolve",
+      "name": "contents_api_ok",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "group": "resolve",
+      "name": "single_file_selected",
+      "ok": true,
+      "detail": "name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'"
+    },
+    {
+      "group": "resolve",
+      "name": "resolved_not_interim_content_id",
+      "ok": true,
+      "detail": "content_code=mIkbc6ge id=e0e540b3-c54d-4588-8dbd-55a3aa9aa773"
+    },
+    {
+      "group": "resolve",
+      "name": "download_link_host_is_gofile",
+      "ok": true,
+      "detail": "host=store-eu-par-22.gofile.io"
+    },
+    {
+      "group": "resolve",
+      "name": "folder_has_exactly_one_file",
+      "ok": true,
+      "detail": "children=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg']"
+    },
+    {
+      "group": "download",
+      "name": "http_download_ok",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "group": "download",
+      "name": "download_status_200_or_206",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "group": "download",
+      "name": "download_from_gofile_host",
+      "ok": true,
+      "detail": "final_host=store-eu-par-22.gofile.io"
+    },
+    {
+      "group": "download",
+      "name": "content_disposition_provided",
+      "ok": true,
+      "detail": "attachment; filename*=UTF-8''IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+    },
+    {
+      "group": "identity",
+      "name": "sha256_wellformed",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "group": "identity",
+      "name": "sha256_matches_expected",
+      "ok": true,
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+    },
+    {
+      "group": "identity",
+      "name": "bytes_match_expected",
+      "ok": true,
+      "detail": "got=2784952320 want=2784952320"
+    },
+    {
+      "group": "identity",
+      "name": "pkg_magic_7f434e54",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "group": "identity",
+      "name": "not_a_forbidden_superseded_identity",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "group": "label",
+      "name": "final_filename_has_no_test_interim_split_markers",
+      "ok": true,
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkgtool_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-a51\\work\\pkgtool\\PkgTool.Core.exe"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_validate_rc0",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_validate_no_fail_lines",
+      "ok": true,
+      "detail": "ok=28 fail=0"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_validate_ok_lines_min",
+      "ok": true,
+      "detail": "ok_lines=28"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_listentries_rc0",
+      "ok": true,
+      "detail": "rc=0 entries=14"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_listentries_entries_min10",
+      "ok": true,
+      "detail": "entries=14"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_extract_rc0",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_extract_files_present",
+      "ok": true,
+      "detail": "files=422"
+    },
+    {
+      "group": "pkgtool",
+      "name": "pkg_extract_files_expected",
+      "ok": true,
+      "detail": "got=422 want=422"
+    },
+    {
+      "group": "payload",
+      "name": "extracted_uroot_present",
+      "ok": true,
+      "detail": "uroot=C:\\dgps4-a51\\work\\a51_dlverify_fresh\\extract\\uroot"
+    },
+    {
+      "group": "payload",
+      "name": "eboot_present",
+      "ok": true,
+      "detail": "bytes=6904240 sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    {
+      "group": "payload",
+      "name": "eboot_magic_4f153d1d",
+      "ok": true,
+      "detail": "got='4f153d1d' want='4f153d1d'"
+    },
+    {
+      "group": "payload",
+      "name": "eboot_clean_app0_shader_default_token",
+      "ok": true,
+      "detail": "requires NUL-delimited /app0/assets/shaders (fixed F5F288ED default)"
+    },
+    {
+      "group": "payload",
+      "name": "eboot_no_host_shader_path",
+      "ok": true,
+      "detail": "bad_git=False drive_app0_count=0 c_drive_tokens=1"
+    },
+    {
+      "group": "payload",
+      "name": "boot_pin.analysis/gameplay/blueprint_probe.json",
+      "ok": true,
+      "detail": "bytes=119926 sha256=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 (want 119926 B f65d1295f70028d7...)"
+    },
+    {
+      "group": "payload",
+      "name": "boot_pin.analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": true,
+      "detail": "bytes=8457 sha256=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d (want 8457 B f393fbe3eca5bf17...)"
+    },
+    {
+      "group": "payload",
+      "name": "boot_pin.analysis/video/video_inventory.json",
+      "ok": true,
+      "detail": "bytes=491557 sha256=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 (want 491557 B a706f8b9012a70c7...)"
+    },
+    {
+      "group": "payload",
+      "name": "boot_pins_verified_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "payload",
+      "name": "shader.clear.frag.sb",
+      "ok": true,
+      "detail": "bytes=240 sha256=be391a2b3606e4bc..."
+    },
+    {
+      "group": "payload",
+      "name": "shader.dg_2d.frag.sb",
+      "ok": true,
+      "detail": "bytes=340 sha256=411de9fafa40b7ab..."
+    },
+    {
+      "group": "payload",
+      "name": "shader.dg_2d.vert.sb",
+      "ok": true,
+      "detail": "bytes=228 sha256=7a93aa8f021362e3..."
+    },
+    {
+      "group": "payload",
+      "name": "shader.dg_scene3d.frag.sb",
+      "ok": true,
+      "detail": "bytes=384 sha256=3bde95459652b147..."
+    },
+    {
+      "group": "payload",
+      "name": "shader.dg_scene3d.vert.sb",
+      "ok": true,
+      "detail": "bytes=308 sha256=7842340086b0fd04..."
+    },
+    {
+      "group": "payload",
+      "name": "shader.tri_static.frag.sb",
+      "ok": true,
+      "detail": "bytes=248 sha256=a85b5ac8f4fd4089..."
+    },
+    {
+      "group": "payload",
+      "name": "shader.tri_static.vert.sb",
+      "ok": true,
+      "detail": "bytes=304 sha256=dbc2c7f4d19c29a2..."
+    },
+    {
+      "group": "payload",
+      "name": "shaders_verified_count",
+      "ok": true,
+      "detail": "got=7 want=7"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest.assets/prepared_movies_manifest.json",
+      "ok": true,
+      "detail": "bytes=292017 sha256=370f53cf05afeefb... matched_pin=agent12-regenerated-uniform720-370f53cf semantic_ok=True problems=[]"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest.analysis/video/prepared_movies_manifest.json",
+      "ok": true,
+      "detail": "bytes=292017 sha256=370f53cf05afeefb... matched_pin=agent12-regenerated-uniform720-370f53cf semantic_ok=True problems=[]"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest.movies/prepared_movies_manifest.json",
+      "ok": true,
+      "detail": "bytes=292017 sha256=370f53cf05afeefb... matched_pin=agent12-regenerated-uniform720-370f53cf semantic_ok=True problems=[]"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_copies_uniform720_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_copies_semantic_ok_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "payload",
+      "name": "stale_movie_manifest_copies_absent_count",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_copies_identical",
+      "ok": true,
+      "detail": "got=1 want=1"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_policy",
+      "ok": true,
+      "detail": "got='uniform720' want='uniform720'"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_summary_85_0",
+      "ok": true,
+      "detail": "inputs=85 outputs=85 passed=85 failed=0 escalated=0"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_pack_digest",
+      "ok": true,
+      "detail": "got='a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa' want='a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa'"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_output_bytes",
+      "ok": true,
+      "detail": "got=118386369 want=118386369"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_input_bytes",
+      "ok": true,
+      "detail": "got=484012981 want=484012981"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_actions_transcode_85",
+      "ok": true,
+      "detail": "got={'transcode': 85} want={'transcode': 85}"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_resolutions_1280x720_85",
+      "ok": true,
+      "detail": "got={'1280x720': 85} want={'1280x720': 85}"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_video_profiles_high_l4_0_85",
+      "ok": true,
+      "detail": "got={'High@L4.0': 85} want={'High@L4.0': 85}"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_source_manifest_sha256",
+      "ok": true,
+      "detail": "got='5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b' want='5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b'"
+    },
+    {
+      "group": "payload",
+      "name": "movie_manifest_videos_len",
+      "ok": true,
+      "detail": "got=85 want=85"
+    },
+    {
+      "group": "payload",
+      "name": "extras_total",
+      "ok": true,
+      "detail": "got=321 want=321"
+    },
+    {
+      "group": "payload",
+      "name": "extras_prefix_counts",
+      "ok": true,
+      "detail": "got={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8} want={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8}"
+    },
+    {
+      "group": "payload",
+      "name": "asset_files",
+      "ok": true,
+      "detail": "got=96 want=96"
+    }
+  ],
+  "summary": {
+    "total": 64,
+    "passed": 64,
+    "failed": 0
+  },
+  "failures": [],
+  "elapsed_seconds": 45.25,
+  "verdict": "DELIVERY_DOWNLOAD_PASS"
+}

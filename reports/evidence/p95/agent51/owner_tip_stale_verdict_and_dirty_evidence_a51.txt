@@ -1,0 +1,9 @@
+# Owner-tip (2c594d42) stale top-level analysis/release_gate/final_verdict.json
+sha256=8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304 bytes=25856
+schema=dgps4.p85.release-gate-verdict.v1 generated_utc=2026-12-30T15:41:38Z
+tree.head=df88f5dd0d5d06f03e421d0278679261cf76d727 tree.branch=agent-2/p85 tree.label=agent-2/p85 final candidate
+verdict=BLOCKED exit_code=2 release_ready=False blockers=15
+# Refreshed bundle truth_gate.txt header (analysis/release_gate/final/truth_gate.txt)
+Generated (UTC): 2027-01-01T01:40:52Z
+Tree: 4bf6eace09bed2e67c4a5e47717a58f98bb63a49 (dirty working tree)
+refresh_run_agent4.json: tree.head=4bf6eace... dirty_at_start=false output_dir=analysis/release_gate/final post_run_git_status_porcelain_count=1

@@ -1,0 +1,1028 @@
+{
+ "schema": "dgps4.p95.agent51.payload-audit/1",
+ "pkg": {
+  "path_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "magic": "7f434e54"
+ },
+ "fresh_download": {
+  "url": "https://gofile.io/d/mIkbc6ge",
+  "verdict": "DELIVERY_DOWNLOAD_FAIL",
+  "summary": {
+   "total": 19,
+   "passed": 18,
+   "failed": 1
+  },
+  "failures": [
+   {
+    "group": "payload",
+    "name": "pkgtool_required_for_payload_pins",
+    "ok": false,
+    "detail": "final mode requires --pkgtool (or explicit --no-payload-pins)"
+   }
+  ],
+  "elapsed_seconds": 21.77,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "bytes": 2784952320
+ },
+ "uroot": {
+  "files": 422,
+  "bytes": 2762823233,
+  "by_top": {
+   "(root)": {
+    "files": 1,
+    "bytes": 6904240
+   },
+   "analysis": {
+    "files": 184,
+    "bytes": 65050395
+   },
+   "assets": {
+    "files": 104,
+    "bytes": 2564615540
+   },
+   "data": {
+    "files": 43,
+    "bytes": 7366096
+   },
+   "movies": {
+    "files": 86,
+    "bytes": 118678386
+   },
+   "sce_module": {
+    "files": 2,
+    "bytes": 105616
+   },
+   "sce_sys": {
+    "files": 2,
+    "bytes": 102960
+   }
+  }
+ },
+ "boot_pins": [
+  {
+   "rel": "analysis/gameplay/blueprint_probe.json",
+   "package_exists": true,
+   "want": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "package_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "package_bytes": 119926,
+   "tree_exists": true,
+   "tree_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "package_matches_want": true,
+   "tree_matches_package": true
+  },
+  {
+   "rel": "analysis/gameplay/extracted/event_scripts/title.json",
+   "package_exists": true,
+   "want": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "package_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "package_bytes": 8457,
+   "tree_exists": true,
+   "tree_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "package_matches_want": true,
+   "tree_matches_package": true
+  },
+  {
+   "rel": "analysis/video/video_inventory.json",
+   "package_exists": true,
+   "want": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "package_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "package_bytes": 491557,
+   "tree_exists": true,
+   "tree_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "package_matches_want": true,
+   "tree_matches_package": true
+  }
+ ],
+ "shaders": [
+  {
+   "file": "clear.frag.sb",
+   "exists": true,
+   "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+   "want": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+   "ok": true,
+   "bytes": 240
+  },
+  {
+   "file": "dg_2d.frag.sb",
+   "exists": true,
+   "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+   "want": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+   "ok": true,
+   "bytes": 340
+  },
+  {
+   "file": "dg_2d.vert.sb",
+   "exists": true,
+   "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+   "want": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+   "ok": true,
+   "bytes": 228
+  },
+  {
+   "file": "dg_scene3d.frag.sb",
+   "exists": true,
+   "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+   "want": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+   "ok": true,
+   "bytes": 384
+  },
+  {
+   "file": "dg_scene3d.vert.sb",
+   "exists": true,
+   "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+   "want": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+   "ok": true,
+   "bytes": 308
+  },
+  {
+   "file": "tri_static.frag.sb",
+   "exists": true,
+   "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+   "want": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+   "ok": true,
+   "bytes": 248
+  },
+  {
+   "file": "tri_static.vert.sb",
+   "exists": true,
+   "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+   "want": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+   "ok": true,
+   "bytes": 304
+  }
+ ],
+ "movie_manifests": [
+  {
+   "rel": "assets/prepared_movies_manifest.json",
+   "exists": true,
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  {
+   "rel": "analysis/video/prepared_movies_manifest.json",
+   "exists": true,
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  {
+   "rel": "movies/prepared_movies_manifest.json",
+   "exists": true,
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  }
+ ],
+ "movie_manifest_compare": {
+  "tree_path": "analysis/video/prepared_movies_manifest.json",
+  "tree_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+  "tree_policy": "action",
+  "tree_videos": 85,
+  "package_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "package_policy": "uniform720",
+  "package_videos": 85,
+  "identical": false
+ },
+ "eboot": {
+  "bytes": 6904240,
+  "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "magic": "4f153d1d",
+  "host_git_path_count": 0,
+  "app0_shader_token_count": 1,
+  "app0_shader_nul_terminated_count": 1,
+  "drive_qualified_app0_shader_count": 0,
+  "c_drive_token_count": 1,
+  "wels_create_decoder_count": 0,
+  "wels_ascii_case_insensitive_count": 0,
+  "openh264_ascii_case_insensitive_count": 12,
+  "openh264_on_ternary_literal_count": 1,
+  "openh264_off_ternary_literal_count": 1,
+  "elf_magic_offsets": [
+   288
+  ],
+  "c_drive_tokens_sample": [
+   "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+  ]
+ },
+ "movies": {
+  "count": 85,
+  "original_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+  "original_inventory_sha256_pin": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+  "original_pak_matches_inventory_pin": true,
+  "inventory_matches_manifest_inputs": 85,
+  "original_pak_bytes_match_manifest_input_sha": 85,
+  "original_pak_bytes_match_manifest_input_bytes": 85,
+  "output_bytes_match_manifest_sha": 85,
+  "output_bytes_match_manifest_bytes": 85,
+  "output_mp4_tkhd_1280x720": 85,
+  "output_mp4_has_avc1": 85,
+  "assets_video_copy_identical": 85,
+  "failures": []
+ },
+ "logo_media": {
+  "EN": {
+   "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+   "boot_config_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+   "boot_config_bytes": 83715183,
+   "in_prepared_manifest": true,
+   "manifest_input_matches_original": true
+  },
+  "JP": {
+   "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+   "boot_config_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+   "boot_config_bytes": 83685215,
+   "in_prepared_manifest": true,
+   "manifest_input_matches_original": true
+  },
+  "SC": {
+   "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+   "boot_config_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+   "boot_config_bytes": 53918832,
+   "in_prepared_manifest": true,
+   "manifest_input_matches_original": true
+  }
+ },
+ "bundle": {
+  "assets_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "tree_bundle_v2_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "manifest_identical_to_tree_bundle_v2": true,
+  "entries": 2681,
+  "entry_types": {
+   "data": 375,
+   "font": 17,
+   "audio": 890,
+   "texture": 1225,
+   "video": 85,
+   "raw": 89
+  },
+  "packs": [
+   {
+    "id": "core",
+    "path": "packs/core.dgpack",
+    "bytes": 952163,
+    "manifest_bytes": 952163,
+    "want_manifest_sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+    "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "data",
+    "path": "packs/data.dgpack",
+    "bytes": 3393121,
+    "manifest_bytes": 3393121,
+    "want_manifest_sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+    "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "fonts",
+    "path": "packs/fonts.dgpack",
+    "bytes": 41789450,
+    "manifest_bytes": 41789450,
+    "want_manifest_sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+    "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "ui",
+    "path": "packs/ui.dgpack",
+    "bytes": 92409984,
+    "manifest_bytes": 92409984,
+    "want_manifest_sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+    "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "audio",
+    "path": "packs/audio.dgpack",
+    "bytes": 5059540,
+    "manifest_bytes": 5059540,
+    "want_manifest_sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+    "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "audio_bgm",
+    "path": "packs/audio_bgm.dgpack",
+    "bytes": 566989288,
+    "manifest_bytes": 566989288,
+    "want_manifest_sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+    "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "audio_se",
+    "path": "packs/audio_se.dgpack",
+    "bytes": 59436256,
+    "manifest_bytes": 59436256,
+    "want_manifest_sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+    "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "audio_voice",
+    "path": "packs/audio_voice.dgpack",
+    "bytes": 358782048,
+    "manifest_bytes": 358782048,
+    "want_manifest_sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+    "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "textures",
+    "path": "packs/textures.dgpack",
+    "bytes": 1064824576,
+    "manifest_bytes": 1064824576,
+    "want_manifest_sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+    "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+    "ok_bundle_v2_index": true
+   },
+   {
+    "id": "misc",
+    "path": "packs/misc.dgpack",
+    "bytes": 251166996,
+    "manifest_bytes": 251166996,
+    "want_manifest_sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+    "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+    "ok_manifest": true,
+    "bundle_v2_index_sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+    "ok_bundle_v2_index": true
+   }
+  ],
+  "packs_ok_manifest": 10,
+  "packs_ok_bundle_v2_index": 10,
+  "bundle_v2_index_files": 96,
+  "loose_index_files": 85,
+  "loose_index_ok": 85,
+  "loose_index_failures": []
+ },
+ "tree_compare": {
+  "tracked_in_both": 180,
+  "identical": 154,
+  "differing": 26,
+  "differing_by_top": {
+   "analysis": 1,
+   "data": 25
+  },
+  "differing_files": [
+   {
+    "rel": "analysis/video/prepared_movies_manifest.json",
+    "equal": false,
+    "package_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "tree_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "package_bytes": 292017,
+    "tree_bytes": 165744
+   },
+   {
+    "rel": "data/gameplay/asset_census.json",
+    "equal": false,
+    "package_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+    "tree_sha256": "d820d367651c8b48e87d5490a348012c2bcd676b7474bf398209fe4da7f10f03",
+    "package_bytes": 450339,
+    "tree_bytes": 450339
+   },
+   {
+    "rel": "data/gameplay/audio_metadata.json",
+    "equal": false,
+    "package_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+    "tree_sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+    "package_bytes": 578734,
+    "tree_bytes": 578734
+   },
+   {
+    "rel": "data/gameplay/bar_rules.json",
+    "equal": false,
+    "package_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+    "tree_sha256": "6aff4d195c52da6c9f4acfe831de08839cbaffcef4cc3dc67896c9b5013b7ac0",
+    "package_bytes": 5404,
+    "tree_bytes": 5404
+   },
+   {
+    "rel": "data/gameplay/chobi_assets.json",
+    "equal": false,
+    "package_sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db",
+    "tree_sha256": "6dd580ea00a184f08c597c9ae061443936633036cc64c6ef06033b524a364b13",
+    "package_bytes": 1506,
+    "tree_bytes": 1506
+   },
+   {
+    "rel": "data/gameplay/config.json",
+    "equal": false,
+    "package_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+    "tree_sha256": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77",
+    "package_bytes": 8675,
+    "tree_bytes": 8675
+   },
+   {
+    "rel": "data/gameplay/curves.json",
+    "equal": false,
+    "package_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+    "tree_sha256": "5aeab4cc6b004861b7a99cd1cd9ad1adde5e289d19758f0bba68ae94e258dc68",
+    "package_bytes": 4320,
+    "tree_bytes": 4320
+   },
+   {
+    "rel": "data/gameplay/decks.json",
+    "equal": false,
+    "package_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+    "tree_sha256": "4235a0908931cb46c23fa70c31dccb985200c1a9478e0ea82d86d53cba746a9d",
+    "package_bytes": 1624,
+    "tree_bytes": 1624
+   },
+   {
+    "rel": "data/gameplay/diagnostics.json",
+    "equal": false,
+    "package_sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b",
+    "tree_sha256": "53eb49515c208fa2303df89abd03228bf1c7ae6e31fa1da1da8f5a798eea993c",
+    "package_bytes": 142805,
+    "tree_bytes": 142805
+   },
+   {
+    "rel": "data/gameplay/drinks.json",
+    "equal": false,
+    "package_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+    "tree_sha256": "74ac566c4dfbe72fbf27ddc221b168359735837d934b905aa46b3b7382f591ef",
+    "package_bytes": 9456,
+    "tree_bytes": 9456
+   },
+   {
+    "rel": "data/gameplay/fam_animations.json",
+    "equal": false,
+    "package_sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2",
+    "tree_sha256": "36dde1345a0e6d7804ed42e747b7de2383e4443e6b6645fc20072ce719bd49a5",
+    "package_bytes": 67610,
+    "tree_bytes": 67610
+   },
+   {
+    "rel": "data/gameplay/fam_mouth_table.json",
+    "equal": false,
+    "package_sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c",
+    "tree_sha256": "04f2f4088a92c7c5a173cf065bf22918a3d4d0ac8063ef726cd8bf276beb2229",
+    "package_bytes": 13822,
+    "tree_bytes": 13822
+   },
+   {
+    "rel": "data/gameplay/fam_rules.json",
+    "equal": false,
+    "package_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+    "tree_sha256": "debe67f115d1c5cb738c7dd8c6730e3b79c8945dea39db61f287e0e64d235e6d",
+    "package_bytes": 30122,
+    "tree_bytes": 30122
+   },
+   {
+    "rel": "data/gameplay/index.json",
+    "equal": false,
+    "package_sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+    "tree_sha256": "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb",
+    "package_bytes": 13794,
+    "tree_bytes": 13794
+   },
+   {
+    "rel": "data/gameplay/level_looks.json",
+    "equal": false,
+    "package_sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215",
+    "tree_sha256": "0fd9d2ef710c2806582e3f2f3d6e5fa9b0975a2a2f32c853d6ea0819f9a9d831",
+    "package_bytes": 2491,
+    "tree_bytes": 2491
+   },
+   {
+    "rel": "data/gameplay/levels.json",
+    "equal": false,
+    "package_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+    "tree_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+    "package_bytes": 31352,
+    "tree_bytes": 31352
+   },
+   {
+    "rel": "data/gameplay/localization_keys.json",
+    "equal": false,
+    "package_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+    "tree_sha256": "1aec737600fa8c6d374f23cc4cfac3292c941c1f954d89098815d329e9759fdf",
+    "package_bytes": 101397,
+    "tree_bytes": 101397
+   },
+   {
+    "rel": "data/gameplay/nega_pulse.json",
+    "equal": false,
+    "package_sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe",
+    "tree_sha256": "a4a01fff123bf6644fe1e8349cfc2791379131f7455b2d0f6cbfff45aae1a482",
+    "package_bytes": 1004,
+    "tree_bytes": 1004
+   },
+   {
+    "rel": "data/gameplay/scoring.json",
+    "equal": false,
+    "package_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+    "tree_sha256": "128103c91b5f4e9450a6f858da82164295a06af2b65ddd7378f93b7613c4d884",
+    "package_bytes": 4235,
+    "tree_bytes": 4235
+   },
+   {
+    "rel": "data/gameplay/script_metadata.json",
+    "equal": false,
+    "package_sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b",
+    "tree_sha256": "d61284d3809d052d57c6eeac11cf62a8cdd6a7a4fc97e0c2e18a59dbc135c6f3",
+    "package_bytes": 379214,
+    "tree_bytes": 379214
+   },
+   {
+    "rel": "data/gameplay/search_mode.json",
+    "equal": false,
+    "package_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+    "tree_sha256": "89096382f248bb7c0df4d7cb0c6f7d52cfd801fc7dd6d822685c70f1bc66169b",
+    "package_bytes": 13958,
+    "tree_bytes": 13958
+   },
+   {
+    "rel": "data/gameplay/skill_items.json",
+    "equal": false,
+    "package_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+    "tree_sha256": "88aff2304b2a3ae2a0506b6016aa5c9295ffa22eeb9f6c6728830f33c1cdb1c3",
+    "package_bytes": 55156,
+    "tree_bytes": 55156
+   },
+   {
+    "rel": "data/gameplay/souls.json",
+    "equal": false,
+    "package_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+    "tree_sha256": "d31ebaa49c56775cb40f829901070149d5d734b78b9d3df963f99b5baba7af6c",
+    "package_bytes": 72380,
+    "tree_bytes": 72380
+   },
+   {
+    "rel": "data/gameplay/text.json",
+    "equal": false,
+    "package_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+    "tree_sha256": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c",
+    "package_bytes": 1500726,
+    "tree_bytes": 1500726
+   },
+   {
+    "rel": "data/gameplay/tips.json",
+    "equal": false,
+    "package_sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+    "tree_sha256": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+    "package_bytes": 4329,
+    "tree_bytes": 4329
+   },
+   {
+    "rel": "data/gameplay/ui_metadata.json",
+    "equal": false,
+    "package_sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+    "tree_sha256": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+    "package_bytes": 151490,
+    "tree_bytes": 151490
+   }
+  ],
+  "json_diff_summary": [
+   {
+    "rel": "analysis/video/prepared_movies_manifest.json",
+    "diff_count": 334,
+    "top_keys": [
+     "summary",
+     "videos[0]",
+     "videos[2]",
+     "videos[3]",
+     "videos[4]",
+     "videos[5]",
+     "videos[6]",
+     "videos[7]"
+    ],
+    "sample": [
+     [
+      "generated_utc",
+      "value"
+     ],
+     [
+      "output.out_dir",
+      "value"
+     ],
+     [
+      "policy",
+      "value"
+     ],
+     [
+      "recipe.regenerated_from",
+      "missing"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/asset_census.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/audio_metadata.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/bar_rules.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/chobi_assets.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/config.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/curves.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/decks.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/diagnostics.json",
+    "diff_count": 5,
+    "top_keys": [
+     "data",
+     "source"
+    ],
+    "sample": [
+     [
+      "data.census.bytes",
+      "value"
+     ],
+     [
+      "data.census.sha256",
+      "value"
+     ],
+     [
+      "data.e08Index.extractedIndexSha256",
+      "value"
+     ],
+     [
+      "source.censusSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/drinks.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/fam_animations.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/fam_mouth_table.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/fam_rules.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/index.json",
+    "diff_count": 26,
+    "top_keys": [
+     "source",
+     "datasets[0]",
+     "datasets[1]",
+     "datasets[2]",
+     "datasets[3]",
+     "datasets[4]",
+     "datasets[5]",
+     "datasets[6]"
+    ],
+    "sample": [
+     [
+      "datasets[0].sha256",
+      "value"
+     ],
+     [
+      "datasets[1].sha256",
+      "value"
+     ],
+     [
+      "datasets[2].sha256",
+      "value"
+     ],
+     [
+      "datasets[3].sha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/level_looks.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/levels.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/localization_keys.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/nega_pulse.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/scoring.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   },
+   {
+    "rel": "data/gameplay/script_metadata.json",
+    "diff_count": 2,
+    "top_keys": [
+     "source"
+    ],
+    "sample": [
+     [
+      "source.censusSha256",
+      "value"
+     ],
+     [
+      "source.extractedIndexSha256",
+      "value"
+     ]
+    ]
+   }
+  ]
+ },
+ "data_index": {
+  "package_index_sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+  "tree_index_sha256": "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb",
+  "package_datasets": 25,
+  "package_datasets_self_consistent_vs_package_files": 25,
+  "package_datasets_matching_tree_files": 1,
+  "tree_datasets": 25,
+  "tree_index_datasets_matching_package_files": 1,
+  "dataset_sha_diff_count": 24,
+  "dataset_sha_diff_sample": [
+   "data/gameplay/asset_census.json",
+   "data/gameplay/audio_metadata.json",
+   "data/gameplay/bar_rules.json",
+   "data/gameplay/chobi_assets.json",
+   "data/gameplay/config.json",
+   "data/gameplay/curves.json"
+  ],
+  "package_source_pins": {
+   "census": "analysis/gameplay/data_assets.json",
+   "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+   "extracted": "analysis/gameplay/extracted",
+   "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+  },
+  "tree_source_pins": {
+   "census": "analysis/gameplay/data_assets.json",
+   "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+   "extracted": "analysis/gameplay/extracted",
+   "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+  }
+ },
+ "original": {
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "exe_pin_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+  "pak_bytes": 592471391,
+  "pak_pin_expected": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+ },
+ "payload_extra_dirs": [
+  "analysis/fonts",
+  "analysis/gameplay",
+  "analysis/ui",
+  "analysis/video",
+  "data/audio",
+  "data/config",
+  "data/gameplay",
+  "data/input",
+  "data/localization",
+  "data/text",
+  "data/ui"
+ ]
+}
