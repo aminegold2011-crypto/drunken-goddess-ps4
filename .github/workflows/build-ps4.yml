@@ -105,7 +105,8 @@ env:
   GLSLANG_URL: "https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-linux-x86_64-release.tar.gz"
   GLSLANG_ROOT: "/opt/pacbrew/ps4/glslang-16.7.0"
   # Pinned Cisco OpenH264 v2.6.0 source for the Orbis software decoder subset
-  # linked into dg_ps4_video_smoke (p25; verified by fetch-openh264-ci.sh).
+  # linked into dg_ps4_video_smoke and the drunken_goddess runtime/full-package
+  # ELFs (p25 + fix05; verified by fetch-openh264-ci.sh).
   OPENH264_VERSION: "v2.6.0"
   OPENH264_COMMIT: "652bdb7719f30b52b08e506645a7322ff1b2cc6f"
   OPENH264_SHA256: "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85"
@@ -294,6 +295,9 @@ jobs:
 
       - name: Install pinned glslang 16.7.0 CLI
         run: bash scripts/ps4/ci/install-glslang-ci.sh
+
+      - name: Fetch pinned OpenH264 v2.6.0 source for the Orbis video decoder
+        run: bash scripts/ps4/ci/fetch-openh264-ci.sh
 
       - name: Build drunken_goddess runtime ELF/OELF/eboot and fake PKG
         id: runtime
@@ -677,6 +681,9 @@ jobs:
           readelf --version | sed -n '1p'
           ninja --version
           bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Fetch pinned OpenH264 v2.6.0 source for the Orbis video decoder
+        run: bash scripts/ps4/ci/fetch-openh264-ci.sh
 
       - name: Build and validate full PS4 package (app + asset bundle + fake PKG)
         id: package

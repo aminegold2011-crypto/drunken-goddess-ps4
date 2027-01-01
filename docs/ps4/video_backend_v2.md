@@ -225,6 +225,21 @@ SHA-256 `bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a`.
   `/app0/assets/video/movie_00.mp4`, and records
   `libdg_openh264_orbis_{bytes,sha256}` in `build-info.txt`.
   `scripts/ps4/ci/validate-workflow.py` passes with 0 errors.
+- fix05 production closure: `scripts/ps4/ci/build-ps4-runtime.sh` and
+  `scripts/ps4/ci/build-ps4-full-package.sh` (when building `drunken_goddess`)
+  now require `OPENH264_SRC`, build/reuse the pinned Orbis archive
+  (`OPENH264_ORBIS_LIBRARY` optional), configure CMake with
+  `DG_VIDEO_ENABLE_OPENH264=ON` plus `DG_OPENH264_INCLUDE_DIR` /
+  `DG_OPENH264_LIBRARY`, and fail closed unless the ELF carries the
+  `ps4-openh264-software-decode` marker, the real decode-hook error path, and
+  defined `createPs4OpenH264DecodeHook` / `WelsCreateDecoder` symbols (the
+  `DG_VIDEO_ENABLE_OPENH264=OFF` return-false/`nullptr` fallback has none of
+  the marker/symbol/error-path checks). Evidence is written to
+  `video-closure.txt`, and `build-info.txt` records
+  `libdg_openh264_orbis_{bytes,sha256}` + `video_decoder_backend`. The workflow
+  adds the pinned OpenH264 fetch step to the `ps4-runtime` and
+  `ps4-full-package` jobs, and `validate-workflow.py` rejects any regression
+  that drops the fetch step, flags, or closure checks.
 - `dg_ps4_video_smoke` options (real-movie mode): `--movie PATH`,
   `--format yuv420p|nv12|rgba8`, `--loop/--no-loop`, `--frames N`,
   `--seek-tick T --seek-seconds S`, `--pause-tick T --pause-ticks N`,
@@ -239,7 +254,7 @@ SHA-256 `bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a`.
 | `dg_ps4_video_smoke_host` over all 85 movies (`--frames 8 --no-loop`) | **PASS** 85/85 in 53 s; every run `decode=ps4-openh264-software-decode`, `RESULT PASS` |
 | Smoke matrix (`movie_00`, `movie_70`, `movie_51`) | **PASS**: no-loop end hold, infinite loop, pause/resume, YUV420p/NV12/RGBA8, audio-clock vs explicit/wall clock, seek on all three |
 | Full `movie_70` software decode/present (2,460 ticks) | **PASS** exit 0 in 381.9 s wall on the host Software renderer (decode test alone: 8,811 frames in 75.6 s), 973/973 frames presented, 2432 audio-clock ticks, max drift 0 |
-| `validate-workflow.py` | **PASS** 0 errors (52 steps, 4 pinned actions, toolchain v0.5.4) |
+| `validate-workflow.py` | **PASS** 0 errors (55 steps, 4 pinned actions, toolchain v0.5.4; fix05 closure checks) |
 
 Host tests in `tests/video/ps4_backend_tests.cpp` also cover selection policy
 (including `SoftwareOpenH264` Auto/explicit/fallback), demuxer parsing and
@@ -306,5 +321,9 @@ Python builders; CMake configure + Ninja build with
    the full 2,460-tick `movie_70` smoke took 381.9 s wall on the host
    software renderer (a 1280x720 clear+overlay software raster per tick);
    console performance is unmeasured.
-6. Run the GitHub Actions `ps4-gnm` job end-to-end to validate the edited
-   `build-ps4-gnm.sh` + `fetch-openh264-ci.sh` path on Linux.
+6. Run the GitHub Actions `ps4-gnm`, `ps4-runtime` and `ps4-full-package`
+   jobs end-to-end to validate the edited `build-ps4-gnm.sh`,
+   `build-ps4-runtime.sh`, `build-ps4-full-package.sh` +
+   `fetch-openh264-ci.sh` paths on Linux (the fix05 production closure has
+   been syntax/configure/guard-checked locally but not Orbis-linked on this
+   Windows RDP; the Linux CI jobs are the first full Orbis link).

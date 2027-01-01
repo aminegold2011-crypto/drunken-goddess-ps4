@@ -40,6 +40,7 @@ RUNTIME_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-runtime.sh")
 CROSS_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-cross-compile.sh")
 CROSS_AUDIT_REL = Path("scripts/ps4/ci/ps4_cross_compile_audit.py")
 GNM_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-gnm.sh")
+OPENH264_FETCH_REL = Path("scripts/ps4/ci/fetch-openh264-ci.sh")
 GLSLANG_INSTALLER_REL = Path("scripts/ps4/ci/install-glslang-ci.sh")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
@@ -54,6 +55,7 @@ EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/build-ps4-cross-compile.sh",
     "scripts/ps4/ci/install-glslang-ci.sh",
     "scripts/ps4/ci/build-ps4-gnm.sh",
+    "scripts/ps4/ci/fetch-openh264-ci.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
     "scripts/ps4/ci/build-ps4-full-package.sh",
 )
@@ -67,6 +69,14 @@ GLSLANG_URL = (
     "16.7.0/glslang-16.7.0-linux-x86_64-release.tar.gz"
 )
 GLSLANG_ROOT = "/opt/pacbrew/ps4/glslang-16.7.0"
+OPENH264_VERSION = "v2.6.0"
+OPENH264_COMMIT = "652bdb7719f30b52b08e506645a7322ff1b2cc6f"
+OPENH264_SHA256 = "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85"
+OPENH264_URL = (
+    "https://github.com/cisco/openh264/archive/"
+    "652bdb7719f30b52b08e506645a7322ff1b2cc6f.tar.gz"
+)
+OPENH264_SRC = "/opt/pacbrew/ps4/openh264-2.6.0"
 LIBSSL11_URL = (
     "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/"
     "libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
@@ -227,6 +237,45 @@ def validate(root: Path) -> list[str]:
         if "GLSLANG_ROOT:-/opt/pacbrew/ps4/glslang-${GLSLANG_VERSION}" not in glslang_text:
             errors.append(
                 f"{GLSLANG_INSTALLER_REL} default GLSLANG_ROOT does not match workflow"
+            )
+
+    # Pinned Cisco OpenH264 v2.6.0 used by the PS4 Orbis software decoder
+    # (video smoke + fix05 production runtime/full-package ELFs).
+    oh264_version = str(env.get("OPENH264_VERSION", ""))
+    oh264_commit = str(env.get("OPENH264_COMMIT", ""))
+    oh264_sha = str(env.get("OPENH264_SHA256", ""))
+    oh264_url = str(env.get("OPENH264_URL", ""))
+    oh264_src = str(env.get("OPENH264_SRC", ""))
+    if oh264_version != OPENH264_VERSION:
+        errors.append(f"OPENH264_VERSION must be {OPENH264_VERSION}, got {oh264_version!r}")
+    if oh264_commit != OPENH264_COMMIT:
+        errors.append(f"OPENH264_COMMIT must be {OPENH264_COMMIT}, got {oh264_commit!r}")
+    if oh264_sha != OPENH264_SHA256:
+        errors.append(f"OPENH264_SHA256 must be {OPENH264_SHA256}, got {oh264_sha!r}")
+    if oh264_url != OPENH264_URL:
+        errors.append(f"OPENH264_URL must be {OPENH264_URL}, got {oh264_url!r}")
+    if oh264_url != f"https://github.com/cisco/openh264/archive/{oh264_commit}.tar.gz":
+        errors.append("OPENH264_URL must match the pinned OPENH264_COMMIT")
+    if oh264_src != OPENH264_SRC:
+        errors.append(f"OPENH264_SRC must be {OPENH264_SRC}, got {oh264_src!r}")
+    oh264_fetcher = root / OPENH264_FETCH_REL
+    if not oh264_fetcher.is_file():
+        errors.append(f"missing OpenH264 fetcher script: {OPENH264_FETCH_REL}")
+    else:
+        oh264_text = oh264_fetcher.read_text(encoding="utf-8")
+        for var, val in (
+            ("OPENH264_VERSION", oh264_version),
+            ("OPENH264_COMMIT", oh264_commit),
+            ("OPENH264_SHA256", oh264_sha),
+            ("OPENH264_SRC", oh264_src),
+        ):
+            if f'${{{var}:-{val}}}' not in oh264_text:
+                errors.append(
+                    f"{OPENH264_FETCH_REL} default {var} does not match workflow ({val})"
+                )
+        if "https://github.com/cisco/openh264/archive/${OPENH264_COMMIT}.tar.gz" not in oh264_text:
+            errors.append(
+                f"{OPENH264_FETCH_REL} does not build the pinned OpenH264 archive URL"
             )
 
     gnm_builder = root / GNM_BUILDER_REL
@@ -390,6 +439,41 @@ def validate(root: Path) -> list[str]:
         ]
         if not any("build-ps4-cross-compile.sh" in run for run in cross_runs):
             errors.append("ps4-cross-compile job does not run build-ps4-cross-compile.sh")
+
+    # fix05: every PS4 job that links a video-decoding ELF must fetch the
+    # pinned OpenH264 source; the production runtime/full-package builders must
+    # configure DG_VIDEO_ENABLE_OPENH264=ON and enforce the ELF closure.
+    for job_id in ("ps4-runtime", "ps4-gnm", "ps4-full-package"):
+        job = jobs.get(job_id)
+        if isinstance(job, dict):
+            runs = [
+                str(step.get("run", ""))
+                for step in (job.get("steps") or [])
+                if isinstance(step, dict)
+            ]
+            if not any("scripts/ps4/ci/fetch-openh264-ci.sh" in run for run in runs):
+                errors.append(
+                    f"{job_id} job does not fetch the pinned OpenH264 source "
+                    "(scripts/ps4/ci/fetch-openh264-ci.sh)"
+                )
+    for rel in (RUNTIME_BUILDER_REL, FULL_PACKAGE_BUILDER_REL):
+        builder = root / rel
+        if builder.is_file():
+            builder_text = builder.read_text(encoding="utf-8")
+            for needle in (
+                "OPENH264_SRC",
+                "build_openh264.py",
+                "-DDG_VIDEO_ENABLE_OPENH264=ON",
+                "ps4-openh264-software-decode",
+                "createPs4OpenH264DecodeHook",
+                "WelsCreateDecoder",
+                "video-closure.txt",
+            ):
+                if needle not in builder_text:
+                    errors.append(
+                        f"{rel} does not enforce the OpenH264 decode closure: "
+                        f"missing {needle}"
+                    )
 
     # Task s14: full app + asset bundle fake PKG pipeline (fixture default).
     full_job = jobs.get("ps4-full-package")
