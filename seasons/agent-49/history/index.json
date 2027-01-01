@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-49",
   "branch": "agent-49/session-log",
-  "latest": "20270101T041027Z-sesd30a1",
-  "updated_at": "2027-01-01T04:10:29Z",
+  "latest": "20270101T050356Z-sesd307d",
+  "updated_at": "2027-01-01T05:03:57Z",
   "seasons": [
     {
       "id": "20261231T134254Z-sesd33a9",
@@ -102,6 +102,20 @@
       "json": "history/20270101T041027Z-sesd30a1.json",
       "md_bytes": 829911,
       "json_bytes": 882909
+    },
+    {
+      "id": "20270101T050356Z-sesd307d",
+      "archived_at": "2027-01-01T05:03:56Z",
+      "session_id": "ses_d307d8cd3ffe072HCY4JGU21e6",
+      "title": "fix06 synthetic gameplay path removal",
+      "reason": "free_limit_replace",
+      "run_id": "53087029402",
+      "session_updated": "2027-01-01T05:03:53Z",
+      "message_count": 219,
+      "md": "history/20270101T050356Z-sesd307d.md",
+      "json": "history/20270101T050356Z-sesd307d.json",
+      "md_bytes": 1607259,
+      "json_bytes": 1710897
     }
   ]
 }
