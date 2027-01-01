@@ -1,0 +1,190 @@
+{
+  "bytes": 106429,
+  "canonical": true,
+  "checks": [
+    {
+      "detail": "770 records validated against dg-parity-trace-v1",
+      "id": "schema",
+      "ok": true
+    },
+    {
+      "id": "canonical",
+      "ok": true
+    },
+    {
+      "id": "source_port",
+      "ok": true
+    },
+    {
+      "id": "summary_ok",
+      "ok": true
+    },
+    {
+      "id": "header_screens_coverage",
+      "ok": true
+    },
+    {
+      "id": "state_screen_coverage",
+      "ok": true
+    },
+    {
+      "id": "boot_entry",
+      "ok": true
+    },
+    {
+      "id": "save_load_roundtrip",
+      "ok": true
+    },
+    {
+      "id": "cue_coverage",
+      "ok": true
+    }
+  ],
+  "covered_screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "pause",
+    "settings",
+    "save",
+    "load"
+  ],
+  "cues": {
+    "audio": 13,
+    "event": 596,
+    "input": 39,
+    "save": 8,
+    "ui": 32,
+    "video": 2
+  },
+  "errors": [],
+  "first_state_screen": "boot",
+  "header_screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "gameplay",
+    "search",
+    "result",
+    "save",
+    "load",
+    "settings",
+    "pause",
+    "video"
+  ],
+  "missing_header_screens": [],
+  "missing_state_screens": [],
+  "pass": true,
+  "record_counts": {
+    "audio": 13,
+    "event": 596,
+    "header": 1,
+    "input": 39,
+    "save": 8,
+    "score": 4,
+    "state": 74,
+    "summary": 1,
+    "ui": 32,
+    "video": 2
+  },
+  "records": 770,
+  "required_cue_types": [
+    "input",
+    "event",
+    "audio",
+    "video",
+    "ui",
+    "save"
+  ],
+  "required_screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "pause",
+    "settings",
+    "save",
+    "load"
+  ],
+  "save_load": {
+    "loads": [
+      {
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "size": 4623,
+        "slot": "GameData"
+      },
+      {
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData"
+      },
+      {
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings"
+      }
+    ],
+    "matches": [
+      {
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "size": 4623,
+        "slot": "GameData"
+      },
+      {
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData"
+      },
+      {
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings"
+      }
+    ],
+    "saves": [
+      {
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "size": 4623,
+        "slot": "GameData"
+      },
+      {
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData"
+      },
+      {
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings"
+      }
+    ],
+    "unmatched_loads": []
+  },
+  "scenario": "p20.full_playthrough",
+  "schema": "dg-p20-trace-check-v1",
+  "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "source": "port",
+  "state_screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "gameplay",
+    "search",
+    "result",
+    "save",
+    "load",
+    "settings",
+    "pause",
+    "video"
+  ],
+  "tick_rate": 60,
+  "tool_version": "p20-trace-tool-v1",
+  "trace": "port"
+}

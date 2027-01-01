@@ -1,0 +1,32 @@
+PASS exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (expected 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)
+PASS image base 0x140000000 (expected 0x140000000)
+PASS RestartMainGame prologue + [0x58]/[0x458] guards @ 0x144df5ed0 (39 bytes): matched
+PASS RestartMainGame sets [0x459]=1 and calls vtable+0x2f8 EndGamePhase @ 0x144df5ef8 (13 bytes): matched
+PASS RestartMainGame loads both actor slots [rdi+0xb0]/[rdi+0xb8] @ 0x144df5f05 (29 bytes): matched
+PASS RestartMainGame loop clears [status+0x120] and calls 0x144dab010 @ 0x144df5f22 (48 bytes): matched
+PASS RestartMainGame advances 8-byte slot pointer and loops while < end @ 0x144df5f4e (14 bytes): matched
+PASS 0x144dab010 current=+0x124/save prev +0x128/max(0,edx)=0/prev=0 @ 0x144dab016 (45 bytes): matched
+PASS 0x144dab010 prev-store guard test r8b,r8b / jne / store @ 0x144dab032 (17 bytes): matched
+PASS 0x144dab010 max<=0 path pct+0x130=0 and state+0x1a0=0 @ 0x144dab08d (18 bytes): matched
+PASS Drink apply current>=max guard and +0x120=1 store @ 0x144daa389 (32 bytes): matched
+PASS RestartMainGame loop calls status hydrate 0x144dab010 @ 0x144df5f49: e8 c2 50 fb ff -> target 0x144dab010
+PASS RestartMainGame null actor skips reset (je 0x144df5f4e) @ 0x144df5f28: 74 24 -> target 0x144df5f4e
+PASS RestartMainGame null status skips reset (je 0x144df5f4e) @ 0x144df5f34: 74 18 -> target 0x144df5f4e
+PASS RestartMainGame loop repeats for the second actor slot @ 0x144df5f5a: 75 c6 -> target 0x144df5f22
+PASS 0x144dab010 r8b!=0 skips prev=0 store (with r8b=0 stores 0) @ 0x144dab035: 75 06 -> target 0x144dab03d
+PASS 0x144dab010 max<=0 jumps to zero pct/state path 0x144dab08d @ 0x144dab045: 7e 46 -> target 0x144dab08d
+PASS Drink apply safe path jumps past +0x120=1 store (0x144daa46a) @ 0x144daa395: 0f 8c cf 00 00 00 -> target 0x144daa46a
+PASS BustBoth T27 restart body sets start_game_phase_restart after recording restart_main_game
+FAIL RestartMainGame body resets player_intoxication: 'c.player_intoxication = 0;'
+FAIL RestartMainGame body resets fam_intoxication: 'c.fam_intoxication = 0;'
+FAIL RestartMainGame body resets last_player_busted: 'c.last_player_busted = false;'
+FAIL RestartMainGame body resets last_fam_busted: 'c.last_fam_busted = false;'
+FAIL RestartMainGame body resets overkill_excess: 'c.overkill_excess = 0;'
+FAIL RestartMainGame body resets battle_alcohol_score: 'c.battle_alcohol_score = 0;'
+FAIL all six actor-status mirrors reset inside the plan.runs_restart_main_game body before T27 flag
+PASS decoded CS_Battle_Draw commands (CalcVictoryCoinReward/AddCoin/HideCoinUI) execute before the RestartMainGame reset
+PASS NativeScriptEffects models both {+0xb0,+0xb8} slot resets (inner[0x120]=0 + 0x144dab010)
+PASS CheerState publishes live player busted flag
+FAIL evaluate_session_victory_coin forwards ctx.last_player_busted
+FAIL regression test present: fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags
+Summary: 22/31 checks passed, 9 failed

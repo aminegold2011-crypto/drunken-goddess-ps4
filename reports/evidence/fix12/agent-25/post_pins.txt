@@ -1,0 +1,25 @@
+fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a25\work\wt_fix12_final_a25 build=C:\dgps4-a25\work\build_fix12_final_a25
+r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+  p20 counter session_entries=598
+  p20 counter session_ticks=153
+  p20 counter session_trace_hash=84d8b725fc947348
+  p20 counter script_executions=56
+  p20 counter script_commands_executed=974
+  p20 counter audio_cue_records=13
+  p20 counter audio_cue_bgm=4
+  p20 counter audio_cue_one_shot=9
+  p20 counter audio_cue_scripts=4
+artifact analysis/gameplay/r15_full_round_trace.txt: OK
+artifact analysis/parity/p20_full_playthrough.trace.jsonl: OK
+artifact analysis/parity/p20_trace_golden.json: OK
+pins: 54 checked, 0 stale/missing
+advisory legacy pin literals outside refreshed files: 10
+  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:113 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:198 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:199 (571eb369dfbe3c52)

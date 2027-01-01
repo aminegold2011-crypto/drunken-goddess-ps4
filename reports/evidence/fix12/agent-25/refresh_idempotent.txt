@@ -1,0 +1,8 @@
+fix12 pin refresh idempotence check (agent-25)
+repo=C:\dgps4-a25\repo
+head=8c854b641c3e3c52cb91d1ac5baef25ca3729456
+command: python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir C:\dgps4-a25\work\build_fix12_final_a25 --refresh
+exit=0
+summary tail: verdict=PASS; pins=54 checked, 0 stale/missing; artifacts OK; refresh wrote no byte changes
+git status --short after refresh: (empty)
+git diff --stat after refresh: (empty)

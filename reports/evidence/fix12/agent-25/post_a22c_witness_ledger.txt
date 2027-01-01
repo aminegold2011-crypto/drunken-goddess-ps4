@@ -1,0 +1,7 @@
+F6 witness ledger verdict: PASS
+base rows: 64 counts: new=49 continue=4 empty=11
+agent22 probe ok=True rows=32 extra=13
+agent40 probe ok=True outcome_rows=16 counts={'': 8, 'From=NewGame?': 6, 'From=Continue?': 2}
+cpp witness checked=True observed='fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11'
+wrote: work/a22c_ledger.json
+wrote: work/a22c_ledger.txt
