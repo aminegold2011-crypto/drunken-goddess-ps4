@@ -1,0 +1,605 @@
+{
+  "schema": "dgps4.p95.agent10-elf-entry-scoring-audit.v1",
+  "task": "p95",
+  "subtask": "P95-05 final ELF/entry/scoring evidence audit",
+  "agent": 10,
+  "generated_utc": "2027-01-01T00:53:10Z",
+  "candidate": {
+    "head": "3cba561c1c341bdf5e15384c9c3bb89177056f63",
+    "branch": "agent-10/help-p95",
+    "tracked_dirty_files": 0,
+    "untracked_entries": 0,
+    "status_porcelain": []
+  },
+  "tool": {
+    "path": "tools/ps4/release_gate/p95_elf_entry_scoring_audit_agent10.py",
+    "sha256": "6c7825f9db7bde0fb4a526459d73f593ea1f22c5b15531774d5821aa48da41ad"
+  },
+  "p86_scoring": {
+    "commit": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "commit_exists": true,
+    "is_ancestor_of_candidate": true,
+    "source_files": {
+      "src/gameplay/scoring.h": {
+        "p86_blob": "2474974cc07ff0c98fea473ea0d3dce1357a3682",
+        "head_blob": "2474974cc07ff0c98fea473ea0d3dce1357a3682",
+        "identical": true
+      },
+      "src/gameplay/scoring.cpp": {
+        "p86_blob": "e3b37d65c489d9d2b39775a313147d3d3ec97ee4",
+        "head_blob": "e3b37d65c489d9d2b39775a313147d3d3ec97ee4",
+        "identical": true
+      },
+      "src/gameplay/scoring_data.inc": {
+        "p86_blob": "42f63b3522da02a22e9101a3ceeaca43cc24a11c",
+        "head_blob": "42f63b3522da02a22e9101a3ceeaca43cc24a11c",
+        "identical": true
+      },
+      "src/gameplay/scoring_recovered.h": {
+        "p86_blob": "643523f80a24b035d175cfa40d9bbde29b3adbb0",
+        "head_blob": "643523f80a24b035d175cfa40d9bbde29b3adbb0",
+        "identical": true
+      },
+      "src/gameplay/scoring_recovered.cpp": {
+        "p86_blob": "cb25861006bcd5f4edfe5f479f362725bb7feb54",
+        "head_blob": "cb25861006bcd5f4edfe5f479f362725bb7feb54",
+        "identical": true
+      },
+      "src/gameplay/scoring_recovered_data.inc": {
+        "p86_blob": "0e10a74859e4976c3ad97ed88a51bb0bb8f7a384",
+        "head_blob": "0e10a74859e4976c3ad97ed88a51bb0bb8f7a384",
+        "identical": true
+      },
+      "src/gameplay/scoring_vector_runner.h": {
+        "p86_blob": "0ced50495e872ca5961a20809b1a0b72808f9223",
+        "head_blob": "0ced50495e872ca5961a20809b1a0b72808f9223",
+        "identical": true
+      },
+      "src/gameplay/scoring_vector_runner.cpp": {
+        "p86_blob": "c7790b98b17917efed8f10c81b372424c978ccd8",
+        "head_blob": "c7790b98b17917efed8f10c81b372424c978ccd8",
+        "identical": true
+      },
+      "src/scoring_ui/scoring_ui.h": {
+        "p86_blob": "ca5274047a451ff7ded31ab733310360bf6e296a",
+        "head_blob": "ca5274047a451ff7ded31ab733310360bf6e296a",
+        "identical": true
+      },
+      "src/scoring_ui/scoring_ui.cpp": {
+        "p86_blob": "6b796b1a6fee53b9e6c898554a67b54ffc8b63a8",
+        "head_blob": "6b796b1a6fee53b9e6c898554a67b54ffc8b63a8",
+        "identical": true
+      },
+      "src/scoring_ui/recovered_result_composition.h": {
+        "p86_blob": "965b75032d739af5988d8fa928dfa79b0150c8ed",
+        "head_blob": "965b75032d739af5988d8fa928dfa79b0150c8ed",
+        "identical": true
+      },
+      "src/scoring_ui/recovered_result_composition.cpp": {
+        "p86_blob": "bb41bb832aecbfc775f30da70c957e1b5ad0c979",
+        "head_blob": "bb41bb832aecbfc775f30da70c957e1b5ad0c979",
+        "identical": true
+      }
+    },
+    "source_files_total": 12,
+    "source_files_identical": 12,
+    "all_scoring_sources_identical": true,
+    "p07_validate_original_exe": {
+      "executed": true,
+      "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "exe_sha256_matches_expected": true,
+      "rc": 0,
+      "checks": {
+        "data_hashes_5_5": true,
+        "vectors_414_414": true,
+        "dossier_30_30": true,
+        "constants_111_111": true,
+        "exe_88_88_14_14": true,
+        "overall_pass": true
+      },
+      "stdout_tail": [
+        "[data]     hashes 5/5 PASS",
+        "[vectors]  414/414 PASS units=30",
+        "[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS",
+        "[constants] 111/111 PASS",
+        "[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+        "           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000",
+        "OVERALL PASS"
+      ]
+    },
+    "conformance_harness": {
+      "executed": true,
+      "harness": "C:\\dgps4-a10\\work\\build-refresh-p87\\bin\\dg_p16_agent5_scoring_conformance.exe",
+      "rc": 0,
+      "p07_414": {
+        "total": 414,
+        "passed": 414,
+        "failed": 0
+      },
+      "extra_72": {
+        "total": 72,
+        "passed": 72,
+        "failed": 0
+      },
+      "result_pass": true,
+      "stdout_tail": [
+        "[harness] exec: C:\\dgps4-a10\\work\\build-refresh-p87\\bin\\dg_p16_agent5_scoring_conformance.exe --vectors C:\\dgps4-a10\\repo\\analysis\\gameplay\\scoring_vectors.json --extra-vectors C:\\dgps4-a10\\repo\\analysis\\gameplay\\p16_agent5_extra_vectors.json",
+        "[harness] exit=0 records=486 parse_errors=0",
+        "[compare:p07_414] total=414 passed=414 failed=0 missing=0 extra=0 float_near_miss=0",
+        "[compare:p07_414] PASS 414/414 exact expected conformance",
+        "[compare:extra] total=72 passed=72 failed=0 missing=0 extra=0 float_near_miss=0",
+        "[compare:extra] PASS 72/72 exact expected conformance",
+        "[result] PASS"
+      ]
+    },
+    "negative_control_tampered_scoring_vector": {
+      "mutation": "first extra vector A5_X01_cum_hard_synth_mixed_override3 expected[0] 0 -> 1",
+      "rc": 1,
+      "extra_result": {
+        "total": 72,
+        "passed": 71,
+        "failed": 1
+      },
+      "detected": true
+    }
+  },
+  "p91_entry": {
+    "commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "commit_exists": true,
+    "is_ancestor_of_candidate": true,
+    "integration_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+    "integration_commit_exists": true,
+    "integration_commit_is_ancestor_of_candidate": false,
+    "src/ps4_app/runtime_entry_flow.cpp": {
+      "present": true,
+      "head_sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d",
+      "head_blob": "2116dbfec9b7f74a9c8445526d31545b9b0ab1ef",
+      "p91_blob": null,
+      "p93_integration_blob": "2116dbfec9b7f74a9c8445526d31545b9b0ab1ef"
+    },
+    "src/ps4_app/ps4_entry.cpp": {
+      "present": true,
+      "head_sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8",
+      "head_blob": "9d8061bd4693b92bd1872736d79a1d5300acd382",
+      "p91_blob": "4d899c4512a7138d5ca95473350fd1b346ec80a9",
+      "p93_integration_blob": "a19b8ff94e5b8bb723906b550ba83774e10120a0"
+    },
+    "runtime_entry_flow_matches_p93_integration": true,
+    "ps4_entry_matches_p93_integration": false,
+    "entry_source_tokens": {
+      "src/ps4_app/ps4_entry.cpp": {
+        "present": true,
+        "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8",
+        "console-commands-check": 0,
+        "simulate-fatal": 2,
+        "console_commands_check": 2,
+        "simulate_fatal": 1,
+        "RuntimeEngine": 7,
+        "run_console_commands_check_cli": 1
+      },
+      "src/core/cli.cpp": {
+        "present": true,
+        "sha256": "51e9669a5a1a8769158058259a08619fc7f721d019b15cca481926b007711abc",
+        "console-commands-check": 3,
+        "simulate-fatal": 3,
+        "console_commands_check": 2,
+        "simulate_fatal": 2,
+        "RuntimeEngine": 0,
+        "run_console_commands_check_cli": 0
+      },
+      "src/ps4_app/device_markers.h": {
+        "present": true,
+        "sha256": "6eb5a0b579dc7f6c6aca18a72a22b64544b7cf7309c92da3f16cb9f40d85faa9",
+        "console-commands-check": 0,
+        "simulate-fatal": 2,
+        "console_commands_check": 3,
+        "simulate_fatal": 0,
+        "RuntimeEngine": 0,
+        "run_console_commands_check_cli": 1
+      },
+      "src/ps4_app/device_markers.cpp": {
+        "present": true,
+        "sha256": "6aa92f0871bf1ee92d71637f6488917284637ed557f2ca4fa1c498aebc6017c1",
+        "console-commands-check": 0,
+        "simulate-fatal": 0,
+        "console_commands_check": 4,
+        "simulate_fatal": 0,
+        "RuntimeEngine": 0,
+        "run_console_commands_check_cli": 1
+      },
+      "src/ps4_app/runtime_entry_flow.cpp": {
+        "present": true,
+        "sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d",
+        "console-commands-check": 0,
+        "simulate-fatal": 0,
+        "console_commands_check": 0,
+        "simulate_fatal": 0,
+        "RuntimeEngine": 1,
+        "run_console_commands_check_cli": 0
+      }
+    },
+    "p28_console_command_support_from_source": {
+      "ps4_entry_has_console_commands_check_option": true,
+      "ps4_entry_has_simulate_fatal_option": true,
+      "ps4_entry_calls_run_console_commands_check_cli": true,
+      "ps4_entry_literal_console-commands-check_token": false,
+      "ps4_entry_literal_simulate-fatal_token": true,
+      "cli_cpp_parses_both_flags": true,
+      "note": "The bundle p28 source check searches ps4_entry.cpp for literal flag strings; the flags are parsed in src/core/cli.cpp and consumed via options.console_commands_check / options.simulate_fatal in ps4_entry.cpp. Observed ELF binaries also contain both literal flag strings."
+    },
+    "host_test_binaries": {
+      "dg_ps4_runtime_entry_flow_tests.exe": {
+        "executed": true,
+        "rc": 0,
+        "summary": [
+          "dg_ps4_runtime_entry_flow_tests: PASS (telemetry log: C:\\Users\\RDP\\AppData\\Local\\Temp\\dg_p92_entry_flow_telemetry.log)"
+        ]
+      },
+      "dg_ps4_runtime_real_flow_tests.exe": {
+        "executed": true,
+        "rc": 0,
+        "summary": [
+          "[test] real_host_runtime_flow_with_telemetry",
+          "[real-flow] boot=Title boot_writes=2 flow_final=gameplay score=30 pause_opens=1 settings_opens=1 round_hash=be9a6e1aeb039f74 search_result=2 save_loads=1 telemetry_coverage=9/9",
+          "dg_ps4_runtime_real_flow_tests: all checks passed"
+        ]
+      },
+      "dg_ps4_runtime_engine_tests.exe": {
+        "executed": true,
+        "rc": 0,
+        "summary": [
+          "dg_ps4_runtime_engine_tests: PASS"
+        ]
+      },
+      "dg_scoring_tests.exe": {
+        "executed": true,
+        "rc": 0,
+        "summary": [
+          "[ RUN  ] end_to_end_growth_transition_and_event_helpers",
+          "[  OK  ] end_to_end_growth_transition_and_event_helpers",
+          "Summary: 17/17 tests passed, 0 failed checks"
+        ]
+      },
+      "dg_scoring_recovered_tests.exe": {
+        "executed": true,
+        "rc": 0,
+        "summary": [
+          "scoring recovered conformance vectors: 414/414 matched (0 failed)",
+          "scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed"
+        ]
+      },
+      "dg_scoring_ui_tests.exe": {
+        "executed": true,
+        "rc": 0,
+        "summary": [
+          "[ RUN  ] overkill_is_data_only_because_widget_tree_is_empty",
+          "[  OK  ] overkill_is_data_only_because_widget_tree_is_empty",
+          "Summary: 11/11 tests passed, 0 failed checks"
+        ]
+      }
+    }
+  },
+  "p92_elf_evidence": {
+    "build_info": {
+      "sha256": "90a2660e19391a94f3cc9bc135dbc4babd499ca8e5643075c00b53be2882cce3",
+      "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+      "elf_bytes": 7950664,
+      "elf_sha256_matches_pinned": true,
+      "elf_bytes_matches_pinned": true,
+      "oelf_sha256": "d625fe3b03174ecf312a854ebba60c2961961edcc667d2bd0b38062b306251f7",
+      "eboot_sha256": "9c01f33410d882827a1f45f299de09da91c79cc1fbea5a2aeebaa0d5d90e0008",
+      "pkg_sha256": "d5df89cdebe8cc91e88715b9d876dd730ca267d97b2a1b9f1fb4fc5e65111c93",
+      "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+    },
+    "audits": {
+      "audit_verify.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 22,
+        "checks_total": 22,
+        "failed_checks": []
+      },
+      "audit_source.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 10,
+        "checks_total": 10,
+        "failed_checks": []
+      },
+      "audit_state.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 5,
+        "checks_total": 5,
+        "failed_checks": []
+      },
+      "audit_elf.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 7,
+        "checks_total": 7,
+        "failed_checks": []
+      },
+      "p91_verify.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 19,
+        "checks_total": 19,
+        "failed_checks": []
+      }
+    },
+    "all_audits_passed": true,
+    "sha256sums_check": {
+      "entries": 21,
+      "committed_ok": 5,
+      "committed_mismatch": 2,
+      "not_committed": 14,
+      "mismatches": [
+        {
+          "file": "drunken_goddess.readelf-header.txt",
+          "expected": "196e58d2f2d27063c61836013a8518a37b9689dd1b66f8e424dbfdef607cb055",
+          "actual": "bc6080940400e616f3dc9eae0b8bdb3c62ac83adcc50c8f94239cb6d1ed1dc6e",
+          "bytes": 983
+        },
+        {
+          "file": "shader-manifest.json",
+          "expected": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "actual": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+          "bytes": 2954
+        }
+      ],
+      "missing": [
+        "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "drunken_goddess.elf",
+        "drunken_goddess.oelf",
+        "drunken_goddess.eboot.bin",
+        "drunken_goddess.pkg-build.txt",
+        "create-fself.log",
+        "icon.log",
+        "cmake-configure.log",
+        "cmake-build.log",
+        "app0/assets/shaders/clear.frag.sb",
+        "app0/assets/shaders/dg_2d.vert.sb",
+        "app0/assets/shaders/dg_2d.frag.sb",
+        "app0/assets/shaders/tri_static.vert.sb",
+        "app0/assets/shaders/tri_static.frag.sb"
+      ]
+    },
+    "committed_evidence_self_consistent": false,
+    "negative_control_tampered_p92_sha256sums": {
+      "mutation": "flip first hex digit of build-info.txt expected sha256",
+      "tampered_line_found": true,
+      "bad_after_tamper": 3,
+      "bad_before_tamper": 2,
+      "detected": true
+    }
+  },
+  "p93_final_elf_evidence": {
+    "final_elf_build_info": {
+      "sha256": "18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f",
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "elf_bytes": 8424520,
+      "elf_matches_pinned": true,
+      "base_commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+      "integration_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+      "upstream_base_p95": "44401792 (p95 candidate)",
+      "components": [
+        "p95 base 44401792",
+        "a15 RuntimeEngine + fail-fast ports (f964d46c/dc04093e)",
+        "a23 p91 runtime entry wiring (6d4211a)",
+        "a48/p92 input-driven router + Ps4RuntimePorts::inputState (from 078516f5)",
+        "p29 device_markers",
+        "p86 recovered result composition"
+      ],
+      "notes": [
+        "a48 p92 ELF d6942f9a was built on the old p28 chain (2e0d4475) without p29 device_markers / p86 recovered_result_composition and with bundle-v2-mismatched data/config.",
+        "a23 p91 ELF 931aa31a on the p95 base had auto-advancing demo flow (7 transitions with no input, exit after 8 frames); a16/a14 flagged it as not publishable.",
+        "This integration patch applies a48 input-driven flow router (Confirm/Cancel/Menu/TabRight fresh edges, Quit only on explicit input) to the p95+a15+a23 tree and exposes Ps4RuntimePorts::inputState(); strict audits pass 10/10 source + 7/7 ELF."
+      ]
+    },
+    "base_commit_is_ancestor_of_candidate": true,
+    "integration_commit_is_ancestor_of_candidate": false,
+    "integration_commit_exists": true,
+    "canonical_source_commit_is_ancestor_of_candidate": true,
+    "canonical_fixed_build_peer_report": {
+      "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "canonical_elf_bytes": 8561560,
+      "canonical_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "canonical_pkg_bytes": 2784952320,
+      "canonical_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "canonical_source_commit_exists": true,
+      "canonical_source_commit_is_ancestor_of_candidate": true,
+      "build_input_files_changed_since_canonical_build": [
+        "src/playthrough/playthrough.cpp"
+      ],
+      "build_inputs_equal_candidate": false,
+      "peer_evidence_refs_observed": [
+        "origin/agent-44/help-p93",
+        "origin/agent-48/help-p93",
+        "origin/agent-25/help-p93",
+        "origin/agent-33/help-p95"
+      ],
+      "committed_evidence_pins_old_elf_be81fbd2": true,
+      "committed_evidence_updated_to_canonical": false,
+      "note": "Canonical fixed single-file PKG c1d9a22a / ELF a1b86d9f was built from candidate-lineage commit 5ad3c14a and reported/uploaded by peers after the committed p93 evidence was written; it is not yet anchored in committed evidence on this branch."
+    },
+    "built_tree_equals_candidate_ps4_entry": false,
+    "built_tree_matches_candidate_head": false,
+    "audits": {
+      "audit_source_elfsrc.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 10,
+        "checks_total": 10,
+        "failed_checks": []
+      },
+      "audit_elf.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 7,
+        "checks_total": 7,
+        "failed_checks": []
+      },
+      "p91_verify_elf.json": {
+        "present": true,
+        "passed": true,
+        "checks_passed": 2,
+        "checks_total": 2,
+        "failed_checks": []
+      }
+    },
+    "all_audits_passed": true,
+    "artifact_verification": {
+      "present": true,
+      "verdict": "PASS",
+      "ok": true,
+      "mode": "release",
+      "checks_total": 161,
+      "checks_passed": 161,
+      "checks_failed": 0,
+      "package": {
+        "bytes": 2578644992,
+        "magic": "7f434e54",
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e"
+      },
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "elf_bytes": "8424520",
+      "generated_utc": "2026-12-30T18:35:35Z"
+    },
+    "negative_control_shader_path_classifier": {
+      "bad_probe_verdict": "HOST_MANGLED_SHADER_DIR_REJECT",
+      "good_probe_verdict": "CLEAN_APP0_SHADER_DIR",
+      "detected": true
+    },
+    "negative_control_tampered_p93_audit": {
+      "mutation": "set audit_source_elfsrc.json passed=False in memory",
+      "detected": true
+    },
+    "observed_p93_candidate_elf": {
+      "present": true,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_a10_gate\\a48_artifacts\\p93_out_drunken_goddess.elf",
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "magic": "7f454c46",
+      "boot_path_tokens": {
+        "blueprint_probe.json": 1,
+        "extracted/event_scripts/title.json": 1,
+        "video_inventory.json": 2,
+        "prepared_movies_manifest.json": 6
+      },
+      "entry_tokens": {
+        "console-commands-check": 3,
+        "simulate-fatal": 5,
+        "RuntimeEngine": 101,
+        "run_console_commands_check_cli": 1
+      },
+      "shader_path": {
+        "host_token_counts": {
+          "C:/Program Files/Git": 1,
+          "C:/Program Files": 1,
+          "Program Files": 1
+        },
+        "clean_app0_token_count": 1,
+        "clean_app0_nul_wrapped_count": 0,
+        "verdict": "HOST_MANGLED_SHADER_DIR_REJECT"
+      },
+      "mtime_utc": "2027-01-01T00:39:04Z",
+      "matches_p93_evidence_elf": true,
+      "shader_path_clean": false,
+      "rejected_host_mangled_shader_dir": true
+    },
+    "observed_fixed_rebuild_elf": {
+      "present": true,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_a10_gate\\a48_artifacts\\p93_fixed_drunken_goddess.elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "magic": "7f454c46",
+      "boot_path_tokens": {
+        "blueprint_probe.json": 1,
+        "extracted/event_scripts/title.json": 1,
+        "video_inventory.json": 2,
+        "prepared_movies_manifest.json": 6
+      },
+      "entry_tokens": {
+        "console-commands-check": 3,
+        "simulate-fatal": 5,
+        "RuntimeEngine": 101,
+        "run_console_commands_check_cli": 1
+      },
+      "shader_path": {
+        "host_token_counts": {
+          "C:/Program Files/Git": 0,
+          "C:/Program Files": 0,
+          "Program Files": 0
+        },
+        "clean_app0_token_count": 1,
+        "clean_app0_nul_wrapped_count": 1,
+        "verdict": "CLEAN_APP0_SHADER_DIR"
+      },
+      "mtime_utc": "2027-01-01T00:39:05Z",
+      "matches_canonical_fixed_elf": true,
+      "shader_path_clean": true,
+      "evidence_pinned_in_candidate": true,
+      "note": "Observed canonical fixed ELF a1b86d9f (peer-reported single-file PKG c1d9a22a built from 5ad3c14a); not yet referenced by committed evidence on this branch"
+    }
+  },
+  "final_gate_evidence_scan": {
+    "evidence_dir": "C:\\dgps4-a10\\repo\\analysis\\release_gate\\final",
+    "exists": true,
+    "files_scanned": 45,
+    "tokens": {
+      "p92_elf_d6942f9a": {
+        "count_files": 0,
+        "examples": []
+      },
+      "p91_commit_6d4211a": {
+        "count_files": 1,
+        "examples": [
+          "analysis/release_gate/final/branch_heads.json"
+        ]
+      },
+      "p86_commit_3249452b": {
+        "count_files": 1,
+        "examples": [
+          "analysis/release_gate/final/branch_heads.json"
+        ]
+      },
+      "p93_elf_be81fbd2": {
+        "count_files": 0,
+        "examples": []
+      },
+      "p93_pkg_50899a05": {
+        "count_files": 0,
+        "examples": []
+      },
+      "published_v2_elf_796913c1": {
+        "count_files": 1,
+        "examples": [
+          "analysis/release_gate/final/doc_audit_agent8.json"
+        ]
+      },
+      "fixed_elf_a1b86d9f": {
+        "count_files": 0,
+        "examples": []
+      },
+      "canonical_pkg_c1d9a22a": {
+        "count_files": 0,
+        "examples": []
+      }
+    }
+  },
+  "blockers": [
+    "p92 committed SHA256SUMS has mismatching committed metadata files",
+    "p93 committed-evidence ELF build commit ef7b95f4 (be81fbd2) is not an ancestor of candidate HEAD",
+    "p93 committed-evidence ELF source tree does not equal candidate HEAD",
+    "p93 committed final_elf_build_info.json pins old ELF be81fbd2; canonical fixed ELF a1b86d9f / single-file PKG c1d9a22a is not anchored in committed evidence on this branch",
+    "canonical fixed ELF a1b86d9f was built from 5ad3c14a, whose build inputs differ from candidate HEAD: src/playthrough/playthrough.cpp (final artifact must be rebuilt and re-verified from the final tree)",
+    "p93 committed-evidence ELF be81fbd2 is rejected: host-mangled shader dir token C:/Program Files/Git/app0/assets/shaders present and 0 clean NUL-wrapped /app0 tokens",
+    "final gate evidence dir contains no reference to committed-evidence ELF be81fbd2",
+    "final gate evidence dir contains no reference to canonical fixed ELF a1b86d9f",
+    "final gate evidence dir contains no reference to canonical single-file PKG c1d9a22a"
+  ],
+  "verdict": "BLOCKED"
+}
