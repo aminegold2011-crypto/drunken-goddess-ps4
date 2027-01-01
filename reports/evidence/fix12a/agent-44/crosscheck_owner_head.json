@@ -1,0 +1,181 @@
+{
+  "tool": "fix12a_agent44_overkill_busted_crosscheck",
+  "label": "owner-head-91579662",
+  "repo": "C:\\dgps4-a44\\repo",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "checks_total": 42,
+  "passed": 24,
+  "failed": 18,
+  "verdict": "FAIL",
+  "results": [
+    {
+      "ok": true,
+      "detail": "original exe present: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+    },
+    {
+      "ok": true,
+      "detail": "exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 == 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "ok": true,
+      "detail": "image base 0x140000000 == 0x140000000"
+    },
+    {
+      "ok": true,
+      "detail": "exe is_fam_overkill.player_status_0x120_cmp_je_mov_xor @ 0x144df273c: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe is_fam_overkill.excess_vs_margin_and_busted_false_branch @ 0x144df275f: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe is_fam_overkill.margin_clamp_min1 @ 0x144df270d: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe is_fam_overkill.default_margin_10 @ 0x144df271f: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe calc_victory_coin_reward.isfamoverkill_false_skip_branch @ 0x144ded355: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe calc_victory_coin_reward.overkill_rule_field_0xf0_cdo5 @ 0x144ded378: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe calc_victory_coin_reward.overkill_imul_add_base @ 0x144ded393: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe calc_victory_coin_reward.no_overkill_base_path @ 0x144ded3a1: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe drink_apply.bust_guard_cmp_current_vs_max @ 0x144daa389: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe drink_apply.set_busted_byte_0x120_on_bust @ 0x144daa3a2: matched"
+    },
+    {
+      "ok": true,
+      "detail": "exe is_fam_overkill.calls_get_excess_alcohol @ 0x144df26f5: e8 d6 7d fb ff targets 0x144daa4d0"
+    },
+    {
+      "ok": true,
+      "detail": "exe calc_victory_coin_reward.calls_is_fam_overkill @ 0x144ded350: e8 5b 53 00 00 targets 0x144df26b0"
+    },
+    {
+      "ok": true,
+      "detail": "exe calc_victory_coin_reward.calls_get_excess_alcohol @ 0x144ded367: e8 64 d1 fb ff targets 0x144daa4d0"
+    },
+    {
+      "ok": true,
+      "detail": "scoring_vectors.json present (C:\\dgps4-a44\\repo\\analysis\\gameplay\\scoring_vectors.json)"
+    },
+    {
+      "ok": true,
+      "detail": "H7_U08_005_victory_reward_overkill: expected overkill=True reward=240, committed={'alcohol_sum': 70, 'base': 240, 'multiplier': 2, 'overkill': True, 'pre_multiplier_reward': 240, 'reward': 240}, independent_ref=240"
+    },
+    {
+      "ok": true,
+      "detail": "H7_U08_006_victory_reward_overkill_blocked_by_status: expected overkill=False reward=140, committed={'alcohol_sum': 70, 'base': 140, 'multiplier': 2, 'overkill': False, 'pre_multiplier_reward': 140, 'reward': 140}, independent_ref=140"
+    },
+    {
+      "ok": true,
+      "detail": "H9_U10_007 overkill with status byte 1 -> false"
+    },
+    {
+      "ok": true,
+      "detail": "bar_rule_vectors V125: target_busted=False expect=True (got [10, True, True, True, False, False, 0] -> True)"
+    },
+    {
+      "ok": true,
+      "detail": "bar_rule_vectors V128: target_busted=True expect=False (got [10, True, True, True, True, False, 0] -> False)"
+    },
+    {
+      "ok": true,
+      "detail": "BustBoth arithmetic: fam 16/6 + player 15 (sum 31, excess 10) -> busted base 62, non-busted 112"
+    },
+    {
+      "ok": true,
+      "detail": "Facade arithmetic: alcohol_score 42, excess 12 -> non-busted 144, busted 84"
+    },
+    {
+      "ok": false,
+      "detail": "scoring.h: VictoryCoinInput declares player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "scoring.h: evaluate_overkill declares bool player_busted parameter"
+    },
+    {
+      "ok": false,
+      "detail": "scoring.cpp: evaluate_overkill definition accepts player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "scoring.cpp: evaluate_victory_coin_reward status byte_0x120 driven by input.player_busted (not hardcoded 0)"
+    },
+    {
+      "ok": false,
+      "detail": "scoring.cpp: evaluate_overkill status byte_0x120 driven by player_busted (not hardcoded 0)"
+    },
+    {
+      "ok": false,
+      "detail": "main_game_session.cpp CheerState: player_busted resolved before evaluate_overkill and forwarded"
+    },
+    {
+      "ok": false,
+      "detail": "main_game_session.cpp CheerState: last_player_busted published before overkill observer callbacks"
+    },
+    {
+      "ok": false,
+      "detail": "main_game_session.cpp evaluate_session_victory_coin: forwards ctx.last_player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "main_game_session.cpp full-round: StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "condition_providers.cpp: apply_fam_overkill forwards player_busted to evaluate_overkill"
+    },
+    {
+      "ok": false,
+      "detail": "condition_providers.hpp: apply_fam_overkill declaration gains player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "event_router: apply_battle_overkill accepts/forwards player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "runtime_engine.cpp: observer passes ctx.last_player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "scoring_ui: bind_overkill accepts player_busted and sets player_status_byte_0x120"
+    },
+    {
+      "ok": false,
+      "detail": "tests/gameplay/test_scoring.cpp: busted overkill + victory coin regression"
+    },
+    {
+      "ok": false,
+      "detail": "tests/gameplay/test_main_game_session_results.cpp: BustBoth Draw coin regression"
+    },
+    {
+      "ok": false,
+      "detail": "tests/event_runtime/test_event_router.cpp: busted player overkill router regression"
+    },
+    {
+      "ok": false,
+      "detail": "tests/scoring_ui/test_scoring_ui.cpp: busted player bind_overkill regression"
+    }
+  ]
+}

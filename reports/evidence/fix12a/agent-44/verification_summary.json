@@ -1,0 +1,124 @@
+{
+  "tool": "fix12a agent-44 independent helper verification",
+  "agent": 44,
+  "task": "fix12a",
+  "owner_head": "9157966291f13a73a4b940cebc49c86167b22dfd",
+  "reviewed_helper_commit": "1a51af47df960ae0681cc63f029b238587ffdda8",
+  "reviewed_helper_branch": "origin/agent-16/help-fix12a",
+  "reviewed_patch_sha256": "8c58b96d54f9c2d1669f35dbd11c9505312885cc4d74399a5ee8a37a38040b74",
+  "a16_audit_tool_sha256": "cca8f525a75150ff62607999a9b054f6398be0fa61f05622f056a7a4cd94a381",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "bytes": 151393064,
+    "image_base": "0x140000000"
+  },
+  "original_evidence": {
+    "IsFamOverkill": "0x144df26b0; 0x144df273c cmp byte [rdx+0x120],0; 0x144df275f cmp esi,eax; 0x144df2761 jl false; 0x144df2763 test dl,dl; 0x144df2765 jne false",
+    "CalcVictoryCoinReward": "0x144ded2b0; 0x144ded350 call 0x144df26b0; 0x144ded357 je 0x144ded3a1 skips +5*excess; 0x144ded393 imul rcx,rax; 0x144ded397 add rcx,rbp",
+    "GetExcessAlcohol": "0x144daa4d0",
+    "drink_apply_bust_flag": "0x144daa389 cmp current,max; 0x144daa3a2 mov byte [rsi+0x120],1",
+    "vectors": {
+      "scoring_vectors.H7_U08_005": "fam 60/40, player 10, status byte 0 -> overkill=true reward=240",
+      "scoring_vectors.H7_U08_006": "fam 60/40, player 10, status byte 1 -> overkill=false reward=140",
+      "scoring_vectors.H9_U10_007": "fam 60/40, status byte 1 -> is_fam_overkill=false",
+      "bar_rule_vectors.V125": "target_busted=false, overflow 10, margin 10 -> true",
+      "bar_rule_vectors.V128": "target_busted=true, overflow 10, margin 10 -> false"
+    }
+  },
+  "owner_head_prefix_repro": {
+    "test": "temporary DG_TEST fix12a_agent44_prefix_repro_bust_both_overkill_gate appended to tests/gameplay/test_main_game_session_results.cpp (identical assertions to a16 session test), run against owner head 91579662",
+    "result": "FAIL 6 failed checks: ctx.overkill_excess got 10 vs 0; overkill trace expected overkill=false; victory_coin base=62 absent (base=112 present); add_coin amount=62 absent; coin got 112 vs 62; session 62/63",
+    "artifact": "prefix_bust_both_repro_output.txt",
+    "crosscheck_owner_head": {
+      "passed": 24,
+      "failed": 18,
+      "total": 42,
+      "notes": "all 24 exe/vector/anchor checks PASS; 18 port source/test wiring checks FAIL"
+    }
+  },
+  "a16_fix_review": {
+    "verdict": "LGTM - independent reproduction and verification passed; recommend cherry-pick 1a51af47 onto owner head 91579662",
+    "changed_files": [
+      "src/event_runtime/include/dg/event_runtime/condition_providers.hpp",
+      "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+      "src/event_runtime/src/condition_providers.cpp",
+      "src/event_runtime/src/event_router.cpp",
+      "src/gameplay/main_game_session.cpp",
+      "src/gameplay/scoring.cpp",
+      "src/gameplay/scoring.h",
+      "src/ps4_app/runtime_engine.cpp",
+      "src/scoring_ui/scoring_ui.cpp",
+      "src/scoring_ui/scoring_ui.h",
+      "tests/event_runtime/test_event_router.cpp",
+      "tests/gameplay/test_main_game_session_results.cpp",
+      "tests/gameplay/test_scoring.cpp",
+      "tests/scoring_ui/test_scoring_ui.cpp",
+      "tools/gameplay/fix12a_agent16_overkill_busted_audit.py"
+    ],
+    "build_after_patch": "cmake --build work\\a44_fix12a_build -j 4 -> 76 incremental steps, exit 0",
+    "crosscheck_a16_applied": {
+      "passed": 42,
+      "failed": 0,
+      "total": 42
+    },
+    "a16_audit_tool_run_by_a44": {
+      "checks": 40,
+      "passed": 40,
+      "failed": 0
+    },
+    "direct_tests": {
+      "dg_scoring_tests": "18/18",
+      "dg_gameplay_session_tests": "63/63",
+      "dg_event_runtime_tests": "96 test(s) run, 0 failed",
+      "dg_scoring_ui_tests": "11/11",
+      "dg_scoring_ui_p16_agent29_tests": "10/10",
+      "ctest": "205/205 (100%)"
+    },
+    "pins_after_fix": {
+      "r15_full_round_seed_20261229": "598 entries, 153 ticks, hash 84d8b725fc947348",
+      "r15_full_round_seed_12345": "598 entries, 153 ticks, hash e8295db5d337a882",
+      "p20_playthrough": "770 records, 768 body, final_tick 2795, sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+      "p20_golden": "PASS",
+      "p20_scoring_flow_audit": "79/79 PASS",
+      "pin_consistency_audit": "PASS",
+      "a9_save_load_audit": "26/26",
+      "a19_result_command_audit": "PASS 1 run, 7 checks, 0 mismatches",
+      "a28_abort_callback_audit": "45/45",
+      "reference_flow": "818 records, 146463 bytes, sha256 e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219, runs=2 deterministic=true, checks=63 passed",
+      "parity_unittests": "Ran 407 tests OK (skipped=4)"
+    }
+  },
+  "owner_head_baseline_exact_head_verification": {
+    "build": "fresh Release Ninja build in work\\a44_fix12a_build (673 targets) exit 0",
+    "ctest": "205/205 (100%)",
+    "dg_gameplay_session_tests": "62/62",
+    "dg_scoring_tests": "17/17",
+    "dg_fix12_agent9_saved_progress_bridge_tests": "all passed",
+    "dg_fix12_agent51_overkill_bridge_tests": "PASS",
+    "r15_full_round_seed_20261229": "598 entries, 153 ticks, hash 84d8b725fc947348",
+    "r15_full_round_seed_12345": "598 entries, 153 ticks, hash e8295db5d337a882",
+    "p20_playthrough": "770 records, 768 body, final_tick 2795, sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "p20_golden": "PASS",
+    "p20_scoring_flow_audit": "79/79 PASS",
+    "pin_consistency_audit": "verdict PASS",
+    "a9_save_load_audit": "26/26 pass=1 skipped=0 errors=0",
+    "reference_flow": "818 records, 146463 bytes, sha256 e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219, runs=2 deterministic=true, checks=63 passed",
+    "parity_unittests": "Ran 407 tests OK (skipped=4)",
+    "original_exe_audits_rerun_with_local_exe": {
+      "a53_f2_markfamwon_polarity": "36/36 PASS (checked=36 passed=36 failed=0 skipped=0)",
+      "fix12_script_command_spec": "81/81 script checks, 7/7 exe checks PASS",
+      "fix12_condition_default_probe": "11/11 offline checks, 7/7 exe checks PASS",
+      "a56_restart_audit": "26/26 PASS (passed=26 failed=0)",
+      "a52_polarity_bridge_audit": "42/42 PASS (checks_total=42 checks_passed=42 checks_failed=0)",
+      "a57_overkill_branch_audit": "17/17 PASS",
+      "a57_overkill_exe_audit": "8/8 PASS",
+      "a6_coin_flow_order_audit": "93/93 PASS",
+      "a28_abort_callback_audit": "45/45 PASS",
+      "a19_result_command_audit": "PASS: 1 run, 7 checks, 0 mismatches (trace hash 84d8b725fc947348)"
+    },
+    "untouched_by_a16_fix": "r15/seed/p20/reference-flow pins and hashes are byte-identical before and after applying a16's patch"
+  },
+  "advisory_out_of_scope": "src/gameplay/bar_rules.cpp:2890 (Last Call U06/U21 reference policy inside bar::apply_intoxication_delta) still calls is_fam_overkill(..., target_busted=false, ...); no IsFamOverkill call from the original drink-apply function 0x144da9b50 was found (call sites: 0x144d2398e wrapper, 0x144d9156e condition, 0x144ded350 CalcVictoryCoinReward, 0x144df7f66). Not part of fix12a F1/F2 coin/reward wiring; flagged as follow-up to validate U06/U21 Last Call policy separately.",
+  "blocked": "Live PS4 console/runtime capture not performed (no console hardware); host-only verification. Kismet probe JSON raw assets not present locally; a47/a38 committed Kismet digests cited, not re-run."
+}
