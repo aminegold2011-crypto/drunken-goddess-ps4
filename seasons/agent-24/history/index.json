@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-24",
   "branch": "agent-24/session-log",
-  "latest": "20270101T005521Z-sesd3150",
-  "updated_at": "2027-01-01T00:55:39Z",
+  "latest": "20270101T012900Z-sesd3139",
+  "updated_at": "2027-01-01T01:29:01Z",
   "seasons": [
     {
       "id": "20261231T134206Z-sesd33aa",
@@ -46,6 +46,20 @@
       "json": "history/20270101T005521Z-sesd3150.json",
       "md_bytes": 251411,
       "json_bytes": 270253
+    },
+    {
+      "id": "20270101T012900Z-sesd3139",
+      "archived_at": "2027-01-01T01:29:00Z",
+      "session_id": "ses_d313977c5ffe9185pKzUvDYhPf",
+      "title": "p95 release gate crash verification",
+      "reason": "task_complete:p95",
+      "run_id": "53065528459",
+      "session_updated": "2027-01-01T01:28:12Z",
+      "message_count": 51,
+      "md": "history/20270101T012900Z-sesd3139.md",
+      "json": "history/20270101T012900Z-sesd3139.json",
+      "md_bytes": 328253,
+      "json_bytes": 346122
     }
   ]
 }

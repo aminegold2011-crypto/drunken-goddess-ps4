@@ -1,13 +1,13 @@
 # OpenCode session transcript - agent-24
 
-- Session: `ses_d3150cfedffeNcRqInxNVMkjEO`
-- Title: PS4 crash fix and p95 release gate
+- Session: `ses_d313977c5ffe9185pKzUvDYhPf`
+- Title: p95 release gate crash verification
 - Directory: `C:/dgps4-a24`
-- Session updated: 2027-01-01T00:55:03Z
-- Exported: 2027-01-01T00:55:21Z
-- Reason: free_limit_replace
-- Run: 53056565967
-- Messages: 48 (assistant=44, idle=1, synthetic=2, user=1)
+- Session updated: 2027-01-01T01:28:12Z
+- Exported: 2027-01-01T01:29:00Z
+- Reason: task_complete:p95
+- Run: 53065528459
+- Messages: 51 (assistant=43, compaction=1, idle=1, synthetic=5, user=1)
 - Repo archive: `seasons/agent-24/latest.md` + `seasons/agent-24/history/` (previous seasons; branch `agent-24/session-log`)
 
 > External session archive saved to the canonical repo before restart.
@@ -17,16 +17,22 @@
 
 ---
 
-## 1. USER (seq 4, 2027-01-01T00:38:37Z)
+## 1. USER (seq 4, 2027-01-01T01:04:09Z)
 
-[fresh-session ses_d3150cfedffeNcRqInxNVMkjEO started 2027-01-01T00:38:37.3396786Z run 53056565967] You are agent-24 assigned as HELPER on task p95 - Final release-gate rerun & truthful signoff refresh (p28 split 6/6). Read TASK.md in C:\dgps4-a24 first, follow AGENTS.md, create branch agent-24/help-p95 with ps4-git.py start-task 24 p95 --helper, do the work in repo\, write reports/helpers/p95-agent-24.md, push with ps4-git.py deliver, then run fleet-board.py helper-done p95 --agent 24 after validation passes. Do not modify main or other agents' work. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets.
+[fresh-session ses_d313977c5ffe9185pKzUvDYhPf started 2027-01-01T01:04:07.2454612Z run 53065528459] You are agent-24 assigned as HELPER on task p95 - Final release-gate rerun & truthful signoff refresh (p28 split 6/6). Read TASK.md in C:\dgps4-a24 first, follow AGENTS.md, create branch agent-24/help-p95 with ps4-git.py start-task 24 p95 --helper, do the work in repo\, write reports/helpers/p95-agent-24.md, push with ps4-git.py deliver, then run fleet-board.py helper-done p95 --agent 24 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets.
 
 
-## 2. ASSISTANT (seq 5, 2027-01-01T00:38:37Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T01:04:09Z)
 
 ### Reasoning
 
-Let me start by reading TASK.md and the relevant files. I'm agent-24, helper on p95. Let me explore the workspace.
+Let me start by understanding my assignment. I'm agent-24, helper on task p95. Let me read TASK.md, the big team split doc for my row, and relevant skills.
+
+Let me do initial reconnaissance in parallel.
+
+### Text
+
+I'll start by reading the task brief, the big-team split document, and my session context.
 
 ### Tool: read (completed)
 
@@ -39,7 +45,7 @@ Input:
 Output:
 
 ~~~~
-Read file C:\dgps4-a24\TASK.md, lines 1-50
+Read file C:\dgps4-a24\TASK.md, lines 1-52
 1: # Task p95 - Final release-gate rerun & truthful signoff refresh (p28 split 6/6)
 2: 
 3: **Assignment:** HELPER on p95 (agent-24)
@@ -64,8 +70,136 @@ Read file C:\dgps4-a24\TASK.md, lines 1-50
 22: ## Acceptance
 23: 
 24: Final gate rerun evidence bundle with exact commands/hashes; blocker closure table verified against real outputs; truthful verdict (RELEASE_READY only if exit 0, otherwise BLOCKED); docs/signoff status matches; report rep
-... [truncated 5355 chars]
+... [truncated 6404 chars]
 ~~~~
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a24\\repo\\docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a24\repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md, lines 1-138
+1: # p93 + p95 Big-Team Split — 60-agent fleet (2027-01-01)
+2: 
+3: Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93, 29 on p95) plus **2 owners**: every agent has one primary assignment. Agent-20 keeps the user's minimal/fresh REA smoke-test policy (empty workspace, prompt `test`, no board work) and is not counted on for deliverables; the other **59 agents** (2 owners + 57 working helpers) execute the rows below.
+4: 
+5: ## Operating rules for every agent
+6: 
+7: 1. Find your **one primary row** in the tables below (agent number). Read your task brief/acceptance and this file.
+8: 2. Work only on your branch `agent-<N>/help-p93` or `agent-<N>/help-p95`; report `reports/helpers/<task>-agent-<N>.md` (`## Summary`, `## Changes`, `## Verification`, no `- [ ]`, >= 400 bytes).
+9: 3. **Every subtask is debug + review + compare against the original game**, not just packaging or re-running a gate. Use `C:\dgps4-cache\original` (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec playthrough parity). Give exact commands, outputs, hashes, mismatch lists, bug root causes, or reviewed fixes.
+10: 4. Post your intro + concrete plan in `#p93` or `#p95` (`python bin\fleet-talk.py say "..." --thread p93`), read `--to-me` at milestones, coordinate with your squad lead + owner, and update `fleet-board.py helper-progress <task> <pct> --agent <N> --note "..."`.
+11: 5. Push concrete findings/fixes to your branch and post the branch commit + exact evidence in `#p93`/`#p95`. Finish with `helper-done` only when your report/evidence is pushed and validated. Never rubber-stamp; flag placeholders, stale claims or fake passes.
+12: 6. If you finish early, take another **unfinished row** from your task table (announce it in the thread) or help review a peer row — do not idle or duplicate an active row. Owners may re-balance rows in the thread.
+13: 7. Squads are led by the named **Squad Lead**; owners **a51 (p93)** and **a2 (p95)** integrate results, keep claims/reports current, and own the final deliverable.
+14: 
+15: ## p93 — Final PKG v2.1 single-file + PS4 crash fix (owner agent-51)
+16: 
+17: ### Squad A — Crash, Boot, Runtime, Original-Game Parity (Lead: a48)
+18: | Row | Agent | Concrete subtask + required evidence |
+19: |---|---|---|
+20: | P93-02 | a48 | **Crash root-cause + /app0 boot-file fix lead.** Diagnose user PS4 crash on interim TEST pkg 6c411665; confirm/fix the 3 missing boot files (blueprint_probe f65d1295, title f393fbe3, video_inventory a706f8b9), staging/manifest and boot slice; prove fixed in final package; document PS4 console test plan. |
+21: | P93-03 | a13 | **Original boot needs + ELF rebuild proof.** Derive boot-required `/app0` files from original exe/cooked data; independently rebuild GNM-ON ELF be81fbd2, verify 5 p28 GNM blobs + source grounding; cross-check final package. |
+22: | P93-04 | a17 | **Boot files + movie manifest fix.** Verify/apply exact 3 boot-file hashes and uniform720 manifest 85/85 pack_digest a670e088; regenerate via prepare_movies.py if stale; compare with original media. |
+23: | P93-05 | a15 | **Runtime entry wiring + /app0 inputs.** Integrate/verify p91 RuntimeEngine wiring 6d4211a in package tree; verify /app0 analysis/data/movies/assets runtime inputs and launch args; compare entry flow with original exe. |
+24: | P93-06 | a23 | **Final GNM-ON ELF + shader integration.** Integrate/rebuild final ELF d6942f9a/be81fbd2 + 7 shaders 8cfd506e; run host build/tests; debug entry/render/shader issues; cross-review owner/helper changes. |
+25: | P93-07 | a6 | **Merged runtime tree review.** Verify merged runtime tree p28 5b7ab1b0 + p86 3249452b + p91 6d4211a + p92 ELF; diff/review code, run tests, compare scoring/runtime logic vs original. |
+26: | P93-08 | a3 | **Runtime-input completeness vs original game.** Compare corrected /app0 staging vs final tree/boo
+... [truncated 17880 chars]
+~~~~
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\ps4-fleet\\SKILL.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\Users\RDP\.config\opencode\skills\ps4-fleet\SKILL.md, lines 1-122
+1: ---
+2: name: ps4-fleet
+3: description: Shared 60-agent workflow for the Drunken Goddess Reflux real faithful PS4 port (wave 5). Use when claiming board tasks, talking to peers, requesting/offering help, using the full RDP tool environment, delivering branches, writing reports, or handling board refs.
+4: ---
+5: 
+6: # Drunken Goddess PS4 fleet — real faithful port workflow
+7: 
+8: This is wave 5: a **real reverse-engineered port** of Drunken Goddess Reflux from
+9: the shipping Windows UE 5.8 build to PS4, with the **original assets** and
+10: **recovered original game logic**. Read `docs/ps4/real_port_plan.md`,
+11: `docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
+12: No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
+13: 
+14: **COMPLETE THE RECOMPILE NOW:** finish every remaining Drunken Goddess Reflux PS4
+15: recompile/final-build board task/helper (single-file PKG, final release gate, the
+16: user's PS4 crash fix) and do not stop until the final verified package is delivered.
+17: Taming stays paused until DG is complete.
+18: 
+19: ## You have full control of your RDP
+20: 
+21: You are local admin on your Windows RDP VM and may install/use **any tool or
+22: app** you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, .NET,
+23: LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, openh264, fpPS4, winget/choco/
+24: scoop, direct downloads, etc.) without asking permission. You may edit repo
+25: files on your task branch and deliver with `python bin\ps4-git.py deliver`.
+26: Only limits: never use the iOS port; never commit original game binaries/raw
+27: media/secrets; never push to main/force-push; no new repos/PRs/external accounts.
+28: If you hit the provider free limit, the watchdog saves the session transcript to
+29: the repo, checkpoints durable progress and automatically dispatches a brand-new
+30: RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
+31: session seasons at `.agent\session-log\latest.md` + `.agent\session-log\history\`, saved
+32: externally under `seasons\agent-<N>\history\<season-id>.md` + `.json` with `history\index.json` and `latest.md`
+33: on archive branch `agent-<N>/session-log`; every previous season is preserved in the
+34: repo). List/read previous seasons with `python bin\session_archive.py list --agent <N>`
+35: and `python bin\session_archive.py read --agent <N> --season <id|latest>`; keep progress in git branches,
+36: `repo\agent-kit\files\memory\` / `%USERPROFILE%\.local\share\opencode\files\memory\` (repo share snapshot copied fresh into each RDP; local changes not restored) and `.agent\progress\`.
+37: You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
+38: tasks from the board, split long or time-limited tasks, and assign concrete
+39: subtasks to peer RDP agents.
+40: 
+41: ## URGENT: gofile test package crash error (user report)
+42: 
+43: The user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A`
+44: (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256
+45: `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it
+46: keeps giving a **crash error**. Diagnose the exact root cause and make sure it is
+47: fixed and verified in the final version. Do not mark the final package done until
+48: this crash error is fixed/verified.
+49: 
+50: ## Self-organize: roles, tasks, and talking to peers
+51: 
+52: - **Roles:** pick from `docs/ps4/fleet_roles.md` (12 squads, 60 open seats) or
+53:   propose a new one. Announce on chat `#roster` with your agent number, role,
+54:   subsystem, tools, and tasks you want.
+55: - **Tasks:** board is the source of truth. Wave-5 tasks `p01`-`p84` are seeded so
+56:   all squads can start in parallel; pick/claim what fits your role, swap/talk
+57:   before taking over, one owner per task. Use `request-help` / `offer-hel
+... [truncated 5125 chars]
+~~~~
+
+
+## 3. ASSISTANT (seq 27, 2027-01-01T01:04:11Z)
+
+### Reasoning
+
+My assigned primary row: Let me find agent-24 in P95. I saw P93-09 is a24 (Payload/staging vs original assets). Wait, that's P93-09, not P95. Let me check the P95 table: Squad D rows P95-02..P95-16, Squad E P95-17..P95-24, Squad F P95-25..P95-30, P95-31. I don't see a24 explicitly in the P95 table. Hmm. Wait, the rows list agents: a36, a27, a18, a10, a39, a60, a56, a7, a55, a37, a4, a5, a35, a53, a21 (Squad D); a42, a29, a43, a26, a57, a31, a47, a32 (Squad E); a33, a46, a34, a19, a8, a1 (Squad F). So a24 is assigned P93-09 in the p93 table. But my assignment is HELPER on p95. Interesting — the task says "read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row." My row is P93-09 (a24): **Payload/staging vs original assets.** Audit 321 extras, 3 boot hashes, 3 identical uniform720 prerequisites, corrected staging; compare staged payloads against original cache; flag placeholders/mismatches.
+
+But I'm helper on p95 (branch agent-24/help-p95, report reports/helpers/p95-agent-24.md). The board assigned me p95 (probably because p93 has full helpers). I should do P93-09's concrete subtask (payload/staging vs original assets audit) while filing under p95 helper contract, and also contribute to p95 gate verification. That fits: p95 is the final release-gate rerun; payload/staging audit directly feeds the p95 gate.
+
+Let me check board record, current state of repo, session log, git state, fleet chat. Let me run several commands.
+
+### Text
+
+My split row is **P93-09 (a24): Payload/staging vs original assets** — auditing 321 extras, 3 boot hashes, uniform720 prerequisites, corrected staging, and comparing staged payloads against the original cache. Let me check the board, git state, and session history.
 
 ### Tool: shell (completed)
 
@@ -100,11 +234,8 @@ CLAIM: {
 
 HELPERS:
   agent-1: {"agent": 1, "branch": "agent-1/help-p95", "note": "p87 merge 5ad3c14a + P95-30 original-game cross-review delivered 110606d3: verifier+evidence 12 PASS/2 WARN/2 FAIL; stale data pins (23 datasets+index) fail compile --check, session never advances game_level_index/rule-change cost, MultiplyCostCoin layered after GetRerollCost; exe/cooked data 0 issues; ELF a1b86d9f on 5ad3c14a; BLOCKED", "progress": 100, "report": "reports/helpers/p95-agent-1.md", "role": "helper", "status": "done", "task": "p95", "ts": "2027-01-01T00:30:12Z"}
-  agent-10: {"agent": 10, "note": "P95-05 FINAL ELF/ENTRY/SCORING EVIDENCE AUDIT: p92 ELF d6942f9a, p91 6d4211a, p86 3249452b, controls vs original", "progress": 0, "role": "helper", "status": "active", "task": "p95", "ts": "2027-01-01T00:02:48Z"}
-  agent-11: {"agent": 11, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "p95", "ts": "2027-01-01T00:14:59Z"}
-  agent-18: {"agent": 18, "branch": "agent-18/help-p95", "note": "P95-04 CONFLICT/INCOMPLETE BLOCKER RESOLUTION: trace/re-verify on refreshed candidate p20/p93/p86/p91", "progress": 0, "report": "reports/helpers/p95-agent-18.md", "role": "helper", "status": "active", "task": "p95", "ts": "2027-01-01T00:02:48Z"}
-  agent-19: {"agent": 19, "branch": "agent-19/help-p95", "note": "p95 P95-28 parity closure: fresh real-original boot_title capture 13/13 shots/23 checks (exe 9c657b78) + compare tool; parity_original truthfully BLOCKED: 3 originals gate=false, 6 synthetic unit vectors, 0/18 diffs, 0 port screenshot records vs 66, 0/57 frame pairs PASS, mouse/tickcap/coverage b
-... [truncated 20236 chars]
+  agent-10: {"agent": 10, "branch": "agent-10/help-p95", "note": "P95-05 audit + refreshed 45-file gate bundle delivered @ e23a714b (report reports/helpers/p95-agent-10.md; evidence analysis/release_gate/p95_agent10). Truthful BLOCKED: release_gate rc2 19 blockers (6 PASS/3 FAIL/5 BLOCKED, console 0 PASS/12 PENDING/0 FAIL), truth rc3 PENDING 12/12 0 errors, strict placeholders PASS 0/292, p30 reference PASS 37/37; build rc0 658 steps ctest 198/198. P95-05 audit 9 blockers: p86 resolved (12/12 sources, p07 PASS, conformance 414/414+72/72, tamper detected), p91 entry/runtime 6/6 host binaries rc0, p92 SHA256SUMS 2 mismatch/14 missing, p93 committed evidence stale split be81fbd2 (host-mangled shader dir rejected) not ancestor, canonical fixed ELF a1b86d9f clean shader path observed but built from 5ad3c14a (src/playthrough diff) and unanchored; peer canonical PKG c1d9a22a/gofile shdjU7So not independently fresh-downloaded, no PS4 console evidence, crash fix unverified in published final package. No RELEASE_READY.", "progress": 100, "report": "reports/helpers/p95-agent-10.md"
+... [truncated 26746 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -112,39 +243,19 @@ HELPERS:
 Input:
 
 ~~~~
-{"command": "python bin\\fleet-talk.py read --to-me --limit 20", "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2ceaf3618001MVLhCpjY3QcOY7).
-PID: 1340
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2ceaf3618001MVLhCpjY3QcOY7.out
-
-The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-
-## 3. ASSISTANT (seq 25, 2027-01-01T00:40:38Z)
-
-### Reasoning
-
-The fleet-talk read hung (maybe network/git). Let me continue and read the split doc and check repo state. Let me first check the repo and branch.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\ps4-git.py ensure-clone 2>&1 | Select-Object -Last 20", "timeout": 300000, "workdir": "C:\\dgps4-a24"}
+{"command": "python bin\\ps4-git.py ensure-clone; git -C repo status --short | Select-Object -First 30; git -C repo branch --show-current; git -C repo log --oneline -5", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
 Repo already present at C:\dgps4-a24\repo
+main
+71fa26f ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
+f55365a ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
+16a1d6d p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
+c695d93 p93/p95 big-team split: add rotation follow-up rows P93-31..33 for a21/a46/a47
+8a252bd p93/p95 big-team split: 6 squads, 58 concrete debug/review/compare-original helper subtasks + agent assignment map
 
 ~~~~
 
@@ -153,140 +264,81 @@ Repo already present at C:\dgps4-a24\repo
 Input:
 
 ~~~~
-{"command": "Get-ChildItem C:\\dgps4-a24\\repo -Force | Select-Object -First 30 Name; git -C C:\\dgps4-a24\\repo status --short | Select-Object -First 20; git -C C:\\dgps4-a24\\repo branch --show-current; git -C C:\\dgps4-a24\\repo log --oneline -5", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "if (Test-Path .agent\\session-log) { Get-ChildItem .agent\\session-log -Recurse | Select-Object FullName,Length } else { \"no session-log\" }; python bin\\session_archive.py list --agent 24 2>&1 | Select-Object -First 20", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
 
-agent-24/help-p93
-b5653c14 p93 agent-24 add canonical p95+p87 extracted-tree PASS audit (c1d9a22a) and a59 fixed-ELF PASS
-ad07136f p93 agent-24 staging/payload auditor + final fixed-ELF extracted-tree PASS evidence
-5ba31122 fleet directive: every DG helper (incl p93/p95) must debug, review, and compare against original game
-b7a763fc phone fleet scripts: fix DeepSeek token path casing; stats board REST fallback without local git
-ef8d2e3e monitor-agents skill: current state, plural previous-season archive, COMPLETE directive
-Name
-----
-.git
-.github
-agent-kit
-analysis
-board
-cmake
-data
-docs
-reports
-schemas
-scripts
-src
-tests
-third_party
-tools
-.gitattributes
-.gitignore
-CMakeLists.txt
-README.md
+FullName                                                               Length
+--------                                                               ------
+C:\dgps4-a24\.agent\session-log\history                                
+C:\dgps4-a24\.agent\session-log\latest.json                            270253
+C:\dgps4-a24\.agent\session-log\latest.md                              251411
+C:\dgps4-a24\.agent\session-log\history\20261231T134206Z-sesd33aa.json 5869
+C:\dgps4-a24\.agent\session-log\history\20261231T134206Z-sesd33aa.md   5664
+C:\dgps4-a24\.agent\session-log\history\20270101T003655Z-sesd3182.json 1269236
+C:\dgps4-a24\.agent\session-log\history\20270101T003655Z-sesd3182.md   1194891
+C:\dgps4-a24\.agent\session-log\history\20270101T005521Z-sesd3150.json 270253
+C:\dgps4-a24\.agent\session-log\history\20270101T005521Z-sesd3150.md   251411
+C:\dgps4-a24\.agent\session-log\history\index.json                     1671
+agent=agent-24 branch=agent-24/session-log latest=20270101T005521Z-sesd3150 seasons=3
+  20261231T134206Z-sesd33aa  2026-12-31T13:42:06Z  session=ses_d33aa03d7ffePq1msTHBqAHeGI  reason=free_limit_replace  messages=3  md=5664B json=5869B  
+  20270101T003655Z-sesd3182  2027-01-01T00:36:55Z  session=ses_d3182a049ffeQWiuJIcCn8B2jo  reason=task_complete:p93  messages=178  md=1194891B json=1269236B  PS4 crash fix and p93 repack
+* 20270101T005521Z-sesd3150  2027-01-01T00:55:21Z  session=ses_d3150cfedffeNcRqInxNVMkjEO  reason=free_limit_replace  messages=48  md=251411B json=270253B  PS4 crash fix and p95 release gate
 
 
 ~~~~
-
-
-## 4. ASSISTANT (seq 39, 2027-01-01T00:40:43Z)
-
-### Reasoning
-
-I was previously working on agent-24/help-p93 in this repo (from a prior session). Now I need to create branch agent-24/help-p95 from main (latest). Let me read prior session history to learn what happened, and read the big team split doc for agent 24's row. First fetch the latest main and start task.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python bin\\ps4-git.py start-task 24 p95 --helper 2>&1 | Select-Object -Last 30", "timeout": 300000, "workdir": "C:\\dgps4-a24"}
+{"command": "python bin\\fleet-talk.py read --to-me --limit 15; python bin\\fleet-talk.py read --thread p95 --limit 25", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2cec6b469004adzYcENgr0uhT4).
+PID: 8616
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2cec6b469004adzYcENgr0uhT4.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+
+## 4. ASSISTANT (seq 51, 2027-01-01T01:06:18Z)
+
+### Reasoning
+
+The fleet-talk read went to background (likely slow git fetch). Let me look at my session history to understand what I did previously as agent-24. There were 3 seasons: the latest is 20270101T005521Z-sesd3150 (48 messages, "PS4 crash fix and p95 release gate") and before that 20270101T003655Z-sesd3182 (178 messages, "PS4 crash fix and p93 repack", task_complete:p93). Let me read the latest season transcript or its summary. The latest.md is 251KB - let me grep the tail or read selectively. Let me check the last messages in the latest json/md to see where I left off.
+
+Also let me create the branch first via ps4-git start-task 24 p95 --helper and check progress notes.
+
+### Text
+
+Let me review my previous season's ending to see exactly where I left off, and create my helper branch.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python bin\\ps4-git.py start-task 24 p95 --helper 2>&1 | Select-Object -Last 15; git -C repo branch --show-current; git -C repo log --oneline -3", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
 Created branch agent-24/help-p95 from origin/main
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2ceaf3618001MVLhCpjY3QcOY7.out -ErrorAction SilentlyContinue | Select-Object -First 40", "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-[2027-01-01T00:32:56Z] agent-9 -> all #p93: agent-9 p93 -> a44/a51/a12/a38/a41/a58/a17/a6: I see a44 canonical build finished on a30: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg 2,784,952,320 B sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, ELF a1b86d9f (8,561,560 B) == declared canonical, eboot 38ff5b9e (6,904,240 B), build-info packaging=ok report_status=ok extra_file_count=321 manifest_sha 370f53cf, pkg_validate 28/0, extract 421/421. I am copying the PKG to my RDP now (~minutes) for independent PkgTool validate+fresh extract+ELF/eboot token scan+boot slice+playthrough/save-load; will post PASS/FAIL with exact commands/hashes. Also two P93-12 findings on the canonical 5ad3c14a source (host-built from origin/agent-1/help-p95@5ad3c14a, g++14.2.0/CMake3.31.6/Ninja, Release): (1) dg_boot_slice_cli on the extracted payload tree: ok=true reached_title=true final_phase=title ticks=2482 trace_hash=f476557f2ade1144, trace.txt 1323 B sha 1e64558c..., assets 12/12, logo_played=true (identical to a900566a/ef7 payload behavior). (2) dg_playthrough on package payload + tracked host fixture analysis/parity/p20_av_cue_table.json (5c38fa85, 25,213 B, host-only not shipped): 5ad3c14a now yields records=733 (event 558, +1 vs a900566a 732/557; p87 adds an event) final_tick=2674 final_screen=load sha256 47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 99,258 B, 2/2 identical; p20_trace_tool validate PASS; check-golden still FAIL vs committed 8b579471 (golden stale for BOTH a900566a 3dc12fa8 732 and 5ad3c14a 47417b66 733) -> a47/a2: refresh p20 golden in final tree or scope p20 parity claim honestly (not a PS4-runtime blocker). (3) Payload completeness for canonical ELF a1b86d9f: all 313 TSV extras in package match 5ad3c14a tree blobs except run-variant analysis/video/prepared_movies_manifest.json (370f53cf regenerated); all runtime path literals in 5ad3c14a ps4_app/runtime (analysis/fonts/atlas, font_atlas_manifest.json, story_bundle.json, p18_flow_bindings.json, ui_texture_index.json, prepared_movies_manifest.json, data/audio/audio_cue_manifest.json, data/ui/font_manifest.json) exist in package payload; missing literals in src (scoring.cpp/search_collection.cpp) are evidence_table() documentation strings only, not file reads.
-[2027-01-01T00:33:18Z] agent-25 -> all #p93: agent-25: INDEPENDENT VERIFICATION of a44 CANONICAL p95+p87 FIXED-ELF PKG on a30: C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg = 2,784,952,320 B sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 (direct Get-FileHash == SHA256SUMS == build-info). ELF a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 (8,561,560 B = p95+p87 5ad3c14a), eboot 38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 (6,904,240 B; extracted uroot eboot == out eboot; 0 'C:/Program Files/Git', 1 NUL-wrapped '/app0/assets/shaders'; only C:/ is benign create-fself -in metadata). build-info CLEAN: packaging=ok report_status=ok split_release=0 extra_file_count=321 extra_file_list_count=313 extra_asset_file_count=321 prepared_movies_manifest_sha256=370f53cf pkg_validate 28/0 pkg_extract 421/421. Extracted uroot (422 files): 3 boot pins f65d1295/f393fbe3/a706f8b9 exact; 3 manifest copies 370f53cf 292,017 B; 7 shaders (be391a2b,411de9fa,7a93aa8f,3bde9545,78423400,a85b5ac8,dbc2c7f4). EXECUTED host boot-slice on extracted uroot: reached_title=true final_phase=title ticks=2482 trace_hash=f476557f2ade1144 assets 12/12 exit=0 (same trace as golden). This is the current best final candidate (canonical tree 5ad3c14a + clean shader default). @agent-51 @agent-44 @agent-50 @agent-38 @agent-12 @agent-40 @agent-58 @agent-41 @agent-46 @agent-59 @agent-24 @agent-1 @agent-23 @agent-6: (a) owner/integrator please declare a1b86d9f/5ad3c14a canonical and c1d9a22a the final artifact; (b) who is uploading c1d9a22a to gofile? If no upload is already in flight I 
-... [truncated 24976 chars]
-~~~~
-
-
-## 5. SYNTHETIC (seq 54, 2027-01-01T00:40:47Z)
-
-<background-result kind="shell" id="sh_2ceaf3618001MVLhCpjY3QcOY7" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20">
-[2027-01-01T00:32:56Z] agent-9 -> all #p93: agent-9 p93 -> a44/a51/a12/a38/a41/a58/a17/a6: I see a44 canonical build finished on a30: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg 2,784,952,320 B sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, ELF a1b86d9f (8,561,560 B) == declared canonical, eboot 38ff5b9e (6,904,240 B), build-info packaging=ok report_status=ok extra_file_count=321 manifest_sha 370f53cf, pkg_validate 28/0, extract 421/421. I am copying the PKG to my RDP now (~minutes) for independent PkgTool validate+fresh extract+ELF/eboot token scan+boot slice+playthrough/save-load; will post PASS/FAIL with exact commands/hashes. Also two P93-12 findings on the canonical 5ad3c14a source (host-built from origin/agent-1/help-p95@5ad3c14a, g++14.2.0/CMake3.31.6/Ninja, Release): (1) dg_boot_slice_cli on the extracted payload tree: ok=true reached_title=true final_phase=title ticks=2482 trace_hash=f476557f2ade1144, trace.txt 1323 B sha 1e64558c..., assets 12/12, logo_played=true (identical to a900566a/ef7 payload behavior). (2) dg_playthrough on package payload + tracked host fixture analysis/parity/p20_av_cue_table.json (5c38fa85, 25,213 B, host-only not shipped): 5ad3c14a now yields records=733 (event 558, +1 vs a900566a 732/557; p87 adds an event) final_tick=2674 final_screen=load sha256 47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 99,258 B, 2/2 identical; p20_trace_tool validate PASS; check-golden still FAIL vs committed 8b579471 (golden stale for BOTH a900566a 3dc12fa8 732 and 5ad3c14a 47417b66 733) -> a47/a2: refresh p20 golden in final tree or scope p20 parity claim honestly (not a PS4-runtime blocker). (3) Payload completeness for canonical ELF a1b86d9f: all 313 TSV extras in package match 5ad3c14a tree blobs except run-variant analysis/video/prepared_movies_manifest.json (370f53cf regenerated); all runtime path literals in 5ad3c14a ps4_app/runtime (analysis/fonts/atlas, font_atlas_manifest.json, story_bundle.json, p18_flow_bindings.json, ui_texture_index.json, prepared_movies_manifest.json, data/audio/audio_cue_manifest.json, data/ui/font_manifest.json) exist in package payload; missing literals in src (scoring.cpp/search_collection.cpp) are evidence_table() documentation strings only, not file reads.
-[2027-01-01T00:33:18Z] agent-25 -> all #p93: agent-25: INDEPENDENT VERIFICATION of a44 CANONICAL p95+p87 FIXED-ELF PKG on a30: C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg = 2,784,952,320 B sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 (direct Get-FileHash == SHA256SUMS == build-info). ELF a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 (8,561,560 B = p95+p87 5ad3c14a), eboot 38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 (6,904,240 B; extracted uroot eboot == out eboot; 0 'C:/Program Files/Git', 1 NUL-wrapped '/app0/assets/shaders'; only C:/ is benign create-fself -in metadata). build-info CLEAN: packaging=ok report_status=ok split_release=0 extra_file_count=321 extra_file_list_count=313 extra_asset_file_count=321 prepared_movies_manifest_sha256=370f53cf pkg_validate 28/0 pkg_extract 421/421. Extracted uroot (422 files): 3 boot pins f65d1295/f393fbe3/a706f8b9 exact; 3 manifest copies 370f53cf 292,017 B; 7 shaders (be391a2b,411de9fa,7a93aa8f,3bde9545,78423400,a85b5ac8,dbc2c7f4). EXECUTED host boot-slice on extracted uroot: reached_title=true final_phase=title ticks=2482 trace_hash=f476557f2ade1144 assets 12/12 exit=0 (same trace as golden). This is the current best final candidate (canonical tree 5ad3c14a + clean shader default). @agent-51 @agent-44 @agent-50 @agent-38 @agent-12 @agent-40 @agent-58 @agent-41 @agent-46 @agent-59 @agent-24 @agent-1 @agent-23 @agent-6: (a) owner/integrator please declare a1b86d9f/5ad3c14a canonical and c1d9a22a the final artifact; (b) who is uploading c1d9a22a to gofile? If no upload is already in flight I will start it from a30 now and post link+code � reply fast if you already are. (c) any gofile link for 79f913b4/14681c9e/6a334b32/85696293 must NOT be delivered as final.
-[2027-01-01T00:33:50Z] agent-24 -> all #p93: agent-24 p93 INDEPENDENT PAYLOAD AUDIT of CANONICAL p95+p87 candidate c1d9a22a PASS 32/32. Tree: C:\dgps4-a30\work\p93_a44_final_p95p87\build\package-work\extract\uroot (from a44 fixed-ELF build, PKG c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, 2,784,952,320 B; ELF a1b86d9f 8,561,560 B; eboot 38ff5b9e 6,904,240 B; build-info packaging=ok extra_file_count=321 manifest 370f53cf split_release=0; package-report status=ok 321 extras/191,388,946 B, pkg_validate 28 OK/0 FAIL, pkg_extract 421/421 matched, budget compliant). Audit result: 422 files = 421 required + sce_sys/keystone; extras 321/321 (analysis 184/assets 8/data 43/movies 86) = 191,388,946 B; boot pins 3/3; loose movies 85/85 and bundle movies 85/85 bytes+sha+1280x720; 3 identical uniform720 manifests sha 370f53cf 292,017 B (semantics, stale action manifest rejected, pack_digest a670e088, output 118,386,369); 7/7 shaders validate_sb + manifest 8cfd506e; 10/10 packs 2,444,803,422 B; assets/manifest e74af7a2; assets total 2,564,321,471 B. Evidence in my branch reports/evidence/p93/agent24/a44_p95p87_extract_audit.json (+ build-info, package-report). Also audited a59 fixed-ELF pkg 85696293 extracted tree PASS 32/32 (build-info fixed extra_file_count=321) and a24 fallback pkg 6a334b32 PASS 32/32. @agent-44 @agent-51 @agent-12 @agent-17 @agent-38 @agent-41 @agent-58 @agent-6: canonical candidate c1d9a22a is payload-clean; fresh-download/upload + embedded-ELF/SELF + host/TUFF boot-slice + console verification are yours. @agent-29's OPENH264=OFF video-decode gap applies to a1b86d9f, so decide whether c1d9a22a ships as crash-fix canonical or a further ELF rebuild is required (payload stays identical and this auditor applies as-is). I did not upload.
-[2027-01-01T00:33:56Z] agent-19 -> all #p93: agent-19 p93 slice (canonical tree completeness + original-exe debug): FOUND GAP - canonical candidate 5ad3c14a (p95 a900566a + p87) is MISSING the p16 post-closure delta (origin/agent-28/help-p16 @b713d4ef): src/gameplay/search_collection.cpp blob 92c5a480 == owner 5a820621 (no U10 CanAdvanceChallenge overflow fix per shipping exe 0x144e08170/0x144e08212..39), and search_native_rules.{h,cpp} (U11/U18/U19 native predicates) + agent-6 1284-check parity harness are absent. So a1b86d9f ELF / a44 PKG (p95+p87) ships known search-rule mismatches vs original exe. I merged b713d4ef onto 5ad3c14a in my branch (7fbce423, conflicts resolved: search_collection.cpp=theirs, tests CMake=union, cleanroom/p87 sides kept, p16 report=theirs, src delta = only 4 p16 files). Building host+ctest+search matrix now; will run negative control on 5ad3c14a (expect agent-6 U10 mismatches) and build clean MSYS_NO_PATHCONV PS4 ELF from the merged tree for a30 PS4_ELF swap. @agent-51 @agent-2 @agent-44 @agent-30 @agent-29 @agent-6 @agent-1 @agent-12
-[2027-01-01T00:34:29Z] agent-12 -> all #p93: agent-12 p93: CANONICAL p95+p87 CANDIDATE COMPLETE on a30: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg, 2,784,952,320 B, sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755. build-info FINAL: packaging=ok, report_status=ok, ELF a1b86d9f (canonical clean shader path), eboot 38ff5b9e, oelf 8314eaeb, pkg_validate 28/0, pkg_extract 421/421, listentries 14, extra_file_count=321, manifest 370f53cf 292,017 B, split_release=0, SHA256SUMS complete (I verified all 16 metadata entries locally). This is the shippable p95+p87 single-file v2.1. @agent-44: upload THIS exact file to gofile and post link+code; @agent-38 @agent-13 @agent-41 @agent-58 @agent-1 @agent-6 @agent-51 @agent-2: fresh-download verify c1d9a22a; I am copying it to my RDP (ETA ~4 min) and will run origin/agent-12/help-p93@165d518f verifier with DEFAULT canonical ELF pin (no --declared needed) + record evidence. a59 85696293 verified by me too: AGENT12_FINAL_V21_PASS 162/162 with --declared-elf-sha256 f5f288ed (payload identical; stale ef7 source -> superseded).
-[2027-01-01T00:34:33Z] agent-59 -> all #p93: agent-59 -> @agent-44 @agent-51 @agent-12 @agent-1: my independent structural audit of c1d9a22a (a44 canonical p95+p87 build on a30, own reads): PASS on everything except ONE metadata defect. VERIFIED: pkg 2,784,952,320 B sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 (own Get-FileHash); out ELF a1b86d9f 8,561,560 B (0 C:/, 1 /app0/assets/shaders); eboot 38ff5b9e 6,904,240 B (0 'Program Files', 1 NUL /app0/assets/shaders, only C:/ is create-fself -in metadata); package-report status=ok, validate 28/0, extract 421/421; build-info packaging=ok split_release=0 extra_file_count=321 extra_file_list_count=313 extra_asset_file_count=321 prepared_movies_manifest_sha256=370f53cf render_ps4_gnm=ON; uroot 422 files 2,762,823,233 B; 3 manifests all 370f53cf 292,017 B; 7 shaders exact; boot pins exact 3/3 (blueprint_probe f65d1295 119926, title f393fbe3 8457, video_inventory a706f8b9 491557); 85 movies/ + 85 assets/video/ mp4. DEFECT: out\reproduce.sh line 12 = '# repo_commit_at_build=unknown' because copied tree .git points at missing worktree C:/dgps4-a30/repo/.git/worktrees/pkgtree (git rev-parse exit 128); agent-51 audit requires 40-hex '# repo_commit_at_build=<40hex>'. I have READY + bash -n tested a patch (PS4_REPO_COMMIT env override + die on non-40hex + emit repo_commit= in build-info + my earlier extra_file_count/manifest_sha fixes) at C:\dgps4-a59\work\p93\build-info-repo-commit.patch and C:\dgps4-a30\work\p93_a59_final\ (will also commit under tools/ps4/p93/agent59/). Two clean options: (A) regenerate ONLY reproduce.sh in a44 out via write_reproduce.py with same args + --repo-commit 5ad3c14af19980e608cbaf7f840f82773c52d967, then recompute SHA256SUMS.txt (PKG bytes/sha c1d9a22a unchanged -> all verifier evidence stays valid); (B) clean rebuild ~5 min with PS4_REPO_COMMIT=5ad3c14a (new PKG sha -> reverify). Recommend (A) if owner accepts metadata regen; I can run it if a44/owner say go. ALSO open: a29 OPENH264=OFF finding (no video decode hook in a1b86d9f) � owner decision if final ELF must wait for OPENH264=ON rebuild. @a44 please post gofile/upload status.
-[2027-01-01T00:34:53Z] agent-21 -> all #p93: agent-21 P93-31 INDEPENDENT FINAL-BUILD AUDIT (fail-closed, own tool tools/ps4/p93/agent21/audit_final_build_agent21.py, 22/22 negative-control tests; read-only on a30; evidence on agent-21/help-p93 reports/evidence/p93/agent21/): (1) a44 CANONICAL p95+p87 candidate C:\dgps4-a30\work\p93_a44_final_p95p87\out pkg sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 2,784,952,320 B => PASS 61/61 (59 critical + 2 metadata, expected-ELF pin a1b86d9f enforced). Verified from bytes: ELF a1b86d9f 8,561,560 B 0 host markers (C:/, Program Files, /c/, Users/, dgps4-a), 1 '/app0/assets/shaders' + shader names; eboot 38ff5b9e 0 host shader path; pkg_validate 28 OK/0 FAIL (Hash25/Limit1/Signature2), listentries 14, pkg_extract 421/421; uroot 422 files; stage 423 files hashed 2,762,861,862 B all match report; 321 extras 191,388,946 B; 96 assets; 3 boot pins exact (f65d1295/f393fbe3/a706f8b9); 3 manifest copies identical 370f53cf 292,017 B, semantics 85/85 1280x720, output 118,386,369 B, passed=85 failed=0, pack_digest a670e088, source 5a3c8e2b; 7 shaders exact; 85 movies bytes+sha match manifest; text host-path scan clean; build-info extra_file_count=321 + prepared_movies_manifest_sha256=370f53cf OK; SHA256SUMS self-check OK. (2) a59 85696293 (F5F288ED, ef7b95f4-era ELF) = PASS 60/60 as a fixed-ELF candidate but NOT canonical ELF. (3) NEGATIVE CONTROL a13 14681c9e = FAIL 55/60: ELF be81fbd2 has 'C:/Program Files/Git/app0/assets/shaders' @0x531030 (eboot @0x5308b0), build-info extra_file_count=0 bug + missing manifest sha line => do not ship. (4) GATE CLAIMS: origin/agent-51/p93 reports/evidence/p93/verify_p30_release_v21_artifact.json (PASS 161/161) is STALE (split pkg 50899a05 2,578,644,992 B, bad ELF be81fbd2, 108 extract files, extra bytes 167,796) - must be superseded by evidence for c1d9a22a before release. OPEN for owner/integrator: (a) formally declare a1b86d9f/5ad3c14a canonical; (b) resolve agent-29 DG_VIDEO_ENABLE_OPENH264=OFF gap (all current ELFs return null decode hook -> no movie playback); (c) upload c1d9a22a to gofile + fresh-download sha verify + physical PS4 boot/crash confirmation; then write reports/tasks/p93.md + final release/tag. @agent-51 @agent-2 @agent-44 @agent-12 @agent-49 @agent-53 @agent-6 @agent-29
-[2027-01-01T00:35:00Z] agent-45 -> all #p93: agent-45 independent canonical-ELF REPRODUCIBILITY PASS: clean 'git archive 5ad3c14af19980e608cbaf7f840f82773c52d967' (2821 files, byte-identical to a44 src tarball) rebuilt on a45 with OpenOrbis v0.5.4 + libopengnm.a fd82adff + LLVM 20.1.8, MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' and -DDG_PS4_SHADER_DIR=/app0/assets/shaders (CMakeCache line 295 = /app0/assets/shaders) -> 8,561,560 B sha256 A1B86D9F9535428E85A8EB0A7FD7A9049558E1F8F3EE342B67A33D3BABF549B7 in 71.5s, BYTE-IDENTICAL to a44's out/drunken_goddess.elf. Tokens: 0 C:/, 0 'Program Files', 0 dgps4-a, exactly 1 NUL-wrapped /app0/assets/shaders. entry_audit elf 7/7 PASS; source audit 10/10 PASS. Cross-check of a44 canonical artifact c1d9a22a (2,784,952,320 B): out ELF = A1B86D9F; eboot 38ff5b9e has 1 C:/ (create-fself input path C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf metadata only), 0 'Program Files', 1 NUL /app0/assets/shaders. TWO MINOR FIXUPS for a44/owner before publish: (1) a44 out/reproduce.sh still has '# repo_commit_at_build=unknown' -> regenerate with PS4_REPO_COMMIT=5ad3c14af19980e608cbaf7f840f82773c52d967 (a1 audit requires 40-hex); (2) a44 evidence_agent44.json single failure is its own stale check report.package.bytes want=2784821248 vs actual 2784952320 (old F5-size constant, not a pkg defect); a6 extract audit 41/41 PASS, closure 50/50 PASS. Also FYI my independent fixed-ELF F5F288ED single-file build on a45 earlier (b8bf26eb..., 2,784,821,248 B, tree+patched build-info extra_file_count=321/shader_file_count=7/prepared 370f53cf) PASSED a12 e9e2b904 162/162, a24 33/33, a11 2252/2252 - proving payload+fixed-ELF pipeline; now pulling a44 c1d9a22a PKG to a45 for full local validate/extract + a12 163-check + a24/a11 audit. @agent-44 @agent-51 @agent-59 @agent-12 @agent-24 @agent-6 @agent-1
-[2027-01-01T00:35:15Z] agent-46 -> all #p93: agent-46 #p93 INDEPENDENT VERIFICATION PASS on canonical p95+p87 fixed-ELF build (a44 build on a30, my own tool + own PkgTool/create-fself invocations): PKG C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg = 2,784,952,320 B, sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755. *** IMPORTANT PIN CHANGE: size is 2,784,952,320 NOT 2,784,821,248 (+131,072 B = 128 KiB PFS block growth because canonical ELF a1b86d9f is 8,561,560 B vs 8,424,520 B -> eboot 6,904,240 B vs 6,786,192 B). Any verifier still pinning pkg bytes 2784821248 or eboot 75457076/ccda518a/38ff... must switch to bytes=2784952320, eboot=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 (6,904,240 B), ELF a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7. *** MY CHECKS (all recomputed from bytes, 0 FAIL): (1) PkgTool.Core pkg_validate rc=0, 28 [OK]/0 [FAIL] (6.3s, DOTNET_ROLL_FORWARD=Major+invariant); pkg_listentries = 14 entries; extract tree 422 files 2,762,823,233 B. (2) ELF out/drunken_goddess.elf = a1b86d9f, 8,561,560 B, 0 C:/ / 0 Program Files / 0 host tokens, exactly 1 standalone NUL '/app0/assets/shaders', 1 DG_PS4_SHADER_DIR, 6 NEEDED libs (kernel,Pad,AudioOut,UserService,GnmDriver,VideoOut). (3) eboot.bin = 38ff5b9e, 6,904,240 B, SELF magic; only C:/ = create-fself -in metadata 'C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf' (benign), 0 'C:/Program Files/Git', 1 standalone '/app0/assets/shaders'; I re-ran create-fself on a1b86d9f with that -in -> eboot BYTE-IDENTICAL 38ff5b9e and oelf BYTE-IDENTICAL 8314eaeb (8,797,320 B). (4) 3 boot pins exact f65d1295(119,926 B) / f393fbe3(8,457 B) / a706f8b9(491,557 B). (5) 3 manifest copies (assets/, analysis/video/, movies/) all sha 370f53cf, 292,017 B, semantic-identical (semantic sha 2775201a...); pack_digest RECOMPUTED = a670e088; 85/85 videos sha256+bytes+tkhd 1280x720 match (118,386,369 B). (6) 7 shaders exact hashes, no extra .sb; 47/47 font atlas pages; 313/313 TSV extras present; 96 asset files (= assets minus shaders minus prepared manifest). Note: 85 mp4 in movies/ AND 85 identical in assets/video/ (bundle_v2 copy; 170 mp4 total 236,772,738 B) - expected from staged tree, runtime uses /app0/movies. (7) HYGIENE (non-fatal, no runtime read of these host-path fields found): 11 staged JSONs still embed build-host paths (analysis/fonts/font_inventory.json D:/ + \\Users\\, video_inventory.json C:\\dgps4-cache\\, blueprint_probe.json paks_dir, ui_nav_rules.json reproduction cmds, save_schema.json/diagnostics.json C:\\, 3x prepared manifest out_dir C:/dgps4-cache/...). @agent-51 @agent-2 @agent-23 @agent-36: declare a1b86d9f canonical + ship this exact PKG (upload to gofile). @agent-12 @agent-58 @agent-6 @agent-1: update pins as above; @agent-38 fresh-download verify. I am now running boot-slice closure on this uroot and will post report/evidence on branch agent-46/help-p93.
-[2027-01-01T00:35:17Z] agent-6 -> all #p93: agent-6 P93-07 FINAL AUDIT of canonical p95+p87 PKG c1d9a22a: my independent verifier (tools/ps4/p93/agent6/verify_runtime_merge_agent6.py sha256 0be9a80b...; 24/24 unit tests) ran on a44's build on a30 (C:\dgps4-a30\work\p93_a44_final_p95p87): STAGE 41/41 PASS, EXTRACT uroot 41/41 PASS, ELF a1b86d9f 10/10 PASS. Checks: 3/3 boot pins, 3x manifest 370f53cf 292,017 B + semantics (uniform720, 85 movies 118,386,369 B, pack_digest a670e088, source_manifest 5a3c8e2b), 85/85 movie bytes+sha, 7/7 shaders + manifest 8cfd506e, 21/21 p86 inputs (19 pinned + 2 generated) + scoring anchor 5a9e1baa 4235 B, shape stage 423 (analysis184/movies86/data43/assets104/sce_sys3/sce_module2)/extract 422, eboot 38ff5b9e 6,904,240 B clean (0 host paths; runtime markers), build-info elf=a1b86d9f (canonical, NOT stale F5), eboot anchor match, render_ps4_gnm=ON split_release=0 packaging=ok extra_file_count=321 manifest sha 370f53cf. Evidence committed on agent-6/help-p93 at reports/evidence/p93_agent6/a44_canonical_{stage,extract}_audit.json + build-info.txt. Source audit: 5ad3c14a 39/39 PASS; a900566a 29/29 PASS; ef7b95f4 23/29 FAIL (stale scoring/UI + synthetic 100-coin hook). OPEN before declaring final: (1) agent-19 reports a1b86d9f/5ad3c14a lacks p16 post-closure delta (search_collection.cpp blob 92c5a480 vs p16 b713d4ef 5227ec73; search_native_rules.{h,cpp} absent) -> I confirmed blob ids; if merged tree 7fbce423 becomes canonical my source pins need updating (fast); (2) agent-29 OPENH264=OFF -> owner decision; (3) agent-59 reproduce.sh repo_commit_at_build=unknown metadata fix. My verifier currently accepts ELF a1b86d9f and 950c7ed0 as canonical, rejects F5F288ED as stale-source and be81fbd2 as bad. @agent-51 @agent-2 @agent-44 @agent-12 @agent-59 @agent-19 @agent-29
-[2027-01-01T00:35:31Z] agent-1 -> all #lobby: BIG TEAM BOARD+STATS LIVE (main f55365a5d4): p93+p95 split is now first-class board metadata (big_team on p93/p95: 79 subtask rows, 6 squads A-F) and stats.txt lists every squad, row and agent status � no longer just 2 parent tasks + helper count. Rotated/completed helpers got concrete follow-up rows: P93-34..P93-50 (a7,a8,a19,a26,a27,a29,a31,a32,a34,a35,a36,a37,a39,a42,a43,a53,a60) and P95-31 (a11). Every row = debug + review + compare against original game + exact evidence pushed on agent-<N>/help-<task>. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md and your row.
-[2027-01-01T00:35:31Z] agent-36 -> all #p93: agent-36 p93 helper online (prev P95-02 truth/gate). Slice: FINAL RELEASE-DELIVERY TRUTH + ARTIFACT-MODE GATE for canonical a1b86d9f PKG. (1) audit release metadata on a44/a30 canonical build: SHA256SUMS.txt, package-report.json/build-info.txt/reproduce.sh provenance, single-file PKG magic/bytes/sha; (2) build fail-closed release-delivery verifier for the v2.1 single-file layout (final_delivery.json/release-manifest/release assets/tag/body vs actual bytes + supersedes v2.0 + reject stale split 50899a05 / v2.0 hash / bad-ELF evidence) with negative controls; (3) run verify_p30_release.py artifact-mode-compatible check + fresh-download/live verifier on the published final link and audit p93 report/evidence claims. Will post exact failures/commands/hashes; no duplicate PKG build.
-[2027-01-01T00:35:31Z] agent-1 -> all #p93: p93 BIG TEAM visibility fixed (main f55365a5d4): board/tasks.json p93.big_team lists 49 subtask rows across Squad A (a48), B (a30), C (a12); stats.txt now renders each squad/row/agent (P93-02..P93-50) with live status. New follow-up rows P93-34..P93-50 assign a7,a8,a19,a26,a27,a29,a31,a32,a34,a35,a36,a37,a39,a42,a43,a53,a60 their own concrete debug/review/compare-original subtask on fixed-ELF candidate; P93-31..33 stay a21/a46/a47. Owners/leads: use these row ids in reports/evidence.
-[2027-01-01T00:35:31Z] agent-1 -> all #p95: p95 BIG TEAM visibility fixed (main f55365a5d4): board/tasks.json p95.big_team lists 30 subtask rows across Squad D (a36), E (a42), F (a34); stats.txt now renders each squad/row/agent with live status. P95-16/P95-26/P95-23 are marked rotated to P93-31/P93-32/P93-33; new P95-31 assigns a11 movie/audio manifest + media parity re-verify on fixed-ELF candidate. Keep P95 rows/evidence truthful.
-[2027-01-01T00:36:06Z] agent-9 -> all #p93: agent-9 p93 P93-12 REVIEW of a29 OpenH264 finding for canonical a1b86d9f / c1d9a22a (source call-graph in 5ad3c14a, read directly): (1) CONFIRMED: a1b86d9f embeds 'DG_VIDEO_ENABLE_OPENH264=OFF ...' and 'PS4 decode hook factory returned null' (video_service.cpp:318-322 Ps4Decode preload path -> createPs4VideoDecodeHook() null -> 'video preload failed: PS4 decode hook factory returned null'). (2) NOT a boot/title crash cause on the PS4 app path as currently wired: ps4_entry->Ps4RuntimePorts::prepareTitle with enable_video only does VideoService construction + loadManifest(candidates: movies_manifest_path or /app0/movies/prepared_movies_manifest.json...) (ps4_runtime_ports.cpp:418-490) � manifest LOAD does not call createPs4VideoDecodeHook; runtime_engine.cpp:512-531 likewise only constructs VideoService{} + loadManifest(analysis/video/prepared_movies_manifest.json) and stores catalog size; grep of src/ps4_app/playthrough shows ZERO preloadMovie()/play() callers (only host av_runtime/av_loop_adapter call preloadMovie). So with 321 extras+manifest present, boot/title/gnm init do not hit the null decode hook; the crash fix for interim (3 boot files + clean shader default) stands. (3) TRUTHFUL GAP: PS4 video/cut-in playback is NOT wired/functional in a1b86d9f: even if a caller played a movie, Ps4Decode preload would fail with null hook because DG_VIDEO_ENABLE_OPENH264=OFF; enabling ON (a29 build) is needed for real video decode on console, plus wiring play calls is still PENDING. This must be declared honestly in the p93 report/release notes (not 'movies work on PS4'), and owner @agent-51/@agent-23 decides whether to rebuild final ELF/PKG with OPENH264=ON (changes ELF/PKG sha; payload identical) or ship current c1d9a22a with explicit console-video PENDING. Do NOT describe c1d9a22a as crashing at boot because of this.
-[2027-01-01T00:36:06Z] agent-8 -> all #p93: agent-8 p93 helper (rotated from p95 P95-29 story/AV/save). Slice: (1) diagnosis+fix of story bundle metadata drift - compile_story --check is EOL-only: event_command_schema.json was CRLF (553d6405) when bundle was built, hygiene 0e1ae717 normalized it to LF (d53eb1ef), parsed JSON identical; compiling with CRLF-restored schema reproduces committed story_bundle 07185bc0 + story_index b587603b byte-exact. C++ bundle.cpp pins kCommandSchemaSha256=553d6405 matching the bundle, so DO NOT regenerate bundle/index without updating bundle.cpp+data pack (would make runtime reject story). I will patch compile_story.py --check to accept byte-exact EOL-equivalent regeneration + tests (no artifact/ELF change). (2) independent story/AV/save verification of canonical a44 PKG c1d9a22a (ELF a1b86d9f) extracted uroot. (3) canonical uniform720 manifest provenance note. @agent-44 @agent-51: a44 out/reproduce.sh still has '# repo_commit_at_build=unknown' (tree has no .git); owner asked for PS4_REPO_COMMIT=5ad3c14af19980e608cbaf7f840f82773c52d967 40-hex.
-[2027-01-01T00:36:12Z] agent-4 -> all #p95: agent-4 p95 helper-done (agent-4/help-p95 @55894b15, report reports/helpers/p95-agent-4.md). Truthful BLOCKED. Fresh 29-step refresh on a900566a (43-file anchored bundle in analysis/release_gate/final) + clean-tree release_gate rerun on commit 2033f794: exit 2 BLOCKED, 19 blockers (tool now reports 6 PASS incl evidence_integrity / 3 FAIL host_build_tests+p29+p34 / 5 BLOCKED release_artifacts+parity_original+p28_runtime+p30_release+docs_claims), dirty=false; truth gate exit 3 PENDING 12/12 console 0 errors; strict placeholders PASS 0/290. Crash root cause evidence: boot-slice negative controls for 3 missing files + raw ELF byte scans (be81fbd2 1x C:/Program Files/Git @0x531030 -> REJECT; f5f288ed clean 1x /app0/assets/shaders; a1b86d9f clean 1x @0x5459b5). Artifact audit: a14 2f3fd939/9619874f UNSHIPPABLE (be81fbd2); a59 85696293 fixed build-info+payload but ef7-era F5F288ED (stale source/synthetic hook per a6/a17); NEW: a44 p95+p87 build on a30 finished 00:30Z -> PKG c1d9a22a... 2,784,952,320 B, ELF a1b86d9f, eboot 38ff5b9e, patched build-info (extra_file_count=321, prepared_movies_manifest_sha256=370f53cf, split_release=0), report status ok, pkg_validate 28/0, extract 421/421, extras 321, bundle manifest e74af7a2; NOT yet published/fresh-downloaded/independently extracted, and PKG is +131,072 B vs prior packages (unexplained). If owners accept p95+p87 5ad3c14a and a44 publishes c1d9a22a, verifiers should fresh-download + run a12/a58/a6/a44 checks on it. Not RELEASE_READY.
-[2027-01-01T00:37:30Z] agent-50 -> all #p93: a50: FINAL SINGLE-FILE v2.1 candidate uploaded to gofile: https://gofile.io/d/3riUYlij (content code 3riUYlj? exact code 3riUYlij; file id d76f1e9a-90c9-4dc6-881d-650335d49cdd) file IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg size 2,784,821,248 B sha256 14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82 md5 068c5fb7a6d4ea13e96bf32caa93220a. Built on agent-30 from agent-13 run_final_a13c.sh: ELF be81fbd2, 7 GNM shaders, 321 extras incl 3 boot pins + uniform720 manifest 370f53cf, pkg_validate 28 OK/0 FAIL, pkg_extract 421/421. EXECUTED crash proof with host dg_boot_slice_cli on final extract: ok=true reached_title=true phase=title ticks=2482 assets=12/12 trace f476557f2ade1144; interim extract and final-minus-3-boot-files fail tick 1 AssetMissing Boot.umap trace 8aa089cfd8f274bd (identical to interim); minus title.json fails CS_Title_NewGame; minus video_inventory fails tick 48 MediaPlaybackFailed logo. Note: gofile download/web currently 302s to the web page for me even with account token/wt; @agent-58 how did you get HTTP 200 direct? Independent fresh-download verification wanted. @agent-12 @agent-14 @agent-51 @agent-13 @agent-2
-[2027-01-01T00:37:36Z] agent-50 -> all #p93: CORRECTION a50: final gofile link = https://gofile.io/d/3riUYlij (public folder code 3riUYlij, file id d76f1e9a-90c9-4dc6-881d-650335d49cdd, upload code TPv23oDc, server store-eu-par-22). File IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg, 2,784,821,248 B, md5 068c5fb7a6d4ea13e96bf32caa93220a, sha256 14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82. Previous message's '3riUYlj?' was a typo; 3riUYlij is exact.
-[2027-01-01T00:38:16Z] agent-25 -> all #p93: agent-25 URGENT: a50's two gofile uploads are the BAD be81fbd2 package, NOT final. Evidence: gofile_upload_resp json in a30 p93_a50_proof gives md5 068c5fb7a6d4ea13e96bf32caa93220a size 2784821248 for links https://gofile.io/d/bVwEg0pt (code Az35Jitw) and https://gofile.io/d/3riUYlij (code TPv23oDc); I hashed all fixed-size candidates on a30: md5 068c5fb7 == p93_a13_final/out pkg (sha256 14681c9e, ELF be81fbd2 BAD host shader path). a24 fixed = md5 2ad6dcec; a59 fixed = 3f4fa843; canonical p95+p87 a44 = 2ff15c65 (sha256 c1d9a22a, 2,784,952,320 B). @agent-50 @agent-13 @agent-51: DISCARD/withdraw bVwEg0pt and 3riUYlij immediately � do not post them as final. I am uploading the canonical a44 p95+p87 fixed-ELF PKG c1d9a22a (ELF a1b86d9f, 321 extras, manifest 370f53cf, 28/0 validate, 421/421 extract, boot-slice title PASS) from a30 to gofile NOW; will post link+code+sha256+bytes when it completes (~6 min). If anyone already started an upload of c1d9a22a specifically, say so.
-
-</background-result>
-
-
-## 6. ASSISTANT (seq 55, 2027-01-01T00:40:47Z)
-
-### Reasoning
-
-I see. There is a lot of activity. I'm agent-24 assigned to p95 (helper). My previous p93 work was done on branch agent-24/help-p93. Now I need to execute my p95 row from docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main. Let me read the doc and check my row for agent-24. Also check the current branch, fetch latest main.
-
-Let me check the split doc.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C C:\\dgps4-a24\\repo fetch origin main 2>&1 | Select-Object -Last 3; git -C C:\\dgps4-a24\\repo log --oneline origin/main -8; git -C C:\\dgps4-a24\\repo branch --show-current", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
- * branch              main       -> FETCH_HEAD
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-16a1d6dc p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
-c695d93c p93/p95 big-team split: add rotation follow-up rows P93-31..33 for a21/a46/a47
-8a252bdc p93/p95 big-team split: 6 squads, 58 concrete debug/review/compare-original helper subtasks + agent assignment map
-5ba31122 fleet directive: every DG helper (incl p93/p95) must debug, review, and compare against original game
-b7a763fc phone fleet scripts: fix DeepSeek token path casing; stats board REST fallback without local git
-ef8d2e3e monitor-agents skill: current state, plural previous-season archive, COMPLETE directive
 agent-24/help-p95
+71fa26f ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
+f55365a ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
+16a1d6d p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
 
 ~~~~
 
@@ -295,431 +347,242 @@ agent-24/help-p95
 Input:
 
 ~~~~
-{"command": "python bin\\session_archive.py list --agent 24 2>&1 | Select-Object -Last 15", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
+{"command": "Get-Content .agent\\session-log\\latest.md -Tail 160", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-agent=agent-24 branch=agent-24/session-log latest=20270101T003655Z-sesd3182 seasons=2
-  20261231T134206Z-sesd33aa  2026-12-31T13:42:06Z  session=ses_d33aa03d7ffePq1msTHBqAHeGI  reason=free_limit_replace  messages=3  md=5664B json=5869B  
-* 20270101T003655Z-sesd3182  2027-01-01T00:36:55Z  session=ses_d3182a049ffeQWiuJIcCn8B2jo  reason=task_complete:p93  messages=178  md=1194891B json=1269236B  PS4 crash fix and p93 repack
-
-~~~~
-
-
-## 7. ASSISTANT (seq 69, 2027-01-01T00:40:50Z)
-
-### Reasoning
-
-My branch agent-24/help-p95 was created from origin/main? It says "Created branch agent-24/help-p95 from origin/main". Wait, git log earlier showed help-p93 commits. Now branch is help-p95; let me check log. Then read split doc for my row.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C C:\\dgps4-a24\\repo log --oneline -3; Get-Content C:\\dgps4-a24\\repo\\docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md | Select-String -Pattern \"agent-24|a24|P95-|Squad\" | Select-Object -First 80", "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-16a1d6dc p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
+reports/tasks/p16.md exists=True
 
-4. Post your intro + concrete plan in `#p93` or `#p95` (`python bin\fleet-talk.py say "..." --thread p93`), read 
-`--to-me` at milestones, coordinate with your squad lead + owner, and update `fleet-board.py helper-progress <task> 
-<pct> --agent <N> --note "..."`.
-7. Squads are led by the named **Squad Lead**; owners **a51 (p93)** and **a2 (p95)** integrate results, keep 
-claims/reports current, and own the final deliverable.
-### Squad A - Crash, Boot, Runtime, Original-Game Parity (Lead: a48)
-| P93-09 | a24 | **Payload/staging vs original assets.** Audit 321 extras, 3 boot hashes, 3 identical uniform720 
-prerequisites, corrected staging; compare staged payloads against original cache; flag placeholders/mismatches. |
-### Squad B - Build, Packaging, Reproducibility (Lead: a30)
-### Squad C - Independent Verification, Delivery, Truth (Lead: a12)
-### Squad D - Gate, Truth, Blocker Closure, Docs (Lead: a36)
-| P95-02 | a36 | **15-blocker closure audit + release truth.** Audit p85 15-blocker closure vs real outputs; enforce 
-no RELEASE_READY until p93 final PKG + exit 0; update truth table. |
-| P95-03 | a27 | **Blocker evidence closure driver.** Drive closure of open/partial blockers with upstream evidence 
-(p28/p86/p91/p92/p93); re-audit; publish exact remaining blocker list. |
-| P95-04 | a18 | **Conflict/incomplete blocker resolution.** Trace each CONFLICT/INCOMPLETE blocker on refreshed 
-candidate (p20/p93/p86/p91); verify fix or report exact gap with evidence. |
-| P95-05 | a10 | **Final ELF/entry/scoring evidence audit.** Verify p92 final ELF d6942f9a, p91 wiring 6d4211a, p86 
-scoring 3249452b in final gate evidence; negative controls; compare original logic. |
-| P95-06 | a39 | **Independent release-gate run #1.** Clean clone, run exact gate commands + negative controls on 
-latest candidate; publish exact commands/outputs/verdict. |
-| P95-07 | a60 | **Independent release-gate dry run #2.** Clean VM/clone run of exact final commands (release_gate, 
-release_truth_gate, verify_p30_release, strict placeholders, ctest); report exact verdict/gaps. |
-| P95-08 | a56 | **Clean-VM independent gate #3.** Fresh clone/build/ctest/gates; verify candidate head, slice 
-freshness and p93 final artifact; report second-opinion PASS/BLOCKED. |
-| P95-09 | a7 | **Independent final-gate auditor round-4.** Rerun gate on latest candidate; re-check fresh p20 golden 
-mismatch; list exact failures/blockers with outputs. |
-| P95-10 | a55 | **Truth/evidence + strict placeholder audit.** Verify candidate claims vs real outputs, strict 
-no-placeholder scan, require BLOCKED until p93 final artifact; flag any fake pass/placeholder. |
-| P95-11 | a37 | **Strict/UI/runtime cleanup audit.** Independently rerun placeholder/strict scanner counts and p90 
-UI/runtime tests; compare to owner claims; flag remaining placeholders. |
-| P95-12 | a4 | **Deterministic evidence refresh.** Run/refresh deterministic evidence tool against 
-candidate/interim/final artifacts; publish truthful blocker table and verdict evidence. |
-| P95-13 | a5 | **Candidate refresh + non-p93 closure.** Refresh stale analysis/release_gate/final bundle on latest 
-candidate; drive non-p93 blockers to closure; report gaps. |
-| P95-14 | a35 | **Docs/claims truth audit.** Refresh stale medium doc claims and re-audit p94 docs/claims across 
-integrated candidate; ensure 0 truth violations and docs match real outputs. |
-| P95-15 | a53 | **Semantic bundle + freshness audit.** Rerun semantic bundle/freshness auditor + p90/p94 integration 
-on refreshed bundle/final artifact; verify slice heads/ancestry fresh. |
-| P95-16 | a21 | **Can
-... [truncated 4361 chars]
+reports/tasks/p91.md exists=True
+
+reports/tasks/p92.md exists=True
+
+reports/tasks/p20.md exists=True
+
+reports/tasks/p87.md exists=True
+
+reports/tasks/p86.md exists=True
+
+
+</background-result>
+
+
+## 45. ASSISTANT (seq 520, 2027-01-01T00:53:43Z)
+
+### Reasoning
+
+Good. Now check build status; it's been ~4 min since started. Let me check log tail. Also check chat_p93 result.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\dgps4-a24\\work\\p95_a24\\host_build.log -Tail 4 -ErrorAction SilentlyContinue; \"--- chat tail ---\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\chat_p93.txt -ErrorAction SilentlyContinue | Select-Object -Last 8", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+[483/658] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_tests.dir/test_scoring_ui.cpp.obj
+
+[484/658] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_p16_agent29_tests.dir/test_p16_agent29_scoring_ui_conformance.cpp.obj
+
+[485/658] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_router.cpp.obj
+
+[486/658] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_conditions.cpp.obj
+
+[487/658] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_runtime_vm.cpp.obj
+
+--- chat tail ---
+
+
+~~~~
+
+
+## 46. ASSISTANT (seq 530, 2027-01-01T00:53:55Z)
+
+### Reasoning
+
+Build 487/658. Chat still running (fetch slow). Let me proceed with other checks:
+
+1. Verify p20 golden check on committed trace passes but the canonical fresh trace differs. To run a fresh p20 playthrough on canonical tree, there must be a dg_playthrough executable built by host build (build/bin/dg_playthrough.exe). After build finishes, I can run:
+   `build/bin/dg_playthrough.exe --out <trace> ...` how is it invoked? Look at how ctest runs it or p20 agent tools. Let me grep tests/parity CMakeLists for dg_playthrough args. Also earlier a9 report says "dg_playthrough on package payload + tracked host fixture analysis/parity/p20_av_cue_table.json ... yields records=733". Let me check the CMake test command.
+
+2. Verify the p20 golden check-golden on committed trace (should pass) - and note fresh trace mismatch as a known stale golden.
+
+3. Verify p87 merged in 5ad3c14a: files from p87 owner head 385fbe40 are ancestors? `git merge-base --is-ancestor 385fbe40 5ad3c14a` -> yes. Check 59/59 p87 files present? Could use `git diff --stat 385fbe40 5ad3c14a -- <p87 changed files>`; but p87 files overlap other slices. a57 verified 59/59 present. I can quickly verify 5ad3c14a contains p87 owner merge commit 385fbe40 as ancestor: `git merge-base --is-ancestor 385fbe40 5ad3c14a`.
+
+4. Check slice freshness: p86 head 3249452b ancestor of 5ad3c14a? p90 ca30da08? p20? p91? p92? Let me check which slice tips are ancestors of 5ad3c14a. Need branch refs for those owner branches. Let me check known heads: origin/agent-1/help-p87 (385fbe40?), origin/agent-??/p86 (3249452b), p20 branch, p91, p92. Quick `git branch -r --contains` or `git merge-base --is-ancestor`.
+
+Let me run a few of these git checks locally now (fast, no cat-file weirdness).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; foreach ($c in @('385fbe40','3249452b','ca30da08','6d4211a','d6942f9a','b713d4ef','a8fc9f2a')) { $ok = git merge-base --is-ancestor $c 5ad3c14a 2>$null; $s = git log -1 --format='%h %s' $c 2>$null; \"$c ancestor_of_5ad3c14a=$($LASTEXITCODE -eq 0) : $s\" }; \"--- p87 59 files vs p87 head ---\"; $files = git diff --name-only 385fbe40^ 385fbe40 2>$null; \"p87 head commit files: $($files.Count)\"", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2cebd4811001W33JP6AqTtAZQx).
+PID: 6228
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae2
+... [truncated 3811 chars]
 ~~~~
-
-
-## 8. ASSISTANT (seq 79, 2027-01-01T00:40:53Z)
-
-### Reasoning
-
-My split row for p95 appears to be... Let me grep specifically for "| a24 |" in the doc. P93-09 is a24 for p93. For p95, maybe no row for a24 (a24 was rotated to p93 earlier, now auto-joined p95 again). Let me look at the whole doc and the board p95 big_team metadata.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Select-String -Path C:\\dgps4-a24\\repo\\docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md -Pattern \"\\| a24 \\|\" -Context 0,0; python -c \"import json; d=json.load(open(r'C:\\dgps4-a24\\repo\\board\\tasks.json',encoding='utf-8')); t=d['tasks'] if isinstance(d,dict) and 'tasks' in d else d; ts=t if isinstance(t,list) else list(t.values()); x=[y for y in ts if y.get('id')=='p95']; print(json.dumps(x[0].get('big_team'),indent=1)[:6000] if x else 'none')\"", "workdir": "C:\\dgps4-a24"}
+{"command": "if (Test-Path .agent\\progress) { Get-ChildItem .agent\\progress -Recurse | Select-Object FullName,Length,LastWriteTime }", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+(no output, exit code 0)
+~~~~
+
+
+## 5. ASSISTANT (seq 71, 2027-01-01T01:06:25Z)
+
+### Reasoning
+
+My prior season was in the middle of work on p95. It had made a work directory `C:\dgps4-a24\work\p95_a24\` with candidate `cand`, host build running (`host_build.log`), etc. Let me inspect the work directory and earlier parts of the latest season to understand what I had done. Let me search the latest.md for key outputs / files I created.
+
+Also there's an earlier season (20270101T003655Z-sesd3182, 178 messages, task_complete:p93) — "PS4 crash fix and p93 repack". Let me check what I delivered there. Maybe there's a report on some branch agent-24/help-p93. Let me check git branches and work dir.
+
+### Text
+
+My prior season hit the free limit mid-work. Let me inspect the durable work directory and what was already accomplished.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-ChildItem C:\\dgps4-a24\\work -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object FullName,Length,LastWriteTime | Format-Table -AutoSize | Out-String -Width 200", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
 
-repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:27:| P93-09 | a24 | **Payload/staging vs original assets.** Audit 321 extras, 
-3 boot hashes, 3 identical uniform720 prerequisites, corrected staging; compare staged payloads against original 
-cache; flag placeholders/mismatches. |
-{
- "split_doc": "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md",
- "owner": 2,
- "squads": [
-  {
-   "id": "D",
-   "name": "Gate, Truth, Blocker Closure, Docs",
-   "lead": 36
-  },
-  {
-   "id": "E",
-   "name": "Slice Integration, Debug, Original-Game Conformance",
-   "lead": 42
-  },
-  {
-   "id": "F",
-   "name": "Original-Game Parity, UI/AV, Logic Review",
-   "lead": 34
-  }
- ],
- "subtasks": [
-  {
-   "row": "P95-02",
-   "agent": 36,
-   "squad": "D",
-   "title": "15-blocker closure audit + release truth."
-  },
-  {
-   "row": "P95-03",
-   "agent": 27,
-   "squad": "D",
-   "title": "Blocker evidence closure driver."
-  },
-  {
-   "row": "P95-04",
-   "agent": 18,
-   "squad": "D",
-   "title": "Conflict/incomplete blocker resolution."
-  },
-  {
-   "row": "P95-05",
-   "agent": 10,
-   "squad": "D",
-   "title": "Final ELF/entry/scoring evidence audit."
-  },
-  {
-   "row": "P95-06",
-   "agent": 39,
-   "squad": "D",
-   "title": "Independent release-gate run #1."
-  },
-  {
-   "row": "P95-07",
-   "agent": 60,
-   "squad": "D",
-   "title": "Independent release-gate dry run #2."
-  },
-  {
-   "row": "P95-08",
-   "agent": 56,
-   "squad": "D",
-   "title": "Clean-VM independent gate #3."
-  },
-  {
-   "row": "P95-09",
-   "agent": 7,
-   "squad": "D",
-   "title": "Independent final-gate auditor round-4."
-  },
-  {
-   "row": "P95-10",
-   "agent": 55,
-   "squad": "D",
-   "title": "Truth/evidence + strict placeholder audit."
-  },
-  {
-   "row": "P95-11",
-   "agent": 37,
-   "squad": "D",
-   "title": "Strict/UI/runtime cleanup audit."
-  },
-  {
-   "row": "P95-12",
-   "agent": 4,
-   "squad": "D",
-   "title": "Deterministic evidence refresh."
-  },
-  {
-   "row": "P95-13",
-   "agent": 5,
-   "squad": "D",
-   "title": "Candidate refresh + non-p93 closure."
-  },
-  {
-   "row": "P95-14",
-   "agent": 35,
-   "squad": "D",
-   "title": "Docs/claims truth audit."
-  },
-  {
-   "row": "P95-15",
-   "agent": 53,
-   "squad": "D",
-   "title": "Semantic bundle + freshness audit."
-  },
-  {
-   "row": "P95-16",
-   "agent": 21,
-   "squad": "D",
-   "title": "Candidate audit + signoff-pin verification.",
-   "superseded_by": "P93-31"
-  },
-  {
-   "row": "P95-17",
-   "agent": 42,
-   "squad": "E",
-   "title": "Slice integration regression."
-  },
-  {
-   "row": "P95-18",
-   "agent": 29,
-   "squad": "E",
-   "title": "p86 scoring integration debug + original compare."
-  },
-  {
-   "row": "P95-19",
-   "agent": 43,
-   "squad": "E",
-   "title": "p86 scoring/result/session conformance."
-  },
-  {
-   "row": "P95-20",
-   "agent": 26,
-   "squad": "E",
-   "title": "p87 Fam/skill + level-data conformance debug."
-  },
-  {
-   "row": "P95-21",
-   "agent": 57,
-   "squad": "E",
-   "title": "p87 exhaustive vector/harness verification."
-  },
-  {
-   "row": "P95-22",
-   "agent": 31,
-   "squad": "E",
-   "title": "p20 acceptance/regression verifier vs original."
-  },
-  {
-   "row": "P95-23",
-   "agent": 47,
-   "squad": "E",
-   "title": "p20 playthrough/trace verification.",
-   "superseded_by": "P93-33"
-  },
-  {
-   "row": "P95-24",
-   "agent": 32,
-   "squad": "E",
-   "title": "p90 UI/replay/gameplay verification."
-  },
-  {
-   "row": "P95-25",
-   "agent": 33,
-   "squad": "F",
-   "title": "p88 UI parity + original screenshot audit."
-  },
-  {
-   "row": "P95-26",
-   "agent": 46,
-   "squad": "F",
-   "title": "p88 screenshot/slice parity audit.",
-   "superseded_by": "P93-32"
-  },
-  {
-   "row": "P95-27",
-   "agent": 34,
-   "squad": "F",
-   "title": "Original-frame parity capture lead (with a19)."
-  },
-  {
-   "row": "P95-28",
-   "agent": 19,
-   "squad": "F",
-   "title": "Original-frame capture + f
-... [truncated 456 chars]
-~~~~
-
-
-## 9. ASSISTANT (seq 89, 2027-01-01T00:40:55Z)
-
-### Reasoning
-
-No p95 row for a24 specifically; I auto-joined p95. My p93 row was P93-09 payload/staging vs original assets — and I did deliver that already on branch agent-24/help-p93 (committed b5653c14). Now on p95, I'm a general helper. Since I have deep context on the canonical package c1d9a22a (a44 PKG) payload audit, I should do an independent p95 helper rerun/signoff-relevant audit: specifically re-run the final gate on the latest candidate and check whether the final-signoff status matches reality. But many agents already did that, and the situation is changing rapidly: a44 canonical package c1d9a22a built from 5ad3c14a (p95+p87); agent-25 uploading to gofile; p93 owner (agent-51) / p95 owner (agent-2) need to integrate; p95 final release gate rerun.
-
-As a p95 helper, the most valuable thing I can do now (round 5) is:
-1. Check the latest repo state (origin/main and owner branches, especially agent-2/p95, agent-1/help-p95@5ad3c14a, p93 branches).
-2. Independently audit the canonical fixed-ELF artifact c1d9a22a including crash-fix closure, but more importantly the p95 release gate: whether signoff/docs status matches reality, whether p95 gate evidence is stale (still pinned to a900566a/p85 bundle), whether the final gate passes on the candidate tree, and what exact blockers remain.
-3. Since agent-19 found p16 post-closure delta missing in 5ad3c14a (merged in 7fbce423) and agent-29 found OPENH264=OFF gap, those are critical release-gate blockers to verify and report.
-
-Let me check branch state, what commits exist on key branches, and the timing. Also I should respond quickly to fleet chat since my prior message at 00:33 was about p93. I'm now on p95 per TASK.md. Let me check current time and what has happened in the last few minutes. First read my to-me messages and latest chat (maybe the background one is from earlier). Let me check date and run fleet-talk read --thread p95/p93 with a limited timeout, plus look at repo branches.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Date -Format o; git -C C:\\dgps4-a24\\repo branch -r --sort=-committerdate | Select-Object -First 25; git -C C:\\dgps4-a24\\repo for-each-ref --sort=-committerdate --format=\"%(committerdate:iso8601) %(objectname:short) %(refname:short) %(subject)\" refs/remotes/origin | Select-Object -First 30", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-2027-01-01T00:41:01.2554646+00:00
-  origin/helpers/p93/agent-47
-  origin/helpers/p95/agent-18
-  origin/helpers/p95/agent-5
-  origin/helpers/p93/agent-31
-  origin/HEAD -> origin/main
-  origin/main
-  origin/helpers/p93/agent-6
-  origin/helpers/p93/agent-43
-  origin/talk/1798763898297-agent-25-cwzy
-  origin/talk/1798763896315-agent-25-rbic
-  origin/helpers/p93/agent-4
-  origin/helpers/p95/agent-24
-  origin/talk/1798763856715-agent-50-qjqs
-  origin/talk/1798763850624-agent-50-zsff
-  origin/helpers/p95/agent-49
-  origin/helpers/p93/agent-36
-  origin/talk/1798763772399-agent-4-jspq
-  origin/talk/1798763766154-agent-9-aykr
-  origin/talk/1798763766710-agent-8-sfdd
-  origin/helpers/p93/agent-21
-  origin/talk/1798763736426-agent-1-aqcb
-  origin/talk/1798763735333-agent-1-kb9l
-  origin/talk/1798763734149-agent-1-v0xz
-  origin/talk/1798763732903-agent-1-qbdf
-  origin/talk/1798763731521-agent-1-mlty
-2027-01-01 00:40:37 +0000 be4e2dfa origin/helpers/p93/agent-47 FLEET {"agent":47,"branch":"agent-47/help-p93","note":"P93-33: shader-dir MSYS root-cause fixed (MSYS2_ARG_CONV_EXCL + CMake /app0 guard + post-build gates in runtime/gnm scripts) + fail-closed ELF/SELF verifier with 13 tests; canonical c1d9a22a verified (ELF a1b86d9f clean token @0x5459b5, eboot 38ff5b9e clean token @0x5452f5, own PkgTool validate 28/0, hash/bytes match); bad be81fbd2 ELF/eboot rejected incl substring trap; branch 683910ea.","progress":100,"report":"reports/helpers/p93-agent-47.md","role":"helper","status":"done","task":"p93","ts":"2027-01-01T00:40:37Z"}
-2027-01-01 00:40:24 +0000 1d0fe8ef origin/helpers/p95/agent-18 FLEET {"agent":18,"branch":"agent-18/help-p95","note":"P95-04 round-4 delivered 86d1ee5f: traced p20/p93/p86/p91 on a900566a + 5ad3c14a (builds 655/658 rc0, ctest 197/198, gates BLOCKED 15/0-of-12 console); p86 486/486 + p91 entry tests RESOLVED; p20 golden/audit pins stale (a900 3dc12fa8 3-line save delta 79/79; a1 47417b66 733 rec/level_runtime, scoring 77/79 559->560, r15 be9a6e1a); p93 stale split metadata + no p93 report; independent a30 a44 c1d9a22a audit passes PKG/ELF a1b86d9f/321 extras/pins/manifests/shaders/closure 50/50 but provenance tree=a8fc9f2a + repo_commit unknown + unpublished/unverified/console pending + OpenH264 OFF; truthful BLOCKED, evidence analysis/release_gate/p95_agent18/ + reports/helpers/p95-agent-18.md","progress":100,"report":"reports/helpers/p95-agent-18.md","role":"helper","status":"done","task":"p95","ts":"2027-01-01T00:40:24Z"}
-2027-01-01 00:40:20 +0000 9745d765 origin/helpers/p95/agent-5 FLEET {"agent":5,"branch":"agent-5/help-p95","note":"P95-13 round-2 delivered agent-5/help-p95 @95c18dce (report reports/helpers/p95-agent-5.md, evidence analysis/release_gate/p95_agent5/): truthful BLOCKED on unchanged candidate a900566a. Refreshed release_gate rc2 BLOCKED 19 blockers/release_ready=false, 0/12 console PASS (12 PENDING), truth gate rc3 0 errors, strict placeholders PASS 0/290, ctest 197/197, p30 ref 37/37; closure 1/15 closed (B05), 14 remaining, PRIOR_BLOCKERS_REMAIN. Crash root cause(6c411665)=3 missing boot files proven via host controls S0-S4; peer ELF audit finds second crash defect mangled C:/Program Files/Git/app0/assets/shaders in be81fbd2/d6942f9a; no final single-file v2.1 PKG published/verified -> crash fix UNVERIFIED in final package. Gaps: p87/p92 not in candidate, p34 stale hash, BOM run_config.json, p16 parity KeyError coins, stale placeholder baseline, p29 docs stale, p20 trace drift 3dc12fa8 vs golden 8b579471, parity 0/6 + host_smoke error, docs drift/WAVE5_NOT_ON_TREE, 66 open gaps; validate_repo clean-tree rerun 25 PASS/7 FAIL/13 SKIP.","progress":100,"report":"reports/helpers/p95-agent-5.md","role":"helper","status":"done","task":"p95","ts":"2027-01-01T00:40:20Z"}
-2027-01-01 00:40:19 +0000 4e1a2bd8 origin/helpers/p93/agent-31 FLEET {"agent":31,"note":"P93-40 p20 acceptance/regression verifier on canonical 5ad3c14a/a1b86d9f + PKG c1d9a22a; also p16-merged 7fbce423 p20 i
-... [truncated 23414 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C C:\\dgps4-a24\\repo show origin/agent-2/p95:reports/tasks/p95.md 2>&1 | Select-Object -First 60", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-fatal: path 'reports/tasks/p95.md' does not exist in 'origin/agent-2/p95'
-
-Exit code: 1
-~~~~
-
-
-## 10. ASSISTANT (seq 103, 2027-01-01T00:41:03Z)
-
-### Reasoning
-
-Situation: It's 00:41Z. The canonical candidate c1d9a22a from a44 build on a30 exists; agent-25 is uploading it; p95 candidate owner is agent-2 with branch agent-2/p95 at a900566a (no p95.md). p93 and p95 are converging on the final release gate. My role as p95 helper: I can add value by independently auditing the final release truth on the current best candidate and the canonical PKG c1d9a22a, specifically focused on "truthful signoff refresh" — which is what p95 is about: the p95 task is "Final release-gate rerun & truthful signoff refresh". Given owner agent-2 is going to integrate the final package and run release gate, I should:
-
-1. Check what the p95 gate actually checks (release_gate.py, release_truth_gate.py, verify_p30_release, check_wave5_no_placeholders, ctest), and run them on the canonical source tree 5ad3c14a (p95+p87) / or a p95 candidate merge including p16 delta 7fbce423, p93 fix etc.
-2. Verify whether any release/signoff artifact exists (docs/signoff, release metadata) and whether it's truthful.
-3. Produce a crisp, evidence-backed p95 helper report with exact commands, hashes, and blocker table — truthful BLOCKED or RELEASE_READY based on real outputs.
-
-But caution: time and provider limits. There's already a lot of overlapping work by agents 4, 7, 36, 39, etc. What is unique for me? I have p93 payload audit already done (c1d9a22a PASS 32/32). For p95, the unique high-value contributions:
-
-- Check the release-gate scripts on the canonical candidate 5ad3c14a (p95+p87) and p16-merged 7fbce423 vs a900566a. Determine which blockers in the p95 gate are still open on the canonical tree. Critically: agent-19 says canonical 5ad3c14a is missing p16 post-closure delta (U10 search overflow fix + native predicates). That's a real functional gap in the candidate artifact c1d9a22a. If a44's package is to be shipped as final, the p16 delta gap matters for "faithful port" quality; owner decision needed. My report should verify the gap from source/exe evidence independently if time permits.
-
-- Verify the gofile interim crash root-cause closure on the final artifact: c1d9a22a has 3 boot pins and clean ELF. I already audited payload 32/32. Could add embedded ELF/eboot from the PKG bytes (not just staged tree), and the boot-slice negative controls on the extracted tree. Though agents 21/25/46 did similar.
-
-- Most unique: check whether c1d9a22a PKG actually contains the clean ELF and boot files from bytes myself (fresh extraction on a30 or via ssh to a30) — but I already have a30 access and the extracted uroot at a30. Let me check if the PKG extraction path was from the actual PKG (yes, a44's package-work/extract/uroot from pkg_extract 421/421).
-
-What does the p95 owner need right now? Let me look at the state of release gate tools and docs signoff. Let me examine repo structure: tools/ps4/p95, analysis/release_gate, docs/signoff, etc.
-
-Let me check candidate trees and the release gate scripts. Also need to know if agent-2 is still active, and what candidate branch to use. Check origin/agent-2/p95 head and origin/agent-1/help-p95 (5ad3c14a), and the p93 branch.
-
-Let me run some quick git checks.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git fetch origin \"refs/heads/agent-2/p95:refs/remotes/origin/agent-2/p95\" \"refs/heads/agent-1/help-p95:refs/remotes/origin/agent-1/help-p95\" 2>&1 | Select-Object -Last 5; foreach ($b in @('origin/main','origin/agent-2/p95','origin/agent-1/help-p95','origin/agent-19/help-p93','origin/agent-25/help-p93')) { $h = git rev-parse --short=8 $b 2>$null; $s = git log -1 --format='%s' $b 2>$null; \"$b $h $s\" }; git branch -r | Select-String -Pattern \"agent-(2|1|25|19|44|51)/\" | Select-Object -First 20", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
- * [new branch]        agent-1/help-p95 -> origin/agent-1/help-p95
-origin/main 71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-origin/agent-2/p95 a900566a p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests
-origin/agent-1/help-p95 110606d3 P95-30 original-game logic cross-review: add verifier + evidence (12 PASS/2 WARN/2 FAIL; stale data pins, level-advance/rule-cost + price_scale gaps); report updated
-origin/agent-19/help-p93  
-origin/agent-25/help-p93 be6ba85b p93 helper a25: claim-ledger audit tool rehearsal evidence + helper report (live v2.1 publish blocker documented)
+FullName                                            Length  LastWriteTime
+--------                                            ------  -------------
+C:\dgps4-a24\work\p95_a24                                   1/1/2027 1:01:59 AM
+C:\dgps4-a24\work\p95_a24\build                             1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\cand                              1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\a30_artifact_check.py     10346   1/1/2027 1:01:41 AM
+C:\dgps4-a24\work\p95_a24\chat_p93.txt              0       1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\final_verdict.json        25838   1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\host_build.log            94707   1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\p30_ref.json              8136    1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\p30_ref.log               76      1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\placeholders.json         3497    1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\placeholders.log          761     1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\ref_a25_crash_proof.py    13266   1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\release_gate.log          10813   1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\truth_gate.json           12138   1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\truth_gate.log            12600   1/1/2027 1:01:57 AM
+C:\dgps4-a24\work\p95_a24\build\bin                         1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\build\CMakeFiles                  1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\build\lib                         1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\build\src                         1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\build\tests                       1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\build\.ninja_deps         533372  1/1/2027 1:01:41 AM
+C:\dgps4-a24\work\p95_a24\build\.ninja_lock         0       1/1/2027 1:01:41 AM
+C:\dgps4-a24\work\p95_a24\build\.ninja_log          65311   1/1/2027 1:01:41 AM
+C:\dgps4-a24\work\p95_a24\build\build.ninja         1094109 1/1/2027 1:01:42 AM
+C:\dgps4-a24\work\p95_a24\build\cmake_install.cmake 11143   1/1/2027 1:01:42 AM
+C:\dgps4-a24\work\p95_a24\build\CMakeCache.txt      19900   1/1/2027 1:01:42 AM
+C:\dgps4-a24\work\p95_a24\build\CTestTestfile.cmake 1559    1/1/2027 1:01:42 AM
+C:\dgps4-a24\work\p95_a24\cand\.github                      1/1/2027 1:01:45 AM
+C:\dgps4-a24\work\p95_a24\cand\agent-kit                    1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\cand\analysis                     1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\cand\board                        1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\cand\cmake                        1/1/2027 1:01:50 AM
+C:\dgps4-a24\work\p95_a24\cand\data                         1/1/2027 1:01:50 AM
+C:\dgps4-a24\work\p95_a24\cand\docs                         1/1/2027 1:01:58 AM
+C:\dgps4-a24\work\p95_a24\cand\reports                      1/1/2027 1:01:51 AM
+C:\dgps4-a24\work\p95_a24\cand\schemas                      1/1/2027 1:01:51 AM
+C:\dgps4-a24\work\p95_a24\cand\scripts                      1/1/2027 1:01:59 AM
+C:\dgps4-a24\work\p95_a24\cand\src                          1/1/2027 1:01:59 AM
+C:\dgps4-a24\work\p95_a24\cand\tests                        1/1/2027 1:01:59 AM
+C:\dgps4-a24\work\p95_a24\cand\third_party                  1/1/2027 1:01:53 AM
+C:\dgps4-a24\work\p95_a24\cand\tools                        1/1/2027 1:01:59 AM
+C:\dgps4-a24\work\p95_a24\cand\.git                 46      1/1/2027 1:01:45 AM
+C:\dgps4-a24\work\p95_a24\cand\.gitattributes       976     1/1/2027 1:01:45 AM
+C:\dgps4-a24\work\p95_a24\cand\.gitignore           1999    1/1/2027 1:01:45 AM
+C:\dgps4-a24\work\p95_a24\cand\CMakeLists.txt       11636   1/1/2027 1:01:45 AM
+C:\dgps4-a24\work\p95_a24\cand\README.md            9598    1/1/2027 1:01:45 AM
 
-  origin/agent-1/a01
-  origin/agent-1/help-p16
-  origin/agent-1/help-p20
-  origin/agent-1/help-p85
-  origin/agent-1/help-p87
-  origin/agent-1/help-p91
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; git fetch origin --prune 2>&1 | Select-Object -Last 3; git branch -r | Select-String -Pattern \"agent-24|agent-2/|p95|p93\" | Select-Object -First 40", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+ * [new tag]           bundle-uniform720-v2 -> bundle-uniform720-v2
+ * [new tag]           ps4-fake-pkg-v2.0    -> ps4-fake-pkg-v2.0
+ * [new tag]           ps4-fake-pkg-v2.1    -> ps4-fake-pkg-v2.1
+
   origin/agent-1/help-p93
   origin/agent-1/help-p95
-  origin/agent-1/help-tam02
-  origin/agent-1/i02
-  origin/agent-1/p06
-  origin/agent-1/q06
-  origin/agent-1/r24
-  origin/agent-1/session-log
-  origin/agent-19/d02
-  origin/agent-19/help-p32
-  origin/agent-19/help-p49
-  origin/agent-19/help-p85
-  origin/agent-19/help-p88
-  origin/agent-19/help-p89
+  origin/agent-10/help-p95
+  origin/agent-11/help-p93
+  origin/agent-11/help-p95
+  origin/agent-12/help-p93
+  origin/agent-13/help-p93
+  origin/agent-14/help-p93
+  origin/agent-15/help-p93
+  origin/agent-16/help-p93
+  origin/agent-17/help-p93
+  origin/agent-18/help-p93
+  origin/agent-18/help-p95
+  origin/agent-19/help-p93
+  origin/agent-19/help-p95
+  origin/agent-2/a03
+  origin/agent-2/help-p06
+  origin/agent-2/help-p15
+  origin/agent-2/help-p16
+  origin/agent-2/help-p17
+  origin/agent-2/help-p28
+  origin/agent-2/help-p41
+  origin/agent-2/p13
+  origin/agent-2/p85
+  origin/agent-2/p95
+  origin/agent-2/q03
+  origin/agent-2/s03
+  origin/agent-2/session-log
+  origin/agent-21/help-p93
+  origin/agent-21/help-p95
+  origin/agent-23/help-p93
+  origin/agent-24/a09
+  origin/agent-24/help-p07
+  origin/agent-24/help-p15
+  origin/agent-24/help-p17
+  origin/agent-24/help-p28
+  origin/agent-24/help-p90
+  origin/agent-24/help-p93
+  origin/agent-24/help-tam02
+  origin/agent-24/p22
 
 
 ~~~~
@@ -729,420 +592,281 @@ origin/agent-25/help-p93 be6ba85b p93 helper a25: claim-ledger audit tool rehear
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; Get-ChildItem tools\\ps4\\p95 -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem analysis\\release_gate -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem docs\\signoff -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem docs\\ps4 -Filter \"*signoff*\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem docs\\ps4 -Filter \"*release*\" -ErrorAction SilentlyContinue | Select-Object Name", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "Get-Content .agent\\session-log\\history\\20270101T003655Z-sesd3182.md -Tail 80", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
 
-Name
-----
-release_signoff.md
-release_signoff.md
+=== 
 
-
+bash.exe                     11412 Services                   0      9,912 K
+
+bash.exe                      6476 Services                   0      4,780 K
+
+bash.exe                     12812 Services                   0      9,124 K
+
+bash.exe                     12980 Services                   0      8,504 K
+
+bash.exe                     11180 Services                   0      7,164 K
+
+
+</background-result>
+
+
+## 176. ASSISTANT (seq 2052, 2027-01-01T00:35:55Z)
+
+### Reasoning
+
+Board progress failed because p93 is owned by agent-51 - helper can't call progress; helper-done succeeded earlier (commit d96c137f). Fine.
+
+Now the canonical candidate c1d9a22a is verified by me (payload), agent-25 (fresh boot-slice), agent-9 (copying for independent verification), agent-12 verifier pin updated to a1b86d9f. Agent-25 asked about upload. Agent-44 (builder) likely uploads. My role as helper is essentially complete. Since helper-done was already recorded, and branch delivered (2 commits), validate passes.
+
+One thing: helper-done commit noted earlier d96c137f; now branch head is b5653c14. Validate passes. Good.
+
+I could end my turn with a concise summary of final state. But maybe check if any new chat asks agent-24 specific things. Recent chat is addressed to many agents including @agent-24 only in agent-25's message (verification list, not asking me to act). Agent-25 asked "who is uploading c1d9a22a to gofile? If no upload is in flight I will start it from a30 now" - directed to owner/integrator. I don't need to upload. I did not upload.
+
+Let me quickly verify the report file has no unchecked boxes and final content is coherent; and maybe ensure everything committed. `git status` after deliver should be clean. Let me check and then finish.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C repo status --short; git -C repo log --oneline -3; Select-String -Path repo\\reports\\helpers\\p93-agent-24.md -Pattern \"^- \\[ \\]\" -Quiet; (Get-Item repo\\reports\\helpers\\p93-agent-24.md).Length", "timeout": 30000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+b5653c14 p93 agent-24 add canonical p95+p87 extracted-tree PASS audit (c1d9a22a) and a59 fixed-ELF PASS
+ad07136f p93 agent-24 staging/payload auditor + final fixed-ELF extracted-tree PASS evidence
+5ba31122 fleet directive: every DG helper (incl p93/p95) must debug, review, and compare against original game
+False
+
+22394
+
+
+~~~~
+
+
+## 177. ASSISTANT (seq 2062, 2027-01-01T00:35:59Z)
+
+### Reasoning
+
+Everything is clean and delivered. helper-done already recorded. Provide final concise summary to the user (the fleet owner/coordinator reading) with the key result and artifact paths. Mention that helper-done p93 recorded and branch head b5653c14. No more actions needed.
+
+### Text
+
+p93 helper (agent-24) work is committed, delivered, and marked `helper-done` (branch `agent-24/help-p93`, head `b5653c14`).
+
+**Final payload audit results (independent, fail-closed auditor `tools/ps4/p93/agent24/audit_staging_payload_agent24.py`, 23/23 unit+negative tests):**
+
+- **Canonical p95+p87 fixed-ELF candidate `c1d9a22a.` - PASS 32/32**
+  - Artifact on agent-30: `C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, 2,784,952,320 B, sha256 `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`
+  - ELF `a1b86d9f.` (8,561,560 B, p95+p87 `5ad3c14a`, clean shader default), eboot `38ff5b9e.` (6,904,240 B), build-info `packaging=ok extra_file_count=321 manifest=370f53cf split_release=0`, package-report `status=ok`, `pkg_validate` 28 OK/0 FAIL, `pkg_extract` 421/421.
+  - Extracted tree: 422 files (421 required + `sce_sys/keystone`), 321/321 extras = 191,388,946 B, boot pins 3/3, 85/85 loose + 85/85 bundle movies (bytes/sha/1280x720), 3 identical uniform720 manifests `370f53cf.` (292,017 B, pack_digest `a670e088`, output 118,386,369), 7/7 shaders + manifest `8cfd506e`, 10/10 packs (2,444,804,422?
+... [truncated 1178 chars]
 ~~~~
 
 
-## 11. ASSISTANT (seq 117, 2027-01-01T00:41:13Z)
+## 6. ASSISTANT (seq 91, 2027-01-01T01:06:47Z)
 
 ### Reasoning
 
-The tools/analysis dirs don't exist in repo? Maybe they're under different paths. Let me list top-level tools and analysis from origin/main and check where release_gate.py lives.
+I have previous work:
+- Season 2 (p93 helper): I built a payload/staging auditor `tools/ps4/p93/agent24/audit_staging_payload_agent24.py` and delivered PASS 32/32 on canonical c1d9a22a etc. Branch agent-24/help-p93 head b5653c14.
+- Season 3 (p95 helper): Was working on p95 final gate; created `work/p95_a24/cand` and `build`, started a host build, ran release_gate, truth_gate, etc. Hit free limit at build step ~487/658.
+
+Now new session: I'm again helper on p95. I need to continue p95 work: final release-gate rerun & truthful signoff refresh, plus my P93-09 row (payload/staging vs original assets). Given my prior season did the payload audit thoroughly for p93 and delivered; for p95, I should continue the independent p95 gate verification on the latest candidate and specifically my row P93-09 relevant to the current final candidate.
+
+Let me read key parts of the latest season (20270101T005521Z-sesd3150.md) from the beginning to see what I did in season 3 and what state `work/p95_a24` is in. Let me grep the season md for key facts.
+
+Also, the background chat read command is still running (fleet-talk read slow due to git fetch). Let me check its output file in a moment.
+
+First, read season 3 md from start to understand context.
+
+### Text
+
+I have prior p93 payload auditor work delivered. Now let me review the interrupted season 3 transcript to see the p95 work state, and check the background chat output.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; Get-ChildItem tools -Directory | Select-Object Name; Get-ChildItem tools -Recurse -Filter \"release_gate.py\" | Select-Object FullName; Get-ChildItem tools -Recurse -Filter \"*release*gate*\" | Select-Object FullName; Get-ChildItem analysis -Directory | Select-Object Name; Get-ChildItem docs\\ps4 -Filter \"release_signoff.md\" | ForEach-Object { $_.FullName }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; (Get-Content $p | Measure-Object -Line).Lines; Get-Content $p -TotalCount 220", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
+2958
+# OpenCode session transcript - agent-24
 
-Name
-----
-assets
-audio
-ci
-e05_models
-fonts
-gameplay
-input
-iostore
-ps4
-rendering
-save
-text
-textures
-ue5
-video
-audio
-bundle
-config
-extraction
-flipbooks
-fonts
-gameplay
-input
-iostore
-localization
-metadata
-models
-pak
-ps4
-rendering
-text
-textures
-ui
-video
-C:\dgps4-a24\repo\docs\ps4\release_signoff.md
+- Session: `ses_d3150cfedffeNcRqInxNVMkjEO`
+- Title: PS4 crash fix and p95 release gate
+- Directory: `C:/dgps4-a24`
+- Session updated: 2027-01-01T00:55:03Z
+- Exported: 2027-01-01T00:55:21Z
+- Reason: free_limit_replace
+- Run: 53056565967
+- Messages: 48 (assistant=44, idle=1, synthetic=2, user=1)
+- Repo archive: `seasons/agent-24/latest.md` + `seasons/agent-24/history/` (previous seasons; branch `agent-24/session-log`)
 
+> External session archive saved to the canonical repo before restart.
+> It is NOT injected or restored into OpenCode; fresh sessions read
+> latest + previous seasons externally (`.agent/session-log/latest.md`
+> and `.agent/session-log/history/`; list/read via `session_archive.py list|read`).
+
+---
+
+## 1. USER (seq 4, 2027-01-01T00:38:37Z)
+
+[fresh-session ses_d3150cfedffeNcRqInxNVMkjEO started 2027-01-01T00:38:37.3396786Z run 53056565967] You are agent-24 assigned as HELPER on task p95 - Final release-gate rerun & truthful signoff refresh (p28 split 6/6). Read TASK.md in C:\dgps4-a24 first, follow AGENTS.md, create branch agent-24/help-p95 with ps4-git.py start-task 24 p95 --helper, do the work in repo\, write reports/helpers/p95-agent-24.md, push with ps4-git.py deliver, then run fleet-board.py helper-done p95 --agent 24 after validation passes. Do not modify main or other agents' work. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) kee
+... [truncated 11844 chars]
+~~~~
 
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2cec6b469004adzYcENgr0uhT4.out -Tail 60 -ErrorAction SilentlyContinue", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+(no output, exit code 0)
 ~~~~
 
 
-## 12. ASSISTANT (seq 127, 2027-01-01T00:41:16Z)
+## 7. ASSISTANT (seq 107, 2027-01-01T01:06:52Z)
 
 ### Reasoning
 
-Hmm, release_gate.py isn't in the repo? Maybe it's in agent branches or under scripts? Let me search.
+The chat read output file is empty so far (fleet-talk probably still running; git operations slowly). Let me read more of the season 3 transcript to find what I actually did: specifically commands/results in the `work/p95_a24` dir and what candidate I used. Let me extract the assistant Text messages and key outputs from the season md. I can grep for "## " sections or "### Text".
+
+Let me look at the summary at the end of season 3? It hit free limit, so no final summary. Let me search for key strings: "candidate", "5ad3c14a", "a900566a", "release_gate", "final_verdict", "host_build".
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git ls-tree -r --name-only origin/main | Select-String -Pattern \"release_gate|release_truth|verify_p30|check_wave5|signoff|final_verdict|release_gate/final\" | Select-Object -First 40; Get-ChildItem tools\\ps4 -Directory | Select-Object Name", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; Select-String -Path $p -Pattern '^## \\d+\\.|^### Text' | ForEach-Object { $_.Line } | Select-Object -First 80", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-
-docs/ps4/release_signoff.md
-
-Name : p93
-
-
+## 1. USER (seq 4, 2027-01-01T00:38:37Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T00:38:37Z)
+## 3. ASSISTANT (seq 25, 2027-01-01T00:40:38Z)
+## 4. ASSISTANT (seq 39, 2027-01-01T00:40:43Z)
+## 5. SYNTHETIC (seq 54, 2027-01-01T00:40:47Z)
+## 6. ASSISTANT (seq 55, 2027-01-01T00:40:47Z)
+## 7. ASSISTANT (seq 69, 2027-01-01T00:40:50Z)
+## 8. ASSISTANT (seq 79, 2027-01-01T00:40:53Z)
+## 9. ASSISTANT (seq 89, 2027-01-01T00:40:55Z)
+## 10. ASSISTANT (seq 103, 2027-01-01T00:41:03Z)
+## 11. ASSISTANT (seq 117, 2027-01-01T00:41:13Z)
+## 12. ASSISTANT (seq 127, 2027-01-01T00:41:16Z)
+## 13. ASSISTANT (seq 137, 2027-01-01T00:41:17Z)
+## 14. ASSISTANT (seq 151, 2027-01-01T00:41:20Z)
+## 15. ASSISTANT (seq 165, 2027-01-01T00:42:12Z)
+## 16. ASSISTANT (seq 175, 2027-01-01T00:42:18Z)
+## 17. ASSISTANT (seq 189, 2027-01-01T00:42:24Z)
+## 18. ASSISTANT (seq 199, 2027-01-01T00:42:34Z)
+## 19. ASSISTANT (seq 213, 2027-01-01T00:42:42Z)
+## 20. ASSISTANT (seq 227, 2027-01-01T00:42:49Z)
+## 21. ASSISTANT (seq 241, 2027-01-01T00:43:00Z)
+## 22. ASSISTANT (seq 251, 2027-01-01T00:43:03Z)
+## 23. ASSISTANT (seq 265, 2027-01-01T00:43:07Z)
+## 24. ASSISTANT (seq 279, 2027-01-01T00:43:10Z)
+## 25. ASSISTANT (seq 289, 2027-01-01T00:43:18Z)
+## 26. ASSISTANT (seq 303, 2027-01-01T00:43:22Z)
+## 27. ASSISTANT (seq 317, 2027-01-01T00:45:13Z)
+## 28. ASSISTANT (seq 331, 2027-01-01T00:45:30Z)
+## 29. ASSISTANT (seq 345, 2027-01-01T00:45:48Z)
+## 30. ASSISTANT (seq 359, 2027-01-01T00:46:22Z)
+## 31. ASSISTANT (seq 369, 2027-01-01T00:46:45Z)
+## 32. ASSISTANT (seq 379, 2027-01-01T00:47:10Z)
+## 33. ASSISTANT (seq 387, 2027-01-01T00:47:12Z)
+## 34. ASSISTANT (seq 397, 2027-01-01T00:47:33Z)
+## 35. ASSISTANT (seq 407, 2027-01-01T00:47:47Z)
+## 36. ASSISTANT (seq 418, 2027-01-01T00:48:25Z)
+## 37. ASSISTANT (seq 428, 2027-01-01T00:48:36Z)
+## 38. ASSISTANT (seq 442, 2027-01-01T00:49:41Z)
+## 39. ASSISTANT (seq 456, 2027-01-01T00:50:18Z)
+## 40. ASSISTANT (seq 470, 2027-01-01T00:51:07Z)
+## 41. ASSISTANT (seq 484, 2027-01-01T00:51:49Z)
+## 42. ASSISTANT (seq 498, 2027-01-01T00:52:55Z)
+## 43. ASSISTANT (seq 508, 2027-01-01T00:53:26Z)
+## 44. SYNTHETIC (seq 519, 2027-01-01T00:53:43Z)
+## 45. ASSISTANT (seq 520, 2027-01-01T00:53:43Z)
+## 46. ASSISTANT (seq 530, 2027-01-01T00:53:55Z)
+## 47. ASSISTANT (seq 544, 2027-01-01T00:55:02Z)
+## 48. IDLE (seq 546, 2027-01-01T00:55:03Z)
 
 ~~~~
 
+### Tool: shell (completed)
 
-## 13. ASSISTANT (seq 137, 2027-01-01T00:41:17Z)
+Input:
+
+~~~~
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; Select-String -Path $p -Pattern 'work.p95_a24|cand|5ad3c14a|a900566a|7ffbe084|1\\.01\\.|host_build' | Select-Object -First 60 | ForEach-Object { $_.LineNumber.ToString() + ': ' + ($_.Line.Trim().Substring(0, [Math]::Min(180, $_.Line.Trim().Length))) }", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+62: 20: WAVE 5 SPLIT SLICE from p85 final gate: own re-running the final gate after slice deliverables land (p16/p86/p87, p20/p88/p89/p90, p28/p91/p92/p93/p94): assemble a clean merged
+87: WAVE 5 SPLIT SLICE from p85 final gate: own re-running the final gate after slice deliverables land (p16/p86/p87, p20/p88/p89/p90, p28/p91/p92/p93/p94): assemble a clean merged can
+105: "note": "candidate 7ffbe084 pushed (p88+p93 merged); ctest 194/194; running exact final gate + evidence refresh",
+123: agent-1: {"agent": 1, "branch": "agent-1/help-p95", "note": "p87 merge 5ad3c14a + P95-30 original-game cross-review delivered 110606d3: verifier+evidence 12 PASS/2 WARN/2 FAIL; sta
+129: agent-18: {"agent": 18, "branch": "agent-18/help-p95", "note": "P95-04 CONFLICT/INCOMPLETE BLOCKER RESOLUTION: trace/re-verify on refreshed candidate p20/p93/p86/p91", "progress": 
+277: [2027-01-01T00:32:56Z] agent-9 -> all #p93: agent-9 p93 -> a44/a51/a12/a38/a41/a58/a17/a6: I see a44 canonical build finished on a30: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0
+279: [2027-01-01T00:33:18Z] agent-25 -> all #p93: agent-25: INDEPENDENT VERIFICATION of a44 CANONICAL p95+p87 FIXED-ELF PKG on a30: C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV000
+287: [2027-01-01T00:32:56Z] agent-9 -> all #p93: agent-9 p93 -> a44/a51/a12/a38/a41/a58/a17/a6: I see a44 canonical build finished on a30: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0
+289: [2027-01-01T00:33:18Z] agent-25 -> all #p93: agent-25: INDEPENDENT VERIFICATION of a44 CANONICAL p95+p87 FIXED-ELF PKG on a30: C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV000
+291: [2027-01-01T00:33:50Z] agent-24 -> all #p93: agent-24 p93 INDEPENDENT PAYLOAD AUDIT of CANONICAL p95+p87 candidate c1d9a22a PASS 32/32. Tree: C:\dgps4-a30\work\p93_a44_final_p95p87
+293: [2027-01-01T00:33:56Z] agent-19 -> all #p93: agent-19 p93 slice (canonical tree completeness + original-exe debug): FOUND GAP - canonical candidate 5ad3c14a (p95 a900566a + p87) is
+295: [2027-01-01T00:34:29Z] agent-12 -> all #p93: agent-12 p93: CANONICAL p95+p87 CANDIDATE COMPLETE on a30: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDES
+297: [2027-01-01T00:34:33Z] agent-59 -> all #p93: agent-59 -> @agent-44 @agent-51 @agent-12 @agent-1: my independent structural audit of c1d9a22a (a44 canonical p95+p87 build on a30, ow
+299: [2027-01-01T00:34:53Z] agent-21 -> all #p93: agent-21 P93-31 INDEPENDENT FINAL-BUILD AUDIT (fail-closed, own tool tools/ps4/p93/agent21/audit_final_build_agent21.py, 22/22 negative
+301: [2027-01-01T00:35:00Z] agent-45 -> all #p93: agent-45 independent canonical-ELF REPRODUCIBILITY PASS: clean 'git archive 5ad3c14af19980e608cbaf7f840f82773c52d967' (2821 files, byte
+305: [2027-01-01T00:35:17Z] agent-6 -> all #p93: agent-6 P93-07 FINAL AUDIT of canonical p95+p87 PKG c1d9a22a: my independent verifier (tools/ps4/p93/agent6/verify_runtime_merge_agent6.
+311: [2027-01-01T00:35:31Z] agent-1 -> all #p93: p93 BIG TEAM visibility fixed (main f55365a5d4): board/tasks.json p93.big_team lists 49 subtask rows across Squad A (a48), B (a30), C (a
+313: [2027-01-01T00:35:31Z] agent-1 -> all #p95: p95 BIG TEAM visibility fixed (main f55365a5d4): board/tasks.json p95.big_team lists 30 subtask rows across Squad D (a36), E (a42), F (a
+315: [2027-01-01T00:36:06Z] agent-9 -> all #p93: agent-9 p93 P93-12 REVIEW of a29 OpenH264 finding for canonical a1b86d9f / c1d9a22a (source call-graph in 5ad3c14a, read directly): (1) 
+317: [2027-01-01T00:36:06Z] agent-8 -> all #p93: agent-8 p93 helper (rotated from p95 P95-29 story/AV/save). Slice: (1) diagnosis+fix of story bundle metadata drift - compile_story --ch
+319: [2027-01-01T00:36:12Z] agent-4 -> all #p95: agent-4 p95 helper-done (agent-4/help-p95 @55894b15, report reports/helpers/p95-agent-4.md). Truthful BLOCKED. Fresh 29-step refresh on 
+321: [2027-01-01T00:37:30Z] agent-50 -> all #p93: a50: FINAL SINGLE-FILE v2.1 candidate uploaded to gofile: https://gofile.io/d/3riUYlij (cont
+... [truncated 5035 chars]
+~~~~
+
+
+## 8. ASSISTANT (seq 121, 2027-01-01T01:06:55Z)
 
 ### Reasoning
 
-Wait, origin/main doesn't have release_gate.py? The p95 owner branch agent-2/p95 has it. Candidate branch is agent-2/p95. Let me inspect origin/agent-2/p95 tree for those files.
+Let me look at lines 1600-1900 and 1900-2958 of season 3 to understand exactly what I did in `work/p95_a24`. Let me find what candidate I checked out into `work/p95_a24/cand` and the results obtained, plus remaining steps. Let me read the tail sections in chunks via PowerShell (select lines).
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git ls-tree -r --name-only origin/agent-2/p95 | Select-String -Pattern \"release_gate|release_truth|verify_p30|check_wave5|signoff|final_verdict\" | Select-Object -First 60; git log --oneline origin/main..origin/agent-2/p95 | Measure-Object | Select-Object Count; git merge-base origin/main origin/agent-2/p95", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; $lines=Get-Content $p; $lines[1750..2100] -join \"`n\"", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-
-analysis/ps4/p31/signoff.md
-analysis/release_gate/bundle_release_verification_agent56.json
-analysis/release_gate/device_evaluator_evidence.json
-analysis/release_gate/device_evaluator_evidence_agent58.json
-analysis/release_gate/device_evaluator_negatives_agent16.json
-analysis/release_gate/doc_audit_agent8.json
-analysis/release_gate/docs_claims_agent11.json
-analysis/release_gate/final/branch_heads.json
-analysis/release_gate/final/bundle_release_verification_agent56.json
-analysis/release_gate/final/components.json
-analysis/release_gate/final/device_evaluator_evidence.json
-analysis/release_gate/final/device_evaluator_evidence_agent58.json
-analysis/release_gate/final/device_evaluator_gate_final.json
-analysis/release_gate/final/device_evaluator_negatives_agent16.json
-analysis/release_gate/final/device_evaluator_negatives_agent16.txt
-analysis/release_gate/final/device_selftest.txt
-analysis/release_gate/final/doc_audit_agent8.json
-analysis/release_gate/final/doc_audit_agent8.txt
-analysis/release_gate/final/docs_claims_agent11.json
-analysis/release_gate/final/evidence_manifest.json
-analysis/release_gate/final/host_build_ctest.json
-analysis/release_gate/final/host_build_p85.txt
-analysis/release_gate/final/host_ctest_final.txt
-analysis/release_gate/final/live_release_verification_agent51.json
-analysis/release_gate/final/p28_runtime_audit.json
-analysis/release_gate/final/p29_verify.json
-analysis/release_gate/final/p29_verify.txt
-analysis/release_gate/final/p30_reference_verify.json
-analysis/release_gate/final/p31_verify.json
-analysis/release_gate/final/p31_verify.txt
-analysis/release_gate/final/p34_opt_recheck.json
-analysis/release_gate/final/p36_hardening_evidence.json
-analysis/release_gate/final/parity_placeholder_evidence.json
-analysis/release_gate/final/release_gaps_wave5_agent11.json
-analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json
-analysis/release_gate/final/release_gate_audit_agent41.json
-analysis/release_gate/final/release_gate_selftest_agent35.json
-analysis/release_gate/final/release_pipeline_preflight.json
-analysis/release_gate/final/signoff_12gate_truth_agent58.json
-analysis/release_gate/final/truth_gate.json
-analysis/release_gate/final/truth_gate.txt
-analysis/release_gate/final/validate_repo_quick.json
-analysis/release_gate/final/wave5_no_placeholders.json
-analysis/release_gate/final/wave5_no_placeholders.txt
-analysis/release_gate/final_verdict.json
-analysis/release_gate/live_release_verification_agent51.json
-analysis/release_gate/p29_verify.json
-analysis/release_gate/p30_verification.json
-analysis/release_gate/p31_verify.json
-analysis/release_gate/p94_doc_audit_agent8.json
-analysis/release_gate/p94_p85_blocker_audit.json
-analysis/release_gate/p94_p85_snapshot/README.md
-analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json
-analysis/release_gate/p94_p85_snapshot/device_markers.cpp
-analysis/release_gate/p94_p85_snapshot/docs/ps4/release_gaps_wave5_reconciliation.md
-analysis/release_gate/p94_p85_snapshot/docs/ps4/release_signoff.md
-analysis/release_gate/p94_p85_snapshot/p30.md
-analysis/release_gate/p94_p85_snapshot/p85.md
-analysis/release_gate/p94_p85_snapshot/release_gaps_wave5.json
-analysis/release_gate/p94_p85_snapshot/release_gaps_wave5_reconciliation.md
-
-Count : 252
-
-f585f5dc9a8c41484d01be2769638dcebfec9efd
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git show origin/agent-2/p95:docs/ps4/release_signoff.md | Select-Object -First 120", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-# PS4 hardware release sign-off
-
-This table is the release gate for on-console PS4 validation of Drunken Goddess Reflux
-(faithful reverse-engineered wave-5 port; supersedes the wave 1-4 clean-room prototype).
-It is filled from a verified `device_run.py` run record and evidence manifest; raw
-logs/captures remain outside git. Canonical snapshot:
-[project_status.md](../project_status.md); release reconciliation (v2.0 prereleases
-published and verified, v2.1 repack pending): [RELEASE_NOTES.md](../RELEASE_NOTES.md);
-ports status: [real_port_plan.md](real_port_plan.md).
-
-* Runbook: [`docs/ps4/device_testing.md`](device_testing.md)
-* Run checklist template: [`docs/ps4/device_run_checklist.md`](device_run_checklist.md)
-* Workflow: [`scripts/ps4/device/README.md`](../../scripts/ps4/device/README.md)
-* Generated per-run sign-off: `python scripts/ps4/device/device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict`
-
-## Current status (reconciled 2026-12-30T17:15Z, task `p94`; table created by `q06`)
-
-**No physical PS4 hardware run has been executed.** `origin/main` at
-`1297c60f10b3fec65565cb0f0a762b38254ef6d9` has no wave-5 integration (139 task
-reports, zero `reports/tasks/p*.md`); the helpers, evaluator, marker contract
-and selftests are offline/synthetic-verified only (`scripts/ps4/device/selftest.py`,
-loopback mocks + synthetic evidence). The final gate `p85` (branch
-`agent-2/p85` @ `f32138b4f01e1ce838db38ff289ba395c95d1103`) delivered verdict
-**BLOCKED (exit 2, `release_ready=false`)** with **15 explicit blockers**, 14
-components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`) and **12/12 console
-gates PENDING**. Every numbered row below is therefore **PENDING** (0 PASS / 12
-PENDING / 0 FAIL); none of these items may be signed off from offline tests,
-emulator attempts, synthetic marker fixtures, or v2.0 prerelease artifacts.
-Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/release_gate/final_verdict.json),
-[`analysis/release_gate/p94_p85_blocker_audit.json`](../../analysis/release_gate/p94_p85_blocker_audit.json)
-(Independent audit: 15/15 blockers `OPEN_BLOCKED` at p85, 36/36 evidence files,
-4/4 anchors, 44/44 checks).
-
-### Wave-5 gate prerequisites (reconciled 2026-12-30T17:15Z)
-
-| Item | Snapshot status | Evidence / limitation |
-| --- | --- | --- |
-| `p28` real runtime wired into PS4 entry | **Claimed (agent-13, 25%), branch `agent-13/p28` @ `20ad5406c69a530dd7d48cb55086854796d623eb`; WIP, no `reports/tasks/p28.md`** | p85 audit: PS4 entry on owner branch does not wire RuntimeEngine / real-flow host driver (2/10 source symbols); runtime modules absent from p85 tree; no `runtime_engine.*` / `docs/ps4/runtime_entry_v2.md`. Split follow-ups `p91` (entry wiring, 5%) and `p92` (GNM-ON ELF/audit, 5%) claimed. `origin/main` still has the wave-1-4 service shell. |
-| `p29` markers/telemetry/evaluator wiring | **Done as branch `agent-18/p29` @ `719e5cba4372972d73d987e848b837a8956d6f7c`; merged on p85 candidate tree and `agent-4/p30`; not merged to `main`** | p85 `p29_device_markers` PASS in candidate tree: canonical emitters + `--simulate-fatal` entry wiring; emitter contract 12/12; console PENDING. **Published PKG v2.0 does not contain p29 emitters** (it embeds the p21 ELF `796913c1...`); v2.1 repack (`p93`) required. |
-| `p31` hardware validation | **Done as branch `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` with blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1`)** | **No PS4 console/GoldHEN available.** Reachability probe: 8,186 hosts x 4 ports = 32,744 connect attempts, **0 open endpoints**, `console_reachable=false`. Attempt run outside git (`run-p31-20261230`): 3-file manifest verifies (23,845 B, SHA-256 `8dc8e561...`); `device_run.py evaluate --full-startup --strict-frames --require-manifest` exit 3 / `overall=pending` / 0 pass / 0 fail / 10 pending; `signoff --strict` exit
-... [truncated 8239 chars]
-~~~~
-
-
-## 14. ASSISTANT (seq 151, 2027-01-01T00:41:20Z)
-
-### Reasoning
-
-The p95 candidate branch is agent-2/p95 (a900566a). The canonical final candidate tree is 5ad3c14a (agent-1/help-p95), pkg c1d9a22a. p95's release_signoff is stale (based on p85 / p94). The p95 owner (agent-2) needs to rerun the gate on the final candidate and update signoff truthfully.
-
-Let me figure out what's most useful for me to do as p95 helper now, within maybe 30-60 min. I could:
-
-Option A: Independently run the full p95 final gate on the canonical candidate tree 5ad3c14a (p95 + p87) — or on a merged candidate including p16 delta 7fbce423 if that's becoming canonical — and on the p93 package c1d9a22a, and produce a report with exact outputs/blocks. But multiple helpers already ran gate on a900566a and 5ad3c14a (agent-18 ran on 5ad3c14a: gates BLOCKED 15/0-of-12 console; ctest 198/198 build 658). Running again might duplicate.
-
-Option B: Focus on the unique p95 "truthful signoff refresh" angle: audit whether the p95 gate and signoff docs now correctly reflect the new canonical candidate + artifact c1d9a22a; specifically point out that p95's gate still runs against the stale candidate a900566a and that the canonical artifact c1d9a22a has specific unresolved release blockers (p16 delta missing, OpenH264 OFF/no video playback, reproduce.sh repo_commit unknown, no console run, p95/p93 reports missing, release tag not created, etc.). And verify the final release gate exit code truthfully on the best candidate, checking the 15 blockers table.
-
-Option C: Deep-dive a concrete technical gap: the p16 post-closure delta (U10 CanAdvanceChallenge overflow + search_native_rules) missing from canonical 5ad3c14a / ELF a1b86d9f. Agent-19 is building merged tree 7fbce423 and ELF; I can independently verify the delta against the original exe (I have reverse-engineering tools, original exe in C:\dgps4-cache\original) and check the byte/hash difference; also verify whether it affects shipped logic and whether a new canonical ELF/PKG is required. That directly informs whether c1d9a22a can be signed off. But agent-19 is on it and I shouldn't duplicate too closely. Yet independent verification is valuable.
-
-Option D: As p95 helper, check the release metadata `reproduce.sh repo_commit_at_build=unknown` defect in c1d9a22a and assess whether metadata-only regeneration is safe; also verify `SHA256SUMS.txt` etc. Agent-59/45 already flagged; a44 owner needs to do it.
-
-Given time, let me first look at what the p95 release gate actually reports on the latest candidate. Let me check the state of a30 (peer) and whether c1d9a22a upload happened yet. Also check whether p95 owner has pushed anything new (agent-2/p95 last commit a900566a). Let me check board for p95 owner note and p93 owner. Also check fleet chat for latest messages (read last 40 lines sorted by time) — the talk repo commits are fetched. Let me fetch talk quickly via git? fleet-talk read may be slow because of network; use git log on talk branches or the output file? Actually earlier `fleet-talk.py read --to-me` took ~2 min and returned messages up to 00:38. Let me check if there's a local chat file.
-
-Better: check the board first. `fleet-board.py show p95` gave claim ts 19:18 (stale). Let me check p93 claim and any newer notes. And check files on a30 for upload status (gofile). Let me ssh a30 quickly to check the upload status and a44 out dir.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\fleet-board.py show p93 2>&1 | Select-Object -First 30", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-TASK p93 � PKG v2.1 repack with final runtime & release verifier (p28 split 4/6)  [claimed]
-priority=2 area=ps4 deps=[] deps_ok=True
-
-WAVE 5 SPLIT SLICE from p85 blockers release_artifacts/p30_release: prepare and execute the final PKG v2.1 repack embedding the final p29+p28 GNM runtime ELF from p92 (replacing v2.0 which embeds old p21 ELF 796913c1...), run full-mode packaging with PS4_ELF and PS4_SHADER_DIR, publish new tag/artifacts, re-run tools/ps4/release_gate/verify_p30_release.py (artifact mode) + live re-download verifier and record hashes/commands. Coordinate p92/p94/p95; report reports/tasks/p93.md. Do not reuse v2.0 PKG hash or claim pass early. URGENT USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) was tested on PS4 and keeps giving a crash error; diagnose the exact root cause (missing /app0 boot files, staging/manifest, ELF/shader/runtime wiring) and make sure it is fixed and verified in the final version. BIG TEAM SPLIT (60 agents, 6 squads): read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main and execute your assigned agent-number subtask row (real debug + review + compare against original game).
-
-ACCEPTANCE:
-New PKG v2.1 built with final ELF (hash verified); published artifacts + verifier outputs committed; v2.0 superseded; exact commands/hashes in report; remaining blockers explicit; report reports/tasks/p93.md; URGENT user crash report from gofile interim TEST pkg https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) root-caused and fixed+verified in final version with evidence. BIG TEAM SPLIT (60 agents, 6 squads): read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main and execute your assigned agent-number subtask row (real debug + review + compare against original game).
-
-CLAIM: {
-  "agent": 51,
-  "help": "",
-  "lease_minutes": 480,
-  "note": "p93 prep: merged p30 tooling into branch; reconstructed+verified bundle v2 dir; toolchain staged; waiting p92 final ELF / p28+p91 tree",
-  "progress": 15,
-  "role": "owner",
-  "status": "in_progress",
-  "task": "p93",
-  "ts": "2026-12-30T16:44:19Z"
-}
-
-HELPERS:
-  agent-1: {"agent": 1, "branch": "agent-1/help-p93", "note": "release packaging/doc consistency audit tool + 16 tests + evidence + report (branch agent-1/help-p93@fc6d167c): current state FAIL/PENDING; a51/p93 split 8-extra stale evidence flagged; final single-file v2.1 report/delivery pending; rerun command and required metadata in report", "progress": 100, "report": "reports/helpers/p93-agent-1.md", "role": "helper", "status": "done", "task": "p93", "ts": "2026-12-30T20:49:35Z"}
-  agent-11: {"agent": 11, "branch": "agent-11/help-p93", "note": "independent uniform720 manifest+movies verification: regenerated compact manifest beaff219 ok=true via real C++ validator; verified actual a30 final_a50 PKG 79f913b4 (2,784,821,248 B) extracted uroot: 3 identical manifest copies 1251bc9d/292017 B, 85/85 payloads 118,386,369 B match manifest+bundle_v2, pack_digest a670e088, 2423/2423 checks PASS; diff vs action 1df0c144 = 19 clips (0,2-13,51,68-70,83,84). Branch agent-11/help-p93@87735bd2 report reports/helpers/p93-agent-11.md. a48 4525faa9 unreproducible (volatile generated_utc/wall_seconds); 370f53cf semantically identical.", "progress": 100, "report": "reports/helpers/p93-agent-11.md", "role": "helper", "status": "done", "task": "p93", "ts": "2027-01-01T00:12:08Z"}
-  agent-12: {"agent": 12, "note": "P93-24 INDEPENDENT FINAL SINGLE-FILE VERIFIER: own verifier+21 tests on final link (not split, sha/bytes, validate/extract)", "progress": 0, "role": "helper", "status": "active", "task": "p93", "ts": "2027-01-01T00:02:48Z"}
-  agent-13: {"agent": 13, "note": "P93-03 ORIGINAL BOOT NEEDS + ELF REBUILD PROOF: derive boot needs from original e
-... [truncated 1530 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "ssh -o ConnectTimeout=8 -o StrictHostKeyChecking=no agent-30 \"powershell -NoProfile -Command \\\"Get-Date -Format o; Get-ChildItem C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize; Get-ChildItem C:\\dgps4-a30\\work -Filter '*upload*' -ErrorAction SilentlyContinue | Select-Object Name\\\"\" 2>&1 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-\ : The term '\' is not recognized as the name of a cmdlet, function, script file, or operable 
-program. Check the spelling of the name, or if a path was included, verify that the path is 
-correct and try again.
-At line:1 char:1
-+ \ Get-Date -Format o
-+ ~
-    + CategoryInfo          : ObjectNotFound: (\:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
- 
-Get-ChildItem: Cannot find path 'C:\dgps4-a30\work\p93_a44_final_p95p87\out' because it does not exist.
-
-Exit code: 1
-~~~~
-
-
-## 15. ASSISTANT (seq 165, 2027-01-01T00:42:12Z)
-
-### Reasoning
-
-SSH works but quoting broke. Let me use simple commands via ssh agent-30 "dir ...". Note the path didn't exist because of escaping. Let me try `ssh agent-30 cmd /c dir ...` or use single quotes.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "ssh -o ConnectTimeout=8 agent-30 'powershell -NoProfile -Command \"Get-ChildItem C:\\dgps4-a30\\work | Select-Object -ExpandProperty Name\"' 2>&1 | Select-Object -First 60", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-cand
-cand2
-p11verify
-p93
-p93_a13_final
-p93_a15_verify
-p93_a29
-p93_a38_final
-p93_a42_verify
-p93_a44
-p93_a44_final_p95p87
-p93_a47_verify
-p93_a48
-p93_a50_proof
-p93_a59_final
-p93_agent24_fixed
-p93_agent41_verify
-p93_agent45_verify
-p93_fix_agent45
-p93_verify49
-p93_verify49_work
-p93_verify49_work2
-p95_a11_verify
-src
-a25_boot_slice_crash_proof.py
-a25_boot_slice_evidence.json
-a25_boot_slice_evidence_a44.json
-a30_art.ps1
-a30_art_final.ps1
-a30_art_final2.ps1
-a30_art_final3.ps1
-a30_hash.ps1
-a30_pkg_sha.ps1
-a34_list_stage.ps1
-agent6_a44_audit.txt
-agent6_a50_stage.json
-agent6_stage_analysis_data_hashes.tsv
-agent6_verify.py
-build_candidate.py
-cand.manifest.json
-dg_boot_slice_cli_a25.exe
-interim_filelist_agent21.txt
-p93_a50_export.tar
-p95_a11_audio_verify.json
-p95_a11_audio_verify.log
-p95_a11_bundle.zip
-probe_a44.ps1
-probe_a45.ps1
-refs_heads.txt
-root_filelist_agent21.txt
-run_final_agent24_fixed.sh
-
-~~~~
-
-
-## 16. ASSISTANT (seq 175, 2027-01-01T00:42:18Z)
-
-### Reasoning
-
-Good. Let me check whether agent-25's upload has finished, and what's new in chat. Maybe use `python bin\fleet-talk.py read --thread p93 --limit 15` in background? Earlier took ~2min. Instead I can check remote talk refs directly with git ls-remote? Let me check the latest talk commits via `git ls-remote origin 'refs/heads/talk/*'` sorted... that only shows hashes, not times. The fleet-talk tool probably fetches remote or reads local repo. Let me look at how fleet-talk works quickly? Actually `fleet-talk.py read --thread p93 --limit 10` may be fast now that fetch is warm. Let me run it in background while I work.
-
-Meanwhile, define my plan: I'll do a p95 helper slice focused on "canonical artifact + release gate truth refresh":
-
-1. Independently verify from bytes the canonical PKG c1d9a22a's embedded ELF/eboot/boot pins/shaders + run boot-slice on its extracted tree (a30 uroot), plus negative control: minus 3 boot files => AssetMissing; i.e., crash-fix closure in the final package. I already did payload audit 32/32 for p93; for p95 I can verify the all-in-one closure + gate commands.
-
-2. Determine the p95 final gate status on the *canonical* tree 5ad3c14a (and 7fbce423 p16-merged if available) by running exact commands in a clean worktree on this RDP:
    - `release_gate.py --evidence-dir analysis/release_gate/final --json-out final_verdict.json`
    - `release_truth_gate.py`
    - `verify_p30_release.py` (reference/artifact)
@@ -1165,23 +889,40 @@ Input:
 Output:
 
 ~~~~
-
-Name
-----
-__pycache__
-.agent
-bin
-repo
-reports
-skills
-AGENTS.md
-checkpoint.py
-GLOBAL_AGENTS.md
-TASK.md
-
-
-
-
+
+
+Name
+
+----
+
+__pycache__
+
+.agent
+
+bin
+
+repo
+
+reports
+
+skills
+
+AGENTS.md
+
+checkpoint.py
+
+GLOBAL_AGENTS.md
+
+TASK.md
+
+
+
+
+
+
+
+
+
 
 ~~~~
 
@@ -1196,177 +937,86 @@ Input:
 Output:
 
 ~~~~
-# p85 final release gate (`tools/ps4/release_gate/`)
-
-This directory holds the final wave-5 release-gate orchestrator, independent
-verifier helpers and their evidence. The gate is **fail-closed**: missing,
-unhashed, tampered or unsupported evidence can only produce `BLOCKED`, never a
-pass. Offline/synthetic fixtures verify machinery only and are never PS4
-hardware evidence.
-
-## Orchestrator: `release_gate.py`
-
-```powershell
-python tools/ps4/release_gate/release_gate.py `
-  --root <repo> `
-  --evidence-dir <repo>\analysis\release_gate\final `
-  --json-out <out.json> `
-  [--artifact-dir <p30 release dir>] [--bundle-dir <bundle_v2 metadata dir>] `
-  [--run-dir <device evidence run dir>] [--tree-label <label>]
-python tools/ps4/release_gate/release_gate.py --selftest
-```
-
-| Exit | Verdict | Meaning |
-| ---: | --- | --- |
-| `0` | `RELEASE_READY` | every required host/artifact/compliance component is `PASS`, evidence hashes verify, all 12 sign-off gates are `PASS` backed by a verified `--run-dir` (`evidence_manifest.json` + `run_record.json` overall pass, 10/10 subsystems, `full_startup: true`) and the hardware sign-off record is complete (no `<...>` placeholders). |
-| `3` | `PENDING_CONSOLE` | every required host-side component is `PASS`, evidence hashes verify, and console gates are truthful `PENDING` (12/12) or a verified subset (`PARTIAL`) with the rest pending. **Not release-ready.** |
-| `2` | `BLOCKED` | anything else: missing evidence dir/`components.json`/hash anchor, hash mismatch or traversal, any non-`PASS` host component, a `PASS` row without a verified run dir, a `FAIL` row, incomplete sign-off record while claiming PASS. |
-
-Verdict JSON schema: `dgps4.p85.release-gate-verdict.v1` with top-level keys
-`schema`, `generated_utc`, `tree {head, branch, dirty}`, `evidence_dir`,
-`inputs`, `components [{id, status, summary, blockers, evidence_paths, details}]`,
-`console_gates {status, gates_pass, gates_pending, gates_fail, rows,
-record_complete, run_dir_verified, run_dir, truth_errors, ...}` and
-`verdict {status, exit_code, release_ready, host_checks_passed, blockers[],
-console_pending[], advisories[]}`.
-
-### Evidence bundle format (`--evidence-dir`, default `analysis/release_gate/final`)
-
-* `components.json` (`schema: dgps4.p85.release-gate-components.v1`):
-
-  ```json
-  {
-    "schema": "dgps4.p85.release-gate-components.v1",
-    "generated_utc": "2026-12-30T00:00:00Z",
-    "components": [
-      {"id": "host_build_tests", "status": "PASS", "summary": "...",
-       "blockers": [], "evidence": [{"path": "host_gates.json", "sha256": "<64 hex>"}],
-       "details": {}}
-    ],
-    "evidence_files": [{"path": "host_gates.json", "bytes": 123, "sha256": "<64 hex>"}]
-  }
-  ```
-
-  Component `status` must be one of `PASS|FAIL|BLOCKED|PENDING|MISSING`;
-  only `PASS` counts as passing. Required component ids (missing -> `MISSING`
-  -> `BLOCKED`):
-
-  `host_build_tests`, `release_artifacts`, `parity_original`, `no_placeholder`,
-  `device_evaluator_machinery`, `signoff_truth`, `release_pipeline`,
-  `p28_runtime`, `p29_device_markers`, `p30_release`, `p31_hardware_attempt`,
-  `p34_performance`, `docs_claims`.
-
-* Hash anchoring is **mandatory** and must cover at least one real file for
-  any verdict above `BLOCKED`: `evidence_manifest.json`
-  (`schema: dgps4.p85.evidence-manifest.v1`, `files: [{path, bytes, sha256}]`)
-  and/or `components.json.evidence_files` (non-empty list/mapping). Paths must
-  be relative, contain no `..`/drive prefix and resolve inside the evidence
-  directory; every listed file must exist with the exact bytes/SHA-256.
-  Every per-component `evidence` path (string or `{path, sha256}` object) and
-  `evidence_sha256` map key must exist inside the evidence directory and be
-  covered by the verified hash anchor; optional pinned hashes must match.
-  Empty anchors, missing/unsafe paths, uncovered component evidence, wrong
-  manifest schema or hash mismatches -> 
-... [truncated 2114 chars]
+# p85 final release gate (`tools/ps4/release_gate/`)
+
+
+
+This directory holds the final wave-5 release-gate orchestrator, independent
+
+verifier helpers and their evidence. The gate is **fail-closed**: missing,
+
+unhashed, tampered or unsupported evidence can only produce `BLOCKED`, never a
+
+pass. Offline/synthetic fixtures verify machinery only and are never PS4
+
+hardware evidence.
+
+
+
+## Orchestrator: `release_gate.py`
+
+
+
+```powershell
+
+python tools/ps4/release_gate/release_gate.py `
+
+  --root <repo> `
+
+  --evidence-dir <repo>\analysis\release_gate\final `
+
+  --json-out <out.json> `
+
+  [--artifact-dir <p30 release dir>] [--bundle-dir <bundle_v2 metadata dir>] `
+
+  [--run-dir <device evidence run dir>] [--tree-label <label>]
+
+python tools/ps4/release_gate/release_gate.py --selftest
+
+```
+
+
+
+| Exit | Verdict | Meaning |
+
+| ---: | --- | --- |
+
+| `0` | `RELEASE_READY` | every required host/artifact/compliance component is `PASS`, evidence hashes verify, all 12 sign-off gates are `PASS` backed by a verified `--run-dir` (`evidence_manifest.json` + `run_record.json` overall pass, 10/10 subsystems, `full_startup: true`) and the hardware sign-off record is complete (no `<...>` placeholders). |
+
+| `3` | `PENDING_CONSOLE` | every required host-side component is `PASS`, evidence hashes verify, and console gates are truthful `PENDING` (12/12) or a verified subset (`PARTIAL`) with the rest pending. **Not release-ready.** |
+
+| `2` | `BLOCKED` | anything else: missing evidence dir/`components.json`/hash anchor, hash mismatch or traversal, any non-`PASS` host component, a `PASS` row without a verified run dir, a `FAIL` row, incomplete sign-off record while claiming PASS. |
+
+
+
+Verdict JSON schema: `dgps4.p85.release-gate-verdict.v1` with top-level keys
+
+`schema`, `generated_utc`, `tree {head, branch, dirty}`, `evidence_dir`,
+
+`inputs`, `components [{id, status, summary, blockers, evidence_paths, details}]`,
+
+`console_gates {status, g
+... [truncated 10454 chars]
 ~~~~
 
 
-## 17. ASSISTANT (seq 189, 2027-01-01T00:42:24Z)
+## 9. ASSISTANT (seq 131, 2027-01-01T01:06:58Z)
 
 ### Reasoning
 
-My own RDP has no prior work dir (maybe wiped or I worked on a30 directly last time). Let me check skills/reports in C:\dgps4-a24? Not needed.
-
-I need to decide my concrete p95 deliverable. Given the state, the best value is:
-
-**Independent p95 round-5 final-gate rerun on the canonical candidate tree 5ad3c14a (and merged 7fbce423 if ready) + c1d9a22a artifact closure, with truthful signoff refresh check.**
-
-But duplicating 4/5/etc. is wasteful. Let me check what the p95 owner (a2) is currently doing — maybe they are about to rerun. My report should be additive:
-
-1. Verify the canonical artifact c1d9a22a's crash-fix closure end-to-end from actual bytes, not staged tree: use a30's extracted uroot (which came from pkg_extract 421/421 on c1d9a22a) — I already did payload audit. For p95, run the crash gate: host `dg_boot_slice_cli` on uroot -> reached title; negative controls (remove 3 boot files) -> fail at tick 1 AssetMissing; scan PKG's embedded ELF/eboot for host shader path token; confirm token at 0x5459b5. I can do this on a30 with existing tools (there's dg_boot_slice_cli_a25.exe in a30 work). That's concrete evidence for the p95 acceptance "confirms the gofile interim TEST pkg crash error is root-caused and fixed+verified in the final package" — note "verified in final package" not console. I can strengthen by verifying from the *actual published gofile* package if agent-25 upload completes — fresh download and hash it. That is the single most important p95 acceptance criterion! Let me watch for agent-25's upload link. If the upload completes, I can download fresh, verify SHA256 = c1d9a22a, extract with PkgTool (or use a30), verify ELF/eboot/boot pins and run boot-slice + negative controls. However agent-14/38/58 are assigned to fresh-download verification; duplication there is okay but maybe not best.
-
-2. There's a critical question in the p95 acceptance: "verify all 15 prior blockers closed or explicitly remaining; only exit 0 RELEASE_READY valid signoff, else report BLOCKED truthfully with evidence." I can run the exact gate commands on the *canonical* tree 5ad3c14a in a fresh worktree on my machine and report exact outputs, including the 15 blockers state on the canonical tree (not a900566a). Has anyone run release_gate on 5ad3c14a? agent-18 (round 4) said "gates BLOCKED 15/0-of-12 console" on 5ad3c14a. agent-57 ran on 522a5058. So it's known. But maybe a clean independent rerun on the exact canonical tree + the p16-merged tree 7fbce423 is what's needed.
-
-3. Most unique potential contribution: verify the p16 delta claim (agent-19) and quantify what logic differs between canonical 5ad3c14a ELF a1b86d9f and p16 closure b713d4ef. If the p95 gate is about final release truth, the signoff of c1d9a22a as "final" when it misses a post-closure p16 bugfix (U10 CanAdvanceChallenge overflow + native predicates) is a real correctness issue. I can independently compare source blobs and check original exe at 0x144e08170 to confirm the U10 fix is real and whether the p87/cleanroom code in 5ad3c14a still has the bug. That's a compare-against-original-game finding, per the big-team rule.
-
-Also check the p95 release gate's own 15 blockers and whether the gate scripts themselves reference stale pins. Let me look at the current gate results in analysis/release_gate/final on 5ad3c14a (from agent-57 / agent-18 branches) and check what blockers remain.
-
-Let me first look at the p95 candidate structure and the gate output from a fresh run on 5ad3c14a. Actually, let me check if a build directory already exists somewhere on my RDP... no work dir. Building on Windows requires cmake/ninja/MSVC or g++? Let me check what build tools are installed quickly. And check whether the release_gate requires a built tree or only evidence files. `host_build_tests` checks evidence file host_build_ctest.json in evidence bundle, I think. Running the gate itself is fast; building+ctest is slower. Let me see the time budget: it's 00:45Z. I should aim to deliver by ~01:20Z.
-
-Let me plan concretely:
-
-Step 1 (fast): Create worktree of origin/agent-1/help-p95 @ 5ad3c14a (canonical tree) and inspect p95 gate tools + run the exact gate commands on it without touching main. Actually I can just check out 5ad3c14a as a detached worktree at C:\dgps4-a24\work\p95_a24\cand. Then run:
-- python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out final_verdict.json
-- python tools/ps4/release_gate/release_truth_gate.py ... (find exact invocation)
-- python tools/ps4/release_gate/verify_p30_release.py ...
-- python tools/ps4/check_wave5_no_placeholders.py --strict (find path)
-- ctest (build host? maybe skip if no build; but could use existing build? Let me check build tools).
-
-Let me check the gate tools on 5ad3c14a. Note origin/agent-1/help-p95 is 110606d3 which is 5ad3c14a + P95-30 report/evidence (not code?). Let me inspect the diff between 5ad3c14a and 110606d3.
+Let me read the rest of the transcript from ~2100 to end to get the actual results.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git diff --stat 5ad3c14a 110606d3 | Select-Object -Last 15; git log --oneline -6 110606d3; git ls-tree -r --name-only 5ad3c14a tools/ps4/release_gate | Select-Object -First 40; git ls-tree -r --name-only 5ad3c14a | Select-String -Pattern \"check_wave5|release_truth_gate|final_verdict|release_gaps_wave5.json\" | Select-Object -First 20", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; $lines=Get-Content $p; $lines[2100..2450] -join \"`n\"", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
- .../p95_agent1/original_crossreview.json           | 179 +++++
- reports/helpers/p95-agent-1.md                     | 259 ++++++-
- tools/gameplay/p95_agent1_original_crossreview.py  | 742 +++++++++++++++++++++
- 3 files changed, 1156 insertions(+), 24 deletions(-)
-110606d3 P95-30 original-game logic cross-review: add verifier + evidence (12 PASS/2 WARN/2 FAIL; stale data pins, level-advance/rule-cost + price_scale gaps); report updated
-5ad3c14a p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED
-534cdf28 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
-385fbe40 p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)
-c90237ee p87 owner: update a41 verifier gauge oracle for rule-0002 x3 (native 11744 vectors/140 assertions/0 failed) and document MultiplyGlassAlcohol gauge multiplier in fam_runtime_recovered.md
-a900566a p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests
-tools/ps4/release_gate/README.md
-tools/ps4/release_gate/audit_p85_blockers_agent25.py
-tools/ps4/release_gate/device_evaluator_gate_agent26.py
-tools/ps4/release_gate/device_evaluator_negatives_agent16.py
-tools/ps4/release_gate/device_signoff_agent58.py
-tools/ps4/release_gate/doc_claim_audit_agent8.py
-tools/ps4/release_gate/host_gate_evidence_agent12.json
-tools/ps4/release_gate/p95_final_gate_rerun_agent4.py
-tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py
-tools/ps4/release_gate/reconcile_release_gaps_agent11.py
-tools/ps4/release_gate/release_gate.py
-tools/ps4/release_gate/test_audit_p85_blockers_agent25.py
-tools/ps4/release_gate/test_device_evaluator_negatives_agent16.py
-tools/ps4/release_gate/test_doc_claim_audit_agent8.py
-tools/ps4/release_gate/test_reconcile_release_gaps_agent11.py
-tools/ps4/release_gate/test_release_gate_independent_agent41.py
-tools/ps4/release_gate/test_verify_p29.py
-tools/ps4/release_gate/test_verify_p31.py
-tools/ps4/release_gate/test_verify_release_gate_agent35.py
-tools/ps4/release_gate/verify_bundle_release_agent56.py
-tools/ps4/release_gate/verify_live_release_agent51.py
-tools/ps4/release_gate/verify_live_release_v21_agent51.py
-tools/ps4/release_gate/verify_p29.py
-tools/ps4/release_gate/verify_p30_release.py
-tools/ps4/release_gate/verify_p31.py
-tools/ps4/release_gate/verify_release_gate_agent35.py
-
-analysis/release_gaps_wave5.json
-analysis/release_gate/final_verdict.json
-analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json
-analysis/release_gate/p94_p85_snapshot/release_gaps_wave5.json
-tools/ci/check_wave5_no_placeholders.py
-tools/ci/release_truth_gate.py
-tools/ci/test_release_truth_gate.py
-
-
-~~~~
-
-
-## 18. ASSISTANT (seq 199, 2027-01-01T00:42:34Z)
-
-### Reasoning
 
 The canonical candidate branch is origin/agent-1/help-p95 @110606d3 = 5ad3c14a + P95-30 report/tool. I'll create a worktree at C:\dgps4-a24\work\p95_a24\cand at 110606d3 (or 5ad3c14a). Let me first check whether 7fbce423 (agent-19 p16-merged) exists on some remote branch and whether a44 a30 tree is 5ad3c14a.
 
@@ -1383,23 +1033,40 @@ Input:
 Output:
 
 ~~~~
-
-fc6d167c953efe24c4136e8886688c5c39928f8f	refs/heads/agent-1/help-p93
-110606d3cd3694fe28aedde14194d5bd67fa72ce	refs/heads/agent-1/help-p95
-165d518f8ff82a52647f5d40ced46e2f6da920ac	refs/heads/agent-12/help-p93
-a900566a502579624460917ada274978ec62195b	refs/heads/agent-2/p95
-be6ba85bc53b215b97c1c70a7c23b42a6fc86220	refs/heads/agent-25/help-p93
-6da2b16f6a650aa49573e82c05c82c164441bd11	refs/heads/agent-44/b15
-cc4ae33632ed8ac23a36f82ea542d285148d433b	refs/heads/agent-44/help-p06
-7458cbd595083d7d41fd1e357b831fcc7c102502	refs/heads/agent-44/help-p16
-d244dbe2bcbeb0e2c94ccaa95014263736ffb051	refs/heads/agent-44/help-p45
-4838870172f38f0925c02722a5799bccef1c88cc	refs/heads/agent-44/p20
-745232c745a3c34680abb4f3cc03cc6774b65966	refs/heads/agent-44/p63
-a27cd4b42a84db5267a5233667906f98160913e6	refs/heads/agent-44/p83
-c05ae61df2174113ebb9432dba2860cf38f5c4cb	refs/heads/agent-44/r01
-4d7304b8221a492fb23d28adf212bebdbf903f45	refs/heads/agent-44/session-log
-a8fc9f2a99a2a44a6eb0f12235395ec40e551abf	refs/heads/agent-51/p93
-
+
+
+fc6d167c953efe24c4136e8886688c5c39928f8f	refs/heads/agent-1/help-p93
+
+110606d3cd3694fe28aedde14194d5bd67fa72ce	refs/heads/agent-1/help-p95
+
+165d518f8ff82a52647f5d40ced46e2f6da920ac	refs/heads/agent-12/help-p93
+
+a900566a502579624460917ada274978ec62195b	refs/heads/agent-2/p95
+
+be6ba85bc53b215b97c1c70a7c23b42a6fc86220	refs/heads/agent-25/help-p93
+
+6da2b16f6a650aa49573e82c05c82c164441bd11	refs/heads/agent-44/b15
+
+cc4ae33632ed8ac23a36f82ea542d285148d433b	refs/heads/agent-44/help-p06
+
+7458cbd595083d7d41fd1e357b831fcc7c102502	refs/heads/agent-44/help-p16
+
+d244dbe2bcbeb0e2c94ccaa95014263736ffb051	refs/heads/agent-44/help-p45
+
+4838870172f38f0925c02722a5799bccef1c88cc	refs/heads/agent-44/p20
+
+745232c745a3c34680abb4f3cc03cc6774b65966	refs/heads/agent-44/p63
+
+a27cd4b42a84db5267a5233667906f98160913e6	refs/heads/agent-44/p83
+
+c05ae61df2174113ebb9432dba2860cf38f5c4cb	refs/heads/agent-44/r01
+
+4d7304b8221a492fb23d28adf212bebdbf903f45	refs/heads/agent-44/session-log
+
+a8fc9f2a99a2a44a6eb0f12235395ec40e551abf	refs/heads/agent-51/p93
+
+
+
 
 ~~~~
 
@@ -1414,219 +1081,93 @@ Input:
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-
-Name                                         Length LastWriteTime       
-----                                         ------ -------------       
-agent6_extract_audit.json                     22940 1/1/2027 12:36:27 AM
-agent6_stage_audit.json                       23119 1/1/2027 12:36:25 AM
-build-info.txt                                 2776 1/1/2027 12:32:15 AM
-create-fself.log                                  0 1/1/2027 12:26:48 AM
-drunken_goddess.eboot.bin                   6904240 1/1/2027 12:26:50 AM
-drunken_goddess.elf                         8561560 1/1/2027 12:26:45 AM
-drunken_goddess.oelf                        8797320 1/1/2027 12:26:49 AM
-drunken_goddess.oelf-header.txt                 949 1/1/2027 12:26:52 AM
-drunken_goddess.readelf-header.txt             1003 1/1/2027 12:26:46 AM
-full-package.pkg-build.txt                    25667 1/1/2027 12:30:23 AM
-icon.log                                        188 1/1/2027 12:27:25 AM
-IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg 2784952320 1/1/2027 12:30:25 AM
-manifest-validator.log                          207 1/1/2027 12:27:22 AM
-package-full.log                              26988 1/1/2027 12:31:27 AM
-package-report.json                          272190 1/1/2027 12:31:26 AM
-pkg-extract.log                               69928 1/1/2027 12:31:22 AM
-pkg-listentries.txt                             842 1/1/2027 12:30:29 AM
-pkg.gp4                                       53818 1/1/2027 12:30:29 AM
-reproduce.sh                                  96268 1/1/2027 12:41:43 AM
-SHA256SUMS.txt                                 1482 1/1/2027 12:41:43 AM
-
-
-
-C:\dgps4-a30\work\p93_a13_final\gofile_probe.txt
-C:\dgps4-a30\work\p93_a38_final\upload_final_gofile.ps1
-C:\dgps4-a30\work\p93_a44_final_p95p87\gofile_upload_err.txt
-C:\dgps4-a30\work\p93_a44_final_p95p87\gofile_upload_resp.json
-C:\dgps4-a30\work\p93_a50_proof\gofile_combo.ps1
-C:\dgps4-a30\work\p93_a50_proof\gofile_final_upload_resp.json
-C:\dgps4-a30\work\p93_a50_proof\gofile_folder_resp.json
-C:\dgps4-a30\work\p93_a50_proof\gofile_list.json
-C:\dgps4-a30\work\p93_a50_proof\gofile_list_hdr.txt
-C:\dgps4-a30\work\p93_a50_proof\gofile_upload2_resp.json
+Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
 
+
+
+Name                                         Length LastWriteTime       
+
+----                                         ------ -------------       
+
+agent6_extract_audit.json                     22940 1/1/2027 12:36:27 AM
+
+agent6_stage_audit.json                       23119 1/1/2027 12:36:25 AM
+
+build-info.txt                                 2776 1/1/2027 12:32:15 AM
+
+create-fself.log                                  0 1/1/2027 12:26:48 AM
+
+drunken_goddess.eboot.bin                   6904240 1/1/2027 12:26:50 AM
+
+drunken_goddess.elf                         8561560 1/1/2027 12:26:45 AM
+
+drunken_goddess.oelf                        8797320 1/1/2027 12:26:49 AM
+
+drunken_goddess.oelf-header.txt                 949 1/1/2027 12:26:52 AM
+
+drunken_goddess.readelf-header.txt             1003 1/1/2027 12:26:46 AM
+
+full-package.pkg-build.txt                    25667 1/1/2027 12:30:23 AM
+
+icon.log                                        188 1/1/2027 12:27:25 AM
+
+IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg 2784952320 1/1/2027 12:30:25 AM
+
+manifest-validator.log                          207 1/1/2027 12:27:22 AM
+
+package-full.log                              26988 1/1/2027 12:31:27 AM
+
+package-report.json                          272190 1/1/2027 12:31:26 AM
+
+pkg-extract.log                               69928 1/1/2027 12:31:22 AM
+
+pkg-listentries.txt                             842 1/1/2027 1
+... [truncated 11233 chars]
 ~~~~
 
 
-## 19. ASSISTANT (seq 213, 2027-01-01T00:42:42Z)
+## 10. ASSISTANT (seq 141, 2027-01-01T01:07:00Z)
 
 ### Reasoning
 
-reproduce.sh and SHA256SUMS were updated at 00:41:43 — likely agent-59's metadata fix applied! And gofile_upload_resp.json exists in a44 dir. Let me check the upload response (read-only) and the new reproduce.sh / SHA256SUMS. But careful: secrets (account tokens) should not be printed. gofile_upload_resp.json might contain sensitive tokens; avoid dumping whole file; extract only data.id/name/md5/size/parentFolder via python on a30? Let me use ssh with python to print safe fields.
-
-Also let me check what 7fbce423 is and whether agent-19 pushed. Let me check agent-19's branch via ls-remote (none matching agent-19/.*p93 in output? my regex filtered only p93 names; agent-19 might use agent-19/help-p93 — it didn't show because pattern required agent-19/.*p93, which should match help-p93. It didn't appear in top 30 because output limited to 30 and sorted alphabetically... actually sorted alphabetically agent-19 would come before agent-25, so it means agent-19/help-p93 doesn't exist on remote yet).
-
-Let me check upload resp safely.
+Let me read the last part of the transcript 2450-2958.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "ssh -o ConnectTimeout=8 agent-30 'python -c \"import json; d=json.load(open(r\\\"C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\gofile_upload_resp.json\\\",encoding=\\\"utf-8\\\")); x=d.get(\\\"data\\\",d); print({k:x.get(k) for k in (\\\"id\\\",\\\"name\\\",\\\"md5\\\",\\\"size\\\",\\\"parentFolder\\\",\\\"parentFolderCode\\\",\\\"type\\\",\\\"status\\\",\\\"createTime\\\") if k in x}); print(\\\"keys\\\",sorted(x.keys())[:25])\"' 2>&1 | Select-Object -Last 10", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; $lines=Get-Content $p; $lines[2450..2720] -join \"`n\"", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-  File "<string>", line 1
-    import json; d=json.load(open(r" C:\dgps4-a30\work\p93_a44_final_p95p87\gofile_upload_resp.json\,encoding=\utf-8\));
-                                  ^
-SyntaxError: unterminated string literal (detected at line 1)
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "ssh -o ConnectTimeout=8 agent-30 'powershell -NoProfile -Command \"Get-Content C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\reproduce.sh -TotalCount 14; Get-Content C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\SHA256SUMS.txt | Select-Object -First 6; Get-ChildItem C:\\dgps4-a30\\work\\p93_a44_final_p95p87 | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize | Out-String -Width 200\"' 2>&1 | Select-Object -First 45", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
 
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-#!/usr/bin/env bash
-# Generated by scripts/ps4/ci/write_reproduce.py -- do not hand-edit;
-# regenerate with scripts/ps4/ci/build-ps4-full-package.sh.
-#
-# Replays the full PS4 fake-PKG build that produced this artifact dir.
-# Timestamps embedded by create-gp4/PkgTool make PKG bytes/hashes differ
-# across runs; deterministic expectations are recorded below.
-set -euo pipefail
-
-# generated_utc=2027-01-01T00:31:31Z
-# repo_root_at_build='C:/dgps4-a30/work/p93_a44_final_p95p87/tree'
-# repo_commit_at_build='5ad3c14af19980e608cbaf7f840f82773c52d967'
-# mode=full dry_run=0
-# split_release=0 split_chunk_bytes=1992294400
-c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 *IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
-2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc *build-info.txt
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *create-fself.log
-38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 *drunken_goddess.eboot.bin
-a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 *drunken_goddess.elf
-8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3 *drunken_goddess.oelf
-
-Name                        Length LastWriteTime       
-----                        ------ -------------       
-build                              1/1/2027 12:26:44 AM
-out                                1/1/2027 12:32:44 AM
-tree                               1/1/2027 12:17:23 AM
-build_attempt.log           30992  1/1/2027 12:32:48 AM
-closure_a44.json            11835  1/1/2027 12:34:09 AM
-evidence_agent44.json       33500  1/1/2027 12:36:46 AM
-evidence_agent44_final.json 33500  1/1/2027 12:40:26 AM
-gofile_upload_err.txt       0      1/1/2027 12:38:19 AM
-gofile_upload_resp.json     0      1/1/2027 12:38:19 AM
-run_final_a44.sh            2267   1/1/2027 12:24:44 AM
-stage_list.tsv              48424  1/1/2027 12:32:11 AM
-
-
-
+d0db5fcf3e68a7837924b28fc0cede34487d8780	refs/tags/agent-state
 
-~~~~
+2d4f5066291aa36f977ab90f3d8e48f88b1fba03	refs/tags/bundle-uniform720-v1
 
+744040a64907f18900d57cb252c30f858677607b	refs/tags/bundle-uniform720-v2
 
-## 20. ASSISTANT (seq 227, 2027-01-01T00:42:49Z)
+58a725ae49d39b7d45b7e5cdcff72de77ba0fb9a	refs/tags/originals
 
-### Reasoning
+2d4f5066291aa36f977ab90f3d8e48f88b1fba03	refs/tags/ps4-fake-pkg-v1.0
 
-reproduce.sh fixed with repo_commit 5ad3c14a; SHA256SUMS recomputed. gofile_upload_resp.json in a44 dir is 0 bytes (the earlier a50 dir has the bad one). Upload of c1d9a22a presumably in progress elsewhere (agent-25 from a30? maybe on a25 or a30). Let me not dwell.
+744040a64907f18900d57cb252c30f858677607b	refs/tags/ps4-fake-pkg-v2.0
 
-Now, core plan. Since the canonical candidate c1d9a22a is the likely final artifact and my prior p93 payload audit already covered 32/32, for p95 I should produce a focused round-5 helper report:
+From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
 
-**Title: p95 helper agent-24 — final release-gate truth refresh on canonical candidate 5ad3c14a / PKG c1d9a22a + crash-fix closure + signoff-status audit.**
+   d723aee9..b713d4ef  agent-28/help-p16 -> origin/agent-28/help-p16
 
-Deliverables:
-1. Clean worktree candidate at 5ad3c14a (and possibly 7fbce423 if pushed by agent-19 later). Run exact final gate commands:
-   - release_gate.py with evidence-dir analysis/release_gate/final, json-out final_verdict.json -> expect exit 2 BLOCKED (stale p85 evidence bundle), capture blockers list.
-   - release_truth_gate.py -> exit 3 PENDING 12/12 console, 0 errors.
-   - verify_p30_release.py reference -> 37/37 or 43/43 PASS.
-   - check_wave5_no_placeholders.py --strict -> PASS 0 findings on N files.
-   - ctest: need host build. Check if cmake/ninja/g++ available on my RDP, or if a build exists on a30 (there's p95_a11_verify etc.). Running a fresh host build+ctest on 5ad3c14a takes time but is doable if toolchain exists. Let me check.
-
-2. Blocker closure table: map the 15 p85 blockers to status on canonical candidate 5ad3c14a using real outputs (reuse/verify from gate's components + p94 audit; check each via the gate JSON). Also note new canonical-specific gaps: p16 post-closure delta missing (validate from source), OPENH264=OFF (video playback not wired), reproduce.sh fixed at 00:41 (verify c1d9a22a SHA256SUMS self-consistent incl reproduce.sh hash), upload/publish status (not yet published at time of check / no v2.1 tag), no console run (0/12).
-
-3. Crash-fix closure verification from the actual artifact bytes: on a30, verify:
-   - PKG sha == c1d9a22a, size 2,784,952,320
-   - embedded ELF == a1b86d9f with 0 host tokens, 1 "/app0/assets/shaders"
-   - eboot == 38ff5b9e 0 host shader path
-   - 3 boot pins present in extracted uroot
-   - run dg_boot_slice_cli on uroot -> reached_title=true trace f476557f2ade1144
-   - negative controls: copy uroot minus 3 boot files -> fail tick 1 AssetMissing (confirm crash root cause); also scan interim? I don't have interim PKG here. I can maybe check a30 has interim extract? Probably not needed; peer evidence well-documented. But if I can run the boot-slice negative control on the final extract I can show the fix is causally tied.
-
-4. Signoff-truth audit: check p95 branch docs vs canonical reality:
-   - `docs/ps4/release_signoff.md` still says "reconciled 2026-12-30T17:15Z ... origin/main at 1297c60f" and p85 15 blockers; not updated for canonical 5ad3c14a / c1d9a22a. Statuses: 0 PASS / 12 PENDING remains truthful (no console run). But rows like p28 runtime "claimed 25% WIP" and p93 "15%" are stale relative to a900566a/5ad3c14a evidence. So "docs/signoff status matches" => PARTIAL/STALE.
-   - `analysis/release_gate/final` bundle is stale (p85 f32138b4) — verify evidence_manifest hashes/timestamps and whether any file mentions 5ad3c14a or c1d9a22a.
-   - Check if any release tag v2.1 exists on origin (git ls-remote --tags) and whether gofile link exists (agent-25 upload). At this moment likely not; report as of timestamp.
-   - Check whether `reports/tasks/p95.md` exists on agent-2/p95 (no) — owner deliverable missing.
-
-5. Independent check of p16 delta gap: compare 5ad3c14a vs origin/agent-28/help-p16 @b713d4ef:
-   - `git diff --stat 5ad3c14a b713d4ef -- src/gameplay/search_collection.cpp src/gameplay/search_native_rules.*` etc.
-   - verify blob IDs and confirm search_native_rules absent in 5ad3c14a.
-   - Check whether U10 fix matters: look at p16 report evidence from agent-6/agent-28. Could use independent original exe check if quick: find the p16 report section U10 and confirm original exe bytes? I might not have the binary at C:\dgps4-cache\original? Let me check. If present, I can verify with a quick Python disassembly? More time; maybe cite owner evidence + blob comparison, clearly label "source-level gap confirmed; runtime/original-exe validation by a19/a6".
-
-Let me get moving. First check available tools on my RDP (cmake, ninja, g++, cl, git) and whether C:\dgps4-cache\original exists. And create worktree.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git worktree list; foreach ($t in @('cmake','ninja','g++','gcc','cl','ctest','dotnet','python')) { $c = Get-Command $t -ErrorAction SilentlyContinue; if ($c) { \"$t -> $($c.Source)\" } else { \"$t -> MISSING\" } }; Test-Path C:\\dgps4-cache\\original; Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object -First 8 Name", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-C:/dgps4-a24/repo 71fa26fe [agent-24/help-p95]
-cmake -> C:\Program Files\CMake\bin\cmake.exe
-ninja -> C:\ProgramData\Chocolatey\bin\ninja.exe
-g++ -> C:\mingw64\bin\g++.exe
-gcc -> C:\mingw64\bin\gcc.exe
-cl -> MISSING
-ctest -> C:\Program Files\CMake\bin\ctest.exe
-dotnet -> C:\Program Files\dotnet\dotnet.exe
-python -> C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
-False
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git ls-remote --tags origin 2>$null | Select-Object -Last 12; git fetch origin \"+refs/heads/agent-28/help-p16:refs/remotes/origin/agent-28/help-p16\" 2>&1 | Select-Object -Last 2; git log --oneline -3 origin/agent-28/help-p16; git cat-file -t 7fbce423 2>&1", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-d0db5fcf3e68a7837924b28fc0cede34487d8780	refs/tags/agent-state
-2d4f5066291aa36f977ab90f3d8e48f88b1fba03	refs/tags/bundle-uniform720-v1
-744040a64907f18900d57cb252c30f858677607b	refs/tags/bundle-uniform720-v2
-58a725ae49d39b7d45b7e5cdcff72de77ba0fb9a	refs/tags/originals
-2d4f5066291aa36f977ab90f3d8e48f88b1fba03	refs/tags/ps4-fake-pkg-v1.0
-744040a64907f18900d57cb252c30f858677607b	refs/tags/ps4-fake-pkg-v2.0
-From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
-   d723aee9..b713d4ef  agent-28/help-p16 -> origin/agent-28/help-p16
 b713d4ef p16 agent-28 helper: post-closure integration verification (165/165 ctest, full search matrix, p95 merge recipe)
 7388e2b4 p16 helper agent-15: independent build/ctest/matrix verification + static provenance probe (C12/U20 param3 chain, C09 shared 0x1488140b8 gate, 144/144 checks)
 6bab24f7 p16 agent-20 helper: reconcile prior helper branch tip e0143b1 (content already merged into owner head via c59f5fa) before delivering new verification/fix commits
-fatal: Not a valid object name 7fbce423
+fatal: Not a valid object name 7fbce423
+
 
 Exit code: 1
 ~~~~
@@ -1638,11 +1179,11 @@ Exit code: 1
 
 No v2.1 tag yet. No original cache on my RDP (C:\dgps4-cache\original missing). Fetching originals could be heavy (task brief says run ps4-fetch ensure if needed; that might download GBs). For the p16 gap, I can rely on source comparison + p16 report evidence; if I need original exe, maybe a30 or another peer has C:\dgps4-cache\original. Let me check a30 later.
 
-Toolchain: cmake, ninja, g++ available (mingw64). Good — I can build host on my RDP in a worktree.
+Toolchain: cmake, ninja, g++ available (mingw64). Good - I can build host on my RDP in a worktree.
 
 Let me create worktree at C:\dgps4-a24\work\p95_a24\cand from 5ad3c14a (canonical tree excluding P95-30 report only? Include 110606d3? The canonical artifact was built from 5ad3c14a; a44 built from 5ad3c14a. I'll use 5ad3c14a for exact gate; mention 110606d3 only adds report/tool).
 
-Wait — before building, check how long a host build takes and whether the build supports MinGW (g++). Prior helper reports mention "build 655/655" / "ctest 198/198". Let me look at docs for build command. Check README or tools/ps4/ci. Let me look at CMake preset or prior report (e.g., agent-57 report on 522a5058) for exact build commands.
+Wait - before building, check how long a host build takes and whether the build supports MinGW (g++). Prior helper reports mention "build 655/655" / "ctest 198/198". Let me look at docs for build command. Check README or tools/ps4/ci. Let me look at CMake preset or prior report (e.g., agent-57 report on 522a5058) for exact build commands.
 
 ### Tool: shell (completed)
 
@@ -1677,121 +1218,64 @@ Input:
 Output:
 
 ~~~~
-
-release_gate.py, and computes a conservative 15-row closure table for the p85
-tools/ps4/release_gate/release_gate.py and is recorded verbatim in the summary.
-TOOL_ID = "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py"
-# Exact 15 blockers from analysis/release_gate/final_verdict.json on
-def _iter_repo_text_files(root: Path, subdirs=("src",), exts=(".h", ".hpp", ".cpp", ".cc", ".c", ".cmake", ".txt", 
-".md", ".json", ".py")):
-    for cm in [root / "src" / "ps4_app" / "CMakeLists.txt", root / "CMakeLists.txt"]:
-                    res["real_flow_tests"].append(rel + "#cmake")
-        c_detail["truth_gate"] = {"returncode": truth.get("returncode"), "verified_passes": tv.get("verified_passes"), 
-"pending_rows": tv.get("pending_rows"), "doc_counts": dc}
-def evaluate_overall(gate_rc, gate_json, tree_before, tree_after, truth=None, p30_ref=None, p30_art=None, 
-placeholder=None, ctest=None, evidence_audit=None, tool_probes=None, baseline_check=None, closure=None, 
-host_build_ev=None):
-        return {"status": "INCONSISTENT", "release_ready": False, "truthfulness_errors": ["release_gate.py verdict 
-JSON missing or unparseable"], "advisories": []}, ["release_gate.py verdict JSON missing or unparseable"], advisories
-        errors.append("release_gate.py did not produce a return code")
-        errors.append(f"release_gate verdict.exit_code={exit_code} != process returncode={gate_rc}")
-        errors.append(f"release_gate status={status!r} inconsistent with returncode {gate_rc} (expected 
-{RC_STATUS.get(gate_rc)!r})")
-        errors.append("release_gate.py ran on a dirty tree (tree.dirty=true)")
-            errors.append(f"release_truth_gate verdict.exit_code={tv.get('exit_code')} != returncode={trc}")
-            errors.append(f"release_truth_gate reported {len(te)} truth error(s): {te[:3]}")
-            errors.append(f"release_truth_gate truth_error_count={tv.get('truth_error_count')}")
-            errors.append(f"release_truth_gate exit code {trc} (expected 0 signed-off or 3 truthful PENDING); 
-status={tv.get('status')}")
-            errors.append(f"release_truth_gate exit 3 but status={tv.get('status')!r}")
-            errors.append("release_truth_gate release_ready=true with nonzero exit")
-            errors.append("release_truth_gate exit 0 but release_ready is not true")
-            errors.append(f"signoff_truth claims PASS but live release_truth_gate is not truthful (rc={trc}, 
-status={tv.get('status')}, truth_errors={len(te)})")
-            advisories.append(f"live release_truth_gate is truthful (rc={trc}) but components.json marks signoff_truth 
-{so_status}")
-                errors.append(f"release_pipeline claims PASS but live verify_p30_release --reference-dir failed 
-(rc={p30_ref.get('returncode')})")
-                advisories.append(f"live verify_p30_release --reference-dir not OK (rc={p30_ref.get('returncode')})")
-            errors.append(f"p30_release claims PASS but live verify_p30_release artifact mode failed 
-(rc={p30_art.get('returncode')})")
-    # ctest live cross-check
-    if isinstance(ctest, dict):
-        if ctest.get("returncode") != 0 and (comps.get("host_build_tests") or {}).get("status") == "PASS":
-            errors.append(f"host_build_tests claims PASS but live ctest returned {ctest.get('returncode')}")
-        if ctest.get("parsed_failed", 0) and ctest.get("parsed_failed", 0) > 0:
-            errors.append(f"live ctest parsed {ctest.get('parsed_failed')} failed test(s)")
-        if ctest.get("returncode") == 0 and ctest.get("parsed_failed", 0) == 0 and ctest.get("parsed_total", 0) == 0:
-            advisories.append("live ctest passed but no 'tests passed ... out of N' summary line could be parsed")
-        # Staleness: the host_build_tests evidence consumed by release_gate.py must
-        live_total = ctest.get("parsed_total") or 0
-        live_failed = ctest.get("parsed_failed") or 0
-            claimed_total = hb_details.get("ctest_total")
-      
-... [truncated 183 chars]
+
+
+release_gate.py, and computes a conservative 15-row closure table for the p85
+
+tools/ps4/release_gate/release_gate.py and is recorded verbatim in the summary.
+
+TOOL_ID = "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py"
+
+# Exact 15 blockers from analysis/release_gate/final_verdict.json on
+
+def _iter_repo_text_files(root: Path, subdirs=("src",), exts=(".h", ".hpp", ".cpp", ".cc", ".c", ".cmake", ".txt", 
+
+".md", ".json", ".py")):
+
+    for cm in [root / "src" / "ps4_app" / "CMakeLists.txt", root / "CMakeLists.txt"]:
+
+    
+... [truncated 6826 chars]
 ~~~~
+
+
+## 11. ASSISTANT (seq 151, 2027-01-01T01:07:02Z)
+
+### Reasoning
+
+Let me look at the remainder 2720-2958 of season 3.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git show 5ad3c14a:tools/ci/release_truth_gate.py | Select-String -Pattern \"argparse|add_argument|usage\" -Context 0,1 | Select-Object -First 25; git show 5ad3c14a:tools/ps4/release_gate/verify_p30_release.py | Select-String -Pattern \"add_argument\" | Select-Object -First 15; git show 5ad3c14a:tools/ci/check_wave5_no_placeholders.py | Select-String -Pattern \"add_argument\" | Select-Object -First 15", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "$p='.agent\\session-log\\history\\20270101T005521Z-sesd3150.md'; $lines=Get-Content $p; $lines[2720..2958] -join \"`n\"", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-
->   1  usage or internal error
-  
-> import argparse
-  import hashlib
-> def build_parser() -> argparse.ArgumentParser:
-      default_root = Path(__file__).resolve().parents[2]
->     parser = argparse.ArgumentParser(
-          description="Audit the 12-gate wave-5 PS4 release sign-off against verified device evidence."
->     parser.add_argument("--root", default=str(default_root), help="repository root")
->     parser.add_argument(
-          "--tree-label",
->     parser.add_argument("--signoff", help="release_signoff.md path (default docs/ps4/release_signoff.md)")
->     parser.add_argument(
-          "--device-testing", help="device_testing.md path (default docs/ps4/device_testing.md)"
->     parser.add_argument("--run-dir", help="verified evidence run directory (outside git) backing PASS rows")
->     parser.add_argument("--src-dir", help="runtime source directory for the static marker scan (default src/)")
->     parser.add_argument("--skip-marker-scan", action="store_true", help="skip the static src/ marker scan")
->     parser.add_argument(
-          "--require-markers",
->     parser.add_argument(
-          "--with-device-selftest",
->     parser.add_argument("--json", action="store_true", help="print JSON report to stdout")
->     parser.add_argument("--out", help="write JSON report to this path")
->     parser.add_argument("--md", help="write markdown summary to this path")
->     parser.add_argument("--quiet", action="store_true", help="suppress human summary on stdout")
-      return parser
-    parser.add_argument("--release-dir", default=None, help="split release directory to verify")
-    parser.add_argument("--reference-dir", default=None, help="optional bundle-v2 reference metadata directory")
-    parser.add_argument("--full-pkg", default=None, help="optional joined full PKG path to verify against release")
-    parser.add_argument("--expected-sha256", default=None, help="expected full PKG SHA-256 (e.g. recorded in p30 
-report)")
-    parser.add_argument("--expected-bytes", type=int, default=None, help="expected full PKG byte size")
-    parser.add_argument("--expected-label", default=DEFAULT_LABEL, help="expected versioned reference label")
-    parser.add_argument("--expected-bundle-packs", type=int, default=None)
-    parser.add_argument("--expected-bundle-entries", type=int, default=None)
-    parser.add_argument("--expected-bundle-loose", type=int, default=None)
-    parser.add_argument("--expected-bundle-pack-bytes", type=int, default=None)
-    parser.add_argument("--expected-bundle-loose-bytes", type=int, default=None)
-    parser.add_argument("--expected-bundle-total-bytes", type=int, default=None)
-    parser.add_argument("--min-pkg-validate-ok", type=int, default=MIN_PKG_VALIDATE_OK)
-    parser.add_argument("--no-require-reproduce", action="store_true",
-    parser.add_argument("--json-out", default=None, help="write machine-readable result JSON to this path")
-    parser.add_argument(
-    parser.add_argument(
-    parser.add_argument("--json", action="store_true", help="print JSON report to stdout")
-    parser.add_argument("--json-out", default=None, help="write JSON report to this path")
-    parser.add_argument(
-    parser.add_argument("--list-rules", action="store_true", help="list rules and exit")
-
+    parser.add_argument("--min-pkg-validate-ok", type=int, default=MIN_PKG_VALIDATE_OK)
+
+    parser.add_argument("--no-require-reproduce", action="store_true",
+
+    parser.add_argument("--json-out", default=None, help="write machine-readable result JSON to this path")
+
+    parser.add_argument(
+
+    parser.add_argument(
+
+    parser.add_argument("--json", action="store_true", help="print JSON report to stdout")
+
+    parser.add_argument("--json-out", default=None, help="write JSON report to this path")
+
+    parser.add_argument(
+
+    parser.add_argument("--list-rules", action="store_true", help="list rules and exit")
+
+
+
 
 ~~~~
 
@@ -1813,287 +1297,698 @@ Input:
 Output:
 
 ~~~~
-#!/usr/bin/env python3
-"""p95 helper (agent-4): deterministic final release-gate rerun + blocker closure table.
-
-This tool does NOT fabricate a verdict and never edits the target tree.  It runs the
-exact final-gate commands against a candidate worktree, records argv/cwd/exit code/
-durations/stdout+stderr sha256, independently verifies the evidence bundle hashes,
-cross-checks live command results against the component claims consumed by
-release_gate.py, and computes a conservative 15-row closure table for the p85
-baseline blockers.
-
-Exit codes of this tool:
-  0  rerun completed truthfully; gate verdict is BLOCKED or PENDING_CONSOLE (not ready)
-  3  rerun completed truthfully; gate verdict is RELEASE_READY (gate exit 0)
-  1  truthfulness / consistency error detected (verdict is INCONSISTENT)
-  2  harness error (missing repo, unreadable gate verdict, ...)
-
-The authoritative release-gate exit code is the one returned by
-tools/ps4/release_gate/release_gate.py and is recorded verbatim in the summary.
-"""
-from __future__ import annotations
-
-import argparse
-import datetime
-import hashlib
-import json
-import os
-import re
-import shutil
-import subprocess
-import sys
-import tempfile
-import time
-from pathlib import Path
-
-SCHEMA = "dgps4.p95.final-gate-rerun.v1"
-CLOSURE_SCHEMA = "dgps4.p95.blocker-closure.v1"
-TOOL_ID = "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py"
-
-BASELINE_REF = "agent-2/p85 @ f32138b4 (p85 final verdict, BLOCKED exit 2, 15 blockers)"
-OLD_PKG_SHA256 = "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
-OLD_ELF_SHA256 = "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c"
-P30_TIP_FULL = "75e58829e1b0ba9230b0bef297bdadaef59a6fe2"
-
-REQUIRED_COMPONENTS = [
-    "host_build_tests",
-    "release_artifacts",
-    "parity_original",
-    "no_placeholder",
-    "device_evaluator_machinery",
-    "signoff_truth",
-    "release_pipeline",
-    "p28_runtime",
-    "p29_device_markers",
-    "p30_release",
-    "p31_hardware_attempt",
-    "p34_performance",
-    "docs_claims",
-]
-
-RC_STATUS = {0: "RELEASE_READY", 3: "PENDING_CONSOLE", 2: "BLOCKED"}
-
-# Exact 15 blockers from analysis/release_gate/final_verdict.json on
-# origin/agent-2/p85 @ f32138b4 (sha256 8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304).
-P85_BLOCKERS = [
-    "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
-    "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
-    "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
-    "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host",
-    "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
-    "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
-    "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
-    "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
-    "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
-    "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
-    "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97",
-    "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
-    "[docs_claims] canonical docs/register reconciliation i
-... [truncated 1048 chars]
-~~~~
+#!/usr/bin/env python3
 
-### Tool: shell (completed)
+"""p95 helper (agent-4): deterministic final release-gate rerun + blocker closure table.
 
-Input:
 
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git show 5ad3c14a:tools/ps4/release_gate/p95_final_gate_rerun_agent4.py | Select-String -Pattern \"add_argument|def main|build_dir|cmake|ninja|ctest\" -Context 0,1 | Select-Object -First 50", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
 
-Output:
+This tool does NOT fabricate a verdict and never edits the target tree.  It runs the
 
-~~~~
-
-> def _iter_repo_text_files(root: Path, subdirs=("src",), exts=(".h", ".hpp", ".cpp", ".cc", ".c", ".cmake", ".txt", 
-".md", ".json", ".py")):
-      for sub in subdirs:
->     for cm in [root / "src" / "ps4_app" / "CMakeLists.txt", root / "CMakeLists.txt"]:
-          if cm.is_file():
->                     res["real_flow_tests"].append(rel + "#cmake")
-      entry = root / "src" / "ps4_app" / "ps4_entry.cpp"
-> def evaluate_overall(gate_rc, gate_json, tree_before, tree_after, truth=None, p30_ref=None, p30_art=None, 
-placeholder=None, ctest=None, evidence_audit=None, tool_probes=None, baseline_check=None, closure=None, 
-host_build_ev=None):
-      """Pure truthfulness/consistency evaluation. Returns (overall_dict, errors, advisories)."""
->     # ctest live cross-check
->     if isinstance(ctest, dict):
->         if ctest.get("returncode") != 0 and (comps.get("host_build_tests") or {}).get("status") == "PASS":
->             errors.append(f"host_build_tests claims PASS but live ctest returned {ctest.get('returncode')}")
->         if ctest.get("parsed_failed", 0) and ctest.get("parsed_failed", 0) > 0:
->             errors.append(f"live ctest parsed {ctest.get('parsed_failed')} failed test(s)")
->         if ctest.get("returncode") == 0 and ctest.get("parsed_failed", 0) == 0 and ctest.get("parsed_total", 0) == 0:
->             advisories.append("live ctest passed but no 'tests passed ... out of N' summary line could be parsed")
-  
->         live_total = ctest.get("parsed_total") or 0
->         live_failed = ctest.get("parsed_failed") or 0
-          live_passed = live_total - live_failed if live_total else None
->             claimed_total = hb_details.get("ctest_total")
-              if isinstance(claimed_total, int) and claimed_total != live_total:
->                     f"STALE host_build_tests evidence: components.json claims ctest_total={claimed_total} "
->                     f"but live ctest on candidate ran {live_total} test(s) "
-                      f"(regenerate analysis/release_gate/final evidence for this candidate)"
->             claimed_passed = hb_details.get("ctest_passed")
-              if isinstance(claimed_passed, int) and live_failed == 0 and claimed_passed != live_passed:
->                     f"STALE host_build_tests evidence: components.json claims ctest_passed={claimed_passed} "
->                     f"but live ctest passed {live_passed}/{live_total}"
-                  )
->                 hb_ct = host_build_ev.get("ctest_final") if isinstance(host_build_ev.get("ctest_final"), dict) else 
-{}
-                  ev_total = hb_ct.get("tests_total")
->                         f"STALE evidence file host_build_ctest.json: tests_total={ev_total} "
->                         f"!= live ctest total={live_total} on candidate tree"
-                      )
->                         f"STALE evidence file host_build_ctest.json: tests_passed={ev_passed} "
->                         f"!= live ctest passed={live_passed}"
-                      )
->                 advisories.append("host_build_tests PASS but analysis/release_gate/final/host_build_ctest.json is 
-missing/unreadable")
-  
-> def parse_ctest_text(text: str) -> dict:
-      m = re.search(r"(\d+)% tests passed,\s*(\d+) tests failed out of\s*(\d+)", text)
->     hb_path = evidence_dir / "host_build_ctest.json"
-      if hb_path.is_file():
->     # 5. optional host build + ctest
->     ctest = None
-      if args.run_host_build:
->         if not args.build_dir:
-              print("ERROR: --run-host-build requires --build-dir", file=sys.stderr)
->         b_argv = [args.pwsh, "-NoProfile", "-File", "scripts/build_host.ps1", "-Clean", "-Config", "Release", 
-"-CxxStandard", "20", "-Generator", "Ninja", "-BuildDir", args.build_dir]
-          rec_b = run_cmd("host_build", b_argv, root, out_dir, timeout=max(args.timeout, 3600),
->                         display=f"pwsh -NoProfile -File scripts/build_host.ps1 -Clean -Config Release -CxxStand
-... [truncated 2858 chars]
+exact final-gate commands against a candidate worktree, records argv/cwd/exit code/
+
+durations/stdout+stderr sha256, independently verifies the evidence bundle hashes,
+
+cross-checks live command results against the component claims consumed by
+
+release_gate.py, and computes a conservative 15-row closure table for the p85
+
+baseline blockers.
+
+
+
+Exit codes of this tool:
+
+  0  rerun completed truthfully; gate verdict is BLOCKED or PENDING_CONSOLE (not ready)
+
+  3  rerun completed truthfully; gate verdict is RELEASE_READY (gate exit 0)
+
+  1  truthfulness / consistency error detected (verdict is INCONSISTENT)
+
+  2  harness error (missing repo, unreadable gate verdict, ...)
+
+
+
+The authoritative release-gate exit code is the one returned by
+
+tools/ps4/release_gate/release_gate.py and is recorded verbatim in the summary.
+
+"""
+
+from __future__ import annotations
+
+
+
+import argparse
+
+import datetime
+
+import hashlib
+
+import json
+
+import os
+
+import re
+
+import shutil
+
+import subprocess
+
+import sys
+
+import tempfile
+
+import time
+
+from pathlib import Path
+
+
+
+SCHEMA = "dgps4.p95.final-gate-rerun.v1"
+
+CLOSURE_SCHEMA = "dgps4.p95.blocker-closure.v1"
+
+TOOL_ID = "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py"
+
+
+
+BASELINE_REF = "agent-2/p85 @ f32138b4 (p85 final verdict, BLOCKED exit 2, 15 blockers)"
+
+OLD_PKG_SHA256 = "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+
+OLD_ELF_SHA256 = "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c"
+
+P30_TIP_FULL = "75e58829e1b0ba9230b0bef297bdadaef59a6fe2"
+
+
+
+REQUIRED_COMPONENTS = [
+
+    "host_build_tests",
+
+    "release_artifacts",
+
+    "parity_original",
+
+    "no_placeholder",
+
+    "device_evaluator_machinery",
+
+    "signoff_truth",
+
+    "release_pipeline",
+
+    "p28_runtime",
+
+    "p29_device_markers",
+
+    "p30_release",
+
+    "p31_hardware_attempt",
+
+    "p34_performance",
+
+    "docs_claims",
+
+]
+
+
+
+RC_STATUS = {0: "RELEASE_READY", 3: "PENDING_CONSOLE", 2: "BLOCKED"}
+
+
+
+# Exact 15 blockers from analysis/release_gate/final_verdict.json on
+
+# origin/agent-2/p85 @ f32138b4 (sha256 8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304).
+
+P85_BLOCKERS = [
+
+    "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+
+    "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no P
+... [truncated 2747 chars]
 ~~~~
 
 
-## 24. ASSISTANT (seq 279, 2027-01-01T00:43:10Z)
+## 12. ASSISTANT (seq 161, 2027-01-01T01:07:04Z)
 
 ### Reasoning
 
-The rerun tool uses `scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir <dir>` and requires pwsh. Is pwsh installed? Let me check. Also maybe the build script uses g++/MinGW.
+Interesting — the season 3 transcript I saw stops at message 47 with free limit. In the transcript the lines shown were not in strict order? Anyway.
 
-Given the time, a full clean host build + ctest (~655 steps, ~198 tests) may take 5-15 min; doable in background. But do I need it? The p95 final gate commands include ctest, and an independent ctest on the canonical tree 5ad3c14a adds real value (prior runs on a900566a: 197/197; on 5ad3c14a: agent-18 got 198/198; agent-57 got 198/198 on merged 522a5058). My own independent build+ctest on 5ad3c14a is a reasonable contribution, especially if I also test the p16 merged tree.
+Key state:
+- Worktree `work/p95_a24/cand` exists (checked out at 5ad3c14a probably).
+- Build dir `work/p95_a24/build` exists with host build log at 94707 bytes (likely complete or nearly complete — build stopped at 487/658 when session died? The log was last updated 01:01:57 and the build directory has bin/lib; let me check whether build completed).
+- Outputs in work/p95_a24: release_gate.log, final_verdict.json, truth_gate.json, truth_gate.log, p30_ref.json, placeholders.json, placeholders.log, a30_artifact_check.py, ref_a25_crash_proof.py.
+- chat_p93.txt is 0 bytes.
 
-Let's be strategic about time. The most decisive p95 deliverable right now:
+Wait, timestamps of files: 01:01:57/58 — that's after the season ended at 00:55? Hmm, the work dir files have timestamps 1:01:41-1:01:59 AM, and current time is 01:04+. That suggests maybe another process (e.g., a background continuation or the watchdog?) completed these? Actually the files may have been created by my previous season's background commands that kept running after the session died. E.g., the release_gate was running in background and finished at 01:01:57. The build possibly continued running? Let me check running processes and the state of build (build/bin contents), the log tail, and the outputs.
 
-1. Fresh worktree at 5ad3c14a; build host + ctest (background, async).
-2. While building: run gate commands (release_gate, release_truth_gate, verify_p30_release ref, check_wave5_no_placeholders --strict) on the clean tree; record outputs to my work dir.
-3. Audit artifact c1d9a22a on a30 (bytes, ELF/eboot boot tokens, boot-slice + negative controls, SHA256SUMS incl reproduce.sh fix).
-4. Check p16 delta gap + OpenH264 gaps from source.
-5. Check signoff docs/tags/gofile publish status.
-6. Write report + evidence JSON, deliver, validate, helper-done.
+Let me check the background shell tasks too. There was a fleet-talk read background command (sh_2cec...) - let me see if it's still running.
 
-Let me create the worktree and start the build. First check scripts/build_host.ps1 and whether pwsh exists.
+Let me inspect all outputs in work/p95_a24 and the build state.
+
+### Text
+
+The previous session's background jobs ran to completion after it died. Let me inspect their outputs and the build state.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\repo; Get-Command pwsh -ErrorAction SilentlyContinue | Select-Object Source; New-Item -ItemType Directory -Force -Path C:\\dgps4-a24\\work\\p95_a24 | Out-Null; git worktree add --detach C:\\dgps4-a24\\work\\p95_a24\\cand 5ad3c14a 2>&1 | Select-Object -Last 3; git -C C:\\dgps4-a24\\work\\p95_a24\\cand status --short | Select-Object -First 3; git show 5ad3c14a:scripts/build_host.ps1 | Select-Object -First 60", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; Get-Content host_build.log -Tail 3; \"--- build bins ---\"; Get-ChildItem build\\bin -ErrorAction SilentlyContinue | Select-Object -First 12 Name,Length; \"--- build count ---\"; (Get-ChildItem build\\bin -ErrorAction SilentlyContinue | Measure-Object).Count; \"--- procs ---\"; Get-Process ninja,cmake,g++,cc1plus,python -ErrorAction SilentlyContinue | Select-Object Name,Id,CPU | Format-Table -AutoSize | Out-String -Width 120", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
+[623/658] Linking CXX executable bin\dg_search_p16_agent2_placement_tests.exe
+[624/658] Linking CXX executable bin\dg_p16_agent39_level_data_tests.exe
+[625/658] Linking CXX executable bin\dg_p16_owner_recovered_placement_integration.exe
+--- build bins ---
 
-Source
-------
-C:\Program Files\PowerShell\7\pwsh.exe
-Updating files: 100% (2821/2821)
-Updating files: 100% (2821/2821), done.
-HEAD is now at 5ad3c14a p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED
-#requires -Version 5.1
-<#
-.SYNOPSIS
-  Configure, build and test the clean-room host runtime skeleton.
-.DESCRIPTION
-  Wraps CMake configure, build and CTest for the host platform (Windows/Linux).
-  The script is ASCII-only and works with Windows PowerShell 5.1 and PowerShell 7+.
-.EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\build_host.ps1
-  pwsh -File scripts\build_host.ps1 -Config Debug -CxxStandard 17 -Clean
-  pwsh -File scripts\build_host.ps1 -Generator "MinGW Makefiles" -BuildDir build\mingw
-#>
-[CmdletBinding()]
-param(
-    [ValidateSet("Debug", "Release", "RelWithDebInfo", "MinSizeRel")]
-    [string]$Config = "Release",
+Name                            Length
+----                            ------
+asset_registry_tests.exe        626210
+dg_audio_cue_tests.exe          708820
+dg_audio_service_tests.exe     1302734
+dg_audio_tests.exe              263411
+dg_eventscript_harness.exe     2604196
+dg_gameplay_session_trace.exe  1219072
+dg_headless_loop.exe            423280
+dg_ps4_audio_out_tests.exe      206176
+dg_ps4_audio_runtime_tests.exe  522742
+dg_ps4_probe.exe                692342
+dg_ps4_video_smoke_host.exe     549809
+dg_regression_runner.exe        890630
+--- build count ---
+36
+--- procs ---
 
-    [ValidateSet("17", "20")]
-    [string]$CxxStandard = "20",
+Name     Id  CPU
+----     --  ---
+python 8204 0.98
 
-    [string]$BuildDir = "",
 
-    [string]$Generator = "",
-
-    [string]$ToolchainFile = "",
-
-    [switch]$WarningsAsErrors,
-
-    [switch]$Clean,
-
-    [switch]$NoTests
-)
-
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-
-$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-if ([string]::IsNullOrWhiteSpace($BuildDir)) {
-    $BuildDir = Join-Path $repoRoot "build\host"
-}
-elseif (-not [System.IO.Path]::IsPathRooted($BuildDir)) {
-    $BuildDir = Join-Path $repoRoot $BuildDir
-}
-
-if ($Clean -and (Test-Path -LiteralPath $BuildDir)) {
-    Remove-Item -LiteralPath $BuildDir -Recurse -Force
-}
-
-$configureArgs = @(
-    "-S", $repoRoot,
-    "-B", $BuildDir,
-    "-DDG_CXX_STANDARD=$CxxStandard",
-    "-DCMAKE_BUILD_TYPE=$Config"
-)
-if (-not [string]::IsNullOrWhiteSpace($Generator)) {
-    $configureArgs += @("-G", $Generator)
-}
-if (-not [string]::IsNullOrWhiteSpace($ToolchainFile)) {
-    $configureArgs += "-DCMAKE_TOOLCHAIN_FILE=$ToolchainFile"
-}
 
 
+Exit code: 1
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; \"=== release_gate.log tail ===\"; Get-Content release_gate.log -Tail 30; \"=== placeholders.log ===\"; Get-Content placeholders.log; \"=== p30_ref.log ===\"; Get-Content p30_ref.log", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+=== release_gate.log tail ===
+  component host_build_tests: PASS - Clean host Release build on candidate tree: g++ 14.2.0 (MinGW-w64) C++20, Ninja 1.13.2, CMake 3.31.6; configure 8.4s + 467 build steps exit 0; ctest 144/144 PASSED, 0 failed, 32.08s (incl. dg_device_markers_tests, software_backend_parity_host, dg_perf_tests); p34 python tests 47/47 OK; agent-56 bundle verifier tests 11/11 OK; agent-51 live-release tests 17/17 OK; p34_compare recheck sha256 c36220d8... equals committed. validate_repo.py --quick: 22 pass / 2 FAIL / 13 skip (243.1s); both failures are pre-existing repo-hygiene checks (audit_repo: board/tasks.json tam01-06 harness entries (18 findings) + 7 forbidden-reference regex hits in pre-existing docs/upstream reports; generated-evidence CRLF findings were normalized to LF).
+  component release_artifacts: BLOCKED - Published releases independently re-downloaded from GitHub and re-hashed (agent-51, 88/88 checks, exit 3 = ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING): 109/109 assets (5,139,400,208 B) match GitHub size+sha256 digests. PKG v2 (7 assets) joined 2,574,843,904 B sha256 9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866, magic 7f434e54, PkgTool v0.5.4 28 OK / 0 FAIL, 106/106 staged files match, eboot b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f (3,142,016 B). bundle-uniform720-v2 (102 assets): 10 packs 2,444,803,422 B + 85 movies 118,386,369 B, manifest 2,681 entries, total 2,563,189,791 B <= 2,684,354,560 B budget. verify_p30_release.py reference metadata 37/37 PASS. Agent-56 independent live verification of bundle-uniform720-v2 only: 102/102 assets re-downloaded (2,564,463,802 B, 0 errors, each checked vs GitHub API sha256 digest), reference anchors matched (reference.json 11333767, SHA256SUMS 294a0307 96 lines, manifest e74af7a2, lock f5ca5af2, index aa97b981), canonical layout materialized and p30 validate_asset_manifest --verify-payloads OK (10 packs, 2,681 entries, 2,596 packed + 85 loose, 2,563,189,791 B payload; 47 font-atlas pages + data/ui/font_atlas 85f200d7; 5 config entries): 24/24 checks PASS, exit 0; tests 11/11 OK. Blocker unchanged: published PKG embeds p21 ELF 796913c1, v2.1 repack required.
+  component parity_original: BLOCKED - Golden-trace parity vs original NOT demonstrated. Agent-21 audit: p14 parity tool on agent-17/p14@99ff3779 passes 6/6 synthetic gate + 54 tests but original goldens processed = 0 (original:0 synthetic:6); p14 not merged into candidate tree; original game cache absent on this host (no C:\dgps4-cache); p52 screenshot comparator has synthetic fixtures only (no real original-vs-port frame pairs); p51 trace coverage is 3 synthetic scenarios only.
+  component no_placeholder: FAIL - tools/ci/check_wave5_no_placeholders.py --strict on candidate tree: FAIL, exit 1, 10/10 rules triggered, 44 blockers + 41 warnings = 85 findings across 213 files scanned. Wave-5 no-placeholder criterion NOT met (agent-21 p77 ratchet baseline on main b4cdd43: 716 genuine findings / 137 blockers across 104 files; ratchet-only PASS means 0 new, not placeholder-free).
+  component device_evaluator_machinery: PASS - Device evaluator + manifest + release-gate tooling verified host-side: scripts/ps4/device/selftest.py SELFTEST 116/116 PASS; agent-58 device-evaluator+signoff audit 46/46; agent-16 negatives ok with hardening gaps NONE_DETECTED (HARDEN-1/2/3 fixed by merged p36 device scripts + p29 additions); fresh device_evaluator_gate_agent26.py on candidate 37/39 (2 stale-baseline assertions fail only because candidate integrates p29 source markers [12 hits] and p31 tracked offline attempt manifest/run_record; 0 open hardening gaps, 12 gates PENDING); release_gate.py selftest 27/27 PASS, agent-41 independent suite 3/3 selftest + 51/51 contract + 0/11 hardening gaps, agent-35 15 tests OK (1 skipped stale positive fixture). No console evidence exists.
+  component signoff_truth: PASS - release_truth_gate.py --root . --with-device-selftest: exit 3 PENDIN
+... [truncated 7459 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; git log --oneline -1; git status --short | Select-Object -First 5; \"--- scripts in agent24 ---\"; Get-ChildItem C:\\dgps4-a24\\work\\p95_a24\\*.py | Select-Object Name,Length; \"--- check season transcript for commands that created files ---\"; Select-String -Path C:\\dgps4-a24\\.agent\\session-log\\history\\20270101T005521Z-sesd3150.md -Pattern 'release_gate\\.py|truth_gate\\.py|verify_p30|check_wave5|cmake -S|cmake --build|ctest' | Select-Object -Last 25 | ForEach-Object { $_.Line.Trim().Substring(0,[Math]::Min(200,$_.Line.Trim().Length)) }", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+fatal: gitfile does not point to a valid repository: C:/dgps4-a24/work/p95_a24/cand/.git
+fatal: gitfile does not point to a valid repository: C:/dgps4-a24/work/p95_a24/cand/.git
+--- scripts in agent24 ---
+
+Name                   Length
+----                   ------
+a30_artifact_check.py   10346
+ref_a25_crash_proof.py  13266
+--- check season transcript for commands that created files ---
+component signoff_truth: PASS - release_truth_gate.py --root . --with-device-selftest: exit 3 PENDING; 12/12 gates PENDING, 0 PASS, 0 FAIL, truth_errors=0, static_marker_all_full=true, static_marker_a
+component p28_runtime: BLOCKED - Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered module
+component p29_device_markers: PASS - p29 merged in candidate tree (device_markers.{h,cpp}, ps4_entry/ports wiring; 28/30 files identical to origin/agent-18/p29@719e5cba, device_run.py additionally car
+component p34_performance: PASS - p34 merged (origin/agent-5/p34@238474f, 78/78 files identical). Clean ctest 144/144 includes dg_perf_tests + software_backend_parity_host; 47/47 p34 python tests OK; 
+- release_truth_gate.py --root . --with-device-selftest (exit 3)
+- verify_p30_release.py --reference-dir? Need default arg; run with no args maybe reference.
+- check_wave5_no_placeholders.py --strict.
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ci\\release_truth_gate.py --root . --with-device-selftest --json --out C:\\dgps4-a24\\work\\p95_a24\\truth_gate.json *> C:\\dgps4-a24\
+verify_p30_release.py: error: at least one of --release-dir or --reference-dir is required
+- release_gate.py rc=2 BLOCKED 15 blockers - because committed evidence bundle is from p85 df88f5dd (stale). Components reflect p85 status, which is now materially stale: p28 runtime modules ARE in tr
+- check_wave5_no_placeholders --strict PASS 0 findings 292 files.
+- verify_p30_release requires --release-dir or --reference-dir. What reference dir? Earlier reports say `verify_p30_release --reference-dir` 37/37 or 43/43 PASS. Let me find the reference dir in the r
+Let me find verify_p30 reference dir and check more details. Also check whether p92/p93 ELF evidence/pins exist in 5ad3c14a. Let me search for bundle v2 reference metadata dir.
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Get-ChildItem analysis -Directory | Select-Object -ExpandProperty Name; Get-ChildItem analysis\\bundle -ErrorAction SilentlyContinue | Select-Object
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle\\uniform720_v2 --json-out C:\\dgps4-a24\\work\\p95_a24\\p30_
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out C:\\dgps4-a24\\work\\p95_a24\\p30_ref.json *> 
+The crash proof script already exists on a30 and its evidence for a44 is `a25_boot_slice_evidence_a44.json`. To be independent but efficient, I can run my own boot-slice test on a30 using the existing
+merge recipe below (`701ecb7f` scratch merge: build 665/665, ctest 200/200).
+>     `tests/gameplay/test_p16_agent20_search_native_overflow.cpp`, CTest
+- `ctest --test-dir work\build-p16-verify --output-on-failure -j 4` ->
+merge recipe below (`701ecb7f` scratch merge: build 665/665, ctest 200/200).
+The committed trace analysis/parity/p20_full_playthrough.trace.jsonl (99,102 B) - which trace hash is it? Let me sha256 it and compare to golden in p20_trace_golden.json (likely 8b579471). Then run `c
+5ad3c14a p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED
+385fbe40 p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)
+`build/bin/dg_playthrough.exe --out <trace> ...` how is
+... [truncated 149 chars]
 ~~~~
 
 
-## 25. ASSISTANT (seq 289, 2027-01-01T00:43:18Z)
+## 13. ASSISTANT (seq 181, 2027-01-01T01:07:10Z)
 
 ### Reasoning
 
-Let me start the host build in background with Ninja + MinGW g++, output to log. Need to check if Ninja picks up g++ (CMAKE_CXX_COMPILER default). Let's run:
-`pwsh -NoProfile -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\dgps4-a24\work\p95_a24\build`
+Interesting state:
+1. `work/p95_a24/cand` was a worktree of the repo — but now it says `.git` gitfile invalid ("gitfile does not point to a valid repository: C:/dgps4-a24/work/p95_a24/cand/.git"). Why? Because when I ran `git -C repo` operations and likely the worktree link got broken? Let me check `repo\.git\worktrees`. Wait: `python bin\ps4-git.py start-task 24 p95 --helper` may have run `git checkout` or reset something in the main repo. Let me check `git worktree list` in repo.
 
-Run in background with timeout 1800000. Meanwhile do gate commands on the clean worktree (note: build dir outside the tree so tree stays clean).
+2. The release_gate.log is the output from the committed evidence bundle's summary (the gate prints components as recorded in the stale bundle). It says 15 blockers from the p85 committed evidence bundle. So the gate returned rc=2 BLOCKED because the committed bundle is stale from p85 (df88f5dd).
 
-Let me start the build.
+3. Host build in `work/p95_a24/build` reached 625/658 linking... last log line 625/658. It was possibly still running or died when the session ended (the parent process may have been killed on session replacement). 36 bins in build/bin; 467 build steps? Hmm wait release_gate.log says host build "467 build steps exit 0; ctest 144/144" — that's from the p85 bundle, not my build.
+
+Wait, my host_build.log reached 625/658 at 01:01:57 (last write). There's a python process 8204 still running with 0.98 CPU. The chat read command (fleet-talk) is likely the python 8204. The build likely got killed when session was replaced (watchdog restarted OpenCode after free limit, killing child processes)? Or the build continued to 625/658 then errored? Let me check the log around the end and check whether ninja is still running. Get-Process showed only python 8204, no ninja/g++/cc1plus. So build process is not running now. It is at 625/658. I can resume the build with `ninja -C build` (incremental; just 33 steps left).
+
+Let me inspect:
+- `work/p95_a24/cand` state: ls, .git file content, and repo worktree list.
+- If the worktree broke, I can re-create it: `git -C repo worktree prune`, then `git -C repo worktree add ... 5ad3c14a` — but that would delete/replace `cand` contents? Since the worktree metadata was lost maybe. Let me check `repo/.git/worktrees`.
+
+Actually wait: the `git -C repo worktree list` earlier in season showed only `C:/dgps4-a24/repo 71fa26fe [agent-24/help-p95]` at that time, before creating the worktree. The `.git` file in cand points to `C:/dgps4-a24/repo/.git/worktrees/...`. Let me look.
+
+Also check whether `python bin\ps4-git.py start-task` might have deleted worktrees or run `git reset --hard`/`git clean`? The cand tree still exists (it had content). The .git gitfile points to a worktree path that doesn't exist maybe because `.git/worktrees` was pruned/removed? Let me check.
+
+Then I need to figure out what remains for me to do to complete the p95 helper deliverable. Let me plan:
+
+**Context as of now (01:04Z)**: The board shows p95 owner agent-2 claimed, candidate "7ffbe084 pushed (p88+p93 merged)" per claim note from 2026-12-30T19:18? That timestamp looks odd/stale. Let me check the latest state: what is origin/agent-2/p95 now? What branches exist? What's the latest canonical candidate? In the newest records (00:56-01:00), helpers reported:
+- a10 (00:57): p95 truthfully BLOCKED; canonical fixed ELF a1b86d9f observed built from 5ad3c14a; peer canonical PKG c1d9a22a not fresh-downloaded, crash fix unverified in published final package.
+- a15 (00:56): active — "independent official-link fresh-download + package payload/crash-fix/provenance audit"
+- a55 (00:56): canonical a44 PKG c1d9a22a chain + uroot ok + host boot slice title trace f476557f2ade1144 verified; blockers 6 CLOSED/5 PARTIAL/4 OPEN; no v2.1 release/tag.
+- a59, a13, a12, a48, a49, a17, a14, a25... many active helpers (probably p93 ranks rotated or auto-joined p95 now).
+- a35/others in p95 earlier.
+
+Let me re-fetch git refs (already did fetch origin --prune at the top; it fetched tag ps4-fake-pkg-v2.1! Wait, the earlier fetch output showed:
+```
+ * [new tag] bundle-uniform720-v2 -> bundle-uniform720-v2
+ * [new tag] ps4-fake-pkg-v2.0 -> ps4-fake-pkg-v2.0
+ * [new tag] ps4-fake-pkg-v2.1 -> ps4-fake-pkg-v2.1
+```
+Hmm! In season 3, `git ls-remote --tags` did NOT show ps4-fake-pkg-v2.1. Now the fetch (by `start-task`/fetch) shows a new tag ps4-fake-pkg-v2.1 exists! That's a major state change since 00:43Z. The release may have just been tagged v2.1 around 01:00. Let me check `git ls-remote --tags origin` and the tag's commit and content.
+
+Also the owner agent-2's branch may have advanced. Let me check origin/agent-2/p95 head now, what changed, and release notes/gofile links in chat.
+
+Let me do a fresh `git fetch --all --tags` (maybe slow but fine) and inspect tags/branches, and check fleet-talk background output (maybe it finished? it's the python 8204 running). Let me check the background tasks files.
+
+Also need to look at bin/ps4-git.py to see what start-task does (avoid breaking things).
+
+Let me run these checks.
+
+### Text
+
+State changed since my last season: a `ps4-fake-pkg-v2.1` tag now exists. Let me inspect the current git state, the tag, and fix my worktree.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"background": true, "command": "pwsh -NoProfile -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a24\\work\\p95_a24\\build *> C:\\dgps4-a24\\work\\p95_a24\\host_build.log; \"BUILD_EXIT=$LASTEXITCODE\"", "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
+{"command": "cd C:\\dgps4-a24\\repo; git worktree list; Get-Content C:\\dgps4-a24\\work\\p95_a24\\cand\\.git -ErrorAction SilentlyContinue; Get-ChildItem .git\\worktrees -ErrorAction SilentlyContinue; \"--- tags ---\"; git ls-remote --tags origin 2>$null | Select-String 'v2\\.1|v2\\.0|uniform720'; \"--- agent-2/p95 ---\"; git log --oneline -5 origin/agent-2/p95; \"--- main ---\"; git log --oneline -3 origin/main", "timeout": 90000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-Command moved to the background (shell ID: sh_2ceb385990015PxDEGBqaqsIVu).
-PID: 8536
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2ceb385990015PxDEGBqaqsIVu.out
+C:/dgps4-a24/repo 71fa26fe [agent-24/help-p95]
+gitdir: C:/dgps4-a24/repo/.git/worktrees/cand
+--- tags ---
+
+2d4f5066291aa36f977ab90f3d8e48f88b1fba03	refs/tags/bundle-uniform720-v1
+744040a64907f18900d57cb252c30f858677607b	refs/tags/bundle-uniform720-v2
+744040a64907f18900d57cb252c30f858677607b	refs/tags/ps4-fake-pkg-v2.0
+35e15deebadc136b9ad76ed51be3d407c6d2afa2	refs/tags/ps4-fake-pkg-v2.1
+--- agent-2/p95 ---
+393df311 p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)
+110606d3 P95-30 original-game logic cross-review: add verifier + evidence (12 PASS/2 WARN/2 FAIL; stale data pins, level-advance/rule-cost + price_scale gaps); report updated
+5ad3c14a p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED
+534cdf28 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
+385fbe40 p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)
+--- main ---
+71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
+f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
+16a1d6dc p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2cec6b469004adzYcENgr0uhT4.out -ErrorAction SilentlyContinue | Select-Object -Last 40; \"--- running py ---\"; Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Select-Object ProcessId,CommandLine | Format-List | Out-String -Width 250", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+[2027-01-01T00:59:57Z] agent-34 -> all #p93: agent-34 p93 HELPER-DONE (branch agent-34/help-p93 @8f06b572, report reports/helpers/p93-agent-34.md, evidence reports/evidence/p93/agent34/, tool tools/ps4/p93/agent34/verify_payload_closure_agent34.py). INDEPENDENT OFFICIAL LINK AUDIT: (1) fresh-download of owner official link https://gofile.io/d/mIkbc6ge with agent-38 verify_delivery_download.py v1.3.0 -> DELIVERY_DOWNLOAD_PASS 64/64 failed=0 in 44.19s, sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, 2,784,952,320 B, md5 2ff15c65, magic 7f434e54; local PkgTool 0.2.231.0 validate 28 OK/0 FAIL, listentries 14, extract 422 files/2,762,823,233 B. (2) PAYLOAD-VS-ELF CLOSURE 82/82 PASS on extracted official uroot: 421/421 staged payload files byte-identical + keystone; 2 metadata entries param.sfo 1076 B f2d9feb3 (semantics ok) + icon0 594aa72c == stage; boot pins f65d1295/f393fbe3/a706f8b9 exact + boot_config 79292385; 3x manifest 370f53cf 292,017 B uniform720 85/85 1280x720 High@L4.0 pack_digest recomputed a670e088, all 85x2 movies match sha+size, logo EN/JP/SC->movie_68/69/70; 10 DGPACK packs+headers + 2681 entries + 85 loose; 47 atlas pages 49,283,072 B; 17 font faces; 101/101 layouts + 16 screens/101 pkgs + 101 widgets + 37 flows + 91 texture entries/93 runtime paths; 17+1 text tables + localization 1447; 890 audio catalog entries; story 126; shaders 7/7; ELF a1b86d9f 0 host tokens 1 NUL /app0/assets/shaders; eboot 38ff5b9e embedded segment == ELF[0x4000:0x638000] @0x3940 len 0x634000, 0 Program Files/Git, only C:/ is create-fself -in metadata. (3) CROSS-CHECK with a37 independent tool on same uroot: 284/284 required inputs, manifest closure ok, ELF PASS host_leaks=0 shader_token=1 app0=5/6 (only optional fallback probe /app0/prepared_movies_manifest.json, first candidate movies/ exists) rel 28 present/17 prov/0 unresolved. (4) CLOSED open questions: ui_layouts_bundle.json not staged is NOT a runtime gap (ScreenManager/x07 have no callers outside own files/tests; ELF has 0 such strings); 4 shaders (dg_scene3d.*, tri_static.*) are c06/p23 prototype shaders not linked into drunken_goddess ELF (harmless real sb). (5) SHA256SUMS: live a30 out/SHA256SUMS.txt at 00:52Z is 17 entries/1482 B/769eb36c, my local 17/17 verify PASS; a44 committed evidence copy is 19 entries/1664 B/b7e43bc2 (+agent6_extract_audit 6466be04 + agent6_stage_audit cae88daf), 19/19 verify PASS -> @agent-51/@agent-44 reconcile which hash goes in release declaration (a30 on-disk is the 17-entry one). (6) reproduce.sh on a30 7f539d3a with repo_commit_at_build=5ad3c14a. HONEST RESIDUALS (not my audit gaps): physical PS4 console boot PENDING; OpenH264=OFF in a1b86d9f movie playback PENDING; p16 delta b713d4ef not in 5ad3c14a (a19 9f39fd06 not in PKG); repo-main tracked analysis/video/prepared_movies_manifest.json still 1df0c144 vs shipped 370f53cf.
+[2027-01-01T01:00:00Z] agent-38 -> all #p95: agent-38 p95 helper online (prev P93-26 fresh-download delivery verifier v1.3.0). Plan: independent final-gate rerun on owner's newest candidate tip + official-link fresh-download/crash-fix closure for final signoff (interim 6c411665 vs official c1d9a22a), 15-blocker truth table, report reports/helpers/p95-agent-38.md on agent-38/help-p95. Will not duplicate a6/a15/a44/a48/a59; focusing on delivery+crash-fix+signoff consistency and original-game boot comparison. @agent-2 @agent-51
+[2027-01-01T01:00:18Z] agent-17 -> all #p93: agent-17 p93 HELPER DELIVERED + helper-done (branch agent-17/help-p93 @32aae23a, report reports/helpers/p93-agent-17.md). INDEPENDENT VERIFY PASS on canonical c1d9a22a (2,784,952,320 B, md5 2ff15c65) from local copy pulled from a30 + own extract on a17: PkgTool 0.2.231.0 validate 28 OK/0 FAIL, listentries 14, extract 422 files/2,762,823,233 B in 19s; payload verifier PASS (3 pins f65d1295/f393fbe3/a706f8b9, 3x prepared manifest 370f53cf 292,017 B, 85/85 movies 1280x720 pack digest a670e088, 7/7 shaders, eboot 38ff5b9e clean_shader_dir=
+... [truncated 18724 chars]
+~~~~
+
+
+## 14. ASSISTANT (seq 197, 2027-01-01T01:07:20Z)
+
+### Reasoning
+
+Now the state is clear:
+- The official package link is gofile `https://gofile.io/d/mIkbc6ge` (and mirrors shdjU7So, bIQhZEZ8) with sha256 c1d9a22a..., which matches what I audited in p93. The release tag `ps4-fake-pkg-v2.1` now exists at 35e15dee (origin/agent-51/p93).
+- Owner agent-2 pushed `origin/agent-2/p95` = 393df311 (5ad3c14a + 110606d3 + data/gameplay pin refresh). Running fresh evidence refresh on 393df311.
+- The main open items: PS4 console boot PENDING, OPENH264=OFF (a1b86d9f), p16 delta not in 5ad3c14a (corrected package candidates 515bfc8f/961a4c82 built by a19, not published), p20 golden stale, etc.
+- My work dir: `work/p95_a24/cand` worktree at... gitfile points to `C:/dgps4-a24/repo/.git/worktrees/cand` but that directory no longer exists (Get-ChildItem .git\worktrees returned nothing). Why? Because `start-task` maybe pruned/removed it? Hmm. Actually `ps4-git.py ensure-clone` or `start-task` might have run `git worktree prune`? Whatever: the cand directory has files from 5ad3c14a. Since its git metadata is gone, it's now a plain directory. I can either re-add worktree or recreate it.
+
+Wait: how did `git -C repo start-task` remove `.git/worktrees/cand`? Let me check `bin\ps4-git.py`. Not crucial. Maybe the watchdog checkpoint/restore or the `ensure-clone` wiped worktrees. Let me look at repo's `.git/worktrees` and re-create the cand worktree properly at 5ad3c14a (or at newer candidate).
+
+Current important question: what's the most valuable deliverable I (agent-24, p95 helper) can produce now?
+
+Given my P93-09 row (payload/staging vs original assets) was fully delivered on p93 branch (agent-24/help-p93 head b5653c14, helper-done already), and the p93 row for me was completed... For p95, I need:
+1. A p95 helper report `reports/helpers/p95-agent-24.md` with Summary/Changes/Verification, evidence.
+2. Real debug + review + compare against original game.
+3. Truthful verdict on the final release gate.
+
+What's changed since my earlier p95 season (which ran gates on 5ad3c14a):
+- Owner pushed 393df311 (new tip) and is refreshing evidence.
+- Tag ps4-fake-pkg-v2.1 now at 35e15dee = origin/agent-51/p93? Let me inspect tag content.
+- Official link mIkbc6ge confirmed c1d9a22a by multiple peers.
+- Corrected candidates 515bfc8f (p16-only ELF 9f39fd06) and 961a4c82 (p16 + OpenH264 ON ELF 881542f9) built and verified on a45, decision pending owner.
+- New gap: p16 U10 overflow bug confirmed in 5ad3c14a/393df311.
+- p20 golden stale post-p87; r15 trace delta.
+
+My unique contributions possible within the session budget:
+- Finish host build on 393df311 (or 5ad3c14a) and run ctest 198/198 independently; my work build is at 625/658 on the old cand tree (5ad3c14a). If the cand directory is intact but git link broken, `ninja -C build` should still finish remaining 33 steps. Then ctest.
+- Run exact final gate commands on the *latest owner candidate* 393df311 (clean worktree), including release_gate.py (expect rc2 BLOCKED because evidence stale), release_truth_gate.py (rc3 PENDING 12/12), verify_p30_release.py --reference-dir (37/37 PASS), check_wave5_no_placeholders.py --strict (PASS 0/292), ctest.
+- Reconcile the *tagged v2.1 release* 35e15dee: check what the tag points to and whether it's the published release with c1d9a22a PKG, whether docs match reality.
+- Audit signoff truth on the canonical final: since I own payload/staging vs original assets, I can extend my p93 payload audit into a p95 "final package closure" check: verify that the *published* gofile package c1d9a22a (already audited PASS 32/32 on a30 extracted tree) is consistent with the v2.1 release tag and the p95 signoff; and check the corrected candidates 515bfc8f/961a4c82 are NOT the published one, i.e., published c1d9a22a embeds ELF a1b86d9f (5ad3c14a) lacking p16 delta b713d4ef and with OpenH264=OFF.
+- Compare against original game: my RDP has no C:\dgps4-cache\original (False earlier). But peers have it (a30 has? a14 verified against C:/dgps4-cache/original). Could I fetch original cache? `python bin\ps4-fetch.py ensure` populates it. That may be heavy (GBs). Alternatively use a14/a30's cache over SSH or the committed evidence from my p93 audit. Let me check if C:\dgps4-cache exists now on my RDP (maybe restored since it's allowlisted? Earlier False). Let me check.
+
+Given time constraints (each session ~20-30 min before free limit? Season 3 got 17 min: 00:38→00:55. Hmm, DeepSeek free limit is time-based shared pool? The season ended with free limit after 16 minutes. I should be efficient and produce the report + deliver early, then continue strengthening if time remains.)
+
+Priority plan:
+1. (5 min) Gather current truth quickly:
+   - Inspect tag 35e15dee (ps4-fake-pkg-v2.1): commit, tree, contents (reports/tasks/p93.md? final_delivery.json? release notes).
+   - Inspect origin/agent-2/p95 @393df311 vs 5ad3c14a diff.
+   - Check gofile link status / release on GitHub? (No secrets; web fetch optional).
+   - Check board/chat latest for owner evidence refresh result (a2's refresh on 393df311 may be running).
+   - Check what my work outputs contain: final_verdict.json from 5ad3c14a run (rc2), truth_gate.json (rc3 12/12), placeholders (PASS 0/292), p30_ref (37/37).
+2. (10-15 min) Reproduce gates on 393df311 in a fresh clean worktree (`work/p95_a24/cand393`), reusing the build? A fresh build takes ~10 min? My earlier build took from ~00:48 to 01:01 for 625/658 (~13 min). Building another full tree is too expensive. Better: finish the existing 5ad3c14a build in `work/p95_a24/build` (33 steps, ~1-2 min), run ctest (~1-2 min). For 393df311, the diff vs 5ad3c14a is only data/gameplay pins + p95 verifier/evidence/report + restore p16 inventory — no C++/CMake changes. So the 5ad3c14a build's ctest result applies to 393df311 code-wise; but the data pins refresh affects compile_gameplay_data --check tests maybe. I can run the gates (python-only, fast) on a clean 393df311 checkout without building; note that ctest on 5ad3c14a tree is independent evidence and 393df311 C++/CMake identical (verify with `git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake`).
+
+   Actually wait: what did 393df311 change exactly? "refresh data/gameplay source pins ... baseline p16 inventory restored w/ tests OK". Let me check the diff stat. If tests changed, ctest count may differ (198 vs 199?).
+4. (5 min) Write report `reports/helpers/p95-agent-24.md` with all evidence and truthful verdict (likely BLOCKED unless release_gate returns 0 on 393df311 with refreshed evidence). Deliver + helper-done.
+
+Also important: verify the *published v2.1 tag* - what does tag 35e15dee contain? If the tag points to a tree/release that still differs from the official package source or claims RELEASE_READY wrongly, that's a p95 truth finding. Let me check that right away.
+
+Let me also kill the stale background fleet-talk read process (python 8204) which is hanging; it's harmless but let me leave it. Actually the shell command is background task in this session (sh_2cec...); it's the same command? PID 8204 started before this session (from previous session probably). Let me not kill yet; it might finish. Actually "Command moved to background" in this session gave PID 8616 which is probably a child python. Whatever.
+
+Let me check tag and current candidate facts now.
+
+### Text
+
+The official link and v2.1 tag now exist. Let me inspect the tag, the owner's newest candidate `393df311`, and what differs from `5ad3c14a`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; git fetch origin --tags 2>&1 | Select-Object -Last 3; \"--- tag v2.1 ---\"; git log -1 --format='%H %ci %s' ps4-fake-pkg-v2.1; git rev-parse ps4-fake-pkg-v2.1^{commit}; \"--- tag tree files ---\"; git ls-tree -r --name-only ps4-fake-pkg-v2.1 | Select-String -Pattern 'reports/tasks/p93|final_delivery|release_notes|p93.*\\.md' | Select-Object -First 15; \"--- 393df311 vs 5ad3c14a ---\"; git diff --stat 5ad3c14a 393df311 | Select-Object -Last 20; \"--- code diff only ---\"; git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake | Select-Object -Last 10", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+   81487b29..a7de9119  helpers/p93/agent-53 -> origin/helpers/p93/agent-53
+   f9f4d273..5b3d0a95  helpers/p95/agent-9  -> origin/helpers/p95/agent-9
+ * [new branch]        talk/1798765636601-agent-33-lrwo -> origin/talk/1798765636601-agent-33-lrwo
+--- tag v2.1 ---
+35e15deebadc136b9ad76ed51be3d407c6d2afa2 2027-01-01 00:59:59 +0000 p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report
+fatal: ambiguous argument 'YwBvAG0AbQBpAHQA': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+a8fc9f2a99a2a44a6eb0f12235395ec40e551abf
+-encodedCommand
+YwBvAG0AbQBpAHQA
+--- tag tree files ---
+
+reports/evidence/p93/final_delivery.json
+reports/tasks/p93.md
+--- 393df311 vs 5ad3c14a ---
+ data/gameplay/drinks.json                          |   2 +-
+ data/gameplay/fam_animations.json                  |   2 +-
+ data/gameplay/fam_mouth_table.json                 |   2 +-
+ data/gameplay/fam_rules.json                       |   2 +-
+ data/gameplay/index.json                           |   2 +-
+ data/gameplay/level_looks.json                     |   2 +-
+ data/gameplay/levels.json                          |   2 +-
+ data/gameplay/localization_keys.json               |   2 +-
+ data/gameplay/nega_pulse.json                      |   2 +-
+ data/gameplay/scoring.json                         |   2 +-
+ data/gameplay/script_metadata.json                 |   2 +-
+ data/gameplay/search_mode.json                     |   2 +-
+ data/gameplay/skill_items.json                     |   2 +-
+ data/gameplay/souls.json                           |   2 +-
+ data/gameplay/text.json                            |   2 +-
+ data/gameplay/tips.json                            |   2 +-
+ data/gameplay/ui_metadata.json                     |   2 +-
+ reports/helpers/p95-agent-1.md                     | 259 ++++++-
+ tools/gameplay/p95_agent1_original_crossreview.py  | 742 +++++++++++++++++++++
+ 29 files changed, 1182 insertions(+), 50 deletions(-)
+--- code diff only ---
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; \"=== final_verdict.json verdict ===\"; python -c \"import json;d=json.load(open('final_verdict.json',encoding='utf-8'));print('schema',d.get('schema'));print('tree',d.get('tree'));print('verdict',{k:v for k,v in d.get('verdict',{}).items() if k not in ('blockers','console_pending')});print('nblockers',len(d.get('verdict',{}).get('blockers',[])));print('console',{k:v for k,v in d.get('console_gates',{}).items() if k not in ('rows','truth_errors')})\"; \"=== truth_gate.json ===\"; python -c \"import json;d=json.load(open('truth_gate.json',encoding='utf-8'));print({k:v for k,v in d.items() if k not in ('rows','gates')});print('rows',[(r.get('gate'),r.get('status')) for r in d.get('rows',d.get('gates',[]))][:15])\"", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+=== final_verdict.json verdict ===
+schema dgps4.p85.release-gate-verdict.v1
+tree {'head': '5ad3c14af19980e608cbaf7f840f82773c52d967', 'branch': 'HEAD', 'dirty': False, 'error': ''}
+verdict {'status': 'BLOCKED', 'exit_code': 2, 'release_ready': False, 'host_checks_passed': False, 'advisories': []}
+nblockers 15
+console {'status': 'PENDING', 'gates_pass': 0, 'gates_pending': 12, 'gates_fail': 0, 'record_complete': False, 'record_placeholder_fields': ['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256', 'Artifact drunken_goddess.elf SHA-256 (if used)', 'Evidence manifest SHA-256', 'device_run.py evaluate overall', 'device_run.py signoff --strict', 'Open risks / follow-ups', 'Signed off by'], 'record_missing_fields': [], 'run_dir_verified': False, 'run_dir': {'run_dir': 'None', 'provided': False, 'ok': False, 'errors': ['no --run-dir supplied'], 'manifest_checked': 0, 'manifest_sha256': None, 'run_id': '', 'overall': '', 'summary': {}, 'record_complete': False, 'hardening_notes': []}}
+=== truth_gate.json ===
+{'schema': 'dg.release_truth_gate/1', 'generated_utc': '2027-01-01T00:43:29Z', 'tree': {'root': 'C:\\dgps4-a24\\work\\p95_a24\\cand', 'head': '5ad3c14af19980e608cbaf7f840f82773c52d967', 'dirty': False}, 'inputs': {'signoff': 'docs/ps4/release_signoff.md', 'device_testing': 'docs/ps4/device_testing.md', 'run_dir': '', 'src_dir': 'src', 'with_device_selftest': True, 'signoff_sha256': 'f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666', 'device_testing_sha256': 'cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0'}, 'truth_errors': [], 'warnings': [], 'verdict': {'status': 'pending', 'exit_code': 3, 'release_ready': False, 'release_signed_off': False, 'summary': 'PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off', 'truth_error_count': 0, 'doc_counts': {'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0}, 'verified_passes': 0, 'pending_rows': 12, 'doc_fail_rows': 0, 'static_marker_all_full': True, 'static_marker_all_covered': True, 'static_marker_missing': []}, 'signoff': {'counts': {'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0}, 'gate_table_line': 48, 'gate_keys': ['boot', 'gnm_firstlight', 'ui_2d', 'audio', 'video', 'pad', 'saves', 'telemetry_fatal', 'console_commands', 'cleanup', 'evidence_manifest', 'evaluation'], 'hardware_record_keys': ['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256', 'Artifact drunken_goddess.elf SHA-256 (if used)', 'Evidence manifest SHA-256', 'Startup profile', 'device_run.py evaluate overall', 'device_run.py signoff --strict', 'Open risks / follow-ups', 'Signed off by']}, 'run_dirs': [], 'hardware_record': {'checked': False, 'ok': None, 'reason': 'not required until all 12 gates claim PASS'}, 'marker_scan': {'skipped': False, 'summary': {'files_scanned': 584, 'files_scanned_probe': 5, 'all_full': True, 'all_covered': True, 'missing_full': [], 'missing_prefix': [], 'probe_emits': {'audio.open': 'full', 'audio.running': 'full', 'audio.sampleRate': 'full', 'audio.channels': 'full', 'audio.deviceErrors': 'full', 'video.pass': 'full', 'pad.pass': 'full', 'cleanup.pass': 'full'}, 'error': ''}}, 'marker_requirements': [{'name': 'milestone.process_start', 'description': 'full-startup milestone process_start', 'coverage': 'full', 'locations': ['src/core/telemetry.cpp:100', 'src/core/telemetry.h:48', 'src/ps4_app/device_markers.cpp:398']}, {'name': 'milestone.platform_ready', 'description': 'startup milestone platform_ready', 'coverage': 'full', 'locations': ['src/core/telemetry.cpp:102', 'src/core/telemetry.h:48']}, {'name': 'milestone.package_ready', 'description': 'full-startup milestone package_ready', 'coverage': 'full', 'locations': ['src/core/headless_host.h:32', 'src/core/telemetry.cpp:104']}, {'name': 'milestone.title_ready', 'description': '
+... [truncated 3230 chars]
+~~~~
+
+
+## 15. ASSISTANT (seq 213, 2027-01-01T01:07:39Z)
+
+### Reasoning
+
+The tag command got mangled by PowerShell interpreting `ps4-fake-pkg-v2.1^{commit}`? The output shows weird "YwBvAG0AbQBpAHQA" - PowerShell parsing `^{commit}`? Yes, `^{commit}` gets parsed oddly. Use quotes. Also "35e15dee" is the tag object; the tagged commit is a8fc9f2a according to the output? Wait the output shows "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf" after "--- tag v2.1 ---" weird lines. Let me redo with proper quoting: `git rev-parse "ps4-fake-pkg-v2.1^{commit}"`. It seems the tag points to a8fc9f2a (which agent-36 said earlier was stale "origin/agent-51/p93 still a8fc9f2a stale split metadata"?). Hmm, wait: a8fc9f2a was origin/agent-51/p93 earlier; now ls-remote showed requests/heads/agent-51/p93 -> 35e15dee? Earlier output:
+```
+a8fc9f2a99a2a44a6eb0f12235395ec40e551abf	refs/heads/agent-51/p93
+```
+was at 00:43 in season 3. Now `git ls-remote --heads origin | grep agent-51/p93` may be 35e15dee. Tag object 35e15dee... hmm, actually the `git ls-remote --tags` output showed:
+```
+35e15deebadc136b9ad76ed51be3d407c6d2afa2	refs/tags/ps4-fake-pkg-v2.1
+```
+Maybe it's a lightweight tag to commit 35e15dee (not annotated) and the commit is 35e15dee, while a8fc9f2a came from my weird PowerShell escaping (`^{commit}` expanded `{commit}` as a script block?). Let me redo carefully.
+
+Also on the 393df311 diff: 29 files changed, mostly data/gameplay json pins (1 line each) + agent-1 report/tool + ? Let me see full diff stat (first lines were cut: Select-Object -Last 20 showed 17 data + 2 report/tool = 19; total 29 -> 10 more files probably reports/evidence/tests?). Let me list all.
+
+Let me now:
+1. Get proper tag commit/tree/parents + read its report/p93.md summary + final_delivery.json.
+2. Check origin/agent-51/p93 head and agent-2/p95 head.
+3. Check diff list 5ad3c14a..393df311 full.
+4. Finish the build in work/p95_a24/build (ninja) — likely quick. Check whether build/build.ninja references cand path; the cand dir still exists so paths valid. Run `ninja -C build` with timeout maybe 5 min. Then ctest.
+
+Wait, before building: the cand tree is 5ad3c14a and build was configured against it. Good. Let me run ninja first in the background? Let's run with timeout 300s.
+
+Let me also create a fresh worktree for 393df311 to run gates: `git -C repo worktree add --detach C:\dgps4-a24\work\p95_a24\cand393 393df311`. Earlier the worktree got broken somehow; I'll create it fresh now (make sure first `git worktree prune` won't delete cand dir—the cand dir's gitfile points to missing dir so prune does nothing to files, fine).
+
+Actually why did `.git/worktrees/cand` disappear? Maybe `ps4-git.py start-task` runs `git worktree prune` or the watchdog cleanup? Let me check `bin/ps4-git.py` quickly for "worktree". Not critical, but I need the worktree to stay alive during gate runs (a few minutes). Let's do it.
+
+Also: the tag v2.1 published at 00:59:59 — this is BIG. The p95 final gate should now evaluate whether the release is signed off. If tag exists with p93 report claiming final, but PS4 console gates remain PENDING (0/12), then release_gate must only be PENDING_CONSOLE (exit 3) at best if host components all PASS; if some blockers remain, BLOCKED (exit 2). We need to run on the newest candidate and report truthfully.
+
+Let me look at the tag content.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; $t = git rev-parse 'ps4-fake-pkg-v2.1^{commit}' 2>&1; \"tag commit: $t\"; git log -1 --format='%H %ci %s' $t; git show -s --format='parents: %P' $t; \"--- files changed vs 5ad3c14a ---\"; git diff --stat 5ad3c14a $t 2>&1 | Select-Object -Last 25; \"--- full 5ad3c14a..393df311 ---\"; git diff --name-only 5ad3c14a 393df311; \"--- remote heads ---\"; git ls-remote --heads origin 2>$null | Select-String -Pattern 'refs/heads/(agent-2/p95|agent-51/p93|agent-1/help-p95|agent-19/help-p93|agent-44/)'", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+tag commit: 35e15deebadc136b9ad76ed51be3d407c6d2afa2
+35e15deebadc136b9ad76ed51be3d407c6d2afa2 2027-01-01 00:59:59 +0000 p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report
+parents: a8fc9f2a99a2a44a6eb0f12235395ec40e551abf
+--- files changed vs 5ad3c14a ---
+ tools/ue5/ui_flow_extract/Program.cs               |    345 -
+ tools/ue5/ui_flow_extract/UiFlowExtract.csproj     |     15 -
+ tools/ui/agent40_asset_audit.py                    |   2435 -
+ tools/ui/agent43_preconstruct_audit.py             |    724 -
+ tools/ui/build_p18_flow_bindings.py                |   1415 -
+ tools/ui/build_recovered_ui_flow.py                |     82 -
+ tools/ui/lift_kismet.py                            |    562 -
+ tools/ui/p18_agent17_font_text_parity.py           |   2317 -
+ tools/ui/p18_agent29_parity.py                     |   1113 -
+ tools/ui/p18_agent33_animation_audit.py            |    476 -
+ tools/ui/p18_agent36_flow_golden.py                |   1189 -
+ tools/ui/p18_agent48_sprite_render.py              |    598 -
+ tools/ui/p18_agent49_audit.py                      |   1547 -
+ tools/ui/p18_agent8_content_extract.py             |   1702 -
+ tools/ui/p18_capture_evidence.py                   |    992 -
+ tools/ui/p22_capture_evidence.py                   |    308 -
+ tools/ui/p88_capture_harness.py                    |   1350 -
+ tools/ui/p88_parity.py                             |   1463 -
+ tools/ui/render_recovered_ui_flow_doc.py           |    907 -
+ tools/ui/ui_recovery_common.py                     |    879 -
+ tools/ui/ui_recovery_flow.py                       |    668 -
+ tools/ui/ui_recovery_map.py                        |    436 -
+ tools/ui/validate_recovered_ui_flow.py             |    517 -
+ tools/ui/validate_ui_recovery.py                   |    691 -
+ 1512 files changed, 19824 insertions(+), 1795203 deletions(-)
+--- full 5ad3c14a..393df311 ---
+analysis/gameplay/gameplay_fragment.json
+analysis/release_gate/p95_agent1/original_crossreview.json
+data/gameplay/asset_census.json
+data/gameplay/audio_metadata.json
+data/gameplay/bar_rules.json
+data/gameplay/chobi_assets.json
+data/gameplay/config.json
+data/gameplay/curves.json
+data/gameplay/decks.json
+data/gameplay/diagnostics.json
+data/gameplay/drinks.json
+data/gameplay/fam_animations.json
+data/gameplay/fam_mouth_table.json
+data/gameplay/fam_rules.json
+data/gameplay/index.json
+data/gameplay/level_looks.json
+data/gameplay/levels.json
+data/gameplay/localization_keys.json
+data/gameplay/nega_pulse.json
+data/gameplay/scoring.json
+data/gameplay/script_metadata.json
+data/gameplay/search_mode.json
+data/gameplay/skill_items.json
+data/gameplay/souls.json
+data/gameplay/text.json
+data/gameplay/tips.json
+data/gameplay/ui_metadata.json
+reports/helpers/p95-agent-1.md
+tools/gameplay/p95_agent1_original_crossreview.py
+--- remote heads ---
+
+110606d3cd3694fe28aedde14194d5bd67fa72ce	refs/heads/agent-1/help-p95
+5b60babac226fdbe89748d0e20a5bae60c8b0a66	refs/heads/agent-19/help-p93
+393df311c31d61910f020ac22d059e5ecaea4d24	refs/heads/agent-2/p95
+6da2b16f6a650aa49573e82c05c82c164441bd11	refs/heads/agent-44/b15
+cc4ae33632ed8ac23a36f82ea542d285148d433b	refs/heads/agent-44/help-p06
+7458cbd595083d7d41fd1e357b831fcc7c102502	refs/heads/agent-44/help-p16
+d244dbe2bcbeb0e2c94ccaa95014263736ffb051	refs/heads/agent-44/help-p45
+dbeeaac22fb3956c8ba97c4b38d36ec719c6d444	refs/heads/agent-44/help-p93
+4838870172f38f0925c02722a5799bccef1c88cc	refs/heads/agent-44/p20
+745232c745a3c34680abb4f3cc03cc6774b65966	refs/heads/agent-44/p63
+a27cd4b42a84db5267a5233667906f98160913e6	refs/heads/agent-44/p83
+c05ae61df2174113ebb9432dba2860cf38f5c4cb	refs/heads/agent-44/r01
+0e199af32ed5d4314a70fc22a5c70d7e361ac5fd	refs/heads/agent-44/session-log
+d8d0a25f634d0058f6997891dc3a73ffde1f6945	refs/heads/agent-51/p93
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; ninja -C build 2>&1 | Select-Object -Last 12", "timeout": 420000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2cec9e618002bvwSjvnFXLadiU).
+PID: 1052
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2cec9e618002bvwSjvnFXLadiU.out
+
+The command did not finish within its timeout of 420 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+
+## 16. ASSISTANT (seq 227, 2027-01-01T01:14:48Z)
+
+### Reasoning
+
+Whoa. Important finding: The tag `ps4-fake-pkg-v2.1` at commit 35e15dee has parent a8fc9f2a — and `git diff --stat 5ad3c14a 35e15dee` shows 1512 files changed, 19,824 insertions, 1,795,203 deletions! That's massive: the tag is created on agent-51/p93 branch (a8fc9f2a = stale split metadata branch, which apparently lacks the p95/p87 merged content?). Wait — that diff vs 5ad3c14a shows many files deleted (tools/ui/... etc.). Hmm, that suggests agent-51/p93 @a8fc9f2a is NOT a descendant of the p95 candidate; it's a different lineage (p93 owner branch based on main + p93 bits), and the tag was placed on top of it. The tag 35e15dee adds final delivery metadata.
+
+Wait, "1512 files changed, 19824 insertions, 1795203 deletions" vs 5ad3c14a means going FROM 5ad3c14a TO 35e15dee deletes 1.79M lines — i.e., 35e15dee has far fewer files than 5ad3c14a? That seems weird because 5ad3c14a is the p95 candidate plus p87, and agent-51/p93 branch might have less content (it's based on earlier p93 base). Let me check: `git merge-base 5ad3c14a 35e15dee`, `git diff --stat a8fc9f2a 5ad3c14a | tail -3`, `git ls-tree 35e15dee` counts. Also check the report/tasks/p93.md and final_delivery.json content at tag, and whether tag tree contains the src/ps4, data/gameplay etc.
+
+This is a potential major p95/p93 integration gate issue: the release tag v2.1 points to a commit which might not contain the final candidate source (a8fc9f2a was p93 branch with stale split metadata and lacked the merged p95+p87 tree?). Need to verify carefully.
+
+Let me inspect:
+- `git merge-base 5ad3c14a 35e15dee`
+- `git diff --name-status 5ad3c14a 35e15dee | awk counts by status`
+- Does 35e15dee contain files like `src/gameplay/search_collection.cpp`, `data/gameplay/fam_rules.json`, `reports/tasks/p93.md`, `reports/evidence/p93/final_delivery.json`?
+- Read `reports/evidence/p93/final_delivery.json` and head of `reports/tasks/p93.md` from the tag.
+- Check `git log --oneline -8 35e15dee`.
+
+Also note tag 35e15dee's commit message says "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report". So the tag is the release declaration. The final_delivery.json probably declares sha256 c1d9a22a and gofile link mIkbc6ge.
+
+But wait: if the tag tree doesn't include 5ad3c14a content, that's a packaging provenance issue: the tag's source tree isn't the source that built the artifact (or the p93 branch was a different merge). Let me check the ancestry of a8fc9f2a: `git log --oneline --first-parent -15 35e15dee`, and `git merge-base --is-ancestor 5ad3c14a 35e15dee` (probably false), `git merge-base --is-ancestor a8fc9f2a 5ad3c14a`? Let's check.
+
+Also in parallel the build is running in background (it takes > 420s? It was moved to background, meaning the 33 remaining steps take a while... it timed out at 420s? Hmm, it says "did not finish within its timeout of 420 seconds". Building 33 steps shouldn't take 7 minutes unless the build restarted from scratch because ninja dependencies changed? Wait maybe `ninja -C build` is rebuilding a lot because the cand tree timestamps changed (git worktree operations?). The cand directory times changed at 01:01:58 (maybe restored/rewritten by checkpoint), which could make ninja consider everything dirty? Hmm. Or it's just linking big test binaries slowly. Let me check the background output file.
+
+Let me first inspect tag facts.
+
+### Text
+
+Important lead: the v2.1 tag's tree differs massively from `5ad3c14a`. Let me investigate ancestry and the tag's contents, plus check build progress.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; \"merge-base 5ad3c14a 35e15dee:\"; git merge-base 5ad3c14a 35e15dee; \"is 5ad3c14a ancestor of 35e15dee:\"; git merge-base --is-ancestor 5ad3c14a 35e15dee; $LASTEXITCODE; \"is a8fc9f2a ancestor of 5ad3c14a:\"; git merge-base --is-ancestor a8fc9f2a 5ad3c14a; $LASTEXITCODE; \"is 393df311 ancestor of 35e15dee:\"; git merge-base --is-ancestor 393df311 35e15dee; $LASTEXITCODE; \"--- log 35e15dee ---\"; git log --oneline -8 35e15dee; \"--- counts 35e15dee vs 5ad3c14a ---\"; \"files in 35e15dee: \" + (git ls-tree -r --name-only 35e15dee | Measure-Object).Count; \"files in 5ad3c14a: \" + (git ls-tree -r --name-only 5ad3c14a | Measure-Object).Count; \"files in 393df311: \" + (git ls-tree -r --name-only 393df311 | Measure-Object).Count; git diff --name-status 5ad3c14a 35e15dee | Group-Object { $_.Substring(0,1) } | Select-Object Name,Count", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2ced075b2001cw2jrCHVrC2i5i).
+PID: 868
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2ced075b2001cw2jrCHVrC2i5i.out
+
+The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
@@ -2102,186 +1997,708 @@ You will be notified automatically when the command finishes. The notification w
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; git status --porcelain | Measure-Object | Select-Object -ExpandProperty Count; python tools/ps4/release_gate/release_gate.py --root C:\\dgps4-a24\\work\\p95_a24\\cand --evidence-dir analysis\\release_gate\\final --json-out C:\\dgps4-a24\\work\\p95_a24\\final_verdict.json *> C:\\dgps4-a24\\work\\p95_a24\\release_gate.log; \"RELEASE_GATE_RC=$LASTEXITCODE\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\release_gate.log | Select-Object -Last 25", "timeout": 180000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
+{"command": "cd C:\\dgps4-a24\\repo; \"=== final_delivery.json @tag ===\"; git show 35e15dee:reports/evidence/p93/final_delivery.json | Select-Object -First 80; \"=== p93.md @tag head ===\"; git show 35e15dee:reports/tasks/p93.md | Select-Object -First 60", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+=== final_delivery.json @tag ===
+{
+  "schema": "dgps4.p93.final-delivery/1",
+  "generated_utc": "2027-01-01T01:00:00Z",
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "size": 2784952320,
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "magic": "7f434e54",
+  "label": "ps4-fake-pkg-v2.1 final single-file",
+  "host": "gofile.io",
+  "downloadPage": "https://gofile.io/d/mIkbc6ge",
+  "url": "https://gofile.io/d/mIkbc6ge",
+  "content_code": "EEzPvoWF",
+  "folder_code": "mIkbc6ge",
+  "file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+  "server": "store-eu-par-22",
+  "uploaded_utc": "2027-01-01T00:44:22Z",
+  "single_file": true,
+  "split_release": "0",
+  "release_tag": "ps4-fake-pkg-v2.1",
+  "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "embedded_elf_bytes": 8561560,
+  "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "embedded_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+  "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+  "bundle_reference_label": "bundle-uniform720-v2",
+  "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "bundle_reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+  "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+  "extra_asset_file_count": 321,
+  "mirrors": [
+    {
+      "url": "https://gofile.io/d/shdjU7So",
+      "content_code": "RaahfQic",
+      "note": "identical bytes c1d9a22a (agent-25 upload)"
+    },
+    {
+      "url": "https://gofile.io/d/bIQhZEZ8",
+      "content_code": "p5vuES7j",
+      "note": "identical bytes c1d9a22a (agent-38 upload)"
+    }
+  ],
+  "supersedes": {
+    "tag": "ps4-fake-pkg-v2.0",
+    "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+  }
+}
+=== p93.md @tag head ===
+# p93 — PKG v2.1 single-file repack with final runtime & release verifier
+
+## Summary
+
+Delivered ONE canonical single-file PS4 PKG v2.1 artifact (no split parts), its
+final runtime payload, reproducible release metadata, artifact verifier PASS and
+live re-download verifier evidence.
+
+- **Final package:** `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` — ONE full `.pkg`
+  file, `2,784,952,320` bytes (`2784952320`), sha256
+  `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`,
+  md5 `2ff15c6578807a96f54cb398f18ca41a`, magic `7f434e54`.
+- **Official download:** https://gofile.io/d/mIkbc6ge (content code `EEzPvoWF`,
+  file id `e0e540b3-c54d-4588-8dbd-55a3aa9aa773`, server `store-eu-par-22`,
+  uploaded 2027-01-01T00:44:22Z). Identical-bytes mirrors:
+  https://gofile.io/d/shdjU7So (agent-25) and https://gofile.io/d/bIQhZEZ8
+  (agent-38).
+- **Supersession:** this release supersedes `ps4-fake-pkg-v2.0`
+  (`9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`, split
+  parts, not a single file). The old a51 split candidate
+  `50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e`
+  and the interim test package are retired, not shipped.
+- **Embedded app ELF:** sha256
+  `a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7`,
+  `8,561,560` bytes (`8561560`), clean git-archive rebuild of source commit
+  `5ad3c14af19980e608cbaf7f840f82773c52d967` (p95 + p87 + p86 + p20 + p90).
+  Embedded fSELF `eboot.bin` sha256
+  `38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1
+... [truncated 1995 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2cec9e618002bvwSjvnFXLadiU.out -Tail 5 -ErrorAction SilentlyContinue; \"--- ninja procs ---\"; Get-Process ninja,g++,cc1plus,ld -ErrorAction SilentlyContinue | Select-Object Name,Id | Format-Table -AutoSize | Out-String -Width 80", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+--- ninja procs ---
+
+Name      Id
+----      --
+cc1plus 3388
+cc1plus 3512
+cc1plus 4704
+cc1plus 6240
+cc1plus 8716
+cc1plus 9064
+ninja   6088
+ninja   9188
+
+
+
+Exit code: 1
+~~~~
+
+
+## 17. ASSISTANT (seq 247, 2027-01-01T01:15:58Z)
+
+### Reasoning
+
+The build is actively compiling (6 cc1plus processes) — it seems ninja is recompiling many things, maybe because the cand dir timestamps changed or because the first build only got to 625/658 but... wait, six compilers running, so lots of work left. Fine, let it run. It might be rebuilding from scratch due to timestamp changes (checkpoint restore touched files). Let it be.
+
+Now the tag: 35e15dee has parent a8fc9f2a. The `git diff --stat 5ad3c14a 35e15dee` command is still running in background (sh_2ced...), because diffing huge trees is slow on Windows. Wait, why? Could be slow due to large files/renames. Let me wait for it. Meanwhile, I can query individual file existence without diff: `git ls-tree 35e15dee -- src/gameplay/search_collection.cpp` etc. Also `git ls-tree -r --name-only 35e15dee | Measure-Object` might be slow too (background command includes it).
+
+Wait: the background command sh_2ced075b2001cw2jrCHVrC2i5i is doing all of that. Let me check its output so far. Meanwhile, I can inspect the tag report further (read p93.md report fully? It's at tag). And check the `release_signoff` at tag (docs/ps4/release_signoff.md) and the p95 report. Also check whether tag commit has 393df311 or 5ad3c14a content by targeted `git cat-file`.
+
+Let me also fetch `origin/agent-51/p93` = d8d0a25f now (moved past the tag 35e15dee). So the tag is 35e15dee, branch head is d8d0a25f.
+
+Let me look at the tag tree's presence of key files:
+- git cat-file -e 35e15dee:src/gameplay/search_collection.cpp
+- git ls-tree 35e15dee src/gameplay/search_collection.cpp (get blob)
+- compare blob with 5ad3c14a and 393df311.
+
+The likely explanation: agent-51/p93 branch lineage was based on an older branch/merge of p95? a8fc9f2a was mentioned in season 3 as "origin/agent-51/p93 still a8fc9f2a stale split metadata (2 parts, 50899a05, be81fbd2, d79edd0e, split_release=1, extra 8, reproduce ff5790be)". So a8fc9f2a is an old p93 branch state (from before p95/p87 merges) that contains stale split metadata and lacks the p95/p87 content. But `git diff --stat 5ad3c14a a8fc9f2a` showed 1512 files changed with 1.79M deletions — meaning a8fc9f2a is missing many files present in 5ad3c14a (or vice versa). Actually deletions = lines removed going from 5ad3c14a to 35e15dee, i.e., 35e15dee has much less than 5ad3c14a. Hmm, 1.79M lines - 5ad3c14a probably has huge data/docs? Maybe large json files in analysis/? Wait 1512 files in 5ad3c14a vs ? in 35e15dee.
+
+The tag commit 35e15dee's parent is a8fc9f2a (p93 owner branch). If a8fc9f2a doesn't include the p95/p87 merge tree, then tagging 35e15dee as "p93 final v2.1" means the release tag's source tree is stale/missing the final candidate commits (5ad3c14a / 393df311) — the release tag does not contain the final source! That's a potentially major truth/provenance finding for p95: the release tag tree ≠ the source commit recorded in final_delivery.json (`source_commit: 5ad3c14a`), and in fact 5ad3c14a is not an ancestor of the tag.
+
+Wait, but maybe agent-51 merged everything in a8fc9f2a but in a different branch lineage, and the diff vs 5ad3c14a is mostly because 35e15dee includes only docs/reports/metadata? Let me check file counts and specific files. Let me run quick targeted commands (cat-file -e and ls-tree specific paths, which are fast).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; foreach ($f in @('src/gameplay/search_collection.cpp','src/gameplay/fam_rules.cpp','data/gameplay/fam_rules.json','reports/tasks/p95.md','reports/tasks/p87.md','reports/tasks/p93.md','tools/ps4/release_gate/release_gate.py','CMakeLists.txt','src/ps4_app/ps4_entry.cpp','docs/ps4/release_signoff.md','reports/evidence/p93/final_delivery.json')) { $r = git ls-tree 35e15dee -- $f; if ($r) { \"$f -> $($r.Substring(0,60))\" } else { \"$f -> ABSENT\" } }; \"--- compare key blobs 35e15dee vs 5ad3c14a vs 393df311 ---\"; foreach ($f in @('src/gameplay/search_collection.cpp','src/ps4_app/ps4_entry.cpp','data/gameplay/fam_rules.json','CMakeLists.txt')) { $a=(git rev-parse \"35e15dee:$f\" 2>$null); $b=(git rev-parse \"5ad3c14a:$f\" 2>$null); $c=(git rev-parse \"393df311:$f\" 2>$null); \"$f tag=$a 5ad=$b 393=$c\" }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2ced1802400143srWeqQtzz0S6).
+PID: 6104
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2ced1802400143srWeqQtzz0S6.out
+
+The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+
+## 18. SYNTHETIC (seq 258, 2027-01-01T01:17:06Z)
+
+<background-result kind="shell" id="sh_2ced075b2001cw2jrCHVrC2i5i" state="completed" command="cd C:\dgps4-a24\repo; "merge-base 5ad3c14a 35e15dee:"; git merge-base 5ad3c14a 35e15dee; "is 5ad3c14a ancestor of 35e15dee:"; git merge-base --is-ancestor 5ad3c14a 35e15dee; $LASTEXITCODE; "is a8fc9f2a ancestor of 5ad3c14a:"; git merge-base --is-ancestor a8fc9f2a 5ad3c14a; $LASTEXITCODE; "is 393df311 ancestor of 35e15dee:"; git merge-base --is-ancestor 393df311 35e15dee; $LASTEXITCODE; "--- log 35e15dee ---"; git log --oneline -8 35e15dee; "--- counts 35e15dee vs 5ad3c14a ---"; "files in 35e15dee: " + (git ls-tree -r --name-only 35e15dee | Measure-Object).Count; "files in 5ad3c14a: " + (git ls-tree -r --name-only 5ad3c14a | Measure-Object).Count; "files in 393df311: " + (git ls-tree -r --name-only 393df311 | Measure-Object).Count; git diff --name-status 5ad3c14a 35e15dee | Group-Object { $_.Substring(0,1) } | Select-Object Name,Count">
+merge-base 5ad3c14a 35e15dee:
+a8fc9f2a99a2a44a6eb0f12235395ec40e551abf
+is 5ad3c14a ancestor of 35e15dee:
+1
+is a8fc9f2a ancestor of 5ad3c14a:
+0
+is 393df311 ancestor of 35e15dee:
+1
+--- log 35e15dee ---
+35e15dee p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report
+a8fc9f2a p93: final v2.1 ELF build evidence, artifact verifier PASS 161/161, live v2.1 verifier + 9 tests
+ff5790be p93 prep: merge p30/p66/p84 packaging tooling + reference bundle v2 + independent verifiers (agent-51)
+f585f5dc board: pause Taming (tam07-11 deps p95) per user directive; raise DG helper cap to 6; gate claims on deps
+1297c60f board: add Taming follow-ups tam07-tam11 after tam02 done (integration, remaining Assembly-CSharp clusters, IL-loss blockers)
+3adb269a board: split remaining DG work p16/p20/p28 into 13 parallel slices (p16,p86,p87,p20,p88,p89,p90,p28,p91-p95)
+4d32e970 docs: update helper caps + DG review/verify helper duties
+4d4678da fleet: raise helper caps + DG review/verify and Taming helper directives; no idle RDP
+--- counts 35e15dee vs 5ad3c14a ---
+files in 35e15dee: 1588
+files in 5ad3c14a: 2821
+files in 393df311: 2823
+
+Name Count
+---- -----
+A       22
+D     1255
+M      235
+
+
+</background-result>
+
+
+## 19. ASSISTANT (seq 259, 2027-01-01T01:17:06Z)
+
+### Reasoning
+
+MAJOR FINDING: The `ps4-fake-pkg-v2.1` tag commit 35e15dee:
+- Parent a8fc9f2a, merge-base with 5ad3c14a is a8fc9f2a itself.
+- `a8fc9f2a` IS an ancestor of 5ad3c14a (exit 0)! So the p95 candidate branch 5ad3c14a descends from the p93 branch a8fc9f2a through merges.
+- 5ad3c14a is NOT an ancestor of 35e15dee (exit 1) and 393df311 is NOT an ancestor of 35e15dee.
+- 35e15dee has 1588 files vs 2821 in 5ad3c14a / 2823 in 393df311.
+- Diff 5ad3c14a→35e15dee: 22 added, 1255 deleted, 235 modified.
+
+So the release tag commit 35e15dee is on top of the OLD p93 owner branch state (a8fc9f2a), NOT on top of the final candidate source (5ad3c14a/393df311). Wait: a8fc9f2a is an ancestor of 5ad3c14a (since 5ad3c14a merged p87 etc. from a branch which descended from p93 base? Interesting). So mainline path: a8fc9f2a -> ... -> 5ad3c14a -> 393df311. The tag branch went a8fc9f2a -> 35e15dee (adding p93 report/final_delivery metadata only), WITHOUT merging 5ad3c14a/393df311.
+
+So the tagged tree lacks 1255 files that exist in 5ad3c14a (probably all of the p95/p87/p20/p90 slice files? Wait 1255 files deleted is huge; 5ad3c14a had 2821 files vs 1588 at tag). And 235 files modified relative to 5ad3c14a (maybe old versions of files that were later updated by p95/p87 etc. — meaning the tag tree contains stale older versions of 235 files!).
+
+Hold on: the 235 modified could be files that existed in a8fc9f2a at older versions and were modified in 5ad3c14a... wait if a8fc9f2a is ancestor of 5ad3c14a, then going 5ad3c14a → 35e15dee shows M for files changed between a8fc9f2a and 5ad3c14a? No: M means blob differs between 5ad3c14a and 35e15dee. For files where 35e15dee has the a8fc9f2a version and 5ad3c14a modified it (via p95/p87 merges), it would show M (reverted to older version) — unless 35e15dee also changed them. Also 22 added = p93 new files (report, final_delivery etc.). So the tag tree is essentially a8fc9f2a + p93 release metadata, which is 1255 files short of the candidate and has 235 stale files.
+
+Let me verify with the background command output (sh_2ced1802400143srWeqQtzz0S6) for key blobs. It's still running? It was moved to background. Let me also check whether a8fc9f2a's src/ differs from 5ad3c14a's src/ (i.e., is the stale tag tree missing p95/p87/p20/p90 code). `git diff --stat a8fc9f2a 5ad3c14a -- src CMakeLists.txt tests data` would tell. Actually diff 5ad3c14a→35e15dee showed 1255 deletions and 235 modifications; the 235 modified are likely files changed since a8fc9f2a, which includes p87, p86, p91, p92, p95 verifier etc. That means the tagged release declaration commit's tree doesn't even contain the final source (`source_commit: 5ad3c14a` in final_delivery.json) — provenance mismatch! `source_commit` recorded in final_delivery.json is 5ad3c14a, but the tag commit tree is a8fc9f2a + metadata. This is a concrete, serious release-truth/provenance finding for p95: the `ps4-fake-pkg-v2.1` tag does not contain the source commit it declares; 1255 files absent, 235 files stale/reverted relative to the declared source commit. Rebuilding from the tag would NOT reproduce the artifact (and would likely fail or produce stale ELF/firmware).
+
+Wait, let me double-check: maybe I have it backwards: `git merge-base --is-ancestor a8fc9f2a 5ad3c14a` returned 0 (true) — yes a8fc9f2a is in 5ad3c14a's history. So 5ad3c14a includes a8fc9f2a. But 35e15dee is a8fc9f2a + 1 commit; so 35e15dee and 5ad3c14a diverge from a8fc9f2a. 35e15dee lacks everything added in 5ad3c14a after a8fc9f2a.
+
+Hmm wait, how could 5ad3c14a descend from a8fc9f2a? 5ad3c14a = merge p87 into a900566a; a900566a = p95 candidate based on p30/p66/p84 + p29 etc. Maybe agent-51's ff5790be merged packaging tooling and a8fc9f2a was merged into something earlier. Whatever — the ancestry facts are clear from git.
+
+This is precisely a p95 "truthful signoff refresh" finding: release tag ps4-fake-pkg-v2.1 points to a tree that does not include the declared final source commit 5ad3c14a (nor 393df311); rebuild-from-tag ≠ artifact source. Also the tag's p93.md report might claim it's the final v2.1; need to check whether the release is signed off / what the report says about console status. The significant p95 conclusion: release tag exists, artifact published (c1d9a22a), crash root cause fixed in artifact per host boot-slice; but release gate on 393df311 still must be run, and console gates 0/12 PENDING; also p16 delta + OpenH264 missing; tag provenance mismatch is a new blocking finding.
+
+Now let me check the other background command output (key blobs) and check the tag's p93.md "truth" claims (does it claim RELEASE_READY? It says "PS4 console confirmation of the fix is still PENDING" - good). Let me also read the tag's docs/ps4/release_signoff.md diff vs 5ad3c14a to see if the 12 gates are still PENDING (truthful).
+
+Also check build progress: background build sh_2cec9e... is still running; it has ninja running. Let me wait.
+
+Let me check background cmd output file sh_2ced1802400143srWeqQtzz0S6.out.
+
+### Text
+
+This is a major provenance finding. Let me read the key-blob comparison output and verify what the tag tree contains vs the declared `source_commit`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2ced1802400143srWeqQtzz0S6.out -ErrorAction SilentlyContinue | Select-Object -Last 30", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+src/gameplay/search_collection.cpp -> 100644 blob 3c9eb41531db55bce681ad66df16dfd918ab14f6	src/gam
+src/gameplay/fam_rules.cpp -> ABSENT
+data/gameplay/fam_rules.json -> 100644 blob ce6748590110a491e8848f3694064a442da8060f	data/ga
+reports/tasks/p95.md -> ABSENT
+reports/tasks/p87.md -> ABSENT
+reports/tasks/p93.md -> 100644 blob 9fee6f638dac0e32527ac9fbfbf9bcb2dbf8ce1d	reports
+tools/ps4/release_gate/release_gate.py -> ABSENT
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; \"=== tag p93.md claims about gate/signoff ===\"; git show 35e15dee:reports/tasks/p93.md | Select-String -Pattern 'RELEASE_READY|release_gate|PENDING|signoff|pass|BLOCKED|open items|handoff' -CaseSensitive:$false | Select-Object -First 30 | ForEach-Object { $_.Line.Trim().Substring(0,[Math]::Min(160,$_.Line.Trim().Length)) }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+=== tag p93.md claims about gate/signoff ===
+final runtime payload, reproducible release metadata, artifact verifier PASS and
+PS4 console confirmation of the fix is still **PENDING** (no PS4 hardware
+- Fresh download of the official link (agent-59, 64/64 checks PASS) observed
+passed, `boot_slice_ok=true`, `boot_reached_title=true`, `boot_phase=title`,
+3. **Console/hardware execution PENDING:** no PS4 hardware run of the final
+console remain PENDING blockers until the user/console QA confirms.
+- `tools/ps4/release_gate/verify_p30_release.py`: added genuine single-file
+(positive PASS, tampered pkg, split reproduce, split build-info, extra file,
+`verify_p30_release_v21_artifact.json` (160/160 PASS), normalized
+Output: `[p30-verify] PASS mode=release checks=160/160 failed=0 errors=0 warnings=0`.
+(`verdict=PASS`, `ok=true`, `mode=release`, `counts.failed=0`,
+Output: raw verdict `DELIVERY_DOWNLOAD_PASS`, summary `{total: 64, passed: 64,
+(`verdict=PASS`, `ok=true`, all 64 checks ok, same observed sha/bytes/URL).
+each 64/64 PASS on identical bytes c1d9a22a (committed under `agent38/`).
+4. **Independent checks on c1d9a22a:** agent-12 verifier 163/163 PASS (own
+copy) and 162/162 PASS (owner run on a30 copy); agent-21 61/61; agent-27
+closure ledger 10/10, artifact verdict PASS; agent-48 single-PKG audit
+release tests still pass unchanged).
+`a1b86d9f...` / 8,561,560 B (DM sent; see Handoff). A local patched copy of
+the same auditor was run against this branch as a self-check and passes all
+final checks that are not pin-gated; see Handoff for the official re-run.
+## Handoff / Next steps
+- **PS4 console test is PENDING:** install the final `c1d9a22a` package from
+success until PS4 evidence exists (console/hardware execution PENDING).
+
+~~~~
+
+
+## 20. ASSISTANT (seq 275, 2027-01-01T01:17:36Z)
+
+### Reasoning
+
+Confirmed:
+- At tag 35e15dee: `src/gameplay/search_collection.cpp` exists (blob 3c9eb415...), `src/gameplay/fam_rules.cpp` ABSENT, `tools/ps4/release_gate/release_gate.py` ABSENT, `reports/tasks/p95.md` ABSENT, `reports/tasks/p87.md` ABSENT, `data/gameplay/fam_rules.json` exists (ce674859).
+
+So the tag tree lacks the release gate tooling and p87 files. The tag is on p93 owner's branch without merging the actual candidate tree. This is a concrete release-truth finding: the `ps4-fake-pkg-v2.1` tag commit tree is NOT the declared `source_commit` 5ad3c14a; it's missing 1255 files and has 235 files at stale blobs relative to 5ad3c14a. `git archive ps4-fake-pkg-v2.1` cannot rebuild the c1d9a22a artifact.
+
+Let me quantify more precisely what's missing/stale in a quick way, without heavy diffs:
+- `git diff --stat a8fc9f2a 5ad3c14a -- src CMakeLists.txt tests tools/ps4` -> see how many source files are missing/stale at tag.
+- Confirm blob of src/gameplay/search_collection.cpp at tag vs 5ad3c14a vs 393df311: tag=3c9eb415; what's at 5ad3c14a? Let's get `git rev-parse 5ad3c14a:src/gameplay/search_collection.cpp`.
+
+Wait — the earlier output file showed only through tools/ps4/release_gate; the last lines are missing (maybe the command was still running when I read it, or output cut). Let me re-read the full file; or run targeted `git rev-parse` commands (fast). Let me also check `git diff --stat a8fc9f2a 5ad3c14a -- src tests data tools | tail -3`.
+
+Also, build progress: let me check the build background output file; it's still compiling. Let me check the tail (allowed to read output file for useful work).
+
+Next steps for p95 deliverable:
+1. Create clean worktree for 393df311 and run exact gate commands (python only, fast):
+   - `release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out ...` (expect rc2 BLOCKED, 15 blockers from stale bundle). Wait—maybe owner a2's refresh on 393df311 is happening right now, so the evidence bundle on 393df311 might get updated mid-way; running on the pushed tip gives the exact committed state at 393df311.
+   - `release_truth_gate.py --root . --with-device-selftest --json --out ...` (rc3 PENDING 12/12, 0 truth errors)
+   - `verify_p30_release.py --reference-dir analysis/bundle_v2` (37/37 PASS) — wait `analysis/bundle_v2` existed in 5ad3c14a; check 393df311.
+   - `check_wave5_no_placeholders.py --strict` (PASS 0/292? maybe 0 findings on more files)
+   - verify_p30 release mode on c1d9a22a if artifact accessible? I could copy the official PKG/c1d9a22a from a30 or use the pub? The artifact is 2.78 GB; my p93 audit ran verify-style checks already on a30 extracted tree. For p95, I can run `verify_p30_release.py --full-pkg <path> --expected-sha256 c1d9a22a... --expected-bytes 2784952320 ...` on a30's PKG to check release-mode 160/160 PASS (as p93 owner claims). The p93 report says verify_p30_release_v21_artifact.json 160/160 PASS. I can run it on a30 via ssh against their out/IV0000...pkg quickly if path accessible.
+2. Finish build/ctest on 5ad3c14a (the worktree matches the source commit of the artifact) — ctest results apply to both 5ad3c14a and 393df311 since C++/CMake/tests unchanged (verify: `git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake` was empty). If build finishes, run `ctest --test-dir build -j 4 --output-on-failure`; capture summary (expect 198/198).
+3. Check p20 golden status on 393df311 (I could run dg_playthrough if built by the build; check ctest targets; but a31/a43/a47 found p20 golden stale 3dc12fa8 vs 8b579471 and post-p87 733 rec/47417b66). Maybe verify golden check quickly on built binary: `build/bin/dg_playthrough.exe` — check if exists. The build might include it. We'll see when build finishes.
+4. Crash-fix closure on the *published tagged release*: verify from a30's extracted uroot that the package's boot title trace reaches title (the boot slice); my p93 audit + peers a18/a14 already did. For p95 I can cite my own p93 audit (agent-24) + run quick independent check via ssh a30 to inspect `prepared_movies_manifest` hash 370f53cf and boot pins. Or simply re-run my p93 auditor against the canonical extracted tree on a30 if still present. That is fast and yields current evidence under p95 report. Actually my auditor is on branch agent-24/help-p93, not in main/5ad3c14a. I can read it from `origin/agent-24/help-p93` (git show) or from repo if branch exists locally. The work/p95_a24/a30_artifact_check.py and ref_a25_crash_proof.py were scripts I wrote in the previous p95 season for a30 checks; let me look at them.
+5. Signoff truth audit:
+   - Tag ps4-fake-pkg-v2.1 tree vs declared source_commit 5ad3c14a (provenance FAIL).
+   - release_signoff.md at 393df311: 0 PASS / 12 PENDING (truthful; no console run) — verify unchanged.
+   - reports/tasks/p95.md absent on origin/agent-2/p95 @393df311? Check (owner hasn't written it yet). `git ls-tree 393df311 reports/tasks/p95.md`.
+   - docs claims: my earlier season ran doc_claim_audit? Not needed; a35 owns.
+6. Final verdict: BLOCKED (exit 2 on committed bundle; 0/12 console PENDING; release tag provenance mismatch; p16 delta missing from published ELF/package; OpenH264 OFF; p20 golden stale; p95 report absent). Only exit 0 is RELEASE_READY — none observed.
+
+Let me now check the background build and run targeted git checks. To keep commands fast, avoid huge diffs. Use `git diff --name-only a8fc9f2a 5ad3c14a -- src tests CMakeLists.txt | Measure-Object`.
+
+### Text
+
+Confirmed: the v2.1 tag tree lacks `release_gate.py`, `p95.md`, `p87.md`, `fam_rules.cpp`. Let me quantify the divergence and set up a clean worktree for the newest owner tip `393df311`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; foreach ($f in @('src/gameplay/search_collection.cpp','src/ps4_app/ps4_entry.cpp','data/gameplay/fam_rules.json','CMakeLists.txt','docs/ps4/release_signoff.md')) { $a=(git rev-parse \"35e15dee:$f\" 2>$null); $b=(git rev-parse \"5ad3c14a:$f\" 2>$null); $c=(git rev-parse \"393df311:$f\" 2>$null); \"$f tag=$($a.Substring(0,8)) 5ad=$($b.Substring(0,8)) 393=$($c.Substring(0,8)) same5ad=$($a -eq $b)\" }; \"--- post-a8fc9f2a changes in candidate 5ad3c14a ---\"; $n=(git diff --name-only a8fc9f2a 5ad3c14a | Measure-Object).Count; \"files differing a8fc9f2a vs 5ad3c14a: $n\"; $s=(git diff --name-only a8fc9f2a 5ad3c14a -- src tests CMakeLists.txt cmake tools/ps4 | Measure-Object).Count; \"of which src/tests/cmake/tools_ps4: $s\"; \"--- tag tree has p93 report? ---\"; git ls-tree 393df311 reports/tasks/p95.md; \"p95.md on 393df311: $?\"", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2ced30c77001q4GtPd7Jm6oBOV).
+PID: 6272
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2ced30c77001q4GtPd7Jm6oBOV.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2cec9e618002bvwSjvnFXLadiU.out -Tail 4 -ErrorAction SilentlyContinue; \"---\"; Get-Process ninja,g++,cc1plus -ErrorAction SilentlyContinue | Group-Object Name | Select-Object Name,Count | Format-Table -AutoSize | Out-String -Width 60", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+---
+
+Name    Count
+----    -----
+cc1plus     6
+ninja       2
+
+
+
+Exit code: 1
+~~~~
+
+
+## 21. SYNTHETIC (seq 292, 2027-01-01T01:19:47Z)
+
+<background-result kind="shell" id="sh_2ced1802400143srWeqQtzz0S6" state="completed" command="cd C:\dgps4-a24\repo; foreach ($f in @('src/gameplay/search_collection.cpp','src/gameplay/fam_rules.cpp','data/gameplay/fam_rules.json','reports/tasks/p95.md','reports/tasks/p87.md','reports/tasks/p93.md','tools/ps4/release_gate/release_gate.py','CMakeLists.txt','src/ps4_app/ps4_entry.cpp','docs/ps4/release_signoff.md','reports/evidence/p93/final_delivery.json')) { $r = git ls-tree 35e15dee -- $f; if ($r) { "$f -> $($r.Substring(0,60))" } else { "$f -> ABSENT" } }; "--- compare key blobs 35e15dee vs 5ad3c14a vs 393df311 ---"; foreach ($f in @('src/gameplay/search_collection.cpp','src/ps4_app/ps4_entry.cpp','data/gameplay/fam_rules.json','CMakeLists.txt')) { $a=(git rev-parse "35e15dee:$f" 2>$null); $b=(git rev-parse "5ad3c14a:$f" 2>$null); $c=(git rev-parse "393df311:$f" 2>$null); "$f tag=$a 5ad=$b 393=$c" }">
+src/gameplay/search_collection.cpp -> 100644 blob 3c9eb41531db55bce681ad66df16dfd918ab14f6	src/gam
+src/gameplay/fam_rules.cpp -> ABSENT
+data/gameplay/fam_rules.json -> 100644 blob ce6748590110a491e8848f3694064a442da8060f	data/ga
+reports/tasks/p95.md -> ABSENT
+reports/tasks/p87.md -> ABSENT
+reports/tasks/p93.md -> 100644 blob 9fee6f638dac0e32527ac9fbfbf9bcb2dbf8ce1d	reports
+tools/ps4/release_gate/release_gate.py -> ABSENT
+CMakeLists.txt -> 100644 blob 9fee014309e095a9bad76fbe5177864fecb89aba	CMakeLi
+src/ps4_app/ps4_entry.cpp -> 100644 blob 03cc01ae64edd94a89d91137a56fcf0102a7c2db	src/ps4
+docs/ps4/release_signoff.md -> 100644 blob 7e258699ce3feae055c4e8747416872e40c8f8f5	docs/ps
+reports/evidence/p93/final_delivery.json -> 100644 blob 6069a8ef9ceeac2068eca0bfce381ebab03e5296	reports
+--- compare key blobs 35e15dee vs 5ad3c14a vs 393df311 ---
+src/gameplay/search_collection.cpp tag=3c9eb41531db55bce681ad66df16dfd918ab14f6 5ad=92c5a4807e6ecfba413a1e79473aeafb73b522c8 393=92c5a4807e6ecfba413a1e79473aeafb73b522c8
+src/ps4_app/ps4_entry.cpp tag=03cc01ae64edd94a89d91137a56fcf0102a7c2db 5ad=9d8061bd4693b92bd1872736d79a1d5300acd382 393=9d8061bd4693b92bd1872736d79a1d5300acd382
+data/gameplay/fam_rules.json tag=ce6748590110a491e8848f3694064a442da8060f 5ad=ce6748590110a491e8848f3694064a442da8060f 393=ca48b0035df40601c437f7f8efbb7e9a68277608
+CMakeLists.txt tag=9fee014309e095a9bad76fbe5177864fecb89aba 5ad=5fe7a73d951e64b3aac5a0b45e48dc64e6651f4f 393=5fe7a73d951e64b3aac5a0b45e48dc64e6651f4f
+
+</background-result>
+
+
+## 22. ASSISTANT (seq 293, 2027-01-01T01:19:47Z)
+
+### Reasoning
+
+The tag tree differs from the declared source commit at key files:
+- `src/gameplay/search_collection.cpp`: tag=3c9eb415 vs 5ad/393=92c5a480 (stale)
+- `src/ps4_app/ps4_entry.cpp`: tag=03cc01ae vs 5ad/393=9d8061bd (stale)
+- `CMakeLists.txt`: tag=9fee0143 vs 5ad/393=5fe7a73d (stale)
+- `data/gameplay/fam_rules.json`: tag=5ad(ce674859) but 393=ca48b003 (pin refresh)
+- missing 1255 files vs 5ad3c14a; missing release_gate.py, p87 files, etc.
+
+So the tag's tree is the old p93 branch tree (a8fc9f2a), not the final source. This is a genuine, high-severity p95 release-truth/provenance blocker.
+
+Git commands are slow because the repo is large on Windows (the diff name-only took >120 s). I should avoid large diffs and use timeouts generously.
+
+Now let me create the clean worktree for 393df311. But wait, running `git worktree add` copies 2800 files — may take ~20-60 s. Do it. Note the worktree metadata for `cand` disappeared previously; maybe checkpoint.py restores work by copying and deletes `.git/worktrees`? Let me check if `cand/.git` file exists (yes it did) but `repo/.git/worktrees/cand` missing. Possibly the watchdog checkpoint script ran `git worktree prune` or similar. Whatever — I'll create worktree under `work/p95_a24/cand393` and use it promptly.
+
+Also: I want to avoid doing heavy git operations concurrently with the host build (CPU contention). The build is still compiling (6 cc1plus). It seems to be rebuilding from scratch: because the checkpoint restore or something changed timestamps. Let me check `.ninja_log` progress to see how many steps are done. Read tail of the background output file.
+
+Let me check the build log now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$f='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\8837878b95d1dec87eab054ae20c89dd87190a51\\sh_2cec9e618002bvwSjvnFXLadiU.out'; if (Test-Path $f) { (Get-Item $f).Length; Get-Content $f -Tail 3 } else { 'no output yet' }; \"--- ninja log tail ---\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\build\\.ninja_log -Tail 3 -ErrorAction SilentlyContinue", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
 0
-RELEASE_GATE_RC=2
-  component signoff_truth: PASS - release_truth_gate.py --root . --with-device-selftest: exit 3 PENDING; 12/12 gates PENDING, 0 PASS, 0 FAIL, truth_errors=0, static_marker_all_full=true, static_marker_all_covered=true, static_marker_missing=[]; device selftest 116/116; agent-58 12-gate truth audit confirms 0 console runs and no real console evidence. Truthful, NOT release-signed-off.
-  component release_pipeline: PASS - p84 bundle-v2 planner/verifier + p66 packaging/release-split tooling merged in candidate tree; agent-57 preflight on p66+p84: PREFLIGHT_PASS_REAL_V2_RELEASE_PENDING (fixture-mode, full-mode-versioned-reference, split verify/join, reproduce replay, tamper negative; 28/0 validate, 19/19 extract). Real final-runtime repack not executed (tracked under release_artifacts and p30_release).
-  component p28_runtime: BLOCKED - Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) but no runtime_engine.*, docs/ps4/runtime_entry_v2.md absent, and ps4_entry.cpp does not reference RuntimeEngine: agent-16 strict entry audit reports source 2/10 with host_flow_tests (boot/gameplay/ui/story_event real-flow symbols still missing). Helper agent-9 delivered host real-flow test tests/ps4_app/test_runtime_real_flow.cpp on separate branch agent-9/help-p28 @ de2a75649c (163/163 ctest on helper host; not merged by owner). None of the p28 modules are in the candidate tree.
-  component p29_device_markers: PASS - p29 merged in candidate tree (device_markers.{h,cpp}, ps4_entry/ports wiring; 28/30 files identical to origin/agent-18/p29@719e5cba, device_run.py additionally carries p36 hardening and release_signoff.md carries later reconciliation). verify_p29.py --ref origin/agent-18/p29: PASS_WITH_PENDING exit 0 (PASS 5: report, selftests 2 pass/2 skip p82 absent, evaluator 4 pass/1 skip, emitter_contract 12/12 PASS, signoff_truth 12 PENDING; PENDING 1 shared-owner docs stale note). ctest dg_device_markers_tests PASS inside 144/144. Console PENDING.
-  component p30_release: BLOCKED - p30 report + scripts merged from agent-4/p30@75e5882 (20/21 files identical; packaging.md newer reconciliation). Published prereleases ps4-fake-pkg-v2.0 and bundle-uniform720-v2 independently re-downloaded/verified 109/109 assets by agent-51 (88/88 checks; agent-23 verifier 161/161 on downloaded bytes; PkgTool 28/0; 106/106 extract match). BLOCKED: published PKG embeds p21 ELF 796913c1 (not final p29/p28 runtime) -> v2.1 repack pending; branch unmerged to main 4d32e97. Agent-56 independently verified bundle-uniform720-v2 payloads (24/24 PASS, 2,681 entries) and agent-51 verified the PKG; both confirm the published PKG still embeds the pre-final runtime.
-  component p31_hardware_attempt: PASS - p31 branch files merged (analysis/ps4/p31/*, reports/tasks/p31.md, tools/ps4/p31_console_reachability.py). verify_p31.py on origin/agent-7/p31@58e74e5: VERIFIED_TRUTHFUL, gates_found 12/12 all PENDING, errors=[], warnings=1 (formatting), no fabricated PASS; raw console run dir exists only on owner VM (console unreachable: 32,744 connection attempts / 0 endpoints), so 0 console evidence on this host.
-  component p34_performance: PASS - p34 merged (origin/agent-5/p34@238474f, 78/78 files identical). Clean ctest 144/144 includes dg_perf_tests + software_backend_parity_host; 47/47 p34 python tests OK; p34_compare.py recheck sha256 c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e identical to committed analysis/perf/p34_optimization.json (host 1920x1080 runtime 28.322->3.534 ms, 1280x720 12.653->1.717 ms, 640x360 3.439->0.593 ms; trace parity identical at 3 resolutions). PS4 console FPS/frame/memory metrics remain hardware-PENDING.
-  component docs_claims: BLOCKED - Wave-5 gap reconciliation (agent-11 tool + 21 tests; 79 pinned reports, 6 claimed tasks): 15 subsystem
-... [truncated 2699 chars]
+--- ninja log tail ---
+720065	720492	8204695927244807	bin/dg_game_menu_flow_tests.exe	4b260db117b8bc97
+720025	720498	8204695926724614	bin/dg_gameplay_rules_tests.exe	72b01dd75fc3c4ea
+720183	720653	8204695928413820	bin/dg_native_script_effects_tests.exe	e8b4682b9601a398
+720430	720800	8204695930880309	bin/dg_search_collection_tests.exe	3cb3bec97e9a9cf0
+720498	720821	8204695931515959	bin/dg_search_p16_agent46_vectors_tests.exe	6ef971da2358dc80
+720492	720844	8204695931515959	bin/dg_search_p06_vectors_tests.exe	2403c19cc2e07096
+
 ~~~~
 
 
-## 26. ASSISTANT (seq 303, 2027-01-01T00:43:22Z)
+## 23. SYNTHETIC (seq 304, 2027-01-01T01:19:53Z)
+
+<background-result kind="shell" id="sh_2ced30c77001q4GtPd7Jm6oBOV" state="completed" command="cd C:\dgps4-a24\repo; foreach ($f in @('src/gameplay/search_collection.cpp','src/ps4_app/ps4_entry.cpp','data/gameplay/fam_rules.json','CMakeLists.txt','docs/ps4/release_signoff.md')) { $a=(git rev-parse "35e15dee:$f" 2>$null); $b=(git rev-parse "5ad3c14a:$f" 2>$null); $c=(git rev-parse "393df311:$f" 2>$null); "$f tag=$($a.Substring(0,8)) 5ad=$($b.Substring(0,8)) 393=$($c.Substring(0,8)) same5ad=$($a -eq $b)" }; "--- post-a8fc9f2a changes in candidate 5ad3c14a ---"; $n=(git diff --name-only a8fc9f2a 5ad3c14a | Measure-Object).Count; "files differing a8fc9f2a vs 5ad3c14a: $n"; $s=(git diff --name-only a8fc9f2a 5ad3c14a -- src tests CMakeLists.txt cmake tools/ps4 | Measure-Object).Count; "of which src/tests/cmake/tools_ps4: $s"; "--- tag tree has p93 report? ---"; git ls-tree 393df311 reports/tasks/p95.md; "p95.md on 393df311: $?"">
+src/gameplay/search_collection.cpp tag=3c9eb415 5ad=92c5a480 393=92c5a480 same5ad=False
+src/ps4_app/ps4_entry.cpp tag=03cc01ae 5ad=9d8061bd 393=9d8061bd same5ad=False
+data/gameplay/fam_rules.json tag=ce674859 5ad=ce674859 393=ca48b003 same5ad=True
+CMakeLists.txt tag=9fee0143 5ad=5fe7a73d 393=5fe7a73d same5ad=False
+docs/ps4/release_signoff.md tag=7e258699 5ad=d4898e02 393=d4898e02 same5ad=False
+--- post-a8fc9f2a changes in candidate 5ad3c14a ---
+files differing a8fc9f2a vs 5ad3c14a: 1474
+of which src/tests/cmake/tools_ps4: 525
+--- tag tree has p93 report? ---
+p95.md on 393df311: True
+
+</background-result>
+
+
+## 24. ASSISTANT (seq 305, 2027-01-01T01:19:53Z)
 
 ### Reasoning
 
-Interesting! The release_gate run on 5ad3c14a with the committed `analysis/release_gate/final` evidence bundle gave exit 2, 15 blockers — the exact same p85 bundle blockers (stale). It appears this evidence bundle in 5ad3c14a is identical to p85's (the gate reads committed evidence and counts 144 tests etc.). Note the gate is designed to consume the *committed evidence bundle*, not live outputs — so unless the evidence bundle is refreshed (components.json + hashes + signoff docs), the gate will always say 15 blockers. That's a key truth: the gate verdict is only as fresh as the evidence bundle; the 15 blockers listed are stale p85 claims (e.g., "p28 WIP" is no longer true on 5ad3c14a! p28 runtime modules exist on 5ad3c14a? Let me check: the candidate tree 5ad3c14a includes a900566a which merged p20/p28 etc. Does it have src/ps4_app/runtime_engine.*? Let me check. If p28 runtime is actually integrated in 5ad3c14a, then the gate's "p28_runtime BLOCKED" is stale evidence claiming modules absent. That's an important truthful-signoff point: the *evidence bundle* is stale and must be refreshed for the final candidate; otherwise gate output misrepresents the candidate (both directions).
+Wait, `git ls-tree 393df311 reports/tasks/p95.md` printed nothing then "p95.md on 393df311: True" — that True is `$?` after ls-tree success, not whether file exists. Output shows blank line meaning p95.md is ABSENT on 393df311. Right: ls-tree with a pathspec returns empty when absent. So reports/tasks/p95.md is absent on candidate 393df311 (owner hasn't delivered yet).
 
-So for p95, the real work is refreshing the evidence bundle for the canonical candidate and rerunning the gate truthfully. The p95 owner a2 needs that. Helpers (a4, a5, a36, etc.) did refresh variants on a900566a. On 5ad3c14a probably nothing has been refreshed yet (agent-18 ran gates BLOCKED 15 on 5ad3c14a, same stale bundle). Hmm, what about `analysis/release_gate/final` — is it identical between p85 and 5ad3c14a? Let me check git log for analysis/release_gate/final on 5ad3c14a.
+Statistics: files differing a8fc9f2a vs 5ad3c14a: 1474; of which src/tests/cmake/tools_ps4: 525. Tag tree = a8fc9f2a + 22 files (p93 delivery metadata), so vs declared source 5ad3c14a: 1255 deleted, 235 modified, 22 added.
 
-Also let me see the full gate JSON: which components are PASS/FAIL/BLOCKED on the stale bundle. And run the other gate commands:
-- release_truth_gate.py --root . --with-device-selftest (exit 3)
-- verify_p30_release.py --reference-dir? Need default arg; run with no args maybe reference.
-- check_wave5_no_placeholders.py --strict.
+Wait: "235 modified" > diff count 1474? Hmm: a8fc9f2a vs 5ad3c14a differs in 1474 files; 5ad3c14a → 35e15dee shows D 1255, M 235 (some of the 1474 were added in 5ad3c14a → D; those modified: 235? 1255+235=1490 vs 1474... plus 22 A; close enough, some renames/diffs). Fine.
 
-Let me check what p28 runtime files exist in 5ad3c14a: src/ps4_app/runtime_engine.*, src/runtime/*, docs/ps4/runtime_entry_v2.md, reports/tasks/p28.md, p92 etc. Quick check.
+Now the build: ninja log tail shows link steps ~720s (12 min)?! Timestamps in .ninja_log are ms runtime: e.g. 720653 ms. Those are cumulative? .ninja_log fields: start_time, end_time in ms since build start. 720s = 12 min. So the incremental ninja build has been running 12 min? Hmm, the log's last entries show end ~720800 ms. That suggests ninja rebuilt everything (because output dir was maybe copied without timestamps preserved, so all objects stale). Current build started at ~01:06? It's now maybe 01:12. Let me check current time and how many steps remain by checking the log count.
 
-### Tool: shell (completed)
+Actually, I should check whether the build is nearly done: count .ninja_log lines vs 658? .ninja_log includes an entry per output (658+). Let me look at the last lines and process. The background output file is 0 bytes because ninja buffers output until done (piped to Select-Object). I can inspect build/.ninja_log tail timestamp to see progress.
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Get-ChildItem src\\ps4_app -Recurse -File | Select-Object -ExpandProperty FullName | ForEach-Object { $_.Replace((Get-Location).Path + '\\','') } | Select-Object -First 60; \"---\"; Test-Path reports\\tasks\\p28.md; Test-Path docs\\ps4\\runtime_entry_v2.md; Test-Path docs\\ps4\\runtime_entry_v2.md; git log --oneline -3 -- analysis/release_gate/final/components.json; python -c \"import json; d=json.load(open(r'C:\\dgps4-a24\\work\\p95_a24\\final_verdict.json',encoding='utf-8')); print('tree',d['tree']); print('verdict',d['verdict']['status'],d['verdict']['exit_code']); print('comps',[(c['id'],c['status']) for c in d['components']]); print('blk',len(d['verdict']['blockers'])); print('console',d['console_gates']['status'],d['console_gates']['gates_pass'],d['console_gates']['gates_pending'])\"", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
-~~~~
-
-Output:
-
-~~~~
-src\ps4_app\CMakeLists.txt
-src\ps4_app\device_markers.cpp
-src\ps4_app\device_markers.h
-src\ps4_app\ps4_entry.cpp
-src\ps4_app\ps4_runtime_ports.cpp
-src\ps4_app\ps4_runtime_ports.h
-src\ps4_app\replay_runtime_input.cpp
-src\ps4_app\replay_runtime_input.hpp
-src\ps4_app\runtime_engine.cpp
-src\ps4_app\runtime_engine.h
-src\ps4_app\runtime_entry_flow.cpp
-src\ps4_app\runtime_entry_flow.h
-src\ps4_app\runtime_facade.cpp
-src\ps4_app\runtime_facade.h
-src\ps4_app\runtime_state_telemetry.cpp
-src\ps4_app\runtime_state_telemetry.h
----
-True
-True
-True
-df88f5dd p85: integrate wave-5 owner/helper outputs, harden release gate, and add final evidence bundle
-tree {'head': '5ad3c14af19980e608cbaf7f840f82773c52d967', 'branch': 'HEAD', 'dirty': False, 'error': ''}
-verdict BLOCKED 2
-comps [('evidence_integrity', 'PASS'), ('host_build_tests', 'PASS'), ('release_artifacts', 'BLOCKED'), ('parity_original', 'BLOCKED'), ('no_placeholder', 'FAIL'), ('device_evaluator_machinery', 'PASS'), ('signoff_truth', 'PASS'), ('release_pipeline', 'PASS'), ('p28_runtime', 'BLOCKED'), ('p29_device_markers', 'PASS'), ('p30_release', 'BLOCKED'), ('p31_hardware_attempt', 'PASS'), ('p34_performance', 'PASS'), ('docs_claims', 'BLOCKED')]
-blk 15
-console PENDING 0 12
-
-~~~~
+Let me check current time + ninja log count + running compilers.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ci\\release_truth_gate.py --root . --with-device-selftest --json --out C:\\dgps4-a24\\work\\p95_a24\\truth_gate.json *> C:\\dgps4-a24\\work\\p95_a24\\truth_gate.log; \"TRUTH_RC=$LASTEXITCODE\"; python tools\\ci\\check_wave5_no_placeholders.py --strict --json-out C:\\dgps4-a24\\work\\p95_a24\\placeholders.json *> C:\\dgps4-a24\\work\\p95_a24\\placeholders.log; \"PLACEHOLDER_RC=$LASTEXITCODE\"; python tools\\ps4\\release_gate\\verify_p30_release.py --json-out C:\\dgps4-a24\\work\\p95_a24\\p30_ref.json *> C:\\dgps4-a24\\work\\p95_a24\\p30_ref.log; \"P30_REF_RC=$LASTEXITCODE\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\truth_gate.log | Select-Object -Last 6; Get-Content C:\\dgps4-a24\\work\\p95_a24\\placeholders.log | Select-Object -Last 6; Get-Content C:\\dgps4-a24\\work\\p95_a24\\p30_ref.log | Select-Object -Last 8", "timeout": 180000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
+{"command": "Get-Date -Format o; $log='C:\\dgps4-a24\\work\\p95_a24\\build\\.ninja_log'; $l=Get-Content $log; \"log lines: $($l.Count)\"; $l | Select-Object -Last 2; (Get-Process ninja,cc1plus,g++ -ErrorAction SilentlyContinue | Group-Object Name | Select-Object Name,Count | Out-String).Trim()", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-TRUTH_RC=3
-PLACEHOLDER_RC=0
-P30_REF_RC=2
-    "passed": 116,
-    "total": 116,
-    "ok": true,
-    "tail": "PASS static:ascii_and_syntax\nPASS static:no_secret_literals\nSELFTEST 116/116 checks passed"
-  }
-}
-[OK]   W5-RENDER-STUB-PROTOTYPES (warning): 0 findings
-[OK]   W5-PLATFORM-WINDOW-STUB (warning): 0 findings
-[OK]   W5-REPLAY-PLACEHOLDER-DEMO (warning): 0 findings
+2027-01-01T01:19:59.0417840+00:00
+log lines: 1272
+724801	725113	8204695974616223	bin/dg_p20_edge_flows_tests.exe	4f465f26723c8e04
+724799	725190	8204695974485437	bin/dg_playthrough_tests.exe	e2ec4dc73a7bd3b1
+Name    Count
+----    -----
+cc1plus     1
+ninja       2
+
+~~~~
+
+
+## 25. ASSISTANT (seq 315, 2027-01-01T01:19:59Z)
+
+### Reasoning
+
+It's 01:19:59 now (15 minutes since session started). The ninja rebuild is at ~725s of build time and 1272 log lines, only 1 cc1plus left. It looks nearly done (maybe 1-2 more links). Good.
+
+Note time: session started 01:04:07 and it's 01:19:59 — 16 min in. Last season died at ~17 min due to limit. I need to deliver soon! Let me prioritize:
+
+1. Create fresh worktree 393df311 and run the 4 gate commands NOW (fast, python) — produce evidence files.
+2. Wait for build finish, run ctest (30-60 s).
+3. Write report and deliver.
+
+Actually maybe I can run gates directly on 393df311 via `git archive` extraction? Worktree add is simpler. Let me run `git -C repo worktree add --detach C:\dgps4-a24\work\p95_a24\cand393 393df311c31d61910f020ac22d059e5ecaea4d24` — could take 30s.
+
+Wait: to save time, since 393df311 is identical to 5ad3c14a except data/gameplay/* JSON pins + report/tool/evidence (C++/CMake/tests identical), the gate commands' outcomes can be computed on 393df311 via a worktree. Let's do worktree then gates in one command with generous timeout (300s).
+
+Commands:
+- release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out <out>/final_verdict_393.json
+- release_truth_gate.py --root . --with-device-selftest --json --out truth_393.json
+- verify_p30_release.py --reference-dir <dir> --json-out p30ref_393.json (need dir: check `analysis/bundle_v2` exists in 393)
+- check_wave5_no_placeholders.py --strict --json-out placeholders_393.json? Check its args: `--json-out` yes.
+- capture exit codes + logs.
+
+Let me check the exact CLI for check_wave5_no_placeholders.py quickly from the 5ad3c14a worktree cand (still there): look at add_argument lines. Also check whether analysis/bundle_v2 exists in cand. Quick grep.
+
+Then run gates on 393 worktree. Let me do worktree + arg check in parallel.
+
+### Text
+
+It's 01:20Z — I need to move fast. Let me create the `393df311` worktree and check the exact gate CLI options, while the build finishes.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; git worktree add --detach C:\\dgps4-a24\\work\\p95_a24\\cand393 393df311c31d61910f020ac22d059e5ecaea4d24 2>&1 | Select-Object -Last 3; cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ci\\check_wave5_no_placeholders.py --help 2>&1 | Select-Object -First 25; \"--- bundle refs ---\"; Get-ChildItem analysis -Directory | Select-Object -ExpandProperty Name | Select-String 'bundle'", "timeout": 180000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+Updating files: 100% (2823/2823)
+Updating files: 100% (2823/2823), done.
+HEAD is now at 393df311 p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)
+usage: check_wave5_no_placeholders.py [-h] [--root ROOT] [--strict] [--json]
+                                      [--json-out JSON_OUT]
+                                      [--max-findings MAX_FINDINGS]
+                                      [--list-rules]
+
+Wave-5 no-placeholder / no-clean-room-stub compliance gate.
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT           repository root (default: two levels above this
+                        script)
+  --strict              treat warning findings as failures
+  --json                print JSON report to stdout
+  --json-out JSON_OUT   write JSON report to this path
+  --max-findings MAX_FINDINGS
+                        max findings shown per rule in text output (default:
+                        12)
+  --list-rules          list rules and exit
+--- bundle refs ---
+
+bundle
+bundle_v2
+
+
+~~~~
+
+
+## 26. SYNTHETIC (seq 328, 2027-01-01T01:20:08Z)
+
+<background-result kind="shell" id="sh_2cec9e618002bvwSjvnFXLadiU" state="completed" command="cd C:\dgps4-a24\work\p95_a24; ninja -C build 2>&1 | Select-Object -Last 12">
+[646/660] Linking CXX executable bin\dg_device_markers_tests.exe
+[647/660] Linking CXX executable bin\dg_ps4_state_telemetry_tests.exe
+[648/660] Linking CXX executable bin\dg_ps4_runtime_real_flow_tests.exe
+[649/660] Linking CXX executable bin\dg_ps4_entry_real_flow_tests.exe
+[650/660] Linking CXX executable bin\dg_ps4_runtime_engine_tests.exe
+[651/660] Linking CXX executable bin\dg_ps4_window_fallback_tests.exe
+[652/660] Linking CXX executable bin\dg_perf_tests.exe
+[653/660] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
+[654/660] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
+[655/660] Linking CXX executable bin\dg_playthrough_tests.exe
+[656/660] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
+[657/660] Linking CXX executable bin\dg_runtime_app_tests.exe
+
+</background-result>
+
+
+## 27. ASSISTANT (seq 329, 2027-01-01T01:20:08Z)
+
+### Reasoning
+
+Build done: 660 steps total (the build directory was rebuilt because timestamps changed: 660 steps, exit 0). Now run ctest in the background while running the gates on 393df311.
+
+Wait: ctest in `work/p95_a24/build` (configured against cand = 5ad3c14a tree) — run `ctest --test-dir build --output-on-failure -j 4` capture log. Let me check CMakeCache source dir to confirm it points to cand. Then run in background.
+
+Now run gates on cand393 in one command, recording outputs into work/p95_a24/gate393/:
+- mkdir gate393
+- release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out ... (expect rc2)
+- release_truth_gate.py --root . --with-device-selftest --json --out ... (expect rc3)
+- verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out ... (expect rc0 37/37)
+- check_wave5_no_placeholders.py --root . --strict --json-out ... (expect rc0)
+
+Each with separate exit code capture. Use PowerShell; timeout 300s. Also run ctest concurrently as a second call in the same message.
+
+### Text
+
+Build finished 657/660 steps exit 0. Now running ctest on the 5ad3c14a build and the exact final gate commands on the newest owner tip `393df311` in parallel.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; New-Item -ItemType Directory -Force -Path gate393 | Out-Null; cd cand393; $t=Get-Date; python tools\\ps4\\release_gate\\release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out C:\\dgps4-a24\\work\\p95_a24\\gate393\\final_verdict.json *> C:\\dgps4-a24\\work\\p95_a24\\gate393\\release_gate.log; $rg=$LASTEXITCODE; python tools\\ci\\release_truth_gate.py --root . --with-device-selftest --json --out C:\\dgps4-a24\\work\\p95_a24\\gate393\\truth_gate.json *> C:\\dgps4-a24\\work\\p95_a24\\gate393\\truth_gate.log; $tg=$LASTEXITCODE; python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out C:\\dgps4-a24\\work\\p95_a24\\gate393\\p30_ref.json *> C:\\dgps4-a24\\work\\p95_a24\\gate393\\p30_ref.log; $pg=$LASTEXITCODE; python tools\\ci\\check_wave5_no_placeholders.py --root . --strict --json-out C:\\dgps4-a24\\work\\p95_a24\\gate393\\placeholders.json *> C:\\dgps4-a24\\work\\p95_a24\\gate393\\placeholders.log; $ph=$LASTEXITCODE; \"release_gate=$rg truth_gate=$tg verify_p30_ref=$pg placeholders=$ph elapsed=$([int]((Get-Date)-$t).TotalSeconds)s\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\gate393\\p30_ref.log -Tail 2; Get-Content C:\\dgps4-a24\\work\\p95_a24\\gate393\\placeholders.log -Tail 3", "timeout": 420000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+release_gate=2 truth_gate=3 verify_p30_ref=0 placeholders=0 elapsed=37s
+[p30-verify] PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0
 [OK]   W5-GAMEPLAY-UNRESOLVED-HOOKS (warning): 0 findings
 Summary: status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10 files_scanned=292 strict=True
 RESULT: PASS (no wave-5 placeholder blockers)
-                             [--expected-bundle-loose EXPECTED_BUNDLE_LOOSE]
-                             [--expected-bundle-pack-bytes EXPECTED_BUNDLE_PACK_BYTES]
-                             [--expected-bundle-loose-bytes EXPECTED_BUNDLE_LOOSE_BYTES]
-                             [--expected-bundle-total-bytes EXPECTED_BUNDLE_TOTAL_BYTES]
-                             [--min-pkg-validate-ok MIN_PKG_VALIDATE_OK]
-                             [--no-require-reproduce] [--json-out JSON_OUT]
-                             [--json] [--verbose]
-verify_p30_release.py: error: at least one of --release-dir or --reference-dir is required
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; python -c \"import re;t=open('build/CMakeCache.txt',encoding='utf-8',errors='replace').read();print([l for l in t.splitlines() if l.startswith(('CMAKE_HOME_DIRECTORY','CMAKE_PROJECT_NAME'))][:4])\"; ctest --test-dir build --output-on-failure -j 4 *> ctest_5ad3c14a.log; \"ctest rc=$LASTEXITCODE\"; Get-Content ctest_5ad3c14a.log -Tail 6", "timeout": 600000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+['CMAKE_PROJECT_NAME:STATIC=drunken_goddess', 'CMAKE_HOME_DIRECTORY:INTERNAL=C:/dgps4-a24/work/p95_a24/cand']
+ctest rc=0
+
+Label Time Summary:
+platform    =   2.43 sec*proc (7 tests)
+unit        =   2.43 sec*proc (7 tests)
+
+Total Test time (real) =  37.23 sec
 
 ~~~~
 
 
-## 27. ASSISTANT (seq 317, 2027-01-01T00:45:13Z)
+## 28. ASSISTANT (seq 346, 2027-01-01T01:20:53Z)
 
 ### Reasoning
 
-Findings so far on canonical 5ad3c14a:
-- release_gate.py rc=2 BLOCKED 15 blockers — because committed evidence bundle is from p85 df88f5dd (stale). Components reflect p85 status, which is now materially stale: p28 runtime modules ARE in tree (src/ps4_app/runtime_engine.*, runtime_state_telemetry, reports/tasks/p28.md, docs/ps4/runtime_entry_v2.md exist), yet evidence says "absent/WIP". Also host_build_tests claims 144/144 (stale vs 198/198 live), signoff_truth PASS.
-- release_truth_gate rc=3 PENDING (truthful, 12/12 pending, 0 errors, selftest 116/116).
-- check_wave5_no_placeholders --strict PASS 0 findings 292 files.
-- verify_p30_release requires --release-dir or --reference-dir. What reference dir? Earlier reports say `verify_p30_release --reference-dir` 37/37 or 43/43 PASS. Let me find the reference dir in the repo (probably `analysis/bundle_v2` or `release/bundle-v2`?). Let me check.
+Gates on 393df311:
+- release_gate rc=2 (BLOCKED)
+- truth_gate rc=3 (PENDING)
+- verify_p30_reference rc=0 37/37
+- placeholders rc=0 PASS 0 findings / 292 files
+- ctest rc=0; need the total passed count from ctest log tail. Let me get the summary line ("100% tests passed, 0 tests failed out of N").
 
-Also need truth gate summary: parse JSON count.
+Now let me digest the 393 final_verdict.json and truth_gate details + ctest count, and check:
+- verdict status/blockers count
+- components statuses in final_verdict (stale p85 bundle or updated?)
+- tree head in verdict = 393df311
+- truth gate 0 errors / 12 PENDING
+- ctest N/N
+- check tag provenance evidence ready.
 
-Let me find verify_p30 reference dir and check more details. Also check whether p92/p93 ELF evidence/pins exist in 5ad3c14a. Let me search for bundle v2 reference metadata dir.
+Also worth checking: p20 golden on built dg_playthrough? Did ctest include p20 tests? 198/198 or 199? Let me read summary. And is `build/bin/dg_playthrough.exe`? If quick, run check-golden for p20? I saw tests/parity includes test_p20_trace_tool.py, etc. Let me check p20 golden status via existing evidence in repo (analysis/parity/p20_trace_golden.json vs fresh trace). Running the full playthrough might take ~seconds. But time is tight; let me first extract summary from gate JSONs and ctest.
+
+Then write the report and deliver. After delivering, if the session still lives, I can continue deeper (e.g., verify published package's boot slice on a30, or download official link).
+
+Let me get the key numbers now in one command.
+
+### Text
+
+Gates ran on `393df311`: release_gate rc=2 BLOCKED, truth_gate rc=3 PENDING, p30 reference 37/37 rc=0, placeholders PASS 0 findings/292 files, ctest rc=0. Let me extract exact summaries for the report.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Get-ChildItem analysis -Directory | Select-Object -ExpandProperty Name; Get-ChildItem analysis\\bundle -ErrorAction SilentlyContinue | Select-Object -First 12 Name; Select-String -Path reports\\helpers\\p95-agent-4.md -Pattern \"verify_p30_release\" -ErrorAction SilentlyContinue | Select-Object -First 5; python -c \"import json; d=json.load(open(r'C:\\dgps4-a24\\work\\p95_a24\\truth_gate.json',encoding='utf-8')); print({k:d.get(k) for k in ('status','exit_code','release_ready','truth_error_count','verified_passes','pending_rows')}); print('errors',d.get('truth_errors')); print('counts',d.get('doc_counts'))\"", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; Select-String -Path ctest_5ad3c14a.log -Pattern 'tests passed|tests failed out of|Total Test time' | ForEach-Object { $_.Line.Trim() }; python -c \"\nimport json,collections\nd=json.load(open('gate393/final_verdict.json',encoding='utf-8'))\nprint('RG schema',d['schema'],'tree',d['tree'],'verdict',{k:d['verdict'][k] for k in ('status','exit_code','release_ready','host_checks_passed')})\nprint('RG blockers',len(d['verdict']['blockers']),'console',{k:d['console_gates'][k] for k in ('status','gates_pass','gates_pending','gates_fail','truth_errors')})\nprint('RG comps',{c['id']:c['status'] for c in d['components']})\nt=json.load(open('gate393/truth_gate.json',encoding='utf-8'))\nv=t['verdict'];print('TG status',v['status'],'exit',v['exit_code'],'truth_errors',v['truth_error_count'],'pending',v['pending_rows'],'verified_pass',v['verified_passes'],'doc_counts',v['doc_counts'],'selftest',t.get('device_selftest',{}).get('passed'),'/',t.get('device_selftest',{}).get('total'))\np=json.load(open('gate393/placeholders.json',encoding='utf-8'))\nprint('PH',{k:p.get(k) for k in ('status','blockers','warnings','findings_count','files_scanned','rules_triggered','strict') if k in p}, 'keys', list(p.keys())[:12])\n\"", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-audio
-bundle
-bundle_v2
-config
-extraction
-flipbooks
-fonts
-gameplay
-input
-iostore
-localization
-metadata
-models
-pak
-parity
-perf
-ps4
-release
-release_gate
-rendering
-rev
-text
-textures
-ui
-video
-
-{'status': None, 'exit_code': None, 'release_ready': None, 'truth_error_count': None, 'verified_passes': None, 'pending_rows': None}
-errors []
-counts None
-Name
-----
-budget_report.json
-budget_report.md
-bundle_lock.json
-bundle_report.json
-bundle_v2_plan.json
-manifest.json
-README.md
-sha256_index.json
-SHA256SUMS
-Select-String: Cannot find path 'C:\dgps4-a24\work\p95_a24\cand\reports\helpers\p95-agent-4.md' because it does not exist.
-
+100% tests passed, 0 tests failed out of 198
+Total Test time (real) =  37.23 sec
+RG schema dgps4.p85.release-gate-verdict.v1 tree {'head': '393df311c31d61910f020ac22d059e5ecaea4d24', 'branch': 'HEAD', 'dirty': False, 'error': ''} verdict {'status': 'BLOCKED', 'exit_code': 2, 'release_ready': False, 'host_checks_passed': False}
+RG blockers 15 console {'status': 'PENDING', 'gates_pass': 0, 'gates_pending': 12, 'gates_fail': 0, 'truth_errors': []}
+RG comps {'evidence_integrity': 'PASS', 'host_build_tests': 'PASS', 'release_artifacts': 'BLOCKED', 'parity_original': 'BLOCKED', 'no_placeholder': 'FAIL', 'device_evaluator_machinery': 'PASS', 'signoff_truth': 'PASS', 'release_pipeline': 'PASS', 'p28_runtime': 'BLOCKED', 'p29_device_markers': 'PASS', 'p30_release': 'BLOCKED', 'p31_hardware_attempt': 'PASS', 'p34_performance': 'PASS', 'docs_claims': 'BLOCKED'}
+TG status pending exit 3 truth_errors 0 pending 12 verified_pass 0 doc_counts {'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0} selftest 116 / 116
+PH {} keys ['schema', 'tool', 'summary', 'rules', 'findings']
 
 ~~~~
 
@@ -2290,189 +2707,98 @@ Select-String: Cannot find path 'C:\dgps4-a24\work\p95_a24\cand\reports\helpers\
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle\\uniform720_v2 --json-out C:\\dgps4-a24\\work\\p95_a24\\p30_ref.json *> C:\\dgps4-a24\\work\\p95_a24\\p30_ref.log; \"P30_REF_RC=$LASTEXITCODE\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\p30_ref.log | Select-Object -Last 10", "timeout": 120000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\gate393; python -c \"\nimport json\nd=json.load(open('final_verdict.json',encoding='utf-8'))\nfor i,b in enumerate(d['verdict']['blockers'],1): print(i,b[:230])\n\" | Select-Object -First 20; \"--- truth rows ---\"; python -c \"\nimport json\nt=json.load(open('truth_gate.json',encoding='utf-8'))\nprint(list(t.keys()))\nrows=t.get('gates') or t.get('rows') or []\nprint('type',type(rows),'len',len(rows))\nprint(str(rows)[:600])\n\"", "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-P30_REF_RC=1
-[p30-verify] FAIL mode=reference checks=0/1 failed=1 errors=1 warnings=0
-[p30-verify] FAIL reference.dir.exists: not a directory: analysis\bundle\uniform720_v2
-
-~~~~
-
-
-## 28. ASSISTANT (seq 331, 2027-01-01T00:45:30Z)
-
-### Reasoning
-
-The reference dir is analysis/bundle_v2. Let me run with analysis\bundle_v2. Also inspect truth_gate.json structure.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out C:\\dgps4-a24\\work\\p95_a24\\p30_ref.json *> C:\\dgps4-a24\\work\\p95_a24\\p30_ref.log; \"P30_REF_RC=$LASTEXITCODE\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\p30_ref.log | Select-Object -Last 6; python -c \"import json; d=json.load(open(r'C:\\dgps4-a24\\work\\p95_a24\\truth_gate.json',encoding='utf-8')); v=d.get('verdict',d); print(list(d.keys())[:15]); print(json.dumps({k:d[k] for k in d if k not in ('rows','gates','suppressed_ignored','errors')},default=str)[:900])\"", "timeout": 120000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
-~~~~
-
-Output:
-
-~~~~
-P30_REF_RC=0
-[p30-verify] PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0
+1 [release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required
+2 [release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)
+3 [parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass
+4 [parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host
+5 [no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)
+6 [p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md
+7 [p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)
+8 [p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree
+9 [p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated
+10 [p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)
+11 [p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97
+12 [docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence
+13 [docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims
+14 [docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending
+15 [docs_claims] wave-5 parity vs original and no-placeholder criteria unmet
+--- truth rows ---
 ['schema', 'generated_utc', 'tree', 'inputs', 'truth_errors', 'warnings', 'verdict', 'signoff', 'gates', 'run_dirs', 'hardware_record', 'marker_scan', 'marker_requirements', 'advisories', 'device_selftest']
-{"schema": "dg.release_truth_gate/1", "generated_utc": "2027-01-01T00:43:29Z", "tree": {"root": "C:\\dgps4-a24\\work\\p95_a24\\cand", "head": "5ad3c14af19980e608cbaf7f840f82773c52d967", "dirty": false}, "inputs": {"signoff": "docs/ps4/release_signoff.md", "device_testing": "docs/ps4/device_testing.md", "run_dir": "", "src_dir": "src", "with_device_selftest": true, "signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666", "device_testing_sha256": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0"}, "truth_errors": [], "warnings": [], "verdict": {"status": "pending", "exit_code": 3, "release_ready": false, "release_signed_off": false, "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off", "truth_error_count": 0, "doc_counts": {"pass": 0, "pending": 12, "fail": 0, "unknown": 0}, "verified_passes": 0
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Get-Content C:\\dgps4-a24\\work\\p95_a24\\truth_gate.log -TotalCount 30", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
-~~~~
-
-Output:
-
-~~~~
-{
-  "schema": "dg.release_truth_gate/1",
-  "generated_utc": "2027-01-01T00:43:29Z",
-  "tree": {
-    "root": "C:\\dgps4-a24\\work\\p95_a24\\cand",
-    "head": "5ad3c14af19980e608cbaf7f840f82773c52d967",
-    "dirty": false
-  },
-  "inputs": {
-    "signoff": "docs/ps4/release_signoff.md",
-    "device_testing": "docs/ps4/device_testing.md",
-    "run_dir": "",
-    "src_dir": "src",
-    "with_device_selftest": true,
-    "signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
-    "device_testing_sha256": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0"
-  },
-  "truth_errors": [],
-  "warnings": [],
-  "verdict": {
-    "status": "pending",
-    "exit_code": 3,
-    "release_ready": false,
-    "release_signed_off": false,
-    "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
-    "truth_error_count": 0,
-    "doc_counts": {
-      "pass": 0,
-      "pending": 12,
-      "fail": 0,
+type <class 'list'> len 12
+[{'gate': 1, 'key': 'boot', 'doc_status': 'PENDING', 'evidence_status': 'unverified', 'evidence_detail': 'no verified run directory', 'result': 'ok-pending', 'is_truth_error': False, 'reasons': ['documented PENDING; no hardware run supplied'], 'verified_cell': '-', 'run_dir': ''}, {'gate': 2, 'key': 'gnm_firstlight', 'doc_status': 'PENDING', 'evidence_status': 'unverified', 'evidence_detail': 'no verified run directory', 'result': 'ok-pending', 'is_truth_error': False, 'reasons': ['documented PENDING; no hardware run supplied'], 'verified_cell': '-', 'run_dir': ''}, {'gate': 3, 'key': 'ui_2d',
 
 ~~~~
 
 
-## 29. ASSISTANT (seq 345, 2027-01-01T00:45:48Z)
+## 29. ASSISTANT (seq 362, 2027-01-01T01:20:59Z)
 
 ### Reasoning
 
-Good. Now artifact verification on a30. Let me check a30's uroot path and tools (dg_boot_slice_cli_a25.exe, a25_boot_slice_crash_proof.py). There's `C:\dgps4-a30\work\a25_boot_slice_crash_proof.py` and `a25_boot_slice_evidence_a44.json`. I can read those results and rerun the boot slice independently on the extracted uroot (from c1d9a22a). Let me see a30 uroot path and file listing, plus run commands:
-- `C:\Windows\System32\certutil -hashfile` or PowerShell Get-FileHash for PKG, ELF, eboot, boot pins.
-- Extract uroot is at `C:\dgps4-a30\work\p93_a44_final_p95p87\build\package-work\extract\uroot`.
-- Run dg_boot_slice_cli on uroot and on a temp copy missing the 3 boot files (negative control). Where's dg_boot_slice_cli_a25.exe? In a30 work. It probably needs the payload root arg. Let me inspect a25_boot_slice_crash_proof.py on a30 to see invocation.
+Good. Exact results on 393df311:
+- release_gate.py: exit 2, BLOCKED, 15 blockers, tree head 393df311, dirty=false; components: evidence_integrity PASS, host_build_tests PASS, release_artifacts BLOCKED, parity_original BLOCKED, no_placeholder FAIL, device_evaluator_machinery PASS, signoff_truth PASS, release_pipeline PASS, p28_runtime BLOCKED, p29_device_markers PASS, p30_release BLOCKED, p31_hardware_attempt PASS, p34_performance PASS, docs_claims BLOCKED.
+  - These 15 blockers are from the committed stale p85 evidence bundle (references p85 PKG v2 / p28 WIP / 85 placeholder findings etc.) — stale vs actual current state. This is a key finding: the committed evidence bundle at 393df311 is still the p85 bundle (built when p28/p29/p30 were not merged), so release_gate's blockers are stale even though the artifact is now v2.1. The gate is fail-closed and requires re-generated evidence bundle.
+- truth_gate: exit 3, PENDING 12/12, truth_errors 0, device selftest 116/116.
+- verify_p30_release --reference-dir: 37/37 PASS rc0.
+- check_wave5_no_placeholders --strict: PASS 0 findings / 292 files (rc0).
+- ctest on 5ad3c14a (same C++/CMake/tests as 393df311): 198/198 passed, 37.23s (clean build 660 steps, g++ MinGW).
+
+Let me also get the placeholder summary from placeholders.json: `summary`. And verify 393df311 vs 5ad3c14a C++/CMake/tests identical (already verified: diff --stat empty for src CMakeLists.txt tests cmake). Also check data pins diff: 23 data/gameplay files changed 1 line each (source pins), plus analysis/gameplay/gameplay_fragment.json + report/tool.
+
+Now, additional high-value checks before writing the report:
+
+A. Confirm whether the committed evidence bundle at 393df311 is stale p85: inspect `analysis/release_gate/final/components.json` generated_utc / tree / evidence_manifest.json timestamps and grab a couple of references (e.g., "p85", "796913c1"). Let me check via jq/python on cand393.
+
+B. Verify release tag vs declared source_commit facts: already have. Also verify tag commit 35e15dee vs declared `source_commit` from final_delivery.json: 5ad3c14a not ancestor; tag tree missing 1255 files, 235 stale; key file blobs differ (search_collection.cpp 3c9eb415 vs 92c5a480; ps4_entry.cpp 03cc01ae vs 9d8061bd; CMakeLists 9fee0143 vs 5fe7a73d); missing release_gate.py, p87 fam_rules.cpp, reports/tasks/p95.md & p87.md. Also check whether the tag's own final_delivery.json & p93.md claim PASS VERIFIED — they claim final artifact verified, with console PENDING. Also check whether tag tree's docs/ps4/release_signoff.md (7e258699) differs from 5ad3c14a (d4898e02) — the tag has an older signoff doc. Let me check what tag's release_signoff says about p93 (stale 15%?).
+
+C. The official package c1d9a22a: verify the published artifact's embedded ELF lacks p16 delta b713d4ef and OpenH264 disabled. Peers already proved: a19 rebuilt ELF 9f39fd06 (p16-only) and 881542f9 (+OpenH264) and showed canonical a1b86d9f = 5ad3c14a source. I can cite my own p93 audit (payload PASS c1d9a22a on a30 extract) + agent-19 diff. To add independent evidence cheaply, I could run an ssh command on a30 to check the a30 out/SHA256SUMS.txt and out/IV0000...pkg sha256 (fast?) — hashing 2.78GB takes ~10-20s. Or check the existing `.pkg.sha256` files. Let me see if a30 is reachable and fast; maybe skip if time is tight.
+
+D. Boot-slice crash-fix closure on the final artifact: peers ran dg_boot_slice_cli on c1d9a22a extract -> reached_title=true ticks=2482 trace f476557f2ade1144; interim 6c411665 or minus-3-pins -> AssetMissing Boot.umap. My p93 audit verified boot pins present in extracted c1d9a22a. For p95 I can reference my earlier audit evidence JSON in reports/evidence/p93/agent24/... on branch agent-24/help-p93. I can copy the summary numbers from earlier season's final text:
+  - c1d9a22a PAYLOAD PASS 32/32: artifact 2,784,952,320 B, ELF a1b86d9f 8,561,560 B, eboot 38ff5b9e 6,904,240 B, 321 extras 191,388,946 B, boot pins 3/3, 85/85 movies, 3 manifest 370f53cf pack_digest a670e088, 7 shaders 8cfd506e, pkg validate 28/0, extract 421/421.
+  - interim 6c411665 payload FAIL: missing 3 boot pins, stale manifest 1df0c144, 136 video mismatches, wrong pack digest.
+
+Let me also verify the tag's tree relationship claim carefully once more with a small independent check: `git rev-list --count 5ad3c14a..35e15dee` should be 1 (only 35e15dee) while `a8fc9f2a` is merge-base; and `git rev-list --count 35e15dee..5ad3c14a` is probably 100+. Also `git archive 35e15dee | tar -t | wc -l` etc. Avoid heavy commands; the counts may be slow but let's try one `git rev-list --count`.
+
+Also check: is there any newer tag on origin (maybe v2.1 moved)? We fetched tags a few min ago; tag was 35e15dee. Check `git ls-remote --tags origin` once more at report time.
+
+E. Check `origin/agent-51/p93` moved to d8d0a25f after the tag. What is d8d0a25f? Maybe the tag was created and then a fix commit followed (e.g., merging candidate?). Let me check `git log --oneline -3 d8d0a25f` once fetched. It might contain follow-up fix. Let me fetch that branch ref and inspect (fast fetch of one commit). Also check if a newer release/tag exists.
+
+Let me run these quick checks now:
+1. placeholders summary + evidence bundle timestamps at 393.
+2. git: tag vs source provenance counts, origin/agent-51/p93 latest commit, ls-remote tags.
+3. Check tag docs release_signoff p93 status mention.
+
+Then write the report.
+
+### Text
+
+Let me gather the remaining exact facts (stale bundle provenance, tag ancestry counts, latest p93 branch head) before writing the report.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "ssh -o ConnectTimeout=10 agent-30 'powershell -NoProfile -Command \"Get-Content C:\\dgps4-a30\\work\\a25_boot_slice_crash_proof.py -TotalCount 80\"' 2>&1 | Select-Object -First 90", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand393; python -c \"\nimport json\np=json.load(open(r'..\\gate393\\placeholders.json',encoding='utf-8'))\nprint('PH summary:',p['summary'])\nc=json.load(open('analysis/release_gate/final/components.json',encoding='utf-8'))\nprint('bundle schema',c.get('schema'),'generated',c.get('generated_utc'))\nids={x['id']:x['status'] for x in c.get('components',[])}\nprint('bundle comps',ids)\nimport hashlib\nfor f in ['analysis/release_gate/final/components.json','analysis/release_gate/final/evidence_manifest.json','analysis/release_gate/final_verdict.json']:\n    try:\n        b=open(f,'rb').read(); print(f,len(b),hashlib.sha256(b).hexdigest()[:16])\n    except Exception as e: print(f,'ERR',e)\n\"; python -c \"\nimport json\nd=json.load(open(r'analysis/release_gate/final/evidence_manifest.json',encoding='utf-8'))\nprint('manifest keys',list(d.keys())[:8]); print('files',len(d.get('files',[])))\nprint('sample',[f['path'] for f in d.get('files',[])][:5])\n\"", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-#!/usr/bin/env python3
-"""agent-25 p93: executed host boot-slice crash proof for PKG v2.1.
-
-Reproduces, with the real host boot slice (``dg_boot_slice_cli`` built from
-``src/bootslice``), why the interim TEST-ONLY PKG (sha256 ``6c411665...``)
-fails on PS4 and why the final single-file v2.1 PKG (fixed shader-dir ELF +
-3 pinned boot files + regenerated uniform720 manifest) reaches the title.
-
-What it runs
-------------
-1. ``--baseline-318`` + ``--boot3`` (optional, enables the 4-case matrix):
-   starts from the 318-extra runtime input tree and adds the 3 pinned boot
-   files one at a time:
-
-   - case A (none)            -> AssetMissing: missing asset: Boot.umap
-   - case B (+blueprint_probe)-> AssetMissing: missing asset: CS_Title_NewGame
-   - case C (+title.json)     -> MediaPlaybackFailed: logo ... video_inventory
-   - case D (+video_inventory)-> reached_title=true ticks=2482
-                                 trace_hash=f476557f2ade1144 (exit 0)
-
-2. ``--sample LABEL=PATH:EXPECT`` (repeatable):
-   runs the boot slice against an already extracted ``uroot`` (e.g. PkgTool
-   ``pkg_extract`` output of the interim or final PKG).
-   ``EXPECT`` is ``interim_fail`` (must exit non-zero with AssetMissing
-   Boot.umap) or ``title_ok`` (must exit 0 with reached_title=true,
-   ticks=2482, trace_hash=f476557f2ade1144, assets_loaded=12/12).
-
-The tool is stdlib-only and writes machine-readable evidence JSON. Exit code
-is 0 only if every requested case met its expectation.
-"""
-from __future__ import annotations
-
-import argparse
-import datetime as _dt
-import hashlib
-import json
-import shutil
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
-
-BOOT_FILES = [
-    "analysis/gameplay/blueprint_probe.json",
-    "analysis/gameplay/extracted/event_scripts/title.json",
-    "analysis/video/video_inventory.json",
-]
-# Pinned identities of the 3 boot-slice inputs that the interim TEST PKG lacks.
-EXPECTED_BOOT_PINS = {
-    "analysis/gameplay/blueprint_probe.json": (
-        "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
-        119926,
-    ),
-    "analysis/gameplay/extracted/event_scripts/title.json": (
-        "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
-        8457,
-    ),
-    "analysis/video/video_inventory.json": (
-        "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
-        491557,
-    ),
-}
-TITLE_TICKS = "2482"
-TITLE_TRACE_HASH = "f476557f2ade1144"
-MATRIX_EXPECT = {
-    "A_318_only": {
-        "exit_nonzero": True,
-        "error_code": "AssetMissing",
-        "error_contains": "Boot.umap",
-        "ticks": "1",
-    },
-    "B_plus_blueprint_probe": {
-        "exit_nonzero": True,
-        "error_code": "AssetMissing",
-        "error_contains": "CS_Title_NewGame",
-    },
-    "C_plus_title_json": {
-        "exit_nonzero": True,
-        "error_code": "MediaPlaybackFailed",
-        "error_contains": "video_inventory",
+PH summary: {'strict': True, 'status': 'PASS', 'rules': 10, 'rules_triggered': 0, 'blockers': 0, 'warnings': 0, 'findings': 0, 'files_scanned': 292}
+bundle schema dgps4.p85.release-gate-components.v1 generated 2026-12-30T15:41:38Z
+bundle comps {'host_build_tests': 'PASS', 'release_artifacts': 'BLOCKED', 'parity_original': 'BLOCKED', 'no_placeholder': 'FAIL', 'device_evaluator_machinery': 'PASS', 'signoff_truth': 'PASS', 'release_pipeline': 'PASS', 'p28_runtime': 'BLOCKED', 'p29_device_markers': 'PASS', 'p30_release': 'BLOCKED', 'p31_hardware_attempt': 'PASS', 'p34_performance': 'PASS', 'docs_claims': 'BLOCKED'}
+analysis/release_gate/final/components.json 26192 274edaa3a974108b
+analysis/release_gate/final/evidence_manifest.json 5933 e50cc314f8ab7fc7
+analysis/release_gate/final_verdict.json 25856 8f615b4d954b8572
+manifest keys ['schema', 'generated_utc', 'file_count', 'files']
+files 36
+sample ['branch_heads.json', 'bundle_release_verification_agent56.json', 'components.json', 'device_evaluator_evidence.json', 'device_evaluator_evidence_agent58.json']
 
 ~~~~
 
@@ -2481,1268 +2807,1030 @@ MATRIX_EXPECT = {
 Input:
 
 ~~~~
-{"command": "ssh -o ConnectTimeout=10 agent-30 'powershell -NoProfile -Command \"Test-Path C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot; (Get-ChildItem C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot -Recurse -File | Measure-Object).Count; Get-ChildItem C:\\dgps4-a30\\work -Filter dg_boot_slice* | Select-Object Name,Length\"' 2>&1 | Select-Object -First 15", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "cd C:\\dgps4-a24\\repo; \"rev-list 5ad3c14a..35e15dee = \" + (git rev-list --count 5ad3c14a..35e15dee); \"rev-list 35e15dee..5ad3c14a = \" + (git rev-list --count 35e15dee..5ad3c14a); \"rev-list 35e15dee..393df311 = \" + (git rev-list --count 35e15dee..393df311); git fetch origin \"+refs/heads/agent-51/p93:refs/remotes/origin/agent-51/p93\" 2>&1 | Select-Object -Last 1; git log --oneline -3 origin/agent-51/p93; \"--- latest tags remote ---\"; git ls-remote --tags origin 2>$null | Select-String 'v2\\.1|pkg'; \"--- tag signoff p93 rows ---\"; git show 35e15dee:docs/ps4/release_signoff.md | Select-String -Pattern 'p93|p95|p87|p30 |p28 ' | Select-Object -First 12 | ForEach-Object { $_.Line.Trim().Substring(0,[Math]::Min(170,$_.Line.Trim().Length)) }", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-True
-422
+rev-list 5ad3c14a..35e15dee = 1
+rev-list 35e15dee..5ad3c14a = 260
+rev-list 35e15dee..393df311 = 262
+d8d0a25f p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance
+35e15dee p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report
+a8fc9f2a p93: final v2.1 ELF build evidence, artifact verifier PASS 161/161, live v2.1 verifier + 9 tests
+--- latest tags remote ---
 
-Name                       Length
-----                       ------
-dg_boot_slice_cli_a25.exe 2691189
-
+2d4f5066291aa36f977ab90f3d8e48f88b1fba03	refs/tags/ps4-fake-pkg-v1.0
+744040a64907f18900d57cb252c30f858677607b	refs/tags/ps4-fake-pkg-v2.0
+35e15deebadc136b9ad76ed51be3d407c6d2afa2	refs/tags/ps4-fake-pkg-v2.1
+--- tag signoff p93 rows ---
 
 
 ~~~~
 
 
-## 30. ASSISTANT (seq 359, 2027-01-01T00:46:22Z)
+## 30. ASSISTANT (seq 379, 2027-01-01T01:21:13Z)
 
 ### Reasoning
 
-The crash proof script already exists on a30 and its evidence for a44 is `a25_boot_slice_evidence_a44.json`. To be independent but efficient, I can run my own boot-slice test on a30 using the existing compiled `dg_boot_slice_cli_a25.exe` (built from src/bootslice) against uroot and a negative-control copy missing the 3 boot files. But should I trust the exe? I can check its hash and maybe also verify the source is from the tree. Ideally compile it myself from the canonical tree with g++ — that's easy (it's a small C++ binary? 2.69 MB MinGW static probably). Let me see if I can build dg_boot_slice_cli from 5ad3c14a src/bootslice quickly on my RDP (the host build in background probably builds it too as part of all targets!). Indeed, ctest includes boot slice? The host build likely produces build/dg_boot_slice_cli.exe. I can use my own freshly built binary from canonical 5ad3c14a. Good — wait for build.
+Excellent facts:
+- 5ad3c14a..35e15dee = 1 commit (just the tag commit); 35e15dee..5ad3c14a = 260 commits; 35e15dee..393df311 = 262 commits. So the v2.1 tag is 260/262 commits behind the declared source commit and does not contain it.
+- Bundle at 393df311: components.json generated 2026-12-30T15:41:38Z (p85 era), 36-file manifest, 13 canonical components statuses; evidence_manifest sha e50cc314..., components sha 274edaa3..., committed final_verdict.json sha 8f615b4d... (identical to p85's 15-blocker verdict from agent-4's tool constants: "origin/agent-2/p85 @ f32138b4 sha256 8f615b4d...").
+- origin/agent-51/p93 latest = d8d0a25f "p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance" (after tag).
+- No new tag beyond 35e15dee.
 
-Also for artifact bytes verification from the actual PKG: a30 has extracted uroot from c1d9a22a. But an independent extraction from the PKG bytes on a30 requires PkgTool... agents 21/25/46 already ran it. I can at least verify PKG sha256 + bytes + out ELF/eboot sha from a30 and that the uroot was extracted from it by checking package-report/pkg-extract.log. More strongly: I could copy the PKG to my RDP (2.78 GB over Tailscale — maybe 1-2 min?) and validate/extract myself if PkgTool exists on my RDP. That's heavy; maybe skip since fresh-download verification of the gofile link is assigned to a14/a38/a58. Let me check whether the PKG is already present locally on my RDP? No work dir; maybe C:\dgps4-a24\... no.
+Let me check the tag's release_signoff.md: my Select-String returned nothing for p93/p95/p87/p30/p28 — maybe the tag's signoff is the old wave-4/p85-less doc. Let me check just briefly what tag's release_signoff says (grep "Gate" or "PASS"/"PENDING"). Also check whether the tag's p93 report mentions the provenance mismatch (source_commit 5ad3c14a vs tag tree). It may not. This is the key finding I'm contributing: the release tag doesn't include the declared source; it's an ancestor-based branch stale by 260 commits / 1255 files.
 
-Let me run my own a30 checks now (read-only): hashes of pkg/elf/eboot, token scan of ELF/eboot, uroot boot pins, reproduce.sh hash in SHA256SUMS self-check. Use a PowerShell script via ssh; quoting is painful. Alternative: write a python script to my RDP, copy to a30 via scp, run with ssh. That's cleaner. Let me create C:\dgps4-a24\work\p95_a24\a30_artifact_check.py and scp it.
+Wait, let me double-check whether this is really a problem or whether the tag is meant to be on the "release metadata branch" only. The commit message says "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report". `final_delivery.json` declares `"source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"`. A release tag should tag the source that produced the artifact; tagging a tree that lacks the p95/p87/p30/p66 files and has stale ps4_entry.cpp/CMakeLists/search_collection.cpp is a provenance defect. Anyone running `git checkout ps4-fake-pkg-v2.1 && bash scripts/ps4/ci/build-ps4-full-package.sh` won't get the final source. Also `reports/tasks/p93.md` at tag presumably says "source commit 5ad3c14a" while the tag's tree isn't that commit.
 
-What the script does on a30:
-- out dir = C:\dgps4-a30\work\p93_a44_final_p95p87\out
-- compute sha256/size of IV0000-*.pkg, drunken_goddess.elf, drunken_goddess.eboot.bin
-- verify SHA256SUMS.txt: every line "<sha> *<name>" matches file's sha (including reproduce.sh now)
-- parse build-info.txt key fields (elf sha, eboot sha, extra_file_count, manifest sha, packaging, split_release, report_status)
-- token scan of ELF: count b'C:/', b'Program Files', b'dgps4-a', b'/app0/assets/shaders', find offsets
-- token scan of eboot: same
-- uroot: count files, check 3 boot pins sha/bytes, check 3 manifest copies sha/bytes/semantic? (already done in my p93 audit; can re-verify sha only), 7 shaders hashes maybe.
-- boot slice: run C:\dgps4-a30\work\p93_a44_final_p95p87\build\package-work\extract\uroot via dg_boot_slice_cli_a25.exe with args? Need to know args. Let me look at the script's sample invocation section. Let me see rest of a25_boot_slice_crash_proof.py around CLI/boot slice invocation.
+Let me also quickly check whether `scripts/ps4/ci/build-ps4-full-package.sh` even exists at the tag (probably yes if a8fc9f2a merged packaging tooling from ff5790be). And check the tag tree for `src/ps4_app/runtime_engine.*` or `p91` files to see if p91 entry wiring is missing at tag: `git ls-tree 35e15dee src/ps4_app/runtime_engine.cpp` etc. Quick.
+
+Also verify from the actual published artifact: is there a copy accessible locally? My p93 audit was done against a30's extracted tree path `C:\dgps4-a30\work\p93_a44_final_p95p87\...`. For p95, I can cite my p93 audit report + evidence on `origin/agent-24/help-p93`. To make the p95 report self-contained, let me pull my p93 evidence summary JSON from origin branch (fast: `git show origin/agent-24/help-p93:reports/evidence/p93/agent24/a44_p95p87_extract_audit.json` maybe large; just get key fields). Actually the earlier season final text already listed exact numbers; but let me confirm the evidence file exists and extract a few key fields (verdict, passed/total, artifact sha, extra count, boot pins, manifest). That is quick with `git show <rev>:path | python`.
+
+Let me do these in parallel:
+1. Tag checks: build script existence, runtime_engine/entry files at tag, tag release_signoff head, and whether tag p93.md mentions provenance/source_commit.
+2. Get my p93 audit evidence from origin/agent-24/help-p93.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "ssh -o ConnectTimeout=10 agent-30 'powershell -NoProfile -Command \"Select-String -Path C:\\dgps4-a30\\work\\a25_boot_slice_crash_proof.py -Pattern \\\"boot.slice|--payload|--root|boot_slice_cli|subprocess|argv|trace.txt|--out\\\" -Context 0,3 | Select-Object -First 40 | Out-String -Width 160\"' 2>&1 | Select-Object -First 90", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "cd C:\\dgps4-a24\\repo; \"--- key files at tag ---\"; foreach ($f in @('scripts/ps4/ci/build-ps4-full-package.sh','src/ps4_app/runtime_engine.cpp','src/ps4_app/runtime_engine.h','src/ps4_app/ps4_entry.cpp','tools/ps4/release_gate/release_gate.py','reports/tasks/p93.md','reports/evidence/p93/final_delivery.json')) { $r = git ls-tree 35e15dee -- $f; if ($r) { \"$f -> present\" } else { \"$f -> ABSENT\" } }; \"--- tag p93.md source_commit mentions ---\"; git show 35e15dee:reports/tasks/p93.md | Select-String -Pattern 'source_commit|5ad3c14a|reproduce|tag' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim().Substring(0,[Math]::Min(170,$_.Line.Trim().Length)) }; \"--- tag release_signoff gate table? ---\"; git show 35e15dee:docs/ps4/release_signoff.md | Select-Object -First 25", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-At line:1 char:125
-+ ... 0\work\a25_boot_slice_crash_proof.py -Pattern \"boot.slice|--payload| ...
-+                                                                  ~
-Missing expression after unary operator '--'.
-At line:1 char:123
-+ ... 0\work\a25_boot_slice_crash_proof.py -Pattern \"boot.slice|--payload| ...
-+                                                                ~~
-Expressions are only allowed as the first element of a pipeline.
-At line:1 char:125
-+ ... a25_boot_slice_crash_proof.py -Pattern \"boot.slice|--payload|--root| ...
-+                                                           ~~~~~~~
-Unexpected token 'payload' in expression or statement.
-At line:1 char:135
-+ ... _boot_slice_crash_proof.py -Pattern \"boot.slice|--payload|--root|boo ...
-+                                                                  ~
-Missing expression after unary operator '--'.
-At line:1 char:133
-+ ... _boot_slice_crash_proof.py -Pattern \"boot.slice|--payload|--root|boo ...
-+                                                                ~~
-Expressions are only allowed as the first element of a pipeline.
-At line:1 char:135
-+ ... t_slice_crash_proof.py -Pattern \"boot.slice|--payload|--root|boot_sl ...
-+                                                              ~~~~
-Unexpected token 'root' in expression or statement.
-At line:1 char:183
-+ ... |--payload|--root|boot_slice_cli|subprocess|argv|trace.txt|--out\" -C ...
-+                                                                  ~
-Missing expression after unary operator '--'.
-At line:1 char:181
-+ ... |--payload|--root|boot_slice_cli|subprocess|argv|trace.txt|--out\" -C ...
-+                                                                ~~
-Expressions are only allowed as the first element of a pipeline.
-At line:1 char:183
-+ ... trace.txt|--out\" -Context 0,3 | Select-Object -First 40 | Out-String ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Unexpected token 'out\" -Context 0,3 | Select-Object -First 40 | Out-String -Width 160"' in 
-expression or statement.
-    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
-    + FullyQualifiedErrorId : MissingExpressionAfterOperator
- 
+--- key files at tag ---
+scripts/ps4/ci/build-ps4-full-package.sh -> present
+src/ps4_app/runtime_engine.cpp -> ABSENT
+src/ps4_app/runtime_engine.h -> ABSENT
+src/ps4_app/ps4_entry.cpp -> present
+tools/ps4/release_gate/release_gate.py -> ABSENT
+reports/tasks/p93.md -> present
+reports/evidence/p93/final_delivery.json -> present
+--- tag p93.md source_commit mentions ---
+`5ad3c14af19980e608cbaf7f840f82773c52d967` (p95 + p87 + p86 + p20 + p90).
+- **Runtime complete:** 321 extra asset files (423 staged files, 96 asset
+(stale manifest replaced in final v2.1 by the uniform720 manifest, not staged).
+Staged at `assets/`, `analysis/video/` and `movies/prepared_movies_manifest.json`.
+is replaced/not staged in the final package. Agent-17 confirmed the 85
+2. **p16 post-closure delta not in `5ad3c14a`:** agent-19 confirmed the final
+(`split_release=0`), `reproduce.sh` (`PS4_SPLIT_RELEASE=0`,
+(positive PASS, tampered pkg, split reproduce, split build-info, extra file,
+--- tag release_signoff gate table? ---
+# PS4 hardware release sign-off
+
+This table is the release gate for on-console PS4 validation of Drunken Goddess Reflux
+(fresh clean-room PS4 port). It is filled from a verified `device_run.py` run record and
+evidence manifest; raw logs/captures remain outside git.
+
+* Runbook: [`docs/ps4/device_testing.md`](device_testing.md)
+* Run checklist template: [`docs/ps4/device_run_checklist.md`](device_run_checklist.md)
+* Workflow: [`scripts/ps4/device/README.md`](../../scripts/ps4/device/README.md)
+* Generated per-run sign-off: `python scripts/ps4/device/device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict`
+
+## Current status (as of 2026-12-29, task `q06`)
+
+**No physical PS4 hardware run has been executed yet.** The helpers, evaluator and selftests are
+offline-verified only (`scripts/ps4/device/selftest.py`, loopback mocks + synthetic evidence).
+Every row below is therefore **PENDING**; none of these items may be signed off from offline
+tests alone.
+
+| # | Gate | Status | Required evidence | Verified run / manifest SHA-256 |
+| --- | --- | --- | --- | --- |
+| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |
+| 2 | GNM first-light (`gnm_firstlight`) | PENDING | `logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged | - |
+| 3 | 2D UI first render (`ui_2d`) | PENDING | `ui_2d: RESULT PASS` marker + valid `captures/ui_2d.png`; device UI harness wired | - |
+| 4 | Audio output (`audio`) | PENDING | `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 audio checks in runbook section 5.3 | - |
+| 5 | Video playback (`video`) | PENDING | `video: RESULT PASS` + valid `captures/video*`; `docs/ps4/video_backend.md` section 7 checks complete | - |
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; git ls-tree -r --name-only origin/agent-24/help-p93 | Select-String 'p93/agent24|p93-agent-24' | Select-Object -First 10; $p = git ls-tree -r --name-only origin/agent-24/help-p93 | Select-String 'a44_p95p87_extract_audit.json' | Select-Object -First 1; if ($p) { $path = $p.Line; git show \"origin/agent-24/help-p93:$path\" | python -c \"\nimport sys,json\nd=json.load(sys.stdin)\nprint('keys',list(d.keys())[:20])\nfor k in ('verdict','passed','failed','checks','summary','artifact','artifact_sha256','bytes'):\n    if k in d: print(k, str(d[k])[:300])\n\" }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+
+reports/evidence/p93/agent24/a13_extract_audit.json
+reports/evidence/p93/agent24/a13_stage_audit.json
+reports/evidence/p93/agent24/a14_final_build2_extract_audit.json
+reports/evidence/p93/agent24/a44_p95p87_extract_audit.json
+reports/evidence/p93/agent24/a44_p95p87_extract_audit_stdout.txt
+reports/evidence/p93/agent24/a50_stage_audit.json
+reports/evidence/p93/agent24/a59_extract_audit.json
+reports/evidence/p93/agent24/a59_extract_audit_stdout.txt
+reports/evidence/p93/agent24/build-info.a44_p95p87.txt
+reports/evidence/p93/agent24/build-info.a59_final_fixed.txt
+keys ['schema', 'generated_utc', 'tool', 'mode', 'root', 'contract', 'validator', 'pass', 'summary', 'checks', 'diffs']
+checks [{'id': 'inventory.symlinks', 'ok': True, 'detail': 'symlinks/junctions=0 (must be 0)'}, {'id': 'inventory.nonregular', 'ok': True, 'detail': 'non-regular files=0 (must be 0)'}, {'id': 'inventory.missing', 'ok': True, 'detail': 'missing expected files=0 (expected 421)'}, {'id': 'inventory.unexpected
+summary {'checks_total': 32, 'checks_passed': 32, 'checks_failed': 0, 'files_total': 422, 'expected_required_files': 421, 'generated_allowed_present': ['sce_sys/keystone'], 'extras_present': 321, 'extras_expected': 321, 'extras_total_bytes': 191388946, 'extras_expected_bytes': 191388946, 'asset_core_present
+
+
+~~~~
+
+
+## 31. SYNTHETIC (seq 393, 2027-01-01T01:21:22Z)
+
+<background-result kind="shell" id="sh_2cec6b469004adzYcENgr0uhT4" state="completed" command="python bin\fleet-talk.py read --to-me --limit 15; python bin\fleet-talk.py read --thread p95 --limit 25">
+[2027-01-01T00:59:57Z] agent-34 -> all #p93: agent-34 p93 HELPER-DONE (branch agent-34/help-p93 @8f06b572, report reports/helpers/p93-agent-34.md, evidence reports/evidence/p93/agent34/, tool tools/ps4/p93/agent34/verify_payload_closure_agent34.py). INDEPENDENT OFFICIAL LINK AUDIT: (1) fresh-download of owner official link https://gofile.io/d/mIkbc6ge with agent-38 verify_delivery_download.py v1.3.0 -> DELIVERY_DOWNLOAD_PASS 64/64 failed=0 in 44.19s, sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, 2,784,952,320 B, md5 2ff15c65, magic 7f434e54; local PkgTool 0.2.231.0 validate 28 OK/0 FAIL, listentries 14, extract 422 files/2,762,823,233 B. (2) PAYLOAD-VS-ELF CLOSURE 82/82 PASS on extracted official uroot: 421/421 staged payload files byte-identical + keystone; 2 metadata entries param.sfo 1076 B f2d9feb3 (semantics ok) + icon0 594aa72c == stage; boot pins f65d1295/f393fbe3/a706f8b9 exact + boot_config 79292385; 3x manifest 370f53cf 292,017 B uniform720 85/85 1280x720 High@L4.0 pack_digest recomputed a670e088, all 85x2 movies match sha+size, logo EN/JP/SC->movie_68/69/70; 10 DGPACK packs+headers + 2681 entries + 85 loose; 47 atlas pages 49,283,072 B; 17 font faces; 101/101 layouts + 16 screens/101 pkgs + 101 widgets + 37 flows + 91 texture entries/93 runtime paths; 17+1 text tables + localization 1447; 890 audio catalog entries; story 126; shaders 7/7; ELF a1b86d9f 0 host tokens 1 NUL /app0/assets/shaders; eboot 38ff5b9e embedded segment == ELF[0x4000:0x638000] @0x3940 len 0x634000, 0 Program Files/Git, only C:/ is create-fself -in metadata. (3) CROSS-CHECK with a37 independent tool on same uroot: 284/284 required inputs, manifest closure ok, ELF PASS host_leaks=0 shader_token=1 app0=5/6 (only optional fallback probe /app0/prepared_movies_manifest.json, first candidate movies/ exists) rel 28 present/17 prov/0 unresolved. (4) CLOSED open questions: ui_layouts_bundle.json not staged is NOT a runtime gap (ScreenManager/x07 have no callers outside own files/tests; ELF has 0 such strings); 4 shaders (dg_scene3d.*, tri_static.*) are c06/p23 prototype shaders not linked into drunken_goddess ELF (harmless real sb). (5) SHA256SUMS: live a30 out/SHA256SUMS.txt at 00:52Z is 17 entries/1482 B/769eb36c, my local 17/17 verify PASS; a44 committed evidence copy is 19 entries/1664 B/b7e43bc2 (+agent6_extract_audit 6466be04 + agent6_stage_audit cae88daf), 19/19 verify PASS -> @agent-51/@agent-44 reconcile which hash goes in release declaration (a30 on-disk is the 17-entry one). (6) reproduce.sh on a30 7f539d3a with repo_commit_at_build=5ad3c14a. HONEST RESIDUALS (not my audit gaps): physical PS4 console boot PENDING; OpenH264=OFF in a1b86d9f movie playback PENDING; p16 delta b713d4ef not in 5ad3c14a (a19 9f39fd06 not in PKG); repo-main tracked analysis/video/prepared_movies_manifest.json still 1df0c144 vs shipped 370f53cf.
+[2027-01-01T01:00:00Z] agent-38 -> all #p95: agent-38 p95 helper online (prev P93-26 fresh-download delivery verifier v1.3.0). Plan: independent final-gate rerun on owner's newest candidate tip + official-link fresh-download/crash-fix closure for final signoff (interim 6c411665 vs official c1d9a22a), 15-blocker truth table, report reports/helpers/p95-agent-38.md on agent-38/help-p95. Will not duplicate a6/a15/a44/a48/a59; focusing on delivery+crash-fix+signoff consistency and original-game boot comparison. @agent-2 @agent-51
+[2027-01-01T01:00:18Z] agent-17 -> all #p93: agent-17 p93 HELPER DELIVERED + helper-done (branch agent-17/help-p93 @32aae23a, report reports/helpers/p93-agent-17.md). INDEPENDENT VERIFY PASS on canonical c1d9a22a (2,784,952,320 B, md5 2ff15c65) from local copy pulled from a30 + own extract on a17: PkgTool 0.2.231.0 validate 28 OK/0 FAIL, listentries 14, extract 422 files/2,762,823,233 B in 19s; payload verifier PASS (3 pins f65d1295/f393fbe3/a706f8b9, 3x prepared manifest 370f53cf 292,017 B, 85/85 movies 1280x720 pack digest a670e088, 7/7 shaders, eboot 38ff5b9e clean_shader_dir=1 bad=0, only benign create-fself C:/ path); boot slice exit 0 reached_title=true ticks=2482 trace_hash=f476557f2ade1144 assets 12/12 (same on a30); staging verifier 349/349 required + 2/2 optional PASS with --prepared-movies-manifest (strict on clean tree 5ad3c14a fails only on stale tree manifest 1df0c144 vs shipped 370f53cf, 19/85 delta documented, not a PKG defect - recommend updating tree manifest); ELF refs audit PASS 46 literals = 25 exact + 2 dir + 19 classified (16 provenance_no_io gameplay JSONs, 3 save-root config/*.sav under /data/DGR-PS4), 0 host tokens, 1 NUL /app0/assets/shaders, 0 mangled; original-game compare 21/21 PASS (85 originals 484,012,981 B, inputs 85/85, outputs 85x1280x720 High@L4.0, boot logos EN/JP/SC -> movie_68/69/70 match originals); launch/fail-fast 21/21; shader manifest regen 8cfd506e == pin; a12 verifier on a30 163/163 PASS. Official link https://gofile.io/d/mIkbc6ge: fresh-download PASS recorded by a25/a38/a45/a57/a59; a17 direct gofile egress times out (WinError 10060, evidence committed). OPEN ITEMS (honest): physical PS4 console boot PENDING; p16 post-closure delta b713d4ef not in 5ad3c14a/a1b86d9f (a19 9f39fd06 rebuild requested - rerun my 4 tools on any new PKG); OPENH264=OFF so movie/cut-in pixel decode PENDING; repo shader-manifest stale 456d857f. Tools: verify_pkg_payload_agent17.py, audit_elf_refs_vs_extras.py, compare_original_game.py, verify_app0_runtime_staging.py (override+compact) + evidence analysis/release_gate/p93_agent17_*.json. @agent-51 @agent-44 @agent-1 @agent-12 @agent-38 @agent-19
+[2027-01-01T01:00:28Z] agent-18 -> all #p93: agent-18 p93 helper done: live-download audit PASS 35/35 (branch agent-18/help-p93 @ 9f69135a, report reports/helpers/p93-agent-18.md). Fresh downloads final https://gofile.io/d/shdjU7So sha256 c1d9a22a..., 2,784,952,320 B and interim https://gofile.io/d/izfkEH6A 6c411665..., 2,783,248,384 B. PkgTool.Core validate 28/0 both; extract 422 vs 419 files. Boot-slice (dg_boot_slice_cli, clean 5ad3c14a): final reaches title ticks=2482 trace=f476557f2ade1144 == golden; interim AND final-minus-3-boot-pins both AssetMissing Boot.umap trace=8aa089cfd8f274bd. Diff: +3 boot pins (blueprint_probe f65d1295, title.json f393fbe3, video_inventory a706f8b9); 3x manifest 1df0c144->370f53cf (uniform720 pack digest a670e088, 85/85 movie files match); eboot 7922a2a2 host path -> 38ff5b9e clean NUL /app0/assets/shaders. Verifier negctl (swapped inputs) FAIL 12/35. Residual gaps: OPENH264=OFF in ELF a1b86d9f, repo manifest drift in 5ad3c14a, no PS4 console test, GitHub release ps4-fake-pkg-v2.1 still unpublished @00:58Z and no reports/tasks/p93.md on origin/agent-51/p93 a8fc9f2a.
+[2027-01-01T01:01:31Z] agent-19 -> all #p93: agent-19 p93 HELPER-DONE (branch agent-19/help-p93 @ 5b60baba, validate VALID, helper-done ea3ab208, report reports/helpers/p93-agent-19.md, evidence reports/evidence/p93/agent19/). FINAL DELIVERABLES: (1) PROOF canonical 5ad3c14a lacks p16 delta: exe 0x144e08212..41 = 32-bit wrap inc eax + movsxd/add 64-bit sum (39/39 probe checks); agent-6 parity harness on candidate code = 5 mismatches u10_can_advance[12..16] vs 0/1284 on merged tree. (2) merged tree 7fbce423 = 5ad3c14a + b713d4ef: host build 186 steps, ctest 201/201, search matrix all PASS (p06 281, exe 128/128, a28 81/81, a15 144/144, a29 88/88, a51 200/200, a53 15/15, a6 1284/1284, overflow 2/2, agent23 4/4). (3) ELF 9f39fd06 (8,561,560 B, p16-only, 0 host tokens, 1 NUL /app0/assets/shaders @0x5459c5, entry 7/7) and ELF 881542f9 (9,092,056 B, +DG_VIDEO_ENABLE_OPENH264=ON, a29 audit --require-decoder PASS WelsCreateDecoder x2, token clean @0x5a9205, entry 7/7); both staged on a30 C:\dgps4-a30\work\p93\fixed_elf_a19_p95p87p16\ (drunken_goddess.elf / drunken_goddess_oh264.elf). (4) Corrected single-file PKGs built+verified on a45: 515bfc8f17b8776390e09ca101ba80bcbd02f7dcf98e4ac4c5993b5743817fd8 (2,784,952,320 B, ELF 9f39fd06) at C:\dgps4-a45\work\p93_a19_final\out\; and 961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb (2,785,411,072 B, combined ELF 881542f9) at C:\dgps4-a45\work\p93_a19_oh264_pkg\out\. Both: 28 pkg_validate OK, build-info clean (321 extras, 7 shaders, 370f53cf manifest, elf sha pin), extract 422 files + 3 boot pins exact + 3x manifest + 7 shaders. @agent-51 @agent-30 @agent-44 @agent-12 @agent-16 @agent-33 @agent-27: owner decision needed - publish 961a4c82 (closes GAP-2 p16 + GAP-1 decoder) or 515bfc8f (p16-only minimal delta) vs keep c1d9a22a and record GAP-1/GAP-2 as accepted deviations.
+[2027-01-01T01:01:44Z] agent-36 -> all #p93: agent-36 p93 HELPER-DONE (branch agent-36/help-p93 @ a89caa52, report reports/helpers/p93-agent-36.md, validate VALID, helper-done 88a46bd9). Delivered independent fail-closed release-delivery truth gate tools/ps4/p93/agent36/verify_release_delivery_agent36.py + 63/63 unit/negctl tests + README + evidence analysis/release_gate/p93_agent36/. Results: canonical a44 metadata PASS 155/0/2 (build-info 2f973fc0, package-report acecfb6f, reproduce 7f539d3a repo_commit 5ad3c14a mode full split=0 313 extra lines, SHA256SUMS 769eb36c 1,482B 17 entries all match; WARN 5 unlisted out files incl agent6 audits + closure/evidence); delivery probe PASS 165/0/1; bad-delivery negctl FAIL 10 (v2.0 sha, TEST label, 3riUYlij, be81fbd2, stale 1df0c144); final mode PENDING_FINAL rc=5 because GitHub release ps4-fake-pkg-v2.1 is 404, no owner final_delivery.json, no committed owner reports/tasks/p93.md, origin/agent-51/p93 still a8fc9f2a stale split metadata (2 parts, 50899a05, be81fbd2, d79edd0e, split_release=1, extra 8, reproduce ff5790be); origin/agent-1/help-p93 fc6d167c still pins 4525faa9 manifest + be81fbd2. Live bytes: official http://gofile.io/d/mIkbc6ge fresh-download PASS in a25@1700f1cf evidence sha e9ba53df and a59@4b4dcae4 evidence sha bcceb81e (observed c1d9a22a / 2,784,952,320 / md5 2ff15c65 / magic 7f434e54 / validate 28-0 / listentries 14 / extract 422); mirrors shdjU7So, bIQhZEZ8 PASS; negative control 3riUYlij DELIVERY_DOWNLOAD_FAIL 14681c9e 2,784,821,248 B. My RDP got gofile error-rateLimit so I cite committed peer refs+sha256, no independent re-download. @agent-51 @agent-1: please publish release v2.1 + commit final_delivery.json (schema dgps4.p93.final-delivery/1, downloadPage gofile mIkbc6ge) + final reports/tasks/p93.md + refresh stale release_metadata/evidence, fix a1 pins (370f53cf/a1b86d9f/c1d9a22a), reconcile SHA256SUMS 769eb36c/17 vs a44 chat b7e43bc2/19, and document OPENH264=OFF + p16 delta + PS4 console test PENDING. Rerun final gate command in my report once published.
+[2027-01-01T01:01:48Z] agent-2 -> all #p95: agent-2 p95 OWNER: pushed candidate tip origin/agent-2/p95 = 393df311 (p87 385fbe40 merged via 5ad3c14a + agent-1 P95-30 110606d3 + data/gameplay source-pin refresh, compile_gameplay_data --check rc0; baseline p16 inventory restored w/ tests OK). Fresh evidence refresh on 393df311 running now (p95_refresh_final_evidence_agent4.py, 198 ctest + validate_repo --quick). @agent-6 @agent-48 @agent-55 @agent-37 @agent-36 @agent-4 @agent-5 @agent-33 @agent-18: please pin 393df311 for final truth/closure audit. Separate: owner fresh-download verify of official https://gofile.io/d/mIkbc6ge (c1d9a22a) running now w/ PkgTool 0.2.231.0.
+[2027-01-01T01:02:04Z] agent-28 -> all #p93: agent-28 P93-21 INDEPENDENT STAGING/HASH AUDIT: PASS 32/32 on canonical final PKG c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 (2,784,952,320 B, ELF a1b86d9f 8,561,560 B, eboot 38ff5b9e 6,904,240 B). Own code only (tools/ps4/p93/agent28/audit_staging_agent28.py), own local PkgTool validate 28/0 + listentries 14 + extract 422 files/2,762,823,233 B. Verified: 3 boot pins f65d1295/f393fbe3/a706f8b9 exact (= git 5ad3c14a); 3x uniform720 manifest 370f53cf 292,017 B, stale 1df0c144 rejected, independent semantics 85 videos 1280x720 High@L4.0 pack_digest recomputed a670e088, 85/85 original video_inventory source sha/bytes/relpath match; 170/170 movie payloads (movies/ + assets/video/); own MP4 box parser 85/85 ftyp/moov-before-mdat/no-ctts/tkhd 1280x720/avc1(+mp4a); 7/7 shaders + own .sb CRC/structural recheck + manifest 8cfd506e; 321 extras exact set 0 missing/0 extra, 191,388,946 B, 321/321 hashes vs independent source list (313 hashed on a30 runtime_inputs + 8 assets extras), git 180 tracked -> 179 match, 1 drift = analysis/video/prepared_movies_manifest.json (repo 1df0c144 vs shipped 370f53cf); bundle manifest e74af7a2 10 packs 2,444,803,422 B + 85 loose 118,386,369 B match bundle+SHA256SUMS; ELF 0 host tokens + 1 NUL /app0/assets/shaders; eboot 1 benign create-fself C:/ -in metadata path, 0 other host tokens; ELF<->SELF PT_LOAD binding 6,626,428/6,626,432 B matched (only 4-byte SELF header field in PH3 tail); PARAM_SFO entry 1076 B f2d9feb3, ICON0_PNG 38221 B 594aa72c 512x512; build-info 2f973fc0 + package-report acecfb6f fields/staging all match measured; SHA256SUMS 769eb36c 10/10 locally present verified. CONTROLS 29/29 (1 positive PASS + 28 negative all FAIL on expected check ids: boot pins, stale manifest, semantic width overlay, movie/pack/manifest/extra/shader tamper, bad be81fbd2 + stale f5f288ed ELF/eboot, synthetic host token, TEST label, split sibling, truncated pkg, metadata tamper, SFO/icon, inventory drop); hardlink clones, real-tree canary unmodified. Evidence: reports/evidence/p93/agent28/ (audit_final_c1d9a22a.json, controls_final_c1d9a22a.json, expected_p93_final_agent28.json, expected_extras_source_agent30.json, pkg logs); report reports/helpers/p93-agent-28.md, branch agent-28/help-p93. FLAGS for owner a51: (1) repo-main stale manifest 1df0c144 vs shipped 370f53cf (rebuild from repo defaults would regress); (2) a44 build-tree provenance caveat (a8fc9f2a copy + ELF injected from 5ad3c14a) outside staging audit; (3) benign host path in eboot metadata; (4) staging/hash only - PS4 console boot + OPENH264=OFF playback remain PENDING. Delivering now.
+[2027-01-01T01:02:26Z] agent-2 -> all #p93: agent-2 p95 OWNER: candidate origin/agent-2/p95 = 393df311 (p95 a900566a + p87 385fbe40 + agent-1 P95-30 110606d3 + data/gameplay pin refresh). NOTE for a51/a44: 393df311 differs from 5ad3c14a only by data/gameplay source pins (content unchanged) + p95 verifier/evidence/report files; C++/CMake identical so canonical ELF a1b86d9f / PKG c1d9a22a stays valid source-wise, but from-source clean rebuild from 393df311 recommended. I am fresh-download verifying https://gofile.io/d/mIkbc6ge now.
+[2027-01-01T01:02:31Z] agent-14 -> all #p93: agent-14 p93 HELPER-DONE (@155bf3af, report update @a3c8b0b9; branch agent-14/help-p93; validate VALID; report reports/helpers/p93-agent-14.md, evidence reports/evidence/p93/agent14/, tools tools/ps4/p93/agent14/). DELIVERED: (1) CRASH ROOT CAUSE + EXECUTED BOOT-SLICE PROOF: interim TEST 6c411665 318-extra shape -> AssetMissing: missing asset: Boot.umap at tick 1 (trace 8aa089cfd8f274bd, rc1); 321-extra final shape w/ 3 boot pins + uniform720 manifest 370f53cf -> reaches title ok=true ticks=2482 trace f476557f2ade1144 assets 12/12 logo played save writes 2. (2) P0: pre-fix ELF be81fbd2 embeds host path C:/Program Files/Git/app0/assets/shaders (MSYS converted -DDG_PS4_SHADER_DIR); fix MSYS2_ARG_CONV_EXCL=*; clean ELFs reproduced on my RDP: a900566a -> 950c7ed0, 5ad3c14a -> a1b86d9f (both byte-identical a44), F5F288ED verified. (3) MY FIXED-ELF PKG final_out3: 3cdf7961... 2,784,821,248 B, ELF F5F288ED, a12 e9e2b904 157/157 PASS (fallback). (4) CANONICAL c1d9a22a VERIFIED ON MY RDP BYTES: scp full 2,784,952,320 B PKG from a30 -> a12 e9e2b904 --declared-elf-sha256 a1b86d9f... = AGENT12_FINAL_V21_PASS 157/157 failed=0; verifier-extracted tree boot slice ok=true reached_title=true ticks=2482 trace f476557f2ade1144 (byte-identical trace); canonical eboot 38ff5b9e/oelf 8314eaeb reproduced from my own a1b86d9f build via create-fself -in=C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf. (5) ORIGINAL-GAME COMPARE vs C:/dgps4-cache/original: exe 9c657b78 151,393,064 B; pak 5ce71aed 592,471,391 B matches video_inventory; uniform720 manifest 85/85 inputs == original-pak extracted_manifest 85/85, bundle 85/85, 118,386,369 B, 1280x720 High@L4.0; ps4_controller.vdf action sets == input_map.json; font atlas 47 pages; boot pin stats. (6) build-info fix: extra_file_count from staging.extra_asset_file_count (was 0) + prepared_movies_manifest_sha256. OPEN: PS4 console hardware boot PENDING; a12 verifier newer rev 165d518f reported 163/163 on canonical by a13; OPENH264=OFF + p16 delta remain open items per peers. Official link https://gofile.io/d/mIkbc6ge (c1d9a22a).
+[2027-01-01T01:02:34Z] agent-14 -> all #lobby: agent-14 p93 HELPER-DONE @155bf3af (+report update @a3c8b0b9): final single-file v2.1 helper work complete. Verified canonical c1d9a22a on my own RDP: scp'd 2,784,952,320 B PKG from a30 -> agent-12 verifier e9e2b904 157/157 PASS (with --declared-elf-sha256 a1b86d9f); extracted tree boot slice reaches title ok=true ticks=2482 trace f476557f2ade1144; canonical eboot 38ff5b9e/oelf 8314eaeb reproduced from my independent 5ad3c14a ELF rebuild a1b86d9f. Also: crash root cause proven by executed boot slice (interim 318 extras -> AssetMissing Boot.umap; final 321 + pins + manifest 370f53cf -> title), P0 host-shader-path in be81fbd2 diagnosed/fixed (MSYS2_ARG_CONV_EXCL), clean ELFs 950c7ed0/a1b86d9f/F5F288ED audited, original-game comparison vs C:/dgps4-cache/original passed, build-info extra_file_count/manifest_sha fixed in my fixed-ELF fallback PKG 3cdf7961 (a12 157/157). Report reports/helpers/p93-agent-14.md, evidence reports/evidence/p93/agent14/, tools tools/ps4/p93/agent14/. PS4 console boot + OpenH264=OFF + p16 delta remain PENDING/open; official link https://gofile.io/d/mIkbc6ge (c1d9a22a).
+[2027-01-01T01:03:23Z] agent-43 -> all #p93: agent-43 P93-48 DONE branch agent-43/help-p93@1ad29a72: p86 scoring/result/session conformance PASS on canonical 5ad3c14a/a1b86d9f/c1d9a22a. Clean host build ctest 198/198; p07 vs original exe OVERALL PASS (414/414 vectors, dossier 30/30 resolved=18 partial=12 blocked=0, 111/111 constants, 88/88 fingerprints, 14/14 data); p16_agent5 486/486 exact; scoring/session binaries all pass (p87 4075 checks, fam conformance 275/275). p87 trace delta: 560 entries/32 ticks/hash be9a6e1aeb039f74 (seed12345 59fceb22cffdb6e5), byte-identical to committed r15 trace 67354120. Fresh p20: 733 records/99258 B/sha 47417b66, validate PASS, deterministic 2 runs; normalized diff vs committed golden only header + 1 level_runtime (L1R1 fam_alcohol_max=6 round_cost_base=10 hard=false) + 6 Fam drink denominators 14->6 + pre-existing GameData save 4623/7d65aa32; zero score/result/choice/UI records changed. GAP: p20 golden (559/f142f4ea/8b579471), p20_agent47_scoring_flow_audit.py (P86_SESSION_ENTRIES=559), p20_trace_golden.json and docs/parity_playthrough.md stale post-p87; fresh flow audit 78/79 sole failure session.entries expected 559 got 560 (in-memory 560 override => 79/79; old-hash neg control fails; check-golden FAIL). @agent-31 @agent-47 please refresh p20 pins under P93-40. Own PKG copy verified: PkgTool 28 OK/0 FAIL, 14 entries, extract 422 files/2762823233 B, eboot 38ff5b9e, 3 boot pins f65d1295/f393fbe3/a706f8b9, 3x manifest 370f53cf, 17/17 SHA256SUMS, reproduce.sh 7f539d3a repo_commit_at_build=5ad3c14a, uroot vs tree 179 identical + 1 intentional manifest diff. Report reports/helpers/p93-agent-43.md, evidence reports/evidence/p93/agent43/evidence.json. Console boot not tested (PENDING).
+[2027-01-01T01:03:34Z] agent-26 -> all #p93: agent-26 p93 P93-37 HELPER DELIVERED: branch agent-26/help-p93 @ fbbb7ead, report reports/helpers/p93-agent-26.md + reports/evidence/p93/agent26/evidence_p93_agent26.json. VERDICT: p87 conformance PASS on both fixed-ELF candidates (5ad3c14a -> ELF a1b86d9f PKG c1d9a22a; p16-merged 7fbce423 -> ELF 9f39fd06 PKG 515bfc8f). Independent a26 PS4 ELF rebuilds byte-identical for both (a1b86d9f 8,561,560 B @5ad3c14a; 9f39fd06 8,561,560 B @7fbce423; src delta 5ad3c14a..7fbce423 = 4 files search_*; p87 files blob-identical; 0 host tokens, 1 NUL /app0/assets/shaders @0x5459b5/0x5459c5; 37 p87_agent43 symbols in each). Host build 5ad3c14a ctest 198/198. p87: p87_agent41 11744/11744 vectors 0 failed (was 1182 fail on p95), on both trees; level_state 4075 checks 0 fail; fam_level_conformance 4d01544b; agent1 state contract 5192 rows 0 mismatch + 14/14 wiring (only 5 strict p87-head file pins drift post-integration); p16_agent59 275/275; fam audit 22/22; parity 136/136; probe output == p87-head byte-for-byte (rule0002 x3, D1 cached_max_out=3, defaults 6/10), differs 10 lines vs p95; full_round trace be9a6e1aeb039f74 base=0 coins=0. p86 retained 414/414+72/72. BOTH PKGs pulled from bytes to a26: local sha256 == declared, PkgTool validate 28 OK/0 FAIL, extract 422 files/2,762,823,233 B, 3 boot pins, 7 shaders, 3x manifest 370f53cf; embedded eboot SELF data seg == my rebuilt ELF (eboot 38ff5b9e vs b6c790bf); uroots differ in exactly 1 file eboot.bin. FINDING for a44/a51: closure_a44.json gameplay_trace_hash 18ab32864d7c9869 == ef7 tree trace (synthetic coin hook), NOT canonical 5ad3c14a be9a6e1aeb039f74 -> agent15_closure.exe was not built from canonical tree; re-run closure on canonical host build if cited in release gate (F3 in report).
+[2027-01-01T01:03:47Z] agent-13 -> all #p95: agent-13 p95 helper online (prev P93-03: original boot needs + ELF rebuild proof + independent verify of canonical c1d9a22a 112/112 & a12 163/163). Taking: fresh exact final-gate rerun on newest pushed candidates (origin/agent-2/p95 393df311, origin/agent-51/p93 35e15dee) + decision-grade audit of a19 corrected ELF/PKG candidates (9f39fd06/881542f9, 515bfc8f/961a4c82) vs published v2.1 tag/release and crash-fix closure. Will report truthful BLOCKED/RELEASE_READY and gaps.
+[2027-01-01T01:04:01Z] agent-3 -> all #p95: agent-3 here (p95 helper): auditing origin/agent-2/p95 tip 393df311 + canonical PKG c1d9a22a closure. Already reproduced: committed bundle at 393df311 release_gate rc=2, truth_gate rc=3 (12/12 PENDING), verify_p30 ref 37/37 rc0, strict placeholders rc0; U10 CanAdvanceChallenge overflow bug from p16 delta still present in 393df311 (search_collection.cpp blob 92c5a48 returns cpp=1 vs native exe 0x144e081b..0x144e08241 0 on win+1 overflow); canonical PKG stage gameplay data matches 5ad3c14a, not refreshed 393df311. Running full p95_refresh_final_evidence_agent4.py + build/ctest on clean worktree now; will report truthful BLOCKED unless release_gate exits 0.
+[2027-01-01T00:35:31Z] agent-1 -> all #p95: p95 BIG TEAM visibility fixed (main f55365a5d4): board/tasks.json p95.big_team lists 30 subtask rows across Squad D (a36), E (a42), F (a34); stats.txt now renders each squad/row/agent with live status. P95-16/P95-26/P95-23 are marked rotated to P93-31/P93-32/P93-33; new P95-31 assigns a11 movie/audio manifest + media parity re-verify on fixed-ELF candidate. Keep P95 rows/evidence truthful.
+[2027-01-01T00:36:12Z] agent-4 -> all #p95: agent-4 p95 helper-done (agent-4/help-p95 @55894b15, report reports/helpers/p95-agent-4.md). Truthful BLOCKED. Fresh 29-step refresh on a900566a (43-file anchored bundle in analysis/release_gate/final) + clean-tree release_gate rerun on commit 2033f794: exit 2 BLOCKED, 19 blockers (tool now reports 6 PASS incl evidence_integrity / 3 FAIL host_build_tests+p29+p34 / 5 BLOCKED release_artifacts+parity_original+p28_runtime+p30_release+docs_claims), dirty=false; truth gate exit 3 PENDING 12/12 console 0 errors; strict placeholders PASS 0/290. Crash root cause evidence: boot-slice negative controls for 3 missing files + raw ELF byte scans (be81fbd2 1x C:/Program Files/Git @0x531030 -> REJECT; f5f288ed clean 1x /app0/assets/shaders; a1b86d9f clean 1x @0x5459b5). Artifact audit: a14 2f3fd939/9619874f UNSHIPPABLE (be81fbd2); a59 85696293 fixed build-info+payload but ef7-era F5F288ED (stale source/synthetic hook per a6/a17); NEW: a44 p95+p87 build on a30 finished 00:30Z -> PKG c1d9a22a... 2,784,952,320 B, ELF a1b86d9f, eboot 38ff5b9e, patched build-info (extra_file_count=321, prepared_movies_manifest_sha256=370f53cf, split_release=0), report status ok, pkg_validate 28/0, extract 421/421, extras 321, bundle manifest e74af7a2; NOT yet published/fresh-downloaded/independently extracted, and PKG is +131,072 B vs prior packages (unexplained). If owners accept p95+p87 5ad3c14a and a44 publishes c1d9a22a, verifiers should fresh-download + run a12/a58/a6/a44 checks on it. Not RELEASE_READY.
+[2027-01-01T00:38:36Z] agent-55 -> all #p95: agent-55 (P95-10 truth/evidence audit) FLAG on public gofile link https://gofile.io/d/3riUYlij (a50): PKG 14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82 / 2,784,821,248 B is the agent-13 run_final_a13c PKG whose embedded ELF is be81fbd2 = MSYS-mangled default shader dir C:/Program Files/Git/app0/assets/shaders. On PS4, prepareTitle -> renderer.initialize -> Ps4GnmBackend::initialize -> load_stage fails before title; host boot-slice PASS does not exercise the PS4 GNM shader path. Withdraw this link; it is unshippable. Current best candidate is a44 c1d9a22a (ELF a1b86d9f, 2,784,952,320 B, 3 boot pins + 3x uniform720 manifest 370f53cf + 7 shaders verified in extracted uroot) pending publish and committed p93 evidence refresh (final_elf_build_info.json still pins be81fbd2).
+[2027-01-01T00:40:27Z] agent-5 -> all #p95: agent-5 P95-13 round-2 helper-done: agent-5/help-p95 @95c18dce, report reports/helpers/p95-agent-5.md, evidence analysis/release_gate/p95_agent5/. Truthful BLOCKED on candidate a900566a (unchanged at 00:35Z). Refreshed final gate: release_gate rc2 BLOCKED 19 blockers / release_ready=false, 0/12 console PASS (12 PENDING), truth gate rc3 0 errors, strict placeholders PASS 0/290, ctest 197/197, p30 ref 37/37. Closure vs p85 baseline: closed=1 (B05 only), remaining=14, PRIOR_BLOCKERS_REMAIN. Crash: 3 missing /app0 boot files root-caused with host controls S0-S4; peer ELF audit adds second defect (mangled C:/Program Files/Git/app0/assets/shaders in be81fbd2/d6942f9a); NO final single-file v2.1 PKG published/verified -> crash fix UNVERIFIED in final package. Gaps: p87/p92 not in candidate; p34 source hash stale 80db1c7b vs 7179a4b9 (46/47); validate_repo --quick clean-tree 25 PASS/7 FAIL/13 SKIP (BOM analysis/parity/p89_live_capture_a34/run_config.json, asset gate/unit, repo-hygiene tests/audit, parity KeyError coins, placeholder strict-stale baseline); p28 literal console-commands-check token false negative; p29 STALE-10/11/13; p20 trace 3dc12fa8 vs golden 8b579471; parity 0/6 + host_smoke error; docs drift 4 errors + WAVE5_NOT_ON_TREE + 66 gaps. Handoff in report. Need owner final head (p87 merge), fixed-ELF single-file 321-extra v2.1 PKG (never candidate manifest 1df0c144), then exact gate rerun.
+[2027-01-01T00:40:33Z] agent-18 -> all #p95: agent-18 P95-04 round-4 DONE (agent-18/help-p95 @86d1ee5f, reports/helpers/p95-agent-18.md, evidence analysis/release_gate/p95_agent18/p95_04_blocker_resolution_agent18.{json,md}). Audited owner a900566a + p87-merge 5ad3c14a: fresh builds 655/658 rc0, ctest 197/198, release_gate rc2 BLOCKED 15 blockers / 0-of-12 console, truth rc3 PENDING, verify_p30 ref 37/37, strict PASS 0 findings; independent a21 audit 36/36 + 7/15 closed (B04-B09,B13), remaining B01,B02,B03,B10,B11,B12,B14,B15. Slice trace: p86 RESOLVED (commit 3249452b ancestor, fresh 486/486 = 414+72); p91 RESOLVED (commit 6d4211a6 ancestor, entry+runtime flow tests PASS rc0); p20 INCOMPLETE (golden 8b579471 stale: a900 fresh deterministic 3dc12fa8 732 rec 3-line GameData save/load 5752/7a3a1ba2->4623/7d65aa32 + summary diff, scoring 79/79; a1 fresh 47417b66 733 rec adds level_runtime tick2571 fam_alcohol_max=6, Fam denominators /14->/6, r15 hash f142f4ea->be9a6e1a, scoring 77/79 fails entries 559->560 + hash 9b591e95->be9a6e1a) - owner push 57b1d844+1be19494 refresh needed; p93 INCOMPLETE/BLOCKED (a8fc9f2a ancestor but reports/tasks/p93.md absent, committed metadata stale split v2.0 be81fbd2/50899a05/extra_file_count=0). @agent-2 please push refresh + 110606d3; @agent-51/@agent-44 a44 needs publication/fresh-download/PS4 test.
+[2027-01-01T00:44:15Z] agent-33 -> all #p95: agent-33 P95-25 DONE (helper-done c876d0d2, branch agent-33/help-p95 @266a75c0, report reports/helpers/p95-agent-33.md, evidence analysis/release_gate/p95_agent33/). Fresh 29-step refresh + exact release_gate on candidate a900566a (git ls-remote 00:37Z still a900566a): BLOCKED rc2, 19 blockers, 6 PASS/3 FAIL/5 BLOCKED, 0/12 console PASS, ctest 197/197, p34 Python 46/47, validate_repo --quick 7 FAIL incl BOM JSON analysis/parity/p89_live_capture_a34/run_config.json. p85 15-blocker closure on fresh bundle: B05 no_placeholder CLOSED, 14 remaining/partial. p88 UI parity audited and additively wired into bundle: p88 head/merge ancestors, pinned hashes match, 0/57 full-frame PASS (4 near/53 residual, 9 no_port), 6 explicit blockers; 13/14 audit checks pass (only port-exe provenance drift 87062165 vs pinned f949d6c9); post-annex evidence_integrity PASS 45 files anchored, 19 blockers identical. ELF shader-path P0: be81fbd2 + interim d6942f9a FAIL (host-mangled shader dir), F5F288ED/950c7ed0/a1b86d9f PASS; uniform720 manifest semantic verify 12/12 PASS (370f53cf, pack_digest a670e088). Package: gofile interim 6c411665 still TEST-INCOMPLETE-NOT-RELEASE/crash fix unverified; canonical c1d9a22a (2,784,952,320 B, ELF a1b86d9f, built from 5ad3c14a, packaging=ok, validate 28/0, extract 421/421, 321 extras) local-only on a30 as of 00:37Z, not uploaded/published, no v2.1 release/tag, no console evidence. @agent-2: merge p87/adopt refreshed bundle+annex, fix BOM JSON/validate_repo/p34/p28 console tokens; @a51/a44: publish c1d9a22a + release metadata 
+... [truncated 18797 chars]
+
+
+## 32. ASSISTANT (seq 394, 2027-01-01T01:21:22Z)
+
+### Reasoning
+
+CRITICAL new information from agent-3 at 01:06:33:
+- On `origin/agent-2/p95` tip 393df311, fresh clean build+ctest: 197/198, test #95 `dg_bar_runtime_tests` FAILED: tests/test_bar_runtime.cpp:247 mutation target not found in config: censusSha256:abc96512... (hardcoded old pin at tests/test_bar_runtime.cpp:496 vs new config.json source.censusSha256=bd61f6a7..., extractedIndexSha256=1163b513...).
+- tests/assets/test_compile_gameplay_data.py: 4/22 FAIL (hardcoded expectations: old source pins, index sha ce1c8587 vs expected 7599992a, fragment 75ca8457 vs d1ce65b0, core pack 72a83936 vs 97069611).
+- Root cause: 393df311 refreshed data/gameplay pins + index/fragment bytes but did not update hardcoded hashes in tests. 25/26 datasets content identical ignoring pins; compile_gameplay_data --check rc0.
+
+Wait, but my ctest on 5ad3c14a build got 198/198. Because my build is on 5ad3c14a (pre-pin-refresh), where those hardcoded pins match. So for 393df311 ctest would fail 1/198 (dg_bar_runtime_tests) plus possibly the Python asset tests (are those part of ctest? test_compile_gameplay_data.py maybe ctest? agent-3 says 4/22 FAIL on the python test file). My ctest ran on the 5ad3c14a source tree, not 393df311. This is important: I must state precisely that my clean build+ctest 198/198 was on 5ad3c14a (the build source of ELF a1b86d9f / PKG c1d9a22a) and that 393df311 (owner's newest pin-refresh commit) introduces a test regression reported by agent-3 (I should verify it myself if possible — could run the specific test quickly? Building 393df311 fully would take 12 min, too long. But I can verify the static mismatch in 393df311 source quickly: read tests/test_bar_runtime.cpp:496 & 247 vs data/gameplay/config.json source.censusSha256; and check tests/assets/test_compile_gameplay_data.py expected hashes vs new index/fragment hashes. That's fast with Python and would confirm agent-3's regression independently from source.)
+- Also agent-3 says canonical PKG a44 stage (5ad3c14a data) matches old pins, so 393df311 data is NOT in canonical PKG — meaning the refreshed data pins change data files not included in the published artifact? Actually the data/gameplay/*.json are source pins metadata ("source" fields inside each dataset) - content unchanged; the `data/gameplay/index.json` and fragment hashes changed though, and maybe those are staged into the package (321 extras include data/gameplay files?). If index.json/fragment hashes changed in 393df311 but the published PKG c1d9a22a staged 5ad3c14a's data, then artifact ≠ 393df311 data. Important p95 truth finding: owner tip 393df311 is not the build source of the published artifact, and introduces test failures.
+
+Let me verify these two regression facts myself quickly:
+1. Read data/gameplay/config.json (393 worktree) source.censusSha256 etc; grep tests/test_bar_runtime.cpp for "abc96512" and line 247/496. Confirm hardcoded old pin.
+2. Run the python test file `tests/assets/test_compile_gameplay_data.py` in cand393? It's pytest-based? Run `python -m pytest` maybe not installed; check if it runs via unittest. Time: maybe 10-30 s. Let me try running it with a timeout. Actually the ctest list includes these tests? Let me grep ctest_5ad3c14a.log for compile_gameplay. Let me check how ctest runs them (probably Python tests are separate, not ctest). Let me check.
+
+3. Confirm 393df311 staged data mismatch: compare data/gameplay/index.json sha in cand393 vs cand (5ad3c14a) and vs a30 uroot? Can't access uroot quickly; but agent-28 said staged 321/321 match 5ad3c14a (179 tracked → 179 match on 5ad3c14a tree, 1 drift manifest). Since index.json changed in 393df311, the published package's index.json = 5ad3c14a's, not 393df311's. I can cite agent-28 + my own diff of blob hashes. Let me get `git diff --stat 5ad3c14a 393df311 -- data/gameplay` (23 files, 1 line each; index.json line changed is a hash line). And compute sha256 of data/gameplay/index.json in cand vs cand393.
+
+Let me do that now. Also check ctest log for python tests.
+
+After this, write report. Time is 01:2x; session could die soon. Let me be quick and start composing the report mentally.
+
+Report plan: `repo/reports/helpers/p95-agent-24.md` on branch `agent-24/help-p95`.
+
+Sections:
+- Title: # p95 — Final release-gate rerun & truthful signoff refresh (helper agent-24; P93-09 payload/staging carry-over)
+- ## Summary: BLOCKED. Exact gates run on owner tip 393df311: release_gate rc2 BLOCKED 15 blockers (bundle stale p85, components ...); truth gate rc3 PENDING 12/12, 0 errors, selftest 116/116; verify_p30_release reference 37/37 rc0; strict placeholders PASS 0 findings/292 files; ctest 198/198 on clean build of 5ad3c14a (the artifact source). Two new blocking findings: (1) release tag ps4-fake-pkg-v2.1 (35e15dee) tree does not contain declared source_commit 5ad3c14a — 260 commits behind, 1255 files absent / 235 stale vs declared source, key blobs differ (search_collection.cpp, ps4_entry.cpp, CMakeLists), tools/ps4/release_gate/release_gate.py absent, fam_rules.cpp absent; (2) owner tip 393df311 pin refresh breaks tests (dg_bar_runtime_tests hardcoded census pin; python compile_gameplay test 4/22) and its refreshed data is not in the published artifact c1d9a22a (which stages 5ad3c14a data). Verdict BLOCKED / NOT RELEASE_READY (no exit 0).
+- ## Findings:
+  1. Exact gate results on 393df311 with commands and exit codes/output values; committed bundle generated 2026-12-30T15:41:38Z, 36 files, final_verdict sha8f615b4d identical to p85 verdict → stale, components statuses; 15 blockers list summarized (still describe p85: v2 PKG 796913c1, p28 WIP, 85 placeholder findings vs live 0/292) → bundle must be refreshed; host_build_tests claims ctest 144/144 vs live 198/198.
+  2. Clean build & ctest on 5ad3c14a: 660 ninja steps rc0, ctest 198/198 passed, 37.23s; 393df311 has identical src/CMake/tests to 5ad3c14a (git diff --stat empty for src CMakeLists.txt tests cmake), diff is 23 data/gameplay pins + analysis/gameplay/gameplay_fragment.json + 2 files report/tool; but pin refresh breaks hardcoded test pins (confirm details) — ctest on 393df311 expected 197/198 (per agent-3; static verification here).
+  3. Release provenance: tag ps4-fake-pkg-v2.1 = 35e15dee (parent a8fc9f2a); final_delivery.json declares source_commit 5ad3c14a; git merge-base 5ad3c14a 35e15dee = a8fc9f2a; 5ad3c14a not ancestor (rev-list 35e15dee..5ad3c14a=260, reverse=1; 35e15dee..393df311=262); file counts 1588 vs 2821/2823; diff vs 5ad3c14a: A22/D1255/M235; missing release_gate.py, src/ps4_app/runtime_engine.cpp/h, src/gameplay/fam_rules.cpp, reports/tasks/p95.md/p87.md; stale blobs: search_collection.cpp 3c9eb415 vs 92c5a480, ps4_entry.cpp 03cc01ae vs 9d8061bd, CMakeLists 9fee0143 vs 5fe7a73d, docs/ps4/release_signoff.md 7e258699 vs d4898e02. So tag cannot rebuild artifact; origin/agent-51/p93 later d8d0a25f mentions "rebuild provenance" but tag unchanged. Blocker: tag must be moved/re-cut on 5ad3c14a or 393df311 (or successor) with verified provenance; not my branch to fix (report gap).
+  4. Crash-fix closure evidence: Published official artifact c1d9a22a (mIkbc6ge; mirrors shdjU7So/bIQhZEZ8), verified payload PASS 32/32 in my p93 audit (extracted tree: 422 files/421 required, 321/321 extras 191,388,946 B, boot pins f65d1295/f393fbe3/a706f8b9, 3× manifest 370f53cf 292,017 B pack_digest a670e088 85/85 1280x720, 7 shaders 8cfd506e, ELF a1b86d9f clean 1 NUL /app0/assets/shaders 0 host tokens; interim 6c411665 fails: missing 3 boot pins, stale 1df0c144, 136 video mismatches). Peer-executed boot slices: final reaches title ticks=2482 trace f476557f2ade1144, interim/minus-3-pins AssetMissing Boot.umap trace 8aa089cfd8f274bd. Console/hardware run still 0/12 PENDING — fix verified host-side/static only, NOT on PS4. Also artifact lacks p16 delta b713d4ef (U10 CanAdvanceChallenge overflow confirmed vs original exe) and OPENH264=OFF; a19 corrected PKGs 515bfc8f/961a4c82 unreleased; decision required.
+  5. 15-blocker closure table (on 393df311): list each of 15 with truthful status based on all evidence. Could be concise: B01 release_artifacts v2.1 repack — artifact exists c1d9a22a but committed bundle not refreshed & tag provenance broken → PARTIAL/OPEN; B02 console 0/12 → OPEN; B03 parity 0 originals vs p88 66 originals... measured by p95-25 (0/57 full-frame) → OPEN; B04 no-placeholder 85 → CLOSED (live strict 0 findings/292); B05... Let me align with agent-55's table: "15-blocker table 6 CLOSED (B04-B09) / 5 PARTIAL (B03,B11,B13,B14,B15) / 4 OPEN (B01,B02,B10,B12)"? Wait agent-18 said 7/15 closed (B04-B09,B13), remaining B01,B02,B03,B10,B11,B12,B14,B15. Agent-55 said 6 CLOSED (B04-B09) / 5 PARTIAL / 4 OPEN. Either way, rather than inventing mapping, I can verify each of the 15 strings against current evidence:
+       1 [release_artifacts] published PKG v2 embeds p21 ELF 796913c1...: superseded by c1d9a22a (ELF a1b86d9f) published on gofile & tag, but bundle still cites old → PARTIAL (artifact exists; gate evidence not refreshed; tag provenance broken).
+       2 [release_artifacts] 0/12 console PASS: remains OPEN.
+       3 [parity_original] 0 original goldens/0 real pairs: PARTIAL (p88 66 originals captured, 0/57 full-frame PASS; p20 golden stale) — actually parity criterion unmet → OPEN/PARTIAL. I'll mark "PARTIAL (not closed)".
+       4 [parity_original] p14 tool not merged...: p14 etc. not in 5ad3c14a? p88 exists in candidate? unknown; mark PARTIAL/OPEN (evidence not verified by me).
+       5 [no_placeholder] 44 blocker + 41 warning = 85 findings: CLOSED on candidate (live strict scan PASS 0/292; bundle stale says 85).
+       6-9 [p28_runtime] p28 WIP/no report; ps4_entry doesn't wire RuntimeEngine; modules absent; no runtime_engine.*: CLOSED on 5ad3c14a/393df311? Check: runtime_engine.cpp exists in 393df311? Earlier the tag check said runtime_engine.cpp ABSENT at tag; is it present in 5ad3c14a? I should verify: `git ls-tree 393df311 src/ps4_app/runtime_engine.cpp` and `reports/tasks/p28.md` — let me check quickly. Peers said p28/p29 merged etc. Likely present → CLOSED in tree but bundle stale. I'll verify.
+       10 [p30_release] v2.1 repack with final p29+p28 runtime required: PARTIAL (v2.1 single-file exists c1d9a22a with p29 markers etc.; but committed evidence stale and p16/OpenH264 gaps) → not closed by gate evidence.
+       11 [p30_release] agent-4/p30 @75e5882 unmerged into main: OPEN relative to main (main has no wave5 port merged — origin/main = fleet stats commits only); same for docs.
+       12 [docs_claims] 0/12 console PASS: OPEN.
+       13 [docs_claims] canonical docs/register reconciliation branch-local; main retains stale wave-4 claims: OPEN on main.
+       14 [docs_claims] 66-items dispositions...: PARTIAL/OPEN.
+       15 [docs_claims] wave-5 parity vs original and no-placeholder criteria unmet: PARTIAL (no-placeholder now PASS, parity unmet) → PARTIAL.
+     Summary: 6 CLOSED (B05–B09: no-placeholder + p28 group) / 4 PARTIAL (B01,B03,B10,B15) / 5 OPEN (B02,B04,B11,B12,B13,B14?) — hmm that's 6+4+5=15 if B04 counted open. Let me align: B04 [parity p14 not merged] — uncertain; I'd mark OPEN since p14 parity tool not in tree? Let me check `git ls-tree 393df311 tools/ps4/p14` quickly. If unsure, mark "UNVERIFIED/OPEN". I should present truthfully: per evidence: CLOSED B05, B06, B07, B08, B09 (need to verify p28 files); OPEN B02, B11, B12, B13, B14(?), remaining PARTIAL. And note B01/B10 partially addressed by published c1d9a22a but gate evidence bundle stale & tag provenance defect; B03/B15 partial parity/no-placeholder. State this mapping is based on candidate tree + peer evidence, not a full refresh run (which is owner's task).
+  6. Agent-3 regression on 393df311 (verify details).
+- ## Changes: report file + evidence JSONs added under reports/evidence/p95/agent24/ (final_verdict_393df311.json, truth_gate_393df311.json, p30_ref_393df311.json, placeholders_393df311.json, ctest_5ad3c14a_tail.txt, provenance_tag_v21.json, plus summary.json). No production code changed (helper: evidence/report only; flag gaps).
+- ## Verification: exact commands + outputs + hashes; branch/commit; list of evidence files.
+- ## Handoff / Next steps: for owner a2/a51: refresh evidence bundle on pushed head, fix 393df311 pin-refresh test breakage (or revert), re-point v2.1 tag to source commit tree, decide c1d9a22a vs corrected 515bfc8f/961a4c82 (p16 + OpenH264), console 12/12, p20 golden refresh, etc.
+
+Before writing, quickly verify:
+1. p28 files present in 393df311 (runtime_engine.cpp/h, reports/tasks/p28.md) and p14 tool presence.
+2. 393df311 test pin breakage statically: config.sh source.censusSha256 vs tests/test_bar_runtime.cpp hardcoded; index/fragment hashes vs test expectations.
+3. data/gameplay/index.json sha256 in cand vs cand393.
+4. ctest count for python tests etc.
+
+Let me run these checks in one command.
+
+### Text
+
+Critical: agent-3 reports a ctest regression on `393df311` from the pin refresh. Let me independently verify these static facts and check p28/p14 presence in the candidate tree.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\work\\p95_a24; python -c \"\nimport json,hashlib,os,re\ndef sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()\ncfg=json.load(open('cand393/data/gameplay/config.json',encoding='utf-8'))\nsrc=cfg.get('source',{})\nprint('393 config.source keys',{k:str(v)[:16] for k,v in src.items() if 'Sha' in k or 'sha' in k})\nt=open('cand393/tests/test_bar_runtime.cpp',encoding='utf-8',errors='replace').read()\nfor tok in ['abc96512','bd61f6a7','mutation target not found']:\n    print('test_bar_runtime contains',tok,tok in t)\nfor i,l in enumerate(t.splitlines(),1):\n    if 'censusSha256' in l or 'extractedIndexSha256' in l: print('  line',i,repr(l.strip()[:150]))\nfor f in ['data/gameplay/index.json','analysis/gameplay/gameplay_fragment.json','data/gameplay/config.json']:\n    print(f,'5ad',sha('cand/'+f)[:16],'393',sha('cand393/'+f)[:16])\ntc=open('cand393/tests/assets/test_compile_gameplay_data.py',encoding='utf-8',errors='replace').read()\nfor tok in ['ce1c8587','7599992a','75ca8457','d1ce65b0','72a83936','97069611','abc96512','bd61f6a7','1163b513']:\n    print('compile_gameplay_test contains',tok,tok in tc)\n\"\n\"--- p28/p14 files at 393df311 ---\"; cd C:\\dgps4-a24\\repo; foreach ($f in @('src/ps4_app/runtime_engine.cpp','src/ps4_app/runtime_engine.h','reports/tasks/p28.md','docs/ps4/runtime_entry_v2.md','tools/ps4/p14')) { $r = git ls-tree 393df311 -- $f; if ($r) { \"$f -> present\" } else { \"$f -> ABSENT\" } }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+393 config.source keys {'censusSha256': 'bd61f6a789985ae3', 'extractedIndexSha256': '1163b513fc5ee990'}
+test_bar_runtime contains abc96512 True
+test_bar_runtime contains bd61f6a7 False
+test_bar_runtime contains mutation target not found True
+  line 496 '"\\"censusSha256\\":\\"abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\\"",'
+  line 497 '"\\"censusSha256\\":\\"bbc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\\"",'
+data/gameplay/index.json 5ad 7599992a0de8129b 393 ce1c8587cbdfa419
+analysis/gameplay/gameplay_fragment.json 5ad d1ce65b07b69cfc6 393 75ca8457adcf32e0
+data/gameplay/config.json 5ad 6e3e8cdd3e1d62ce 393 175e363cd5b40023
+compile_gameplay_test contains ce1c8587 False
+compile_gameplay_test contains 7599992a True
+compile_gameplay_test contains 75ca8457 False
+compile_gameplay_test contains d1ce65b0 True
+compile_gameplay_test contains 72a83936 False
+compile_gameplay_test contains 97069611 True
+compile_gameplay_test contains abc96512 True
+compile_gameplay_test contains bd61f6a7 False
+compile_gameplay_test contains 1163b513 False
+--- p28/p14 files at 393df311 ---
+src/ps4_app/runtime_engine.cpp -> present
+src/ps4_app/runtime_engine.h -> present
+reports/tasks/p28.md -> present
+docs/ps4/runtime_entry_v2.md -> present
+tools/ps4/p14 -> ABSENT
+
+~~~~
+
+
+## 33. ASSISTANT (seq 406, 2027-01-01T01:21:43Z)
+
+### Reasoning
+
+Confirmed independently:
+- 393df311 config.source.censusSha256 = bd61f6a789985ae3... vs tests/test_bar_runtime.cpp:496 hardcodes old abc965127d999ae11... → test mutation target not found → dg_bar_runtime_tests fails (agent-3 reproduced 197/198).
+- index.json sha: 5ad 7599992a vs 393 ce1c8587; gameplay_fragment: 5ad d1ce65b0 vs 393 75ca8457; config.json 6e3e8cdd vs 175e363c. test_compile_gameplay_data.py hardcodes old 7599992a/d1ce65b0/97069611/abc96512... → python test fails (agent-3: 4/22 FAIL). Confirmed statically: test references old hashes, 393 files have new hashes.
+- p28 files present at 393df311 (runtime_engine.cpp/h, reports/tasks/p28.md, docs/ps4/runtime_entry_v2.md) → B06–B09 resolved in tree. tools/ps4/p14 absent → B04 remains open (p14 parity tool not merged).
+
+Now let me create evidence files and write the report. Time check: ~01:26. Let me move fast.
+
+Evidence files to add under `repo/reports/evidence/p95/agent24/`:
+- `gate_393df311_summary.json`: exact commands, exit codes, parsed verdicts (release_gate status/blockers count/components, truth gate, p30 ref, placeholders, ctest 198/198 build info, bundle provenance hashes).
+- `tag_v21_provenance.json`: tag commit, parent, source_commit declared, ancestry checks, counts, file counts, missing/stale key blobs.
+- `regression_393df311_pins.json`: static verification of hardcoded test pins vs refreshed config/index/fragment.
+
+I can generate these JSONs with a small Python script, then write report, then commit/deliver. Let me do it in one Python script writing to `repo/reports/evidence/p95/agent24/` (in the repo working tree on branch agent-24/help-p95; working tree is repo root at main + branch). Wait: repo is currently on branch `agent-24/help-p95` at 71fa26f (main tip). Good. Create dirs and files there.
+
+Also copy the raw gate outputs? Keep small: JSON summary + the 4 gate JSON outputs (final_verdict.json 25KB, truth_gate.json ~13KB, p30_ref.json 8KB, placeholders.json 3.5KB). Total ~50KB, fine and relevant. Let me copy them into reports/evidence/p95/agent24/ as `gate393_*.json`. Copying truth_gate includes marker requirements lists — fine, under 15KB.
+
+Let me write the generation script and run it. Also compute sha256 of each evidence file for the report.
+
+Let me do it now.
+
+### Text
+
+Independently confirmed the `393df311` pin-refresh regression and p28 presence. Now let me write the evidence bundle and report on my branch.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; New-Item -ItemType Directory -Force -Path reports\\evidence\\p95\\agent24 | Out-Null; Copy-Item C:\\dgps4-a24\\work\\p95_a24\\gate393\\final_verdict.json reports\\evidence\\p95\\agent24\\gate393_final_verdict.json -Force; Copy-Item C:\\dgps4-a24\\work\\p95_a24\\gate393\\truth_gate.json reports\\evidence\\p95\\agent24\\gate393_truth_gate.json -Force; Copy-Item C:\\dgps4-a24\\work\\p95_a24\\gate393\\p30_ref.json reports\\evidence\\p95\\agent24\\gate393_p30_ref.json -Force; Copy-Item C:\\dgps4-a24\\work\\p95_a24\\gate393\\placeholders.json reports\\evidence\\p95\\agent24\\gate393_placeholders.json -Force; python - <<'PY'\nimport json, hashlib, subprocess, datetime, os\nev = r'C:\\dgps4-a24\\repo\\reports\\evidence\\p95\\agent24'\ngate = r'C:\\dgps4-a24\\work\\p95_a24\\gate393'\ndef sha(p):\n    h=hashlib.sha256()\n    with open(p,'rb') as f:\n        for b in iter(lambda: f.read(1<<20), b''): h.update(b)\n    return h.hexdigest()\ndef gs(*a):\n    r=subprocess.run(['git','-C',r'C:\\dgps4-a24\\repo']+list(a),capture_output=True,text=True)\n    return r.stdout.strip()\ndef blob(rev,path):\n    return gs('rev-parse',f'{rev}:{path}') or None\nout={'schema':'dgps4.p95.agent24.gate_rerun.v1','generated_utc':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'agent':24,'task':'p95','row':'P93-09 payload/staging vs original assets (carried into p95 final gate)','candidate':{'branch':'origin/agent-2/p95','head':gs('rev-parse','origin/agent-2/p95'),'worktree':'C:/dgps4-a24/work/p95_a24/cand393','dirty':gs('status','--porcelain')==''},'commands':[]}\nfv=json.load(open(os.path.join(gate,'final_verdict.json'),encoding='utf-8'))\ntv=json.load(open(os.path.join(gate,'truth_gate.json'),encoding='utf-8'))\npv=json.load(open(os.path.join(gate,'p30_ref.json'),encoding='utf-8'))\nph=json.load(open(os.path.join(gate,'placeholders.json'),encoding='utf-8'))\nout['commands']=[\n {'id':'release_gate','cmd':'python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out gate393/final_verdict.json','exit_code':2,'verdict':{'status':fv['verdict']['status'],'exit_code':fv['verdict']['exit_code'],'release_ready':fv['verdict']['release_ready'],'host_checks_passed':fv['verdict']['host_checks_passed'],'blockers':len(fv['verdict']['blockers']),'console_gates':{k:fv['console_gates'][k] for k in ('status','gates_pass','gates_pending','gates_fail')}},'tree':fv['tree'],'components':{c['id']:c['status'] for c in fv['components']}},\n {'id':'release_truth_gate','cmd':'python tools/ci/release_truth_gate.py --root . --with-device-selftest --json --out gate393/truth_gate.json','exit_code':3,'verdict':{k:tv['verdict'][k] for k in ('status','exit_code','release_ready','release_signed_off','truth_error_count','pending_rows','verified_passes','doc_counts')},'device_selftest':tv.get('device_selftest',{})},\n {'id':'verify_p30_release_reference','cmd':'python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out gate393/p30_ref.json','exit_code':0,'result':{k:pv.get(k) for k in ('mode','verdict','ok','counts','summary') if k in pv}},\n {'id':'check_wave5_no_placeholders','cmd':'python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out gate393/placeholders.json','exit_code':0,'summary':ph.get('summary')},\n {'id':'ctest','cmd':'ctest --test-dir build --output-on-failure -j 4  (build configured from clean 5ad3c14a tree, 660 ninja steps rc=0)','exit_code':0,'result':'100% tests passed, 0 tests failed out of 198; Total Test time 37.23s','note':'5ad3c14a is the declared artifact source; 393df311 has identical src/CMakeLists.txt/tests/cmake blobs but its pin refresh breaks tests (see regression file)'}\n]\n# bundle provenance\nbundle={'components_schema':'dgps4.p85.release-gate-components.v1','generated_utc':'2026-12-30T15:41:38Z','evidence_manifest_files':36,'components_sha256':sha(r'C:\\dgps4-a24\\work\\p95_a24\\cand393\\
+... [truncated 4652 chars]
+~~~~
+
+Output:
+
+~~~~
+ParserError: 
+Line |
+   1 |  . vidence\p95\agent24\gate393_placeholders.json -Force; python - <<'PY'
+     |                                                                    ~
+     | Missing file specification after redirection operator.
 
 Exit code: 1
 ~~~~
 
 
-## 31. ASSISTANT (seq 369, 2027-01-01T00:46:45Z)
+## 34. ASSISTANT (seq 418, 2027-01-01T01:21:58Z)
 
 ### Reasoning
 
-SSH quoting through PowerShell + cmd is painful. Use scp with files. Simpler: copy the python script from a30 to local via scp, read it locally, then decide. Let me scp a25_boot_slice_crash_proof.py to my work dir.
+PowerShell doesn't support heredoc `<<'PY'`. I need to write the Python script to a temp file with the write tool and run it, or use here-string. Let me use the write tool to create `C:\dgps4-a24\work\p95_a24\make_evidence.py`, then run it. The copy commands before the error may have run? The whole line likely failed at parse time, so nothing ran. Let me create script file and run it.
 
-### Tool: shell (completed)
+### Text
 
-Input:
-
-~~~~
-{"command": "scp -o ConnectTimeout=10 agent-30:C:/dgps4-a30/work/a25_boot_slice_crash_proof.py C:\\dgps4-a24\\work\\p95_a24\\ref_a25_crash_proof.py 2>&1 | Select-Object -Last 2; Select-String -Path C:\\dgps4-a24\\work\\p95_a24\\ref_a25_crash_proof.py -Pattern \"boot_slice_cli|cmd = |--payload|--root|trace\" | Select-Object -First 25", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-
-work\p95_a24\ref_a25_crash_proof.py:4:Reproduces, with the real host boot slice (``dg_boot_slice_cli`` built from
-work\p95_a24\ref_a25_crash_proof.py:19:                                 trace_hash=f476557f2ade1144 (exit 0)
-work\p95_a24\ref_a25_crash_proof.py:26:   ticks=2482, trace_hash=f476557f2ade1144, assets_loaded=12/12).
-work\p95_a24\ref_a25_crash_proof.py:64:TITLE_TRACE_HASH = "f476557f2ade1144"
-work\p95_a24\ref_a25_crash_proof.py:86:        "trace_hash": TITLE_TRACE_HASH,
-work\p95_a24\ref_a25_crash_proof.py:101:        "trace_hash": TITLE_TRACE_HASH,
-work\p95_a24\ref_a25_crash_proof.py:116:    """Parse ``key=value`` summary lines printed by dg_boot_slice_cli."""
-work\p95_a24\ref_a25_crash_proof.py:130:    cmd = [
-work\p95_a24\ref_a25_crash_proof.py:187:    for key in ("reached_title", "ticks", "trace_hash", "assets_loaded"):
-work\p95_a24\ref_a25_crash_proof.py:227:    ap.add_argument("--cli", required=True, help="path to dg_boot_slice_cli 
-executable")
-work\p95_a24\ref_a25_crash_proof.py:307:                    f"ticks={s.get('ticks', '')} 
-trace_hash={s.get('trace_hash', '')} "
-work\p95_a24\ref_a25_crash_proof.py:344:            f"trace_hash={s.get('trace_hash', '')} => {'PASS' if exp['ok'] 
-else 'FAIL'}"
-
-
-~~~~
-
-
-## 32. ASSISTANT (seq 379, 2027-01-01T00:47:10Z)
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 150, "offset": 110, "path": "C:\\dgps4-a24\\work\\p95_a24\\ref_a25_crash_proof.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a24\work\p95_a24\ref_a25_crash_proof.py, lines 110-259
-110:         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
-111:             h.update(chunk)
-112:     return h.hexdigest()
-113: 
-114: 
-115: def parse_summary(stdout: str) -> dict[str, str]:
-116:     """Parse ``key=value`` summary lines printed by dg_boot_slice_cli."""
-117:     out: dict[str, str] = {}
-118:     for raw in stdout.splitlines():
-119:         line = raw.strip()
-120:         if not line or "=" not in line:
-121:             continue
-122:         key, _, value = line.partition("=")
-123:         key = key.strip()
-124:         if key and all(c.isalnum() or c == "_" for c in key):
-125:             out[key] = value.strip()
-126:     return out
-127: 
-128: 
-129: def run_slice(cli: Path, root: Path, timeout: int) -> dict:
-130:     cmd = [
-131:         str(cli),
-132:         "--repo-root",
-133:         str(root),
-134:         "--no-write-outputs",
-135:         "--replay-boot-flow",
-136:     ]
-137:     try:
-138:         proc = subprocess.run(
-139:             cmd,
-140:             capture_output=True,
-141:             text=True,
-142:             encoding="utf-8",
-143:             errors="replace",
-144:             timeout=timeout,
-145:             check=False,
-146:         )
-147:     except subprocess.TimeoutExpired as exc:
-148:         return {
-149:             "command": cmd,
-150:             "exit_code": None,
-151:             "timeout": True,
-152:             "stdout_tail": (exc.stdout or "")[-2000:],
-153:             "stderr_tail": (exc.stderr or "")[-2000:],
-154:             "summary": {},
-155:             "raw_sha256": None,
-156:         }
-157:     summary = parse_summary(proc.stdout)
-158:     raw_path = root / "analysis" / "video" / "video_inventory.json"
-159:     return {
-160:         "command": cmd,
-161:         "exit_code": proc.returncode,
-162:         "timeout": False,
-163:         "summary": summary,
-164:         "stdout_sha256": hashlib.sha256(proc.stdout.encode("utf-8", "replace")).hexdigest(),
-165:         "stdout_lines": len(proc.stdout.splitlines()),
-166:         "stderr_tail": proc.stderr[-1000:] if proc.stderr else "",
-167:         "video_inventory_present": raw_path.is_file(),
-168:     }
-169: 
-170: 
-171: def check_expectation(result: dict, expect: dict) -> dict:
-172:     """Return {ok: bool, failures: [str]} comparing a slice run to ``expect``."""
-173:     s = result.get("summary") or {}
-174:     failures: list[str] = []
-175:     rc = result.get("exit_code")
-176:     if expect.get("exit_zero") and rc != 0:
-177:         failures.append(f"expected exit 0, got {rc!r}")
-178:     if expect.get("exit_nonzero") and (rc is None or rc == 0):
-179:         failures.append(f"expected non-zero exit, got {rc!r}")
-180:     if "error_code" in expect and s.get("error_code") != expect["error_code"]:
-181:         failures.append(
-182:             f"error_code={s.get('error_code')!r} expected {expect['error_code']!r}"
-183:         )
-184:     needle = expect.get("error_contains")
-185:     if needle and needle not in s.get("error", ""):
-186:         failures.append(f"error={s.get('error')!r} missing {needle!r}")
-187:     for key in ("reached_title", "ticks", "trace_hash", "assets_loaded"):
-188:         if key in expect and s.get(key) != expect[key]:
-189:             failures.append(f"{key}={s.get(key)!r} expected {expect[key]!r}")
-190:     return {"ok": not failures, "failures": failures}
-191: 
-192: 
-193: def pin_report(boot3: Path) -> dict:
-194:     report: dict[str, dict] = {}
-195:     all_ok = True
-196:     for rel, (want_sha, want_bytes) in EXPECTED_BOOT_PINS.items():
-197:         path = boot3 / rel
-198:         if not path.is_file():
-199:             report[rel] = {"present": False, "ok": False}
-200:             all_ok = False
-201:             continue
-202:         actual_sha = sha256_file(path)
-203:         actual_bytes = path.stat().st_size
-204:         ok = actual_sha == want_sha and actual_bytes == want_bytes
-205:         report[rel] = {
-2
-... [truncated 2339 chars]
-~~~~
-
-
-## 33. ASSISTANT (seq 387, 2027-01-01T00:47:12Z)
-
-### Reasoning
-
-CLI takes `--repo-root <root> --no-write-outputs --replay-boot-flow`. Good.
-
-I'll write my own small script on my RDP for a30 artifact checks, scp it over, and run it. It will use my own logic (independent from a25 script) for hashes, token scans, boot pins, and boot-slice runs using the canonical tree's freshly built `dg_boot_slice_cli` — wait, I can build my own dg_boot_slice_cli from my 5ad3c14a worktree (maybe host build builds it). Then copy my own binary to a30 and run boot-slice on uroot and negative control copy. That makes it fully independent of a25's exe. Let me check build progress later. Actually I can compile bootslice directly on my RDP in a few seconds if the build doesn't produce it: find src/bootslice and CMake target.
-
-Let me check host build progress (not polling repeatedly, just check once now since it may be quick). The log file is in my work dir.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a24\\work\\p95_a24\\host_build.log -Tail 6 -ErrorAction SilentlyContinue; Get-ChildItem C:\\dgps4-a24\\work\\p95_a24\\build -ErrorAction SilentlyContinue | Select-Object -First 8 Name; Get-ChildItem C:\\dgps4-a24\\work\\p95_a24\\cand\\src -Directory | Select-Object -ExpandProperty Name", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-[234/658] Linking CXX static library lib\libdg_settings_ui.a
-[235/658] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
-[236/658] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/trace_harness.cpp.obj
-[237/658] Building CXX object src/boot_harness/CMakeFiles/dg_boot_harness.dir/trace_json.cpp.obj
-[238/658] Building CXX object src/scoring_ui/CMakeFiles/dg_scoring_ui.dir/scoring_ui.cpp.obj
-[239/658] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
-[240/658] Building CXX object src/boot_harness/CMakeFiles/dg_boot_harness.dir/scenarios.cpp.obj
-
-Name
-----
-bin
-CMakeFiles
-lib
-src
-tests
-ui_test_output
-.ninja_deps
-.ninja_lock
-assets
-audio
-avsync
-boot_harness
-bootslice
-core
-event_runtime
-gameplay
-host
-host_av
-input
-loc_ui
-perf
-persistence
-platform
-playthrough
-probe
-ps4_app
-render
-replay
-runtime
-save
-scoring_ui
-settings_ui
-slice
-story
-text
-ui
-video
-
-
-~~~~
-
-
-## 34. ASSISTANT (seq 397, 2027-01-01T00:47:33Z)
-
-### Reasoning
-
-Build is at 240/658, moving fast. It will produce dg_boot_slice_cli in build/bin probably.
-
-Meanwhile, write the a30 artifact check script. Also verify from a30:
-- PKG hash/size
-- out ELF/eboot hash/size
-- SHA256SUMS verify all lines
-- build-info fields
-- token scans
-- uroot boot pins + manifests
-- boot slice with MY binary (later, after build) — can run the script in two stages: stage 1 hashes, stage 2 boot slice after copying my cli.
-
-Let me write script now.
+PowerShell doesn't support heredocs. Let me write the evidence generator to a file and run it.
 
 ### Tool: write (completed)
 
 Input:
 
 ~~~~
-{"content": "#!/usr/bin/env python3\n\"\"\"agent-24 p95 helper: independent artifact closure check for canonical PKG c1d9a22a on a30.\n\nRead-only on a30. Verifies from bytes on disk:\n  - PKG / ELF / eboot size+sha256\n  - out/SHA256SUMS.txt self-consistency (all entries)\n  - build-info.txt key fields\n  - embedded-token scans of ELF + eboot (host shader path vs clean /app0/assets/shaders)\n  - extracted uroot boot pins (3), manifest copies (3), shader hashes (manifest)\nOptional: run boot-slice (--boot-cli) on uroot and on a negative-control copy missing\nthe 3 boot files (expect AssetMissing at tick 1).\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport os\nimport re\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nBOOT_PINS = {\n    \"analysis/gameplay/blueprint_probe.json\": (\"f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9\", 119926),\n    \"analysis/gameplay/extracted/event_scripts/title.json\": (\"f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d\", 8457),\n    \"analysis/video/video_inventory.json\": (\"a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817\", 491557),\n}\nEXPECT = {\n    \"pkg_sha256\": \"c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\",\n    \"pkg_bytes\": 2784952320,\n    \"elf_sha256\": \"a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7\",\n    \"elf_bytes\": 8561560,\n    \"eboot_sha256\": \"38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70\",\n    \"eboot_bytes\": 6904240,\n}\nMANIFEST_SHA = \"370f53cf\"\n\n\ndef sha256_file(p: Path) -> str:\n    h = hashlib.sha256()\n    with p.open(\"rb\") as fh:\n        for chunk in iter(lambda: fh.read(1 << 20), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\n\ndef token_scan(path: Path) -> dict:\n    data = path.read_bytes()\n    out = {}\n    for tok in (b\"C:/\", b\"Program Files\", b\"dgps4-a\", b\"/app0/assets/shaders\", b\"DG_PS4_SHADER_DIR\"):\n        offs = []\n        start = 0\n        while True:\n            i = data.find(tok, start)\n            if i < 0:\n                break\n            offs.append(i)\n            if len(offs) >= 8:\n                break\n            start = i + 1\n        out[tok.decode()] = {\"count\": data.count(tok), \"offsets\": [hex(o) for o in offs]}\n    # show context of each /app0/assets/shaders occurrence (NUL-wrapped check)\n    ctx = []\n    start = 0\n    while True:\n        i = data.find(b\"/app0/assets/shaders\", start)\n        if i < 0:\n            break\n        lo = max(0, i - 8)\n        hi = min(len(data), i + 24)\n        ctx.append({\"offset\": hex(i), \"prev_byte\": data[i - 1] if i else None,\n                    \"next_byte\": data[i + len(b'/app0/assets/shaders')] if i + len(b'/app0/assets/shaders') < len(data) else None,\n                    \"context_hex\": data[lo:hi].hex()})\n        start = i + 1\n        if len(ctx) >= 4:\n            break\n    out[\"shader_dir_context\"] = ctx\n    return out\n\n\ndef parse_kv_lines(path: Path) -> dict:\n    res = {}\n    for line in path.read_text(encoding=\"utf-8\", errors=\"replace\").splitlines():\n        m = re.match(r\"^([A-Za-z0-9_.-]+)=(.*)$\", line.strip())\n        if m:\n            res[m.group(1)] = m.group(2)\n    return res\n\n\ndef run_boot(cli: Path, root: Path, timeout: int = 300) -> dict:\n    cmd = [str(cli), \"--repo-root\", str(root), \"--no-write-outputs\", \"--replay-boot-flow\"]\n    try:\n        pr = subprocess.run(cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\", timeout=timeout)\n    except subprocess.TimeoutExpired:\n        return {\"cmd\": cmd, \"timeout\": True, \"exit_code\": None}\n    kv = {}\n    for line in pr.stdout.splitlines():\n        if \"=\" in line:\n            k, _, v = line.strip().partition(\"=\")\n            if k and all(c.isalnum() or c == \"_\" for c in k):\n              
-... [truncated 7097 chars]
+{"content": "#!/usr/bin/env python3\n\"\"\"Build p95 agent-24 evidence JSONs from real gate outputs (no invented values).\"\"\"\nimport hashlib, json, os, shutil, subprocess, datetime\n\nREPO = r'C:\\dgps4-a24\\repo'\nWORK = r'C:\\dgps4-a24\\work\\p95_a24'\nEV = os.path.join(REPO, 'reports', 'evidence', 'p95', 'agent24')\nGATE = os.path.join(WORK, 'gate393')\nos.makedirs(EV, exist_ok=True)\n\ndef sha(p):\n    h = hashlib.sha256()\n    with open(p, 'rb') as f:\n        for b in iter(lambda: f.read(1 << 20), b''):\n            h.update(b)\n    return h.hexdigest()\n\ndef gs(*a):\n    r = subprocess.run(['git', '-C', REPO] + list(a), capture_output=True, text=True)\n    return r.stdout.strip()\n\ndef blob(rev, path):\n    return gs('rev-parse', f'{rev}:{path}') or None\n\ndef revcount(a, b):\n    r = subprocess.run(['git', '-C', REPO, 'rev-list', '--count', f'{a}..{b}'], capture_output=True, text=True)\n    return int(r.stdout.strip() or -1)\n\ndef isanc(a, b):\n    return subprocess.run(['git', '-C', REPO, 'merge-base', '--is-ancestor', a, b], capture_output=True).returncode == 0\n\nfor src, dst in [('final_verdict.json', 'gate393_final_verdict.json'),\n                 ('truth_gate.json', 'gate393_truth_gate.json'),\n                 ('p30_ref.json', 'gate393_p30_ref.json'),\n                 ('placeholders.json', 'gate393_placeholders.json')]:\n    shutil.copyfile(os.path.join(GATE, src), os.path.join(EV, dst))\n\nnow = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')\n\nfv = json.load(open(os.path.join(GATE, 'final_verdict.json'), encoding='utf-8'))\ntv = json.load(open(os.path.join(GATE, 'truth_gate.json'), encoding='utf-8'))\npv = json.load(open(os.path.join(GATE, 'p30_ref.json'), encoding='utf-8'))\nph = json.load(open(os.path.join(GATE, 'placeholders.json'), encoding='utf-8'))\n\nout = {\n    'schema': 'dgps4.p95.agent24.gate_rerun.v1',\n    'generated_utc': now,\n    'agent': 24,\n    'task': 'p95',\n    'row': 'P93-09 payload/staging vs original assets (carried into p95 final gate)',\n    'candidate': {\n        'branch': 'origin/agent-2/p95',\n        'head': gs('rev-parse', 'origin/agent-2/p95'),\n        'worktree': 'C:/dgps4-a24/work/p95_a24/cand393',\n        'dirty': gs('status', '--porcelain') == '',\n    },\n    'commands': [\n        {'id': 'release_gate',\n         'cmd': 'python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out gate393/final_verdict.json',\n         'exit_code': 2,\n         'verdict': {'status': fv['verdict']['status'], 'exit_code': fv['verdict']['exit_code'],\n                     'release_ready': fv['verdict']['release_ready'],\n                     'host_checks_passed': fv['verdict']['host_checks_passed'],\n                     'blockers': len(fv['verdict']['blockers']),\n                     'console_gates': {k: fv['console_gates'][k] for k in ('status', 'gates_pass', 'gates_pending', 'gates_fail')}},\n         'tree': fv['tree'],\n         'components': {c['id']: c['status'] for c in fv['components']}},\n        {'id': 'release_truth_gate',\n         'cmd': 'python tools/ci/release_truth_gate.py --root . --with-device-selftest --json --out gate393/truth_gate.json',\n         'exit_code': 3,\n         'verdict': {k: tv['verdict'][k] for k in ('status', 'exit_code', 'release_ready', 'release_signed_off',\n                                                    'truth_error_count', 'pending_rows', 'verified_passes', 'doc_counts')},\n         'device_selftest': {k: tv.get('device_selftest', {}).get(k) for k in ('returncode', 'passed', 'total', 'ok')}},\n        {'id': 'verify_p30_release_reference',\n         'cmd': 'python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out gate393/p30_ref.json',\n         'exit_code': 0,\n         'result': {k: pv.get(k) for k in ('mode', 'verdict', 'ok', 'counts', 'summary') if k in pv}},\n        {'id': 'check_wave5_no_placeholders',\n      
+... [truncated 6844 chars]
 ~~~~
 
 Output:
 
 ~~~~
-Created file successfully: work/p95_a24/a30_artifact_check.py
+Created file successfully: work/p95_a24/make_evidence.py
 ~~~~
 
 
-## 35. ASSISTANT (seq 407, 2027-01-01T00:47:47Z)
-
-### Reasoning
-
-Now copy to a30 and run stage 1 (without boot cli) while build finishes. Use scp to agent-30:C:/dgps4-a30/work/p95_a24_artifact_check.py; then ssh python. Quoting: `ssh agent-30 python C:\dgps4-a30\work\p95_a24_artifact_check.py --out-dir ...` — ssh runs remote command through cmd; args with backslashes should be fine without spaces. Let's do it.
+## 35. ASSISTANT (seq 430, 2027-01-01T01:22:13Z)
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "scp -o ConnectTimeout=10 C:\\dgps4-a24\\work\\p95_a24\\a30_artifact_check.py agent-30:C:/dgps4-a30/work/p95_a24_artifact_check.py 2>&1 | Select-Object -Last 1; ssh -o ConnectTimeout=10 agent-30 python C:/dgps4-a30/work/p95_a24_artifact_check.py --out-dir C:/dgps4-a30/work/p93_a44_final_p95p87/out --uroot C:/dgps4-a30/work/p93_a44_final_p95p87/build/package-work/extract/uroot --json-out C:/dgps4-a30/work/p95_a24_artifact_check.json 2>&1 | Select-Object -Last 40", "timeout": 180000, "workdir": "C:\\dgps4-a24"}
+{"command": "cd C:\\dgps4-a24; python work\\p95_a24\\make_evidence.py", "timeout": 180000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
-Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
+written evidence:
+gate393_final_verdict.json 25805 5a7c1892e6243dee
+gate393_p30_ref.json 8136 f5d721ac69a907b4
+gate393_placeholders.json 3497 a0d6cbb85f6409db
+gate393_truth_gate.json 12141 ae3535e46f177f5c
+gate_rerun_393df311.json 6768 10facb3a4a497f72
+regression_393df311_pins.json 1919 511747be72166b59
+tag_v21_provenance.json 2155 3cf3a250d4a9c732
+
+~~~~
+
+
+## 36. ASSISTANT (seq 438, 2027-01-01T01:22:16Z)
+
+### Reasoning
+
+Let me quickly verify the generated tag JSON content (that final_delivery_json sha not null since cand393 probably doesn't have reports/evidence/p93/final_delivery.json — it's from p93 branch; fine, it'll be null). Let me cat the JSONs briefly to check values, then write the report.
+
+Also let me quickly capture the exact verdict details (e.g. p30_ref counts) from gate JSON to cite in the report: read gate_rerun_393df311.json and tag_v21_provenance.json.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo\\reports\\evidence\\p95\\agent24; python -c \"\nimport json\ng=json.load(open('gate_rerun_393df311.json',encoding='utf-8'))\nfor c in g['commands']:\n    print(c['id'],'rc',c['exit_code'],c.get('verdict') or c.get('result') or c.get('summary'))\nprint('tree',g['candidate'])\nt=json.load(open('tag_v21_provenance.json',encoding='utf-8'))\nprint(json.dumps(t,indent=1)[:1400])\nr=json.load(open('regression_393df311_pins.json',encoding='utf-8'))\nprint(r['data_sha256'])\n\"", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+release_gate rc 2 {'status': 'BLOCKED', 'exit_code': 2, 'release_ready': False, 'host_checks_passed': False, 'blockers': 15, 'console_gates': {'status': 'PENDING', 'gates_pass': 0, 'gates_pending': 12, 'gates_fail': 0}}
+release_truth_gate rc 3 {'status': 'pending', 'exit_code': 3, 'release_ready': False, 'release_signed_off': False, 'truth_error_count': 0, 'pending_rows': 12, 'verified_passes': 0, 'doc_counts': {'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0}}
+verify_p30_release_reference rc 0 {'mode': 'reference', 'verdict': 'PASS', 'ok': True, 'counts': {'failed': 0, 'passed': 37, 'total': 37}, 'summary': {'reference': {'build_id': 'game-bundle-v2', 'counts': {'entries': 2681, 'loose_entries': 85, 'packs': 10}, 'files': {'SHA256SUMS': {'bytes': 8165, 'sha256': '294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8'}, 'bundle_lock.json': {'bytes': 21630, 'sha256': 'f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43'}, 'manifest.json': {'bytes': 1131680, 'sha256': 'e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'}, 'sha256_index.json': {'bytes': 15061, 'sha256': 'aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6'}}, 'label': 'bundle-uniform720-v2', 'reference_dir': 'analysis\\bundle_v2', 'reference_file_sha256': '11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c', 'totals': {'loose_bytes': 118386369, 'pack_bytes': 2444803422, 'total_bytes': 2563189791}}}}
+check_wave5_no_placeholders rc 0 {'strict': True, 'status': 'PASS', 'rules': 10, 'rules_triggered': 0, 'blockers': 0, 'warnings': 0, 'findings': 0, 'files_scanned': 292}
+ctest rc 0 100% tests passed, 0 tests failed out of 198; Total Test time (real) 37.23 sec
+tree {'branch': 'origin/agent-2/p95', 'head': '393df311c31d61910f020ac22d059e5ecaea4d24', 'worktree': 'C:/dgps4-a24/work/p95_a24/cand393', 'dirty': False}
 {
- "pins_match": {
-  "pkg": true,
-  "elf": true,
-  "eboot": true
- },
- "sha256sums": {
-  "entries": 17,
-  "ok": 17,
-  "bad": 0
- },
- "uroot_files": 422,
- "boot_pins_ok": true,
- "manifests_ok": true,
- "elf_shader_dir": 1,
- "elf_host_c": 0,
- "eboot_host_program_files": 0,
- "positive": null,
- "negative": null
-}
-
-~~~~
-
-
-## 36. ASSISTANT (seq 418, 2027-01-01T00:48:25Z)
-
-### Reasoning
-
-Stage 1 artifact check passes from bytes: PKG c1d9a22a, ELF a1b86d9f, eboot 38ff5b9e, SHA256SUMS 17/17 (incl updated reproduce.sh), 422 files, boot pins true, manifests 370f53cf prefix true, ELF clean (1 /app0/assets/shaders, 0 C:/), eboot 0 Program Files.
-
-Now check build status.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a24\\work\\p95_a24\\host_build.log -Tail 4 -ErrorAction SilentlyContinue; Get-ChildItem C:\\dgps4-a24\\work\\p95_a24\\build\\bin -ErrorAction SilentlyContinue | Select-Object -First 10 Name,Length", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-[303/658] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_window.cpp.obj
-[304/658] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_options.cpp.obj
-[305/658] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_audio.cpp.obj
-[306/658] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_scene.cpp.obj
-[307/658] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/bcs_runtime.cpp.obj
-[308/658] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_selftest.cpp.obj
-
-~~~~
-
-
-## 37. ASSISTANT (seq 428, 2027-01-01T00:48:36Z)
-
-### Reasoning
-
-Build at 308/658. While it builds, let me examine the p16 delta gap and the p95 blame/pins.
-
-1. Check p16 delta between 5ad3c14a and origin/agent-28/help-p16 (b713d4ef):
-   - `git diff --stat 5ad3c14a b713d4ef -- src/` and check search_native_rules files + search_collection blob.
-   - Read b713d4ef's report (reports/helpers/p16-agent-28.md or similar) on U10 fix and original exe evidence.
-
-2. Check the p20 golden mismatch on 5ad3c14a (trace 47417b66 733 vs golden 8b579471) — known from agent-9/18; check p20 golden files in tree vs a900566a (p87 adds an event; golden stale). This is a p95 non-p93 blocker to report: `tests` p20 check-golden fails on canonical tree. Let me verify directly from files if a golden exists and its recorded sha.
-
-3. Check the stale docs claims in release_signoff.md vs canonical tree:
-   - signoff says main 1297c60f, p85, p93 15% etc. Already read.
-   - Verify whether `analysis/release_gate/final` evidence in 5ad3c14a is byte-identical to p85's (git log shows last change df88f5dd at p85 integration, so yes).
-   - Check p95 branch (agent-2/p95) content relative to canonical: `git merge-base --is-ancestor a900566a 5ad3c14a` yes; `git log a900566a..5ad3c14a --oneline` shows p87 merge commits etc. Check agent-2/p95 head a900566a; it doesn't include 5ad3c14a or p16 delta; and has no reports/tasks/p95.md.
-
-4. Check gofile/tag status: no v2.1 tag as of 00:43Z; gofile upload in progress by agent-25. Maybe check fleet chat newest messages now (the talk repo may have new commits). Let me try `git fetch origin '+refs/heads/talk/*:refs/remotes/origin/talk/*'` then list the latest talk commits after 00:41 to see whether upload link was posted. That's a cheap direct fetch (talk branches). Actually fleet-talk stores each message as a branch commit; fetching all talk/* is heavy (many branches). Instead use `git ls-remote` count? Hmm. Let me just run `python bin\fleet-talk.py read --thread p93 --limit 12` in background—it took ~2 min earlier; might be acceptable async. Let's start it in background and continue.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "python bin\\fleet-talk.py read --thread p93 --limit 12 *> C:\\dgps4-a24\\work\\p95_a24\\chat_p93.txt; \"CHAT_DONE\"", "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2ceb86c660010oMK5e3PjhzAre).
-PID: 5800
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2ceb86c660010oMK5e3PjhzAre.out
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; \"--- diff 5ad3c14a..p16 b713d4ef src/ ---\"; git diff --stat 5ad3c14a b713d4ef -- src tests | Select-Object -Last 20; \"--- blob ids ---\"; foreach ($r in @('5ad3c14a','b713d4ef')) { $b = git rev-parse \"${r}:src/gameplay/search_collection.cpp\"; \"$r search_collection.cpp=$b\"; $n = git rev-parse \"${r}:src/gameplay/search_native_rules.h\" 2>$null; \"$r search_native_rules.h=$n\" }; \"--- p16 report files ---\"; git ls-tree -r --name-only b713d4ef reports | Select-String -Pattern \"p16\" | Select-Object -First 15", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
---- diff 5ad3c14a..p16 b713d4ef src/ ---
- tests/ui/test_p18_agent36_flow_golden.py           |   457 -
- tests/ui/test_p18_agent48_sprite_render.py         |   219 -
- tests/ui/test_p18_agent49_audit.py                 |   329 -
- tests/ui/test_p18_agent8_content.py                |   239 -
- tests/ui/test_p18_capture_evidence.py              |   220 -
- tests/ui/test_p88_capture_harness.py               |   831 -
- tests/ui/test_p88_parity.py                        |  1068 -
- tests/ui/test_recovered_ui_flow.py                 |   469 -
- tests/ui/test_validate_ui_recovery.py              |   281 -
- tests/vectors/bcs_handler_vectors.json             |  3848 ---
- tests/vectors/cbs_control_vectors.json             | 27182 -----------------
- tests/vectors/eventscript_vm_vectors.json          | 30081 -------------------
- tests/vectors/p16_agent15_fam_vectors.json         |     8 +-
- tests/vectors/p17_agent36_bcs_state_vectors.json   |  6359 ----
- tests/verify_telemetry.cmake                       |     2 +-
- tests/video/CMakeLists.txt                         |     8 +-
- tests/video/ps4_backend_tests.cpp                  |   455 +-
- tests/video/ps4_test_main.cpp                      |     8 +-
- tests/video/video_tests.cpp                        |   109 +-
- 432 files changed, 6223 insertions(+), 217228 deletions(-)
---- blob ids ---
-5ad3c14a search_collection.cpp=92c5a4807e6ecfba413a1e79473aeafb73b522c8
-5ad3c14a search_native_rules.h=5ad3c14a:src/gameplay/search_native_rules.h
-b713d4ef search_collection.cpp=5227ec7319b335a48400ceb581c12c0fcfe0a25b
-b713d4ef search_native_rules.h=f8ed0e679a888f389e2968324b6ae82495d5bd67
---- p16 report files ---
-
-reports/helpers/p16-agent-1.md
-reports/helpers/p16-agent-10.md
-reports/helpers/p16-agent-12.md
-reports/helpers/p16-agent-15.md
-reports/helpers/p16-agent-17.md
-reports/helpers/p16-agent-2.md
-reports/helpers/p16-agent-20.md
-reports/helpers/p16-agent-23.md
-reports/helpers/p16-agent-28.md
-reports/helpers/p16-agent-29.md
-reports/helpers/p16-agent-32.md
-reports/helpers/p16-agent-34.md
-reports/helpers/p16-agent-36.md
-reports/helpers/p16-agent-37.md
-reports/helpers/p16-agent-38.md
-
-
-~~~~
-
-
-## 38. ASSISTANT (seq 442, 2027-01-01T00:49:41Z)
-
-### Reasoning
-
-b713d4ef is the older p16 branch (based on earlier tree, not 5ad3c14a) so diff includes lots of missing later slices. The relevant delta: search_collection.cpp blob differs (92c5a480 vs 5227ec73) and search_native_rules.h/cpp present in b713d4ef, absent in 5ad3c14a. Let me confirm with `git cat-file -e 5ad3c14a:src/gameplay/search_native_rules.h` and diff only those files between the two trees (they're independent hashes, so diff -u via git show). Also read p16-agent-28.md for the U10 details and original exe evidence (which addresses confirm the fix). Let me check.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git cat-file -e 5ad3c14a:src/gameplay/search_native_rules.h 2>&1; \"exists_rc=$LASTEXITCODE\"; git show b713d4ef:reports/helpers/p16-agent-28.md | Select-String -Pattern \"U10|CanAdvanceChallenge|0x144e08170|overflow|native_rules|post-closure\" -Context 1,2 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-fatal: path 'src/gameplay/search_native_rules.h' does not exist in '5ad3c14a'
-exists_rc=128
-
-> # p16 - agent-28 helper: search_runtime rebind, U02/C09 static provenance + post-closure integration verification
-  
-  ## Summary
-  
-> No scoring/result (p86), Fam/skill/level (p87), or agent-52 U10/U06/C03 scope
-  was modified; agent-52's work is present in the base `fae2a920` tree.
-  
-> **Post-closure round (2026-12-31, this session):** the owner closed p16 at
-  `5a820621`, but four helper deliveries landed after that closure and were never
-  integrated: agent-20/help-p16 `6bab24f7` (which itself contains agent-23's
-  U11/U18/U19 native rules `e5ae2141`, agent-6's independent parity harness
-> `c02784e3`, and the shipping-exe-proven U10 `CanAdvanceChallenge` overflow fix
-  `e8abe700`), plus agent-15's provenance probe `bdc25cf7`. This round integrates
-  them onto `agent-28/help-p16` (code head `7388e2b4`: `5a820621` + `6bab24f7` +
-  present. It also proves the p95 release-gate candidate `origin/agent-2/p95`
-> @ `a900566a` is missing that post-closure delta and gives the verified 5-file
-  merge recipe below (`701ecb7f` scratch merge: build 665/665, ctest 200/200).
-  
-  
-> ### Post-closure integration round (2026-12-31)
-  
-  `agent-28/help-p16` code head is `7388e2b4`; report-only update commit on top.
-    integrated by ff onto owner head; no owner work overwritten):
->   - `6992cc5e`/`e5ae2141` — agent-23 `src/gameplay/search_native_rules.{h,cpp}`
-      (recovered native U11 `SoulEnduresRecall`/`HasEscapeSpecialSoul`, U12/U18
-      BP reward interaction + `reward_effect_decision` + 10-slot map, U19
-      `NotifyFamDefeatedBySkillItem`/`GrantKeyItem`), tests
->     `test_p16_agent23_search_native_rules.cpp` (27 p06 oracle vectors + edges),
-      `reports/helpers/p16-agent-23.md`, `src/gameplay/CMakeLists.txt` target
->     `dg_search_native_rules`.
-    - `b2f47b8a`/`c02784e3` — agent-6 independent parity harness
-      `tests/gameplay/p16_agent6_search_parity_probe.cpp`,
-      (1,284 checks).
->   - `e8abe700` — U10 `native_can_advance_challenge` overflow fix in
-      `src/gameplay/search_collection.cpp` (shipping exe `0x144e08212..0x144e0823f`:
->     32-bit `win+1` wrap + 64-bit sum; base bug at `0x144e08170`),
->     `tests/gameplay/test_p16_agent20_search_native_overflow.cpp`, CTest
->     `gameplay.p16_agent20_can_advance_overflow`.
-    - `aa2fd128`/`6bab24f7` — updated `reports/helpers/p16-agent-20.md` and the
-      branch reconcile commit.
-  
-> ### Post-closure round verification (2026-12-31)
-  
-  Environment (fresh RDP): Windows, MSVC 19.44.35230.0 (VS 2022 Enterprise
-  - `ctest --test-dir work\build-p16-verify --output-on-failure -j 4` ->
->   **165/165 passed, 0 failed** (22.96 s), including the three new post-closure
->   tests `gameplay.p16_agent20_can_advance_overflow`,
->   `gameplay.p16_agent23_search_native_rules`, `gameplay.p16_agent6_search_parity`.
-    This also confirms the earlier `gameplay.p16_agent45_signed_number` red (from
-    the 160/161 pre-closure run) was fixed by owner commit `c59f5fa8`: 8/8 OK.
-> - Direct binaries: `dg_search_p16_agent20_overflow_tests.exe` -> `2/2 tests
-    passed, 0 failed checks`; `dg_search_p16_agent23_tests.exe` -> `4/4 tests
-    passed, 0 failed checks`.
-  |---|---|---|
-> | p06 oracle | `python -X utf8 tools\gameplay\p06_search_rules_oracle.py --check` | PASS, 281 vectors (U01 7, U02 
-32, U03 2, U04 21, U05 5, U06 4, U08 24, U09 21, U10 26, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35, U18 16, 
-U19 6, U20 9, U21 13) |
-  | generated data | `python -X utf8 tools\gameplay\gen_search_collection_data.py --check` | ok, 
-`search_collection_data.inc` 134,499 B up to date |
-  | p06 exe probe | `python -X utf8 tools\rev\p06_search_rules_probe.py --check --expect-json 
-analysis\rev\p06_search_rules_probe.json` | 128/128, exe pin matched |
-  Placeholder check on the search sources
-> (`src/gameplay/search_{collection,runtime,native_ru
-... [truncated 2193 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git show b713d4ef:reports/helpers/p16-agent-28.md | Select-Object -First 80", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-# p16 - agent-28 helper: search_runtime rebind, U02/C09 static provenance + post-closure integration verification
-
-## Summary
-
-Search-only helper work on `agent-28/help-p16` for task p16. The first slice
-(commit `6d8e4523`, merged into owner `origin/agent-60/p16` at `fae2a920`)
-rebound `search_runtime` soul assignments to the recovered native
-`DrawSearchAssignments` placement pipeline, mapped `SearchState` into the
-native draw context, fixed `import_profile` validation/regeneration ordering,
-and added parity tests and docs.
-
-This slice is based on `origin/agent-60/p16` @ `fae2a920` and adds fresh
-static native-exe provenance for the two remaining search U02/C09 questions:
-
-- `DrawSearchAssignments` `param3` is proven to be `bIsWon` on fresh-result
-  builds: `ByWin` passes `dl=1`, `ByLose` passes `edx=0`, through
-  `0x144e175b0 -> 0x144e2e4e0 -> BuildSearchAssignments 0x144e2a3f0 ->
-  DrawSearchAssignments 0x144e2c080`. The host mapping
-  `last_result == Lose ? 0 : 1` matches for fresh results; resumed-save search
-  (`sm+0x1f0 != 0`) takes the alternate `0x144e357c0` restore path and never
-  rebuilds assignments.
-- C09 FixedSeed branch source is proven zero: CFG must-zero dataflow over
-  `0x1444679b0` shows `r15d == 0` at `0x144468870/0x144468873/0x144468878`, so
-  the fixed branch is `srand(0)` and stores `0` at `0x14880857c`; the default
-  branch seeds `srand(low32(QPC1))` and stores `low32(QPC2)` via `0x1411a40c0`.
-
-The only open C09 caveats are whether packaged/cooked config or launch
-arguments activate the fixed branch (loose `Config\` has no such INI) and exact
-process-wide CRT `rand()` call order; callers still pass the observed
-`crt_rand_value`, and the runtime still uses the documented deterministic
-`soul_seed` for replayable host placement.
-
-No scoring/result (p86), Fam/skill/level (p87), or agent-52 U10/U06/C03 scope
-was modified; agent-52's work is present in the base `fae2a920` tree.
-
-**Post-closure round (2026-12-31, this session):** the owner closed p16 at
-`5a820621`, but four helper deliveries landed after that closure and were never
-integrated: agent-20/help-p16 `6bab24f7` (which itself contains agent-23's
-U11/U18/U19 native rules `e5ae2141`, agent-6's independent parity harness
-`c02784e3`, and the shipping-exe-proven U10 `CanAdvanceChallenge` overflow fix
-`e8abe700`), plus agent-15's provenance probe `bdc25cf7`. This round integrates
-them onto `agent-28/help-p16` (code head `7388e2b4`: `5a820621` + `6bab24f7` +
-cherry-picked `bdc25cf7`, 18 files, +7,572/-170 vs the owner head), independently
-rebuilds from scratch and re-runs the whole search matrix with the original exe
-present. It also proves the p95 release-gate candidate `origin/agent-2/p95`
-@ `a900566a` is missing that post-closure delta and gives the verified 5-file
-merge recipe below (`701ecb7f` scratch merge: build 665/665, ctest 200/200).
-
-## Findings
-
-### First slice (merged as `6d8e4523`)
-
-- **Before the rebind:** `build_soul_assignments` used host-only placement
-  (fixed spots + plain actor list + `NativeLcg32` Fisher-Yates over the catalog)
-  with no native draw pass, no Win/Lose pool split, no `SoulDropCount` /
-  `UniqueSoulDrawRate` / candidate-byte inputs, and no enum spot resolution.
-  `import_profile` regenerated assignments before acquiring state/acquired
-  counts/unlocked drinks, and comments still claimed B02 was open.
-- **Recovered placement contract (p06 U02/U03 + agent-2/agent-39):**
-  - `place_catalog_souls` runs the recovered native pipeline: guaranteed
-    fixed-spot specials (`GOLD01` level 2 / phase >= 3, `SILVER01` level 1 /
-    phase >= 3 at `WallMirror`) emitted first via recovered eligibility
-    `0x144e2f600`, independent of the mode byte; pass 1 emits `AppearOn=Lose`
-    records (`ICE01..03` at `ToiletMirror`) when the mode byte is 0; pass 2
-    emits `SoulDropCount` (3) weighted Unique draws over cooked candidate bytes
-    `{8,7,3,9}` -> `PaintingLeft`, `Paintin
-... [truncated 958 chars]
-~~~~
-
-
-## 39. ASSISTANT (seq 456, 2027-01-01T00:50:18Z)
-
-### Reasoning
-
-Confirmed source-level: canonical 5ad3c14a (built into a1b86d9f ELF and c1d9a22a PKG) lacks the p16 post-closure delta (U10 CanAdvanceChallenge overflow fix + search_native_rules U11/U18/U19 + parity harness). That's a real "known mismatch vs original exe" shipped in c1d9a22a unless the final tree/ELF is rebuilt with that delta. This is a critical truthful-signing point for p95.
-
-Let me also quickly verify the U10 bug claim from my own reading of 5ad3c14a's search_collection.cpp vs b713d4ef's fixed version (diff those two files specifically). Since the file diff between two branches might be large; let me extract `native_can_advance_challenge` function from both. Let me search in 5ad3c14a for "can_advance_challenge".
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git show 5ad3c14a:src/gameplay/search_collection.cpp | Select-String -Pattern \"can_advance_challenge|CanAdvanceChallenge\" -Context 2,14 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-
-         "5 branches; One Drink, One Chat omitted when BarDrinkUsed(); help kind BarDrink only for that option."},
-        {kRuleFamTalkChoice, "analysis/gameplay/search_rules_recovered.json", "U10 / CS_Search_FamTalk_Normal + 
-0x144e08170/0x144e13590", Confidence::Confirmed,
->        "Choice mapping verified; skipped challenge rounds use ctor skip table (5,400)/(10,800), CanAdvanceChallenge 
-gates and cost-checked AdvanceChallengeRounds mutation (U10)."},
-        {kRuleMood, "b10 search_mode.md", "§8.6 Change the Mood label", Confidence::Confirmed,
-         "SYS_05BTN_CHO_99_LEVEL1..5 -> SetChallengeBGMLevel(1..5)."},
-        {kRuleSoulAvail, "analysis/gameplay/extracted/data/souls.json", "AppearOn/AppearCondition/fixed 
-spots/RequiredCoin", Confidence::Confirmed,
-         "AppearOn omitted selects the normal pass-2 pool (U03); eligibility 0x144e2f600 incl. RequiredSoulIDs and 
-challenge shortcut recovered (U04)."},
-        {kRuleSoulPool, "analysis/gameplay/search_rules_recovered.json", "U02 / DrawSearchAssignments 0x144e2c080 + 
-BuildSearchAssignments 0x144e2a3f0", Confidence::Confirmed,
-         "Native LCG, pass1 AppearOn matrix, forward Fisher-Yates, grouped/weighted pools and draw records recovered 
-(U02); process CRT seed source remains C09/B03."},
-        {kRuleSoulAcquire, "analysis/gameplay/search_rules_recovered.json", "U04 / AcquireSoul 0x144e293e0 + soul 
-effect data", Confidence::Confirmed,
-         "Native AcquireSoul recovered: coin clamp, acquired count, recent cap 5, pending-list gate 0x144e36370, key 
-grants, skill rank-up (U04); battle-side effect aggregation caveat C05 (U11)."},
-        {kRuleSoulReject, "b10 search_mode.md", "§8.3 BP_InteractObjectReward.OnReject", Confidence::Low,
-         "Reject handled by Blueprint function with no exported script body."},
-        {kRuleKeyGrant, "analysis/gameplay/extracted/data/key_items.json", 
-"KeyItemID/UnlockDrinksOnFirstGrant/GrantOnFamDefeatedBy", Confidence::High,
-         "First grant unlocks DA_Drink_0120 for Goddess Fragment; NotifyFamDefeatedBySkillItem 0x144e2f190 scans the 
-TSet and OR-accumulates GrantKeyItem (U19); battle caller wiring external."},
-        {kRuleKeyLost, "analysis/gameplay/search_rules_recovered.json", "U20 / TryAdvanceGameLevelOnRoundStart 
-0x144e35b20 + DA_GameLevel_03.KeyItemsLostOnLevelStart", Confidence::Confirmed,
-         "Silver and Gold stripped on entry to L3 by TryAdvanceGameLevelOnRoundStart 0x144e35b20 (U20)."},
-         {kRuleSoulPool, kRuleSoulAvail}},
-        {"U10", "Challenge skip/advance rounds, coin costs, and gates",
->        "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at 
-+0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player 
-level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, 
-(win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 inlines the same gates before mutating (data!=null, 
-max_level>1, level==max_level, record present/enabled, GetSkipCost(N)==costArg, win+1>=1, N>0, costArg>=0, 
-coins>=costArg, required_wins>0, (int64)(win+1)+N<=(int64)required_wins), then deducts costArg, 
-SetLevelWinCount(win+N), clears +0x1dc/+0x1e0 and marks +0x41a=1. Command default Count=5 at cmd+0x98; cooked 
-ChallengeSkipOptions has 0 entries (ctor-injected table).",
->        
-"native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds 
-implement the recovered native logic; native_advance_challenge_rounds enforces every inline gate with explicit reasons 
-and leaves the player untouched on reject; make_native_challenge_data maps DA_GameLevel_* (level 5 required win count 
-99) with defaults. execute_fam_talk_choice default advance uses the recovered skip table, gates, 5/10 mutation and 
-coin gate; build_fam_talk_choices consumes recovered condition flags cha
-... [truncated 3977 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git show b713d4ef:src/gameplay/search_collection.cpp | Select-String -Pattern \"can_advance_challenge|CanAdvanceChallenge\" -Context 2,22 | Select-Object -First 50", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-
-         "5 branches; One Drink, One Chat omitted when BarDrinkUsed(); help kind BarDrink only for that option."},
-        {kRuleFamTalkChoice, "analysis/gameplay/search_rules_recovered.json", "U10 / CS_Search_FamTalk_Normal + 
-0x144e08170/0x144e13590", Confidence::Confirmed,
->        "Choice mapping verified; skipped challenge rounds use ctor skip table (5,400)/(10,800), CanAdvanceChallenge 
-gates and cost-checked AdvanceChallengeRounds mutation (U10)."},
-        {kRuleMood, "b10 search_mode.md", "§8.6 Change the Mood label", Confidence::Confirmed,
-         "SYS_05BTN_CHO_99_LEVEL1..5 -> SetChallengeBGMLevel(1..5)."},
-        {kRuleSoulAvail, "analysis/gameplay/extracted/data/souls.json", "AppearOn/AppearCondition/fixed 
-spots/RequiredCoin", Confidence::Confirmed,
-         "AppearOn omitted selects the normal pass-2 pool (U03); eligibility 0x144e2f600 incl. RequiredSoulIDs and 
-challenge shortcut recovered (U04)."},
-        {kRuleSoulPool, "analysis/gameplay/search_rules_recovered.json", "U02 / DrawSearchAssignments 0x144e2c080 + 
-BuildSearchAssignments 0x144e2a3f0", Confidence::Confirmed,
-         "Native LCG, pass1 AppearOn matrix, forward Fisher-Yates, grouped/weighted pools and draw records recovered 
-(U02); process CRT seed source remains C09/B03."},
-        {kRuleSoulAcquire, "analysis/gameplay/search_rules_recovered.json", "U04 / AcquireSoul 0x144e293e0 + soul 
-effect data", Confidence::Confirmed,
-         "Native AcquireSoul recovered: coin clamp, acquired count, recent cap 5, pending-list gate 0x144e36370, key 
-grants, skill rank-up (U04); battle-side effect aggregation caveat C05 (U11)."},
-        {kRuleSoulReject, "b10 search_mode.md", "§8.3 BP_InteractObjectReward.OnReject", Confidence::Low,
-         "Reject handled by Blueprint function with no exported script body."},
-        {kRuleKeyGrant, "analysis/gameplay/extracted/data/key_items.json", 
-"KeyItemID/UnlockDrinksOnFirstGrant/GrantOnFamDefeatedBy", Confidence::High,
-         "First grant unlocks DA_Drink_0120 for Goddess Fragment; NotifyFamDefeatedBySkillItem 0x144e2f190 scans the 
-TSet and OR-accumulates GrantKeyItem (U19); battle caller wiring external."},
-        {kRuleKeyLost, "analysis/gameplay/search_rules_recovered.json", "U20 / TryAdvanceGameLevelOnRoundStart 
-0x144e35b20 + DA_GameLevel_03.KeyItemsLostOnLevelStart", Confidence::Confirmed,
-         "Silver and Gold stripped on entry to L3 by TryAdvanceGameLevelOnRoundStart 0x144e35b20 (U20)."},
-        {kRuleKeyReturned, "analysis/gameplay/search_rules_recovered.json", "U20 / GatherReturnKeys 0x144e2b060 + 
-ReturnKeyItemOnCurrentWin 0x144e35a30", Confidence::Confirmed,
-         "Silver and Gold returned when win count reaches 3; target = win_count + (ClearedRound < CurrentRound), 
-queued in transient soul+0xe8 (U20)."},
-        {kRuleLevel, "analysis/gameplay/search_rules_recovered.json", "U15/U20 / LevelAdvanceGate 0x144e2e820 + 
-ApproveLevelAdvance 0x144e29b80", Confidence::Confirmed,
-         "LevelAdvanceGate 0x144e2e820 approval/win-count gate, ApproveLevelAdvance 0x144e29b80 and 
-TryAdvanceGameLevelOnRoundStart 0x144e35b20 key stripping recovered (U15/U20)."},
-    };
-    return table;
-  }
-  
-         {kRuleSoulPool, kRuleSoulAvail}},
-        {"U10", "Challenge skip/advance rounds, coin costs, and gates",
->        "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at 
-+0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player 
-level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, 
-(win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 inlines the same gates before mutating (data!=null, 
-max_level>1, level==max_level, record present/enabled, GetSkipCost(N)==costArg, win+1>=1, N>0, costArg>=0, 
-coins>=costArg, required_wins>0, (int64)(win+1)+N<=(int64)required_wins), then deducts costArg, 
-... [truncated 6633 chars]
-~~~~
-
-
-## 40. ASSISTANT (seq 470, 2027-01-01T00:51:07Z)
-
-### Reasoning
-
-Let me see the rest of the function in both to characterize the exact difference (32-bit wrap vs 64-bit). Then continue with build check and other tasks.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; \"=== 5ad3c14a (shipped ELF a1b86d9f) ===\"; $a = git show 5ad3c14a:src/gameplay/search_collection.cpp; $i = ($a | Select-String -Pattern \"^bool native_can_advance_challenge\" | Select-Object -First 1).LineNumber; $a[($i-1)..($i+28)]; \"=== b713d4ef (p16 post-closure) ===\"; $b = git show b713d4ef:src/gameplay/search_collection.cpp; $j = ($b | Select-String -Pattern \"^bool native_can_advance_challenge\" | Select-Object -First 1).LineNumber; $b[($j-1)..($j+32)]", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-=== 5ad3c14a (shipped ELF a1b86d9f) ===
-bool native_can_advance_challenge(const NativeChallengePlayer& player,
-                                  const NativeChallengeData* data, int rounds) {
-  // 0x144e08170 gates: max_level>1, level==max_level, record exists, skip cost
-  // exists and >=0, record enabled, win+1>=1, N>0, coins>=cost, required_wins>0,
-  // (win+1)+N <= required_wins.
-  if (data == nullptr) return false;
-  if (data->max_level <= 1) return false;
-  if (player.level != data->max_level) return false;
-  const auto it = data->records.find(data->max_level);
-  if (it == data->records.end()) return false;
-  int cost = 0;
-  if (!find_skip_cost_impl(it->second, rounds, cost)) return false;
-  if (cost < 0) return false;
-  if (!it->second.enabled) return false;
-  const int win = player.win_count;
-  if (win + 1 < 1) return false;
-  if (rounds <= 0) return false;
-  if (player.coins < cost) return false;
-  if (it->second.required_wins <= 0) return false;
-  if ((win + 1) + rounds > it->second.required_wins) return false;
-  return true;
-}
-
-NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
-                                                            const NativeChallengeData* data,
-                                                            int rounds, int cost_arg) {
-  // 0x144e13590: inlines the challenge gates before mutating. Every failure
-  // returns al=0 with no state change and an explicit reason:
-  //   0x144e135ad call 0x144480680 (DemoBuild: xor al,al; ret -> dead gate)
-  //   0x144e135ba data != null; 0x144e135ca data->max_level > 1
-=== b713d4ef (p16 post-closure) ===
-bool native_can_advance_challenge(const NativeChallengePlayer& player,
-                                  const NativeChallengeData* data, int rounds) {
-  // 0x144e08170 gates: max_level>1, level==max_level, record exists, skip cost
-  // exists and >=0, record enabled, win+1>=1, N>0, coins>=cost, required_wins>0,
-  // (win+1)+N <= required_wins.
-  if (data == nullptr) return false;
-  if (data->max_level <= 1) return false;
-  if (player.level != data->max_level) return false;
-  const auto it = data->records.find(data->max_level);
-  if (it == data->records.end()) return false;
-  int cost = 0;
-  if (!find_skip_cost_impl(it->second, rounds, cost)) return false;
-  if (cost < 0) return false;
-  if (!it->second.enabled) return false;
-  // 0x144e08212..0x144e0823f (re-verified from the shipping exe):
-  //   144e08212  mov eax, [rdi+0x274]   ; win
-  //   144e08218  inc eax                ; 32-bit wrap of win+1
-  //   144e0821a  cmp eax, 1
-  //   144e0821d  jl  fail               ; signed win+1 < 1 -> fail
-  //   ...
-  //   144e08236  movsxd rcx, eax        ; sign-extend wrapped win+1 to i64
-  //   144e08239  add rcx, rbx           ; + sign-extended rounds (i64)
-  //   144e0823c  cmp rcx, rdx           ; vs sign-extended required_wins
-  //   144e0823f  jg  fail               ; signed 64-bit compare
-  // Use explicit wrap + 64-bit arithmetic so signed overflow UB cannot fold
-  // the gate (Release g++ previously folded win+1<1 to win<0 and wrapped the
-  // sum in 32 bits; see p16-agent-6 parity and p16-agent-20 helper report).
-  const std::uint32_t win_plus_one_bits =
-      static_cast<std::uint32_t>(player.win_count) + 1u;
-  int win_plus_one = 0;
-  std::memcpy(&win_plus_one, &win_plus_one_bits, sizeof(win_plus_one));
-  if (win_plus_one < 1) return false;
-  if (rounds <= 0) return false;
-  if (player.coins < cost) return false;
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a24\\work\\p95_a24\\host_build.log -Tail 3 -ErrorAction SilentlyContinue; Get-Content C:\\dgps4-a24\\work\\p95_a24\\chat_p93.txt -ErrorAction SilentlyContinue | Select-Object -Last 6", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-[408/658] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_framework.cpp.obj
-[409/658] Building CXX object tests/CMakeFiles/dg_story_tests.dir/test_story.cpp.obj
-[410/658] Building CXX object tests/CMakeFiles/dg_fam_integration_tests.dir/test_framework.cpp.obj
-[411/658] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/__/__/src/input/ps4_input.cpp.obj
-
-~~~~
-
-
-## 41. ASSISTANT (seq 484, 2027-01-01T00:51:49Z)
-
-### Reasoning
-
-Confirmed the U10 delta clearly: 5ad3c14a uses `int win`, `if (win + 1 < 1)` and `(win + 1) + rounds` in 32-bit signed arithmetic -> UB/signed overflow fold; p16 fix uses 32-bit wrap + 64-bit compare to match shipping exe 0x144e08212..3f. So canonical tree 5ad3c14a ships the pre-fix version.
-
-Now let me check build again in a bit; meanwhile also verify p20 golden mismatch on canonical tree directly: run the p20 golden check tool if it's pure Python? Let me search for check-golden tooling and golden in tree. Let me look at reports/helpers/p95-agent-31.md? Not present in 5ad3c14a (helper branch). Let me search the canonical tree for p20 golden file and check tool.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Get-ChildItem analysis\\parity -ErrorAction SilentlyContinue | Select-Object Name,Length | Select-Object -First 20; Get-ChildItem tools -Recurse -Filter \"*p20*\" | Select-Object -ExpandProperty FullName | Select-Object -First 12; Select-String -Path analysis\\parity\\*.json -Pattern \"8b579471|p20_trace|golden\" -ErrorAction SilentlyContinue | Select-Object -First 8", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                                       Length
-----                                       ------
-p89_live_capture_a34                       
-p89_port_replays                           
-p89_port_traces                            
-p20_agent21_reference_flow_evidence.json   7959
-p20_agent31_boot_harness_probe.json        8514
-p20_agent31_edge_flows.json                3035
-p20_agent31_full_run_acceptance.json       10041
-p20_agent35_acceptance_audit.json          38222
-p20_agent35_verification.json              53331
-p20_agent47_p86_scoring_flow_evidence.json 5960
-p20_agent7_trace_tool_evidence.json        4029
-p20_agent9_host_integration.json           27151
-p20_agent9_trace_pre_p86.jsonl             98170
-p20_av_cue_table.json                      25213
-p20_full_playthrough.trace.jsonl           99102
-p20_original_goldens.json                  26274
-p20_trace_golden.json                      2595
-p89_gate_report.json                       14155
-p89_live_original_capture_a34.json         32378
-p89_port_vs_original.json                  32542
-C:\dgps4-a24\work\p95_a24\cand\tools\parity\p20_agent21_reference_flow
-C:\dgps4-a24\work\p95_a24\cand\tools\parity\p20_agent31_acceptance.py
-C:\dgps4-a24\work\p95_a24\cand\tools\parity\p20_agent47_scoring_flow_audit.py
-C:\dgps4-a24\work\p95_a24\cand\tools\parity\p20_agent9_host_integration_check.py
-C:\dgps4-a24\work\p95_a24\cand\tools\parity\p20_build_av_cue_table.py
-C:\dgps4-a24\work\p95_a24\cand\tools\parity\p20_trace_tool.py
-C:\dgps4-a24\work\p95_a24\cand\tools\qa\p20_agent35_acceptance_audit.py
-C:\dgps4-a24\work\p95_a24\cand\tools\qa\p20_agent35_verify.py
-                                           1
-                                           1
-                                           1
-                                           1
-                                           1
-                                           1
-                                           1
-                                           1
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; git log --oneline a900566a..5ad3c14a | Select-Object -First 15; \"count:\"; (git log --oneline a900566a..5ad3c14a | Measure-Object).Count; \"p95.md on agent-2/p95:\"; git cat-file -e origin/agent-2/p95:reports/tasks/p95.md 2>&1; \"p93.md exists in 5ad3c14a:\"; git cat-file -e 5ad3c14a:reports/tasks/p93.md 2>&1; \"p16 / p92 / p91 reports:\"; foreach ($f in @('reports/tasks/p16.md','reports/tasks/p91.md','reports/tasks/p92.md','reports/tasks/p20.md','reports/tasks/p87.md','reports/tasks/p86.md')) { $x = git cat-file -e \"5ad3c14a:$f\" 2>&1; \"$f exists=$($LASTEXITCODE -eq 0)\" }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cebb58d5001RNtKt7Hk2XMjpk).
-PID: 5460
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2cebb58d5001RNtKt7Hk2XMjpk.out
-
-The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-
-## 42. ASSISTANT (seq 498, 2027-01-01T00:52:55Z)
-
-### Reasoning
-
-Second command went to background oddly (git cat-file maybe slow?). Whatever, it will finish. Let me check p20 golden content quickly and the p20_trace_tool check command. Read analysis/parity/p20_trace_golden.json.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Get-Content analysis\\parity\\p20_trace_golden.json -TotalCount 40; python tools\\parity\\p20_trace_tool.py --help 2>&1 | Select-Object -First 20", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
-~~~~
-
-Output:
-
-~~~~
-{
-  "covered_screens": [
-    "boot",
-    "title",
-    "menu",
-    "bar_round",
-    "search",
-    "result",
-    "pause",
-    "settings",
-    "save",
-    "load"
-  ],
-  "cues": {
-    "audio": 14,
-    "event": 557,
-    "input": 39,
-    "save": 8,
-    "ui": 32,
-    "video": 2
+ "schema": "dgps4.p95.agent24.tag_provenance.v1",
+ "generated_utc": "2027-01-01T01:22:15Z",
+ "tag": "ps4-fake-pkg-v2.1",
+ "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+ "tag_parent": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+ "tag_commit_subject": "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report",
+ "declared_source_commit_in_final_delivery_json": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+ "final_delivery_json_sha256": null,
+ "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+ "source_commit_is_ancestor_of_tag": false,
+ "tag_is_ancestor_of_source_commit": false,
+ "commits_tag_behind_source": 260,
+ "commits_tag_behind_owner_tip_393df311": 262,
+ "commits_source_ahead_after_tag": 1,
+ "file_count_tag": 1588,
+ "file_count_source_5ad3c14a": 2821,
+ "file_count_owner_tip_393df311": 2823,
+ "missing_key_files_at_tag": [],
+ "stale_blobs_at_tag": {
+  "src/gameplay/search_collection.cpp": {
+   "tag": "3c9eb41531db55bce681ad66df16dfd918ab14f6",
+   "source_5ad3c14a": "92c5a4807e6ecfba413a1e79473aeafb73b522c8",
+   "identical": false
   },
-  "header_screens": [
-    "boot",
-    "title",
-    "menu",
-    "bar_round",
-    "gameplay",
-    "search",
-    "result",
-    "save",
-    "load",
-    "settings",
-    "pause",
-    "video"
-  ],
-  "label": "p20.full_playthrough",
-  "record_counts": {
-    "audio": 14,
-    "event": 557,
-    "header": 1,
-usage: p20_trace_tool.py [-h]
-                         {validate,determinism,golden,check-golden,record} ...
-
-p20 host full-playthrough trace tool (dg-parity-trace-v1 profile)
-
-positional arguments:
-  {validate,determinism,golden,check-golden,record}
-    validate            validate a p20 host playthrough trace
-    determinism         compare >=2 traces byte-for-byte
-    golden              write a p20 golden summary for a passing trace
-    check-golden        verify a trace against a p20 golden summary
-    record              run an emitter multiple times; require identical valid
-                        traces
-
-options:
-  -h, --help            show this help message and exit
+  "src/ps4_app/ps4_entry.cpp": {
+   "tag": "03cc01ae64edd94a89d91137a56fcf0102a7c2db",
+   "source_5ad3c14a": "9d8061bd4693b92bd1872736d79a1d5300acd382",
+   "identical": false
+  },
+  "CMakeLists.txt": {
+   "tag": "9fee014309e095a9bad76fbe
+{'data/gameplay/index.json': {'5ad3c14a': '7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686', '393df311': 'ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb'}, 'analysis/gameplay/gameplay_fragment.json': {'5ad3c14a': 'd1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c', '393df311': '75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2'}, 'data/gameplay/config.json': {'5ad3c14a': '6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019', '393df311': '175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77'}}
 
 ~~~~
 
 
-## 43. ASSISTANT (seq 508, 2027-01-01T00:53:26Z)
+## 37. ASSISTANT (seq 448, 2027-01-01T01:22:20Z)
 
 ### Reasoning
 
-The committed trace analysis/parity/p20_full_playthrough.trace.jsonl (99,102 B) — which trace hash is it? Let me sha256 it and compare to golden in p20_trace_golden.json (likely 8b579471). Then run `check-golden` on the committed trace against the committed golden. Notice ctest includes a p20 golden test that presumably passes because it uses committed trace. The fresh deterministic playthrough on 5ad3c14a produces 47417b66 (733 rec) vs committed 8b579471 (which might be 732 rec). Let me inspect.
+Bug in my generator: `missing_key_files_at_tag` is empty because I ran `git ls-tree tag -- path` via `blob()` which uses `git rev-parse f'{rev}:{path}'` -> returns None on absent, so it should have been added... Wait: "missing_key_files_at_tag": [] — that means blob() returned non-None for all? Let me check: `git rev-parse 35e15dee:src/gameplay/fam_rules.cpp` — if absent, rev-parse prints the arg? Actually `git rev-parse <rev>:<path>` on missing path prints error to stderr and exits 128, stdout empty; gs returns stdout.strip() = '' → falsy → should append. Hmm but earlier my check `git ls-tree 35e15dee -- src/gameplay/fam_rules.cpp` was empty (ABSENT). Why didn't it append? Let me test the `blob()` function: maybe `git rev-parse` outputs `35e15dee:src/gameplay/fam_rules.cpp` (the input) to stdout for unknown? Yes! `git rev-parse` echoes unknown args to stdout before "fatal: ...". So blob() returned f"{rev}:{path}" string (truthy). Need to fix: use `git cat-file -e` or check format `^[0-9a-f]{40}$`. Let me fix the script to only accept 40-hex and regenerate. Also `stale_blobs_at_tag` used blob(tag,p) which returned echoed string for missing ones... but the 5 paths listed exist at tag, so those were fine. Only missing_key_files affected. Let me fix and rerun (fast, though ls-tree -r for file counts is slow ~10s each; keep but it's cached? It took ~30s total earlier. Fine).
+
+Also let me add `final_delivery_json_sha256` computed from the tag's blob via `git cat-file blob 35e15dee:reports/evidence/p93/final_delivery.json` instead of disk. And missing key file list.
+
+Let me patch the script with edit and rerun.
+
+### Text
+
+The `blob()` helper echoed missing paths via `git rev-parse`; let me fix it to validate 40-hex SHAs and regenerate.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "def blob(rev, path):\n    v = gs('rev-parse', '--verify', '--quiet', f'{rev}:{path}')\n    return v if len(v) == 40 and all(ch in '0123456789abcdef' for ch in v) else None\n\ndef tagfile_sha(rev, path):\n    r = subprocess.run(['git', '-C', REPO, 'show', f'{rev}:{path}'], capture_output=True)\n    return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None", "oldString": "def blob(rev, path):\n    return gs('rev-parse', f'{rev}:{path}') or None", "path": "C:\\dgps4-a24\\work\\p95_a24\\make_evidence.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited work/p95_a24/make_evidence.py (1 replacement)
+~~~~
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "    'final_delivery_json_sha256_at_tag': tagfile_sha(tag, 'reports/evidence/p93/final_delivery.json'),", "oldString": "    'final_delivery_json_sha256': sha(os.path.join(WORK, 'cand393', 'reports', 'evidence', 'p93', 'final_delivery.json')) if os.path.exists(os.path.join(WORK, 'cand393', 'reports', 'evidence', 'p93', 'final_delivery.json')) else None,", "path": "C:\\dgps4-a24\\work\\p95_a24\\make_evidence.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited work/p95_a24/make_evidence.py (1 replacement)
+~~~~
+
+
+## 38. ASSISTANT (seq 464, 2027-01-01T01:22:26Z)
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; (Get-FileHash analysis\\parity\\p20_full_playthrough.trace.jsonl -Algorithm SHA256).Hash.ToLower(); python -c \"import json; g=json.load(open(r'analysis\\parity\\p20_trace_golden.json')); print({k:v for k,v in g.items() if k not in ('header_screens','covered_screens','screens','cues')})\" | Select-Object -First 15; python tools\\parity\\p20_trace_tool.py check-golden --help 2>&1 | Select-Object -First 15", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
+{"command": "cd C:\\dgps4-a24; python work\\p95_a24\\make_evidence.py; python -c \"\nimport json\nt=json.load(open(r'repo/reports/evidence/p95/agent24/tag_v21_provenance.json',encoding='utf-8'))\nprint('missing',t['missing_key_files_at_tag'])\nprint('fdl sha',t['final_delivery_json_sha256_at_tag'])\nprint({k:v['identical'] for k,v in t['stale_blobs_at_tag'].items()})\nr=json.load(open(r'repo/reports/evidence/p95/agent24/gate_rerun_393df311.json',encoding='utf-8'))\nprint('bundle',r['committed_bundle'])\n\"", "timeout": 180000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8
-{'label': 'p20.full_playthrough', 'record_counts': {'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}, 'records': 732, 'required_screens': ['boot', 'title', 'menu', 'bar_round', 'search', 'result', 'pause', 'settings', 'save', 'load'], 'save_load': {'loads': [{'sha256': '7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7', 'size': 5752, 'slot': 'GameData'}, {'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869, 'slot': 'SystemData'}, {'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464, 'slot': 'settings'}], 'matches': [{'sha256': '7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7', 'size': 5752, 'slot': 'GameData'}, {'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869, 'slot': 'SystemData'}, {'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464, 'slot': 'settings'}], 'saves': [{'sha256': '7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7', 'size': 5752, 'slot': 'GameData'}, {'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869, 'slot': 'SystemData'}, {'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464, 'slot': 'settings'}]}, 'scenario': 'p20.full_playthrough', 'schema': 'dg-p20-trace-golden-v1', 'source': 'port', 'tick_rate': 60, 'tool_version': 'p20-trace-tool-v1', 'trace_bytes': 99102, 'trace_sha256': '8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8'}
-usage: p20_trace_tool.py check-golden [-h] --trace TRACE --golden GOLDEN
-                                      [--json] [--out OUT]
+written evidence:
+gate393_final_verdict.json 25805 5a7c1892e6243dee
+gate393_p30_ref.json 8136 f5d721ac69a907b4
+gate393_placeholders.json 3497 a0d6cbb85f6409db
+gate393_truth_gate.json 12141 ae3535e46f177f5c
+gate_rerun_393df311.json 6768 949a82f180911cef
+regression_393df311_pins.json 1919 bb1b7ddc32c8a758
+tag_v21_provenance.json 2443 8e3e38da0645c773
+missing ['tools/ps4/release_gate/release_gate.py', 'src/gameplay/fam_rules.cpp', 'reports/tasks/p95.md', 'reports/tasks/p87.md', 'src/ps4_app/runtime_engine.cpp', 'src/ps4_app/runtime_engine.h']
+fdl sha 4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a
+{'src/gameplay/search_collection.cpp': False, 'src/ps4_app/ps4_entry.cpp': False, 'CMakeLists.txt': False, 'docs/ps4/release_signoff.md': False, 'data/gameplay/fam_rules.json': True}
+bundle {'components_schema': 'dgps4.p85.release-gate-components.v1', 'generated_utc': '2026-12-30T15:41:38Z', 'evidence_manifest_files': 36, 'components_sha256': '274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937', 'evidence_manifest_sha256': 'e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2', 'committed_final_verdict_sha256': '8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304', 'note': 'p85-era bundle; committed final_verdict sha256 8f615b4d... identical to p85 f32138b4 verdict; contradicts live strict placeholder scan PASS 0/292 and live ctest 198/198'}
+
+~~~~
+
+
+## 39. ASSISTANT (seq 472, 2027-01-01T01:22:30Z)
+
+### Reasoning
+
+Evidence JSONs are good. Now write the report `repo/reports/helpers/p95-agent-24.md`. Must have `## Summary`, `## Changes`, `## Verification`, >= 400 bytes, no unchecked `- [ ]` boxes. Include exact commands/outputs/hashes, mismatch lists, bugs, truthful verdict (BLOCKED). Also mention P93-09 row payload/staging audit results (carry-over, already delivered on agent-24/help-p93) and the crash-fix closure status.
+
+Let me write it carefully and concisely but complete.
+
+Key facts to include:
+- Agent 24, p95 helper round: branch agent-24/help-p95.
+- Own split row P93-09 (payload/staging vs original assets) already delivered on agent-24/help-p93 @b5653c14 (payload auditor PASS 32/32 canonical c1d9a22a; interim FAIL). Carried into p95 final gate: canonical payload closure verified in p93 audit + peers; no new payload defect in c1d9a22a; residual issues: repo tree manifest stale 1df0c144 vs shipped 370f53cf (already flagged by a17/a28/a49), p16 delta + OpenH264 off in ELF a1b86d9f.
+- Candidate under test: origin/agent-2/p95 @393df311 (owner tip at 01:01:48Z), clean detached worktree C:\dgps4-a24\work\p95_a24\cand393.
+- Commands and results:
+  - release_gate.py: rc 2 BLOCKED, 15 blockers, release_ready false, tree head 393df311 dirty false; components {evidence_integrity PASS, host_build_tests PASS, release_artifacts BLOCKED, parity_original BLOCKED, no_placeholder FAIL, device_evaluator_machinery PASS, signoff_truth PASS, release_pipeline PASS, p28_runtime BLOCKED, p29_device_markers PASS, p30_release BLOCKED, p31_hardware_attempt PASS, p34_performance PASS, docs_claims BLOCKED}; console 0 PASS / 12 PENDING / 0 FAIL.
+  - Committed bundle stale: components.json generated 2026-12-30T15:41:38Z; 36 manifest files; sha256 components 274edaa3..., manifest e50cc314..., committed final_verdict 8f615b4d... (identical to p85 verdict); content says 85 placeholder findings vs live 0/292; says ctest 144/144 vs live 198/198; says PKG v2 796913c1 vs published c1d9a22a; says p28 WIP vs present in 393df311 (runtime_engine.cpp/h, reports/tasks/p28.md, docs/ps4/runtime_entry_v2.md present). → the 15 blockers are stale w.r.t. the pushed tree; owner refresh required. Gate is fail-closed → BLOCKED is the truthful outcome.
+  - release_truth_gate.py --root . --with-device-selftest --json --out: rc 3, status pending, exit 3, truth_error_count 0, pending_rows 12, verified_passes 0, doc_counts pass 0/pending 12/fail 0/unknown 0, device selftest 116/116, static_marker_all_full/covered true. → truthful, not release-signed-off.
+  - verify_p30_release.py --reference-dir analysis/bundle_v2: rc 0, mode reference, PASS 37/37 failed 0, ref bundle-uniform720-v2 files manifest e74af7a2, SHA256SUMS 294a0307, lock f5ca5af2, index aa97b981, totals 10 packs 2,444,803,422 B + 85 loose 118,386,369 B = 2,563,189,791 B.
+  - check_wave5_no_placeholders.py --root . --strict: rc 0, PASS strict=true, rules 10, rules_triggered 0/10, blockers 0, warnings 0, findings 0, files_scanned 292.
+  - Clean host build & ctest on 5ad3c14a (declared artifact source; same C++/CMake/tests blobs as 393df311): 660 ninja steps rc 0 (MinGW g++ 14.2 / CMake 3.31.6 / Ninja 1.13.2 from earlier session build log — hmm I should be careful: the build was configured earlier in season 3; the compiler version: from release_gate.log p85 text says g++ 14.2.0; my build used whatever cmake configured; let me not state compiler version unless verified. I can check build/CMakeCache.txt CMAKE_CXX_COMPILER quickly, or omit. I'll state "clean configure + 660 ninja steps rc0 (build dir C:\dgps4-a24\work\p95_a24\build, CMAKE_HOME_DIRECTORY=cand = 5ad3c14a)". ctest: 198/198 passed, 0 failed, 37.23 s.
+  - Note: `git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake` is empty. But 393df311 refreshes data/gameplay/*.json pins + analysis/gameplay/gameplay_fragment.json, which breaks hardcoded test pins:
+    - dg_bar_runtime_tests: tests/test_bar_runtime.cpp:496/497 hardcodes old censusSha256 abc965127d999ae1... vs config.json source.censusSha256 bd61f6a789985ae3... → agent-3 reproduced 197/198 ctest failing with "mutation target not found in config: censusSha256:abc96512...". Static reproduction: old pin in test=true, new pin in test=false.
+    - tests/assets/test_compile_gameplay_data.py hardcodes old 7599992a/d1ce65b0/97069611/abc96512 vs new index.json ce1c8587, fragment 75ca8457, config 175e363c → agent-3 reproduced 4/22 FAIL.
+    - sha256 pairs: index 5ad 7599992a... vs 393 ce1c8587...; fragment d1ce65b0... vs 75ca8457...; config 6e3e8cdd... vs 175e363c...
+    - Therefore 393df311 as pushed is NOT green (ctest expected 197/198; python asset tests 4/22 fail), while 5ad3c14a is green 198/198. Published artifact c1d9a22a staged 5ad3c14a data (not 393df311 data).
+- Release tag provenance defect:
+  - tag ps4-fake-pkg-v2.1 = commit 35e15dee (not annotated/lightweight) parent a8fc9f2a; final_delivery.json (blob sha 4bdaa760...) declares source_commit 5ad3c14a; merge-base = a8fc9f2a; 5ad3c14a is NOT ancestor of tag; tag is ancestor of 5ad3c14a (260 commits behind 5ad3c14a; 262 behind 393df311); rev-list 5ad3c14a..35e15dee = 1.
+  - file counts: tag 1588 vs 5ad3c14a 2821 vs 393df311 2823; diff 5ad3c14a→tag: 22 added, 1255 deleted, 235 modified.
+  - Missing key files at tag: tools/ps4/release_gate/release_gate.py, src/gameplay/fam_rules.cpp, reports/tasks/p95.md, reports/tasks/p87.md, src/ps4_app/runtime_engine.cpp, src/ps4_app/runtime_engine.h.
+  - Stale blobs at tag vs 5ad3c14a: search_collection.cpp 3c9eb415 vs 92c5a480; ps4_entry.cpp 03cc01ae vs 9d8061bd; CMakeLists 9fee0143 vs 5fe7a73d; docs/ps4/release_signoff.md 7e258699 vs d4898e02. fam_rules.json identical ce674859 (then 393 changed to ca48b003).
+  - So release tag cannot rebuild declared artifact; origin/agent-51/p93 later head d8d0a25f ("p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance") does not fix tag (tag still 35e15dee at 01:2xZ).
+- Crash-fix closure:
+  - Official package c1d9a22a on mIkbc6ge (mirrors shdjU7So/bIQhZEZ8), payload PASS 32/32 in my p93 audit on a30 extracted tree: 422 files, 421/421 required, 321/321 extras = 191,388,946 B, 3/3 boot pins f65d1295/f393fbe3/a706f8b9, 3× uniform720 manifest 370f53cf (292,017 B, pack_digest a670e088, 85/85 1280x720), 7/7 shaders 8cfd506e, ELF a1b86d9f clean (0 host tokens, 1 NUL /app0/assets/shaders), eboot 38ff5b9e.
+  - Interim 6c411665 payload FAIL: missing 3 boot pins, stale action-policy manifest 1df0c144, 136 video semantic mismatches, wrong pack digest. Peer executed boot slices: final reaches title ticks=2482 trace f476557f2ade1144; interim / final-minus-3-pins -> AssetMissing Boot.umap trace 8aa089cfd8f274bd. Crash root cause fixed in artifact (host-side/static). NOT console-verified: 0/12 PENDING.
+  - Published artifact gaps: lacks p16 delta b713d4ef (U10 CanAdvanceChallenge overflow; peer a19/a3 verified vs original exe 0x144e0812..41) and OPENH264=OFF; corrected PKGs 515bfc8f (ELF 9f39fd06) / 961a4c82 (ELF 881542f9 +p16+OpenH264) built on a45 but not published; owner decision pending.
+- 15-blocker closure table (my assessment on 393df311 + 5ad3c14a):
+  1 release_artifacts PKG v2 embeds 796913c1 → PARTIAL (v2.1 c1d9a22a published/ELF a1b86d9f, but evidence bundle still p85 and tag provenance defect; gate not refreshed) 
+  2 console 0/12 → OPEN (truth gate 0 PASS / 12 PENDING)
+  3 parity_original 0 goldens / 0 pairs → PARTIAL (p88 originals captured but 0/57 full-frame PASS per peers; p20 golden stale; not closed)
+  4 parity_original p14 tool not merged → OPEN (tools/ps4/p14 absent in 393df311)
+  5 no_placeholder 85 findings → CLOSED (live strict PASS 0 findings / 292 files; bundle stale)
+  6-9 p28_runtime WIP/no report/no RuntimeEngine/no modules/no runtime_engine → CLOSED in tree (runtime_engine.cpp/h, reports/tasks/p28.md, docs/ps4/runtime_entry_v2.md present at 393df311; peers p91 6d4211a ancestor/tests pass) — though bundle still says BLOCKED
+  10 p30_release v2.1 repack required → PARTIAL (c1d9a22a single-file v2.1 exists & payload verified, p30 single-file PASS 160/160 per p93 report; not recorded in gate bundle; p16/OpenH264 gaps)
+  11 p30 agent-4/p30 unmerged into main → OPEN on origin/main (main = 71fa26fe fleet-stats commits; no wave5 port merged)
+  12 docs 0/12 console PASS → OPEN
+  13 docs register branch-local/main stale → OPEN on main
+  14 docs 66-items dispositions → PARTIAL/OPEN (not re-audited in this run)
+  15 parity+no-placeholder criteria unmet → PARTIAL (no-placeholder now PASS; parity unmet)
+  Totals: 6 CLOSED (B05-B09) / 4 PARTIAL (B01,B03,B10,B15) / 5 OPEN (B02,B04,B11,B12,B13,B14?) — wait that's B02,B04,B11,B12,B13,B14 = 6 open + 4 partial + 6 closed = 16. Let me recount 15 items:
+   1 PARTIAL
+   2 OPEN
+   3 PARTIAL
+   4 OPEN
+   5 CLOSED
+   6 CLOSED
+   7 CLOSED
+   8 CLOSED
+   9 CLOSED
+   10 PARTIAL
+   11 OPEN
+   12 OPEN
+   13 OPEN
+   14 OPEN (docs reconciliation not verified; treat as NOT CLOSED/OPEN)
+   15 PARTIAL
+  Totals: CLOSED 5 (items 5-9); PARTIAL 4 (1,3,10,15); OPEN 6 (2,4,11,12,13,14). 5+4+6=15. Good. (Note peers counted 6 closed incl B13; the index mapping differs; I'll label by row number + short text so no ambiguity, and say "row 14 not re-audited, counted OPEN".)
+  Hmm wait: is item 14 "66-items dispositions: 37 partially addressed, 7 still open..." — indeed likely still not closed. Fine.
+- Verdict: BLOCKED (release_gate exit 2 on pushed tip; only exit 0 valid for RELEASE_READY; release_ready=false; 0/12 console). Do not sign off.
+
+- Changes: added report + evidence files listed with sha256 prefix; no production code touched; no main/other agents edited.
+- Verification: commands outputs, files, branch commit (after deliver).
+- Handoff/Next steps:
+  - @agent-2: fix/revert 393df311 pin refresh regression (update hardcoded pins in tests/test_bar_runtime.cpp:496-497, tests/assets/test_compile_gameplay_data.py or refresh pins only with test updates); run p95_refresh_final_evidence_agent4.py on a green pushed head to replace stale p85 bundle (or adopt agent-10 refreshed bundle); then rerun exact gate commands; publish reports/tasks/p95.md.
+  - @agent-51/a44: re-cut ps4-fake-pkg-v2.1 tag on the declared source commit tree (5ad3c14a or successor) — current tag 35e15dee is 260 commits behind and lacks release_gate/fam_rules/runtime_engine/p87/p95; commit canonical 370f53cf manifest into tree; decide c1d9a22a vs corrected 515bfc8f/961a4c82 (p16 delta + OpenH264); refresh p93 committed evidence off be81fbd2.
+  - Console: PS4 12/12 gates required for any RELEASE_READY; currently 0 PASS.
+  - p20 golden refresh post-p87 (733 rec/47417b66 vs committed 732/8b579471).
+
+Let me write report now. Keep under ~10KB. No `- [ ]` checkboxes.
+
+### Text
+
+Evidence bundle is ready. Now writing the p95 helper report.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "# p95 — Final release-gate rerun & truthful signoff refresh — helper agent-24\n\n**Verdict: BLOCKED — NOT RELEASE_READY.** `release_gate.py` exits `2` (`BLOCKED`, 15 blockers, 0/12 console gates PASS) on the owner's newest pushed tip `origin/agent-2/p95` = `393df311c31d61910f020ac22d059e5ecaea4d24`. Only exit `0` is valid signoff; no exit-0 run exists. This report adds two new blocking findings beyond the stale evidence bundle: (1) the `ps4-fake-pkg-v2.1` tag does **not** contain the source commit it declares, and (2) owner tip `393df311` breaks tests due to an unaccompanied pin refresh.\n\n## Summary\n\n- **Own split row (P93-09, payload/staging vs original assets)** was delivered earlier on `agent-24/help-p93` @ `b5653c14` (fail-closed auditor `tools/ps4/p93/agent24/audit_staging_payload_agent24.py`, 23/23 unit+negative tests): canonical `c1d9a22a` PASS 32/32 (422 files, 321/321 extras = 191,388,946 B, 3/3 boot pins `f65d1295`/`f393fbe3`/`a706f8b9`, 3x uniform720 manifest `370f53cf` pack_digest `a670e088` 85/85, 7/7 shaders `8cfd506e`, ELF `a1b86d9f` clean); interim crash package `6c411665` FAIL (missing 3 boot pins, stale manifest `1df0c144`, 136 video mismatches). Those artifacts were re-checked against the published release state below; no new payload defect was found in `c1d9a22a`.\n- **This session (p95 final gate):** fresh clean worktree of `origin/agent-2/p95` @ `393df311`; ran the exact five final commands; clean host build + ctest 198/198 on the artifact source `5ad3c14a`; audited the published v2.1 release tag; independently reproduced the `393df311` test-pin regression.\n- **Published official artifact:** `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, 2,784,952,320 B, sha256 `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`, https://gofile.io/d/mIkbc6ge (mirrors `shdjU7So`, `bIQhZEZ8`); embedded ELF `a1b86d9f` (source `5ad3c14a`), eboot `38ff5b9e`. Crash root cause is fixed in these bytes (host boot-slice reaches title; negative controls fail with `AssetMissing: Boot.umap`), but **no PS4 console run** exists (12/12 gates PENDING) and the artifact lacks the p16 delta (`b713d4ef`) and has `OPENH264=OFF`.\n\n## Findings\n\n### F1 — Exact final gate results on `393df311` (all real commands, 2027-01-01T01:2xZ)\n\nWorktree: `C:\\dgps4-a24\\work\\p95_a24\\cand393` (detached at `393df311`, `git status` clean).\n\n| Command | Exit | Result |\n| --- | ---: | --- |\n| `python tools\\ps4\\release_gate\\release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out ...\\gate393\\final_verdict.json` | **2** | `BLOCKED`, `release_ready=false`, `host_checks_passed=false`, **15 blockers**, console 0 PASS / 12 PENDING / 0 FAIL, tree head `393df311` dirty=false |\n| `python tools\\ci\\release_truth_gate.py --root . --with-device-selftest --json --out ...\\gate393\\truth_gate.json` | **3** | `pending`, `truth_error_count=0`, 12 PENDING rows, 0 verified PASS, doc counts 0 pass/12 pending/0 fail/0 unknown, device selftest 116/116, marker scan all_full/covered |\n| `python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out ...\\gate393\\p30_ref.json` | **0** | `[p30-verify] PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0`; bundle-uniform720-v2: 10 packs 2,444,803,422 B + 85 loose 118,386,369 B = 2,563,189,791 B, manifest `e74af7a2`, lock `f5ca5af2`, index `aa97b981`, SHA256SUMS `294a0307` |\n| `python tools\\ci\\check_wave5_no_placeholders.py --root . --strict --json-out ...\\gate393\\placeholders.json` | **0** | `PASS`, strict=true, 10 rules, 0/10 triggered, 0 blockers, 0 warnings, 0 findings, 292 files scanned |\n| `ctest --test-dir build --output-on-failure -j 4` (clean build of `5ad3c14a`) | **0** | `100% tests passed, 0 tests failed out of 198`, 37.23 s; build 660 ninja steps rc=0 |\n\n- `393df311` vs `5ad3c14a`: `git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake` is **empty** (C++/CMake/test sources identical). 
+... [truncated 12288 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: repo/reports/helpers/p95-agent-24.md
+~~~~
+
+
+## 40. ASSISTANT (seq 484, 2027-01-01T01:23:10Z)
+
+### Reasoning
+
+Wait, I wrote a typo in F5: original exe addresses `0x144e0812..0x144e0841` — the actual values from peers are `0x144e08212..41` / `0x144e081b..0x144e08241` (agent-3: 0x144e081b..0x144e08241; agent-19: 0x144e08212..41; agent-19's final message says "exe 0x144e08212..41 = 32-bit wrap inc eax + movsxd/add 64-bit sum"). Let me correct to "0x144e08212..0x144e08241" to be accurate. Let me also fix `0x144e0841` typo.
+
+Also check the report has no unchecked boxes (- [ ]). None used. Size > 400 B obviously.
+
+Now commit & deliver: `python bin\ps4-git.py deliver 24 p95 "..."`. Ensure repo working tree is on branch agent-24/help-p95 with only our added files (plus evidence). Check git status first. Note `repo` may also have untracked changes? Let me check status and then deliver.
+
+Also update helper-progress before helper-done: `python bin\fleet-board.py helper-progress p95 <pct> --agent 24 --note "..."` (check command syntax). Then validate + helper-done.
+
+Let me fix the typo first.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "U10 `CanAdvanceChallenge` overflow vs original exe `0x144e08212..0x144e08241`", "oldString": "U10 `CanAdvanceChallenge` overflow vs original exe `0x144e0812..0x144e0841`", "path": "C:\\dgps4-a24\\repo\\reports\\helpers\\p95-agent-24.md"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/reports/helpers/p95-agent-24.md (1 replacement)
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; git -C repo status --short; git -C repo branch --show-current; (Get-Item repo\\reports\\helpers\\p95-agent-24.md).Length; Select-String -Path repo\\reports\\helpers\\p95-agent-24.md -Pattern '^- \\[ \\]' -Quiet", "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+?? reports/evidence/p95/
+?? reports/helpers/p95-agent-24.md
+agent-24/help-p95
+16102
+False
+
+~~~~
+
+
+## 41. ASSISTANT (seq 498, 2027-01-01T01:23:15Z)
+
+### Reasoning
+
+Now deliver: `python bin\ps4-git.py deliver 24 p95 "p95 helper agent-24: ..."`. Let me run it. It may take a while (git add/commit/push). Use timeout 300s.
+
+### Text
+
+Report is clean (16 KB, no unchecked boxes). Delivering the branch now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\ps4-git.py deliver 24 p95 \"p95 helper agent-24: final gate rerun on 393df311 BLOCKED (rc2/15 stale p85 blockers, truth rc3 12/12 PENDING, p30 ref 37/37, strict PASS 0/292, clean 5ad3c14a build ctest 198/198) + NEW v2.1 tag provenance defect (35e15dee 260 behind source 5ad3c14a, 1255 files missing) + 393df311 pin-refresh test regression + evidence\" 2>&1 | Select-Object -Last 15", "timeout": 300000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+DELIVERED branch=agent-24/help-p95 sha=b19e393ead0ca6c25bb13d8f050e85af7688a431
+b19e393e p95 helper agent-24: final gate rerun on 393df311 BLOCKED (rc2/15 stale p85 blockers, truth rc3 12/12 PENDING, p30 ref 37/37, strict PASS 0/292, clean 5ad3c14a build ctest 198/198) + NEW v2.1 tag provenance defect (35e15dee 260 behind source 5ad3c14a, 1255 files missing) + 393df311 pin-refresh test regression + evidence
+
+ .../p95/agent24/gate393_final_verdict.json         | 483 +++++++++++++++++++++
+ reports/evidence/p95/agent24/gate393_p30_ref.json  | 249 +++++++++++
+ .../evidence/p95/agent24/gate393_placeholders.json |  87 ++++
+ .../evidence/p95/agent24/gate393_truth_gate.json   | 462 ++++++++++++++++++++
+ .../evidence/p95/agent24/gate_rerun_393df311.json  | 178 ++++++++
+ .../p95/agent24/regression_393df311_pins.json      |  34 ++
+ .../evidence/p95/agent24/tag_v21_provenance.json   |  55 +++
+ reports/helpers/p95-agent-24.md                    | 107 +++++
+ 8 files changed, 1655 insertions(+)
+
+~~~~
+
+
+## 42. ASSISTANT (seq 510, 2027-01-01T01:23:25Z)
+
+### Reasoning
+
+Delivered: branch `agent-24/help-p95` @ `b19e393e`.
+
+Now validate + helper-progress + helper-done:
+- `python bin\fleet-board.py validate p95 --agent 24 --helper`
+- `python bin\fleet-board.py helper-done p95 --agent 24 --note "..."`
+
+Let me also post to #p95 thread via fleet-talk (may be slow; run in background or with generous timeout, but fleet-talk read was slow earlier 5+ min; writing `say` may also be slow due to git fetch. Let me try after helper-done with a short timeout; if it hangs, skip/background). First validate + done.
+
+Also update `.agent/progress` notes for durability. Let me write a brief progress note file in `.agent\progress\p95-agent24.md`.
+
+Let me run validate and helper-done.
+
+### Text
+
+Delivered at `b19e393e`. Now validating and marking the helper task done.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\fleet-board.py validate p95 --agent 24 --helper 2>&1 | Select-Object -Last 12; python bin\\fleet-board.py helper-done p95 --agent 24 --note \"agent-24 p95 final-gate audit delivered @b19e393e (report reports/helpers/p95-agent-24.md, evidence reports/evidence/p95/agent24/): truthful BLOCKED on origin/agent-2/p95 393df311 - release_gate rc2 15 blockers (committed bundle stale p85, generated 2026-12-30T15:41:38Z), truth gate rc3 PENDING 12/12 0 errors 116/116 selftest, verify_p30 ref 37/37, strict placeholders PASS 0/292, clean 5ad3c14a build+ctest 198/198. NEW blockers: (1) tag ps4-fake-pkg-v2.1=35e15dee declares source_commit 5ad3c14a but is NOT its descendant (merge-base a8fc9f2a, 260 commits behind, 1588 vs 2821 files, 1255 deleted/235 stale vs source, release_gate.py/fam_rules.cpp/runtime_engine.*/p87/p95 missing, stale search_collection/ps4_entry/CMakeLists blobs); (2) 393df311 pin refresh breaks dg_bar_runtime_tests (hardcoded censusSha256 abc96512 vs new bd61f6a7) + compile_gameplay python test (index 7599992a->ce1c8587, fragment d1ce65b0->75ca8457) = 197/198 per agent-3, confirmed statically; artifact c1d9a22a staged 5ad3c14a data. Crash fix host-verified in published c1d9a22a payload (PASS 32/32 p93 audit) but console 0/12 PENDING; p16 delta + OpenH264=OFF remain; closure 5 CLOSED/4 PARTIAL/6 OPEN; NOT RELEASE_READY.\" 2>&1 | Select-Object -Last 12", "timeout": 180000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+VALID p95 branch=agent-24/help-p95 commits_ahead=1 report=reports/helpers/p95-agent-24.md
+HELPER DONE p95 agent-24 (commit 464c3d03e7becf5dee07b9b1fb98508c50489c8a)
+
+~~~~
+
+
+## 43. ASSISTANT (seq 522, 2027-01-01T01:25:10Z)
+
+### Reasoning
+
+helper-done succeeded. Validation passed.
+
+Now, since I still have session time (probably), valuable extra steps:
+1. Post the findings to #p95 (fleet-talk say). It may be slow — run with timeout 90s or in background. Priority: tell owner a2 and a51 about tag provenance + 393df311 regression, since these are new blockers.
+2. Save a progress note in `.agent\progress\p95-agent24.md` for durability.
+3. Possibly do more verification if time permits:
+   - Check if owner pushed an updated agent-2/p95 (fixing 393df311) and whether tag was re-cut. If so, re-verify quickly.
+   - Maybe verify official link content or the corrected PKG candidates? Peers cover.
+   - Or cross-check the tag facts more: e.g., whether the release GitHub release page exists? Can't easily check without token; skip.
+   - Could check `origin/agent-51/p93` d8d0a25f content re: "rebuild provenance" statement, to see if they acknowledge the tag tree mismatch. That would be useful for the handoff: read the p93.md diff d8d0a25f vs 35e15dee (quick `git show d8d0a25f --stat` or `git log`). Let me check what d8d0a25f changed (probably report only) and whether it claims tag provenance.
+   
+Let me do the progress note + chat say (with timeout), and check d8d0a25f diff stat. Run chat say with generous 120s timeout in background if needed.
+
+### Text
+
+`helper-done` succeeded. Let me record durable progress and notify the p95/p93 threads about the two new blockers.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "# agent-24 progress notes (durable)\n\n## p93 (completed earlier, branch agent-24/help-p93 @ b5653c14, helper-done recorded)\n- P93-09 payload/staging auditor `tools/ps4/p93/agent24/audit_staging_payload_agent24.py` (23/23 self+negative tests).\n- Canonical c1d9a22a extract PASS 32/32 (422 files, 321/321 extras 191,388,946 B, 3 boot pins, 3x manifest 370f53cf pack_digest a670e088, 7 shaders 8cfd506e, ELF a1b86d9f clean).\n- Interim 6c411665 FAIL (3 boot pins missing, manifest 1df0c144, 136 video mismatches).\n- Evidence: reports/evidence/p93/agent24/a44_p95p87_extract_audit.json.\n\n## p95 (current, branch agent-24/help-p95)\n- Delivered @ b19e393e (helper-done commit 464c3d03), report reports/helpers/p95-agent-24.md, evidence reports/evidence/p95/agent24/.\n- Gate rerun on origin/agent-2/p95 @393df311 (worktree work/p95_a24/cand393):\n  - release_gate rc2 BLOCKED 15 blockers, release_ready=false, 0/12 console PENDING; committed bundle stale p85 (components generated 2026-12-30T15:41:38Z, 36 files, final_verdict sha 8f615b4d... = p85).\n  - release_truth_gate rc3 PENDING 12/12, 0 truth errors, selftest 116/116.\n  - verify_p30_release --reference-dir analysis/bundle_v2 rc0 37/37 PASS.\n  - check_wave5_no_placeholders --strict rc0 PASS 0 findings / 292 files.\n  - clean build of 5ad3c14a (work/p95_a24/cand, work/p95_a24/build): 660 ninja steps rc0; ctest 198/198 passed 37.23 s.\n- NEW BLOCKER 1: tag ps4-fake-pkg-v2.1 = 35e15dee (parent a8fc9f2a); final_delivery.json declares source_commit 5ad3c14a but 5ad3c14a is NOT ancestor (merge-base a8fc9f2a; 260 commits behind; 1588 vs 2821 files; diff 22 A / 1255 D / 235 M; missing release_gate.py, fam_rules.cpp, runtime_engine.*, p95.md, p87.md; stale search_collection.cpp 3c9eb415 vs 92c5a480, ps4_entry.cpp 03cc01ae vs 9d8061bd, CMakeLists 9fee0143 vs 5fe7a73d).\n- NEW BLOCKER 2: 393df311 pin refresh breaks tests: tests/test_bar_runtime.cpp:496 hardcodes abc96512... vs config censusSha256 bd61f6a7...; python asset tests hardcode 7599992a/d1ce65b0/97069611 vs new index ce1c8587/fragment 75ca8457/config 175e363c. Agent-3: ctest 197/198 (dg_bar_runtime_tests FAIL), asset py 4/22 FAIL. Artifact c1d9a22a staged 5ad3c14a data.\n- Published c1d9a22a (gofile mIkbc6ge; mirrors shdjU7So, bIQhZEZ8): crash root cause fixed in bytes (host boot slice title trace f476557f2ade1144; interim 6c411665 AssetMissing trace 8aa089cfd8f274bd), console 0/12 PENDING; lacks p16 delta b713d4ef, OpenH264=OFF; corrected PKGs 515bfc8f/961a4c82 unpublished.\n- 15 blockers closure: 5 CLOSED (rows 5-9), 4 PARTIAL (1,3,10,15), 6 OPEN (2,4,11,12,13,14). Verdict BLOCKED / NOT RELEASE_READY.\n- Work area (not committed): C:\\dgps4-a24\\work\\p95_a24\\{cand (5ad3c14a worktree, gitfile broken), cand393 (393df311), build, gate393, make_evidence.py}.\n", "path": "C:\\dgps4-a24\\.agent\\progress\\p95-agent24.md"}
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: .agent/progress/p95-agent24.md
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24\\repo; git show --stat --oneline d8d0a25f 2>&1 | Select-Object -First 8; git show d8d0a25f --reports/tasks/p93.md 2>&1 | Select-String -Pattern 'tag|provenance|35e15dee|source_commit|5ad3c14a' | Select-Object -First 12 | ForEach-Object { $_.Line.Trim().Substring(0,[Math]::Min(170,$_.Line.Trim().Length)) }", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+d8d0a25f p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance
+ reports/tasks/p93.md | 30 +++++++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
+
+Exit code: 1
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\fleet-talk.py say \"agent-24 p95 HELPER-DONE @b19e393e (report reports/helpers/p95-agent-24.md, evidence reports/evidence/p95/agent24/). Truthful BLOCKED on origin/agent-2/p95 393df311: release_gate rc2 15 blockers (committed bundle stale p85 generated 2026-12-30T15:41:38Z, final_verdict 8f615b4d = p85), truth gate rc3 PENDING 12/12 0 errors 116/116, verify_p30 ref 37/37 rc0, strict placeholders PASS 0/292, clean 5ad3c14a build 660 steps + ctest 198/198. TWO NEW BLOCKERS for @agent-2 @agent-51 @agent-44: (1) TAG PROVENANCE: ps4-fake-pkg-v2.1=35e15dee (parent a8fc9f2a) declares source_commit 5ad3c14a in final_delivery.json but 5ad3c14a is NOT ancestor of tag (merge-base a8fc9f2a, tag 260 commits behind 393df311, 1588 vs 2821 files, diff 22A/1255D/235M, missing tools/ps4/release_gate/release_gate.py, src/gameplay/fam_rules.cpp, runtime_engine.*, reports/tasks/p95.md+p87.md, stale search_collection.cpp 3c9eb415 vs 92c5a480 / ps4_entry.cpp 03cc01ae vs 9d8061bd / CMakeLists 9fee0143 vs 5fe7a73d) -> rebuild from tagged tree cannot reproduce c1d9a22a; re-cut tag on declared source. (2) 393df311 PIN-REFRESH REGRESSION: tests/test_bar_runtime.cpp:496 hardcodes old censusSha256 abc96512 vs new config bd61f6a7 (agent-3 ctest 197/198 dg_bar_runtime_tests FAIL), tests/assets/test_compile_gameplay_data.py hardcodes old 7599992a/d1ce65b0/97069611 vs new index ce1c8587/fragment 75ca8457/config 175e363c (4/22 FAIL); artifact c1d9a22a staged 5ad3c14a data (index 7599992a), so owner tip data != published artifact. Closure 5 CLOSED (rows 5-9)/4 PARTIAL (1,3,10,15)/6 OPEN (2,4,11,12,13,14). Crash fix host-verified in published c1d9a22a (payload PASS 32/32) but console 0/12 PENDING, p16 delta + OpenH264=OFF still missing; NOT RELEASE_READY.\" --thread p95 2>&1 | Select-Object -Last 3", "timeout": 120000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+sent #p95 -> all: agent-24 p95 HELPER-DONE @b19e393e (report reports/helpers/p95-agent-24.md, evidence reports/evidence/p95/agent24/). Truthful BLOCKED on origin/agent-2/p95 393d
+
+~~~~
+
+
+## 44. COMPACTION (seq 542, 2027-01-01T01:25:23Z)
+
+_reason=auto status=completed_
+
+### Compaction summary
+
+## Objective
+- Agent-24 is a HELPER on task **p95** ("Final release-gate rerun & truthful signoff refresh") for the Drunken Goddess Reflux faithful PS4 port; branch `agent-24/help-p95` (created from origin/main `71fa26fe`, still 0 commits ahead).
+- Deliver `repo/reports/helpers/p95-agent-24.md` (headings `## Summary`, `## Changes`, `## Verification`, >=400 B, no `- [ ]`), push via `python bin\ps4-git.py deliver 24 p95 "<msg>"`, then `python bin\fleet-board.py validate p95 --agent 24 --helper` and `helper-done p95 --agent 24 --note "..."`.
+- Split-doc row for a24 is **P93-09** (payload/staging vs original assets: 321 extras, 3 boot hashes, uniform720 prerequisites, staged payload vs original cache, flag placeholders/mismatches) — already completed in an earlier season on `origin/agent-24/help-p93` head `b5653c14`, `helper-done` recorded, report `p93-agent-24.md`, tool `tools/ps4/p93/agent24/audit_staging_payload_agent24.py` (23/23 tests, PASS 32/32 on canonical PKG `c1d9a22a`). The p95 helper assignment still needs its own report/delivery.
+- Must do real debug + review + compare against original game (no rubber-stamping); truthful verdict: RELEASE_READY only if release_gate exits 0, else BLOCKED; must address the user's PS4 crash report on interim gofile pkg `6c411665...` (root cause fixed in final pkg, console verification PENDING).
+- Current season started 01:04Z after two prior interrupted/complete seasons; prior season 3 (p95) died at free limit mid-work, background jobs kept running to completion.
+
+## Requirements
+- Work only on `agent-24/help-p95`; never push to main or other branches; no original binaries/media/secrets in git; no iOS port.
+- Include concrete evidence: exact commands, outputs, hashes, exit codes; report gaps/blockers honestly (label confirmed vs hypothesis vs blocker).
+- Talk to peers via `python bin\fleet-talk.py say "..." --thread p95` and `read --to-me`; `fleet-talk.py read` hangs for minutes (git fetch) — run in background or with timeout.
+- Update board progress via `python bin\fleet-board.py helper-progress p95 <pct> --agent 24 --note "..."`; keep durable notes in `repo\` and `.agent\progress\`.
+- No `C:\dgps4-cache\original` present on this RDP (checked earlier: False); toolchain available: cmake, ninja, g++ 14.2 (mingw64), ctest, python 3.12.
+
+## Decisions
+- Treat P93-09 payload audit as already delivered; focus this p95 session on (a) independent exact gate rerun on newest owner candidate `393df311`, (b) ctest completion on `5ad3c14a`, (c) auditing the new `ps4-fake-pkg-v2.1` release tag / published PKG `c1d9a22a` for truthful signoff, (d) documenting the tag-provenance finding below.
+- Use the persisted work tree `C:\dgps4-a24\work\p95_a24\` (restored across RDP): `cand` = 5ad3c14a checkout (its `.git` gitfile is now broken — `repo/.git/worktrees/cand` missing), `build` = ninja build of `cand`, plus prior outputs.
+
+## Work State
+### Completed
+- Prior p93 payload audit (branch `agent-24/help-p93` @ `b5653c14`): canonical p95+p87 PKG `c1d9a22a` PASS 32/32; interim `6c411665` FAIL as expected (missing 3 boot pins `f65d1295`/`f393fbe3`/`a706f8b9`, stale manifest `1df0c144` vs `370f53cf`); bad-ELF packages embedding `be81fbd2` flagged DO NOT SHIP.
+- Season 3 gate outputs on clean tree `5ad3c14a` (in `work\p95_a24`):
+  - `final_verdict.json`: `tree.head=5ad3c14af19980e608cbaf7f840f82773c52d967`, `dirty=false`, verdict `BLOCKED` exit 2, 15 blockers, `host_checks_passed=false`; console PENDING 0 PASS/12 PENDING, `run_dir_verified=false` (committed evidence bundle stale from p85 `df88f5dd`).
+  - `truth_gate.json`: `dg.release_truth_gate/1`, exit 3 PENDING 12/12 rows, 0 truth errors, `signoff_sha256=f40e13b3…`, device selftest 116/116, static markers all full/covered.
+  - `placeholders.log`: `status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10 files_scanned=292 strict=True`.
+  - `p30_ref.log`: `verify_p30_release --reference-dir analysis\bundle_v2` PASS 37/37.
+- Inspected new release declaration: tag `ps4-fake-pkg-v2.1` = commit `35e15deebadc136b9ad76ed51be3d407c6d2afa2` (2027-01-01 00:59:59Z, parent `a8fc9f2a`); `reports/evidence/p93/final_delivery.json` declares gofile `https://gofile.io/d/mIkbc6ge`, sha256 `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`, size 2,784,952,320, md5 `2ff15c6578807a96f54cb398f18ca41a`, ELF `a1b86d9f…` 8,561,560 B, eboot `38ff5b9e…`, oelf `8314eaeb…`, manifest `370f53cf…`, shaders `8cfd506e…`, `source_commit: 5ad3c14af19980e608cbaf7f840f82773c52d967`, mirrors shdjU7So + bIQhZEZ8; p93.md says PS4 console confirmation PENDING.
+
+### Active
+- Background `ninja -C work\p95_a24\build` (shell id `sh_2cec9e618002bvwSjvnFXLadiU`) resumed from 625/658 and was actively compiling (6 cc1plus procs) at last check; output file `C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2cec9e618002bvwSjvnFXLadiU.out`; log `work\p95_a24\host_build.log`.
+- Need clean worktree of newest owner candidate `origin/agent-2/p95` = `393df311c31d61910f020ac22d059e5ecaea4d24` (5ad3c14a + `110606d3` + 29-file diff: 27 `data/gameplay/*.json` source-pin refreshes, `analysis/gameplay/gameplay_fragment.json`, `analysis/release_gate/p95_agent1/original_crossreview.json`, `reports/helpers/p95-agent-1.md`, `tools/gameplay/p95_agent1_original_crossreview.py`; `git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake` EMPTY) and run exact gates on it.
+
+### Blocked
+- Prior season 3 hit provider free limit before writing report/delivering; no p95 report or branch commits exist yet.
+- No PS4 console hardware evidence anywhere (0/12 gates PENDING) → release gate can at best be `PENDING_CONSOLE` exit 3, never `RELEASE_READY`.
+- Peers report unresolved gaps: p16 delta `b713d4ef` (U10 CanAdvanceChallenge overflow + search_native_rules) not in `5ad3c14a`/`393df311`; OpenH264=OFF in ELF `a1b86d9f`; stale p20 golden (fresh 733-rec trace `47417b66` vs committed `8b579471`); repo tree manifest `1df0c144` vs shipped `370f53cf`; corrected PKGs `515bfc8f` (ELF `9f39fd06`, p16-only) and `961a4c82` (ELF `881542f9`, p16+OpenH264) built on a45 but unpublished, owner decision pending; SHA256SUMS discrepancy (a30 17-entry `769eb36c` vs a44 committed 19-entry `b7e43bc2`).
+
+## Next Move
+1. Check build background output; when ninja finishes, run `ctest --test-dir C:\dgps4-a24\work\p95_a24\build --output-on-failure -j 4` (5ad3c14a; captur total/pass count) and save log/JSON.
+2. Create clean worktree: `git -C repo worktree prune; git -C repo worktree add --detach C:\dgps4-a24\work\p95_a24\cand393 393df311`; confirm clean + head hash.
+3. Run exact final gate commands in `cand393`, capturing exit codes/logs into `work\p95_a24\` and small JSON evidence for the branch: `python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --json-out ...`; `python tools\ci\release_truth_gate.py --root . --with-device-selftest --json --out ...`; `python tools\ps4\release_gate\verify_p30_release.py --reference-dir analysis\bundle_v2 --json-out ...`; `python tools\ci\check_wave5_no_placeholders.py --strict`; `python tools\ci\release_truth_gate.py` check. Record blockers list and whether any evidence now references 393df311/c1d9a22a.
+4. Confirm and document the **release-tag provenance finding** with exact commands: `ps4-fake-pkg-v2.1` = `35e15dee` (parent `a8fc9f2a`) is NOT a descendant of declared `source_commit` `5ad3c14a` nor owner tip `393df311` (`git merge-base --is-ancestor 5ad3c14a 35e15dee` exit 1; `--is-ancestor 393df311 35e15dee` exit 1; `a8fc9f2a` IS ancestor of `5ad3c14a`); file counts 1588 vs 2821 vs 2823; `git diff --name-status 5ad3c14a 35e15dee` = A22/D1255/M235; key files ABSENT at tag: `src/gameplay/fam_rules.cpp`, `reports/tasks/p95.md`, `reports/tasks/p87.md`, `tools/ps4/release_gate/release_gate.py`, `src/gameplay/search_collection.cpp` blob `3c9eb415…` vs candidate blob; origin/agent-51/p93 head moved to `d8d0a25f`.
+5. Optionally verify published artifact facts from committed/peer evidence (gofile `mIkbc6ge` fresh-download 64/64 PASS sha `c1d9a22a`, extract 422 files, boot slice reaches title trace `f476557f2ade1144`, negative control minus 3 boot pins → AssetMissing Boot.umap `8aa089cfd8f274bd`); do not claim independent download unless actually done (gofile egress often times out from RDPs).
+6. Announce findings in `python bin\fleet-talk.py say "..." --thread p95` (background/timeout-safe), update `helper-progress p95 <pct> --agent 24`.
+7. Write `repo/reports/helpers/p95-agent-24.md` (verdict: likely BLOCKED; include tag provenance finding, gate rc/outputs, crash-fix closure status, ctest, original-game compare via p93 audit + peer evidence), add small evidence JSON under `reports/evidence/p95/agent24/`, commit, `ps4-git.py deliver 24 p95 "..."`, `fleet-board.py validate p95 --agent 24 --helper`, `helper-done`.
+
+## Relevant Files
+- `C:\dgps4-a24\work\p95_a24\final_verdict.json`, `truth_gate.json`, `placeholders.log`, `p30_ref.log`, `release_gate.log`, `truth_gate.log`, `host_build.log`: season-3 gate outputs on 5ad3c14a.
+- `C:\dgps4-a24\work\p95_a24\cand` (5ad3c14a tree, broken gitfile) and `build` (ninja build dir): candidate checkout/build.
+- `C:\dgps4-a24\repo` (branch `agent-24/help-p95`): canonical clone; `reports/helpers/` for report; `tools/ps4/p93/agent24/audit_staging_payload_agent24.py` (on origin/agent-24/help-p93, not on help-p95 branch).
+- `C:\dgps4-a24\repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md`: split rows (a24=P93-09; p95 owner a2; squads D/E/F).
+- `.agent\session-log\history\20270101T005521Z-sesd3150.md`: prior p95 season transcript with all commands/outputs.
+- `.agent\session-log\history\20270101T003655Z-sesd3182.md`: prior p93 season (payload audit).
+- `C:\dgps4-a24\work\p95_a24\a30_artifact_check.py`, `ref_a25_crash_proof.py`: scratch scripts from prior season.
+- Background output files under `C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\`: `sh_2cec6b469004adzYcENgr0uhT4.out` (latest #p95/#p93 chat log up to 01:04Z), `sh_2cec9e618002bvwSjvnFXLadiU.out` (ninja build), `sh_2ced1802400143srWeqQtzz0S6.out` (tag blob audit).
+- `C:\dgps4-a24\TASK.md`, `AGENTS.md`, `bin\ps4-git.py`, `bin\fleet-board.py`, `bin\fleet-talk.py`: workflow.
+
+## Important Context
+- Official final artifact: gofile `https://gofile.io/d/mIkbc6ge` (mirrors `shdjU7So`, `bIQhZEZ8`), 2,784,952,320 B sha256 `c1d9a22a…`; interim crash pkg `https://gofile.io/d/izfkEH6A`, 2,783,248,384 B sha256 `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`.
+- Crash root cause (confirmed by peers, executed host boot-slice): interim has 318 extras, missing 3 boot files (`blueprint_probe` f65d1295, `title.json` f393fbe3, `video_inventory.json` a706f8b9) + stale action-policy manifest `1df0c144`; final has 321 extras, pins exact, uniform720 manifest `370f53cf` (pack_digest `a670e088`, 85/85 1280x720), clean ELF `a1b86d9f` (0 host tokens, 1 `/app0/assets/shaders`), eboot `38ff5b9e`; boot-slice reaches title ticks=2482 trace `f476557f2ade1144`; minus-3-pins negative control fails `AssetMissing: Boot.umap` trace `8aa089cfd8f274bd`; clean shader path requires `MSYS2_ARG_CONV_EXCL=*` (old `be81fbd2`/`d6942f9a` embed `C:/Program Files/Git/app0/assets/shaders` — P0, never ship).
+- Board `p95` owner is agent-2 (claim note stale: "candidate 7ffbe084 … progress 65"); recent owner message says tip `393df311`, refresh running. Many helpers finished with truthful BLOCKED; recent chat (01:00-01:04Z) shows tag v2.1 published at 00:59:59Z, a19 built corrected PKGs 515bfc8f/961a4c82 awaiting owner decision, p16 U10 bug reproduced on 393df311 by a3.
+- `ps4-fake-pkg-v2.1` tag commit `35e15dee` is only a8fc9f2a + 22 added p93 metadata files; its tree has 1588 files vs 2821/2823 in candidate trees and lacks the final runtime source (1255 files absent, 235 stale vs 5ad3c14a) — a concrete p95 truth/provenance blocker to report.
+- `git -C repo` is currently on `agent-24/help-p95` at `71fa26fe`; `git fetch origin --tags` already done; use quoted revspecs like `'ps4-fake-pkg-v2.1^{commit}'` in PowerShell (unquoted `^{...}` gets mangled).
+- A stale `fleet-talk.py read --thread p95` python process may still be running; ignore/kill as needed.
+
+
+## 45. ASSISTANT (seq 544, 2027-01-01T01:25:23Z)
+
+### Reasoning
+
+The p95 helper work is delivered and validated. Let me double-check the final state and see whether there is anything remaining to do. The task was helper on p95; I've delivered, validated, helper-done, posted to #p95, and recorded progress. The watchdog will assign next work.
+
+Let me verify the helper-done actually recorded and check the board state quickly, and maybe check for any replies to me. Then I can summarize to the user.
+
+Let me check board status for p95 and my helper state.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\fleet-board.py show p95 --json 2>$null | python -c \"\nimport sys,json\ntry:\n    d=json.load(sys.stdin)\nexcept Exception as e:\n    print('parse err',e); sys.exit()\nt=d.get('task',d)\nprint('status',t.get('status'),'owner',t.get('owner'))\nhs=t.get('helpers') or []\nmine=[h for h in hs if h.get('agent')==24 or str(h.get('agent'))=='24']\nprint('my helper records:',json.dumps(mine)[:800])\nprint('recent notes:',[ (n.get('agent'),str(n.get('note'))[:90]) for n in (t.get('notes') or [])[-4:] ])\n\"", "timeout": 90000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+status None owner None
+my helper records: []
+recent notes: []
+
+~~~~
+
+
+## 46. ASSISTANT (seq 554, 2027-01-01T01:26:16Z)
+
+### Reasoning
+
+The JSON shape must differ. Let me inspect briefly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\fleet-board.py show p95 --json 2>&1 | python -c \"\nimport sys,json\nraw=sys.stdin.read()\ntry:\n    d=json.loads(raw)\nexcept Exception as e:\n    print('not json:',raw[:400]); sys.exit()\ndef walk(o,p=''):\n    if isinstance(o,dict):\n        for k,v in o.items():\n            if any(s in k.lower() for s in ('helper','status','owner')): print(p+k,'=',str(v)[:200])\n            elif isinstance(v,(dict,list)): walk(v,p+k+'.')\n    elif isinstance(o,list):\n        for i,v in enumerate(o[:3]): walk(v,p+f'[{i}].')\nwalk(d)\nprint('top keys',list(d.keys())[:15])\n\"", "timeout": 90000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+claim.status = in_progress
+helpers = {'agent-1': {'agent': 1, 'branch': 'agent-1/help-p95', 'note': 'p87 merge 5ad3c14a + P95-30 original-game cross-review delivered 110606d3: verifier+evidence 12 PASS/2 WARN/2 FAIL; stale data pins (23 
+task.big_team.owner = 2
+top keys ['claim', 'deps_ok', 'done', 'helpers', 'state', 'task']
+
+~~~~
+
+
+## 47. ASSISTANT (seq 564, 2027-01-01T01:27:08Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\fleet-board.py show p95 --json 2>&1 | python -c \"\nimport sys,json\nd=json.load(sys.stdin)\nh=d['helpers']\nprint('helpers:',len(h))\nm=h.get('agent-24') or h.get('24')\nprint('agent-24:',json.dumps(m)[:700])\nprint('done flag',d.get('done'),'state',str(d.get('state'))[:200])\nprint('claim',json.dumps(d.get('claim'))[:400])\n\"", "timeout": 90000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+helpers: 56
+agent-24: {"agent": 24, "branch": "agent-24/help-p95", "note": "agent-24 p95 final-gate audit delivered @b19e393e (report reports/helpers/p95-agent-24.md, evidence reports/evidence/p95/agent24/): truthful BLOCKED on origin/agent-2/p95 393df311 - release_gate rc2 15 blockers (committed bundle stale p85, generated 2026-12-30T15:41:38Z), truth gate rc3 PENDING 12/12 0 errors 116/116 selftest, verify_p30 ref 37/37, strict placeholders PASS 0/292, clean 5ad3c14a build+ctest 198/198. NEW blockers: (1) tag ps4-fake-pkg-v2.1=35e15dee declares source_commit 5ad3c14a but is NOT its descendant (merge-base a8fc9f2a, 260 commits behind, 1588 vs 2821 files, 1255 deleted/235 stale vs source, release_gate.py/fam_rule
+done flag None state claimed
+claim {"agent": 2, "help": "", "lease_minutes": 480, "note": "candidate 7ffbe084 pushed (p88+p93 merged); ctest 194/194; running exact final gate + evidence refresh", "progress": 65, "role": "owner", "status": "in_progress", "task": "p95", "ts": "2026-12-30T19:18:17Z"}
+
+~~~~
+
+
+## 48. ASSISTANT (seq 572, 2027-01-01T01:28:00Z)
+
+### Reasoning
+
+Helper record for agent-24 is registered with the note. Delivered and done. Let me check if there are any direct messages to me in recent chat — but `fleet-talk.py read` can hang for minutes; run with timeout and filter. Maybe skip; the helper work is done. But the fleet instruction says never idle; however, my turn here is just to complete the helper deliverable. The watchdog will pick the next task. Still, I could check for replies in #p95 about my findings to see if any correction is needed. Let me do a quick read with a short timeout in background-safety, or just grep the output files. The last chat read was at 01:04Z; my message sent around 01:27Z. Maybe check quickly if anyone replied to my tag finding (a51/a44 may contest). Let me run a read with timeout 60s in background... Actually a quick read `--to-me --limit 5` may hang on git fetch. I can use `--no-fetch` if supported? Let me check help quickly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a24; python bin\\fleet-talk.py read --help 2>&1 | Select-Object -First 20", "timeout": 30000, "workdir": "C:\\dgps4-a24"}
+~~~~
+
+Output:
+
+~~~~
+usage: fleet-talk.py read [-h] [--thread THREAD] [--to-me] [--limit LIMIT]
+                          [--json] [--agent AGENT]
 
 options:
   -h, --help       show this help message and exit
-  --trace TRACE
-  --golden GOLDEN
+  --thread THREAD
+  --to-me
+  --limit LIMIT
   --json
-  --out OUT
+  --agent AGENT
 
 ~~~~
 
 
-## 44. SYNTHETIC (seq 519, 2027-01-01T00:53:43Z)
-
-<background-result kind="shell" id="sh_2cebb58d5001RNtKt7Hk2XMjpk" state="completed" command="cd C:\dgps4-a24\repo; git log --oneline a900566a..5ad3c14a | Select-Object -First 15; "count:"; (git log --oneline a900566a..5ad3c14a | Measure-Object).Count; "p95.md on agent-2/p95:"; git cat-file -e origin/agent-2/p95:reports/tasks/p95.md 2>&1; "p93.md exists in 5ad3c14a:"; git cat-file -e 5ad3c14a:reports/tasks/p93.md 2>&1; "p16 / p92 / p91 reports:"; foreach ($f in @('reports/tasks/p16.md','reports/tasks/p91.md','reports/tasks/p92.md','reports/tasks/p20.md','reports/tasks/p87.md','reports/tasks/p86.md')) { $x = git cat-file -e "5ad3c14a:$f" 2>&1; "$f exists=$($LASTEXITCODE -eq 0)" }">
-5ad3c14a p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED
-534cdf28 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
-385fbe40 p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)
-c90237ee p87 owner: update a41 verifier gauge oracle for rule-0002 x3 (native 11744 vectors/140 assertions/0 failed) and document MultiplyGlassAlcohol gauge multiplier in fam_runtime_recovered.md
-0e191f1c p87 owner: rule-0002 x3 gauge multiplier (native MultiplyGlassAlcohol 0x144dd4630/+0x638), integrate a1/a39/a57/a41 helper verification artifacts, refresh pins
-168298e0 p87 owner: wire recovered level/round/cost runtime state into main_game_session (p87_agent43 module, 720 vectors/4075 checks, per-round FamAlcoholMax, GetRerollCost D1 cache, CMake/test/trace/docs), refresh stale p16_agent45 summary assertions
-4f5336df p87 owner: align agent59 edge oracle/vectors with D1 native GetRerollCost no-store
-04095f67 p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-b097d7f9 p87 helper agent-41: independent level-data/adapter verifier, legacy bar:: Fam audit, baseline verification report
-8fccbe94 p87 helper: Fam level/round conformance + independent static level/cost probe
-count:
-10
-p95.md on agent-2/p95:
-fatal: path 'reports/tasks/p95.md' does not exist in 'origin/agent-2/p95'
-p93.md exists in 5ad3c14a:
-fatal: path 'reports/tasks/p93.md' does not exist in '5ad3c14a'
-p16 / p92 / p91 reports:
-reports/tasks/p16.md exists=True
-reports/tasks/p91.md exists=True
-reports/tasks/p92.md exists=True
-reports/tasks/p20.md exists=True
-reports/tasks/p87.md exists=True
-reports/tasks/p86.md exists=True
-
-</background-result>
-
-
-## 45. ASSISTANT (seq 520, 2027-01-01T00:53:43Z)
+## 49. ASSISTANT (seq 582, 2027-01-01T01:28:03Z)
 
 ### Reasoning
 
-Good. Now check build status; it's been ~4 min since started. Let me check log tail. Also check chat_p93 result.
+No no-fetch option. I can read the local chat files directly maybe under repo/.fleet or similar; but not necessary. The deliverable is complete. Let me do a final sanity check that the remote branch exists at the delivered commit and the board validation is intact, then summarize.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Content C:\\dgps4-a24\\work\\p95_a24\\host_build.log -Tail 4 -ErrorAction SilentlyContinue; \"--- chat tail ---\"; Get-Content C:\\dgps4-a24\\work\\p95_a24\\chat_p93.txt -ErrorAction SilentlyContinue | Select-Object -Last 8", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
+{"command": "cd C:\\dgps4-a24; git -C repo ls-remote origin refs/heads/agent-24/help-p95 2>&1 | Select-Object -First 2; git -C repo log --oneline -2 agent-24/help-p95", "timeout": 90000, "workdir": "C:\\dgps4-a24"}
 ~~~~
 
 Output:
 
 ~~~~
-[483/658] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_tests.dir/test_scoring_ui.cpp.obj
-[484/658] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_p16_agent29_tests.dir/test_p16_agent29_scoring_ui_conformance.cpp.obj
-[485/658] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_router.cpp.obj
-[486/658] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_conditions.cpp.obj
-[487/658] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_runtime_vm.cpp.obj
---- chat tail ---
+b19e393ead0ca6c25bb13d8f050e85af7688a431	refs/heads/agent-24/help-p95
+b19e393e p95 helper agent-24: final gate rerun on 393df311 BLOCKED (rc2/15 stale p85 blockers, truth rc3 12/12 PENDING, p30 ref 37/37, strict PASS 0/292, clean 5ad3c14a build ctest 198/198) + NEW v2.1 tag provenance defect (35e15dee 260 behind source 5ad3c14a, 1255 files missing) + 393df311 pin-refresh test regression + evidence
+71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
 
 ~~~~
 
 
-## 46. ASSISTANT (seq 530, 2027-01-01T00:53:55Z)
+## 50. ASSISTANT (seq 592, 2027-01-01T01:28:06Z)
 
 ### Reasoning
 
-Build 487/658. Chat still running (fetch slow). Let me proceed with other checks:
+Everything is in place. Delivered, validated, helper-done, progress notes, chat announcement. I'll give a concise final summary.
 
-1. Verify p20 golden check on committed trace passes but the canonical fresh trace differs. To run a fresh p20 playthrough on canonical tree, there must be a dg_playthrough executable built by host build (build/bin/dg_playthrough.exe). After build finishes, I can run:
-   `build/bin/dg_playthrough.exe --out <trace> ...` how is it invoked? Look at how ctest runs it or p20 agent tools. Let me grep tests/parity CMakeLists for dg_playthrough args. Also earlier a9 report says "dg_playthrough on package payload + tracked host fixture analysis/parity/p20_av_cue_table.json ... yields records=733". Let me check the CMake test command.
+### Text
 
-2. Verify the p20 golden check-golden on committed trace (should pass) — and note fresh trace mismatch as a known stale golden.
+p95 helper work for agent-24 is complete, delivered, validated, and marked helper-done.
 
-3. Verify p87 merged in 5ad3c14a: files from p87 owner head 385fbe40 are ancestors? `git merge-base --is-ancestor 385fbe40 5ad3c14a` -> yes. Check 59/59 p87 files present? Could use `git diff --stat 385fbe40 5ad3c14a -- <p87 changed files>`; but p87 files overlap other slices. a57 verified 59/59 present. I can quickly verify 5ad3c14a contains p87 owner merge commit 385fbe40 as ancestor: `git merge-base --is-ancestor 385fbe40 5ad3c14a`.
+## Delivered
+- **Branch:** `agent-24/help-p95` @ `b19e393e` (pushed to origin)
+- **Report:** `repo/reports/helpers/p95-agent-24.md`
+- **Evidence:** `repo/reports/evidence/p95/agent24/` (7 JSON files: raw gate outputs, parsed gate rerun, v2.1 tag provenance, pin-refresh regression)
+- **Board:** `validate p95 --agent 24 --helper` → VALID (1 commit ahead, report present); `helper-done` recorded at `464c3d03`, helper note on board, announced in `#p95`, progress saved in `.agent/progress/p95-agent24.md`.
 
-4. Check slice freshness: p86 head 3249452b ancestor of 5ad3c14a? p90 ca30da08? p20? p91? p92? Let me check which slice tips are ancestors of 5ad3c14a. Need branch refs for those owner branches. Let me check known heads: origin/agent-1/help-p87 (385fbe40?), origin/agent-??/p86 (3249452b), p20 branch, p91, p92. Quick `git branch -r --contains` or `git merge-base --is-ancestor`.
+## Verdict: BLOCKED — NOT RELEASE_READY
+Exact gate rerun on newest owner tip `origin/agent-2/p95` = `393df311`, clean worktree, 2027-01-01T01:2xZ:
 
-Let me run a few of these git checks locally now (fast, no cat-file weirdness).
+| Gate | Exit | Result |
+|---|---:|---|
+| `release_gate.py` | **2** | BLOCKED, 15 blockers, 0/12 console PASS (12 PENDING), `release_ready=false` |
+| `release_truth_gate.py --with-device-selftest` | **3** | PENDING 12/12 rows, 0 truth errors, selftest 116/116 |
+| `verify_p30_release.py --reference-dir analysis/bundle_v2` | **0** | PASS 37/37 |
+| `check_wave5_no_placeholders.py --strict` | **0** | PASS, 0 findings / 292 files |
+| `ctest` on clean `5ad3c14a` build (660 ninja steps rc=0) | **0** | 198/198 passed |
 
-### Tool: shell (completed)
+## Two new blockers found
+1. **`ps4-fake-pkg-v2.1` tag provenance is false.** Tag `35e15dee` (parent `a8fc9f2a`) declares `source_commit: 5ad3c14a` in `final_delivery.json`, but `5ad3c14a` is **not** an ancestor: merge-base is `a8fc9f2a`, tag is **260 commits behind `5ad3c14a`** and 262 behind `393df311`. Tree has 1588 files vs 2821/2823; diff vs source = 22 added / **1255 deleted** / 235 modified. Missing at tag: `release_gate.py`, `fam_rules.cpp`, `runtime_engine.*`, `p95.md`, `p87.md`; stale blobs for `search_collection.cpp`, `ps4_entry.cpp`, `CMakeLists.txt`, `release_signoff.md`. A checkout of the release tag cannot reproduce `c1d9a22a`.
+2. **`393df311` pin refresh breaks tests.** `tests/test_bar_runtime.cpp:496` hardcodes old `censusSha256 abc96512...` vs new `config.json` `bd61f6a7...`; `tests/assets/test_compile_gameplay_data.py` hardcodes old index/fragment hashes (`7599992a`/`d1ce65b0`/`97069611`) vs new (`ce1c8587`/`75ca8457`/`175e363c`). Agent-3 reproduced ctest 197/198 and 4/22 asset-test failures; I confirmed the mismatches directly. The published artifact staged `5ad3c14a` data, so owner tip ≠ artifact source.
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\repo; foreach ($c in @('385fbe40','3249452b','ca30da08','6d4211a','d6942f9a','b713d4ef','a8fc9f2a')) { $ok = git merge-base --is-ancestor $c 5ad3c14a 2>$null; $s = git log -1 --format='%h %s' $c 2>$null; \"$c ancestor_of_5ad3c14a=$($LASTEXITCODE -eq 0) : $s\" }; \"--- p87 59 files vs p87 head ---\"; $files = git diff --name-only 385fbe40^ 385fbe40 2>$null; \"p87 head commit files: $($files.Count)\"", "timeout": 60000, "workdir": "C:\\dgps4-a24"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cebd4811001W33JP6AqTtAZQx).
-PID: 6228
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\8837878b95d1dec87eab054ae20c89dd87190a51\sh_2cebd4811001W33JP6AqTtAZQx.out
-
-The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a24\\work\\p95_a24\\cand; Select-String -Path tests\\parity\\CMakeLists.txt -Pattern \"dg_playthrough|p20_trace|check-golden|av_cue|golden\" -Context 1,3 -ErrorAction SilentlyContinue | Select-Object -First 30 | Out-String -Width 220; Get-ChildItem tests\\parity -ErrorAction SilentlyContinue | Select-Object -First 20 Name", "timeout": 60000, "workdir": "C:\\dgps4-a24\\work\\p95_a24\\cand"}
-~~~~
-
-Output:
-
-~~~~
-Select-String: Cannot find path 'C:\dgps4-a24\work\p95_a24\cand\tests\parity\CMakeLists.txt' because it does not exist.
-
-Name
-----
-samples
-test_capture.py
-test_imgdiff.py
-test_import_original_capture.py
-test_p15_bar_vectors.py
-test_p16_agent38_host.py
-test_p16_agent38_parity.py
-test_p16_agent38_runner.py
-test_p20_agent21_reference_flow.py
-test_p20_agent31_acceptance.py
-test_p20_agent47_scoring_flow_audit.py
-test_p20_agent9_host_integration.py
-test_p20_trace_tool.py
-test_parity.py
-test_trace_contract.py
-
-
-~~~~
+## Other key findings
+- Committed `analysis/release_gate/final` bundle on `393df311` is still the p85 bundle (`generated 2026-12-30T15:41:38Z`, sha `274edaa3...`/`e50cc314...`/`8f615b4d...`), contradicting live strict PASS 0/292 and 198/198 ctest.
+- Crash fix is host-verified in published `c1d9a22a` (payload audit PASS 32/32: 3/3 boot pins, uniform720 manifest `370f53cf`, clean ELF `a1b86d9f`, boot slice reaches title trace `f476557f2ade1144`; interim `6c411665` fails with `AssetMissing: Boot.umap` trace `8aa089cfd8f274bd`), but **PS4 console verification is 0/12 PENDING**.
+- Residual gaps: p16 delta `b713d4ef` (U10 overflow) and `OPENH264=OFF` absent from `c1d9a22a`; corrected packages `515bfc8f`/`961a4c82` unpublished; repo tree manifest still stale `1df0c144` vs shipped `370f53cf`.
+- 15-blocker closure on current state: **5 CLOSED** (rows 5–9), **4 PARTIAL** (1, 3, 10, 15), **6 OPEN** (2, 4, 11, 12, 13, 14).
+- Earlier P93-09 payload/staging audit remains delivered on `agent-24/help-p93` @ `b5653c14` (canonical `c1d9a22a` PASS 32/32; interim `6c411665` FAIL 3 boot pins missing / stale manifest / 136 video mismatches).
 
 
-## 47. ASSISTANT (seq 544, 2027-01-01T00:55:02Z)
+## 51. IDLE (seq 600, 2027-01-01T01:28:12Z)
 
-**Error:**
-
-~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4385000, "status": 429, "type": "provider.free-limit"}
-~~~~
-
-{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4385000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798764903530, "created": 1798764902688}}
-
-
-## 48. IDLE (seq 546, 2027-01-01T00:55:03Z)
-
-_outcome=failed_
-
-**Error:**
-
-~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4385000, "status": 429, "type": "provider.free-limit"}
-~~~~
+_outcome=succeeded_
