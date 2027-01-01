@@ -4857,682 +4857,241 @@ public class ArinRequest : MonoBehaviour
 		return posePath;
 	}
 
-	private unsafe bool Generate()
+	private bool Generate()
 	{
-		_003C_003Ec__DisplayClass151_0 CS_0024_003C_003E8__locals10 = new _003C_003Ec__DisplayClass151_0();
+		_003C_003Ec__DisplayClass151_0 locals = new _003C_003Ec__DisplayClass151_0();
 		BodyPoseController bodyPoseController = BodyPose;
-		bool flag = (object)bodyPoseController == null;
-		BodyPoseController bodyPoseController2 = null;
-		string text;
-		float num7;
-		if (!flag)
+		if (bodyPoseController == null)
 		{
-			string currentPosePath = bodyPoseController.CurrentPosePath;
-			bool flag2 = CS_0024_003C_003E8__locals10 == null;
-			bodyPoseController2 = bodyPoseController;
-			if (!flag2)
-			{
-				CS_0024_003C_003E8__locals10.current = currentPosePath;
-				bodyPoseController2 = (BodyPoseController)(CS_0024_003C_003E8__locals10 + 16);
-				text = CS_0024_003C_003E8__locals10.current;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F9A]");
-				if ((nint)0 == 0)
-				{
-					_ = 1;
-					bodyPoseController2 = (BodyPoseController)(object)"2-";
-				}
-				if (text != null)
-				{
-					if (text.StartsWith("2-"))
-					{
-						text = "2";
-					}
-					poseOrder = false;
-					if (fixedOrder == null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F7C]");
-						if ((nint)0 == 0)
-						{
-							_ = 1;
-						}
-						if (trackedPose != null && trackedPose != "3")
-						{
-							nint num = (nint)typeof(MassageStateManager);
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v844 @ rax_v95 (Il2CppClass<MassageStateManager>)+B8]");
-							nint num2 = 0;
-							MassageStateManager massageStateManager = MassageStateManager.Instance;
-							bool flag3 = (object)MassageStateManager.Instance == null;
-							bodyPoseController2 = (BodyPoseController)num2;
-							if (!flag3)
-							{
-								bodyPoseController2 = (BodyPoseController)(object)massageStateManager.State;
-								if (massageStateManager.State != null)
-								{
-									float num3 = poseEnterTime - (float)((MonoBehaviour)bodyPoseController2).m_CancellationTokenSource;
-									float num4 = num3 * 60f;
-									float num5 = poseBudget * 60f;
-									float num6 = num5 - 0.5f;
-									bool flag4 = num4 < num6;
-									num7 = 0.5f;
-									if (flag4)
-									{
-										goto IL_0983;
-									}
-									ClearEntries();
-									Entry entry = new Entry();
-									if (entry != null)
-									{
-										entry.part = "pose";
-										bodyPoseController2 = (BodyPoseController)(entry + 16);
-										entry.wanted = 1;
-										if (entries != null)
-										{
-											entries.Add(entry);
-											BuildEntries();
-											requestPose = text;
-											poseOrder = true;
-											goto IL_0a45;
-										}
-									}
-								}
-							}
-							goto IL_0858;
-						}
-					}
-					num7 = 0.5f;
-					goto IL_0983;
-				}
-			}
+			return false;
 		}
-		goto IL_0858;
-		IL_09d3:
-		BuildEntries();
-		requestPose = text;
-		goto IL_0a45;
-		IL_0983:
-		string text2 = default;
-		if (fixedOrder != null)
+		locals.current = bodyPoseController.CurrentPosePath;
+		string text = locals.current;
+		if (text == null)
 		{
-			fixedOrder = null;
-			List<string> parts = MassageActionTable.GetParts(CS_0024_003C_003E8__locals10.current);
-			CS_0024_003C_003E8__locals10.parts = parts;
-			Predicate<(string, int)> match = ((string part, int count) o) =>
+			return false;
+		}
+		if (text.StartsWith("2-"))
+		{
+			text = "2";
+		}
+		poseOrder = false;
+		if (fixedOrder == null && trackedPose != null && trackedPose != "3")
+		{
+			MassageStateManager massageStateManager = MassageStateManager.Instance;
+			if (massageStateManager == null || massageStateManager.State == null)
 			{
-				if (CS_0024_003C_003E8__locals10.parts == null)
-				{
-					return false;
-				}
-				bool flag9 = ((List<object>)(object)CS_0024_003C_003E8__locals10.parts).Contains((object)o);
-				return (!flag9) ? flag9 : HasUnlockedAction(CS_0024_003C_003E8__locals10.current, (string)o);
-			};
-			if (fixedOrder.TrueForAll(match))
+				return false;
+			}
+			float num = (poseEnterTime - massageStateManager.State.time) * 60f;
+			float num2 = poseBudget * 60f - 0.5f;
+			if (!(num < num2))
 			{
 				ClearEntries();
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181004BF0");
-				List<(string, int)>.Enumerator enumerator = default;
-				while (enumerator.MoveNext())
-				{
-					List<object> list = (List<object>)(object)entries;
-					Entry entry2 = new Entry();
-					bool flag5 = entry2 == null;
-					bodyPoseController2 = (BodyPoseController)(object)entry2;
-					if (!flag5)
-					{
-						entry2.part = text2;
-						bodyPoseController2 = (BodyPoseController)(entry2 + 16);
-						Cpp2ILHelpers.NoteDecompilerIssue("Not implemented instruction: \"psrldq xmm6,8\"");
-						entry2.wanted = (int)text2;
-						if (entries != null)
-						{
-							int version = list._version + 1;
-							list._version = version;
-							bodyPoseController2 = (BodyPoseController)(object)list._items;
-							if (list._items != null)
-							{
-								if (list._size >= (nint)((MonoBehaviour)bodyPoseController2).m_CancellationTokenSource)
-								{
-									((List<object>)(object)entries).AddWithResize((object)entry2);
-									continue;
-								}
-								int size = list._size + 1;
-								list._size = size;
-								if (list._size < (nint)((MonoBehaviour)bodyPoseController2).m_CancellationTokenSource)
-								{
-									continue;
-								}
-								throw new IndexOutOfRangeException();
-							}
-							throw new NullReferenceException();
-						}
-						throw new NullReferenceException();
-					}
-					throw new NullReferenceException();
-				}
-				enumerator.Dispose();
-				goto IL_09d3;
+				Entry entry = new Entry();
+				entry.part = "pose";
+				entry.wanted = 1;
+				entries.Add(entry);
+				BuildEntries();
+				requestPose = text;
+				poseOrder = true;
+				return true;
 			}
 		}
-		List<string> list3;
-		string item;
+		if (fixedOrder != null)
+		{
+			List<(string part, int count)> order = fixedOrder;
+			fixedOrder = null;
+			locals.parts = MassageActionTable.GetParts(locals.current);
+			if (order.TrueForAll(locals._003CGenerate_003Eb__0))
+			{
+				ClearEntries();
+				foreach ((string part, int count) item in order)
+				{
+					Entry entry2 = new Entry();
+					entry2.part = item.part;
+					entry2.wanted = item.count;
+					entries.Add(entry2);
+				}
+				BuildEntries();
+				requestPose = text;
+				return true;
+			}
+		}
+		List<string> poses = new List<string>();
 		if (text == "2")
 		{
-			List<string> list2 = new List<string>();
-			bool flag6 = list2 == null;
-			bodyPoseController2 = (BodyPoseController)(object)list2;
-			if (flag6)
-			{
-				goto IL_0858;
-			}
-			list2.Add("2-1");
-			list3 = list2;
-			item = "2-2";
+			poses.Add("2-1");
+			poses.Add("2-2");
 		}
 		else
 		{
-			List<string> list4 = new List<string>();
-			bool flag7 = list4 == null;
-			bodyPoseController2 = (BodyPoseController)(object)list4;
-			if (flag7)
-			{
-				goto IL_0858;
-			}
-			item = CS_0024_003C_003E8__locals10.current;
-			list3 = list4;
+			poses.Add(locals.current);
 		}
-		list3.Add(item);
 		if (repeatOrder != null)
 		{
+			List<(string part, int count)> order2 = repeatOrder;
 			repeatOrder = null;
-			if (CanRepeat(repeatOrder, list3))
+			if (CanRepeat(order2, poses))
 			{
 				ClearEntries();
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181004BF0");
-				List<(string, int)>.Enumerator enumerator2 = default;
-				while (enumerator2.MoveNext())
+				foreach ((string part, int count) item2 in order2)
 				{
-					List<object> list5 = (List<object>)(object)entries;
 					Entry entry3 = new Entry();
-					bool flag8 = entry3 == null;
-					bodyPoseController2 = (BodyPoseController)(object)entry3;
-					if (!flag8)
-					{
-						entry3.part = text2;
-						bodyPoseController2 = (BodyPoseController)(entry3 + 16);
-						Cpp2ILHelpers.NoteDecompilerIssue("Not implemented instruction: \"psrldq xmm6,8\"");
-						entry3.wanted = (int)text2;
-						if (entries != null)
-						{
-							int version2 = list5._version + 1;
-							list5._version = version2;
-							bodyPoseController2 = (BodyPoseController)(object)list5._items;
-							if (list5._items != null)
-							{
-								if (list5._size >= (nint)((MonoBehaviour)bodyPoseController2).m_CancellationTokenSource)
-								{
-									((List<object>)(object)entries).AddWithResize((object)entry3);
-									continue;
-								}
-								int size2 = list5._size + 1;
-								list5._size = size2;
-								if (list5._size < (nint)((MonoBehaviour)bodyPoseController2).m_CancellationTokenSource)
-								{
-									continue;
-								}
-								throw new IndexOutOfRangeException();
-							}
-							throw new NullReferenceException();
-						}
-						throw new NullReferenceException();
-					}
-					throw new NullReferenceException();
+					entry3.part = item2.part;
+					entry3.wanted = item2.count;
+					entries.Add(entry3);
 				}
-				enumerator2.Dispose();
-				goto IL_09d3;
-			}
-			if (list3 == null)
-			{
-				goto IL_0858;
+				BuildEntries();
+				requestPose = text;
+				return true;
 			}
 		}
-		if (list3._size == 2)
+		if (poses.Count == 2 && UnityEngine.Random.value < 0.5f)
 		{
-			float value = UnityEngine.Random.value;
-			if (num7 > value)
-			{
-				((List<object>)(object)list3).Reverse();
-			}
+			poses.Reverse();
 		}
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-		List<object>.Enumerator enumerator3 = default;
-		do
+		foreach (string pose in poses)
 		{
-			if (!enumerator3.MoveNext())
+			if (Generate(pose))
 			{
-				((List<string>.Enumerator*)(&enumerator3))->Dispose();
-				return false;
+				requestPose = text;
+				return true;
 			}
 		}
-		while (!Generate(text2));
-		requestPose = text;
-		((List<string>.Enumerator*)(&enumerator3))->Dispose();
-		goto IL_0a45;
-		IL_0858:
-		throw new NullReferenceException();
-		IL_0a45:
-		return true;
+		return false;
 	}
 
-	private unsafe bool Generate(string pose)
+	private bool Generate(string pose)
 	{
 		Dictionary<string, MassageActionInfo> dictionary = new Dictionary<string, MassageActionInfo>();
 		List<string> parts = MassageActionTable.GetParts(pose);
-		bool flag = parts == null;
-		string text = pose;
-		if (!flag)
+		if (parts != null)
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-			List<object>.Enumerator enumerator = default;
-			PartCondition partCondition = default;
-			string text2 = default;
-			while (enumerator.MoveNext())
+			foreach (string part in parts)
 			{
-				if (PartCondition.Instance != null)
+				if (PartCondition.Instance != null && PartCondition.Instance.IsInPain(part))
 				{
-					((Dictionary<string, MassageActionInfo>)null)[(string)null] = null;
-					bool flag2 = (object)partCondition == null;
-					text = null;
-					if (flag2)
-					{
-						throw new NullReferenceException();
-					}
-					if (partCondition.IsInPain(text2))
-					{
-						continue;
-					}
+					continue;
 				}
-				MassageActionInfo massageActionInfo = MildestUnlocked(pose, text2);
-				if (massageActionInfo != null)
+				MassageActionInfo info = MildestUnlocked(pose, part);
+				if (info != null)
 				{
-					bool flag3 = dictionary == null;
-					text = pose;
-					if (flag3)
-					{
-						throw new NullReferenceException();
-					}
-					((Dictionary<object, object>)(object)dictionary)[(object)text2] = massageActionInfo;
+					dictionary[part] = info;
 				}
 			}
-			((List<string>.Enumerator*)(&enumerator))->Dispose();
-			nint num = (nint)typeof(ActionOrderManager);
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v778 @ rax_v29 (Il2CppClass<ActionOrderManager>)+B8]");
-			nint num2 = 0;
 			ActionOrderManager actionOrderManager = ActionOrderManager.Instance;
-			bool flag4 = (object)ActionOrderManager.Instance == null;
-			text = (string)num2;
-			if (!flag4)
+			if (actionOrderManager != null)
 			{
-				float num3 = actionOrderManager.actionCostSeconds / 60f;
-				nint num4 = (nint)typeof(MassageStateManager);
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v936 @ rax_v32 (Il2CppClass<MassageStateManager>)+B8]");
-				nint num5 = 0;
+				float minutesPerAction = actionOrderManager.actionCostSeconds / 60f;
 				MassageStateManager massageStateManager = MassageStateManager.Instance;
-				bool flag5 = (object)MassageStateManager.Instance == null;
-				text = (string)num5;
-				if (!flag5)
+				if (massageStateManager != null && massageStateManager.State != null)
 				{
-					text = (string)(object)massageStateManager.State;
-					if (massageStateManager.State != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v717 @ rcx_v10 (System.String)+18]");
-						float num6 = 0f / num3;
-						float num7 = num6 + 0.001f;
-						if (!(6f > num7))
-						{
-							float num8 = 6f;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1056 @ stack_8 (System.Object)+24]");
-							float num9 = num8 / 0f;
-							double num10 = Math.Ceiling(num9);
-							bool flag6 = dictionary == null;
-							text = (string)(object)typeof(Math);
-							if (flag6)
-							{
-								goto IL_078c;
-							}
-							int count = dictionary.Count;
-							if (!((double)count < num10))
-							{
-								int num11 = 0;
-								PartCondition partCondition2 = default;
-								string text3 = default;
-								object CS_0024_003C_003E8__locals14 = default;
-								List<object>.Enumerator enumerator3 = default;
-								MassageState state = default;
-								while (num11 < 12)
-								{
-									_003C_003Ec__DisplayClass152_0 CS_0024_003C_003E8__locals12 = new _003C_003Ec__DisplayClass152_0();
-									Dictionary<string, MassageActionInfo>.KeyCollection keys = dictionary.Keys;
-									List<string> list = (List<string>)(object)new List<object>(keys);
-									Dictionary<string, float> order = new Dictionary<string, float>();
-									int num14;
-									List<Entry> list2;
-									if (CS_0024_003C_003E8__locals12 != null)
-									{
-										CS_0024_003C_003E8__locals12.order = order;
-										text = (string)(CS_0024_003C_003E8__locals12 + 16);
-										if (list != null)
-										{
-											Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-											while (enumerator.MoveNext())
-											{
-												bool flag7 = ((List<string>.Enumerator*)null)->MoveNext();
-												Dictionary<string, float> dictionary2;
-												Dictionary<object, float> dictionary3;
-												if (!((UnityEngine.Object)flag7 != null))
-												{
-													dictionary2 = CS_0024_003C_003E8__locals12.order;
-												}
-												else
-												{
-													((Dictionary<string, MassageActionInfo>)null)[(string)null] = null;
-													bool flag8 = (object)partCondition2 == null;
-													text = null;
-													if (flag8)
-													{
-														throw new NullReferenceException();
-													}
-													bool flag9 = partCondition2.IsStiff(text3);
-													dictionary2 = CS_0024_003C_003E8__locals12.order;
-													if (flag9)
-													{
-														num9 = 0f;
-														dictionary3 = (Dictionary<object, float>)(object)CS_0024_003C_003E8__locals12.order;
-														goto IL_08bc;
-													}
-												}
-												num9 = 1f;
-												dictionary3 = (Dictionary<object, float>)(object)dictionary2;
-												goto IL_08bc;
-												IL_08bc:
-												float value = UnityEngine.Random.value;
-												bool flag10 = dictionary3 == null;
-												text = null;
-												if (!flag10)
-												{
-													float num12 = value * 0.9f;
-													List<object>.Enumerator enumerator2 = (List<object>.Enumerator)(num12 + num9);
-													dictionary3[text3] = (float)enumerator2;
-													continue;
-												}
-												throw new NullReferenceException();
-											}
-											((List<string>.Enumerator*)(&enumerator))->Dispose();
-											Comparison<string> comparison = (Comparison<object>)((string x, string y) =>
-											{
-												if (CS_0024_003C_003E8__locals12.order != null)
-												{
-													float num18 = ((Dictionary<object, float>)(object)CS_0024_003C_003E8__locals12.order)[(object)x];
-													if (CS_0024_003C_003E8__locals12.order != null)
-													{
-														float value2 = ((Dictionary<object, float>)(object)CS_0024_003C_003E8__locals12.order)[(object)y];
-														float num19 = default;
-														return num19.CompareTo(value2);
-													}
-												}
-												NullReferenceException ex = new NullReferenceException();
-												return (int)ex;
-											});
-											((List<object>)(object)list).Sort((Comparison<object>)comparison);
-											Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1056 @ stack_8 (System.Object)+20]");
-											bool flag11 = !(0.0 > num10);
-											double num13 = num10;
-											if (!flag11)
-											{
-												Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1056 @ stack_8 (System.Object)+20]");
-												num13 = 0.0;
-											}
-											if (!(num13 < (double)list._size))
-											{
-												num13 = list._size;
-											}
-											int maxExclusive = (int)(num13 + 1);
-											num14 = UnityEngine.Random.Range((int)num10, maxExclusive);
-											list2 = new List<Entry>();
-											bool flag12 = num14 <= 0;
-											int num15 = 0;
-											if (flag12)
-											{
-												goto IL_0525;
-											}
-											while (true)
-											{
-												Entry entry = new Entry();
-												string part = list[num15];
-												if (entry == null)
-												{
-													break;
-												}
-												entry.part = part;
-												text = (string)(entry + 16);
-												entry.wanted = 1;
-												if (list2 == null)
-												{
-													break;
-												}
-												list2.Add(entry);
-												num15++;
-												if (num15 < num14)
-												{
-													continue;
-												}
-												goto IL_0525;
-											}
-										}
-									}
-									goto IL_078c;
-									IL_0525:
-									object obj = 6 - num14;
-									if ((nint)obj <= 0)
-									{
-										goto IL_0618;
-									}
-									while (true)
-									{
-										Predicate<Entry> match = (Predicate<object>)((Entry e) =>
-										{
-											if (e == null)
-											{
-												return false;
-											}
-											object obj2 = e.wanted - ((ArinRequest)CS_0024_003C_003E8__locals14).countPerPartMax;
-											int num18 = e.wanted ^ ((ArinRequest)CS_0024_003C_003E8__locals14).countPerPartMax;
-											int num19 = e.wanted ^ obj2;
-											int num20 = num18 & num19;
-											bool flag14 = num20 < 0;
-											bool flag15 = (nint)obj2 < 0;
-											return flag15 != flag14;
-										});
-										if (list2 == null)
-										{
-											break;
-										}
-										List<object> list3 = ((List<object>)(object)list2).FindAll((Predicate<object>)match);
-										if (list3 == null)
-										{
-											break;
-										}
-										int index = UnityEngine.Random.Range(0, list3._size);
-										Entry entry2 = ((List<Entry>)(object)list3)[index];
-										if (entry2 == null)
-										{
-											break;
-										}
-										int wanted = entry2.wanted + 1;
-										entry2.wanted = wanted;
-										obj--;
-										if ((nint)obj > 0)
-										{
-											continue;
-										}
-										goto IL_0618;
-									}
-									goto IL_078c;
-									IL_0618:
-									List<MassageActionInfo> list4 = new List<MassageActionInfo>();
-									if (list2 != null)
-									{
-										Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-										while (enumerator3.MoveNext())
-										{
-											bool flag13 = text3 == null;
-											int num16 = 0;
-											Dictionary<object, object> dictionary4 = (Dictionary<object, object>)(&enumerator3);
-											if (!flag13)
-											{
-												while (true)
-												{
-													int num17 = num16;
-													Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1262 @ stack_-98 (System.String)+18]");
-													if ((nint)num17 >= (nint)0)
-													{
-														break;
-													}
-													object item = ((Dictionary<object, object>)(object)dictionary)[(object)text3.Length];
-													if (list4 != null)
-													{
-														list4.Add((MassageActionInfo)item);
-														num16++;
-														continue;
-													}
-													throw new NullReferenceException();
-												}
-												continue;
-											}
-											throw new NullReferenceException();
-										}
-										((List<Entry>.Enumerator*)(&enumerator3))->Dispose();
-										Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180512670");
-										float percent = MassageRejection.GetPercent(list4, state);
-										Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1056 @ stack_8 (System.Object)+28]");
-										if (percent > 0f)
-										{
-											num11++;
-											continue;
-										}
-										((ArinRequest)CS_0024_003C_003E8__locals14).ClearEntries();
-										Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1056 @ stack_8 (System.Object)+B0]");
-										if ((nint)0 != 0)
-										{
-											Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1056 @ stack_8 (System.Object)+B0]");
-											((List<object>)0).AddRange(list2);
-											((ArinRequest)CS_0024_003C_003E8__locals14).BuildEntries();
-											return true;
-										}
-									}
-									goto IL_078c;
-								}
-							}
-						}
-						return false;
-					}
-				}
-			}
-		}
-		goto IL_078c;
-		IL_078c:
-		throw new NullReferenceException();
-	}
-
-	private unsafe static bool CanRepeat(List<(string part, int count)> order, List<string> poses)
-	{
-		nint num = (nint)typeof(ActionOrderManager);
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v55 @ rax_v3 (Il2CppClass<ActionOrderManager>)+B8]");
-		nint num2 = 0;
-		ActionOrderManager actionOrderManager = ActionOrderManager.Instance;
-		if ((object)ActionOrderManager.Instance != null)
-		{
-			float num3 = actionOrderManager.actionCostSeconds / 60f;
-			nint num4 = (nint)typeof(MassageStateManager);
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v142 @ rax_v13 (Il2CppClass<MassageStateManager>)+B8]");
-			nint num5 = 0;
-			MassageStateManager massageStateManager = MassageStateManager.Instance;
-			bool flag = (object)MassageStateManager.Instance == null;
-			num2 = num5;
-			if (!flag)
-			{
-				num2 = (nint)massageStateManager.State;
-				if (massageStateManager.State != null)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v90 @ rcx_v6 (Il2CppStaticFields<ActionOrderManager>)+18]");
-					float num6 = 0f / num3;
+					float num6 = massageStateManager.State.time / minutesPerAction;
 					float num7 = num6 + 0.001f;
 					if (!(6f > num7))
 					{
-						if (poses == null)
+						double num10 = Math.Ceiling(6f / (float)countPerPartMax);
+						if (!((double)dictionary.Count < num10))
 						{
-							goto IL_01b0;
-						}
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-						List<object>.Enumerator enumerator = default;
-						string pose = default;
-						while (enumerator.MoveNext())
-						{
-							_003C_003Ec__DisplayClass153_0 CS_0024_003C_003E8__locals7 = new _003C_003Ec__DisplayClass153_0();
-							if (CS_0024_003C_003E8__locals7 != null)
+							int num11 = 0;
+							while (num11 < 12)
 							{
-								CS_0024_003C_003E8__locals7.pose = pose;
-								List<string> parts = MassageActionTable.GetParts(CS_0024_003C_003E8__locals7.pose);
-								CS_0024_003C_003E8__locals7.parts = parts;
-								Predicate<(string, int)> match = ((string part, int count) o) =>
+								_003C_003Ec__DisplayClass152_0 locals = new _003C_003Ec__DisplayClass152_0();
+								List<string> keys = new List<string>(dictionary.Keys);
+								Dictionary<string, float> order = new Dictionary<string, float>();
+								locals.order = order;
+								foreach (string key in keys)
 								{
-									if (CS_0024_003C_003E8__locals7.parts != null)
+									float num9 = 1f;
+									if (PartCondition.Instance != null && PartCondition.Instance.IsStiff(key))
 									{
-										if (((List<object>)(object)CS_0024_003C_003E8__locals7.parts).Contains((object)o))
-										{
-											if (PartCondition.Instance != null)
-											{
-												if ((object)PartCondition.Instance == null)
-												{
-													goto IL_00b0;
-												}
-												if (PartCondition.Instance.IsInPain((string)o))
-												{
-													goto IL_00aa;
-												}
-											}
-											MassageActionInfo massageActionInfo = MildestUnlocked(CS_0024_003C_003E8__locals7.pose, (string)o);
-											bool flag2 = massageActionInfo == null;
-											return !flag2;
-										}
-										goto IL_00aa;
+										num9 = 0f;
 									}
-									goto IL_00b0;
-									IL_00aa:
-									return false;
-									IL_00b0:
-									return false;
-								};
-								if (order != null)
+									order[key] = UnityEngine.Random.value * 0.9f + num9;
+								}
+								keys.Sort(locals._003CGenerate_003Eb__0);
+								int maxParts = Math.Min(partsMax, keys.Count);
+								int num14 = UnityEngine.Random.Range((int)num10, maxParts + 1);
+								List<Entry> list2 = new List<Entry>();
+								for (int i = 0; i < num14; i++)
 								{
-									if (order.TrueForAll(match))
+									Entry entry = new Entry();
+									entry.part = keys[i];
+									entry.wanted = 1;
+									list2.Add(entry);
+								}
+								int num15 = 6 - num14;
+								while (num15 > 0)
+								{
+									List<Entry> list3 = list2.FindAll((Entry e) => e != null && e.wanted < countPerPartMax);
+									int index = UnityEngine.Random.Range(0, list3.Count);
+									Entry entry2 = list3[index];
+									entry2.wanted++;
+									num15--;
+								}
+								List<MassageActionInfo> list4 = new List<MassageActionInfo>();
+								foreach (Entry entry3 in list2)
+								{
+									for (int j = 0; j < entry3.wanted; j++)
 									{
-										((ValueType)(&enumerator))._002Ector();
-										return true;
+										list4.Add(dictionary[entry3.part]);
 									}
+								}
+								float percent = MassageRejection.GetPercent(list4, massageStateManager.State);
+								if (percent > maxRejectChance)
+								{
+									num11++;
 									continue;
 								}
-								throw new NullReferenceException();
+								ClearEntries();
+								entries.AddRange(list2);
+								BuildEntries();
+								return true;
 							}
-							throw new NullReferenceException();
 						}
-						((List<string>.Enumerator*)(&enumerator))->Dispose();
 					}
 					return false;
 				}
 			}
 		}
-		goto IL_01b0;
-		IL_01b0:
-		throw new NullReferenceException();
+		return false;
+	}
+
+	private static bool CanRepeat(List<(string part, int count)> order, List<string> poses)
+	{
+		ActionOrderManager actionOrderManager = ActionOrderManager.Instance;
+		if (actionOrderManager == null)
+		{
+			return false;
+		}
+		float minutesPerAction = actionOrderManager.actionCostSeconds / 60f;
+		MassageStateManager massageStateManager = MassageStateManager.Instance;
+		if (massageStateManager == null || massageStateManager.State == null)
+		{
+			return false;
+		}
+		float num6 = massageStateManager.State.time / minutesPerAction;
+		float num7 = num6 + 0.001f;
+		if (6f > num7)
+		{
+			return false;
+		}
+		if (poses == null)
+		{
+			return false;
+		}
+		foreach (string pose in poses)
+		{
+			_003C_003Ec__DisplayClass153_0 locals = new _003C_003Ec__DisplayClass153_0();
+			locals.pose = pose;
+			locals.parts = MassageActionTable.GetParts(locals.pose);
+			if (order.TrueForAll(locals._003CCanRepeat_003Eb__0))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static MassageActionInfo MildestUnlocked(string pose, string part)

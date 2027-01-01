@@ -14,7 +14,63 @@ counts only; full tree measured after each batch.
 | WIP @188c6591 | 227 | 174 | 15 clean methods |
 | WIP @35effa65 | 212 | 162 | CutRoutine/OnActionPlayed/RequestList/MemoResultRoutine/BuildTalkOptions/TrackPose |
 | WIP @ba69210a | 206 | 152 | + UpdateIdleTalkButton, FadeTalkButton |
-| this snapshot | 177 | 123 | + MemoOutRoutine.MoveNext (13e/22mk -> 0/0), TalkRoutine.MoveNext (16e/7mk -> 0/0) |
+| @ed8e15c2 | 177 | 123 | + MemoOutRoutine.MoveNext (13e/22mk -> 0/0), TalkRoutine.MoveNext (16e/7mk -> 0/0) |
+| this snapshot | 118 | 89 | + Generate() (33e/11mk -> 0/0), Generate(string) (20e/18mk -> 0/0), CanRepeat (6e/5mk -> 0/0) |
+
+## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
+
+- `Generate()` (IL 18648..19600; raw388 lines 5980-6259): rewritten clean.
+  `DisplayClass151_0` (current/parts) + `_003CGenerate_003Eb__0`. Flow:
+  `BodyPose` null/text null -> false; `text = PoseGroup(current)` (`"2-*"` -> `"2"`);
+  `poseOrder = false`; if `fixedOrder == null && trackedPose != null && trackedPose != "3"`
+  and `MassageStateManager.Instance.State` non-null: elapsed = `(poseEnterTime -
+  State.time) * 60f` vs `poseBudget * 60f - 0.5f` (same expression as `PoseOrderDue`),
+  when due: `ClearEntries(); entries.Add(new Entry{part="pose",wanted=1});
+  BuildEntries(); requestPose=text; poseOrder=true; return true;`.
+  `fixedOrder` branch: local copy, `fixedOrder = null`, `parts =
+  GetParts(current)`, predicate `parts != null && parts.Contains(o.part) &&
+  HasUnlockedAction(current, o.part)`, on TrueForAll add each `(part,count)` as
+  Entry, BuildEntries, requestPose=text, true. Candidate pose list: text=="2" ->
+  {"2-1","2-2"}, else {current}; `repeatOrder` branch: local copy, `repeatOrder=null`,
+  `CanRepeat(order, poses)` -> same Entry build/true; if `poses.Count == 2 &&
+  Random.value < 0.5f` Reverse; foreach pose `Generate(pose)` -> requestPose=text,
+  true; else false. Raw's `goto IL_0858; throw new NullReferenceException()` failure
+  merge paths are restored as `return false` (same Cpp2IL artifact as clean
+  `WillJudge`); the raw `CanRepeat(repeatOrder, ...)` after nulling is restored to
+  the local-copy form (raw IL kept the local; Cpp2IL lost the alias).
+- `Generate(string pose)` (IL 19603..20577; raw388 lines 6261-6610): build
+  `dictionary` part -> `MildestUnlocked(pose, part)` skipping `PartCondition.Instance.IsInPain(part)`
+  and null infos. Then `ActionOrderManager.Instance != null`,
+  `minutesPerAction = actionCostSeconds / 60f`, `MassageStateManager.Instance.State != null`:
+  - `float num6 = State.time / minutesPerAction; num7 = num6 + 0.001f; if (!(6f > num7))`
+    (IL `ldc.i4.0 / num3` lost operand `[v717 @ rcx_v10 (System.String)+18]` is
+    `MassageState.time` at MassageState+0x18 - same field as PoseOrderDue/TrackPose;
+    requires enough remaining time for a 6-action order, matching the 6 total actions
+    built below and `ActionOrderManager.IsFull` `SelectedCount >= 6`).
+  - `num10 = Math.Ceiling(6f / countPerPartMax)` (`[v1056 @ stack_8 (System.Object)+24]`
+    = ArinRequest+0x24 = countPerPartMax; layout from +0x20=partsMax, +0x24=countPerPartMax,
+    +0x28=maxRejectChance, +0x50/0x54=memoPosition, +0xB0=entries, checked against
+    `this @ rcx+54` -> memoPosition.y and `maxRejectChance` tooltip). Require
+    `dictionary.Count >= num10`.
+  - Up to 12 attempts: `DisplayClass152_0` order map; keys sorted by weight
+    (`IsStiff(key) ? 0f : 1f` + `Random.value * 0.9f`) via
+    `_003CGenerate_003Eb__0`; pick count `Random.Range((int)num10, Math.Min(partsMax,
+    keys.Count) + 1)` (`+20` = partsMax); first `num14` keys as Entry wanted=1;
+    remaining `6 - num14` increments on `list2.FindAll(e => e != null && e.wanted <
+    countPerPartMax)` random pick; build `list4` of `dictionary[entry.part]` repeated
+    `entry.wanted` times (`[v1262 @ stack_-98 (System.String)+18]` = Entry+0x18 =
+    wanted); `percent = MassageRejection.GetPercent(list4, State)`; if
+    `percent > maxRejectChance` (`+28` = ArinRequest+0x28) retry; else `ClearEntries();
+    entries.AddRange(list2); BuildEntries(); return true;`.
+- `CanRepeat(order, poses)` (IL 20580..20842; raw388 lines 6612-6705): same time
+  guard as Generate(string): `State.time / minutesPerAction + 0.001f >= 6f`
+  (`[v90 @ rcx_v6 (Il2CppStaticFields<ActionOrderManager>)+18]` = MassageState.time
+  +0x18); then for each pose in `poses`: `DisplayClass153_0` (pose, parts =
+  `GetParts(pose)`), `order.TrueForAll(locals._003CCanRepeat_003Eb__0)` ->
+  returns true on first pose whose parts all pass the predicate
+  (`parts != null && parts.Contains(o.part) && !(PartCondition.Instance != null &&
+  PartCondition.Instance.IsInPain(o.part)) && MildestUnlocked(pose, o.part) != null`,
+  clean display-class method already used).
 
 ## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
 
