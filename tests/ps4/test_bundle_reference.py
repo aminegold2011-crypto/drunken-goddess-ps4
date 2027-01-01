@@ -705,6 +705,26 @@ class WriteReproduceTests(unittest.TestCase):
             proc = subprocess.run([bash, "-n", str(out)], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
 
+    def test_closure_source_dirs_exported(self) -> None:
+        out = self._run(
+            "--openh264-src",
+            "C:/src dir/openh264-2.6.0",
+            "--aac-src",
+            "/opt/pacbrew/ps4/fdk-aac-2.0.3",
+        )
+        text = out.read_text(encoding="utf-8")
+        self.assertIn("# openh264_src_at_build='C:/src dir/openh264-2.6.0'", text)
+        self.assertIn("# aac_src_at_build='/opt/pacbrew/ps4/fdk-aac-2.0.3'", text)
+        self.assertIn('export OPENH264_SRC="${OPENH264_SRC:-C:/src dir/openh264-2.6.0}"', text)
+        self.assertIn('export AAC_SRC="${AAC_SRC:-/opt/pacbrew/ps4/fdk-aac-2.0.3}"', text)
+        bash = shutil.which("bash")
+        if bash:
+            proc = subprocess.run([bash, "-n", str(out)], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+        plain = self._run(out_name="reproduce-plain.sh").read_text(encoding="utf-8")
+        self.assertNotIn("export OPENH264_SRC=", plain)
+        self.assertNotIn("export AAC_SRC=", plain)
+
     def test_sh_default_expands_without_embedded_quotes(self) -> None:
         bash = shutil.which("bash")
         if not bash:

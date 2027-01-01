@@ -8,8 +8,10 @@ enabled, shipped inside ``release/`` and covered by ``SHA256SUMS.txt``.
 It records:
 * the packaging mode (fixture or full), dry-run flag, package metadata,
   toolchain path/version/archive SHA-256, python interpreter, repo commit;
-* optional reference metadata dir, GNM shader dir, prepared-movies manifest
-  and any ``--extra-file HOST STAGE_REL`` mappings;
+* optional reference metadata dir, GNM shader dir, prepared-movies manifest,
+  pinned OpenH264 / FDK-AAC source roots (required by the fix05 decode
+  closure when the wrapper builds the ELF) and any
+  ``--extra-file HOST STAGE_REL`` mappings;
 * split-release settings (enabled + chunk size);
 * observed output provenance from ``package-report.json`` (status, bundle
   build_id/manifest sha256, counts/totals, PKG bytes/sha256).
@@ -155,6 +157,10 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         add(f"# shader_dir_at_build={sh(args.shader_dir)}")
     if args.prepared_movies_manifest:
         add(f"# prepared_movies_manifest_at_build={sh(args.prepared_movies_manifest)}")
+    if args.openh264_src:
+        add(f"# openh264_src_at_build={sh(args.openh264_src)}")
+    if args.aac_src:
+        add(f"# aac_src_at_build={sh(args.aac_src)}")
     for host, stage in extra_files:
         add(f"# extra_file_at_build={sh(host)} -> {sh(stage)}")
     add("#")
@@ -227,6 +233,12 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         add(sh_default("PS4_SHADER_DIR", args.shader_dir))
     if args.prepared_movies_manifest:
         add(sh_default("PS4_PREPARED_MOVIES_MANIFEST", args.prepared_movies_manifest))
+    # fix05 decode-closure inputs: the wrapper refuses to build an ELF without
+    # the pinned OpenH264 and FDK-AAC source trees.
+    if args.openh264_src:
+        add(sh_default("OPENH264_SRC", args.openh264_src))
+    if args.aac_src:
+        add(sh_default("AAC_SRC", args.aac_src))
     if extra_files:
         mapping = "".join(f"{host}\t{stage}\n" for host, stage in extra_files)
         add('if [[ -z "${PS4_EXTRA_FILES+x}" ]]; then')
@@ -296,6 +308,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--reference-dir", default="")
     parser.add_argument("--shader-dir", default="")
     parser.add_argument("--prepared-movies-manifest", default="")
+    parser.add_argument("--openh264-src", default="", help="pinned OpenH264 v2.6.0 source tree at build time")
+    parser.add_argument("--aac-src", default="", help="pinned FDK-AAC v2.0.3 source tree at build time")
     parser.add_argument(
         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None
     )
