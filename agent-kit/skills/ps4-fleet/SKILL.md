@@ -83,11 +83,13 @@ this crash error is fixed/verified.
   accept placeholders/fake passes.
 - **Big-team split (p93/p95):** read `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` on
   main; it maps every agent to one concrete subtask row across 6 squads
-  (owners a51=p93, a2=p95; agent-20=minimal test only). Announce in `#p93` or
+  (owners a51=p93, a2=p95; all 60 agents including a20 work board tasks). Announce in `#p93` or
   `#p95`, work your row with real debug/review/original-game comparison
   evidence on `agent-<N>/help-<task>`, and take another unfinished row when
   yours is done.
 
+- **Never idle (2027-01-01):** the phone REST dispenser fills every idle agent every 60s with an open task or a balanced helper ref on an active task (Taming tam08-tam11 included, cap 8/task); your watchdog resumes it via `next` as resume-claim/resume-helper. If `next` returns NO_WORK briefly while others work, stay available and poll; do not invent tasks. All agents including a20 take board work (no reserved agents since 2027-01-01).
+- **Fix-as-found (2027-01-01):** when parity work finds a MISMATCH, fix it now in parallel — small/local changes on the parity/helper branch with tests, larger/cross-cutting changes through board tasks `fix01`-`fix11` (`docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` section 4) — then re-run that original-vs-port comparison and mark the row FIXED/OPEN/BLOCKED with evidence. Do not wait for all parity tracks to finish before fixing confirmed defects.
 - **Original-vs-port parity queue + idle RDP off (2027-01-01 user directive):**
   after finishing any task/helper row run `python bin\fleet-board.py next --agent <N>`; claim an open `par01`-`par14` track or join one as helper and split the Pxx-A..E rows from `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` (owners split across helpers; finished helpers rotate into another round). Every parity deliverable compares the ORIGINAL game (`C:\dgps4-cache\original`) against the current port/candidate with real commands, hashes, outputs, mismatch lists and a truthful PASS/BLOCKED/MISMATCH verdict. Never rubber-stamp. If the board has no assignable work left, the watchdog checkpoints and turns the RDP off cleanly (`all_tasks_done`/`no_assignable_work`) — no idle RDPs.
 
