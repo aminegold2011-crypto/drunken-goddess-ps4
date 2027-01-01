@@ -62,7 +62,7 @@ EXPECTED_PORT_FILES = {
         "4669c708d7307412b7b601bd8867426d651774a654a5ea5781f479cf7cf96481"
     ),
 }
-PIN_COMMIT = "PENDING"
+PIN_COMMIT = "6621c1123bc6914b2fcc0a15beba36c75896a644"
 
 RESULTS = []  # (status, check_id, detail)
 
