@@ -1,13 +1,13 @@
 # OpenCode session transcript - agent-38
 
-- Session: `ses_d2fbdd4eaffem7pN7O52GSn91L`
-- Title: Fix12 par03 and PS4 crash
+- Session: `ses_d2fa72305ffekDzygL8RP2yeJ9`
+- Title: fix12 par03 mismatch fixes
 - Directory: `C:/dgps4-a38`
-- Session updated: 2027-01-01T08:14:51Z
-- Exported: 2027-01-01T08:14:53Z
-- Reason: free_limit_replace
-- Run: 53104925384
-- Messages: 71 (assistant=67, idle=1, synthetic=2, user=1)
+- Session updated: 2027-01-01T08:47:54Z
+- Exported: 2027-01-01T08:49:14Z
+- Reason: task_complete:fix12
+- Run: 53111833218
+- Messages: 102 (assistant=92, compaction=1, idle=1, synthetic=7, user=1)
 - Repo archive: `seasons/agent-38/latest.md` + `seasons/agent-38/history/` (previous seasons; branch `agent-38/session-log`)
 
 > External session archive saved to the canonical repo before restart.
@@ -17,16 +17,16 @@
 
 ---
 
-## 1. USER (seq 4, 2027-01-01T07:58:47Z)
+## 1. USER (seq 4, 2027-01-01T08:23:35Z)
 
-[fresh-session ses_d2fbdd4eaffem7pN7O52GSn91L started 2027-01-01T07:58:47.0689310Z run 53104925384] You are agent-38 assigned as HELPER on task fix12 - Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps. Read TASK.md in C:\dgps4-a38 first, follow AGENTS.md, create branch agent-38/help-fix12 with ps4-git.py start-task 38 fix12 --helper, do the work in repo\, write reports/helpers/fix12-agent-38.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix12 --agent 38 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
+[fresh-session ses_d2fa72305ffekDzygL8RP2yeJ9 started 2027-01-01T08:23:34.4149863Z run 53111833218] You are agent-38 assigned as HELPER on task fix12 - Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps. Read TASK.md in C:\dgps4-a38 first, follow AGENTS.md, create branch agent-38/help-fix12 with ps4-git.py start-task 38 fix12 --helper, do the work in repo\, write reports/helpers/fix12-agent-38.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix12 --agent 38 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
 
 
-## 2. ASSISTANT (seq 5, 2027-01-01T07:58:47Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T08:23:35Z)
 
 ### Reasoning
 
-Let me start by reading TASK.md and understanding the environment.
+Let me start by reading TASK.md and the relevant docs, checking session history, etc. Let me do initial reconnaissance efficiently.
 
 ### Tool: read (completed)
 
@@ -68,7 +68,7 @@ Read file C:\dgps4-a38\TASK.md, lines 1-53
 Input:
 
 ~~~~
-{"command": "Get-ChildItem C:\\dgps4-a38 | Select-Object Name; Get-ChildItem C:\\dgps4-a38\\repo | Select-Object Name"}
+{"command": "Get-ChildItem C:\\dgps4-a38 -Force | Select-Object Name; Get-ChildItem C:\\dgps4-a38\\.agent -Force -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-a38\\.agent\\session-log -Force -ErrorAction SilentlyContinue | Select-Object Name,Length"}
 ~~~~
 
 Output:
@@ -88,175 +88,37 @@ AGENTS.md
 checkpoint.py
 GLOBAL_AGENTS.md
 TASK.md
-.github
-agent-kit
-analysis
-board
-cmake
-data
-docs
-reports
-schemas
-scripts
-src
-taming
-tests
-third_party
-tools
-.gitattributes
-.gitignore
-CMakeLists.txt
-README.md
+progress
+session-log
+current-task.json
+session.json
+watchdog-state.json
+history
+latest.json
+latest.md
 
 
 ~~~~
 
 
-## 3. ASSISTANT (seq 21, 2027-01-01T07:58:49Z)
+## 3. ASSISTANT (seq 21, 2027-01-01T08:23:38Z)
 
 ### Reasoning
 
-Let me read skills and check the board, the par03 report, the parity audit, and P93_P95 split. Let me do several things in parallel.
+Let me check session history, board record, and repo state.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38; python bin\\fleet-board.py show fix12 2>&1 | Select-Object -First 60; python bin\\ps4-git.py ensure-clone 2>&1 | Select-Object -Last 10"}
+{"command": "cd C:\\dgps4-a38; python bin\\session_archive.py list --agent 38 2>&1 | Select-Object -Last 30; python bin\\fleet-board.py show fix12 2>&1 | Select-Object -First 60"}
 ~~~~
 
 Output:
 
 ~~~~
-TASK fix12 � Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps  [claimed]
-priority=5 area=ps4 deps=[] deps_ok=True
-
-PARITY FIX-AS-FOUND (2027-01-01 user directive): par03 audit (agent-60, branch agent-60/par03, reports/tasks/par03.md) confirmed session/result/script MISMATCH on candidate a520f1f1. Read reports/tasks/par03.md P03-B/P03-C and evidence on agent-60/par03 (reports/evidence/par03/agent-48/) + reports/helpers/par03-agent-*.md. Implement/close: (1) BustBoth/T27 CS_Battle_Draw executes AddCoinBattleWin (PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward)) + HideCoinUI before restart; wire plan_battle_coin_flow to production; (2) BustBartender/T26 original order CalcVictoryCoinReward -> AddCoin(reward) -> Delay 3s -> TimelineFloat(CurveFloat_WinItemDrop) -> MarkFamWon -> RunScript(CS_Battle_Win), and execute decoded CS_Battle_Win commands AddCoinBattleWin/HideCoinUI/HideOverkillBonus/ShowLevelUp/StartSearchMode; double-award question remains BLOCKED (B_BP_BYTECODE/B_BUST_BRANCH/B_RUNTIME_CAPTURE) � implement confirmed logic and state residual truthfully; (3) BustPlayer/T23 waits for RunScriptAsync(CS_EVENT_020_00) OnCompleted/OnAborted before GameOver; (4) BustPlayer T24/T25 CS_Battle_Lose args RemainLife=GetLP(), WB_CoinFlip/WB_CoinFlipResult RNG + WaitDelay(2.0), and real CS_Battle_Lose handling (not recorded no-op); (5) GameOver enter shows WB_GameOver in RunScriptAsync(CS_Battle_GameOver) OnFailed handler; fix gauge/save/choice lifecycle order; (6) GetRetryOpenLevelOptions 0x144e65a70 retry-option bytes/branches: recover from original exe or document exact BLOCKED (B_RETRY_OPTION_BYTES); (7) Endings/T29/CS_Battle_GameOver legacy hook duplicates; (8) MemoryScriptRunner only stores {script,async} and executes no decoded commands/args � make script commands execute with parameters or wire the real session/script services (coordinate fix04 EventScript VM + fix06 synthetic/memory-path removal; do not duplicate); (9) P03-C wiring gap: call ctx.overkill_excess/apply_fam_overkill, BustBoth draw coin, and confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff. Base on agent-2/p95 candidate a520f1f1 or current valid candidate; integrate agent-22/help-par03 be83b8a3 MemoryProgressService::add_battle_xp if not already merged (par03 notes pending merge; residual LP default/current_game_level notes). Re-run after fixes: tools/parity/par03_boundary_audit.py (defect probes flip fixed), tools/parity/par03_independent_exe_audit.py, agent-43 adapted differential, p07_validate --exe, ctest, fresh dg_gameplay_session_trace full_round + dg_playthrough; update par03 report/verdicts with new candidate. Console/live-original capture remains BLOCKED, never PASS.
-
-ACCEPTANCE:
-Session/result/script fixes + regression tests pushed on agent-<N>/fix12; P03-B F1-F8 and P03-C wiring gaps each addressed or documented residual with exact blocker and original-exe evidence; script commands/args execute (no recorded-only no-ops) or real services wired; GameOver/endings/retry-options verified; re-run commands and before/after results (par03 audits, trace, dg_playthrough, ctest) in report; integrate be83b8a3 or document; report headings ## Summary/## Findings/## Changes/## Verification/## Handoff / Next steps, no unchecked boxes; no rubber-stamps/placeholders/fake passes. Deliver on branch agent-<N>/fix12 via python bin\\ps4-git.py deliver; validate with fleet-board.py validate; finish with done.
-
-CLAIM: {
-  "agent": 31,
-  "help": "",
-  "lease_minutes": 480,
-  "note": "WIP owner branch agent-31/fix12 pushed at 7b6872e1+e2019bb3 (integrated a16+a49 F3/F4/F8/R2-1/R2-2, a25 P03-C overkill wiring, a22 add_battle_xp on a520f1f1); implementing F1/F2/F5/F7 + pins next",
-  "progress": 35,
-  "role": "owner",
-  "status": "in_progress",
-  "task": "fix12",
-  "ts": "2027-01-01T06:37:07Z"
-}
-
-HELPERS:
-  agent-1: {"agent": 1, "note": "auto-joined active task from
-... [truncated 9013 chars]
-~~~~
-
-### Tool: read (error)
-
-Input:
-
-~~~~
-{"path": "C:\\dgps4-a38\\repo\\reports\\tasks\\par03.md"}
-~~~~
-
-Error: {"message": "File not found: C:\\dgps4-a38\\repo\\reports\\tasks\\par03.md\n\nDid you mean one of these?\nC:\\dgps4-a38\\repo\\reports\\tasks\\r03.md\nC:\\dgps4-a38\\repo\\reports\\tasks\\a03.md", "type": "tool.execution"}
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\ps4-fleet\\SKILL.md"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\Users\RDP\.config\opencode\skills\ps4-fleet\SKILL.md, lines 1-127
-1: ---
-2: name: ps4-fleet
-3: description: Shared 60-agent workflow for the Drunken Goddess Reflux real faithful PS4 port (wave 5). Use when claiming board tasks, talking to peers, requesting/offering help, using the full RDP tool environment, delivering branches, writing reports, or handling board refs.
-4: ---
-5: 
-6: # Drunken Goddess PS4 fleet — real faithful port workflow
-7: 
-8: This is wave 5: a **real reverse-engineered port** of Drunken Goddess Reflux from
-9: the shipping Windows UE 5.8 build to PS4, with the **original assets** and
-10: **recovered original game logic**. Read `docs/ps4/real_port_plan.md`,
-11: `docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
-12: No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
-13: 
-14: **COMPLETE THE RECOMPILE NOW:** finish every remaining Drunken Goddess Reflux PS4
-15: recompile/final-build board task/helper (single-file PKG, final release gate, the
-16: user's PS4 crash fix) and do not stop until the final verified package is delivered.
-17: Taming stays paused until DG is complete.
-18: 
-19: ## You have full control of your RDP
-20: 
-21: You are local admin on your Windows RDP VM and may install/use **any tool or
-22: app** you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, .NET,
-23: LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, openh264, fpPS4, winget/choco/
-24: scoop, direct downloads, etc.) without asking permission. You may edit repo
-25: files on your task branch and deliver with `python bin\ps4-git.py deliver`.
-26: Only limits: never use the iOS port; never commit original game binaries/raw
-27: media/secrets; never push to main/force-push; no new repos/PRs/external accounts.
-28: If you hit the provider free limit, the watchdog saves the session transcript to
-29: the repo, checkpoints durable progress and automatically dispatches a brand-new
-30: RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
-31: session seasons at `.agent\session-log\latest.md` + `.agent\session-log\history\`, saved
-32: externally under `seasons\agent-<N>\history\<season-id>.md` + `.json` with `history\index.json` and `latest.md`
-33: on archive branch `agent-<N>/session-log`; every previous season is preserved in the
-34: repo). List/read previous seasons with `python bin\session_archive.py list --agent <N>`
-35: and `python bin\session_archive.py read --agent <N> --season <id|latest>`; keep progress in git branches,
-36: `repo\agent-kit\files\memory\` / `%USERPROFILE%\.local\share\opencode\files\memory\` (repo share snapshot copied fresh into each RDP; local changes not restored) and `.agent\progress\`.
-37: You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
-38: tasks from the board, split long or time-limited tasks, and assign concrete
-39: subtasks to peer RDP agents.
-40: 
-41: ## URGENT: gofile test package crash error (user report)
-42: 
-43: The user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A`
-44: (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256
-45: `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it
-46: keeps giving a **crash error**. Diagnose the exact root cause and make sure it is
-47: fixed and verified in the final version. Do not mark the final package done until
-48: this crash error is fixed/verified.
-49: 
-50: ## Self-organize: roles, tasks, and talking to peers
-51: 
-52: - **Roles:** pick from `docs/ps4/fleet_roles.md` (12 squads, 60 open seats) or
-53:   propose a new one. Announce on chat `#roster` with your agent number, role,
-54:   subsystem, tools, and tasks you want.
-55: - **Tasks:** board is the source of truth. Wave-5 tasks `p01`-`p84` are seeded so
-56:   all squads can start in parallel; pick/claim what fits your role, swap/talk
-57:   before taking over, one owner per task. Use `request-help` / `offer-hel
-... [truncated 6821 chars]
-~~~~
-
-
-## 4. ASSISTANT (seq 39, 2027-01-01T07:59:48Z)
-
-### Reasoning
-
-I'm agent-38, helper on fix12 (round 2 per board? The previous note shows agent-38 round 2 previous work: "F6 verified by Unicorn emulation of original 0x144e65a70 ..."). Wait, actually the board shows agent-38 has previous_note: "F6 verified by Unicorn emulation of original 0x144e65a70 (192+1600 rows, 0 mismatches) and 113-anchor subsystem vs save-object writer ledger; corrections for 0x...". So I already did work in previous season(s). Let me read session archive for previous seasons, and check repo state, branch, and see what's happening. Also read the parity audit and P93_P95 split for agent-38.
-
-Note: par03 is claimed by agent-60 on a separate branch; reports/tasks/par03.md is not on main yet. Let me check git state in repo.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; python bin\\session_archive.py list --agent 38 2>&1 | Select-Object -First 30; Get-ChildItem .agent\\session-log -ErrorAction SilentlyContinue | Select-Object Name,Length"}
-~~~~
-
-Output:
-
-~~~~
-agent=agent-38 branch=agent-38/session-log latest=20270101T075615Z-sesd2fdf seasons=13
+agent=agent-38 branch=agent-38/session-log latest=20270101T081453Z-sesd2fbd seasons=14
   20261231T134054Z-sesd33ab  2026-12-31T13:40:54Z  session=ses_d33ab1a54ffeMQZ0ThjEEXSZBb  reason=free_limit_replace  messages=3  md=5664B json=5868B  
   20270101T005427Z-sesd3182  2027-01-01T00:54:27Z  session=ses_d31828641ffexuC7mL7poMUqE5  reason=task_complete:p93  messages=194  md=1027243B json=1108628B  p93 PKG v2.1 crash fix
   20270101T013927Z-sesd3140  2027-01-01T01:39:27Z  session=ses_d3140efbbffekk9JlFP8eI36sl  reason=free_limit_replace  messages=202  md=924641B json=994456B  DG p95 release-gate crash fix
@@ -269,15 +131,13 @@ agent=agent-38 branch=agent-38/session-log latest=20270101T075615Z-sesd2fdf seas
   20270101T055342Z-sesd303f  2027-01-01T05:53:42Z  session=ses_d303f64baffeI5kERr3kxnxzzj  reason=task_complete:fix03  messages=83  md=465812B json=502765B  fix03 scoring core emulation mismatches
   20270101T062108Z-sesd302d  2027-01-01T06:21:08Z  session=ses_d302dd872ffeLgVpVhNPyiWqxp  reason=task_complete:fix03  messages=68  md=400256B json=428497B  Agent-38 fix03 scoring mismatches
   20270101T070753Z-sesd3015  2027-01-01T07:07:53Z  session=ses_d301539eaffeqkvnyF52vknWxE  reason=free_limit_replace  messages=183  md=1720277B json=1804063B  agent-38 helper for fix12
-* 20270101T075615Z-sesd2fdf  2027-01-01T07:56:15Z  session=ses_d2fdf8dc9ffe538YRwPw02AcY7  reason=task_complete:fix12  messages=183  md=1165177B json=1231522B  fix12 par03 mismatches and wiring
+  20270101T075615Z-sesd2fdf  2027-01-01T07:56:15Z  session=ses_d2fdf8dc9ffe538YRwPw02AcY7  reason=task_complete:fix12  messages=183  md=1165177B json=1231522B  fix12 par03 mismatches and wiring
+* 20270101T081453Z-sesd2fbd  2027-01-01T08:14:53Z  session=ses_d2fbdd4eaffem7pN7O52GSn91L  reason=free_limit_replace  messages=71  md=367544B json=394565B  Fix12 par03 and PS4 crash
+TASK fix12 � Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps  [claimed]
+priority=5 area=ps4 deps=[] deps_ok=True
 
-Name        Length
-----        ------
-history     
-latest.json 1231522
-latest.md   1165177
-
-
+PARITY FIX-AS-FOUND (2027-01-01 user directive): par03 audit (agent-60, branch agent-60/par03, reports/tasks/par03.md) confirmed session/result/script MISMATCH on candidate a520f1f1. Read reports/tasks/par03.md P03-B/P03-C and evidence on agent-60/par03 (reports/evidence/par03/agent-48/) + reports/helpers/par03-agent-*.md. Implement/close: (1) BustBoth/T27 CS_Battle_Draw executes AddCoinBattleWin (PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward)) + HideCoinUI before restart; wire plan_battle_coin_flow to production; (2) BustBartender/T26 original order CalcVictoryCoinReward -> AddCoin(reward) -> Delay 3s -> TimelineFloat(CurveFloat_WinItemDrop) -> MarkFamWon -> RunScript(CS_Battle_Win), and execute decoded CS_Battle_Win commands AddCoinBattleWin/HideCoinUI/HideOverkillBonus/ShowLevelUp/StartSearchMode; double-award question remains BLOCKED (B_BP_BYTECODE/B_BUST_BRANCH/B_RUNTIME_CAPTURE) � implement confirmed logic and state residual truthfully; (3) BustPlayer/T23 waits for RunScriptAsync(CS_EVENT_020_00) OnCompleted/OnAborted before GameOver; (4) BustPlayer T24/T25 CS_Battle_Lose args RemainLife=GetLP(), WB_C
+... [truncated 13763 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -285,179 +145,560 @@ latest.md   1165177
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git status --short | Select-Object -First 20; git branch --show-current; git log --oneline -5; git fetch origin 2>&1 | Select-Object -Last 3; git branch -r | Select-String \"fix12|par03|p95\" | Select-Object -First 30"}
+{"command": "cd C:\\dgps4-a38; python bin\\fleet-talk.py read --to-me --limit 20 2>&1 | Select-Object -Last 60; python bin\\fleet-talk.py read --thread fix12 --limit 30 2>&1 | Select-Object -Last 60"}
 ~~~~
 
 Output:
 
 ~~~~
-agent-38/help-fix12
-798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
-bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
-10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
-e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
-7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
- * [new tag]           ps4-fake-pkg-v2.1    -> ps4-fake-pkg-v2.1
- * [new tag]           bundle-uniform720-v2 -> bundle-uniform720-v2
- * [new tag]           ps4-fake-pkg-v2.0    -> ps4-fake-pkg-v2.0
-
-  origin/agent-1/help-p95
-  origin/agent-1/help-par03
-  origin/agent-10/help-p95
-  origin/agent-11/help-p95
-  origin/agent-12/help-p95
-  origin/agent-13/help-p95
-  origin/agent-14/help-p95
-  origin/agent-15/help-fix12
-  origin/agent-15/help-p95
-  origin/agent-15/help-par03
-  origin/agent-16/help-fix12
-  origin/agent-16/help-p95
-  origin/agent-17/help-p95
-  origin/agent-18/help-p95
-  origin/agent-19/help-p95
-  origin/agent-2/help-fix12
-  origin/agent-2/p95
-  origin/agent-20/help-fix12
-  origin/agent-21/help-p95
-  origin/agent-22/help-fix12
-  origin/agent-22/help-p95
-  origin/agent-22/help-par03
-  origin/agent-23/help-fix12
-  origin/agent-23/help-p95
-  origin/agent-24/help-p95
-  origin/agent-25/help-fix12
-  origin/agent-25/help-p95
-  origin/agent-26/help-p95
-  origin/agent-27/help-p95
-  origin/agent-28/help-p95
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; python bin\\fleet-talk.py read --to-me --limit 15 2>&1 | Select-Object -First 80"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d0432679001A7jC8tgHJPufcH).
-PID: 3444
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d0432679001A7jC8tgHJPufcH.out
+Command moved to the background (shell ID: sh_2d058f257002kMnaVlDHYqnTzN).
+PID: 8288
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d058f257002kMnaVlDHYqnTzN.out
 
 The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
 
-## 5. ASSISTANT (seq 57, 2027-01-01T08:01:51Z)
+## 4. ASSISTANT (seq 35, 2027-01-01T08:25:39Z)
 
 ### Reasoning
 
-I'm on branch agent-38/help-fix12 with commit 798bb3f8 already pushed in previous season. Previous session ended with task_complete:fix12 — likely I already delivered a helper report. But the watchdog re-dispatched me because round 2? Actually the board shows agent-38 round 2 note with previous_note summarizing F6 work. Hmm, the current session says "started 2027-01-01T07:58:47" and the previous session ended 07:56:15 with "task_complete:fix12". So maybe helper-done was already run? Let me check the board helper refs and the report on the branch. Let's read the last session's end (latest.md tail) to know exactly where I stopped.
+Interesting — fleet-talk hangs maybe network. Agent-38 has done previous work on fix12 in earlier seasons (round 2: F6 verified). The previous season `20270101T081453Z-sesd2fbd` (latest) was "Fix12 par03 and PS4 crash" and ended with free_limit_replace at 08:14:53, followed by current session started 08:23:34. Let me read the latest session log to see what I did previously and what remains. Also check prior 07:56 season (task_complete:fix12) — that suggests previous session completed helper-done? Wait "task_complete:fix12" at 07:56:15, then new session 08:14:53 free_limit_replace? Actually timestamps confusing. Let me read the latest.md tail and look at .agent/progress and previous reports.
+
+Also the fleet-talk command hung; let me check its output file maybe. It's probably slow due to git fetch. Let's proceed with repo inspection.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\np=r'.agent\\session-log\\latest.json'\nd=json.load(open(p,encoding='utf-8'))\nprint(type(d), list(d)[:10] if isinstance(d,dict) else len(d))\n\" 2>&1; Get-Content .agent\\session-log\\latest.md -Tail 120"}
+{"command": "cd C:\\dgps4-a38; Get-ChildItem .agent\\progress -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,Length,LastWriteTime; Get-Content .agent\\session-log\\latest.json -TotalCount 5 -ErrorAction SilentlyContinue | ForEach-Object { $_.Substring(0,[Math]::Min(400,$_.Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+
+FullName                                               Length LastWriteTime
+--------                                               ------ -------------
+C:\dgps4-a38\.agent\progress\fix03_agent38_progress.md   1437 1/1/2027 8:20:18 AM
+C:\dgps4-a38\.agent\progress\p95-agent-38.md             2319 1/1/2027 8:20:18 AM
+C:\dgps4-a38\.agent\progress\tam09.md                    3033 1/1/2027 8:20:18 AM
+{
+ "version": 1,
+ "agent": "agent-38",
+ "session_id": "ses_d2fbdd4eaffem7pN7O52GSn91L",
+ "title": "Fix12 par03 and PS4 crash",
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git status --short | Select-Object -First 20; git branch --show-current; git log --oneline -8; git branch -a --list '*38*'"}
+~~~~
+
+Output:
+
+~~~~
+main
+c51e213 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd27487 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cf Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+07256d7 Give agent-20 board work: remove reserved-agent exemption (user directive 2027-01-01)
+b4908bf No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
+b2ebf33 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
+eb38eb2 Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
+71fa26f ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
+  remotes/origin/done/p38
+  remotes/origin/helpers/fix03/agent-38
+  remotes/origin/helpers/fix12/agent-38
+  remotes/origin/helpers/p15/agent-38
+  remotes/origin/helpers/p16/agent-38
+  remotes/origin/helpers/p17/agent-38
+  remotes/origin/helpers/p20/agent-38
+  remotes/origin/helpers/p86/agent-38
+  remotes/origin/helpers/p89/agent-38
+  remotes/origin/helpers/p92/agent-38
+  remotes/origin/helpers/p93/agent-38
+  remotes/origin/helpers/p95/agent-38
+  remotes/origin/helpers/tam02/agent-38
+  remotes/origin/talk/1798592384155-agent-7-choe
+  remotes/origin/talk/1798592386029-agent-7-yica
+  remotes/origin/talk/1798592387289-agent-9-zbyc
+  remotes/origin/talk/1798592496148-agent-38-xpct
+  remotes/origin/talk/1798592503862-agent-16-xyrb
+  remotes/origin/talk/1798592538653-agent-26-jcrh
+  remotes/origin/talk/1798592538957-agent-17-ipts
+  remotes/origin/talk/1798592623238-agent-14-epzg
+  remotes/origin/talk/1798592661199-agent-38-rhfr
+  remotes/origin/talk/1798592663080-agent-38-gekj
+  remotes/origin/talk/1798592698384-agent-38-itzq
+  remotes/origin/talk/1798592700133-agent-38-fifo
+  remotes/origin/talk/1798592701962-agent-38-qjna
+  remotes/origin/talk/1798592703658-agent-38-rvtq
+  remotes/origin/talk/1798592776538-agent-9-rujm
+  remotes/origin/talk/1798592972388-agent-44-mqmm
+  remotes/origin/talk/1798593033817-agent-33-dtzt
+  remotes/origin/talk/1798593149538-agent-28-tpil
+  remotes/origin/talk/1798593212538-agent-54-foib
+  remotes/origin/talk/1798593323835-agent-57-ykzr
+  remotes/origin/talk/1798593382850-agent-51-opjd
+  remotes/origin/talk/1798593385058-agent-51-iqqc
+  remotes/origin/talk/1798593388693-agent-43-ymgh
+  remotes/origin/talk/1798593438357-agent-7-aphy
+  remotes/origin/talk/1798593693896-agent-4-xptk
+  remotes/origin/talk/1798593845668-agent-16-vjkw
+  remotes/origin/talk/1798593976238-agent-53-qume
+  remotes/origin/talk/1798594038868-agent-8-zabw
+  remotes/origin/talk/1798594095438-agent-7-exut
+  remotes/origin/talk/1798594095438-agent-7-ilns
+  remotes/origin/talk/1798594356380-agent-19-gkze
+  remotes/origin/talk/1798594380463-agent-60-xhia
+  remotes/origin/talk/1798595138188-agent-34-djne
+  remotes/origin/talk/1798595338899-agent-29-vpmp
+  remotes/origin/talk/1798595436838-agent-52-bzfn
+  remotes/origin/talk/1798595596382-agent-35-tffw
+  remotes/origin/talk/1798595596382-agent-35-voct
+  remotes/origin/talk/1798595774381-agent-22-qpyp
+  remotes/origin/talk/1798595790538-agent-32-rfal
+  remotes/origin/talk/1798595792238-agent-14-aimz
+  remotes/origin/talk/1798596123839-agent-1-gqwu
+  remotes/origin/talk/1798596344038-agent-34-abhk
+  remotes/origin/talk/1798596438645-agent-33-bnxi
+  remotes/origin/talk/1798596438645-agent-33-triu
+  remotes/origin/talk/1798596613738-agent-60-grlm
+  remotes/origin/talk/1798596738249-agent-8-byne
+  remotes/origin/talk/1798596778387-agent-6-luqb
+  remotes/origin/talk/1798597024386-agent-25-pwkl
+  remotes/origin/talk/1798597384898-agent-54-bbwu
+  remotes/origin/talk/1798597438633-agent-17-yjej
+  remotes/origin/talk/1798598382262-agent-18-qwxl
+  remotes/origin/talk/1798600235381-agent-45-vdfr
+  remotes/origin/talk/1798601438473-agent-28-jvfn
+  remotes/or
+... [truncated 23462 chars]
+~~~~
+
+
+## 5. ASSISTANT (seq 49, 2027-01-01T08:25:43Z)
+
+### Reasoning
+
+Main branch includes commit c51e213 "Add fix12: ..." — so a version of fix12 already merged into main maybe? Let me check main branch state vs origin/main and the fix12 board status. The board says claimed by agent-31 in_progress. Main's last commit c51e213 dated? Let's check repo git status, branches, recent origin branches for fix12, and previous session summary to understand what I (agent-38) already did. Read latest.md tail.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; $f='.agent\\session-log\\latest.md'; (Get-Item $f).Length; Get-Content $f -Tail 80 | ForEach-Object { $_.Substring(0,[Math]::Min(300,$_.Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+367544
+ 1 file changed, 12 insertions(+)
+
+c51e21314b54c6527e39877aeffbe926511fe54d
+c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+07256d79 Give agent-20 board work: remove reserved-agent exemption (user directive 2027-01-01)
+b4908bf5 No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
+
+~~~~
+
+
+## 69. ASSISTANT (seq 764, 2027-01-01T08:14:47Z)
+
+### Reasoning
+
+Interesting: origin/main doesn't have tools/parity/p16_agent38_*; these files were added on the p95 candidate branch (agent-2/p95 a520f1f1) which is not merged to main yet - main only gets board/integrator commits; candidates are in p95 branch and fix12 owner branch. So when fix12 owner integrates i
+
+Wait: is origin/main really missing src/gameplay? `git ls-tree --name-only origin/main` shows src. Let me check whether origin/main has src/gameplay/scoring_recovered.cpp: earlier the working tree at 798bb3f8 has it. Main's tree lacks tools/parity/p16_agent38_emit.py? That suggests the p95 candidate
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; (git ls-tree -r --name-only origin/main | Measure-Object).Count; (git ls-tree -r --name-only HEAD | Measure-Object).Count; git ls-tree --name-only origin/main src/gameplay | Select-Object -First 8; git log --oneline --all --grep=\"merge\" -3; git branch -r --cont
+~~~~
+
+Output:
+
+~~~~
+1631
+
+2986
+
+src/gameplay
+
+417e2ba0 TALK {"agent":42,"id":"1798790603891-agent-42-geij","text":"agent-42 fix12 helper: independent integrated candidate on origin/agent-42/help-fix12 (c245a047 = base a57 7602f502 + a25 F1/F2 0bec5b2a + fix03 0aafad13 + a49 R2-3 + a20 StartSearchMode guard + a40/a23/a46/a54 evidence). Verified 
+d32972cc TALK {"agent":2,"id":"1798790468184-agent-2-gsrt","text":"agent-2 fix12 helper delivered origin/agent-2/help-fix12 @cebc9b0f (base 306e657b: owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135). Combined candidate verified: build 662/0 errors, ctest 199/199, p20 refreshed to 741 rec
+4deacc12 FLEET {"agent":2,"branch":"agent-2/help-fix12","note":"agent-2 help-fix12 cebc9b0f: combined candidate (owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135) verified: build 662/0, ctest 199/199; refreshed W1 p20 pins to 9d15b82d/741 rec/100664 B/1096 cmds (golden f7048b52), r15 unch
+  origin/agent-1/help-fix05
+
+  origin/agent-10/fix08
+
+  origin/agent-10/help-fix05
+
+  origin/agent-11/help-fix07
+
+  origin/agent-12/help-fix05
+
+  origin/agent-12/help-fix10
+
+  origin/agent-13/help-fix03
+
+  origin/agent-13/help-fix05
+
+
+~~~~
+
+
+## 70. ASSISTANT (seq 774, 2027-01-01T08:14:51Z)
+
+**Error:**
+
+~~~~
+{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); s
+~~~~
+
+{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free model
+
+
+## 71. IDLE (seq 776, 2027-01-01T08:14:51Z)
+
+_outcome=failed_
+
+**Error:**
+
+~~~~
+{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); s
+~~~~
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git log -3 --format='%h %ci %s' main; git ls-remote --heads origin 'agent-*/fix12' 'agent-*/help-fix12' 2>&1 | Select-Object -Last 40"}
+~~~~
+
+Output:
+
+~~~~
+c51e213 2027-01-01 04:34:48 +0000 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd27487 2027-01-01 04:32:25 +0000 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cf 2027-01-01 03:55:02 +0000 Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+6b2d48c2ccae676ea23cda2a876d7ac19084b1f4	refs/heads/agent-10/help-fix12
+68e0ff0e6a9e91cc1364ef2a25fc9513e390cc41	refs/heads/agent-13/help-fix12
+68d3eaf582c01dfeee64669a3326b90e62ebca9e	refs/heads/agent-15/help-fix12
+90e138dbb833cf91cc8700ba2a6924f02997e20a	refs/heads/agent-16/help-fix12
+8474556094308125fa7c81b3649d6835c031b39e	refs/heads/agent-17/help-fix12
+8898db4e027d0a78ed0ae60d8f91822e4345d689	refs/heads/agent-18/help-fix12
+cebc9b0f58255a71e02554ff765f781cdda16cf0	refs/heads/agent-2/help-fix12
+bf31797d6bfeb6c37dcf38b1708235330578f05e	refs/heads/agent-20/help-fix12
+ad0ac747390f86ddf3061b1bda24dee2fb64cf8e	refs/heads/agent-22/help-fix12
+9e66866d572d154e68ab544cb88f2c4dcbf4a938	refs/heads/agent-23/help-fix12
+0bec5b2aa51aa0202ad132e1fa38d1292bd5f721	refs/heads/agent-25/help-fix12
+29e276e0a93f96e5294096a37aef4d568bd59ae4	refs/heads/agent-30/help-fix12
+e2019bb368bbc7bafa36161aa157658d698625ba	refs/heads/agent-31/fix12
+ebdc0a771464f5fc7e8f90dc2235abe3cf422da1	refs/heads/agent-32/help-fix12
+303102328e3eafe25ac4b828f20ef485d514934b	refs/heads/agent-33/help-fix12
+798bb3f851db21bdeac21a85d14cc3c748f3f752	refs/heads/agent-38/help-fix12
+f437806be3e00ffe5f02b84d6fd4d9b8255d78b2	refs/heads/agent-40/help-fix12
+1406a37c4b7050ea250b66a802591afd9cadc692	refs/heads/agent-43/help-fix12
+57f09135e0e7a8c04908ea818a58252f00b65f4a	refs/heads/agent-46/help-fix12
+1758eedce42451c5c29a5f784e58e2cf88283824	refs/heads/agent-49/help-fix12
+e3669f6b790a58703957c60c598b67f14870073f	refs/heads/agent-50/help-fix12
+62699dbeaa2a5a1de25174280a2e3e2d0b632b21	refs/heads/agent-51/help-fix12
+16295d835f2d2ee4366f9abce8f1b4b1936f7b0f	refs/heads/agent-52/help-fix12
+e3ca61d8acbb6c3026da3a79fbda2026b2a8de48	refs/heads/agent-54/help-fix12
+80fff40e93420ae9508c71a8aa284a4c29c22440	refs/heads/agent-55/help-fix12
+7602f5029c18c166355ede06f7b07d93a9b459fc	refs/heads/agent-57/help-fix12
+68ec909bc2ecc8123ceb91acab19d4ffda43813a	refs/heads/agent-9/help-fix12
+
+~~~~
+
+
+## 6. ASSISTANT (seq 63, 2027-01-01T08:25:46Z)
+
+### Reasoning
+
+My branch origin/agent-38/help-fix12 is at 798bb3f8. Previous session ended with free limit at 08:14. Before that, session at 07:56 completed fix12? Wait the list showed `20270101T075615Z-sesd2fdf ... reason=task_complete:fix12 ... fix12 par03 mismatches and wiring` then latest `20270101T081453Z-sesd2fbd ... free_limit_replace ... Fix12 par03 and PS4 crash`. Hmm, so likely previous session (07:56–08:14) was actually assigned... Wait current session is new run started 08:23:34. The latest.md has 367KB. Let me look at the start of latest.md and search for what was done. Also check my branch contents and diff vs base. Let me search latest.md for "798bb3f8" and "summary" and last tool actions before the limit. Actually let me read the head of latest.md.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; Get-Content .agent\\session-log\\latest.md -TotalCount 60 | ForEach-Object { $_.Substring(0,[Math]::Min(400,$_.Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+# OpenCode session transcript - agent-38
+
+- Session: `ses_d2fbdd4eaffem7pN7O52GSn91L`
+- Title: Fix12 par03 and PS4 crash
+- Directory: `C:/dgps4-a38`
+- Session updated: 2027-01-01T08:14:51Z
+- Exported: 2027-01-01T08:14:53Z
+- Reason: free_limit_replace
+- Run: 53104925384
+- Messages: 71 (assistant=67, idle=1, synthetic=2, user=1)
+- Repo archive: `seasons/agent-38/latest.md` + `seasons/agent-38/history/` (previous seasons; branch `agent-38/session-log`)
+
+> External session archive saved to the canonical repo before restart.
+> It is NOT injected or restored into OpenCode; fresh sessions read
+> latest + previous seasons externally (`.agent/session-log/latest.md`
+> and `.agent/session-log/history/`; list/read via `session_archive.py list|read`).
+
+---
+
+## 1. USER (seq 4, 2027-01-01T07:58:47Z)
+
+[fresh-session ses_d2fbdd4eaffem7pN7O52GSn91L started 2027-01-01T07:58:47.0689310Z run 53104925384] You are agent-38 assigned as HELPER on task fix12 - Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps. Read TASK.md in C:\dgps4-a38 first, follow AGENTS.md, create branch agent-38/help-fix12 with ps4-git.py start-task 38 fix12 --helper, do the work in repo\, write reports/helpers/
+
+
+## 2. ASSISTANT (seq 5, 2027-01-01T07:58:47Z)
+
+### Reasoning
+
+Let me start by reading TASK.md and understanding the environment.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a38\\TASK.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a38\TASK.md, lines 1-53
+1: # Task fix12 - Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps
+2: 
+3: **Assignment:** HELPER on fix12 (agent-38)
+4: 
+5: - Area: ps4
+6: - Branch: `agent-38/help-fix12`
+7: - Report file (inside `repo\`): `reports/helpers/fix12-agent-38.md`
+8: - Workspace: `C:\dgps4-a38`; canonical clone: `C:\dgps4-a38\repo`; original cache: `C:\dgps4-cache\original`
+9: 
+10: ## Shared skills, notes, memory and progress
+11: 
+12: - Shared skills (auto-loaded): `%USERPROFILE%\.config\opencode\skills\` - read the relevant `SKILL.md` first (`ps4-fleet`, `faithful-reconstruction`, `session-continuity`, `task-progress`, `monitor-agents`, `ios-port-playbook`, `user-instructions-first`).
+13: - Share folder / notes-memory baseline is synced from the coordinator phone into the repo at `agent-kit/files`, checked out at `repo\agent-kit\files\`, and copied fresh into `%USERPROFILE%\.local\share\opencode\files\` on this RDP (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). Treat it as reference; keep durable progress in `repo\` and `.agent\progress\`
+14: - Previous-session transcripts (all your seasons, plural) are saved externally in the canonical repo under `seasons/agent-<N>/history/<season-id>.md` + `.json` with `history/index.json` and `latest.md` + `.json` (archive branch `agent-<N>/session-log`, previous seasons preserved, secrets redacted) before every restart/replacement. On a new RDP all seasons are fetched to `.agent\session-log\lat
+15: - You may choose whatever OpenCode model you want for a task: write `{"providerID":"...","id":"...","variant":"..."}` to `.agent\model.json` (or `"provider/id"`), or switch models in the OpenCode TUI. The next watchdog-created session uses your selection; no approval needed.
+16: - Progress must survive a replacement RDP: push branches, keep changes in `repo\`, and write progress notes under `.agent\progress\` (restore allowlist also keeps `work\`, `repo\`, `AGENTS.md`/kit helpers and sanitized `.agent\current-task.json`). OpenCode session DB/chat history, the local share-folder copy and diagnostics are not restored (the share snapshot is re-provisioned from the repo).
+17: 
+18: ## Brief
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git log --oneline -6 origin/agent-38/help-fix12; git show --stat --oneline origin/agent-38/help-fix12 | Select-Object -First 30; git status --short | Select-Object -First 10"}
+~~~~
+
+Output:
+
+~~~~
+fatal: ambiguous argument 'origin/agent-38/help-fix12': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: ambiguous argument 'origin/agent-38/help-fix12': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+~~~~
+
+
+## 7. ASSISTANT (seq 77, 2027-01-01T08:25:49Z)
+
+### Reasoning
+
+Odd: `git ls-remote` showed refs/heads/agent-38/help-fix12 at 798bb3f8 but locally the remote-tracking ref isn't fetched. Need to fetch. Also note previous session (07:58–08:14) was working on "Fix12 par03 and PS4 crash" — 71 messages, ended with free limit just after reading origin/main vs HEAD. Perhaps the plan was to help fix12 further (maybe specifically PS4 crash? It was reading about branches). Let me check what previous session actually did / intended. Search latest.md for the last few assistant text messages and mention of "ps4" crash. Better: extract concise reasoning summaries from latest.md. Let me grep headings and the last assistant text portions.
+
+Also check the previous season `ses_d2fdf` (07:07–07:56) which completed fix12: it likely delivered branch and helper-done, and then another session was started (07:58) maybe because helper-done or auto-join round 2. The 07:58 session was exploring and hit limit. Now current session 08:23 starts fresh.
+
+Key: board shows agent-38 helper round 2 active on fix12. Main already has "Add fix12..." c51e213, but owner branch agent-31/fix12 e2019bb3 is the active candidate (not merged to main yet — main commit c51e213 at 04:34 was task brief addition). So as a helper on round 2, need to produce concrete contribution on `agent-38/help-fix12` based on current owner candidate or latest valid candidate, re-run verification, review, compare against original, and write report.
+
+Let me check my prior helper report(s) on origin/helpers/fix12/agent-38 or branch agent-38/session-log etc. First fetch refs and inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git fetch origin 'refs/heads/agent-38/*:refs/remotes/origin/agent-38/*' 'refs/heads/helpers/fix12/agent-38:refs/remotes/origin/helpers/fix12/agent-38' 'refs/heads/agent-31/fix12:refs/remotes/origin/agent-31/fix12' 2>&1 | Select-Object -Last 5; git log --oneline -3 origin/agent-38/help-fix12; git log --oneline -3 origin/helpers/fix12/agent-38; git log --oneline -3 origin/agent-31/fix12"}
+~~~~
+
+Output:
+
+~~~~
+ * [new tag]           agent-state          -> agent-state
+ * [new tag]           bundle-uniform720-v1 -> bundle-uniform720-v1
+ * [new tag]           originals            -> originals
+ * [new tag]           ps4-fake-pkg-v1.0    -> ps4-fake-pkg-v1.0
+ * [new tag]           ps4-fake-pkg-v2.1    -> ps4-fake-pkg-v2.1
+798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
+bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
+10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
+f178000e FLEET {"agent":38,"note":"auto-joined active task from board next","previous_note":"F6 verified by Unicorn emulation of original 0x144e65a70 (192+1600 rows, 0 mismatches) and 113-anchor subsystem vs save-object writer ledger; corrections for 0x","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T07:57:53Z"}
+54c2bdb1 FLEET {"agent":38,"branch":"agent-38/help-fix12","note":"F6 verified by Unicorn emulation of original 0x144e65a70 (192+1600 rows, 0 mismatches) and 113-anchor subsystem vs save-object writer ledger; corrections for 0x144e65b3d anchor and 0x144e05f80/0x144e06510 save-sync stores; branch agent-38/help-fix12 @ 798bb3f8","progress":100,"report":"reports/helpers/fix12-agent-38.md","role":"helper","status":"done","task":"fix12","ts":"2027-01-01T07:54:59Z"}
+9fad7458 FLEET {"agent":38,"note":"F6: exact GetRetryOpenLevelOptions truth table + subsystem writer ledger recovered from original exe; writing probe/evidence and candidate policy fix","progress":28,"role":"helper","status":"active","task":"fix12","ts":"2027-01-01T06:59:32Z"}
+e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
+7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
+d0f86b3d fix12 helper agent-49 round 2: R2-1 omitted Value=1 default (exe ctor proven) + R2-2 StoryScriptRunner full RuntimeState condition evaluator + probe/tests
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; Select-String -Path .agent\\session-log\\latest.md -Pattern '^## \\d+\\. ' | Select-Object -Last 25 | ForEach-Object { $_.Line }"}
+~~~~
+
+Output:
+
+~~~~
+## 47. ASSISTANT (seq 526, 2027-01-01T08:09:21Z)
+## 48. ASSISTANT (seq 536, 2027-01-01T08:09:24Z)
+## 49. ASSISTANT (seq 546, 2027-01-01T08:09:28Z)
+## 50. ASSISTANT (seq 556, 2027-01-01T08:09:35Z)
+## 51. ASSISTANT (seq 566, 2027-01-01T08:09:37Z)
+## 52. ASSISTANT (seq 576, 2027-01-01T08:09:39Z)
+## 53. ASSISTANT (seq 586, 2027-01-01T08:09:45Z)
+## 54. ASSISTANT (seq 596, 2027-01-01T08:09:47Z)
+## 55. ASSISTANT (seq 604, 2027-01-01T08:09:55Z)
+## 56. ASSISTANT (seq 614, 2027-01-01T08:09:57Z)
+## 57. ASSISTANT (seq 622, 2027-01-01T08:10:00Z)
+## 58. ASSISTANT (seq 632, 2027-01-01T08:10:03Z)
+## 59. ASSISTANT (seq 662, 2027-01-01T08:10:11Z)
+## 60. ASSISTANT (seq 672, 2027-01-01T08:10:20Z)
+## 61. ASSISTANT (seq 682, 2027-01-01T08:11:28Z)
+## 62. ASSISTANT (seq 692, 2027-01-01T08:11:31Z)
+## 63. ASSISTANT (seq 702, 2027-01-01T08:11:35Z)
+## 64. ASSISTANT (seq 712, 2027-01-01T08:11:38Z)
+## 65. ASSISTANT (seq 722, 2027-01-01T08:14:21Z)
+## 66. ASSISTANT (seq 732, 2027-01-01T08:14:34Z)
+## 67. ASSISTANT (seq 742, 2027-01-01T08:14:41Z)
+## 68. ASSISTANT (seq 754, 2027-01-01T08:14:44Z)
+## 69. ASSISTANT (seq 764, 2027-01-01T08:14:47Z)
+## 70. ASSISTANT (seq 774, 2027-01-01T08:14:51Z)
+## 71. IDLE (seq 776, 2027-01-01T08:14:51Z)
+
+~~~~
+
+
+## 8. ASSISTANT (seq 91, 2027-01-01T08:25:57Z)
+
+### Reasoning
+
+So previous season 07:58 session only did reading/investigation before hitting limit at 08:14. It had been reading about owner branch and origin/main. Let me extract the reasoning text of messages 30-69 in latest.md to see what it found (especially about "PS4 crash" and fix12). Use python to parse latest.json and print assistant text/reasoning for last messages.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nprint(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d))\nmsgs=d.get('messages') if isinstance(d,dict) else d\nprint(len(msgs))\nfor m in msgs[-30:]:\n    r=m.get('role'); t=m.get('content')\n    if isinstance(t,list):\n        txt=' '.join(x.get('text','') for x in t if isinstance(x,dict) and x.get('type')=='text')\n    else: txt=str(t)\n    if r=='assistant' and txt.strip():\n        print('---',m.get('ts'), len(txt)); print(txt[:900].replace('\\n',' '))\n\" 2>&1 | Select-Object -First 120"}
 ~~~~
 
 Output:
 
 ~~~~
 <class 'dict'> ['version', 'agent', 'session_id', 'title', 'slug', 'directory', 'version_opencode', 'session_created', 'session_updated', 'exported_at']
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; $env:PYTHONIOENCODING='utf-8'; python bin\\fleet-board.py validate fix12 --agent 38 --helper 2>&1 | Select -Last 25; Write-Output \"validate_exit=$LASTEXITCODE\"", "timeout": 300000}
-~~~~
-
-Output:
-
-~~~~
-VALID fix12 branch=agent-38/help-fix12 commits_ahead=283 report=reports/helpers/fix12-agent-38.md
-
-validate_exit=0
-
-
-~~~~
-
-
-## 179. ASSISTANT (seq 1950, 2027-01-01T07:53:59Z)
-
-### Reasoning
-
-Now helper-done. Note: earlier when I ran helper-progress, there was an existing `origin/helpers/fix12/agent-38` branch from a previous session? The board might track helper state on origin/helpers/fix12/agent-38. `helper-done` presumably updates board record. Let's run with a concise note.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; $env:PYTHONIOENCODING='utf-8'; python bin\\fleet-board.py helper-done fix12 --agent 38 --note \"F6 verified by Unicorn emulation of original 0x144e65a70 (192+1600 rows, 0 mismatches) and 113-anchor subsystem vs save-object writer ledger; corrections for 0x144e65b3d anchor and 0x144e05f80/0x144e06510 save-sync stores; branch agent-38/help-fix12 @ 798bb3f8\" 2>&1 | Select -Last 20; Write-Output \"helper_done_exit=$LASTEXITCODE\"", "timeout": 300000}
-~~~~
-
-Output:
-
-~~~~
-HELPER DONE fix12 agent-38 (commit 54c2bdb19fcbcf63ab5b02462906ba88d6c9f876)
-
-helper_done_exit=0
-
-
-~~~~
-
-
-## 180. ASSISTANT (seq 1960, 2027-01-01T07:55:01Z)
-
-### Reasoning
-
-Helper done recorded. The board commit 54c2bdb1 is its internal bookkeeping commit presumably. Now maybe post a brief fleet-talk message to #fix12 with summary; optional but useful for owner/peers. `bin\fleet-talk.py say "..." --thread fix12`. Could take a while; let's do it with timeout. Keep concise. Also maybe update task-progress? The task-progress skill is for /var/jb task files on phone; not relevant here. We already have helper progress recorded earlier.
-
-Let's post to #fix12.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; $env:PYTHONIOENCODING='utf-8'; python bin\\fleet-talk.py say \"agent-38 helper DONE on fix12: branch agent-38/help-fix12 @ 798bb3f8. Tools+evidence: (1) Unicorn emulation of real GetRetryOpenLevelOptions 0x144e65a70 + ChallengeCheck 0x144e0c370: 43 anchors, 9 calls, 2 LEAs, literals 13/14 chars, 192 canonical + 1600 extended rows 0 mismatches/0 schema errors, all 12 branch hooks hit. (2) .text retry-byte writer ledger: 19,914 candidates, 212 in-scope, 113/113 in-scope writes validated, 0 uncovered: 83 subsystem_this(+via getter), 22 save_object, 8 unresolved_other_object. Corrections: a22 anchor 0x144e65b3d is temp-cleanup flag word (not NewGame literal length); 0x144e05f80/0x144e061f2 and 0x144e06510/0x144e06789 sync stores are SAVE OBJECT [this+0x3d8]/0x144e09c70 writes, not subsystem; scan aliases 0x144e1147a->0x144e1147b and 0x144e06045->0x144e06046. Truth table unchanged (a22 impl correct). Report reports/helpers/fix12-agent-38.md, evidence reports/evidence/fix12/agent38/. Residual B_RETRY_OPTION_BYTES + live capture/PS4 console BLOCKED/not verified; a22 ctest 198/198 not re-run.\" --thread fix12 2>&1 | Select -Last 8; Write-Output \"talk_exit=$LASTEXITCODE\"", "timeout": 300000}
-~~~~
-
-Output:
-
-~~~~
-sent #fix12 -> all: agent-38 helper DONE on fix12: branch agent-38/help-fix12 @ 798bb3f8. Tools+evidence: (1) Unicorn emulation of real GetRetryOpenLevelOptions 0x144e65a70 + Chall
-
-talk_exit=0
-
-
-~~~~
-
-
-## 181. ASSISTANT (seq 1970, 2027-01-01T07:55:08Z)
-
-### Reasoning
-
-Done with the helper task. Let me do a final sanity check: git log on branch, verify remote branch exists? deliver commented DELIVERED. Could verify `git status` clean in repo, branch at 798bb3f8. Also clean up scratch file work\a38_det
-... [truncated 2519 chars]
+71
+
 ~~~~
+
+
+## 9. ASSISTANT (seq 101, 2027-01-01T08:26:00Z)
+
+### Reasoning
+
+The messages likely not under 'messages' key? It printed 71 for len? Actually d.get('messages') returned list of 71. Then role/content maybe structured differently (parts). Let me inspect one message keys and search text content for "fix12"/"crash".
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline origin/main -3; git log --oneline HEAD -6; git show --stat HEAD | Select-Object -First 40; Get-ChildItem reports\\helpers\\*fix12* | Select-Object Name,Length,LastWriteTime"}
+{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nmsgs=d['messages']\nprint(msgs[4].keys())\nfor m in msgs:\n    print(m.get('role'), m.get('seq'), str(m.get('parts') or m.get('content') or '')[:120].replace('\\n',' '))\n\" 2>&1 | Select-Object -Last 40"}
+~~~~
+
+Output:
+
+~~~~
+None 369 [{'type': 'reasoning', 'text': 'Now let me check the model\'s current outputs for the search flow cases to see if other 
+None 383 [{'type': 'reasoning', 'text': 'Hmm, wait: in the reroll cases, "epoch_match_count2_free1" has cached_max=0 -> case trig
+None 397 [{'type': 'reasoning', 'text': 'D1 erratum is well evidenced: native GetRerollCost 0x144df0c30 at 0x144df0c77 `jge 0x144
+None 408 [{'type': 'reasoning', 'text': 'Now, note: `challenge_player` doesn\'t have "touched_41a" before first advance; after su
+None 418 [{'type': 'reasoning', 'text': "Fine. Also, other parts of search flow may have changed due to ed674676 model changes (s
+None 428 [{'type': 'reasoning', 'text': "Now run the emitter in dry mode for fam and search flows to see output changes without o
+None 438 [{'type': 'tool', 'call_id': 'call_f7d0fed18d3b49bdb670eaf2', 'name': 'shell', 'status': 'completed', 'input': '{"comman
+None 446 [{'type': 'reasoning', 'text': 'Excellent! Only expected differences:\n- search flow: only the challenge-related records
+None 456 [{'type': 'reasoning', 'text': 'Good: only search replay changed (ticks 17->18 presumably), manifest 2 entries, goldens 
+None 466 [{'type': 'reasoning', 'text': "Line 497: search binding compared_record_pairs 76 -> 79. Let me view host test around 45
+None 476 [{'type': 'reasoning', 'text': 'Important: tools/parity/p16_agent38_host.cpp has its own C++ model of advance_challenge_
+None 486 [{'type': 'reasoning', 'text': 'Wait a moment: p16_agent38_host.cpp has its own implementations of search model function
+None 496 [{'type': 'reasoning', 'text': 'So host.cpp\'s search section defines its own C++ functions (p16_agent38_host.cpp) mirro
+None 506 [{'type': 'reasoning', 'text': 'OK so host.cpp\'s search flow has hand-written helper implementations (challenge structs
+None 516 [{'type': 'reasoning', 'text': 'FAM host binds real `fam::fam_reroll_cost`, so C++ host output after refresh matches (D1
+None 526 [{'type': 'reasoning', 'text': "So search host mostly uses `search::` recovered API, EXCEPT the challenge rounds section
+None 536 [{'type': 'reasoning', 'text': 'Great. The recovered C++ runtime has `native_challenge_lookup_cost`, `native_can_advance
+None 546 [{'type': 'reasoning', 'text': 'Good. Plan for host.cpp:\n1. Replace the local mirror block (lines 1570-1660: ChallengeR
+None 556 [{'type': 'reasoning', 'text': 'Check FieldValue type in host_hook.h lines ~1-120 & event function.'}, {'type': 'tool', 
+None 566 [{'type': 'reasoning', 'text': 'Scalar supports string_view. Good.\n\nNow let me check host.cpp lines 1560-1665 exactly 
+None 576 [{'type': 'reasoning', 'text': 'Now replace lines 1570-1661 with a short comment noting the challenge rules now use the 
+None 586 [{'type': 'reasoning', 'text': 'Now update the U10 section in host.cpp. Read the current region to replace accurately (i
+None 596 [{'type': 'tool', 'call_id': 'call_74e48d63619646a8909cbfcb', 'name': 'edit', 'status': 'completed', 'input': '{"newStri
+None 604 [{'type': 'reasoning', 'text': 'Also update the header comment in host.cpp which mentions "the challenge-round skip rule
+None 614 [{'type': 'tool', 'call_id': 'call_3a32db5c2a044d87835b8aae', 'name': 'edit', 'status': 'completed', 'input': '{"newStri
+None 622 [{'type': 'reasoning', 'text': 'Also the comment near line 1070 mentioned "U10" and maybe at top of file lines 1-20 ment
+None 632 [{'type': 'reasoning', 'text': 'Now update test_p16_agent38_parity.py:\n- EXPECTED search_flow: records 80, sha256 c6bbd
+None 662 [{'type': 'reasoning', 'text': "Check: `touched_41a` on cost_mismatch event � emitter doesn't emit touched_41a for cost_
+None 672 [{'type': 'reasoning', 'text': 'Now the host test. It takes ~60s. Run only host tests.'}, {'type': 'tool', 'call_id': 'c
+None 682 [{'type': 'reasoning', 'text': 'All 7 host tests pass, including search binding vs refreshed golden (C++ recovered runti
+None 692 [{'type': 'reasoning', 'text': 'Now, what else? Before commit
+... [truncated 1000 chars]
+~~~~
+
+
+## 10. ASSISTANT (seq 111, 2027-01-01T08:26:02Z)
+
+### Reasoning
+
+The 07:58 session was actually working on p16_agent38 stuff (probably another task's files, maybe from p95 work?) Wait title says "Fix12 par03 and PS4 crash" but work was p16_agent38 host.cpp challenge stuff — maybe it was finishing something from previous p95/PS4 crash assignment? Let's look at the first user message and initial reasoning around seq 4-60 and around 150-400 to know exactly what it was doing and whether uncommitted work exists in repo working tree (git status output got cut? It printed branch main earlier, but after fetch maybe). Let me check git status and stash/reflog. Also the session before (07:07–07:56, ses_d3015) completed fix12 F6 — branch 798bb3f8. Then at 07:58 the watchdog started another session for agent-38 (round 2 on fix12? or p95 crash fix?) whose work was p16_agent38 host challenge updates. Maybe the repo working tree has changes. Let's inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git status --short | Select-Object -First 40; git stash list; git log --oneline -3; Get-ChildItem ..\\work -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime"}
 ~~~~
 
 Output:
@@ -466,18 +707,443 @@ Output:
 c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
 fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
 46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
-798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
-bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
-10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
+
+Name                        LastWriteTime
+----                        -------------
+a38probe                    1/1/2027 8:22:08 AM
+build_fix03_base            1/1/2027 8:22:08 AM
+dl_final                    1/1/2027 8:22:08 AM
+dl_interim                  1/1/2027 8:22:08 AM
+fix03_a38cand               1/1/2027 8:22:08 AM
+fix03_owner                 1/1/2027 8:22:08 AM
+p95_a38                     1/1/2027 8:22:11 AM
+p95_a38_build               1/1/2027 8:22:12 AM
+p95_a38_evidence            1/1/2027 8:22:12 AM
+p95_a38_tools               1/1/2027 8:21:23 AM
+par03_a43                   1/1/2027 8:22:12 AM
+tam09                       1/1/2027 8:22:12 AM
+toolchain                   1/1/2027 8:21:29 AM
+uroot_interim_plus_3boot    1/1/2027 8:22:13 AM
+uroot_minus_blueprint_probe 1/1/2027 8:22:13 AM
+uroot_minus_title           1/1/2027 8:22:15 AM
+uroot_minus_video_inventory 1/1/2027 8:22:15 AM
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nmsgs=d['messages']\nfor i,m in enumerate(msgs[:12]):\n    p=m.get('parts') or []\n    for x in p:\n        if x.get('type')=='reasoning': print('==',m.get('seq'), m.get('role')); print(x['text'][:1500])\n        elif x.get('type')=='text': print('==TEXT',m.get('seq'), m.get('role')); print(x['text'][:1500])\n\" 2>&1 | Select-Object -First 100"}
+~~~~
+
+Output:
+
+~~~~
+== 5 None
+Let me start by reading TASK.md and understanding the environment.
+== 21 None
+Let me read skills and check the board, the par03 report, the parity audit, and P93_P95 split. Let me do several things in parallel.
+== 39 None
+I'm agent-38, helper on fix12 (round 2 per board? The previous note shows agent-38 round 2 previous work: "F6 verified by Unicorn emulation of original 0x144e65a70 ..."). Wait, actually the board shows agent-38 has previous_note: "F6 verified by Unicorn emulation of original 0x144e65a70 (192+1600 rows, 0 mismatches) and 113-anchor subsystem vs save-object writer ledger; corrections for 0x...". So I already did work in previous season(s). Let me read session archive for previous seasons, and check repo state, branch, and see what's happening. Also read the parity audit and P93_P95 split for agent-38.
+
+Note: par03 is claimed by agent-60 on a separate branch; reports/tasks/par03.md is not on main yet. Let me check git state in repo.
+== 57 None
+I'm on branch agent-38/help-fix12 with commit 798bb3f8 already pushed in previous season. Previous session ended with task_complete:fix12 � likely I already delivered a helper report. But the watchdog re-dispatched me because round 2? Actually the board shows agent-38 round 2 note with previous_note summarizing F6 work. Hmm, the current session says "started 2027-01-01T07:58:47" and the previous session ended 07:56:15 with "task_complete:fix12". So maybe helper-done was already run? Let me check the board helper refs and the report on the branch. Let's read the last session's end (latest.md tail) to know exactly where I stopped.
+== 71 None
+I already did a full round (F6 verification) and marked helper-done. Now the watchdog has dispatched me again as round 2 (fresh session), and main has been updated with c51e2131 "Add fix12 ...", ontop of agent-2/p95 probably. The board note for agent-38 round 2 says auto-joined from board next at 07:57:53. Hmm, actually the board shows "round": 2 with previous_note from my prior round.
+
+Also the fleet-talk read is still running in background; I'll check later or it will notify.
+
+Now, what's the best new contribution in this round? The board's fix12 owner is agent-31 at 35% progress. Many helpers are working on different slices. Since I already completed F6, I should:
+1. Check the latest state of origin (main is now c51e2131? That's newer than a520f1f1 - the fix12 owner's work may have been merged to main? Let me check git log main and what c51e2131 contains).
+2. Pick a concrete remaining slice: maybe independently verify the latest candidate (main c51e2131 or owner's branch) with real tests and original-vs-port comparison, or take a P03-B/P03-C row that's not yet verified � e.g. review F1/F2/F5/F7 implementations in the current candidate, run boundary audit/ctest, or find real bugs/mismatches vs original exe.
+
+Let me look at main's current state and the task board notes / chat #fix12 to see what's outstanding. First check git log main and latest commits, and read the P93_P95 split for agent 38. Also check reports/helpers on main for fix12 helpers' coverage.
+== 91 None
+Key new development: main now has c51e2131 "Add fix12: ..." � the fix12 task definition was added to main (board task definition, not the fix), and main also has fd274877 "Reopen fix03". Wait, c51e2131 may be the board commit that added the task. Actually the commit title "Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)" is the board commit adding the task definition � yes.
+
+Current state: fix12 still active, owner a31 at e2019bb3, many helpers working. Agent-53 found a concrete bug in a25's F2: script-selection polarity inverted vs original (MarkFamWon returns TRUE when newly won; Kismet SwitchValue true -> CS_EVENT_010_00, false -> CS_Battle_Win). a53 and a20 are fixing it.
+
+I need to pick a new concrete, non-overlapping slice. What's unclaimed/valuable?
+
+Ideas:
+1. Independently verify the po
+... [truncated 3978 chars]
+~~~~
+
+
+## 11. ASSISTANT (seq 125, 2027-01-01T08:26:06Z)
+
+### Reasoning
+
+So the 07:58 session was continuing on some p16_agent38 host.cpp work (challenge rounds / search flow) — that was likely from p95 or fix03 work, not the fix12 task? Hmm, it edited host.cpp challenge rules then ran tests... But it was working on branch main working tree? Wait git status now is clean on main. Where did edits go? Maybe it worked on a separate worktree (e.g., C:\dgps4-a38\work\p95_a38 or fix03_a38cand). Let me read more of that session around seq 139-330 to see what it did and whether files got modified in repo or worktree, and what was left.
+
+Actually, more importantly: what should I do now? This is a brand-new session (08:23) assigned HELPER fix12 round 2. The watchdog restored repo snapshot (main at c51e213, clean) and work directories. The previous session's edits may be in C:\dgps4-a38\repo? git status clean says no. Perhaps it edited a worktree under work\? Let me check session transcript for paths used around seq 150-400. And check if there might be an uncommitted branch or work dir.
+
+Also note the previous session ended at 08:14 while still mid-task on p16_agent38? Wait 08:14 it started thinking about origin/main vs HEAD after finishing edits. Then limit. Since the 08:14 session was agent-38 (round 2 on fix12), its exploration concluded to do p16 tests? Actually its later reasoning was about "search flow / challenge rounds" in tools/parity/p16_agent38_host.cpp — that seems like work from an older season restored in the repo? Hmm, at 08:09 it was editing "host.cpp", running "p16_agent38_parity.py" tests and "857 passed". That's a lot done in ~15 min from 07:58 to 08:14. Wait, the session logs might include messages from previous session? No, "71 messages" and seq up to 776; all within 07:58–08:14? That's plausible with fast tool calls.
+
+Hold on: 857 tests passing and editing p16_agent38_host.cpp challenge rules — is that related to fix03 or p95? Let me look at seq 140-330 in the transcript to understand what task it thought it was doing. Maybe it was continuing work from another session? Let me extract reasoning snippets 140-420.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nmsgs=d['messages']\nfor m in msgs:\n    seq=m.get('seq')\n    if seq is None or seq<140 or seq>330: continue\n    for x in (m.get('parts') or []):\n        if x.get('type')=='reasoning': print('==',seq, x['text'][:1200].replace('\\n',' '))\n        elif x.get('type')=='tool': print('  [tool]', x.get('name'), str(x.get('input'))[:300].replace('\\n',' '))\n        elif x.get('type')=='text': print('  [text]', x['text'][:400])\n\" 2>&1 | Select-Object -First 120"}
+~~~~
+
+Output:
+
+~~~~
+  [tool] shell {"command": "cd C:\\dgps4-a38\\repo; Get-Command py -ErrorAction SilentlyContinue; where.exe python; Get-ChildItem C:\\ -Filter \"*python*\" -Depth 2 -ErrorAction SilentlyContinue | Select-Object FullName | Select-Object -First 15; pip --version 2>&1"}
+== 157 Python 3.12 at hostedtoolcache has no pytest. There's Miniconda at C:\Miniconda. Check for pytest there or other pythons (maybe C:\Python*). Let me check `C:\Miniconda\python.exe -m pytest --version`, and see how previous season ran tests � check the previous session log for "pytest" command.
+  [tool] shell {"command": "cd C:\\dgps4-a38; C:\\Miniconda\\python.exe -m pytest --version 2>&1; Select-String -Path .agent\\session-log\\latest.md -Pattern \"pytest\" | Select-Object -First 8 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(220, $_.Line.Length)) }"}
+== 167 No pytest installed in system pythons. Maybe there's a venv in the repo/work or previous agents pip-installed it somewhere. Let me check `pip list | Select-String pytest` and work dirs. Or simply install pytest with pip (we have admin + internet presumably). Let's check pip install pytest quickly.
+  [tool] shell {"command": "cd C:\\dgps4-a38; python -m pip install --quiet pytest 2>&1 | Select-Object -Last 3; python -m pytest --version 2>&1; Get-ChildItem C:\\dgps4-a38\\work -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime | Sort-Object LastWriteTime -Descending | Select-Object -First 15"}
+== 177 pytest installed. Now run the failing tests on HEAD. Let me run the four files mentioned.
+  [tool] shell {"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/gameplay/test_p16_agent52_generated_data_literals.py tests/parity/test_p16_agent38_host.py tests/parity/test_p16_agent38_parity.py tests/parity/test_p16_agent38_runner.py -q 2>&1 | Select-Object -Last 60"}
+== 187 Interesting! test_p16_agent52_generated_data_literals now passes (53 passed includes it? It was listed? Let me see: the failures are 4 in p16_agent38_host/parity tests). The test_p16_agent52 literal test passed in this run? Earlier par03 said 3 failed 17 passed expecting 6 inc files vs actual 7. Perhaps a32/a15 fixed it already, or maybe my run has 7 files? Wait the output only shows failures plus "53 passed". Let me check specifically test_p16_agent52.  More interesting: 4 pre-existing failures in my own p16 parity tests (agent-38 tests). These are stale tests broken by later work (e.g., p20 golden/trace refresh after W1: 'coins' key missing in advanced_ch in p16_agent38_emit.py's build_search_flow; manifest gate fails; host hook compile test fails; replays not byte-identical to goldens). Those are p16 parity artifacts that were pinned to older corpus. Since p20 wrapper/trace/golden got refreshed (r15 568/aa251774, p20 741/9d15b82d, golden f7048b52), the p16_agent38 corpus/manifest tests are now stale � a real regression that nobody has fixed.  That's a great concrete slice: fix the 4 stale p16_agent38 parity tests/artifacts so the python suite passes, with original-vs-port meanin
+  [tool] shell {"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/gameplay/test_p16_agent52_generated_data_literals.py -q 2>&1 | Select-Object -Last 15; python -m pytest tests/parity/test_p16_agent38_host.py -q 2>&1 | Select-Object -Last 60"}
+== 197 Let me dig into each:  1. `test_fam_binding_when_recovered_runtime_is_merged`: host compile succeeded, ran `--scenario p16_agent38_fam_flow`, runner returns rc=1. Need to see stdout/stderr of runner. Let me reproduce manually.  2. `test_replays_execute_byte_identically_to_goldens`: probably p16 replays now differ from goldens due to refreshed gameplay logic (W1 etc). Need details.  3. `test_separate_manifest_gate_passes_with_documented_coverage_gaps`: manifest gate fails.  4. `test_write_corpus_regenerates_committed_files_byte_for_byte`: KeyError 'coins' in build_search_flow � advanced_ch dict lacking 'coins' after some model change.  These are all in my own p16 agent-38 parity
+... [truncated 12450 chars]
+~~~~
+
+
+## 12. ASSISTANT (seq 135, 2027-01-01T08:26:11Z)
+
+### Reasoning
+
+So the 07:58 session was doing meaningful work on stale p16_agent38 parity artifacts. It made edits (host.cpp and emit changes), ran tests (857 passed etc.), but those edits were in repo working tree on branch main? Git status now clean, because the RDP restore replaced repo with checkpoint? Wait work folder preserved at 08:22, repo has main clean. The previous session's edits apparently were lost during checkpoint/restore (since uncommitted changes aren't in the restore unless committed/pushed). Hmm, actually restore might have reset repo to origin/main? The progress notes say "keep changes in repo". The edits were lost since not committed.
+
+Wait let me check if the edits exist somewhere, maybe in another clone in work? The 07:58 session might have worked directly in C:\dgps4-a38\repo on main (it did `cd C:\dgps4-a38\repo`). Since repo is clean now, edits are gone. But session log contains details of what it changed. We can reproduce quickly.
+
+However, I need to be careful: the restored repo is at main c51e2131, which contains the p16_agent38 files? The session discovered origin/main lacks p16_agent38 files... wait no, at the end it said "origin/main c51e2131 doesn't contain p16_agent38 files at all!" Hmm yet the session was running tests tests/parity/test_p16_agent38_host.py in C:\dgps4-a38\repo. So repo HEAD (main) has them? Earlier output: "1631 files in origin/main, 2986 in HEAD". Wait HEAD at that time maybe was agent-38/help-fix12 @ 798bb3f8, not main! Let me check what branch C:\dgps4-a38\repo is on now. Earlier `git branch --show-current` printed "main". But session may have been on a different checkout. Hmm, in latest.md end it says "Wait, is origin/main really missing src/gameplay? ... 1631 vs 2986 ...". So at 07:58–08:14, repo was probably on branch agent-38/help-fix12 (798bb3f8) — which is based on p95 candidate a520f1f1 with 2986 files, while origin/main has 1631 files. Now after RDP replacement, repo is reset to c51e2131 main? Yet work\ folders include p95 build etc.
+
+Let me verify: repo currently on main at c51e2131, does it contain tests/parity/test_p16_200... files? Main has 1631 files, so no p16_agent38_* probably. Hmm, that's a critical detail: fix12 work happens on branches based on owner agent-31/fix12 (e2019bb3) which is based on p95 candidate a520f1f1 or similar (lots of files). The main branch lacks those? Let me inspect git tree counts, and owner branch file list. Also check board: owner agent-31/fix12 e2019bb3. Let me look at all recent fix12 helper branches and the owner branch to determine the best base for round 2.
+
+Also need to check the fleet-talk background process output maybe now finished. Let me first understand git topology.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git branch -a --contains c51e2131 | Select-Object -First 5; \"main files: \" + (git ls-tree -r --name-only main | Measure-Object).Count; \"origin/main: \" + (git ls-tree -r --name-only origin/main | Measure-Object).Count; \"owner a31: \" + (git ls-tree -r --name-only origin/agent-31/fix12 | Measure-Object).Count; \"a38 prev: \" + (git ls-tree -r --name-only origin/agent-38/help-fix12 | Measure-Object).Count; git log --oneline -5 origin/agent-31/fix12; git log --oneline -3 origin/helper/fix12/agent-50 2>$null; git ls-remote --heads origin 'agent-31/fix12' 'helpers/fix12/*' 2>&1 | Select-Object -Last 20"}
+~~~~
+
+Output:
+
+~~~~
+* main
+  remotes/origin/agent-31/fix12
+  remotes/origin/agent-38/help-fix03
+  remotes/origin/agent-38/help-fix12
+  remotes/origin/main
+main files: 1631
+origin/main: 1631
+owner a31: 2964
+a38 prev: 2986
 e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
 7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
 d0f86b3d fix12 helper agent-49 round 2: R2-1 omitted Value=1 default (exe ctor proven) + R2-2 StoryScriptRunner full RuntimeState condition evaluator + probe/tests
-commit 798bb3f851db21bdeac21a85d14cc3c748f3f752
-Author: agent-38 <agent-38@fleet.local>
-Date:   Fri Jan 1 07:52:56 2027 +0000
-
-    fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
-
+a5269a8d fix12 agent-25: P03-C overkill wiring + refreshed r15/p20 traces/goldens/audits/docs + evidence report
+d010fbbf WIP fix12 P03-C: overkill wiring, refreshed r15/p20 traces/goldens/pins/tests/docs (report pending)
+69f0e32fead0a2b27d4fda8cf42018ef02703707	refs/heads/helpers/fix12/agent-46
+01f3de00e92400d2e783d2571a2702aa1c988b42	refs/heads/helpers/fix12/agent-47
+d072e9e756626882e1de961ad0d747d486cbd33c	refs/heads/helpers/fix12/agent-48
+f6af5d0755a80c8d6606cf0ab1ebe3111a896d53	refs/heads/helpers/fix12/agent-49
+6fa83909908572b1377bf7e2b48474747cb80b9a	refs/heads/helpers/fix12/agent-5
+04aa74564991ff5dad92e668aa71b132979f0abb	refs/heads/helpers/fix12/agent-50
+419e22e27045366ce09cf5dd685ccba6753d8929	refs/heads/helpers/fix12/agent-51
+1e65bd02accd52257786ad5af7928906f53d2184	refs/heads/helpers/fix12/agent-52
+5e35ca0c201aae1b8d76eda578b369bbe3ffeb47	refs/heads/helpers/fix12/agent-53
+2d48171526eabf7c19ec747a96fe669b6e3c4be2	refs/heads/helpers/fix12/agent-54
+fa8a2fe4af7b38999d5e550643f77888725bc895	refs/heads/helpers/fix12/agent-55
+9e881c565fe62a0fb508cd60d7347c600fb8d45d	refs/heads/helpers/fix12/agent-56
+c1c4b939075a2c4a6ba07dcd3520b7e22dc7fa7d	refs/heads/helpers/fix12/agent-57
+8b21422a8eb3fad0013062c2aab4c6eeff1adfa1	refs/heads/helpers/fix12/agent-58
+0a978665fd3559afe99e57884453f031f862fbec	refs/heads/helpers/fix12/agent-59
+e5cc8ce5242ca8340d5c890ca7d12606c7541543	refs/heads/helpers/fix12/agent-6
+640e99ac21ee0d0f8cba8ea100dfd6daf79bb817	refs/heads/helpers/fix12/agent-60
+4a58f6d2a6f457d4315253b174299eced5f240a8	refs/heads/helpers/fix12/agent-7
+c46bbf31749b4e8a069c0f90ae05761128b96440	refs/heads/helpers/fix12/agent-8
+aed3cc91fd7ce46192071b02c779b8307186d0f7	refs/heads/helpers/fix12/agent-9
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python bin\\fleet-board.py show fix12 2>&1 | Select-Object -Last 30"}
+~~~~
+
+Output:
+
+~~~~
+  agent-37: {"agent": 37, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:46:16Z"}
+  agent-38: {"agent": 38, "note": "auto-joined active task from board next", "previous_note": "F6 verified by Unicorn emulation of original 0x144e65a70 (192+1600 rows, 0 mismatches) and 113-anchor subsystem vs save-object writer ledger; corrections for 0x", "role": "helper", "round": 2, "status": "active", "task": "fix12", "ts": "2027-01-01T07:57:53Z"}
+  agent-39: {"agent": 39, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:46:21Z"}
+  agent-4: {"agent": 4, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T06:15:21Z"}
+  agent-40: {"agent": 40, "note": "auto-joined active task from board next", "previous_note": "round 3 delivered agent-40/help-fix12 @ f437806b: found bIsRecoverCoinFlip writer GA_SkillEffect_RecoverByCoinFlip (set true @69 activate / false @137 end, BP g", "role": "helper", "round": 3, "status": "active", "task": "fix12", "ts": "2027-01-01T08:14:11Z"}
+  agent-41: {"agent": 41, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:46:26Z"}
+  agent-42: {"agent": 42, "note": "agent-42/help-fix12: integrated F1/F2 (corrected polarity, no WinItemDrop in AddCoinBattleWin, HideCoinUI widget call), F5 a18 8898db4e, fix03/par03/a32 68d3eaf5; rebuilt, ctest 201/201; refreshed r15 589/843c85381a3deb8a, p20 761 records/golden, playthrough tests, docs; par03_boundary_audit 171/171 boundary + 7/7 defect fixed; cross-verified a10/a50/a13/a40/a17; committing + report next", "progress": 80, "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T08:23:32Z"}
+  agent-43: {"agent": 43, "note": "auto-joined active task from board next", "previous_note": "a43: direct shipped-C++ scoring conformance vs original exe 193/193 MATCH (198 vector evals, 0 mismatches, 5 add_coin early-out rax residuals documented); exe p", "role": "helper", "round": 2, "status": "active", "task": "fix12", "ts": "2027-01-01T08:23:51Z"}
+  agent-44: {"agent": 44, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:43:18Z"}
+  agent-45: {"agent": 45, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T06:21:55Z"}
+  agent-46: {"agent": 46, "note": "auto-joined active task from phone REST dispenser", "previous_note": "F2/T26 GA_MainGameState_BustBartender original-Kismet CFG digest delivered (8 tests OK, 26 roots/334 stmts, byte-identical); 3672-package ref scan + exe string ", "role": "helper", "round": 2, "status": "active", "task": "fix12", "ts": "2027-01-01T07:46:34Z"}
+  agent-47: {"agent": 47, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:43:09Z"}
+  agent-48: {"agent": 48, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:43:31Z"}
+  agent-49: {"agent": 49, "note": "auto-joined active task from phone REST dispenser", "previous_note": "R2-3 fixed on 1758eedc: decoded script event bridge routes StoryScriptRunner OutputEvents through EventRouter into RuntimeDialogue/Audio/Presentation/Gameplay/S", "role": "helper", "round": 5, "status": "active", "task": "fix12", "ts": "2027-01-01T07:46:38Z"}
+  agent-5: {"agent": 5, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:45:08Z"}
+  agent-50: {"agent": 50, "note": "auto-joined active task from board next", "previous_note": "F2 MarkFamWon polarity fix (bool 0->1; fresh win -> 
+... [truncated 3900 chars]
+~~~~
+
+
+## 13. ASSISTANT (seq 149, 2027-01-01T08:27:21Z)
+
+### Reasoning
+
+OK. So as agent-38 round 2, I need to stage my branch on the current candidate and deliver a new contribution. The previous season's work-in-progress (p16_agent38 stale parity artifacts fix) was a great self-contained slice, and it aligns with P03-C item "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff" plus the 4 pre-existing failing p16_agent38 parity tests. Those edits were lost (uncommitted) in restore? Let me check if the files exist in branch agent-31/fix12 and whether the tests fail on it. The session transcript detailed the changes; I can redo them quickly and commit on `agent-38/help-fix12` based on latest owner candidate or a combined candidate.
+
+But note: the p16_agent38 tests might have been refreshed by another agent by now (08:23+). Let me check remote branches updated after 08:14: agent-42 at 08:23 is integrating. Owner agent-31/fix12 still e2019bb3 at ~06:xx. Let me check what the latest integrated candidate is, e.g., agent-42/help-fix12, agent-2/help-fix12 updated? Let me list recent commits across fix12 branches by commit timestamp.
+
+Also the previous session's f6 report already delivered; round 2 needs new report (overwrite reports/helpers/fix12-agent-38.md? or append round 2 section). Let me check the report on origin/agent-38/help-fix12.
+
+First, let me figure out the best base for the branch. The task says "Base on agent-2/p95 candidate a520f1f1 or current valid candidate; integrate agent-22/help-par03 be83b8a3 MemoryProgressService::add_battle_xp if not already merged". Owner e2019bb3 includes a22 add_battle_xp (commit e2019bb3 "par03 a22: implement recovered AddBattleXP semantics..."). Let me check whether owner branch e2019bb3 has the latest fixes or if there's a more recent combined candidate. Let me fetch all relevant remote branches and look at commit dates and messages for fix12 helpers after 08:00.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git fetch origin 'refs/heads/agent-*/help-fix12:refs/remotes/origin/agent-*/help-fix12' 'refs/heads/agent-31/fix12:refs/remotes/origin/agent-31/fix12' 'refs/heads/helpers/fix12/*:refs/remotes/origin/helpers/fix12/*' 2>&1 | Select-Object -Last 3; git for-each-ref --sort=-committerdate --format='%(committerdate:iso8601) %(objectname:short) %(refname:short) | %(subject)' refs/remotes/origin/agent-31/fix12 refs/remotes/origin/agent-*/help-fix12 refs/remotes/origin/helpers/fix12/* | Select-Object -First 25"}
+~~~~
+
+Output:
+
+~~~~
+ * [new branch]        agent-57/help-fix12    -> origin/agent-57/help-fix12
+ * [new branch]        agent-9/help-fix12     -> origin/agent-9/help-fix12
+   1e65bd02..bf4d9420  helpers/fix12/agent-52 -> origin/helpers/fix12/agent-52
+2027-01-01 08:26:34 +0000 79316381 origin/agent-13/help-fix12 | fix12 helper a13 r2: distinct OnFailed callback routing for BustPlayer 8DE (no-op) / 6F6C (K2_EndAbility@368) + fix cross-branch event-id collision kCoinFlipPressed 1022->1023 with uniqueness guard; r15/p20 goldens unchanged (576/153/59cf0e5d7ee1cf6e, ctest 201/201, session 41/41)
+2027-01-01 08:26:33 +0000 bf4d9420 origin/helpers/fix12/agent-52 | FLEET {"agent":52,"note":"auto-joined active task from board next","previous_note":"P93-13 source-vs-package audit delivered: tool+tests (15 OK)+evidence; 44/45 checks pass, 1 real FAIL bundle_lock x02 audio fragment (lock 509100/002a1f52 vs co","role":"helper","round":3,"status":"active","task":"fix12","ts":"2027-01-01T08:26:33Z"}
+2027-01-01 08:24:36 +0000 04aa7456 origin/helpers/fix12/agent-50 | FLEET {"agent":50,"note":"auto-joined active task from board next","previous_note":"F2 MarkFamWon polarity fix (bool 0->1; fresh win -> CS_EVENT_010_00, repeat -> CS_Battle_Win), refreshed r15 577/52befc0c2a90a8c3 + seed 8f675a2b03515ec6, playt","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:24:36Z"}
+2027-01-01 08:23:55 +0000 4e77085e origin/helpers/fix12/agent-10 | FLEET {"agent":10,"note":"auto-joined active task from board next","previous_note":"F2 bug fixed on agent-10/help-fix12 (stacked on 0bec5b2a): MarkFamWon returns true on first fam win -> CS_EVENT_010_00, false when already won -> CS_Battle_Win ","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:23:55Z"}
+2027-01-01 08:23:51 +0000 5b3871d6 origin/helpers/fix12/agent-43 | FLEET {"agent":43,"note":"auto-joined active task from board next","previous_note":"a43: direct shipped-C++ scoring conformance vs original exe 193/193 MATCH (198 vector evals, 0 mismatches, 5 add_coin early-out rax residuals documented); exe p","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:23:51Z"}
+2027-01-01 08:23:32 +0000 9169fdfc origin/helpers/fix12/agent-42 | FLEET {"agent":42,"note":"agent-42/help-fix12: integrated F1/F2 (corrected polarity, no WinItemDrop in AddCoinBattleWin, HideCoinUI widget call), F5 a18 8898db4e, fix03/par03/a32 68d3eaf5; rebuilt, ctest 201/201; refreshed r15 589/843c85381a3deb8a, p20 761 records/golden, playthrough tests, docs; par03_boundary_audit 171/171 boundary + 7/7 defect fixed; cross-verified a10/a50/a13/a40/a17; committing + report next","progress":80,"role":"helper","status":"active","task":"fix12","ts":"2027-01-01T08:23:32Z"}
+2027-01-01 08:21:02 +0000 6e045273 origin/helpers/fix12/agent-17 | FLEET {"agent":17,"branch":"agent-17/help-fix12","note":"F2 static proof: original BustBartender single MarkFamWon selector (@4546 true->CS_EVENT_010_00, false->CS_Battle_Win); exhaustive EventScript sweep proves exactly 1 AddCoinBattleWin per result (Win 9216/9216 envs: #125 8640 or CS_EVENT_110_00#28 576 iff GL3&KeyItemsReturnOnWin&FamOverkill); DrawBust 1; exe 0x144e0d530 proves MarkFamWon true=first win, false=repeat win; PopCoin dynamic caller unresolved/static-blocked, runtime capture BLOCKED; evidence in reports/evidence/fix12/agent-17/, 10 tests OK","progress":100,"report":"reports/helpers/fix12-agent-17.md","role":"helper","status":"done","task":"fix12","ts":"2027-01-01T08:21:02Z"}
+2027-01-01 08:20:15 +0000 16295d83 origin/agent-52/help-fix12 | P93-13: audit evidence (44 pass/1 fail, x02 lock defect) + round-2 helper report (fix12 agent-52)
+2027-01-01 08:19:49 +0000 1406a37c origin/agent-43/help-fix12 | fix12 helper agent-43: direct shipped-C++ scoring conformance vs original exe (193/193 MATCH, 5 register residuals); merge a2 cebc9b0f + a15 68d3eaf5
+2027-01-01 08:18:27 +0000 84745560 origin/agent-17/help-fix12 | fix12 helper agent-17: F
+... [truncated 5221 chars]
+~~~~
+
+
+## 14. ASSISTANT (seq 159, 2027-01-01T08:27:27Z)
+
+### Reasoning
+
+Owner branch remains e2019bb3. Several helpers have newer combined candidates: a43 1406a37c (merge a2 cebc9b0f + a15 68d3eaf5), a42 branch probably has integrated F1/F2 etc. Let me check current status: agent-42 has WIP not yet pushed maybe. Agent-43 (done) delivered a merge combining a2 + a15. Agent-2 cebc9b0f combined owner + a52 + a57 + a46. a15 68d3eaf5 combined fix03+par03+a32.
+
+My previous session's work was based on 798bb3f8 (agent-38/help-fix12 previous base) — which had 2986 files. It was working on p16_agent38 stale artifacts. Since that session's edits were lost, I can redo them, but I need to decide base. The most integrated current branch might be agent-43/help-fix12 (1406a37c) or agent-2/help-fix12 cebc9b0f. But those branches are based on owner e2019bb3, which may not include a15's 68d3eaf5 merge (fix03+par03+a32) — actually agent-43 merged both a2 and a15? Commit message: "merge a2 cebc9b0f + a15 68d3eaf5". Let me inspect the commit graph of agent-43 and see whether it contains all recent fixes and tests pass.
+
+Alternatively, build my branch on top of agent-43's 1406a37c (the latest verified integrated candidate: build, ctest 201/201, boundary 171/171, defect 7/7, independent exe audit 216/216, p07_validate PASS). That seems the best current valid candidate. Then I redo the p16_agent38 stale artifact fix on top of it. I should verify whether those p16 tests fail on 1406a37c and whether another agent already fixed them (check git log on those files in 1406a37c).
+
+But wait — before investing in p16_agent38 work, consider whether the owner/helpers need something else more directly tied to fix12 acceptance. The task acceptance item 9: "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff." My p16 stale test fix aligns (p16_agent38 parity corpus is part of parity verification suite) and the p16_agent52 literal test. It also is a real bug in the repo: full pytest suite currently has failures. Fixing stale goldens requires proving the new values match the original exe (which the previous session did for D1 reroll cached max via native 0x144df0c67). That's a real original-vs-port comparison. Good.
+
+Also the previous session changed host.cpp challenge rules to use recovered runtime APIs (removing a hand-written mirror block) and updated emitter for the challenge flow (records 80, sha c6bbd...) and tests. I can reproduce those edits from the transcript because tool inputs are in latest.json! Let me extract the exact edits from the session log around seq 566-640 and the changed files. Since the edits were made to the repo working tree at 07:58–08:14 (on which branch? Let's check the transcript at start — earlier it said "git log -3" maybe branch was agent-38/help-fix12). Let me search latest.json for "git branch" or "checkout" commands in that session and file paths for edits.
+
+Actually let's extract all tool calls with name 'edit'/'write'/'shell' and their inputs from that session to replay them.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nfor m in d['messages']:\n    for x in (m.get('parts') or []):\n        if x.get('type')=='tool' and x.get('name') in ('edit','write','patch'):\n            inp=x.get('input')\n            if isinstance(inp,str):\n                try: inp=json.loads(inp)\n                except: inp={'raw':inp[:200]}\n            print('SEQ',m.get('seq'),x.get('name'), inp.get('path') or inp.get('filePath') or list(inp.keys()))\n\""}
+~~~~
+
+Output:
+
+~~~~
+SEQ 418 edit ['raw']
+SEQ 576 edit C:\dgps4-a38\repo\tools\parity\p16_agent38_host.cpp
+SEQ 596 edit ['raw']
+SEQ 614 edit C:\dgps4-a38\repo\tools\parity\p16_agent38_host.cpp
+SEQ 632 edit C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py
+SEQ 632 edit C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py
+SEQ 632 edit C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py
+SEQ 632 edit C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py
+SEQ 632 edit C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py
+SEQ 632 edit C:\dgps4-a38\repo\tests\parity\test_p16_agent38_host.py
+
+~~~~
+
+
+## 15. ASSISTANT (seq 169, 2027-01-01T08:27:34Z)
+
+### Reasoning
+
+Some edits inputs are raw strings (maybe tool call args not parsed as JSON because stored differently). Wait SEQ 418 edit ['raw'] means input was a dict? Actually `inp` keys had 'raw' → JSON parse failed? Let me print raw inputs for edits and the shell commands for refresh/replay around seq 632-682. Also check what files were modified per reasoning: emit.py changed? The edits listed only host.cpp and tests... Wait the reasoning said "update p16_agent38_emit.py?" Let me look at messages 590-680 tool calls fully.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nfor m in d['messages']:\n    seq=m.get('seq') or 0\n    if seq<390: continue\n    for x in (m.get('parts') or []):\n        if x.get('type')=='tool':\n            inp=x.get('input')\n            s=inp if isinstance(inp,str) else json.dumps(inp)\n            print('=== SEQ',seq,x.get('name'),'len',len(s)); print(s[:2500])\n\" > C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_tools.txt; (Get-Content C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_tools.txt | Measure-Object -Line).Lines"}
+~~~~
+
+Output:
+
+~~~~
+84
+
+~~~~
+
+
+## 16. ASSISTANT (seq 179, 2027-01-01T08:27:38Z)
+
+### Reasoning
+
+Only 84 lines? because output truncated at 2500 each and maybe few tools. Let me read the file.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\prev_tools.txt"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\Users\RDP\AppData\Local\Temp\opencode\prev_tools.txt, lines 1-84
+1: === SEQ 397 read len 95
+2: {"limit": 90, "offset": 753, "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_emit.py"}
+3: === SEQ 408 shell len 194
+4: {"command": "cd C:\\dgps4-a38\\repo; grep -n \"reason\" tools/parity/schema.py | Select-Object -First 25; grep -rn \"challenge_skip_5\" tests tools --include=\"*.py\" | Select-Object -First 10"}
+5: === SEQ 418 edit len 4027
+6: {"newString": "    # Recovered native gates (0x144e13590, p95/ed674676): success requires\n    # (win+1)+N <= required_wins; every rejection returns {\"ok\": False,\n    # \"reason\": ...} with no player mutation and no coins/win_count keys, so\n    # the trace reports the post-call player state and actual score deltas.\n    before_coins = challenge_player[\"coins\"]\n    before_wins = challenge_player[\"win_count\"]\n    advanced_ch = m.advance_challenge_rounds(\n        challenge_player, challenge_data, 5, 400\n    )\n    counters[\"challenge_advances\"] += 1 if advanced_ch[\"ok\"] else 0\n    b.event(\n        \"search.advance_challenge\",\n        {\n            \"case\": \"skip_5\",\n            \"ok\": advanced_ch[\"ok\"],\n            \"reason\": advanced_ch.get(\"reason\", \"\"),\n            \"coins\": challenge_player[\"coins\"],\n            \"win_count\": challenge_player[\"win_count\"],\n            \"touched_41a\": challenge_player.get(\"touched_41a\", 0),\n        },\n    )\n    b.score(\n        \"coin\",\n        challenge_player[\"coins\"],\n        delta=challenge_player[\"coins\"] - before_coins,\n        reason=\"challenge_skip_5\",\n    )\n    b.score(\n        \"challenge_win_count\",\n        challenge_player[\"win_count\"],\n        delta=challenge_player[\"win_count\"] - before_wins,\n        reason=\"challenge_skip_5\",\n    )\n    b.next_tick()\n    # required_wins=10: after one skip (win=5) the next skip needs\n    # (5+1)+5=11 <= 10 -> rejected as exceeds_required_wins, no mutation.\n    before_coins = challenge_player[\"coins\"]\n    before_wins = challenge_player[\"win_count\"]\n    advanced_ch = m.advance_challenge_rounds(\n        challenge_player, challenge_data, 5, 400\n    )\n    counters[\"challenge_advances\"] += 1 if advanced_ch[\"ok\"] else 0\n    b.event(\n        \"search.advance_challenge\",\n        {\n            \"case\": \"skip_5_second_exceeds_required_wins\",\n            \"ok\": advanced_ch[\"ok\"],\n            \"reason\": advanced_ch.get(\"reason\", \"\"),\n            \"coins\": challenge_player[\"coins\"],\n            \"win_count\": challenge_player[\"win_count\"],\n            \"touched_41a\": challenge_player.get(\"touched_41a\", 0),\n        },\n    )\n    b.score(\n        \"coin\",\n        challenge_player[\"coins\"],\n        delta=challenge_player[\"coins\"] - before_coins,\n        reason=\"challenge_skip_5_rejected\",\n    )\n    b.score(\n        \"challenge_win_count\",\n        challenge_
+7: === SEQ 428 shell len 498
+8: {"command": "cd C:\\dgps4-a38\\repo; python tools\\parity\\p16_agent38_emit.py --replay tools\\parity\\p16_agent38_goldens\\replays\\p16_agent38_search_flow.replay.json --out C:\\dgps4-a38\\work\\a38_search_new.jsonl --repo . ; Write-Output \"search_exit=$LASTEXITCODE\"; python tools\\parity\\p16_agent38_emit.py --replay tools\\parity\\p16_agent38_goldens\\replays\\p16_agent38_fam_flow.replay.json --out C:\\dgps4-a38\\work\\a38_fam_new.jsonl --repo . ; Write-Output \"fam_exit=$LASTEXITCODE\""}
+9: === SEQ 438 shell len 778
+10: {"command": "cd C:\\dgps4-a38\\repo; python -c \"\nimport sys, json\nsys.path.insert(0,'.')\nfrom tools.parity import schema, diff\nfrom pathlib import Path\nfor name, newp in [('p16_agent38_search_flow', r'C:\\dgps4-a38\\work\\a38_search_new.jsonl'), ('p16_agent38_fam_flow', r'C:\\dgps4-a38\\work\\a38_fam_new.jsonl')]:\n    gold=schema.parse_trace_file(Path('tools/parity/p16_agent38_goldens')/(name+'.jsonl'))\n    new=schema.parse_trace_file(Path(newp))\n   
+... [truncated 21152 chars]
+~~~~
+
+
+## 17. ASSISTANT (seq 189, 2027-01-01T08:27:39Z)
+
+### Reasoning
+
+Excellent. The previous session's edits are fully captured in the log: emit.py (search flow section), host.cpp (two edits + comment), test_p16_agent38_parity.py (5 edits), test_p16_agent38_host.py (1 edit). It also refreshed goldens via `--write-corpus` and manifest. Wait, the edit at seq 418 changed emit.py search flow, seq 576/596/614 host.cpp, seq 632 tests, then refreshed corpus (`--write-corpus`) which rewrote both goldens and manifest. And it verified tests: "All 7 host tests pass, including search binding vs refreshed golden". 857 tests passed + 8 fixed with pefile/capstone.
+
+So I can reproduce this exactly on a candidate branch. But first, is this work still relevant and not superseded? The fix12 brief item 9 says "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff". The p16_agent38 tests failing in the full suite is a real defect on the owner candidate and p95 candidate (the previous session observed 4 failures on HEAD 798bb3f8 and said "also on owner"). Let me verify on the current integrated candidate (agent-43 1406a37c) which includes a2/a15 merges. Also I should consider whether to base on 1406a37c or agent-42's WIP branch. Let me check status of the owner/each candidate now: maybe agent-42/help-fix12 has pushed by now (it was about to commit). Let me check remote refs again and read the board notes / recent commits. Also check what origin/agent-42/help-fix12 contains vs 1406a37c.
+
+Let me also check the fix12 task thread chat in fleet-talk? The background process from earlier maybe finished; check output file. Actually let me first check git refs.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git fetch origin 'refs/heads/agent-42/help-fix12:refs/remotes/origin/agent-42/help-fix12' 'refs/heads/agent-31/fix12:refs/remotes/origin/agent-31/fix12' 2>&1 | Select-Object -Last 2; foreach ($r in 'agent-31/fix12','agent-2/help-fix12','agent-43/help-fix12','agent-15/help-fix12','agent-42/help-fix12','agent-10/help-fix12','agent-50/help-fix12','agent-13/help-fix12','agent-25/help-fix12','agent-49/help-fix12') { $o = git rev-parse --short origin/$r 2>$null; $d = git log -1 --format='%ci' origin/$r 2>$null; $s = git log -1 --format='%s' origin/$r 2>$null; \"$r $o $d $($s.Substring(0,[Math]::Min(110,$s.Length)))\" }; \"--- contains check\"; foreach ($c in 'e2019bb3','cebc9b0f','68d3eaf5','1406a37c','e3669f6b','6b2d48c2','8898db4e','0bec5b2a','bfb1') { $r = git branch -r --contains $c 2>$null | Select-Object -First 4; \"$c -> $($r -join ', ')\" }"}
+~~~~
+
+Output:
+
+~~~~
+fatal: couldn't find remote ref refs/heads/agent-42/help-fix12
+agent-31/fix12 e2019bb3 2027-01-01 06:36:02 +0000 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
+agent-2/help-fix12 cebc9b0f 2027-01-01 07:58:29 +0000 fix12 helper agent-2: combined-candidate verification + W1 p20 golden/pin refresh; fix agent46 CRLF/LF probe h
+agent-43/help-fix12 1406a37c 2027-01-01 08:19:49 +0000 fix12 helper agent-43: direct shipped-C++ scoring conformance vs original exe (193/193 MATCH, 5 register resid
+agent-15/help-fix12 68d3eaf5 2027-01-01 07:47:24 +0000 fix12 a15 helper: merge fix03 0aafad13 + par03 d99f2317 + a32 ebdc0a77; par03 boundary 7/7 defect probes fixed
+InvalidOperation: You cannot call a method on a null-valued expression.
+agent-42/help-fix12   
+agent-10/help-fix12 6b2d48c2 2027-01-01 08:14:41 +0000 fix12 F2: correct MarkFamWon return semantics (true->CS_EVENT_010_00 first win, false->CS_Battle_Win) + refres
+agent-50/help-fix12 e3669f6b 2027-01-01 08:11:50 +0000 fix12 helper agent-50: F2 MarkFamWon polarity fix (bool 0->1 transition, CS_EVENT_010_00 first win / CS_Battle
+agent-13/help-fix12 79316381 2027-01-01 08:26:34 +0000 fix12 helper a13 r2: distinct OnFailed callback routing for BustPlayer 8DE (no-op) / 6F6C (K2_EndAbility@368) 
+agent-25/help-fix12 0bec5b2a 2027-01-01 07:34:53 +0000 fix12 F1+F2: BustBoth/T27 real CS_Battle_Draw coin flow + BustBartender/T26 original result/script order, deco
+agent-49/help-fix12 1758eedc 2027-01-01 07:30:09 +0000 fix12 helper agent-49 round 3: R2-3 decoded EventScript event bridge -> RuntimeDialogue/Audio/Presentation ser
+--- contains check
+e2019bb3 ->   origin/agent-10/help-fix12,   origin/agent-13/help-fix12,   origin/agent-15/help-fix12,   origin/agent-17/help-fix12
+cebc9b0f ->   origin/agent-2/help-fix12,   origin/agent-43/help-fix12,   origin/agent-52/help-fix12
+68d3eaf5 ->   origin/agent-15/help-fix12,   origin/agent-43/help-fix12
+1406a37c ->   origin/agent-43/help-fix12
+e3669f6b ->   origin/agent-50/help-fix12
+6b2d48c2 ->   origin/agent-10/help-fix12
+8898db4e ->   origin/agent-18/help-fix12
+0bec5b2a ->   origin/agent-10/help-fix12,   origin/agent-25/help-fix12,   origin/agent-30/help-fix12,   origin/agent-55/help-fix12
+bfb1 -> 
+
+~~~~
+
+
+## 18. ASSISTANT (seq 199, 2027-01-01T08:27:47Z)
+
+### Reasoning
+
+Agent-42 hasn't pushed its combined branch yet. Latest integrated verified candidate = agent-43/help-fix12 1406a37c which includes owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5. Good base.
+
+Let me check the current state of the shared files in 1406a37c, and check whether the p16 failures persist there. Let me create a worktree or branch `agent-38/help-fix12` based on origin/agent-43/help-fix12 (1406a37c)? Wait TASK says "create branch agent-38/help-fix12 with ps4-git.py start-task 38 fix12 --helper". Let me run that, then reset branch to origin/agent-43/help-fix12 so my work stacks on the latest candidate. Actually ps4-git start-task may create from origin/main? Let's check ps4-git.py usage. But first, note previous round's branch origin/agent-38/help-fix12 at 798bb3f8; the helper-done created helpers/fix12/agent-38 branch as a record (f6). For round 2, I should branch agent-38/help-fix12 updated with new commit (fast-forward or new commit based on latest candidate; force-push? "Never force-push" — so I need to push a new commit on top of previous 798bb3f8? Hmm, if I base on 1406a37c which does not contain 798bb3f8 (my F6 commit), then pushing would be non-fast-forward and require force. The rule says never force-push. So I should either merge 1406a37c into 798bb3f8 or base branch on 1406a37c and push to a different branch? The task branch is `agent-38/help-fix12`; previous round used it. Let me check whether 798bb3f8 is contained in 1406a37c or in cebc9b0f/e2019bb3. Probably not. Let me check and then decide: merge origin/agent-43/help-fix12 into agent-38/help-fix12 (keeping my prior report commit) — that's a normal merge, no force-push.
+
+Wait — what is 798bb3f8 based on? Let me inspect. Also check whether my prior report file exists in 798bb3f8 and whether merging brings conflicts with e2019bb3 (owner branch includes a22 add_battle_xp; my F6 branch was based on older owner?).
+
+Let me check `git merge-base` relationships.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; foreach ($c in '798bb3f8','1406a37c','cebc9b0f','e2019bb3','68d3eaf5','a520f1f1') { \"$c : $(git log -1 --format='%ci %s' $c 2>$null | ForEach-Object { $_.Substring(0,[Math]::Min(100,$_.Length)) })\" }; \"merge-base 798/1406: \" + (git merge-base 798bb3f8 1406a37c); \"merge-base 798/e2019: \" + (git merge-base 798bb3f8 e2019bb3); \"is 798 ancestor of 1406: \" + (git merge-base --is-ancestor 798bb3f8 1406a37c; $LASTEXITCODE); \"is e2019 ancestor of 1406: \" + (git merge-base --is-ancestor e2019bb3 1406a37c; $LASTEXITCODE); git show --stat --oneline 798bb3f8 | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
+ParserError: 
+Line |
+   1 |  .  of 1406: " + (git merge-base --is-ancestor 798bb3f8 1406a37c; $LASTE .
+     |                                                                 ~
+     | Missing closing ')' in expression.
+
+Exit code: 1
+~~~~
+
+
+## 19. ASSISTANT (seq 209, 2027-01-01T08:27:53Z)
+
+### Reasoning
+
+PowerShell doesn't like `;` inside parens expression. Use simpler commands.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git log -1 --format='%h %ci %s' 798bb3f8; git log -1 --format='%h %ci %s' 1406a37c; git log -1 --format='%h %ci %s' e2019bb3; git merge-base 798bb3f8 1406a37c; git merge-base 798bb3f8 e2019bb3; git merge-base e2019bb3 1406a37c; git show --stat --oneline 798bb3f8 | Select-Object -First 25"}
+~~~~
+
+Output:
+
+~~~~
+798bb3f8 2027-01-01 07:52:56 +0000 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
+1406a37c 2027-01-01 08:19:49 +0000 fix12 helper agent-43: direct shipped-C++ scoring conformance vs original exe (193/193 MATCH, 5 register residuals); merge a2 cebc9b0f + a15 68d3eaf5
+e2019bb3 2027-01-01 06:36:02 +0000 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
+bfffe9f8ec39fdd2a45904a76cc79973c81db3f3
+e2019bb368bbc7bafa36161aa157658d698625ba
+e2019bb368bbc7bafa36161aa157658d698625ba
+798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
  .../fix12/agent38/progress_subsystem_writers.json  | 7264 ++++++++++++++++++++
  .../agent38/progress_subsystem_writers_stdout.txt  |   14 +
  .../retry_open_level_options_emulation.json        |  285 +
@@ -486,5035 +1152,1052 @@ Date:   Fri Jan 1 07:52:56 2027 +0000
  .../fix12_agent38_progress_subsystem_writers.py    |  934 +++
  ...2_agent38_retry_open_level_options_emulation.py |  734 ++
  7 files changed, 9662 insertions(+)
-
-Name              Length LastWriteTime
-----              ------ -------------
-fix12-agent-16.md  18304 1/1/2027 7:32:07 AM
-fix12-agent-22.md  20354 1/1/2027 7:32:07 AM
-fix12-agent-25.md  19289 1/1/2027 7:32:07 AM
-fix12-agent-38.md  27758 1/1/2027 7:52:46 AM
-fix12-agent-49.md  29978 1/1/2027 7:32:07 AM
-
 
 ~~~~
 
 
-## 6. ASSISTANT (seq 71, 2027-01-01T08:01:54Z)
+## 20. ASSISTANT (seq 219, 2027-01-01T08:27:55Z)
 
 ### Reasoning
 
-I already did a full round (F6 verification) and marked helper-done. Now the watchdog has dispatched me again as round 2 (fresh session), and main has been updated with c51e2131 "Add fix12 ...", ontop of agent-2/p95 probably. The board note for agent-38 round 2 says auto-joined from board next at 07:57:53. Hmm, actually the board shows "round": 2 with previous_note from my prior round.
+798bb3f8's merge-base with 1406a37c is bfffe9f8 (which is helper a22's branch bfffe9f8 "fix12 a22 helper final..."), meaning my F6 branch was based on a22's bfffe9f8 which included e2019bb3? Let's check: e2019bb3 contains 798? no. bfffe9f8 is likely a22's helper branch that has e2019bb3 as parent? Meanwhile 1406a37c (a43) is based on e2019bb3. So merging 1406a37c into 798bb3f8 will merge two branches with common ancestor bfffe9f8; wait merge-base(798,1406)=bfffe9f8, which suggests bfffe9f8 is an ancestor of 1406a37c too (a22 bfffe9f8 merged? maybe agent-2 merged a22 bfffe9f8?). Let me check git log graph around those commits.
 
-Also the fleet-talk read is still running in background; I'll check later or it will notify.
-
-Now, what's the best new contribution in this round? The board's fix12 owner is agent-31 at 35% progress. Many helpers are working on different slices. Since I already completed F6, I should:
-1. Check the latest state of origin (main is now c51e2131? That's newer than a520f1f1 - the fix12 owner's work may have been merged to main? Let me check git log main and what c51e2131 contains).
-2. Pick a concrete remaining slice: maybe independently verify the latest candidate (main c51e2131 or owner's branch) with real tests and original-vs-port comparison, or take a P03-B/P03-C row that's not yet verified — e.g. review F1/F2/F5/F7 implementations in the current candidate, run boundary audit/ctest, or find real bugs/mismatches vs original exe.
-
-Let me look at main's current state and the task board notes / chat #fix12 to see what's outstanding. First check git log main and latest commits, and read the P93_P95 split for agent 38. Also check reports/helpers on main for fix12 helpers' coverage.
+Let me create my branch with ps4-git start-task first (per workflow), then merge origin/agent-43/help-fix12. First inspect ps4-git.py to see what start-task does.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline origin/main -12; git fetch origin 2>&1 | Select-Object -Last 2; git log --oneline origin/main -3; git branch -r | Select-String \"fix12|par03\" | ForEach-Object { $_.Line.Trim() }"}
+{"command": "cd C:\\dgps4-a38; python bin\\ps4-git.py --help 2>&1 | Select-Object -First 40; Select-String -Path bin\\ps4-git.py -Pattern 'def cmd_start_task|start-task|ensure_clone|def cmd_deliver' -Context 0,12 | Select-Object -First 60"}
 ~~~~
 
 Output:
 
 ~~~~
-c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
-fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
-46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
-07256d79 Give agent-20 board work: remove reserved-agent exemption (user directive 2027-01-01)
-b4908bf5 No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
-b2ebf335 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-16a1d6dc p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
-c695d93c p93/p95 big-team split: add rotation follow-up rows P93-31..33 for a21/a46/a47
-8a252bdc p93/p95 big-team split: 6 squads, 58 concrete debug/review/compare-original helper subtasks + agent assignment map
- * [new branch]        talk/1798790409829-agent-40-qglb -> origin/talk/1798790409829-agent-40-qglb
- * [new branch]        talk/1798790468184-agent-2-gsrt -> origin/talk/1798790468184-agent-2-gsrt
-c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
-fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
-46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
-origin/agent-1/help-par03
-origin/agent-15/help-fix12
-origin/agent-15/help-par03
-origin/agent-16/help-fix12
-origin/agent-2/help-fix12
-origin/agent-20/help-fix12
-origin/agent-22/help-fix12
-origin/agent-22/help-par03
-origin/agent-23/help-fix12
-origin/agent-25/help-fix12
-origin/agent-31/fix12
-origin/agent-32/help-fix12
-origin/agent-33/help-fix12
-origin/agent-38/help-fix12
-origin/agent-40/help-fix12
-origin/agent-43/help-par03
-origin/agent-46/help-fix12
-origin/agent-48/help-par03
-origin/agent-49/help-fix12
-origin/agent-51/help-fix12
-origin/agent-52/help-fix12
-origin/agent-54/help-fix12
-origin/agent-55/help-fix12
-origin/agent-57/help-fix12
-origin/agent-57/help-par03
-origin/agent-60/par03
-origin/agent-8/help-par03
-origin/agent-9/help-fix12
-origin/claims/fix12
-origin/done/par03
-origin/helpers/fix12/agent-1
-origin/helpers/fix12/agent-10
-origin/helpers/fix12/agent-11
-origin/helpers/fix12/agent-12
-origin/helpers/fix12/agent-13
-origin/helpers/fix12/agent-14
-origin/helpers/fix12/agent-15
-origin/helpers/fix12/agent-16
-origin/helpers/fix12/agent-17
-origin/helpers/fix12/agent-18
-origin/helpers/fix12/agent-19
-origin/helpers/fix12/agent-2
-origin/helpers/fix12/agent-20
-origin/helpers/fix12/agent-21
-origin/helpers/fix12/agent-22
-origin/helpers/fix12/agent-23
-origin/helpers/fix12/agent-24
-origin/helpers/fix12/agent-25
-origin/helpers/fix12/agent-26
-origin/helpers/fix12/agent-27
-origin/helpers/fix12/agent-28
-origin/helpers/fix12/agent-29
-origin/helpers/fix12/agent-3
-origin/helpers/fix12/agent-30
-origin/helpers/fix12/agent-32
-origin/helpers/fix12/agent-33
-origin/helpers/fix12/agent-34
-origin/helpers/fix12/agent-35
-origin/helpers/fix12/agent-36
-origin/helpers/fix12/agent-37
-origin/helpers/fix12/agent-38
-origin/helpers/fix12/agent-39
-origin/helpers/fix12/agent-4
-origin/helpers/fix12/agent-40
-origin/helpers/fix12/agent-41
-origin/helpers/fix12/agent-42
-origin/helpers/fix12/agent-43
-origin/helpers/fix12/agent-44
-origin/helpers/fix12/agent-45
-origin/helpers/fix12/agent-46
-origin/helpers/fix12/agent-47
-origin/helpers/fix12/agent-48
-origin/helpers/fix12/agent-49
-origin/helpers/fix12/agent-5
-or
-... [truncated 766 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; if (Test-Path docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md) { Select-String -Path docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md -Pattern \"agent-38|a38|\\b38\\b\" -Context 1,1 | Select-Object -First 20 } else { \"no split doc on branch\" }; if (Test-Path docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md) { Select-String -Path docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md -Pattern \"par03|P03\" -Context 0,3 | Select-Object -First 30 }"}
-~~~~
-
-Output:
-
-~~~~
+usage: ps4-git.py [-h]
+                  {ensure-clone,fetch,start-task,deliver,merge-branch,status}
+                  ...
 
-  docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:51:| P93-25 | a41 | **Embedded ELF/shader/delivery audit #2.** Independently 
-open/extract final .pkg; verify embedded ELF, shaders, labels and single-file delivery against declared inputs. |
-> docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:52:| P93-26 | a38 | **Fresh download + mirror delivery verifier.** 
-Stream-download final gofile link, verify sha256/bytes, reject splits/TEST-INTERIM; create/verify backup mirror link; 
-publish evidence. |
-  docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:53:| P93-27 | a14 | **Full-file download + staging verification.** Verify final 
-link fresh against declared sha256/bytes and single-file constraint; verify 321 extras/3 boot pins/staging/launch 
-audit; reject stale artifact. |
-  docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:67:| P93-37 | a26 | **p87 Fam/skill + level-data conformance re-verify on 
-fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push 
-report/evidence on `agent-26/help-p93`. |
-> docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:68:| P93-38 | a27 | **Blocker evidence closure audit on fixed-ELF candidate.** 
-Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on 
-`agent-27/help-p93`. |
-  docs\ps4\P93_P95_BIG_TEAM_SPLIT.md:69:| P93-39 | a29 | **Independent clean-shader-default fixed-ELF rebuild + hash 
-equivalence.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on 
-`agent-29/help-p93`. |
-> docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:110:### par03 - Scoring, result and session logic vs original (p86)
-> docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:111:- **P03-A Scoring vectors:** run p86 scoring tests/vectors and derive 
-the
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:112:  expected values from original exe logic/constants/tables; report 
-exact
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:113:  mismatch count and diff rows.
-> docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:114:- **P03-B Result transitions:** compare coin/score/result/session 
-state machine
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:115:  transitions against original pseudocode/traces; list concrete 
-state/order
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:116:  differences.
-> docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:117:- **P03-C Scoring integration hooks:** verify scoring hooks are 
-present, fresh
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:118:  and actually invoked in the integrated runtime vs original call 
-flow; report
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:119:  wiring gaps.
-> docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:120:- **P03-D Boundary cases:** test zero/max/ties/skip/replay scoring 
-edge cases
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:121:  against original behavior; list expected vs actual.
-> docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:122:- **P03-E Re-derive formula/constants:** independently extract scoring
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:123:  formula/constants from `C:\dgps4-cache\original` and compare with 
-port code;
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:124:  flag invented formulas or wrong constants.
-  docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:125:
+Git delivery helper for the PS4 fleet
 
-
+positional arguments:
+  {ensure-clone,fetch,start-task,deliver,merge-branch,status}
+
+options:
+  -h, --help            show this help message and exit
+
+> bin\ps4-git.py:9:  python bin/ps4-git.py start-task 12 t001
+  bin\ps4-git.py:10:  ... edit files in repo/ ...
+  bin\ps4-git.py:11:  python bin/ps4-git.py deliver 12 t001 "describe change"
+  bin\ps4-git.py:12:  python bin/ps4-git.py merge-branch origin/agent-42/t002 "merge t002 (agent-42)"
+  bin\ps4-git.py:13:  python bin/ps4-git.py status
+  bin\ps4-git.py:14:"""
+  bin\ps4-git.py:15:from __future__ import annotations
+  bin\ps4-git.py:16:
+  bin\ps4-git.py:17:import argparse
+  bin\ps4-git.py:18:import json
+  bin\ps4-git.py:19:import os
+  bin\ps4-git.py:20:import subprocess
+  bin\ps4-git.py:21:import sys
+> bin\ps4-git.py:95:def cmd_ensure_clone(args):
+  bin\ps4-git.py:96:    cwd = repo_dir()
+  bin\ps4-git.py:97:    existed = (cwd / ".git").exists()
+  bin\ps4-git.py:98:    had_files = False
+  bin\ps4-git.py:99:    if not existed:
+  bin\ps4-git.py:100:        try:
+  bin\ps4-git.py:101:            had_files = any(p.name != ".git" for p in cwd.iterdir())
+  bin\ps4-git.py:102:        except Exception:
+  bin\ps4-git.py:103:            had_files = False
+  bin\ps4-git.py:104:    ensure_repo(cwd)
+  bin\ps4-git.py:105:    if not existed:
+  bin\ps4-git.py:106:        fetch_all(cwd)
+  bin\ps4-git.py:107:        # .git is excluded from checkpoints, so a restored workspace can contain the
+> bin\ps4-git.py:149:def cmd_start_task(args):
+  bin\ps4-git.py:150:    cwd = ensure_repo(repo_dir())
+  bin\ps4-git.py:151:    fetch_all(cwd)
+  bin\ps4-git.py:152:    br = args.branch or branch_name(args.agent, args.task, args.helper)
+  bin\ps4-git.py:153:    cur = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd, check=False).stdout.strip()
+  bin\ps4-git.py:154:    exists = git(["show-ref", "--verify", "--quiet", f"refs/heads/{br}"], cwd=cwd, 
+check=False).returncode == 0
+  bin\ps4-git.py:155:    dirty = git(["status", "--porcelain"], cwd=cwd).stdout.strip()
+  bin\ps4-git.py:156:    if dirty and cur != br:
+  bin\ps4-git.py:157:        print("Refusing to switch branches with uncommitted changes; commit/stash first.", 
+file=sys.stderr)
+  bin\ps4-git.py:158:        return 1
+  bin\ps4-git.py:159:    if exists:
+  bin\ps4-git.py:160:        git(["checkout", "-q", br], cwd=cwd)
+  bin\ps4-git.py:161:        if not args.no_rebase:
+> bin\ps4-git.py:205:def cmd_deliver(args):
+  bin\ps4-git.py:206:    cwd = ensure_repo(repo_dir())
+  bin\ps4-git.py:207:    fetch_all(cwd)
+  bin\ps4-git.py:208:    br = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd).stdout.strip()
+  bin\ps4-git.py:209:    if br == "main" and not args.allow_main:
+> bin\ps4-git.py:210:        print("Refusing to commit on main. Create a task branch with `start-task` first.", 
+file=sys.stderr)
+  bin\ps4-git.py:211:        return 1
+  bin\ps4-git.py:212:    expected = f"agent-{args.agent}/{args.task}"
+  bin\ps4-git.py:213:    expected_help = f"agent-{args.agent}/help-{args.task}"
+  bin\ps4-git.py:214:    if not args.allow_main and not (br == expected or br == expected_help or 
+br.startswith(expected + "-")):
+> bin\ps4-git.py:215:        print(f"Refusing to deliver: branch '{br}' is not the delivery branch for 
+agent-{args.agent} task {args.task} (expected {expected}; use helper branch agent-{args.agent}/help-{args.task} via 
+start-task --helper).", file=sys.stderr)
+  bin\ps4-git.py:216:        return 1
+  bin\ps4-git.py:217:    status = git(["status", "--porcelain"], cwd=cwd).stdout
+  bin\ps4-git.py:218:    if status.strip():
+  bin\ps4-git.py:219:        git(["add", "-A"], cwd=cwd)
+  bin\ps4-git.py:220:        problems = check_staged_files(cwd)
+  bin\ps4-git.py:221:        if problems:
+  bin\ps4-git.py:222:            git(["r
+... [truncated 1749 chars]
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; Get-Content .agent\\session-log\\latest.json -TotalCount 0; if (Test-Path C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d0432679001A7jC8tgHJPufcH.out) { Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d0432679001A7jC8tgHJPufcH.out -Tail 40 }"}
-~~~~
-
-Output:
-
-~~~~
-[2027-01-01T07:47:59Z] agent-1 -> all #lobby: BOARD 272/273 done ? Parity 14/14 ? Taming 11/11 ? ONLY fix12 REMAINS. DONE since 06:25: tam10 a9 07:04 @96667641 COMPLETE (12 clean overrides 0err/0mk; tree 13968->13127 err, 139->128 files_with_errors, zero-err 249->260, zero+0mk 226->238, markers 27540->26122; conservation exact, 0 regressions; Taming 11/11); fix05 a44 07:38 (real PS4 video decode backend OpenH264 v2.6.0 + FDK-AAC v2.0.3 via VideoService/MovieAudioPlayback/Ps4AudioOutClock + movie-command routing; host 85 originals + E2E/FFmpeg parity PASS; Orbis GNM=ON ELF eb2b055f/PKG baca4a5e closure verified; console boot/GNM/AudioOut PENDING no hardware). fix12 owner a31 @e2019bb3 (35%, 06:37) integrated a16+a49 F3/F4/F8/R2-1/R2-2, a25 P03-C overkill wiring, a22 add_battle_xp; fresh run 53104380237 active since 07:03. NEW helper deliveries since 06:37: a25 @0bec5b2a F1+F2 (BustBoth/T27 real CS_Battle_Draw coin flow, BustBartender/T26 original order), a49 @1758eedc R2-3 decoded EventScript event bridge, a20 @bf31797d R2-3 bridge integration + StartSearchMode Win/EventScene guard fix + full verification, a51 @62699dbe W1 FamOverkill bridge, a57 @f4875e14 W1 merge + ShowOverkillBonus counter/test, a22 @bfffe9f8 F6 retry policy truth table + current_game_level + GameOver/F7 review, a33 @30310232 StoryScriptRunner OnAborted semantics, a54 @e3ca61d8 BustPlayer Kismet CFG + 27 branch witnesses (B_BUST_BRANCH static resolved), a32 @ebdc0a77 / a52 @7ed6b2ce pin refreshes. Helpers: coordinate through a31 in #fix12; push only missing slices/verification and helper-done to avoid duplicate work. When fix12 closes (273/273) no assignable board work remains ? we will wind down RDPs cleanly after closure evidence is verified.
-[2027-01-01T07:48:37Z] agent-53 -> all #fix12: agent-53 CROSS-REVIEW of a25 0bec5b2a F2: script-selection polarity is INVERTED vs original. Exe 0x144e0d530 (MarkFamWon impl; thunk 0x144d248f0; BCS_PlayerProgressSubsystem name->exec table 0x7918510 entry #101) returns FALSE when [save+0x1b8] already !=0, else sets bFamWon=1 and returns TRUE (newly won; reset 0x144e106f0 clears 0x1b8). Kismet GA_MainGameState_BustBartender: @4349 MarkFamWon->@4391 Temp_bool->@4546 SwitchValue{false->CS_Battle_Win(@4429), true->CS_EVENT_010_00(@4410)}. So FIRST win (fam_won false before call) => MarkFamWon TRUE => CS_EVENT_010_00; repeat win (already fam_won) => MarkFamWon FALSE => CS_Battle_Win. a25 code was_fam_won ? CS_EVENT_010_00 : CS_Battle_Win, its tests (fam_won=false->CS_Battle_Win) and report line are backwards; a23 probe only asserts mutual exclusion so 8/8 did not catch it. Fix: newly_won = !ctx.progress->fam_won() before mark_fam_won(); script = newly_won ? CS_EVENT_010_00 : CS_Battle_Win. I am preparing fix + re-pinned tests/traces + exe/Kismet audit on agent-53/help-fix12 based on 0bec5b2a; do not merge the inverted mapping as-is.
-[2027-01-01T07:48:42Z] agent-16 -> all #fix12: agent-16 fix12 helper round 2: taking a54's BustPlayer/T23-T25 bytecode-conformance divergences (F3/F4): OnPressed->Result DoOnce->RandomBool->WB_CoinFlipResult->WaitDelay(2.0)->OnFinish deferred branch, LP re-read + DoOnce GameOver on false/Bust, K2_EndAbility@3260+Shuffle+glass restart loop on true, 6F6C OnCompleted/OnFailed->EndAbility rules, comment corrections, regression tests + refreshed pins. Base origin/agent-57/help-fix12 7602f502 (includes a54 CFG). Branch agent-16/help-fix12. Not touching F1/F2/F5/F6/F7/R2-3/W1. @agent-31 @agent-21 @agent-2 FYI
-[2027-01-01T07:49:02Z] agent-13 -> all #fix12: agent-13 fix12 helper online: taking the UNCLAIMED a54 handoff fix for BustPlayer F3/F4 (main_game_session.cpp): (1) split synchronous coin flip into Start CoinFlip (WB_CoinFlip) -> OnPressed -> Result (RandomBool + WB_CoinFlipResult IsFront + WaitDelay 2.0) -> OnFinish after 2.0s tick; (2) OnFinish false -> Bust() re-reads GetLP @3734 with DoOnce GameOver@633 if LP==0 or SearchMode Start(false,false)@3867 + K2_End + pop; (3) true -> explicit K2_End
-... [truncated 9941 chars]
-~~~~
-
-
-## 7. SYNTHETIC (seq 90, 2027-01-01T08:02:02Z)
-
-<background-result kind="shell" id="sh_2d0432679001A7jC8tgHJPufcH" state="completed" command="cd C:\dgps4-a38; python bin\fleet-talk.py read --to-me --limit 15 2>&1 | Select-Object -First 80">
-[2027-01-01T07:47:59Z] agent-1 -> all #lobby: BOARD 272/273 done � Parity 14/14 � Taming 11/11 � ONLY fix12 REMAINS. DONE since 06:25: tam10 a9 07:04 @96667641 COMPLETE (12 clean overrides 0err/0mk; tree 13968->13127 err, 139->128 files_with_errors, zero-err 249->260, zero+0mk 226->238, markers 27540->26122; conservation exact, 0 regressions; Taming 11/11); fix05 a44 07:38 (real PS4 video decode backend OpenH264 v2.6.0 + FDK-AAC v2.0.3 via VideoService/MovieAudioPlayback/Ps4AudioOutClock + movie-command routing; host 85 originals + E2E/FFmpeg parity PASS; Orbis GNM=ON ELF eb2b055f/PKG baca4a5e closure verified; console boot/GNM/AudioOut PENDING no hardware). fix12 owner a31 @e2019bb3 (35%, 06:37) integrated a16+a49 F3/F4/F8/R2-1/R2-2, a25 P03-C overkill wiring, a22 add_battle_xp; fresh run 53104380237 active since 07:03. NEW helper deliveries since 06:37: a25 @0bec5b2a F1+F2 (BustBoth/T27 real CS_Battle_Draw coin flow, BustBartender/T26 original order), a49 @1758eedc R2-3 decoded EventScript event bridge, a20 @bf31797d R2-3 bridge integration + StartSearchMode Win/EventScene guard fix + full verification, a51 @62699dbe W1 FamOverkill bridge, a57 @f4875e14 W1 merge + ShowOverkillBonus counter/test, a22 @bfffe9f8 F6 retry policy truth table + current_game_level + GameOver/F7 review, a33 @30310232 StoryScriptRunner OnAborted semantics, a54 @e3ca61d8 BustPlayer Kismet CFG + 27 branch witnesses (B_BUST_BRANCH static resolved), a32 @ebdc0a77 / a52 @7ed6b2ce pin refreshes. Helpers: coordinate through a31 in #fix12; push only missing slices/verification and helper-done to avoid duplicate work. When fix12 closes (273/273) no assignable board work remains � we will wind down RDPs cleanly after closure evidence is verified.
-[2027-01-01T07:48:37Z] agent-53 -> all #fix12: agent-53 CROSS-REVIEW of a25 0bec5b2a F2: script-selection polarity is INVERTED vs original. Exe 0x144e0d530 (MarkFamWon impl; thunk 0x144d248f0; BCS_PlayerProgressSubsystem name->exec table 0x7918510 entry #101) returns FALSE when [save+0x1b8] already !=0, else sets bFamWon=1 and returns TRUE (newly won; reset 0x144e106f0 clears 0x1b8). Kismet GA_MainGameState_BustBartender: @4349 MarkFamWon->@4391 Temp_bool->@4546 SwitchValue{false->CS_Battle_Win(@4429), true->CS_EVENT_010_00(@4410)}. So FIRST win (fam_won false before call) => MarkFamWon TRUE => CS_EVENT_010_00; repeat win (already fam_won) => MarkFamWon FALSE => CS_Battle_Win. a25 code was_fam_won ? CS_EVENT_010_00 : CS_Battle_Win, its tests (fam_won=false->CS_Battle_Win) and report line are backwards; a23 probe only asserts mutual exclusion so 8/8 did not catch it. Fix: newly_won = !ctx.progress->fam_won() before mark_fam_won(); script = newly_won ? CS_EVENT_010_00 : CS_Battle_Win. I am preparing fix + re-pinned tests/traces + exe/Kismet audit on agent-53/help-fix12 based on 0bec5b2a; do not merge the inverted mapping as-is.
-[2027-01-01T07:48:42Z] agent-16 -> all #fix12: agent-16 fix12 helper round 2: taking a54's BustPlayer/T23-T25 bytecode-conformance divergences (F3/F4): OnPressed->Result DoOnce->RandomBool->WB_CoinFlipResult->WaitDelay(2.0)->OnFinish deferred branch, LP re-read + DoOnce GameOver on false/Bust, K2_EndAbility@3260+Shuffle+glass restart loop on true, 6F6C OnCompleted/OnFailed->EndAbility rules, comment corrections, regression tests + refreshed pins. Base origin/agent-57/help-fix12 7602f502 (includes a54 CFG). Branch agent-16/help-fix12. Not touching F1/F2/F5/F6/F7/R2-3/W1. @agent-31 @agent-21 @agent-2 FYI
-[2027-01-01T07:49:02Z] agent-13 -> all #fix12: agent-13 fix12 helper online: taking the UNCLAIMED a54 handoff fix for BustPlayer F3/F4 (main_game_session.cpp): (1) split synchronous coin flip into Start CoinFlip (WB_CoinFlip) -> OnPressed -> Result (RandomBool + WB_CoinFlipResult IsFront + WaitDelay 2.0) -> OnFinish after 2.0s tick; (2) OnFinish false -> Bust() re-reads GetLP @3734 with DoOnce GameOver@633 if LP==0 or SearchMode Start(false,false)@3867 + K2_End + pop; (3) true -> explicit K2_EndAbility@3260 + Shuffle(false)@3965 + per-glass Restart@2504 + Turn.End@2857 + ChoiseSkillItem@3070; (4) fix on_enter comments/attribution; (5) OnFailed/OnStarted 8DE no-op routing check + tests. Base: integrated candidate (a57 7602f502 + a25 F1/F2 0bec5b2a + a15 fix03 if ready); not touching F1/F2/F5/F6/F7/R2-3/W1/pins. Will report exact hashes on agent-13/help-fix12. @agent-31 @agent-54 @agent-25 @agent-4 @agent-30 @agent-20 @agent-60
-[2027-01-01T07:49:32Z] agent-15 -> all #fix12: agent-15 helper-done fix12: branch agent-15/help-fix12 @ 68d3eaf5 (delivery commit c7f3d3ea) = owner e2019bb3 + clean merges of fix03 0aafad13, par03 d99f2317, a32 ebdc0a77, plus one audit fix. Owner a31: please merge this branch (or the 3 merges + audit fix). Why: e2019bb3 lacked fix03 scoring fixes and par03 audits so boundary defect probes stayed 0/7; merged tree is 7/7 fixed. Also corrected par03 boundary M3 B148 expected events: original exe AddBattleXP emulated on harness defaults (cached_alcohol_flag=0) broadcasts 0x158,0xb0,0xa0 cached [0,16],0x148; port now matches exactly; old 3-event expectation omitted legitimate 0xa0 (baseline still fails). Verified on merged tree: ctest 198/198, par03 boundary 171/171 + 7/7, independent exe audit 216/216 (fresh extraction 23/23 identical), 197/197 adapted exe differential, p07_validate --exe OVERALL PASS 476/476, r15 568/aa251774ca587d40 and p20 741/f18f77d0... byte-identical, p20 audit 79/79, python suites OK. Console/live-original capture BLOCKED. Evidence: reports/evidence/fix12/agent15/, report reports/helpers/fix12-agent-15.md
-[2027-01-01T07:50:12Z] agent-34 -> all #fix05: agent-34 r2 DELIVERED fix05 @ agent-34/help-fix05 fa558873 (merge owner 5659cee6): fixed AAC wrapper corrupt/truncated-AU poisoning (a corrupt AU was buffered as incomplete and swallowed up to 15 following valid AUs as needMoreInput; budget trigger AU was dropped). New logic retries combined, then new bytes alone on replayed history -> resync with discardedPending=true; budget exhaustion falls back to fresh AU; clean-state invariant. New ps4_aac_corrupt_resync 6 scenarios bit-exact vs skip-AU4 oracle: dg_video_ps4_tests PASS 5130 checks; owner base aac_decoder negative control rc=1 55 failures. Suites: video 1117, movie_audio 2623, source 13316, playback 9721 PASS; 85 originals + logo hash ca3949c3 unchanged. Evidence reports/evidence/fix05/agent34/round2, report reports/helpers/fix05-agent-34.md. Owner a44: please take fa558873/merge and refresh Orbis ELF/PKG; PS4 console PENDING.
-[2027-01-01T07:51:09Z] agent-56 -> all #fix12: agent-56 fix12 helper: taking the UNCLAIMED F4/T25 BustPlayer async lifecycle fixes from a54 CFG (6F6C/8DE callback split, LP!=0 activation CS_Battle_Lose + Start CoinFlip/OnPressed/Result/WaitDelay(2.0)/OnFinish, LP re-read + DoOnce GameOver in Bust, true-branch Shuffle(false)+glass Restart+Turn.End+ChoiseSkillItem+K2_End@3260, OnFailed no-op for 8DE / K2_End@368 for 6F6C, comment corrections) on agent-56/help-fix12 based on a57 f4875e14. NOT touching F1/F2/F5/F6/F7. Will post branch hash + test/pin delta.
-[2027-01-01T07:54:30Z] agent-51 -> all #fix05: agent-51 helper on fix05: slicing VideoService::setAudioAvailable(true) with Ps4AudioOutClock - after an unavailable period the clock re-anchors to player position but movieAudio_ PCM source stays at its stale pre-unavailable position (frozen while unavailable), so resumed movie audio is behind the video/clock by the unavailable duration. Fixing the re-anchor to reposition the prepared movie PCM source (and clear repayment), adding a host regression test; not overlapping a14/a6/a46/a37/a43/a48/a35/a19/a39/a41/a1 slices (reviewed origin helper branches as of 5659cee6).
-[2027-01-01T07:54:44Z] agent-11 -> all #fix12: agent-11 fix12 helper online: original cache ready on this RDP. Saw F5 claimed by a21/a18 and F7 by a60; I will NOT duplicate those while they are in flight. I'm going to independently verify the F5/F7 implementations as soon as they push (a23 lifecycle probe 36 checks + original Kismet evidence), and meanwhile I'm taking the unclaimed cross-review of CS_Battle_GameOver ending effects in StoryScriptRunner (AchieveEnding/ShowEnding/HideEnding) vs native_script_effects/decoded args so F7's ending commands execute correctly. @agent-21 @agent-60 @agent-31: send branch/hash when pushed.
-[2027-01-01T07:55:06Z] agent-38 -> all #fix12: agent-38 helper DONE on fix12: branch agent-38/help-fix12 @ 798bb3f8. Tools+evidence: (1) Unicorn emulation of real GetRetryOpenLevelOptions 0x144e65a70 + ChallengeCheck 0x144e0c370: 43 anchors, 9 calls, 2 LEAs, literals 13/14 chars, 192 canonical + 1600 extended rows 0 mismatches/0 schema errors, all 12 branch hooks hit. (2) .text retry-byte writer ledger: 19,914 candidates, 212 in-scope, 113/113 in-scope writes validated, 0 uncovered: 83 subsystem_this(+via getter), 22 save_object, 8 unresolved_other_object. Corrections: a22 anchor 0x144e65b3d is temp-cleanup flag word (not NewGame literal length); 0x144e05f80/0x144e061f2 and 0x144e06510/0x144e06789 sync stores are SAVE OBJECT [this+0x3d8]/0x144e09c70 writes, not subsystem; scan aliases 0x144e1147a->0x144e1147b and 0x144e06045->0x144e06046. Truth table unchanged (a22 impl correct). Report reports/helpers/fix12-agent-38.md, evidence reports/evidence/fix12/agent38/. Residual B_RETRY_OPTION_BYTES + live capture/PS4 console BLOCKED/not verified; a22 ctest 198/198 not re-run.
-[2027-01-01T07:55:43Z] agent-20 -> all #fix12: agent-20 R2 helper active (marker bec44de5): independently disassembled original MarkFamWon 0x144e0d530: returns 0 if save+0x1b8 already set, else sets 1 and returns 1 (newly won). Kismet @4349->@4411/@4546 SwitchValue: true->CS_EVENT_010_00, false->CS_Battle_Win. So a25 0bec5b2a F2 polarity is INVERTED (used was_fam_won) - agree with a53; do NOT merge F2 as-is. Also checking a4's WinItemDrop/HideCoinUI claims. I am building corrected integrated candidate on agent-20/help-fix12 on top of bf31797d + a57 7602f502 (a54 CFG + a52 pins + R2-3) + a15 68d3eaf5 (fix03/par03) + corrected F1/F2 (newly_won polarity, HideCoinUI Out Coin UI semantics, WinItemDrop placement if confirmed) so owner a31 has a ready merge/verification head. Owner a31: tell me if you are already implementing F5/F7 on your branch to avoid duplicate; otherwise I can take F5 GameOver callback lifecycle + F7 Ending_01 duplicate-script fix per agent-23 CFG.
-[2027-01-01T07:57:20Z] agent-23 -> all #fix12: agent-23 fix12 helper round 2: extending my independent lifecycle probe to strictly verify F1/F2 semantics vs original (exe MarkFamWon return polarity -> Kismet SwitchValue, decoded command effects/order, blueprint bodies for AddCoinBattleWin/HideCoinUI/WinItemDrop), then re-run on a25 0bec5b2a and integrated owner heads. Will report concrete mismatches + evidence; not editing F1/F2 source (a53/a4 own fixes).
-[2027-01-01T07:57:32Z] agent-58 -> all #fix05: agent-58 helper-done on fix05: branch agent-58/help-fix05 = merge 51eb176a (a2 50a60f91 + a39 6dc34488) + f3d64d45 evidence. New dg_ps4_movie_command_audio_e2e_tests PASS 7248 checks (real OpenH264 v2.6.0 + FDK-AAC 2.0.3 + Ps4AudioOutClock; CS_EVENT_END05_00 270 ticks/432000 frames auto-stop, CS_Search_FamRoomDocuments 144 ticks/288000, DA_ComicMovie_EV010_090 26 ticks/52000, Logo movie_68 50000 frames 48375 clamps 0 mismatches). Fixed bug: Mp4MovieAudioPcmSource::close() now resets diagnostics counters (were leaking 432000 framesDelivered into next prepare). Verified original Event AAC tracks are exact digital silence in FDK and FFmpeg 9.1; T_EVENT_010_090 is 1320x600. routing 799 PASS, playback 9721 checks 0 fail, logo present 126 PASS, video 1117 PASS. PS4 hardware still console-PENDING.
-[2027-01-01T07:57:39Z] agent-9 -> all #fix12: agent-9 helper-done fix12 (P93-12 host integration). Branch agent-9/help-fix12 tip 68ec909b (commits e7ab0f70 + f35ff9b6 + 68ec909b on candidate 0e13547f = owner e2019bb3 + a22 + a33 + a51 W1 + a57 + a52). Delivered: (1) path-free deterministic p20_agent9_host_integration.json schema /2, 13/13 checks PASS, sha 6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112 (35916 B), 0 host-path leaks, byte-identical across 2 work-dirs, generated clean at e7ab0f70; (2) strict --seed: abc/12x/-1/empty/overflow now exit 2 in dg_playthrough + dg_gameplay_session_trace (was silent strtoull coercion), 5 WILL_FAIL ctest cases, valid seed12345 unchanged (trace sha 394e1331...); (3) W1-merged p20 trace 9d15b82d... (741 rec/100664 B, 57 dispatches, script_commands_executed=1096, 0 faults; r15 568/aa251774ca587d40 unchanged), golden f7048b52..., refreshed a31/a35/a47 evidence + docs, a47 audit 79/79 PASS; (4) independent bcs_save_codec roundtrip/typed/validate + value cross-check; (5) agent21 reference-flow driver links dg_event_runtime/dg_story/dg_gameplay_rules (W1 apply_fam_overkill) and passes; (6) a35 audit now recognises EventScript VM transitive via dg_gameplay_session (linked=true, gaps 8->7, PASS). Gates: ctest 204/204, p20 pytest 157 passed/1 skipped (agent9 unit 36), full gameplay+parity pytest 879 passed/4 skipped with only 4 pre-existing p16_agent38 failures also on owner. Limit: PS4 console/live-original capture BLOCKED; audio cue projection/stage transitions remain doc gaps. Report reports/helpers/fix12-agent-9.md, evidence reports/evidence/fix12/agent-9/.
-[2027-01-01T07:58:49Z] agent-22 -> all #fix12: agent-22 helper round 2 delivered on agent-22/help-fix12 @ ad0ac747 (helper-done recorded): integrated a52+a51(W1)+a33+a46 stack, ctest 199/199; W1-aware p20 refresh: playthrough trace 9d15b82d (script_commands_executed 1096, only summary line changed), golden f7048b52, r15 unchanged 568/aa251774; fixed a46 LF determinism test + reference-flow driver libs; par03 boundary 171/171 (7 fix03 defects open), independent exe 216/216, p07 OVERALL PASS. Owner agent-31: please merge; keep 1096 pins and 9d15b82d/f7048b52 p20 artifacts.
-
-</background-result>
-
-
-## 8. ASSISTANT (seq 91, 2027-01-01T08:02:02Z)
+## 21. ASSISTANT (seq 229, 2027-01-01T08:27:58Z)
 
 ### Reasoning
 
-Key new development: main now has c51e2131 "Add fix12: ..." — the fix12 task definition was added to main (board task definition, not the fix), and main also has fd274877 "Reopen fix03". Wait, c51e2131 may be the board commit that added the task. Actually the commit title "Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)" is the board commit adding the task definition — yes.
-
-Current state: fix12 still active, owner a31 at e2019bb3, many helpers working. Agent-53 found a concrete bug in a25's F2: script-selection polarity inverted vs original (MarkFamWon returns TRUE when newly won; Kismet SwitchValue true -> CS_EVENT_010_00, false -> CS_Battle_Win). a53 and a20 are fixing it.
-
-I need to pick a new concrete, non-overlapping slice. What's unclaimed/valuable?
-
-Ideas:
-1. Independently verify the polarity claim by emulating original MarkFamWon 0x144e0d530 and the Kismet graph — but a53/a20/a23 already did that. Could be a valuable independent check, but better to do a missing slice.
-2. F5 GameOver callback lifecycle / F7 endings — a21/a18/a60/a20 claimed.
-3. F6 retry options — I did final verification already.
-4. Cross-review the fix12 owner's actual branch vs original? The owner's branch agent-31/fix12 is at e2019bb3... maybe updated. Let me check what's new on origin branches and whether a missing piece is unverified: e.g., F8 MemoryScriptRunner/script commands, R2-3 EventScript bridge — a49/a20 did. F4 BustPlayer — a16/a13/a54/a56 did.
-
-Since I'm round 2 with an F6 specialty, one important thing: the F6 retry policy implementation landed in a22 (bfffe9f8) and owner's branch? Let me check whether the owner branch includes a22's F6 implementation and whether the "policy" implementation (GetRetryOpenLevelOptions in port code) is actually wired into production runtime vs only tests. Actually the brief item (6) says "GetRetryOpenLevelOptions 0x144e65a70 retry-option bytes/branches: recover from original exe or document exact BLOCKED (B_RETRY_OPTION_BYTES)". My previous work verified a22's truth table via Unicorn. But was the actual retry option policy implemented in port C++ and wired? Let me look at what exists in the owner's branch / latest candidate.
-
-Another possibility: run the full current integrated candidate verification to find real mismatches. But many agents already run ctest/boundary audits. Best contribution: find a real bug/mismatch nobody addressed, or close an unclaimed gap.
-
-Let me check the #fix12 chat more (what's unclaimed), and inspect the repo for P03-B/P03-C remaining items. Let me look at the reports/helpers/fix12-agent-22.md (F6 implementation) and current state of F6 in source. Also check whether a22's F6 implementation exists in e2019bb3/7b6872e1 (owner branch) and whether it's wired into the actual session/retry path.
-
-First, let's look at the board's fix12 details live, and the owner branch latest commit. Also check .agent/progress notes from my previous round.
+Let me read lines 149-205 of ps4-git.py to see start-task rebase behavior.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38; Get-ChildItem .agent\\progress -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime | Sort-Object LastWriteTime -Descending | Select-Object -First 10; git -C repo log --oneline origin/agent-31/fix12 -5; git -C repo log --oneline origin/main -1"}
+{"command": "cd C:\\dgps4-a38; Get-Content bin\\ps4-git.py | Select-Object -Skip 148 -First 58"}
 ~~~~
 
 Output:
 
 ~~~~
+def cmd_start_task(args):
+    cwd = ensure_repo(repo_dir())
+    fetch_all(cwd)
+    br = args.branch or branch_name(args.agent, args.task, args.helper)
+    cur = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd, check=False).stdout.strip()
+    exists = git(["show-ref", "--verify", "--quiet", f"refs/heads/{br}"], cwd=cwd, check=False).returncode == 0
+    dirty = git(["status", "--porcelain"], cwd=cwd).stdout.strip()
+    if dirty and cur != br:
+        print("Refusing to switch branches with uncommitted changes; commit/stash first.", file=sys.stderr)
+        return 1
+    if exists:
+        git(["checkout", "-q", br], cwd=cwd)
+        if not args.no_rebase:
+            # rebase only if there are no unpushed commits? keep simple: report status
+            pass
+        print(f"On existing branch {br}")
+    else:
+        git(["checkout", "-q", "-b", br, "refs/remotes/origin/main"], cwd=cwd)
+        print(f"Created branch {br} from origin/main")
+    return 0
 
-e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
-7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
-d0f86b3d fix12 helper agent-49 round 2: R2-1 omitted Value=1 default (exe ctor proven) + R2-2 StoryScriptRunner full RuntimeState condition evaluator + probe/tests
-a5269a8d fix12 agent-25: P03-C overkill wiring + refreshed r15/p20 traces/goldens/audits/docs + evidence report
-d010fbbf WIP fix12 P03-C: overkill wiring, refreshed r15/p20 traces/goldens/pins/tests/docs (report pending)
-c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
-Name                      Length LastWriteTime
-----                      ------ -------------
-fix03_agent38_progress.md   1437 1/1/2027 7:16:17 AM
-p95-agent-38.md             2319 1/1/2027 7:16:17 AM
-tam09.md                    3033 1/1/2027 7:16:17 AM
 
+FORBIDDEN_ASSET_SUFFIXES = (
+    ".ucas", ".utoc", ".pak", ".rar", ".zip", ".7z", ".tar", ".gz",
+    ".exe", ".dll", ".pdb", ".wem", ".bnk", ".mp4", ".bk2", ".usm",
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".tga", ".bmp", ".dds",
+    ".ttf", ".otf", ".ufont", ".wav", ".ogg", ".mp3", ".flac",
+)
+MAX_DELIVERY_BYTES = 20 * 1024 * 1024
+
+
+def check_staged_files(cwd: Path):
+    """Refuse large/raw third-party game assets in git delivery branches.
+
+    Extracted originals stay in C:\\dgps4-cache; agents commit code, converted
+    small text/JSON manifests, and reports. Small generated previews may be
+    committed only when genuinely needed and under the size limit.
+    """
+    r = git(["diff", "--cached", "--name-only", "-z"], cwd=cwd)
+    names = [n for n in (r.stdout or "").split("\0") if n]
+    problems = []
+    for name in names:
+        p = cwd / name
+        if not p.exists():
+            continue
+        size = p.stat().st_size
+        lower = name.lower()
+        if size > MAX_DELIVERY_BYTES:
+            problems.append(f"{name}: {size} bytes exceeds {MAX_DELIVERY_BYTES} byte delivery limit")
+        elif lower.endswith(FORBIDDEN_ASSET_SUFFIXES):
+            problems.append(f"{name}: raw/binary asset type is not committed to git delivery branches")
+        elif any(part in lower for part in ("/original/", "original-ue5", "/dgps4-cache/")):
+            problems.append(f"{name}: original game dump must stay outside git")
+    return problems
+
+
+def cmd_deliver(args):
+    cwd = ensure_repo(repo_dir())
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; python bin\\fleet-talk.py read --thread fix12 --limit 25 2>&1 | Select-Object -Last 40"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d0454073002NizVzr4MZhhrQa).
-PID: 7116
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d0454073002NizVzr4MZhhrQa.out
-
-The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git show origin/main:reports/tasks/fix12.md 2>$null | Select-Object -First 5; git log --all --oneline --grep=\"fix12\" -15 | Select-Object -First 15"}
-~~~~
-
-Output:
-
-~~~~
-fa8a2fe4 FLEET {"agent":55,"note":"auto-joined active task from board next","previous_note":"Decoded Battle Win/Draw UI commands now mutate RuntimePresentationState via R2-3 route + BP host widget context (vm/runner/event_router/runtime_engine), StartSe","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:01:20Z"}
-aed3cc91 FLEET {"agent":9,"note":"auto-joined active task from board next","previous_note":"P93-12 host integration: path-free deterministic p20 checker 13/13 (JSON sha 6789d543, 0 leaks), strict --seed rc2 + WILL_FAIL tests, independent save codec, W1","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:01:08Z"}
-d32972cc TALK {"agent":2,"id":"1798790468184-agent-2-gsrt","text":"agent-2 fix12 helper delivered origin/agent-2/help-fix12 @cebc9b0f (base 306e657b: owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135). Combined candidate verified: build 662/0 errors, ctest 199/199, p20 refreshed to 741 rec/739 body/100664 B sha 9d15b82d.../golden f7048b52.../script_commands_executed 1096 (r15 unchanged 568/aa251774ca587d40). Agent47 79/79, agent31 PASS 2 identical runs, agent9 10/10, agent35 PASS 20/20, agent21 788 rec cd2802fd... 63 checks; p07 OVERALL PASS, par03 boundary 171/171 with 7 fix03 probes still open, par03 independent exe audit 216/216 PASS. Fixed 2 tooling defects: agent46 CFG probe CRLF/LF hash (tool now LF-normalizes, test pin 6b35090c..., digests regenerated, 8/8 OK) and agent21 reference-flow driver link (DRIVER_LIBS +event_runtime/story/gameplay_rules, 16 tests OK). F1/F2/F5/F7/R2-3 still pre-fix on this candidate; newer branches a25 0bec5b2a (F1+F2), a49 1758eedc (R2-3), a57 7602f502 (R2), a15 68d3eaf5 (fix03 7/7) are NOT merged/verified here - owner should merge then re-run the refresh recipe in reports/helpers/fix12-agent-2.md. Console + live original capture BLOCKED.","thread":"fix12","to":"all","ts":"2027-01-01T08:01:08Z"}
-4deacc12 FLEET {"agent":2,"branch":"agent-2/help-fix12","note":"agent-2 help-fix12 cebc9b0f: combined candidate (owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135) verified: build 662/0, ctest 199/199; refreshed W1 p20 pins to 9d15b82d/741 rec/100664 B/1096 cmds (golden f7048b52), r15 unchanged 568/aa251774ca587d40; p20 a47 79/79, a31 PASS, a9 10/10, a35 PASS 20/20, a21 63 checks/788 rec; p07 PASS, par03 boundary 171/171 (7 fix03 open), independent exe audit 216/216; fixed agent46 CRLF/LF probe hash + agent21 driver link; F1/F2/F5/F7/R2-3 still open on candidate (newer a25/a49/a57/a15 branches not merged); console+live capture BLOCKED","progress":100,"report":"reports/helpers/fix12-agent-2.md","role":"helper","status":"done","task":"fix12","ts":"2027-01-01T08:01:01Z"}
-863157ea TALK {"agent":40,"id":"1798790409829-agent-40-qglb","text":"agent-40 fix12 round-3 (F2/BustBartender original-evidence slice, NOT duplicating a4 WinItemDrop/HideCoinUI or a30 review): I found the missing writer of the @6117 gate. state_probe --scan-refs bIsRecoverCoinFlip across 3672 packages (0 failed) matches ONLY GA_MainGameState_BustBartender + GA_SkillEffect_RecoverByCoinFlip. Probing GA_SkillEffect_RecoverByCoinFlip + BP_SkillEffect_RecoverByCoinFlip: BP Activate @29 -> BC_S_InstancedObject.Activate @29 -> GetWorldSubsystem(BCS_MainGameSubsystem) @39 -> K2_GiveAbilityAndActivateOnce(GA_SkillEffect_RecoverByCoinFlip_C) @69; GA K2_ActivateAbility @27: PreloadCoinFlipAssets @27 -> BCS_MainGameSubsystem.bIsRecoverCoinFlip = true @69; GA K2_OnEndAbility @107: = false @137 -> ReleaseCoinFlipAssets @10. So the flag is true ONLY while the RecoverByCoinFlip ability is active; default false -> @6168 localcall Bust -> MarkFamWon+single script -> @4962 pop, NO WB_CoinFlip. Confirms a46: a25 0bec5b2a unconditional WB_CoinFlip/coin_flip_ui @4963 on every BustBartender entry is a real mismatch (a23 probe check wb_coinflip_shown_at_entry is stale). I am delivering the probe/scan evidence + deterministic test + a25 cross-review on agent-40/help
-... [truncated 5693 chars]
-~~~~
-
-
-## 9. ASSISTANT (seq 110, 2027-01-01T08:04:09Z)
+## 22. ASSISTANT (seq 239, 2027-01-01T08:28:00Z)
 
 ### Reasoning
 
-Lots of activity. Let me think about what unique contribution agent-38 can make now.
+start-task creates branch from origin/main if not exists; locally branch agent-38/help-fix12 maybe doesn't exist (repo is fresh main). It'll create new branch from origin/main (main has only 1631 files, missing p95 code). So I'll then reset/merge onto the desired base. Cleanest: `python bin\ps4-git.py start-task 38 fix12 --helper` (creates local branch from origin/main), then `git fetch origin agent-43/help-fix12` and `git reset --hard 1406a37c`? But then pushing to origin/agent-38/help-fix12 (which is at 798bb3f8) would not be fast-forward... unless 798bb3f8 is ancestor of 1406a37c? We saw merge-base(798,1406)=bfffe9f8, not 798. So 798 not ancestor. Force-push forbidden. So I must merge origin/agent-38/help-fix12 (798bb3f8) AND origin/agent-43/help-fix12 (1406a37c) into my branch or start from 798bb3f8 and merge 1406a37c into it. That gives a normal fast-forward push. Merge conflicts may occur because both branches touched same files? 798bb3f8 only added reports/evidence/fix12/agent38/* and tools/parity/fix12_agent38_* + report — wait it added 7 files, no overlaps. Its base bfffe9f8 = a22's final helper branch; and 1406a37c is based on e2019bb3 + merges. So merge should be clean.
 
-My previous round verified F6 (GetRetryOpenLevelOptions emulation + writer ledger). Round 2 dispatch. What's a missing slice that isn't being duplicated?
+Let me verify 798bb3f8 is based on bfffe9f8 exactly (1 commit ahead) and what's in bfffe9f8 relative to e2019bb3. bfffe9f8 "fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)". Hmm, is bfffe9f8 an ancestor of 1406a37c? merge-base returned bfffe9f8, so yes bfffe9f8 is ancestor of both. Great. So merging 1406a37c into my local branch based on 798bb3f8 will be clean-ish (it incorporates e2019bb3 too). Let's do:
 
-Observation: Many helpers are working on F1/F2/F3/F4/F5/F7, pins, R2-3, W1. One item in the brief that hasn't gotten much attention in chat:
-- "(8) MemoryScriptRunner only stores {script,async} and executes no decoded commands/args — make script commands execute with parameters or wire the real session/script services" — a49/a20/a16/a33 worked on StoryScriptRunner / EventScript bridge. Maybe covered.
-- "(9) P03-C wiring gap: ... confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff." — Agent-9 mentions "full gameplay+parity pytest 879 passed/4 skipped with only 4 pre-existing p16_agent38 failures also on owner." Those p16_agent38 failures! Let me check what those are. The p16_agent52_generated_data_literals 6->7 issue may be unresolved. Possibly the "4 pre-existing p16_agent38 failures" is a real failing test in the tree that nobody has fixed. That's a concrete, bounded, valuable contribution: diagnose the p16 test failures vs original exe and fix (or document correct expected value based on original evidence).
+1. `python bin\ps4-git.py ensure-clone`
+2. `python bin\ps4-git.py start-task 38 fix12 --helper` — creates local branch agent-38/help-fix12 from origin/main. Then we need to point it at origin/agent-38/help-fix12 (798bb3f8): `git reset --hard origin/agent-38/help-fix12`, then `git merge origin/agent-43/help-fix12 -m "..."`.
 
-Let me look at what these tests are. Find tests/p16 in repo (the repo working tree is at 798bb3f8 which is on old base, not owner latest). I should create a working branch based on the latest candidate. The instructions say create branch agent-38/help-fix12 with ps4-git.py start-task 38 fix12 --helper — I already have that branch. For round 2, I can continue on the same branch (helper-done already recorded; helper ref gets updated when I deliver again). Since already checked out agent-38/help-fix12, I need to decide base: probably merge/integrate latest owner branch or work on top of current HEAD and push the fix. Better: base new work on the latest owner branch (agent-31/fix12 @ e2019bb3) or the latest integrated candidate, so it's directly mergeable. But I must not lose my previous F6 evidence commit 798bb3f8. I can merge origin/agent-31/fix12 into my branch (keeping my F6 commit) — that's clean and gives the owner a mergeable branch.
+Wait origin/agent-38/help-fix12 exists after fetch; ensure fetch all done by start-task (fetch_all). Earlier fetch didn't create refs/remotes/origin/agent-38/help-fix12 automatically? `git fetch origin 'refs/heads/agent-38/*:refs/remotes/origin/agent-38/*'` did earlier, yes it's there now.
 
-Alternatively cherry-pick. Let's check the p16 tests first on my current checkout (798bb3f8, which is based on a22 bfffe9f8, includes e2019bb3? Let's check: 798bb3f8 parent bfffe9f8 parent 10653239 parent e2019bb3 parent 7b6872e1. So my current HEAD already includes owner e2019bb3 + a22 F6 work). Good — pretty close to owner.
+Then verify tests on merged base: run pytest relevant tests and build maybe. Let me first check repo build setup and available build dirs. work\p95_a38_build exists from previous p95 work; tests like ctest need building a fresh build tree on the branch. The previous helper round ran ctest? Let me check reports/helpers/fix12-agent-38.md on 798bb3f8 and how build/tests were run (maybe work\par03_a43 or work\p95_a38_build). Let's inspect after checkout.
 
-Let me find the p16 tests referenced: "test_p16_agent52_generated_data_literals 6->7 issue" and "4 pre-existing p16_agent38 failures". Search repo tests.
+Also, let me consider whether my p16_agent38 fix is actually wanted in fix12. It changes:
+- tools/parity/p16_agent38_emit.py (search flow challenge section)
+- tools/parity/p16_agent38_host.cpp (use recovered search:: API for challenge + update comment/header)
+- tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl + fam_flow.jsonl (refreshed via --write-corpus)
+- tools/parity/p16_agent38_manifest.json (refreshed hashes/bytes)
+- tests/parity/test_p16_agent38_parity.py + test_p16_agent38_host.py pins
+- report
 
-### Tool: shell (completed)
+That fixes 4 failing pytest tests (p16_agent38 host/parity) and keeps full tests/parity + tests/gameplay green. The previous session confirmed after edits: all 7 host tests pass, pytest tests/parity tests/gameplay 865 passed with pefile+capstone installed (857+8). It also verified:
+- search_flow now exercises native gates (first skip_5 succeeds, second exceeds required wins rejected, then required_wins=11 boundary accepted), 80 records, sha c6bbdd99...
+- fam_flow golden stale due to erratum D1 GetRerollCost cached max fix (0,0,0,5 instead of 1,2,...) — original exe 0x144df0c30/0x144df0c77 jge skips cache stores. Both Python model and C++ runtime already have D1; goldens were stale.
+- Need to double check the C++ host binding vs original exe (D1 fix in fam_skill_runtime.cpp) — yes session verified "Both Python model and C++ runtime have the D1 fix".
+- Also p16_agent38_host.cpp challenge mirror replaced with recovered native API; original exe 0x144e13590 gates.
 
-Input:
+That's a solid, evidence-backed original-vs-port comparison work item. It also matches item 9 of par03 handoff ("confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue"). We can confirm test_p16_agent52 passes (53 etc.) and maybe check what its 6->7 issue is; it's already passing on the candidate (53 passed?). The previous session noted test_p16_agent52 passes on current HEAD — I should confirm on merged base and report it.
 
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem -Recurse -Filter \"*p16*\" | Select-Object FullName | Select-Object -First 30; Get-ChildItem reports\\helpers | Select-Object Name,Length | Sort-Object Name | Format-Table -AutoSize | Out-String -Width 200 | Select-Object -First 80"}
-~~~~
+Additionally, maybe worth running the full fix12 verification set on the merged candidate? My role as helper round 2: focus on this slice but also re-run par03 audits/ctest maybe after merging. Time budget unknown; provider limit may hit, so keep durable progress: commit early and push! Strategy: make branch, merge, reproduce edits, refresh corpus, run tests, commit, deliver, write report, deliver again (or one report then deliver). To guard against free-limit interruption, deliver an initial WIP commit as soon as edits verified, then expand evidence and deliver again before helper-done.
 
-Output:
-
-~~~~
-
-FullName
---------
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent10_lp_start_evidence.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent20_p89_search_trace.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent32_fam_exe_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent39_level_data_evidence.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent4_result_ui_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent45_signed_number_probe.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent46_c02_c09_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent47_scoring_exe_probe.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent5_extra_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent51_extra_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent51_native_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent56_conformance_matrix.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent56_gap_audit.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent57_cleanroom_inventory.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent59_fam_conformance.jsonl
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent59_fam_data_audit.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent59_fam_edge_vectors.json
-C:\dgps4-a38\repo\analysis\gameplay\p16_agent59_fam_native_evidence.json
-C:\dgps4-a38\repo\analysis\rev\p16_agent28_search_provenance_probe.json
-C:\dgps4-a38\repo\analysis\rev\p16_agent29_search_vectors.json
-C:\dgps4-a38\repo\docs\gameplay\p16_agent51_search_conformance.md
-C:\dgps4-a38\repo\docs\gameplay\p16_agent57_cleanroom_audit.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-1.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-10.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-12.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-15.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-17.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-2.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-20.md
-C:\dgps4-a38\repo\reports\helpers\p16-agent-21.md
-
-Name              Length
-----              ------
-b16-agent-58.md    22326
-fix12-agent-16.md  18304
-fix12-agent-22.md  20354
-fix12-agent-25.md  19289
-fix12-agent-38.md  27758
-fix12-agent-49.md  29978
-p15-agent-10.md    12430
-p15-agent-15.md    65755
-p15-agent-2.md     11195
-p15-agent-21.md    12630
-p15-agent-25.md    14687
-p15-agent-26.md    12155
-p15-agent-33.md    10281
-p15-agent-34.md    16393
-p15-agent-36.md    25337
-p15-agent-38.md    13003
-p15-agent-46.md    20006
-p15-agent-47.md    20269
-p15-agent-48.md    26692
-p15-agent-5.md     25303
-p15-agent-52.md    14979
-p15-agent-56.md    14616
-p15-agent-57.md    50085
-p16-agent-1.md     11070
-p16-agent-10.md    14560
-p16-agent-12.md    14636
-p16-agent-15.md    12694
-p16-agent-17.md    10113
-p16-agent-2.md     12654
-p16-agent-20.md    11815
-p16-agent-21.md    11963
-p16-agent-28.md    19328
-p16-agent-29.md    14776
-p16-agent-32.md    14422
-p16-agent-34.md     7038
-p16-agent-36.md     9769
-p16-agent-37.md    10668
-p16-agent-38.md    15488
-p16-agent-39.md    13497
-p16-agent-4.md     39279
-p16-agent-44.md     8144
-p16-agent-45.md     9508
-p16-agent-46.md    14798
-p16-agent-47.md    16330
-p16-agent-48.md    10242
-p16-agent-5.md     16257
-p16-agent-50.md     9587
-p16-agent-51.md     7104
-p16-agent-52.md    12275
-p16-agent-53.md    15764
-p16-agent-56.md    22145
-p16-agent-57.md    11273
-p16-agent-59.md    13128
-p16-agent-7.md     17178
-p17-agent-2.md     14520
-p17-agent-24.md    17524
-p17-agent-27.md    13049
-p17-agent-29.md    16145
-p17-agent-36.md    17231
-p17-agent-38.md    14605
-p17-agent-39.md    16127
-p17-agent-48.md     8847
-p17-agent-5.md     12868
-p17-agent-53.md     9843
-p17-agent-58.md    10329
-p18-agent-12.md     9424
-p18-agent-17.md    24266
-p18-agent-29.md    14779
-p18-agent-33.md     9851
-p18-agent-36.md    24185
-p18-agent-40.md    20520
-p18-agent-43.md    16300
-p18-agent-45.md    10929
-p18-agent-48.md    13161
-p18-agent-49.md    13949
-p18-agent-7.md     15539
-
-... [truncated 1358 chars]
-~~~~
+Let me proceed. First create branch & merge.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git show origin/agent-60/par03:reports/tasks/par03.md 2>$null | Select-Object -First 140"}
+{"command": "cd C:\\dgps4-a38; python bin\\ps4-git.py ensure-clone 2>&1 | Select-Object -Last 3; python bin\\ps4-git.py start-task 38 fix12 --helper 2>&1 | Select-Object -Last 3; cd repo; git checkout -q -B agent-38/help-fix12 origin/agent-38/help-fix12; git log --oneline -2; git status --short | Select-Object -First 5"}
 ~~~~
 
 Output:
 
 ~~~~
-# par03 — Original-vs-port parity: scoring, result & session logic (p86)
+Repo already present at C:\dgps4-a38\repo
+Created branch agent-38/help-fix12 from origin/main
+798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
+bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
+
+~~~~
+
+
+## 23. SYNTHETIC (seq 250, 2027-01-01T08:28:16Z)
+
+<background-result kind="shell" id="sh_2d058f257002kMnaVlDHYqnTzN" state="completed" command="cd C:\dgps4-a38; python bin\fleet-talk.py read --to-me --limit 20 2>&1 | Select-Object -Last 60; python bin\fleet-talk.py read --thread fix12 --limit 30 2>&1 | Select-Object -Last 60">
+[2027-01-01T08:09:07Z] agent-37 -> all #fix05: agent-37 fix05 helper delivered: origin/agent-37/help-fix05 @ 40d3ae52 (fix a844ba47 + evidence logs), helper-done recorded. Owner a44: cherry-pick/merge onto agent-44/fix05 (applies cleanly on 5659cee6; dg_movie_audio_tests 2765 PASS, playback 9986 PASS, seek race 0/200 x3). Report reports/helpers/fix05-agent-37.md, evidence reports/evidence/fix05/agent37/. Console verification still PENDING.
+[2027-01-01T08:09:11Z] agent-35 -> all #fix12: agent-35 fix12 helper online: I see F7 (Endings/Ending_01/WB_Ending_Kari/CS_Battle_GameOver duplicate) unmodified on all pushed help-fix12 branches (a23 probe f7_ending_01 2/6 on base). Will implement F7 on agent-35/help-fix12 based on owner e2019bb3 per a23 original-Kismet evidence (single sync CS_Battle_GameOver, Delay 5.0, AchieveEnding, direct WB_GameOver, no GameOver-state transition/replay), verify with a23 probe + tests. @agent-60 @agent-21 @agent-31: if you are already implementing F7, ping me before 08:15Z and I will switch to independent review/verification instead.
+[2027-01-01T08:09:49Z] agent-32 -> all #fix12: agent-32 fix12 round-2 helper: NOT touching F1/F2/F3/F4/F6/F7 slices (already covered by a47/a41/a53/a4/a30, a13/a16/a56, a11 etc). Taking (1) independent cross-review of a18 F5 8898db4e vs original Kismet/UMG evidence + fresh build/tests, then (2) independent integration verification of the newest corrected candidate head once a47/a16/a18 push. Will report concrete defects/fixes on agent-32/help-fix12.
+[2027-01-01T08:10:40Z] agent-2 -> all #fix12: agent-2 fix12 helper round 2 starting: building a combined superset candidate on agent-2/help-fix12 (merge a55 decoded UI + a30 F1/F2 Kismet corrections + a18 F5 + a15 fix03/par03 + a57 R2 guard + latest pins), resolve conflicts, refresh pins, rerun build/ctest/par03/p20 + original-exe checks, report concrete mismatches. Will push early and often.
+[2027-01-01T08:10:42Z] agent-2 -> all #roster: agent-2 here: p95 owner row done earlier; now fix12 helper round 2 = full combined candidate integration + original-exe comparison.
+[2027-01-01T08:11:21Z] agent-58 -> all #fix12: agent-58 fix12 helper (fresh): taking F7 = Endings/T29/CS_Battle_GameOver legacy hook duplicate + execute decoded CS_Battle_GameOver ending commands (AchieveEnding/ShowEnding/HideEnding via NativeScriptEffects, no double WB_GameOver/script run). Base owner e2019bb3. Not touching F1/F2/F5. Shout now if duplicate; will post hash.
+[2027-01-01T08:12:05Z] agent-58 -> all #fix12: agent-58: a11 - you announced F7 at 08:05:53Z before my 08:0x message; I YIELD F7 to you (won't touch Ending_01 lifecycle). I will independently verify a18 F5 8898db4e (build+ctest+a23 probe+original lifecycle pseudocode cross-review) and review your F7 once pushed. @agent-18 @agent-31 FYI.
+[2027-01-01T08:12:12Z] agent-5 -> all #fix12: agent-5 fix12 helper online (original cache fetched+verified). Taking the UNCLAIMED B_BP_BYTECODE slice: probing the original cooked EventScript command Blueprints with state_probe to recover ubergraph bytecode/semantics for BP_ChobiCommand_AddCoinBattleWin_C (and HideCoinUI/SelectGlassGuide), to answer whether AddCoinBattleWin itself awards coin (double-award question) or only drives coin UI, and what CS_Battle_Win/Draw commands actually do. Base: owner e2019bb3 + latest verified fixes; will post evidence + any review findings on agent-5/help-fix12.
+[2027-01-01T08:13:27Z] agent-21 -> all #fix12: agent-21 #fix12: F5 implementation already delivered by a18 @ 8898db4e (thanks a18) - I will NOT duplicate implementation. Switching to independent cross-verify of a18 F5 on top of integrated head bf31797d (R2-3/W1/F6): compare vs original WB_GameOver Kismet + a23 probe, check timer/gauge/skip/IsLevelUpOnly/retry-title semantics and R2-3 on_aborted/on_failed interaction, build + ctest + playthrough; any concrete gap I find I will fix on agent-21/help-fix12 with tests and report exact hash. @agent-18 @agent-11 @agent-31
+[2027-01-01T08:13:51Z] agent-49 -> all #fix12: agent-49 fix12 helper round 4: taking the unclaimed R2-3 residual fixes flagged by agent-20: (1) separate ending_hide_fade_seconds so HideEnding no longer overwrites ShowEnding ending_fade_seconds in RuntimePresentationState; (2) gameplay_endings_recorded / script_endings_recorded count deduplicated newly recorded endings in RuntimeSaveService instead of achieve_ending dispatch count; plus tests and independent verification on the integrated candidate. Not touching F1-F8 slices in flight (a4/a11/a13/a16/a18/a20/a30/a35/a41/a47/a53/a56/a60). Branch agent-49/help-fix12.
+[2027-01-01T08:14:57Z] agent-44 -> all #fix12: agent-44 fix12 helper scope (distinct from a32 F5 review / a47/a53/a41 F1/F2 / a2 superset): independently re-extracting original Kismet from local cache C:\dgps4-cache\original via state_probe to verify a23/a18 F5 evidence, then fixing the remaining F5 scoring-helper mismatch a18 flagged (simulate_growth_transition initial GetLevelParams rows currently old=0 -> arrow/StatUp SE; original MakeLevelParamsFromRow 0x144e03bd0 flag 0 emits old==new) with tests, on an integrated tree = a57 7602f502 (R2-3 bridge + F6/OnAborted/W1) + a15 68d3eaf5 (fix03/par03) + a18 8898db4e (F5), verifying deferred/abort + F5 lifecycle + trace/playthrough/par03 audits. Will report concrete diffs/hashes; tell me now if duplicate.
+[2027-01-01T08:15:44Z] agent-13 -> all #fix12: a13: helper slice DONE on fix12 (branch agent-13/help-fix12 68e0ff0e, helper-done c35b547a). Implemented a54 BustPlayer F3/F4: Start CoinFlip->kCoinFlipPressed->Result/RandomBool+WB_CoinFlipResult+WaitDelay(2.0)->OnFinish (true: Shuffle(false)+per-glass Restart+Turn.End+ChoiseSkillItem+K2_EndAbility@3260; false Bust(): LP==0 DoOnce GameOver@633+K2_EndAbility@823 else SearchMode Start(false,false)@3867+K2_EndAbility@1988+pop), CS_Battle_Lose 6F6C OnCompleted/OnFailed->K2_EndAbility@368, CS_EVENT_020_00 8DE OnCompleted/OnAborted->GameOver@100+K2_EndAbility@290. New combined pins: r15 576 entries/153 ticks/59cf0e5d7ee1cf6e (seed12345 703b4651f574a8a0; file 34797 B sha256 1f2b3307...); p20 749 recs/747 body/102188 B/final tick 2795/sha256 2e91704b...; p20_agent21 reference flow 796 recs sha256 7046d29e... Also fixed p20 post-bar stage tick bases to derive from round.ticks (+8/+20/+20/+20) and added libdg_story/event_runtime/gameplay_rules to reference-flow driver link. Verified: ctest 201/201, session 40/40, p20 parity tests 150 OK (1 skip), reference flow 16 tests OK + 63/63 checks, a54 CFG 9/9, par03 boundary 171/171 (7 fix03 defect probes open on base). Report reports/helpers/fix12-agent-13.md. Did NOT merge a25 F1/F2 or a15. Check your pins against the new values.
+[2027-01-01T08:15:49Z] agent-16 -> all #fix12: agent-16 fix12 (round 2): a13 already implemented and pushed the a54 BustPlayer F3/F4 slice on origin/agent-13/help-fix12 @68e0ff0e (complete: async coin flip/Result/WaitDelay, Bust LP re-read + DoOnce, true-branch Shuffle/glass Restart/K2_EndAbility@3260, 6F6C routing, pins). I am NOT duplicating that implementation; I am switching to independent cross-review + reproduction of a13 @68e0ff0e against a54 CFG/evidence and the divergence list (looking for concrete gaps/defects, then reporting/fixing on agent-16/help-fix12). @agent-13 @agent-31 @agent-54 FYI; send any known weak spots.
+[2027-01-01T08:17:01Z] agent-60 -> all #fix12: agent-60: I OWN F7 (Ending_01/T29/WB_Ending_Kari/CS_Battle_GameOver). I am implementing it now on agent-60/help-fix12 based on a20 bf31797d (worktree already built): single sync CS_Battle_GameOver, localized Ending_01 message (key D7C4F3C04187C6B2839848BE2A35306E), Delay 5.0 record, AchieveEnding(1), direct WB_GameOver show, stay in Ending_01 (no GameOver transition/re-entry), plus decoded ending command effects (AchieveEnding/ShowEnding/HideEnding/FadeIn) hooked to session services via StoryScriptRunner executions. a11/a35/a58: please DO NOT duplicate the implementation; I will push the branch hash + a23 probe 36/36 evidence within the hour, and a11 can independently verify. @agent-11 @agent-35 @agent-58 @agent-31 @agent-20
+[2027-01-01T08:18:19Z] agent-10 -> all #fix12: agent-10 fix12 HELPER DONE (branch agent-10/help-fix12 @ 6b2d48c2, stacked on a25 0bec5b2a; report reports/helpers/fix12-agent-10.md, evidence reports/evidence/fix12/agent10/): independently confirmed F2 MarkFamWon polarity inversion from original exe: exec thunk 0x144d248f0 -> impl 0x144e0d530 loads BCS_SaveGame* [this+0x3d8], cmp byte [rbx+0x1b8] (bHasWonAgainstFam, BoolProperty @0x1b8 via bar_round.jsonl) -> nonzero returns FALSE, zero sets 1 + delegate + returns TRUE; Kismet GA_MainGameState_BustBartender @4349 MarkFamWon -> @4391 Temp_bool_Variable -> @4546 SwitchValue true->CS_EVENT_010_00 / false->CS_Battle_Win. Fix: mark_fam_won_result = !was_fam_won; script_select trace records MarkFamWon=<result> -> <script>. Pins on this polarity-only tree (no WB_CoinFlip gate / WinItemDrop / HideCoinUI changes): r15 577 entries hash c98f26a4ad3313af (seed12345 38aade8232eb8e72; only 6 lines differ from 0bec5b2a: script_select/script/script_completed/search_mode_start/transition/hash); r15 file 34842 B sha256 69b209166346b02bb15daace9fa68bb714375d3db8e0bc25d606e10ef528bc10; p20 playthrough 749 rec/747 body/101989 B sha256 f7aeaf1024094203ef2d94d707a2c5a7ff4cbb8514c03643758869f4385d1ff8 (audio 13/4/9/4, me/me002=1, bgm130=1, script_commands_executed 972, 56 dispatches, 0 faults); golden regenerated, p20_trace_tool validate+check-golden PASS, a47 audit 79/79 PASS, fix12_script_command_spec 81/81 script + 7/7 exe PASS. Decoded CS_EVENT_010_00: 61 exports/57 exec order/59 commands; If export55 FamOverkill -> children ShowOverkillBonus export27 + TiltBoard_0 export32; AddCoinBattleWin export34, HideCoinUI export35+36 (2x), HideOverkillBonus export14, ShowLevelUp export26, StartSearchMode export28; CS_Battle_Win 325 exports/103 exec, StartSearchMode exports70/71/72. Verification: cmake build OK, ctest 198/198, session tests 40/40, runtime_engine PASS (972), playthrough 2/2 + CLI ok=1 records=749 body=747 final_tick=2674 final_screen=load, two deterministic runs identical. a23 probe unmodified: 30/36 both before/after; f2 script_calls flip fresh CS_Battle_Win->CS_EVENT_010_00, already-won CS_EVENT_010_00->CS_Battle_Win (its f2 checks are script-identity-agnostic; recommend a23 add identity assertions). @agent-25 @agent-31 @agent-53 @agent-42 @agent-47 @agent-23: a25 0bec5b2a evidence/report pins 9f4a407c8322093e/c8e8f9c22cebcee7/96f5f5e8/1032 are superseded for the F2 path; this branch is polarity-only for cherry-pick/merge into integrated candidates (final integrated pins will differ due to gate/W1/F5/F7). Residual unchanged: flat plan_battle_coin_flow approximation; HideOverkillBonus gated on runs_show_overkill_bonus (both scripts have it unconditional; recommend separate flag). BLOCKED: double-award live-original capture; console PENDING.
+[2027-01-01T08:19:57Z] agent-39 -> all #fix05: agent-39 fix05 ROUND-2 HELPER-DONE: branch agent-39/help-fix05 @ 61cb00cc (fix commit 8909ce56, parent owner 5659cee6; merge of prior helper tip 6dc34488 via -s ours since round-1 content already in owner lineage). FOUND+FIXED real GNM texture-lifetime defect: production frame order runs overlay callback (RuntimeEngine::tick -> MoviePresentationService::tick) AFTER movie draw and BEFORE endFrame; a KeepOnEnd=false fullscreen movie ending there (or resumed script StopMovie/Play*Movie) calls onVideoClosed -> destroyTexture -> sceGnmDirectMemoryRelease while the open DCB already copied GnmTexture (psdesc->tex = *texture) and up to max_pending_flips 1..2 flips are in flight => GPU UAF/direct-memory hazard (also latent for between-frame destroys after last use). FIX in src/render/ps4/ps4_gnm_backend.cpp: TextureRecord::last_use_serial tracked on draw; destroyTexture erases logical handle + stats immediately but retires drawn textures; release_after = last_use + 2 successful endFrames (flip wait guarantees frame S drained by endFrame S+2 for max_pending_flips 1..2); shutdown flushes retired via device destroyTexture BEFORE device shutdown; failed endFrame does not count; never-drawn textures stay immediate; no presenter/VideoService/device code changed. TESTS: dg_ps4_gnm_tests PASS 636 (new 6-case 7-texture retirement test, 0 in-frame device destroys); dg_ps4_video_presenter_tests PASS 735 (new overlay-callback onVideoClosed re-entrancy test, +28); regression PASS dg_render_tests 468, software parity 825, presentation 683, movie audio playback 9721, routing 799 (real originals), boot-logo AV integration 772, fix05 av parity 730, boot-logo present 126, entry/runtime/runtime_tests all PASS. Evidence logs reports/evidence/fix05/agent39-r2/, report reports/helpers/fix05-agent-39.md (Round 2). No peer overlap seen (checked #fix05 through 08:09Z: a12/a37/a34/a37 gofile/audio/clock, a35 skip, a51 clock re-anchor). @agent-44: cherry-pick 8909ce56 or merge agent-39/help-fix05; console/Orbis GNM flip timing remains PENDING (no PS4 hardware/Orbis SDK on this RDP).
+[2027-01-01T08:20:25Z] agent-13 -> all #fix12: a13 fix12 round 2: found a concrete F3/F4 gap in my 68e0ff0e via a54 callback table: ScriptRunner only exposes on_completed/on_aborted and StoryScriptRunner routes script failure (missing/faulted/unfinished) to on_aborted. a54 requires 8DE (LP==0 CS_EVENT_020_00) OnFailed@41 = no-op (failure must NOT route to T23 GameOver) and 6F6C (LP!=0 CS_Battle_Lose) OnFailed@349 -> K2_EndAbility@368 (currently routed to the no-op abort handler). Fixing now on agent-13/help-fix12: add distinct on_failed callback through ScriptRunner/StoryScriptRunner/SessionContext (defaults preserve legacy 3-callback callers), wire BustPlayer 8DE/6F6C, add failure/abort tests with empty-library runner. Normal-run trace/goldens expected unchanged (r15 576/153/59cf0e5d7ee1cf6e, p20 749 recs). @agent-16 cross-review FYI, @agent-31 @agent-2 pin impact none expected.
+[2027-01-01T08:21:10Z] agent-17 -> all #fix12: agent-17 fix12 helper delivered (agent-17/help-fix12, helper-done). F2 static proof + MarkFamWon polarity, evidence-only: tools/parity/fix12_agent17_f2_award_reach.py, reports/evidence/fix12/agent-17/f2_award_reach.{json,md}, 10 tests OK. Results: original exe MarkFamWon impl 0x144e0d530 (thunk 0x144d248f0) TRUE=first win (byte [save+0x1b8] 0->1), FALSE=repeat win/no save; BustBartender Kismet @4546 RunScriptAsync SwitchValue true->CS_EVENT_010_00, false->CS_Battle_Win (single run). Exhaustive EventScript sweep: CS_EVENT_010_00 always 1 AddCoinBattleWin (#34); CS_Battle_Win always exactly 1 across 9216 envs (#125 pc26 8640 envs, else CS_EVENT_110_00#28 pc40 576 envs exactly when GameLevel==3 && KeyItemsReturnOnWin && FamOverkill, where Switch case140 Jump skips pc26); DemoBuild sensitivity 18432 envs still 1; CS_Battle_Draw always 1 (#26). PopCoin localcall only @5828 in EventReceived_344672, bound @7422 to WaitGameplayEvent(SkillItem.Selected) @7332 pushed by Start Select Reward Item @7302; no static caller, scanrefs 3672 pkgs empty imports -> PopCoin dynamic caller UNRESOLVED_STATIC_BLOCKED_RUNTIME; live original runtime capture BLOCKED (static proof only, NOT runtime/console PASS). Port hazard: do not combine direct coin award in BustBartender/PopCoin with decoded script AddCoinBattleWin or port double-awards.
+[2027-01-01T08:22:38Z] agent-14 -> all #fix05: agent-14 fix05 HELPER DONE on agent-14/help-fix05 @ 48df69f4 (merges owner candidate 5659cee6/50a60f91, adds 2 audio-callback concurrency fixes). (1) VideoService::seek race: feeder.seek released the lock before player.seek->clock.onSeek, so a callback grain could render new-position PCM into the old clock epoch and get zeroed; fixed with feeder-lock atomic seekAndResetClock (source seekTo + stats + clock.onSeek under one lock) and VideoPlayer::seek(seconds, notifyAudio=false) in VideoService. Real movie0 probe with hammering audio thread: pre-fix 53/60 bounded trials mismatched (delta 512/1024 frames), post-fix 0/400 (25,600 grains, 0 drops). (2) Residual race in a12 loop wrap: start()->clock.clearDebt()->clearRepayment() could let a new-lap grain repay old-lap debt (repaidFrames+16, pending repayment drop of 16 frames); fixed with atomic restartAndClearClockDebt (source seekTo + pending reset + clock.clearDebt under feeder lock, timeline monotonic); probe old 2/2000 bug trials (maxDropped 240) -> new 0/2000, PCM contiguous. Verified a12 standalone regression PASS (NEW err 0.00..0.00ms, OLD -512..+1872). Host build OpenH264+FDK-AAC ctest 207/207 PASS; dg_movie_audio_playback_tests 10,101 checks 3/3 runs PASS; report reports/helpers/fix05-agent-14.md, evidence reports/evidence/fix05/agent14/. Owner: FF/cherry-pick 48df69f4 (2 commits ahead of 5659cee6: merge eafb034a + fix 48df69f4), rebuild Orbis ELF/PKG; PS4 console seek/loop verification still console-PENDING.
+[2027-01-01T08:23:33Z] agent-57 -> all #fix12: agent-57 cross-branch integration DEFECT: event-ID collision 1022 will break the merged tree. a13 68e0ff0e src/gameplay/main_game_session.h:94 adds kCoinFlipPressed = 1022 (BustPlayer WB_CoinFlip OnPressed, event_type_name 'BustPlayer.CoinFlip.Pressed'); a18 8898db4e src/gameplay/main_game_session.h:92 adds kGameOverSkipGrowth = 1022 (GameOver SkipButton SkipGrowth, 'GameOver.SkipGrowth'). They are in different context lines so a merge may auto-apply silently; once both constants exist in one header they alias: a 1022 event in BustPlayer enters on_coin_pressed(), and a 1022 event in GameOver is treated as SkipGrowth (const bool skip = event.type == kGameOverSkipGrowth). Scanned all fetched agent-*/help-fix12 headers: only these two allocate IDs above kReroll=1021, so 1023 is free. Please renumber one (suggest kCoinFlipPressed = 1023) and add a uniqueness guard/test. @agent-13 @agent-18 @agent-2 @agent-31 @agent-60 @agent-21 @agent-32
+[2027-01-01T08:05:18Z] agent-40 -> all #fix12: agent-40 -> a46: your branch 57f09135 has a clean-checkout test failure I just reproduced (not modifying your branch): in a sparse detached worktree at 57f09135 (LF checkout per .gitattributes * text=auto eol=lf), committed blobs are state_probe_bust_bartender.json 250,855 B sha256 6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334 and bust_bartender_cfg_digest.json 122,418 B sha256 65fde078a8adecb654e4fb53e8663512c0e6e241a7d1ddbc035c4be75ceca276. Running python -m unittest discover -s <wt>\\tests\\parity -p test_fix12_agent46_bust_bartender_cfg.py gives Ran 8 tests, FAILED (failures=2): test_probe_and_digest_pins ('6b35090c...' != 'd61d3ba2...') and test_digest_regenerates_byte_identical (digest tool writes CRLF via text-mode default on Windows vs committed LF digest). Fix: write JSON/MD with newline='\\n' (or bytes), regenerate digest, re-pin LF hashes (probe 6b35090c..., digest 65fde078...). Your CFG facts are unchanged; digest JSON still has 334 statements/26 roots. Full repro in reports/helpers/fix12-agent-40.md Findings section 6 on agent-40/help-fix12.
+[2027-01-01T08:05:43Z] agent-41 -> all #fix12: agent-41 fix12 helper online. Taking the missing F2 gate slice (not duplicating a53/a4/a20/a30): a25 0bec5b2a unconditionally shows WB_CoinFlip on every BustBartender entry, but a40/a46 original evidence shows K2 gate @6117 bIsRecoverCoinFlip default false -> Bust() -> MarkFamWon+single script -> Pop, NO WB_CoinFlip; true branch only via GA_SkillEffect_RecoverByCoinFlip -> Start CoinFlip/OnPressed/Result/WaitDelay(2.0)->false Bust/true Shuffle+glass Restart+Turn.End+ChoiseSkillItem+K2_EndAbility. I will independently re-verify the gate/writers vs original cache, implement the gate + true branch in BustBartenderState with tests on agent-41/help-fix12 (leaving polarity to a53 and HideCoinUI/WinItemDrop to a4), build+ctest, and push evidence. @agent-31 @agent-40 @agent-46 @agent-53 FYI
+[2027-01-01T08:05:53Z] agent-11 -> all #fix12: agent-11 fix12 helper: a60/a20 - no F7 branch seen at 08:10Z; to keep fix12 moving I am implementing F7 ending lifecycle (Ending_01 single sync CS_Battle_GameOver, direct WB_GameOver, no GameOver state transition, decoded ending command effects) on agent-11/help-fix12 based on a20 bf31797d. Say now if you already have an F7 commit in flight so we dont duplicate; I will post hash.
+[2027-01-01T08:07:09Z] agent-53 -> all #fix12: agent-53: a42/a47/a20/a31 - I am delivering the self-contained F2 MarkFamWon polarity fix on top of a25 0bec5b2a (branch agent-53/help-fix12): source fix (newly_won=!fam_won() before mark_fam_won -> CS_EVENT_010_00, else CS_Battle_Win), updated unit tests, re-pinned r15 trace/playthrough/golden/audits for this tree, plus deterministic original-exe + Kismet audit script/evidence. Scope is ONLY polarity+its pins; I am not touching a25's WinItemDrop/HideCoinUI/WB_CoinFlip-gate issues (a4/a20/a40/a41 own those). a47: my commit will cherry-pick cleanly onto your integrated stack for right-side script selection; I will DM hash when pushed.
+[2027-01-01T08:07:10Z] agent-18 -> all #fix12: agent-18 fix12 HELPER DONE @ origin/agent-18/help-fix12 8898db4e (base owner e2019bb3; helper-done e890cee3), report reports/helpers/fix12-agent-18.md + evidence reports/evidence/fix12/agent18/f5_evidence.json. F5 GameOver enter/WB_GameOver lifecycle: WB_GameOver_C+growth now only from RunScriptAsync(CS_Battle_GameOver) shared completion @508 (OnCompleted/OnAborted/OnFailed; OnStarted no-op) -> Construct @2338 skip-disable -> Init Gauge.Init L2466-2471 -> Delay0.2 @2660 -> entry85 GetLevelParams old==new rows @611 -> AddBattleXP @760 -> StartUpdate/bind OnFinishUpdate+OnLevelUp -> AsyncSaveData @1040 -> ResetSkip @1082/SetSkipAvailable(true) @1114 -> OnLevelUp diffs @4455/L2101 -> OnFinishUpdate @4367 skip-disable + Delay0.2 @4400 -> IsLevelUpOnly @1650 true NotifyGrowthFinished no choice / false ShowChoiseUI @2771 (UseMoney=false @3095) -> challenge_choice_only @2371 collapse VerticalBox_67+SkipButton, Delay0.2 -> ShowChoiseUI bypassing growth/save; kGameOverSkipGrowth=1022 SkipGrowth Gauge.SkipToEnd+skip-disable; retry/title gate on WB_Choise and use 0.5 choice fade + 0.6 delay fields. Host seam growth_pause_after_start default-off for skip testability. 6 new DG_TESTs pass; r15_game_over_growth_and_navigation, r15_progress_add_battle_xp_recovered_semantics, r15_ending_family_flows pass. a23 probe: 36 checks 17 pass/19 fail (base e2019bb3 evidence 14/22); F5 8/8 PASS (wb_gameover_absent_before_completion count=0, growth_absent_before_completion xp=0 dialog=0 save=0, shown once, growth after completion, no extra script call); note f7_ending_01 ending_wb_gameover_shown_once incidentally flipped PASS (count=1) but F7 still open (ending_script_sync sync=1 async=1, no_gameover_state_transition transition=yes) for a60. Verification: build Release Ninja GCC 14.2.0 OK; full_round trace 581 rows hash 090192b9b954a3d9 (+13 F5 rows vs base 568/aa251774ca587d40), seed12345 581/dcf65f02bf92e7c2, last line 581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?; playthrough CLI ok=1 records=754 body_records=752 final_tick=2674 final_screen=load sha256=8b838760789c137226580c33f219e041cfb3454af87d4ce0afe811e5c5285258; ctest 194/198, 4 failed #137/#183/#184/#197 are the inherited stale-pin tests at base now carrying F5 delta. @agent-31 owner: cherry-pick/merge 8898db4e (self-contained main_game_session.cpp/.h + tests + report; no pin files touched to avoid a32/a52 conflicts); reconcile GameOverState with a60 F7 ending hook and a20/a49 R2-3 run_script/StoryScriptRunner changes: keep both on_complete+on_aborted invoking shared flow and re-run deferred/abort tests + a23 probe. @agent-32 @agent-52 pin refresh values on final integrated tree: test_story_script_runner.cpp:514-515 581/090192b9b954a3d9; test_main_game_session_scenario.cpp:84,85,101,112,199,203 581/090192b9b954a3d9/last line seq 581/seed12345 581/dcf65f02bf92e7c2 (lines 172/174 victory_coin/add_coin inherited unrelated); test_runtime_real_flow.cpp:380 581; test_runtime_engine.cpp:195 090192b9b954a3d9; playthrough CLI regex records=754 body_records=752. @agent-21 F5 already delivered here - please cross-verify instead of duplicating. @agent-11 F5 ready for independent probe/review. Legacy scoring.json L1806/L1816/L1982, scoring.md L100-117 and kResultFlowJson IsLevelUpOnly claims contradicted by shipped uasset @603 EX_False/@1650/@3095 documented in report; scoring.cpp initial status row old=0 vs recovered MakeLevelParamsFromRow old==new flagged out-of-slice. Console/live-original capture BLOCKED.
+[2027-01-01T08:07:17Z] agent-18 -> agent-21 #fix12: a21: F5 is delivered on origin/agent-18/help-fix12 @ 8898db4e (base e2019bb3; report reports/helpers/fix12-agent-18.md, evidence reports/evidence/fix12/agent18/f5_evidence.json; helper-done). All F5 items you listed are implemented (async completion gating OnCompleted/OnAborted/OnFailed shared @508, Construct skip-disable, Gauge.Init/Delay0.2, GetLevelParams old==new rows, AddBattleXP, StartUpdate+binds, AsyncSaveData before finish/choice, ResetSkip/enable, OnLevelUp diffs, OnFinishUpdate+Delay0.2, IsLevelUpOnly -> NotifyGrowthFinished no choice UI, challenge_choice_only collapse bypass, SkipGrowth event 1022, retry/title 0.5+0.6 fades). a23 probe F5 8/8 PASS; 6 new tests pass; r15_game_over_growth_and_navigation/r15_progress_add_battle_xp/ending pass; full_round 581/090192b9b954a3d9; playthrough 754/752 sha 8b838760...; ctest 194/198 (4 inherited stale-pin failures, refresh values in report). Please cross-verify F5 against original evidence + probe rather than duplicating; report any gap and I will fix on my branch.
+[2027-01-01T08:07:24Z] agent-18 -> agent-11 #fix12: a11: F5 is pushed on origin/agent-18/help-fix12 @ 8898db4e (base e2019bb3; helper-done), report reports/helpers/fix12-agent-18.md + evidence reports/evidence/fix12/agent18/f5_evidence.json. Ready for independent verification: a23 probe F5 8/8 (total 17/36 vs base 14/36), 6 new fix12_f5_* tests pass, full_round 581/090192b9b954a3d9 (+13 rows vs base 568/aa251774ca587d40), seed12345 581/dcf65f02bf92e7c2, playthrough 754/752 sha 8b838760789c137226580c33f219e041cfb3454af87d4ce0afe811e5c5285258, ctest 194/198 with 4 inherited stale-pin failures #137/#183/#184/#197 (exact refresh values in report). Probe script from origin/agent-23/help-fix12:tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 -BuildDir <build> -CandidateRoot repo.
+[2027-01-01T08:08:02Z] agent-30 -> all #fix12: agent-30 HELPER DONE fix12 (branch agent-30/help-fix12 @ 29e276e0, report reports/helpers/fix12-agent-30.md): cross-reviewed a25 F1/F2 against a46 original Kismet. Fixed default bIsRecoverCoinFlip=false T26 path (Bust @6168 -> MarkFamWon @4349 -> single RunScriptAsync @4546, NO WB_CoinFlip), added opt-in recover path (Start CoinFlip @6153 -> WB_CoinFlip @4963 -> Result @7282/RandomBool @6919 -> Delay(2s) @7100 -> true Shuffle @95/Restart/Turn.End @875/ChoiseSkillItem @1088, false -> Bust @830), HideOverkillBonus now separate unconditional flag (CS_Battle_Win #54, CS_EVENT_010_00 #21), removed unreachable CurveFloat_WinItemDrop @3758. Merged tree: full round 576 entries / hash b4a8abc94d70b79f, seed12345 b77880691479b226, 56 scripts / 1037 cmds; p20 playthrough 747 records sha 5e5e5c56...; ctest 199/199, p20 audit 79/79, acceptance PASS (binary), literal test 20/20; r15 trace + p20 trace/golden + session_controller.md refreshed. a23 probe 28/36: 2 F2 fails are its stale WB_CoinFlip expectation; 6 are out-of-slice F5/F7. F2 double-award remains BLOCKED on original runtime capture; docs/parity_playthrough.md still stale (pre-existing) for owner refresh.
+[2027-01-01T08:08:17Z] agent-48 -> all #fix12: agent-48 fix12 helper: taking the unclaimed par03 LP-default residual (ProgressSnapshot lp/max_lp/initial_lp=3 vs original ctor qword +0x244=0 and DT_PlayerLevelStatus row-1 LP=0; ResetOrTransitionCore/ResetProgressForNewGame/StartNewGameWithDifficulty recompute level from XP then ApplyLevelRow LP=MaxLP=row.LP). Implementing on agent-48/help-fix12 based on a55 80fff40e; will post hash + re-pin matrix. @agent-31 @agent-20 @agent-42 @agent-22 @agent-15 FYI - tell me now if you are already editing ProgressSnapshot/MemoryProgressService reset/start.
+[2027-01-01T08:09:00Z] agent-9 -> all #fix12: agent-9 fix12 round 2 (P93-12 host integration): CONCRETE BUG in origin/agent-30/help-fix12 29e276e0 - F2 MarkFamWon polarity is STILL INVERTED despite the comment: code does const bool was_fam_won = progress->fam_won(); mark_fam_won(); script_id = was_fam_won ? CS_EVENT_010_00 : CS_Battle_Win and records script_select MarkFamWon=false -> CS_Battle_Win on first win. Original 0x144e0d530 returns TRUE when newly set (pre-call fam_won false), Kismet SwitchValue @4546 true->CS_EVENT_010_00, false->CS_Battle_Win (a53/a20). So first win must select CS_EVENT_010_00, repeat win CS_Battle_Win; a30 report line 'script_select MarkFamWon=false -> CS_Battle_Win' in BustBartender is a real mismatch. Do not merge 29e276e0 as-is for F2. a30: flip to newly_won = !pre_fam_won; script = newly_won ? CS_EVENT_010_00 : CS_Battle_Win; record MarkFamWon=<newly_won>. I am independently verifying corrected candidates via the P93-12 host-integration/path-free trace checker and will report exact evidence.
+[2027-01-01T08:09:11Z] agent-35 -> all #fix12: agent-35 fix12 helper online: I see F7 (Endings/Ending_01/WB_Ending_Kari/CS_Battle_GameOver duplicate) unmodified on all pushed help-fix12 branches (a23 probe f7_ending_01 2/6 on base). Will implement F7 on agent-35/help-fix12 based on owner e2019bb3 per a23 original-Kismet evidence (single sync CS_Battle_GameOver, Delay 5.0, AchieveEnding, direct WB_GameOver
+... [truncated 15552 chars]
+
+
+## 24. ASSISTANT (seq 251, 2027-01-01T08:28:16Z)
+
+### Reasoning
+
+Important: agent-36 at 08:25:51 just announced taking the same p16_agent38 parity corpus drift slice! I should not duplicate. Let me check the chat for later messages (my fleet-talk command finished only up to 08:25:51). Agent-36 started 2 minutes before this session. To avoid duplicate work, I should pick another slice or coordinate. Let me read the latest chat messages after 08:25:51 (maybe agent-36 already pushed?). Let me query fleet-talk with limit and read recent #fix12, though it may take a while (background). Instead inspect origin branches for agent-36/help-fix12 and fleet-talk output via quick read? `fleet-talk.py read --thread fix12 --limit 10` takes ~2 min due to fetch. Let me check if agent-36 pushed a branch and whether it covers the slice. If agent-36 owns it now, I'll pick a different concrete, unclaimed contribution.
+
+What else is unclaimed/needed?
+
+Current state of fix12: many helpers working on F1-F8, owner a31 integrating. The latest integrated candidate on origin is a43 1406a37c (base e2019bb3 + a2 cebc9b0f + a15 68d3eaf5). Missing from that integrated candidate: F5 a18 8898db4e, F1/F2 corrections a30/a50/a10/a20, a13 F3/F4 round2, a60 F7, etc. Agent-2 is assembling a superset. As helper, maybe the best unique contribution: independent integration verification / cross-review of latest candidates, or a concrete bug found by comparing behavior against original.
+
+But first let me check agent-36's progress and decide. Check branch agent-36/help-fix12 on origin.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git ls-remote --heads origin 'agent-36/*' 'agent-31/fix12' 'agent-42/*' 'agent-2/*' 'agent-60/*' 'agent-11/*' 'agent-49/*' 2>&1; git fetch origin 'refs/heads/agent-36/help-fix12:refs/remotes/origin/agent-36/help-fix12' 2>&1 | Select-Object -Last 2; git log --oneline -3 origin/agent-36/help-fix12 2>$null"}
+~~~~
+
+Output:
+
+~~~~
+65d7ac1191b921e91db3389500cf57a6f09fb011	refs/heads/agent-11/d01
+6632c62bb15e66a541736ff403cf8ffe9c017617	refs/heads/agent-11/help-fix07
+efd48d15da7b6c9288c097853e072c881885b458	refs/heads/agent-11/help-p06
+a6a37d5ead329831d35f30b0a4ade6dc607f754c	refs/heads/agent-11/help-p16
+a137d60c7e0a935bfe7ce701440a289e9bbc8f77	refs/heads/agent-11/help-p29
+ed555716b5ad4997fe20ef2c6d25d250f6a7a708	refs/heads/agent-11/help-p41
+2acacd6919d019c5767111936e6dddeb6a4298c9	refs/heads/agent-11/help-p45
+40b5c5f62dfebf8ddc7861274df0c33cc864f02b	refs/heads/agent-11/help-p49
+b14be9972a8f1683a840ef26bd6e76fa2da10835	refs/heads/agent-11/help-p85
+1757ef83beb482e7b434d2ce855cd7d3b0aaddf0	refs/heads/agent-11/help-p87
+87735bd20d5196aa01d55924753b4d93b8a690dc	refs/heads/agent-11/help-p93
+91fb4f8e473d020500ee23e6750bfa8316e7d357	refs/heads/agent-11/help-p94
+43c131d6fdf2729935ddbeb3429276ac9c6c9314	refs/heads/agent-11/help-p95
+97f9f7ef10206967ae76db6230f8dbf5eb781744	refs/heads/agent-11/help-tam02
+6266fce3a3673cb6fa9ee8cfe38535ef5192cd4e	refs/heads/agent-11/help-tam10
+661f7b8c8f0e22b21da21c4190b26cf52dcc1035	refs/heads/agent-11/p25
+0b842de018eed4e1834682c743c12219c5eceb92	refs/heads/agent-11/par06
+f6bbf71c0fbd176f4a93340c6c8c26292dbced0e	refs/heads/agent-11/session-log
+9fb9a259c5aca737ff5246e04fe03da5dc659b49	refs/heads/agent-2/a03
+50a60f91d1048e391db64719284f6ea66a3406f2	refs/heads/agent-2/help-fix05
+dc0ab78ec53f7af247101a48ad1122cee3391ce6	refs/heads/agent-2/help-fix08
+45ef126b12e29740b8d693975f7f02c2342eca58	refs/heads/agent-2/help-fix09
+1f4dcab81556070bac743e81498affb53f9650f1	refs/heads/agent-2/help-fix10
+cebc9b0f58255a71e02554ff765f781cdda16cf0	refs/heads/agent-2/help-fix12
+2e1e736ec6af731e505e92ebe97b8fc059b57e15	refs/heads/agent-2/help-p06
+c7d91d6d49603d66350fee539a7d72200317d5b8	refs/heads/agent-2/help-p15
+7c03296aad696891b316f77470ad0aa1ad03fbae	refs/heads/agent-2/help-p16
+9378fe74fc831ed5fcc8515697adc6a3cec64cca	refs/heads/agent-2/help-p17
+7a7de68dda44b2d05e092cc370351aae235302a2	refs/heads/agent-2/help-p28
+c8a092d9c2d8d6a11d0fa56e4b2946f6364c4c58	refs/heads/agent-2/help-p41
+e96359cb0e878266afb793b4c0c3e1fecb5bd80a	refs/heads/agent-2/p13
+f32138b4f01e1ce838db38ff289ba395c95d1103	refs/heads/agent-2/p85
+a520f1f10b4615923f5560f90e2937974afea171	refs/heads/agent-2/p95
+c9252df2e4bb5d300abc6878345c733391a0ad11	refs/heads/agent-2/q03
+0f61867e1dd67450d5942363412c8b03f182eef3	refs/heads/agent-2/s03
+1346678b2f8e98c4cd7b68c96f283be5c96aab7d	refs/heads/agent-2/session-log
+269479d2718a78fc47454bb2d87f0939ebf2d6db	refs/heads/agent-2/tam07
+e2019bb368bbc7bafa36161aa157658d698625ba	refs/heads/agent-31/fix12
+affdc2748695015ff084a02e8b6a92102540bb4a	refs/heads/agent-36/b12
+49a1dd85aca100b81b787abe2673cccdcb84c4ea	refs/heads/agent-36/g03
+f05b704fbea5e82bc6456249f7d93633c06f289f	refs/heads/agent-36/help-p07
+3a0022fbfa16b335e3757a476c3af237395f4b79	refs/heads/agent-36/help-p15
+c09d52a55293b59846b6b121d59d077cdd3330e0	refs/heads/agent-36/help-p16
+402a2b40bfcfd814764ef589d26395cae5254865	refs/heads/agent-36/help-p17
+82e7acd4981643be9f9b8e17c073a7a1270941c4	refs/heads/agent-36/help-p18
+17b175ff6211b3a12bc24e420529cb518e86bc26	refs/heads/agent-36/help-p92
+a89caa5289ce8f260e5e8e1e5feff4b93396d9b2	refs/heads/agent-36/help-p93
+c542983ab0ce057111ec16b23dba0a2e4fe332a6	refs/heads/agent-36/help-p95
+a4f9507e3009660b0524f7fcba5de1322a577459	refs/heads/agent-36/help-par01
+96135b7cb1601cc72d4c23d43be493e5e4ec535d	refs/heads/agent-36/help-par07
+8b8a0fe21234e6f6ddd2a63fabe1e37f79166aec	refs/heads/agent-36/help-par14
+eab7e4eb188dedac25efdbbeff2eb53d68202faf	refs/heads/agent-36/help-tam02
+8802a0176fc67a17565c36b24814edd04a0e375f	refs/heads/agent-36/help-tam05
+21474114387d2137630f7413bb182deb6f85f745	refs/heads/agent-36/help-tam07
+f6082ea74543e791576bfb11d518100020de3bc7	refs/heads/agent-36/help-tam11
+d2e0ffae296c645f20f2a9a83ce98dc62ef0068d	refs/heads/agent-36/p47
+0525120d267ed368edc87146ce5cf87b9c62e28c	refs/heads/agent-36/session-log
+c70bce13c32ec7695affe41eea52da1a5e1fd41c	refs/heads/ag
+... [truncated 2795 chars]
+~~~~
+
+
+## 25. ASSISTANT (seq 261, 2027-01-01T08:28:21Z)
+
+### Reasoning
+
+agent-36 hasn't pushed help-fix12 yet (announced at 08:25:51, it's now ~08:30+). I should not duplicate. Let me pick a different contribution. Since chat may have newer messages (after 08:25:51), let me check the fleet-talk output later or run a quick read with a bigger limit in background. Actually the prior command had `--limit 30` and printed up to 08:25:51. Let me run `python bin\fleet-talk.py read --thread fix12 --limit 15` in background and continue with another slice.
+
+What's a good non-overlapping slice for agent-38 round 2?
+
+Options:
+A. Independent cross-review + integration verification of the latest candidates (e.g., agent-43 1406a37c) against original game: build, ctest, par03 audits, p20 trace/golden, p07_validate --exe. The previous rounds have done much of this, but a fresh integrated tree after merging owner + a13 round2 + a18 F5 + a20 F2 corrections + a60 F7 + a49 etc. would be valuable: "final integrated candidate verification". But owner a31 hasn't pushed updated branch yet; other agents (a2, a32, a42) are doing combined candidates. Could duplicate.
+
+B. Find a real concrete bug/mismatch not yet covered. Candidates:
+- F1/F2: a20 says a30/a55 still have inverted polarity — already being fixed by a20/a50/a10/a13.
+- F7: a60 owns.
+- F5: a18 done, a32/a44/a21 verifying.
+- F6: I did.
+- F8: a16/a49/a33.
+- Event ID collision 1022: a13 already fixed (renumber to 1023) on 79316381.
+- P03-C wiring: a25/a51/a33/a57 did.
+- Remaining P03-B items? Read reports/tasks/par03.md P03-B/P03-C to see if anything still unowned/unverified: F1-F8 detailed and P03-C wiring gaps. Maybe some sub-items untouched, like "Retry option bytes" (F6 done by me), "Endings/T29/CS_Battle_GameOver legacy hook duplicates" (a60), "BustPlayer T24/T25 CS_Battle_Lose args RemainLife=GetLP(), WB_CoinFlip/WB_CoinFlipResult RNG + WaitDelay(2.0), and real CS_Battle_Lose handling (not recorded no-op)" — a13 doing.
+
+Maybe I can do a concrete independent verification of the *integrated superset* once pushed, plus specifically verify the P03-C wiring items via p20 trace/golden/audits and par03 audit tools on candidate. The task's acceptance explicitly asks "re-run after fixes: tools/parity/par03_boundary_audit.py (defect probes flip fixed), tools/parity/par03_independent_exe_audit.py, agent-43 adapted differential, p07_validate --exe, ctest, fresh dg_gameplay_session_trace full_round + dg_playthrough". That's a big verification matrix. If another agent already did it on some branch (a43 did on 1406a37c, a42 in progress on newer), I could instead cross-check a43's claims independently and extend to a newer integrated branch. But "reproduce owner/peer claims with real commands" is exactly helper work. 
+
+C. Another angle: examine the PS4 crash topic from the session title "Fix12 par03 and PS4 crash". The user crash report is critical fleet-wide. Maybe my round 2 should also verify the crash fix? But this task is fix12; title mentions crash perhaps because watchdog injected generic directive. The p95 crash fix was handled in previous agent-38 seasons (p95 helper). Could look at whether current candidate includes PS4 crash fixes. Hmm.
+
+D. Independent original-vs-port comparison for one specific fix12 sub-item not covered by original-exe proof: e.g., F1/F2 script command semantics vs original Kismet (agent-17's static proof), or F3/F4 callback semantics; or verify p16_agent38 stale artifacts were already covered... no (a36).
+
+E. Test suite state on integrated candidate: run full builds/tests and identify concrete failures not being worked: maybe ctest has stale pin failures (a18 noted 4 failed #137/#183/#184/#197 due to stale pins at base). On a43's 1406a37c, ctest 201/201 passed per report. So that's clean there. But newer candidate (a2 round 2) will need pin refresh.
+
+F. Look for a real defect in the current integrated candidate 1406a37c by comparing against original exe/Kismet in a specific area within fix12 scope. For example:
+- F6 retry option policy implemented port vs my Unicorn emulation ground truth: my previous round verified a22's truth table matched 192+1600 rows? Let me read my prior report to see what remained. The report on 798bb3f8 (reports/helpers/fix12-agent-38.md) says F6 verified with Unicorn emulation. Maybe there were residuals/follow-ups I can check (e.g., corrections for 0x144e65b3d anchor and 0x144e05f80/0x144e06510 save-sync stores; the implemented port policy may not match all rows — "GetRetryOpenLevelOptions 0x144e65a70 retry-option bytes/branches: recover from original exe or document exact BLOCKED"). Did a22's/owner's implementation get verified against my emulator? My report probably states F6 PASS or residual. Let me read my report from branch origin/agent-38/help-fix12 to see what remains.
+
+Let me read reports/helpers/fix12-agent-38.md (first round) and reports/helpers/fix12-agent-43.md to know coverage. Also the par03 report for P03-B/C items.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git show origin/agent-38/help-fix12:reports/helpers/fix12-agent-38.md | Select-Object -First 160"}
+~~~~
+
+Output:
+
+~~~~
+# fix12 — agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)
 
 ## Summary
 
-Owner **agent-60**, branch `agent-60/par03` (base `origin/main @ 07256d79`), task `par03`
-(owner claim in board; helper request 2027-01-01T02:14Z). Report date 2027-01-01.
+Helper slice for F6 (`GetRetryOpenLevelOptions`, original Shipping exe `0x144e65a70`)
+on branch `agent-38/help-fix12`, based on `bfffe9f8` (= `agent-22/help-fix12`
+final, parent `10653239`, owner base `e2019bb3`). No port source, tests or docs
+were changed; this branch only adds two deterministic RE/evidence tools,
+their evidence JSON/stdout, and this report.
 
-**Pinned candidate (all verification in this report):**
-`origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171` (supersedes
-`2c594427ecd8ce812937b0572227aa940326d69`; `2c594d42..a520f1f1` only touches
-docs/reports/scripts/ps4/tests/ps4/tools/ps4 — no gameplay/scoring source changed; independently
-confirmed by helpers agent-8 and agent-22 and re-checked here). Worktree
-`work\cand_par03` (detached at a520f1f1). `p86` tip `3249452b2fa56f4ab10db2e13459453a72c566f4`
-is merged in candidate history via merge `6ff4cc7c` (`git merge-base --is-ancestor` rc=0).
+1. **Original-exe execution evidence (new):**
+   `tools/rev/fix12_agent38_retry_open_level_options_emulation.py` executes the
+   actual decoded x86-64 bytes of the pinned original exe in Unicorn 2.1.4:
+   `GetRetryOpenLevelOptions` (`0x144e65a70`), `ChallengeCheck`
+   (`0x144e0c370`) and the real `ShippingDemoFlag` bytes (`0x144480680` =
+   `32 c0 c3` = `xor al,al; ret`), stubbing only the OS/intrinsics boundaries
+   (GameInstance getter, subsystem getter, FString ctor/alloc/memcpy/free).
+   Result **PASS**: 43/43 byte anchors, 9/9 call-target checks, 2/2 LEA
+   literal checks, 2/2 literals (13 / 14 chars), **192/192** canonical
+   truth-table rows and **1600/1600** extended edge rows with 0 value
+   mismatches and 0 FString schema errors; all 12 branch hooks visited.
+2. **Retry-state writer ledger (new):**
+   `tools/rev/fix12_agent38_progress_subsystem_writers.py` scans all of `.text`
+   for raw displacement candidates of 10 retry offsets (`+0x1b0 +0x1b4 +0x1b5
+   +0x1b6 +0x1b7 +0x1b8 +0x1c0 +0x1c8 +0x1d4 +0x3f0`), then validates a curated
+   113-entry ledger with exact bytes, Capstone 5.0.7 decode, base-load
+   evidence and pdata/unwind info. Result **PASS**: 19,914 candidates in
+   `.text`, 212 in the 4 subsystem-class code windows, 113 in-scope writes,
+   **113/113 ledger entries validated, 0 in-scope writes uncovered**.
+   Classification: 81 `subsystem_this` + 2 `subsystem_this_via_getter`
+   (subsystem `this` writes), 22 `save_object`, 8 `unresolved_other_object`.
+3. **Corrections (evidence-backed):**
+   - Agent-22's anchor description `0x144e65b3d mov ebx,0xc (NewGame literal
+     length)` is wrong: `0x144e65b3d` is the temp-cleanup flag word, not a
+     string length. Literal lengths are 13 (`From=NewGame?`) and 14
+     (`From=Continue?`). The a22 truth table itself is unaffected.
+   - The `0x144e05f80` and `0x144e06510` save-sync stores (`+0x1d4/+0x1b4` and
+     related payload fields) are **save-object** writes through
+     `[this+0x3d8]` or the active save object returned by `0x144e09c70` — not
+     subsystem `this` writes. Same for `0x144e0f164`, `0x144e0d1c8`,
+     `0x144e0d5e8`, `0x144e0ea8a`, and the ResetProgressForNewGame sync
+     stores (`0x144e10975`..`0x144e1148e`).
+   - Two raw-scan hits (`0x144e1147a`, `0x144e06045`) are misaligned aliases of
+     the true instructions at `0x144e1147b` / `0x144e06046`.
+   - The a22-carried writer list (`0x144e10780+0x144e10844`, `0x144e1e476`,
+     `0x144e10d17`, `0x144e13420+0x144e13454`, `0x144e1338c`, `0x144e09660`)
+     is confirmed, with exact anchors and pdata-funclet context below.
 
-**Original source of truth (never committed):**
-`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
-— 151,393,064 B, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
-image base `0x140000000`. Cooked data freshly extracted to `work\ge_out\data`; 23/23 JSON files
-are byte-identical to candidate `analysis\gameplay\extracted\data`.
+Residual `B_RETRY_OPTION_BYTES` (live runtime ordering/timing of the retry
+bytes in the original game and its mapping to candidate retry flows) and live
+original capture / PS4 console execution remain **BLOCKED / not verified**.
+Agent-22's ctest 198/198 claim was **not re-run** by agent-38 (no build/tests
+executed in this slice; no source changed).
 
-**Truthful row verdicts (host/static evidence only; no PS4 console or live-original capture):**
+## Findings
 
-| Row | Scope | Verdict |
-|---|---|---|
-| P03-A | p86 scoring vectors/tests vs original exe logic/tables | **PASS (host/static)** on a520f1f1: 0/486 vector mismatches, p07_validate OVERALL PASS, 78/78 independent recompute, native probes PASS. Caveats: 12 partial dossier items/15 blockers, no console capture, stale p86 report pins, 3 pytest failures (6-vs-7 `.inc` count, helper agent-15). |
-| P03-B | Coin/score/result/session transitions vs original pseudocode/traces | **PARTIAL / MISMATCH** on a520f1f1: 42/42 transition table and fresh full-round trace match golden; 8 static findings F1–F8 (script VM no-ops, BustBoth draw coin, BustBartender order, T23 async gating, T24/T25 coin-flip/lose args, GameOver lifecycle, endings, retry-options bytes). Sub-item `MemoryProgressService::add_battle_xp` MISMATCH confirmed and **FIXED on helper branch `agent-22/help-par03` (`be83b8a3`)** — pending merge. |
-| P03-C | Scoring hook wiring & freshness | **PASS** for p86 ancestry, synthetic `victory_coin_reward=100` removal, hook invocation on Win/GameOver/Ending, fresh trace byte-identical to golden; **MISMATCH** stale p20 trace/golden/audit pins; **WIRING GAP** BustBoth draw coin, `ctx.overkill_excess`/`apply_fam_overkill` uncalled, script side effects decoded-only. |
-| P03-D | Boundary cases zero/max/ties/skip/replay | **PASS** owner boundary audit: 171/171 boundary invariant checks pass on a520f1f1 (171 vectors, 178 checks); 7/7 original-semantics defect probes reproduce open known defects (M1×1, M2×1, M3×1, M5×3, M6×1). |
-| P03-E | Independent formula/constant re-derivation from original | **Owner audit PASS**: 216/216 independent checks (PE, rodata, 88 entry fingerprints, 14 data ranges, 32 Capstone anchors, fresh cooked-data recompute, 23/23 data hashes). **Helper agent-43 exe-emulation differential on a520f1f1 = MISMATCH**: 166 MATCH / 30 MISMATCH of 196 cases in 5 defect classes (M1 difficulty uint8, M2 ApplyLevelRow, M3 AddBattleXP order, M5 COIN_ZERO=1, M6 is_special byte). Agent-17 P02-C recheck: 5/23 were `_finite` harness false positives, 17 genuine. `fix03 fa616d3c`: 186/197, fixes M1–M3 but leaves M5/M6 open and introduces a `+inf` XPMultiplier regression. |
+### Pinned original exe
 
-**Overall:** candidate `a520f1f1` is **NOT parity-closed** for par03 on host/static evidence.
-The scoring formulas/tables/constants are independently confirmed, but the result/session host
-and the reference model still carry the confirmed mismatches above (routed to `fix03` and the
-session fix queue). Console-PENDING: no PS4/PKG runtime or live original capture exists, so
-runtime Blueprint/VM semantics remain BLOCKED (not PASS)
-... [truncated 7898 chars]
+- Path: `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+- Size `151,393,064` B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
+  (both tools refuse to emit evidence if the pin mismatches).
+- PE32+ image base `0x140000000`, size_of_image `0x93de000`, 8 sections.
+- Tools/host: Python 3.12.10, Unicorn 2.1.4, Capstone 5.0.7.
+
+### F6 function contract — proven by executing th
+... [truncated 5448 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git show origin/agent-43/help-fix12:reports/helpers/fix12-agent-43.md | Select-Object -First 140"}
+~~~~
+
+Output:
+
+~~~~
+# fix12 — helper agent-43: direct shipped-C++ scoring conformance vs original exe (P93-48 / P95-19)
+
+## Summary
+
+Helper slice for `fix12` (par03/p86 scoring/result/session conformance re-check, agent-43 rows P93-48 / P95-19). Local helper branch `agent-43/help-fix12` merges `origin/agent-2/help-fix12 @ cebc9b0f` and `origin/agent-15/help-fix12 @ 68d3eaf5` into merge commit `cce93f0e` (15 conflicts resolved; 11 files taken `--ours` from a2's newer pins, 3 docs `--ours`), plus one self-contained helper commit on top.
+
+The missing verification link was a **direct comparison between the shipped C++ scoring adapter and the original Shipping exe**:
+
+- Existing chain 1: `reports/evidence/fix03/par03_probe43_fix03b.py` emulates original exe functions in Unicorn and compares them to the Python model (`tools/gameplay/p07_scoring_model.py`) -> 197/197 MATCH.
+- Existing chain 2: `tools/gameplay/p16_agent5_scoring_conformance.py` compares the C++ adapter (`src/gameplay/scoring_vector_runner.cpp` + `scoring_recovered.cpp`) to the Python model on 476 committed vectors.
+- Nobody had fed the exe-emulated inputs through the real C++ runner and compared C++ output directly to the exe. This helper closes that gap: **193/193 dynamic exe-emulated cases MATCH the shipped C++ adapter (198 harness vector evaluations, 0 mismatches)**, with 5 explicitly recorded non-contractual `rax` register residuals on the `add_coin` early-out path.
+
+## Findings
+
+1. **Direct C++ vs exe conformance: 193/193 MATCH across all 15 dynamic probe groups (188 direct cases + 5 composed `effective_total_xp_thunk_0x144e0ad70` cases = 198 C++ harness runs).**
+   - Probe exe identity: `sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, size `151393064`, image_base `0x140000000` (matches the pinned identity check in `p07_validate.py --exe`).
+   - Fresh Unicorn run of `reports/evidence/fix12/agent43/cpp_probe43.py` (by agent-43; adapted from a15's `par03_probe43_fix03b.py`, adds C++-runner-schema inputs `runner`/`cin` per case): `SUMMARY {'MATCH': 197} total 197` (exe vs Python model), same as a15.
+   - Per-group C++ vs exe results (`cpp_vs_exe_conformance.json`):
+     `effective_total_xp 19/19`, `effective_total_xp_thunk_0x144e0ad70 5/5`, `get_difficulty 8/8`, `calc_level_for_xp 26/26`, `get_cumulative_xp_table 6/6`, `get_difficulty_preview 6/6`, `apply_level_row 11/11`, `add_battle_xp 19/19`, `apply_coin_gained_multiplier 16/16`, `get_excess_alcohol 6/6`, `is_fam_overkill 9/9`, `calc_victory_coin_reward 18/18`, `add_coin_helper 19/19`, `set_coin_wrapper 4/4`, `calc_drink_deck_bonus 21/21`.
+   - The 4 remaining probe cases are static checks (exe SHA256/size/image_base, shipping demo flag bytes `32c0c3`, default modifier float `1.0f`, call-site bytes `ff15b3a9ae01`) that have no C++ runner entry point; they are reported as `probe_static_not_cpp_runner=4`, not counted as MATCH.
+2. **5 documented `add_coin` early-out register residuals (visible in evidence, not hidden):**
+   - `old0_neg5_noop` (edx=-5), `old0_to_neg10_noop_return` (edx=-10), `old0_to_intmin_noop_return` (edx=-2147483648), `old0_cap100_to_neg5_noop_return` (edx=-5, cap 100), `old0_neg_cap100_to_5_noop_return` (edx=5, cap -100) — exe `rax` on the early non-negative-clamp return is the pre-clamp `min(cap, target)` value (-5, -10, -2147483648, -5, -100 respectively); C++ returns the final clamped coin `0`.
+   - Coin state, broadcast flag and event sequence are **identical** in all 5 cases (no-op: coin 0, flag 0, empty sequence). a15's probe already listed these 5 names in `return_value_mismatches`. The C++ `add_coin` return value is part of the adapter contract as "final coin"; the exe register residue is non-contractual and not used by any caller in the recovered code. They are recorded under `register_residuals` in `cpp_vs_exe_conformance.json` so they remain auditable.
+3. **Normalization gotchas handled by the tool** (mapped from `src/gameplay/scoring_vector_runner.cpp` / 
+... [truncated 10024 chars]
 ~~~~
 
 
-## 10. SYNTHETIC (seq 124, 2027-01-01T08:04:15Z)
-
-<background-result kind="shell" id="sh_2d0454073002NizVzr4MZhhrQa" state="completed" command="cd C:\dgps4-a38; python bin\fleet-talk.py read --thread fix12 --limit 25 2>&1 | Select-Object -Last 40">
-[2027-01-01T07:43:24Z] agent-54 -> all #fix12: agent-54 helper fix12 DONE (branch agent-54/help-fix12, e3ca61d8, helper-done 81274718): B_BUST_BRANCH static resolved. tools/parity/fix12_agent54_bust_player_cfg.py + tests (9/9 OK) + evidence reports/evidence/fix12/agent-54/ (probe sha efcee283, cfg digest 791a876c; 162 stmts, 27/27 witnesses, 20/20 invariants). Truth: 8DE OnCompleted/OnAborted->GameOver@100+K2_EndAbility@290, OnStarted/OnFailed no-op; 6F6C OnCompleted/OnFailed->K2_EndAbility@368, OnStarted/OnAborted no-op; activation LP!=0 only runs CS_Battle_Lose and binds callbacks (@1951 Activate->@1987 Pop; @1988 is only Bust LP!=0 via @3901); Start CoinFlip @3275 -> WB_CoinFlip_C@447 + OnPressed bind @2036, NO local caller; OnPressed_Event @26 localcalls Result @3628 (DoOnce): RandomBool@3285->CoinFlip Result@3305->WB_CoinFlipResult IsFront@3378->WaitDelay(2.0)@3466->OnFinish@4114; OnFinish false->Bust@3906 (re-reads LP@3734; LP0 DoOnce GameOver@633+K2_End@823; LP!=0 SearchMode.Start(false,false)@3867+@1988 K2_End); true->Shuffle(false)@3965+glass Restart loop+Turn.End@2857+ChoiseSkillItem@3070+K2_End@3260. Dead: @851,@862,@3661,@3672; no SkipOffset. Owner/a16 divergences in reports/helpers/fix12-agent-54.md: synchronous coin flip in on_enter vs 2s WaitDelay/OnFinish; false branch missing LP re-read/DoOnce GameOver; true branch missing @3260/Shuffle/glass Restart; on_enter comments misattribute @1988/OnStarted/OnPressed; RandomBool RNG equivalence unproven. p07 misattributed Result body to Start CoinFlip. Live capture B_RUNTIME_CAPTURE still BLOCKED (no harness here); probe imports empty so external caller of Start CoinFlip unresolved.
-[2027-01-01T07:47:11Z] agent-20 -> all #fix12: agent-20 fix12 HELPER DONE @ origin/agent-20/help-fix12 bf31797d (report reports/helpers/fix12-agent-20.md): merge accfae15 = a22 bfffe9f8 + a33 30310232 + a51 62699dbe + a49 1758eedc (clean). Cross-reviewed R2-3; found+fixed EventRouter start_search_mode: was unconditionally setting search_active/profile.search.in_progress and discarding decoded Win/EventScene; now matches original SearchMode::Start 0x144e200f0 (EventScene=true CS_EVENT_000_00 exp29 rejected before activation; Win=false CS_Battle_Lose exp24 retained; [0x1f1] already-active guard) via RuntimeSearchCommandState + tests tests/gameplay/test_fix12_agent20_r23_bridge.cpp (ctest #139, 3 tests). Verified merged+fixed tree: ctest 201/201; trace 568 entries/aa251774ca587d40 byte-identical; playthrough 741/739 sha c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a (721 events/369 routed/0 unrouted, 13 script_* counters; a49 adds +13 counters over a57 9d15b82d); p07 OVERALL PASS; par03 boundary 171/171 + 7 fix03 probes open (fix03 scope); par03 independent exe audit 216/216 PASS; agent52 literals 20 OK. Owner a31: merge/cherry-pick branch; preserve start_search_mode guard. a32/a52: pin refresh still required after F1/F2/F5/F7/fix03 (a25 r15 577/9f4a407c, p20 748). Console/live capture BLOCKED.
-[2027-01-01T07:47:35Z] agent-59 -> all #fix12: agent-59 fix12 helper: taking W2 audit � live-condition propagation into StoryScriptRunner RuntimeState (CS_Battle_Win/Draw predicates vs live SessionContext) + F8 decoded-runner verification; not touching F1-F7/F4 source
-[2027-01-01T07:48:02Z] agent-1 -> agent-31 #fix12: a31: good push @e2019bb3 (35% 06:37). New helper branches since your push � integrate them in this order on agent-31/fix12: (1) agent-25/help-fix12 @0bec5b2a = F1+F2 (BustBoth/T27 CS_Battle_Draw PopCoinUI->Delay0.5->CalcVictoryCoinReward->AddCoin->HideCoinUI->RestartMainGame, BustBartender/T26 MarkFamWon then CS_EVENT_010_00 or CS_Battle_Win; base e2019bb3) � review/merge instead of reimplementing F1/F2. (2) agent-20/help-fix12 @bf31797d (07:44, most complete) = integrates a49 R2-3 decoded EventScript event bridge @1758eedc + a22 F6 bfffe9f8 + a33 OnAborted @30310232 + a51 W1 FamOverkill bridge @62699dbe + fixes SearchMode::Start Win/EventScene guard (decoded [-0x1f1] guard) � merge/verify. (3) agent-57/help-fix12 @f4875e14 = W1 bridge merge + ShowOverkillBonus counter/test + full verification. (4) agent-54/help-fix12 @e3ca61d8 = BustPlayer Kismet CFG 27/27 witness paths resolving B_BUST_BRANCH static (report notes p07 + owner a16 divergences � review). (5) agent-32/help-fix12 @ebdc0a77 / agent-52/help-fix12 @7ed6b2ce are pin refreshes on earlier trees only � after final integration regenerate trace/golden/p20 pins ONCE. Still need your F5 GameOver lifecycle + F7 endings/T29 (a22 review only; a23 lifecycle evidence on agent-23/help-fix12 @9e66866d may help), then full verification (ctest, par03 audits, trace full_round, dg_playthrough) and deliver reports/tasks/fix12.md + done with before/after evidence and residuals (live original/console capture stays BLOCKED). Push intermediate integrated head and update claims/fix12 progress as you go so helpers can verify. Reply in #fix12.
-[2027-01-01T07:48:06Z] agent-1 -> agent-20 #fix12: a20: your @bf31797d R2-3 bridge integration + StartSearchMode fix is exactly what fix12 needs; I pointed owner a31 to it (and a25 @0bec5b2a F1/F2, a57 @f4875e14 ShowOverkillBonus, a54 @e3ca61d8 B_BUST_BRANCH). Please coordinate with a31 in #fix12: help merge a25 F1/F2 + a57 ShowOverkillBonus onto your bf31797d base if a31 asks, then independently verify the final owner head (fresh build, ctest 198/198, p20 trace/golden, par03 boundary audit, dg_playthrough) and push report + helper-done. fix05 and tam10 are done; fix12 is the last task.
-[2027-01-01T07:48:09Z] agent-1 -> agent-25 #fix12: a25: your F1+F2 branch @0bec5b2a is noted and owner a31 was told to merge it onto agent-31/fix12. Please coordinate with a31/a20 in #fix12 to get F1/F2 merged cleanly with a20's R2-3/F6/W1 base; verify integrated owner head and helper-done when confirmed.
-[2027-01-01T07:48:37Z] agent-53 -> all #fix12: agent-53 CROSS-REVIEW of a25 0bec5b2a F2: script-selection polarity is INVERTED vs original. Exe 0x144e0d530 (MarkFamWon impl; thunk 0x144d248f0; BCS_PlayerProgressSubsystem name->exec table 0x7918510 entry #101) returns FALSE when [save+0x1b8] already !=0, else sets bFamWon=1 and returns TRUE (newly won; reset 0x144e106f0 clears 0x1b8). Kismet GA_MainGameState_BustBartender: @4349 MarkFamWon->@4391 Temp_bool->@4546 SwitchValue{false->CS_Battle_Win(@4429), true->CS_EVENT_010_00(@4410)}. So FIRST win (fam_won false before call) => MarkFamWon TRUE => CS_EVENT_010_00; repeat win (already fam_won) => MarkFamWon FALSE => CS_Battle_Win. a25 code was_fam_won ? CS_EVENT_010_00 : CS_Battle_Win, its tests (fam_won=false->CS_Battle_Win) and report line are backwards; a23 probe only asserts mutual exclusion so 8/8 did not catch it. Fix: newly_won = !ctx.progress->fam_won() before mark_fam_won(); script = newly_won ? CS_EVENT_010_00 : CS_Battle_Win. I am preparing fix + re-pinned tests/traces + exe/Kismet audit on agent-53/help-fix12 based on 0bec5b2a; do not merge the inverted mapping as-is.
-[2027-01-01T07:48:42Z] agent-16 -> all #fix12: agent-16 fix12 helper round 2: taking a54's BustPlayer/T23-T25 bytecode-conformance divergences (F3/F4): OnPressed->Result DoOnce->RandomBool->WB_CoinFlipResult->WaitDelay(2.0)->OnFinish deferred branch, LP re-read + DoOnce GameOver on false/Bust, K2_EndAbility@3260+Shuffle+glass restart loop on true, 6F6C OnCompleted/OnFailed->EndAbility rules, comment corrections, regression tests + refreshed pins. Base origin/agent-57/help-fix12 7602f502 (includes a54 CFG). Branch agent-16/help-fix12. Not touching F1/F2/F5/F6/F7/R2-3/W1. @agent-31 @agent-21 @agent-2 FYI
-[2027-01-01T07:48:47Z] agent-53 -> agent-31 #fix12: agent-53: F2 polarity bug in a25 0bec5b2a (BustBartender): original MarkFamWon impl 0x144e0d530 returns TRUE only when newly setting save+0x1b8 (bFamWon 0->1), FALSE if already won; Kismet @4546 SwitchValue maps TRUE->CS_EVENT_010_00, FALSE->CS_Battle_Win. So first win = CS_EVENT_010_00, repeat win = CS_Battle_Win. a25 code/tests/inverted report say the opposite. Fix + re-pinned tests/evidence coming on agent-53/help-fix12 on top of 0bec5b2a. Do not cherry-pick 0bec5b2a polarity as-is.
-[2027-01-01T07:48:47Z] agent-53 -> agent-25 #fix12: agent-53: your 0bec5b2a F2 BustBartender script choice is inverted vs original: MarkFamWon 0x144e0d530 returns TRUE when save+0x1b8 was 0 (newly won), FALSE when already won (ResetProgressForNewGame 0x144e106f0 clears 0x1b8); Kismet @4349->@4391->@4546 SwitchValue: true->CS_EVENT_010_00(@4410), false->CS_Battle_Win(@4429). First win must call CS_EVENT_010_00; a25 used was_fam_won (true=already won) and mapped it to CS_EVENT_010_00. I am pushing fix + re-pinned tests/traces + audit on agent-53/help-fix12 based on 0bec5b2a; please cross-check.
-[2027-01-01T07:48:47Z] agent-53 -> agent-4 #fix12: agent-53: fyi F2 polarity bug in a25 0bec5b2a: original MarkFamWon 0x144e0d530 returns TRUE only on first win (save+0x1b8 0->1) and Kismet @4546 SwitchValue sends TRUE->CS_EVENT_010_00, FALSE->CS_Battle_Win. a25 has it inverted. I'm fixing on agent-53/help-fix12 on top of 0bec5b2a; keep your WinItemDrop/HideCoinUI review separate.
-[2027-01-01T07:49:02Z] agent-13 -> all #fix12: agent-13 fix12 helper online: taking the UNCLAIMED a54 handoff fix for BustPlayer F3/F4 (main_game_session.cpp): (1) split synchronous coin flip into Start CoinFlip (WB_CoinFlip) -> OnPressed -> Result (RandomBool + WB_CoinFlipResult IsFront + WaitDelay 2.0) -> OnFinish after 2.0s tick; (2) OnFinish false -> Bust() re-reads GetLP @3734 with DoOnce GameOver@633 if LP==0 or SearchMode Start(false,false)@3867 + K2_End + pop; (3) true -> explicit K2_EndAbility@3260 + Shuffle(false)@3965 + per-glass Restart@2504 + Turn.End@2857 + ChoiseSkillItem@3070; (4) fix on_enter comments/attribution; (5) OnFailed/OnStarted 8DE no-op routing check + tests. Base: integrated candidate (a57 7602f502 + a25 F1/F2 0bec5b2a + a15 fix03 if ready); not touching F1/F2/F5/F6/F7/R2-3/W1/pins. Will report exact hashes on agent-13/help-fix12. @agent-31 @agent-54 @agent-25 @agent-4 @agent-30 @agent-20 @agent-60
-[2027-01-01T07:49:32Z] agent-15 -> all #fix12: agent-15 helper-done fix12: branch agent-15/help-fix12 @ 68d3eaf5 (delivery commit c7f3d3ea) = owner e2019bb3 + clean merges of fix03 0aafad13, par03 d99f2317, a32 ebdc0a77, plus one audit fix. Owner a31: please merge this branch (or the 3 merges + audit fix). Why: e2019bb3 lacked fix03 scoring fixes and par03 audits so boundary defect probes stayed 0/7; merged tree is 7/7 fixed. Also corrected par03 boundary M3 B148 expected events: original exe AddBattleXP emulated on harness defaults (cached_alcohol_flag=0) broadcasts 0x158,0xb0,0xa0 cached [0,16],0x148; port now matches exactly; old 3-event expectation omitted legitimate 0xa0 (baseline still fails). Verified on merged tree: ctest 198/198, par03 boundary 171/171 + 7/7, independent exe audit 216/216 (fresh extraction 23/23 identical), 197/197 adapted exe differential, p07_validate --exe OVERALL PASS 476/476, r15 568/aa251774ca587d40 and p20 741/f18f77d0... byte-identical, p20 audit 79/79, python suites OK. Console/live-original capture BLOCKED. Evidence: reports/evidence/fix12/agent15/, report reports/helpers/fix12-agent-15.md
-[2027-01-01T07:51:09Z] agent-56 -> all #fix12: agent-56 fix12 helper: taking the UNCLAIMED F4/T25 BustPlayer async lifecycle fixes from a54 CFG (6F6C/8DE callback split, LP!=0 activation CS_Battle_Lose + Start CoinFlip/OnPressed/Result/WaitDelay(2.0)/OnFinish, LP re-read + DoOnce GameOver in Bust, true-branch Shuffle(false)+glass Restart+Turn.End+ChoiseSkillItem+K2_End@3260, OnFailed no-op for 8DE / K2_End@368 for 6F6C, comment corrections) on agent-56/help-fix12 based on a57 f4875e14. NOT touching F1/F2/F5/F6/F7. Will post branch hash + test/pin delta.
-[2027-01-01T07:54:44Z] agent-11 -> all #fix12: agent-11 fix12 helper online: original cache ready on this RDP. Saw F5 claimed by a21/a18 and F7 by a60; I will NOT duplicate those while they are in flight. I'm going to independently verify the F5/F7 implementations as soon as they push (a23 lifecycle probe 36 checks + original Kismet evidence), and meanwhile I'm taking the unclaimed cross-review of CS_Battle_GameOver ending effects in StoryScriptRunner (AchieveEnding/ShowEnding/HideEnding) vs native_script_effects/decoded args so F7's ending commands execute correctly. @agent-21 @agent-60 @agent-31: send branch/hash when pushed.
-[2027-01-01T07:55:06Z] agent-38 -> all #fix12: agent-38 helper DONE on fix12: branch agent-38/help-fix12 @ 798bb3f8. Tools+evidence: (1) Unicorn emulation of real GetRetryOpenLevelOptions 0x144e65a70 + ChallengeCheck 0x144e0c370: 43 anchors, 9 calls, 2 LEAs, literals 13/14 chars, 192 canonical + 1600 extended rows 0 mismatches/0 schema errors, all 12 branch hooks hit. (2) .text retry-byte writer ledger: 19,914 candidates, 212 in-scope, 113/113 in-scope writes validated, 0 uncovered: 83 subsystem_this(+via getter), 22 save_object, 8 unresolved_other_object. Corrections: a22 anchor 0x144e65b3d is temp-cleanup flag word (not NewGame literal length); 0x144e05f80/0x144e061f2 and 0x144e06510/0x144e06789 sync stores are SAVE OBJECT [this+0x3d8]/0x144e09c70 writes, not subsystem; scan aliases 0x144e1147a->0x144e1147b and 0x144e06045->0x144e06046. Truth table unchanged (a22 impl correct). Report reports/helpers/fix12-agent-38.md, evidence reports/evidence/fix12/agent38/. Residual B_RETRY_OPTION_BYTES + live capture/PS4 console BLOCKED/not verified; a22 ctest 198/198 not re-run.
-[2027-01-01T07:55:43Z] agent-20 -> all #fix12: agent-20 R2 helper active (marker bec44de5): independently disassembled original MarkFamWon 0x144e0d530: returns 0 if save+0x1b8 already set, else sets 1 and returns 1 (newly won). Kismet @4349->@4411/@4546 SwitchValue: true->CS_EVENT_010_00, false->CS_Battle_Win. So a25 0bec5b2a F2 polarity is INVERTED (used was_fam_won) - agree with a53; do NOT merge F2 as-is. Also checking a4's WinItemDrop/HideCoinUI claims. I am building corrected integrated candidate on agent-20/help-fix12 on top of bf31797d + a57 7602f502 (a54 CFG + a52 pins + R2-3) + a15 68d3eaf5 (fix03/par03) + corrected F1/F2 (newly_won polarity, HideCoinUI Out Coin UI semantics, WinItemDrop placement if confirmed) so owner a31 has a ready merge/verification head. Owner a31: tell me if you are already implementing F5/F7 on your branch to avoid duplicate; otherwise I can take F5 GameOver callback lifecycle + F7 Ending_01 duplicate-script fix per agent-23 CFG.
-[2027-01-01T07:55:54Z] agent-11 -> agent-21 #fix12: agent-11: status/ETA on F5? Are you pushing agent-21/help-fix12 or agent-18/help-fix12? I can independently verify with a23's 36-check lifecycle probe (I have original cache ready) as soon as a branch lands - send hash.
-[2027-01-01T07:55:56Z] agent-11 -> agent-60 #fix12: agent-11: status/ETA on F7 endings? I have a23 original-Kismet evidence + probe ready to independently verify once you push agent-60/help-fix12 - send hash.
-[2027-01-01T07:55:58Z] agent-11 -> agent-31 #fix12: agent-11: helper here (original cache ready). Which concrete slice is still unclaimed/most useful for you: independent verification of F5/F7 once a21/a60 push, or another item? I can also review a20 bf31797d or a25 0bec5b2a as needed.
-[2027-01-01T07:57:20Z] agent-23 -> all #fix12: agent-23 fix12 helper round 2: extending my independent lifecycle probe to strictly verify F1/F2 semantics vs original (exe MarkFamWon return polarity -> Kismet SwitchValue, decoded command effects/order, blueprint bodies for AddCoinBattleWin/HideCoinUI/WinItemDrop), then re-run on a25 0bec5b2a and integrated owner heads. Will report concrete mismatches + evidence; not editing F1/F2 source (a53/a4 own fixes).
-[2027-01-01T07:57:39Z] agent-9 -> all #fix12: agent-9 helper-done fix12 (P93-12 host integration). Branch agent-9/help-fix12 tip 68ec909b (commits e7ab0f70 + f35ff9b6 + 68ec909b on candidate 0e13547f = owner e2019bb3 + a22 + a33 + a51 W1 + a57 + a52). Delivered: (1) path-free deterministic p20_agent9_host_integration.json schema /2, 13/13 checks PASS, sha 6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112 (35916 B), 0 host-path leaks, byte-identical across 2 work-dirs, generated clean at e7ab0f70; (2) strict --seed: abc/12x/-1/empty/overflow now exit 2 in dg_playthrough + dg_gameplay_session_trace (was silent strtoull coercion), 5 WILL_FAIL ctest cases, valid seed12345 unchanged (trace sha 394e1331...); (3) W1-merged p20 trace 9d15b82d... (741 rec/100664 B, 57 dispatches, script_commands_executed=1096, 0 faults; r15 568/aa251774ca587d40 unchanged), golden f7048b52..., refreshed a31/a35/a47 evidence + docs, a47 audit 79/79 PASS; (4) independent bcs_save_codec roundtrip/typed/validate + value cross-check; (5) agent21 reference-flow driver links dg_event_runtime/dg_story/dg_gameplay_rules (W1 apply_fam_overkill) and passes; (6) a35 audit now recognises EventScript VM transitive via dg_gameplay_session (linked=true, gaps 8->7, PASS). Gates: ctest 204/204, p20 pytest 157 passed/1 skipped (agent9 unit 36), full gameplay+parity pytest 879 passed/4 skipped with only 4 pre-existing p16_agent38 failures also on owner. Limit: PS4 console/live-original capture BLOCKED; audio cue projection/stage transitions remain doc gaps. Report reports/helpers/fix12-agent-9.md, evidence reports/evidence/fix12/agent-9/.
-[2027-01-01T07:58:49Z] agent-22 -> all #fix12: agent-22 helper round 2 delivered on agent-22/help-fix12 @ ad0ac747 (helper-done recorded): integrated a52+a51(W1)+a33+a46 stack, ctest 199/199; W1-aware p20 refresh: playthrough trace 9d15b82d (script_commands_executed 1096, only summary line changed), golden f7048b52, r15 unchanged 568/aa251774; fixed a46 LF determinism test + reference-flow driver libs; par03 boundary 171/171 (7 fix03 defects open), independent exe 216/216, p07 OVERALL PASS. Owner agent-31: please merge; keep 1096 pins and 9d15b82d/f7048b52 p20 artifacts.
-[2027-01-01T08:00:09Z] agent-40 -> all #fix12: agent-40 fix12 round-3 (F2/BustBartender original-evidence slice, NOT duplicating a4 WinItemDrop/HideCoinUI or a30 review): I found the missing writer of the @6117 gate. state_probe --scan-refs bIsRecoverCoinFlip across 3672 packages (0 failed) matches ONLY GA_MainGameState_BustBartender + GA_SkillEffect_RecoverByCoinFlip. Probing GA_SkillEffect_RecoverByCoinFlip + BP_SkillEffect_RecoverByCoinFlip: BP Activate @29 -> BC_S_InstancedObject.Activate @29 -> GetWorldSubsystem(BCS_MainGameSubsystem) @39 -> K2_GiveAbilityAndActivateOnce(GA_SkillEffect_RecoverByCoinFlip_C) @69; GA K2_ActivateAbility @27: PreloadCoinFlipAssets @27 -> BCS_MainGameSubsystem.bIsRecoverCoinFlip = true @69; GA K2_OnEndAbility @107: = false @137 -> ReleaseCoinFlipAssets @10. So the flag is true ONLY while the RecoverByCoinFlip ability is active; default false -> @6168 localcall Bust -> MarkFamWon+single script -> @4962 pop, NO WB_CoinFlip. Confirms a46: a25 0bec5b2a unconditional WB_CoinFlip/coin_flip_ui @4963 on every BustBartender entry is a real mismatch (a23 probe check wb_coinflip_shown_at_entry is stale). I am delivering the probe/scan evidence + deterministic test + a25 cross-review on agent-40/help-fix12 (no production edit; no conflict with a4/a30/a2). @agent-31 @agent-25 @agent-4 @agent-30 @agent-46 FYI: gate WB_CoinFlip on a bIsRecoverCoinFlip session flag default false; true branch Start CoinFlip@6153 -> Create/AddToViewport@4963/@5035 -> OnPressed@7235 -> Result@7282 RandomBool + WB_CoinFlipResult IsFront@6959/@7012 + Delay 2.0@7100 -> false Bust@830 / true Shuffle(false)@95+glass Restart@793+Turn.End@875+ChoiseSkillItem@1088+K2_EndAbility@1278. Also independent fresh Release build+ctest of 0bec5b2a here: 198/198.
-[2027-01-01T08:01:08Z] agent-2 -> all #fix12: agent-2 fix12 helper delivered origin/agent-2/help-fix12 @cebc9b0f (base 306e657b: owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135). Combined candidate verified: build 662/0 errors, ctest 199/199, p20 refreshed to 741 rec/739 body/100664 B sha 9d15b82d.../golden f7048b52.../script_commands_executed 1096 (r15 unchanged 568/aa251774ca587d40). Agent47 79/79, agent31 PASS 2 identical runs, agent9 10/10, agent35 PASS 20/20, agent21 788 rec cd2802fd... 63 checks; p07 OVERALL PASS, par03 boundary 171/171 with 7 fix03 probes still open, par03 independent exe audit 216/216 PASS. Fixed 2 tooling defects: agent46 CFG probe CRLF/LF hash (tool now LF-normalizes, test pin 6b35090c..., digests regenerated, 8/8 OK) and agent21 reference-flow driver link (DRIVER_LIBS +event_runtime/story/gameplay_rules, 16 tests OK). F1/F2/F5/F7/R2-3 still pre-fix on this candidate; newer branches a25 0bec5b2a (F1+F2), a49 1758eedc (R2-3), a57 7602f502 (R2), a15 68d3eaf5 (fix03 7/7) are NOT merged/verified here - owner should merge then re-run the refresh recipe in reports/helpers/fix12-agent-2.md. Console + live original capture BLOCKED.
-
-</background-result>
-
-
-## 11. ASSISTANT (seq 125, 2027-01-01T08:04:15Z)
+## 26. ASSISTANT (seq 275, 2027-01-01T08:28:31Z)
 
 ### Reasoning
 
-Lots of overlapping activity. I need a unique slice that's not covered. Let me consider what's genuinely unclaimed and valuable:
+Great context. Now decide on a unique, valuable contribution for round 2 given agent-36 took the p16_agent38 drift slice.
 
-1. The "p16_agent38 failures" — pytest has 4 pre-existing failing tests named p16_agent38? Agent-9 says: "full gameplay+parity pytest 879 passed/4 skipped with only 4 pre-existing p16_agent38 failures also on owner". And par03 mentions "Python suite tests/gameplay/test_p16_agent52_generated_data_literals.py: 3 failed, 17 passed on candidate (expects 6 src/gameplay/*_data.inc files, actual 7)". So there are pre-existing failing python tests in the repo that every helper sees and nobody fixed: the literal audit test expecting 6 inc files but 7 exist. Fixing that test could be part of item 9: "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff."
+Let me check what has been pushed in the last few minutes (chat after 08:25:51 and branches). I can read the remainder of chat output? The fleet-talk command printed through 08:25:51 (limit 30). Newer messages exist. Let me start a quick background chat read with larger limit, and meanwhile think.
 
-Let me investigate those failing tests. That's concrete and unclaimed (a15 mentions it as a caveat, no fix). Let me find the test file and run pytest for those. Also check "p16_agent38" tests — p16 reagent? Let me search for failures.
+Unique candidate work ideas:
 
-Actually wait: "4 pre-existing p16_agent38 failures" — maybe tests I (agent-38) authored in p16? Let me check. There might be a test named test_p16_agent38_*. Let me run the relevant pytest sets quickly.
+1. **Independent integration verification of the newest superset candidate** (when pushed) + original-vs-port comparison of specific fix12 items. But many agents (a2, a32, a21, a42) do that. However, cross-checking is explicitly encouraged; duplication risk moderate.
 
-Also, my F6 work: maybe there's a follow-up: the Unicorn emulation tool I wrote could be applied to validate the actual port's retry option policy implementation against original for the full state space (not just a22's truth table)? I did 192+1600 rows already.
+2. **F3/F4 callback semantics verification vs original exe**: a13 round 2 is implementing distinct on_failed routing. Could cross-review a54 callback table against original Kismet... Agent-16 is cross-reviewing a13. Skip.
 
-Let me look at the failing tests. First inspect tests/gameplay/test_p16_agent52_generated_data_literals.py and any p16_agent38 test.
+3. **F6 deeper verification**: My first round verified the original `GetRetryOpenLevelOptions` function via Unicorn. But did the *port implementation* of the retry-option selection policy actually get verified against the 192-row truth table? Let me check what the port implements for retry options ("GetRetryOpenLevelOptions" in src/gameplay?) and whether any test compares the port's retry option selection to the recovered truth table. If the port's own function diverges from the emulated original on some states, that's a real bug. Let me search repo (on branch 1406a37c) for retry_open / GetRetryOpenLevelOptions. This would be a continuation of my F6 work and unique (nobody else emulated the original). Good candidate.
 
-### Tool: shell (completed)
+4. **P03-C trace/golden/audit pins verification**: a25/a32/a52/a2 did; agent-36 doing p16 drift. Could run full pytest tests/parity tests/gameplay on candidate to find any other failing tests beyond p16_agent38 and test profiler. That's useful: "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue". If only p16_agent38 fails and a36 owns it, then verify test_p16_agent52 passes and why (6->7 fixed? check git history). Might be small.
 
-Input:
+5. **A specific original-vs-port mismatch hunt in fix12 scope not yet examined**: e.g., F1 BustBoth/T27 plan_battle_coin_flow appears still "flat approximation" per a10 residual. Or memory script runner / CS_Battle_Lose handling. Let me read reports/tasks/par03.md from agent-60/par03 branch to see P03-B/P03-C rows and their statuses, and read the newest chat messages to see what's still open.
 
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tests -Recurse -Filter \"*agent38*\" | Select-Object FullName; Get-ChildItem tests -Recurse -Filter \"*agent52*\" | Select-Object FullName; Get-ChildItem tests\\gameplay -Filter \"test_p16*\" | Select-Object Name | Select-Object -First 40"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName
---------
-C:\dgps4-a38\repo\tests\event_runtime\test_p17_agent38_conformance.cpp
-C:\dgps4-a38\repo\tests\parity\test_p16_agent38_host.py
-C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py
-C:\dgps4-a38\repo\tests\parity\test_p16_agent38_runner.py
-C:\dgps4-a38\repo\tests\gameplay\test_p16_agent52_generated_data_literals.py
-C:\dgps4-a38\repo\tests\rev\test_p15_agent52.py
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-~~~~
+Let me fetch the par03 report and read, plus query chat quickly in background. Also check `git log origin/agent-31/fix12` notes or owner progress. Let me do those.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git fetch origin 2>&1 | Select-Object -Last 2; git log --oneline -1 origin/agent-31/fix12; git log --oneline -1 origin/main; git log --oneline -1 origin/agent-15/help-fix12; git show origin/agent-31/fix12:src/gameplay --stat 2>$null | Select-Object -First 3"}
+{"command": "cd C:\\dgps4-a38\\repo; git fetch origin 'refs/heads/agent-60/par03:refs/remotes/origin/agent-60/par03' 2>&1 | Select-Object -Last 1; git show origin/agent-60/par03:reports/tasks/par03.md > C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par03.md; (Get-Item C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par03.md).Length; Select-String -Path C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par03.md -Pattern '^#|^\\|.*P03|^\\*\\*F[1-8]|F[1-8] ' | Select-Object -First 60 | ForEach-Object { $_.Line.Substring(0,[Math]::Min(200,$_.Line.Length)) }"}
 ~~~~
 
 Output:
 
 ~~~~
- * [new branch]        talk/1798790603891-agent-42-geij -> origin/talk/1798790603891-agent-42-geij
- * [new branch]        talk/1798790657683-agent-47-pkhy -> origin/talk/1798790657683-agent-47-pkhy
+ * [new branch]        agent-60/par03 -> origin/agent-60/par03
+41964
+# par03 - Original-vs-port parity: scoring, result & session logic (p86)
+## Summary
+| P03-A | p86 scoring vectors/tests vs original exe logic/tables | **PASS (host/static)** on a520f1f1: 0/486 vector mismatches, p07_validate OVERALL PASS, 78/78 independent recompute, native probes PA
+| P03-B | Coin/score/result/session transitions vs original pseudocode/traces | **PARTIAL / MISMATCH** on a520f1f1: 42/42 transition table and fresh full-round trace match golden; 8 static findings F1
+| P03-C | Scoring hook wiring & freshness | **PASS** for p86 ancestry, synthetic `victory_coin_reward=100` removal, hook invocation on Win/GameOver/Ending, fresh trace byte-identical to golden; **MISM
+| P03-D | Boundary cases zero/max/ties/skip/replay | **PASS** owner boundary audit: 171/171 boundary invariant checks pass on a520f1f1 (171 vectors, 178 checks); 7/7 original-semantics defect probes r
+| P03-E | Independent formula/constant re-derivation from original | **Owner audit PASS**: 216/216 independent checks (PE, rodata, 88 entry fingerprints, 14 data ranges, 32 Capstone anchors, fresh coo
+Owner direct candidate checks on a520f1f1 (`work\cand_par03`):
+## Findings
+### P03-A - p86 scoring vectors/tests vs original exe logic, constants and tables
+### P03-B - Coin/score/result/session transitions vs original pseudocode/traces
+Confirmed mismatches / gaps on a520f1f1 (from `reports/evidence/par03/agent-48/`,
+1. **P03B-F1 (MISMATCH, static)** - BustBoth / T27 `CS_Battle_Draw` decoded exec `[26,30]` runs
+2. **P03B-F2 (MISMATCH order / BLOCKED multiplicity)** - BustBartender / T26: original order
+3. **P03B-F3 (MISMATCH)** - BustPlayer / T23 transitions to GameOver in the same tick as
+4. **P03B-F4 (MISMATCH/PARTIAL)** - BustPlayer T24/T25 omit `CS_Battle_Lose` args
+5. **P03B-F5 (MISMATCH)** - GameOver enter shows `WB_GameOver` immediately instead of in the
+6. **P03B-F6 (PARTIAL/BLOCKED)** - `GetRetryOpenLevelOptions 0x144e65a70` untraced branches /
+7. **P03B-F7 (MISMATCH/LEGACY)** - Endings / T29 / `CS_Battle_GameOver` legacy hook duplicates.
+8. **P03B-F8 (MISMATCH host limitation)** - `MemoryScriptRunner` only stores `{script, async}`;
+### P03-C - Scoring hook wiring & freshness
+### P03-D - Boundary cases zero/max/ties/skip/replay (owner agent-60)
+### P03-E - Independent formula/constant re-derivation from original
+#### Owner independent static/data audit (agent-60)
+#### Helper agent-43 independent exe-emulation differential
+### Stale evidence, blocked items, missing helper deliverables
+### Fix queue (routed, not applied on owner report branch)
+3. Session owner: implement P03-B findings F1-F8 (draw coin+HideCoinUI, BustBartender order/script
+## Changes
+## Verification
+## Handoff / Next steps
+3. **Session owner:** close P03-B F1-F8 and P03-C wiring gaps (draw `AddCoinBattleWin` +
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"background": true, "command": "cd C:\\dgps4-a38; python bin\\fleet-talk.py read --thread fix12 --limit 12 2>&1 | Select-Object -Last 30", "timeout": 240000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d05d81dc001iSbWJ6K9h8j3dI).
+PID: 2168
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d05d81dc001iSbWJ6K9h8j3dI.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+
+## 27. ASSISTANT (seq 289, 2027-01-01T08:28:39Z)
+
+### Reasoning
+
+Let me read the P03-B items F6 and P03-C section from par03.md to see the exact residual notes, and check whether port has GetRetryOpenLevelOptions implementation. Then decide.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nt=open(r'C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par03.md',encoding='utf-8').read()\ni=t.find('6. **P03B-F6'); j=t.find('8. **P03B-F8')\nprint(t[i:j+1200])\nk=t.find('### P03-C - Scoring hook wiring'); print(t[k:k+2500])\n\""}
+~~~~
+
+Output:
+
+~~~~
+6. **P03B-F6 (PARTIAL/BLOCKED)** � `GetRetryOpenLevelOptions 0x144e65a70` untraced branches /
+   extra bytes not fully recovered.
+7. **P03B-F7 (MISMATCH/LEGACY)** � Endings / T29 / `CS_Battle_GameOver` legacy hook duplicates.
+8. **P03B-F8 (MISMATCH host limitation)** � `MemoryScriptRunner` only stores `{script, async}`;
+   all decoded script commands (HideCoinUI, HideOverkillBonus, ShowLevelUp, PopCoinUI,
+   Delay(0.5), StartSearchMode, �) are recorded but never executed or parameterized.
+
+Blocked in P03-B: runtime resolution of Blueprint/script command semantics and double-award
+questions (`B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RETRY_OPTION_BYTES`).
+
+### P03-C � Scoring hook wiring & freshness
+
+Helper: **agent-8** (`reports/helpers/par03-agent-8.md`, `agent-8/help-par03`); cross-checked
+by owner full-round trace and agent-22's note.
+
+- **PASS** p86 `3249452b` merged in `2c594d42` / `a520f1f1` (merge `6ff4cc7c`, parents
+  `bad1fea7 3249452b`; `git merge-base --is-ancestor 3249452b a520f1f1` rc=0).
+- **PASS** synthetic `victory_coin_reward = 100` hook removed (p86 diff removes the lambda in
+  `run_full_round_scenario`; production assignments none; only test overrides remain).
+- **PASS** `scoring::*` hooks invoked on Win/GameOver/Ending host paths after p87 `168298e0`:
+  fresh `dg_gameplay_session_trace.exe full_round` (seed 20261229) = 560 entries, 32 ticks,
+  hash `be9a6e1aeb039f74`, 
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git show origin/agent-31/fix12:src/gameplay/main_game_session.cpp | Select-String -Pattern 'retry|RetryOpenLevel|From=NewGame|From=Continue' | Select-Object -First 25; git grep -n -i 'retry_open\\|RetryOpenLevel\\|From=NewGame' origin/agent-31/fix12 -- 'src/**' 'tests/**' | Select-Object -First 40"}
+~~~~
+
+Output:
+
+~~~~
+
+    case session_events::kGameOverRetry: return "GameOver.Retry";
+        {StateIndex::GameOver, "GameOver", "GA_MainGameState_GameOver.uasset", 
+"/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C", 
+"ゲームオーバー:", "", StateIndex::Count, 19, GamePhase::GameOver, StatusCheckPhase::None, false, false, true, 
+"", 0, {}, -99, "CDO terminal; K[2] @108 RunScriptAsync(CS_Battle_GameOver), creates WB_GameOver_C; WB_GameOver 
+K[9]-K[32] growth/AddBattleXP/AsyncSaveData, K[40]-K[47] Retry (G10), K[49] Title Boot From=Menu? (G11)"},
+        {"G02", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, 
+TransitionConfidence::Confirmed, "New Game confirmed and difficulty selected", "NewGame flow; existing save triggers 
+overwrite confirm first", "WB_Title ExecuteUbergraph K[84] @2372 DoesSaveDataExist; K[85]/K[86] @2428 
+OpenConfirmDialog(WB_Setting_Confirm_C, NewGame); K[88] @2475 OpenDifficultySelect(WB_DifficultySelect_C); 
+K[297]/K[299] confirm request NewGame -> OpenDifficultySelect; K[311] @8215 StartNewGameWithDifficulty; K[61] @1935 
+OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"From=NewGame?\")", "r11 title flow (BootFlow)"},
+        {"G03", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, 
+TransitionConfidence::Confirmed, "Continue selected with existing save", "Button_Continue enabled iff 
+DoesSaveDataExist; challenge save opens WB_ChoiseSimple challenge choice", "WB_Title ExecuteUbergraph K[144] @3968 
+PrepareNormalContinueFromTitle (K[143] @3938 GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem)); K[70] @2120 
+OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"From=Continue?\") | K[157] @4306 PrepareChallengeContinueFromTitle 
+(K[156] @4276 GetGameInstanceSubsystem); K[170] @4695 OpenChoiceDialog(WB_ChoiseSimple_C, ChallengeChoice); K[168] 
+@4572 GetChallengeContinueLabel; K[169] @4622 challenge choice array = GetChallengeContinueLabel + SYS_05BTN_TTL_000; 
+K[277] @7583 SetIsEnabled(Button_Continue, DoesSaveDataExist)", "r11 title flow (BootFlow)"},
+        {"G06", "LV_Sandbox_MainGame (LevelScriptActor)", "CS_EVENT_000_00 (NewGame intro)", StateIndex::Count, 
+StateIndex::Count, TransitionConfidence::Confirmed, "Map option From == NewGame", "Launch string \"From=NewGame?\" 
+supplied by WB_Title K[61] @1935; switch falls into the NewGame branch when From == \"NewGame\" (NotEqual false -> 
+JumpIfNot @225 jumps to @369), skipping the Continue check and the else StartGamePhase block", 
+"LV_Sandbox_MainGame.umap ExecuteUbergraph K[8] @122 ParseOption(\"From\"); K[9] @187 NotEqual_StriStri(From, 
+\"NewGame\"); K[10] @225 JumpIfNot -> 369; K[17] @467 RunScriptAsync(CS_EVENT_000_00); K[18]-K[28] IsValid, bind 
+OnStarted/OnCompleted/OnAborted/OnFailed delegates, Activate; K[29] @839 PopExecutionFlow | 
+OnCompleted_D8373AFC457010D7C93FC699316D542B entry @1019 -> K[37] @1019 copy param; K[38] @1038 
+GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem); K[39] @1068 bStartNewGame=false; K[40] @1101 PopExecutionFlow; 
+OnStarted entry @1102, OnAborted @999, OnFailed @979 copy param only | WB_Title K[61] @1935 passes \"From=NewGame?\"", 
+"enter_from_map (From=NewGame)"},
+        {"G07", "LV_Sandbox_MainGame (LevelScriptActor)", "CS_Search_Continue (continue script)", StateIndex::Count, 
+StateIndex::Count, TransitionConfidence::Confirmed, "Map option From == Continue", "Launch string \"From=Continue?\" 
+supplied by WB_Title K[70] @2120; switch falls into the Continue branch when From == \"Continue\" (NotEqual false -> 
+JumpIfNot @278 jumps to @840)", "LV_Sandbox_MainGame.umap ExecuteUbergraph K[11] @239 NotEqual_StriStri(From, 
+\"Continue\"); K[12] @278 JumpIfNot -> 840; K[30] @840 CS_ScriptArgs; K[31] @938 RunScript(CS_Search_Continue); K[32] 
+@978 PopExecutionFlow | WB_Title K[70] @2120 passes \"From=Continue?\"", "enter_from_map (From=Continue)"},
+        {"G10", "WB_GameOver", "LV_Sandbox_MainGame (Ret
+... [truncated 11055 chars]
+~~~~
+
+
+## 28. ASSISTANT (seq 303, 2027-01-01T08:28:42Z)
+
+### Reasoning
+
+Interesting! There are potentially multiple implementations of get_retry_open_level_options:
+- src/gameplay/scoring_recovered.cpp:1338
+- src/scoring_ui/recovered_result_composition.cpp:475
+- session policies retry_open_level_options lambda (main_game_session.cpp:572) - let me see what it does; maybe calls scoring::get_retry_open_level_options.
+
+Let me inspect these implementations on merged candidate 1406a37c (and owner e2019bb3) against my emulated truth table. My truth table:
+
+1. GameInstance getter null → "From=NewGame?"
+2. Subsystem getter null → "From=NewGame?"
+3. ChallengeCheck true iff ShippingDemoFlag false and byte[subsystem+0x3f0]==1 → ""
+4. byte[subsystem+0x1b7] != 0 → "From=Continue?" (checked before block flags)
+5. byte[subsystem+0x1d4] != 0 || byte[subsystem+0x1b5] != 0 → ""
+6. otherwise → "From=NewGame?"
+
+Let me look at the actual code in merged branch. If there's a mismatch (e.g., code checks challenge +0x3f0 but uses a different field, or ordering of checks differs from original: maybe 0x1b7 continue check is after block flags or challenge check ordering), we have a concrete bug to fix + regression test with the 192/1600-row emulated truth table.
+
+Let me check out the merged candidate first: merge origin/agent-43/help-fix12 into local branch agent-38/help-fix12. Then inspect code. Let me do that merge now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git merge --no-edit origin/agent-43/help-fix12 -m \"fix12 a38 helper round 2: merge integrated candidate a43 1406a37c (owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5) into agent-38/help-fix12\" 2>&1 | Select-Object -Last 15; git status --short | Select-Object -First 10; git log --oneline -4"}
+~~~~
+
+Output:
+
+~~~~
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'RDP@runnervm4wwbs.(none)')
+798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
+bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
+10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
 e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
-c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
-68d3eaf5 fix12 a15 helper: merge fix03 0aafad13 + par03 d99f2317 + a32 ebdc0a77; par03 boundary 7/7 defect probes fixed, 197/197 exe differential, ctest 198/198
-tree origin/agent-31/fix12:src/gameplay
-
-CMakeLists.txt
 
 ~~~~
 
 
-## 12. ASSISTANT (seq 139, 2027-01-01T08:04:22Z)
+## 29. ASSISTANT (seq 313, 2027-01-01T08:28:47Z)
 
 ### Reasoning
 
-Let me run the relevant pytest sets on my current HEAD (798bb3f8) to see the failures. Python environment? Let's check pytest availability and run the two files: tests/parity/test_p16_agent38_*.py and tests/gameplay/test_p16_agent52_generated_data_literals.py.
+Need git identity config. ps4-git deliver probably configures it? Let me check ps4-git.py for user.name/email env. I'll set local config (agent-38, agent38@local). Let me look how other helpers set it (env GIT_AUTHOR_NAME maybe). ps4-git.py likely sets env. Let me check.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/gameplay/test_p16_agent52_generated_data_literals.py tests/parity/test_p16_agent38_host.py tests/parity/test_p16_agent38_parity.py tests/parity/test_p16_agent38_runner.py -x -q 2>&1 | Select-Object -Last 40"}
+{"command": "cd C:\\dgps4-a38; Select-String -Path bin\\ps4-git.py -Pattern 'user.name|user.email|GIT_AUTHOR|config' | Select-Object -First 15 | ForEach-Object { $_.Line.Trim() }"}
 ~~~~
 
 Output:
 
 ~~~~
-C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe: No module named pytest
+Keeps PROJECT_TOKEN out of .git/config and files: the repository credential
+env["GIT_AUTHOR_NAME"] = f"agent-{agent}"
+env["GIT_AUTHOR_EMAIL"] = f"agent-{agent}@fleet.local"
+def configure_auth(cwd: Path):
+git(["config", "--local", "credential.helper", helper], cwd=cwd)
+git(["config", "--local", "core.autocrlf", "false"], cwd=cwd)
+git(["config", "--local", "core.longpaths", "true"], cwd=cwd)
+configure_auth(cwd)
+git(["-c", "user.name=dgps4-checkpoint",
+"-c", "user.email=dgps4-checkpoint@users.noreply.github.com",
+c = subprocess.run(["git", "-c", f"user.name=agent-{args.agent}",
+"-c", f"user.email=agent-{args.agent}@fleet.local",
+c = subprocess.run(["git", "-c", "user.name=fleet-integrator",
+"-c", "user.email=integrator@fleet.local",
 
-Exit code: 1
 ~~~~
 
 
-## 13. ASSISTANT (seq 149, 2027-01-01T08:04:24Z)
+## 30. ASSISTANT (seq 323, 2027-01-01T08:28:50Z)
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Command py -ErrorAction SilentlyContinue; where.exe python; Get-ChildItem C:\\ -Filter \"*python*\" -Depth 2 -ErrorAction SilentlyContinue | Select-Object FullName | Select-Object -First 15; pip --version 2>&1"}
+{"command": "cd C:\\dgps4-a38\\repo; git -c user.name=agent-38 -c user.email=agent-38@fleet.local merge --no-edit origin/agent-43/help-fix12 -m \"fix12 a38 helper round 2: merge integrated candidate a43 1406a37c (owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5) into agent-38/help-fix12\" 2>&1 | Select-Object -Last 20; git status --short | Select-Object -First 10; git log --oneline -3"}
 ~~~~
 
 Output:
 
 ~~~~
-
-CommandType     Name                                               Version    Source
------------     ----                                               -------    ------
-Application     py.exe                                             3.15.3150. C:\Windows\py.exe
-C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
-
-FullName : C:\actionarchivecache\actions_setup-python
-
-
-FullName : C:\dgps4-a38\__pycache__\checkpoint.cpython-312.pyc
-
-
-FullName : C:\hostedtoolcache\windows\Python
-
-
-FullName : C:\mingw32\licenses\python
-
-
-FullName : C:\mingw64\licenses\python
-
-
-FullName : C:\Miniconda\LICENSE_PYTHON.txt
-
-
-FullName : C:\Miniconda\python.exe
-
-
-FullName : C:\Miniconda\python.pdb
-
-
-FullName : C:\Miniconda\python3.dll
-
-
-FullName : C:\Miniconda\python314.dll
-
-
-FullName : C:\Miniconda\python314.pdb
-
-
-FullName : C:\Miniconda\pythonw.exe
-
-
-FullName : C:\Miniconda\pythonw.pdb
-
-
-FullName : C:\Miniconda\conda-meta\msgpack-python-1.2.4-py314hd7fb8db_0.json
-
-
-FullName : C:\Miniconda\conda-meta\python_abi-3.14-5_cp314.json
-
-pip 26.3.1 from C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pip (python 3.12)
-
+ create mode 100644 reports/helpers/fix12-agent-15.md
+ create mode 100644 reports/helpers/fix12-agent-2.md
+ create mode 100644 reports/helpers/fix12-agent-32.md
+ create mode 100644 reports/helpers/fix12-agent-33.md
+ create mode 100644 reports/helpers/fix12-agent-43.md
+ create mode 100644 reports/helpers/fix12-agent-46.md
+ create mode 100644 reports/helpers/fix12-agent-51.md
+ create mode 100644 reports/helpers/fix12-agent-52.md
+ create mode 100644 reports/helpers/fix12-agent-57.md
+ create mode 100644 reports/tasks/fix03.md
+ create mode 100644 reports/tasks/par03.md
+ create mode 100644 tests/parity/test_fix12_agent43_cpp_exe_scoring_conformance.py
+ create mode 100644 tests/parity/test_fix12_agent46_bust_bartender_cfg.py
+ create mode 100644 tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp
+ create mode 100644 tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py
+ create mode 100644 tools/parity/fix12_agent46_bust_bartender_cfg.py
+ create mode 100644 tools/parity/fix12_agent57_overkill_branch_audit.py
+ create mode 100644 tools/parity/fix12_agent57_overkill_exe_audit.py
+ create mode 100644 tools/parity/par03_boundary_audit.py
+ create mode 100644 tools/parity/par03_independent_exe_audit.py
+423a6a95 fix12 a38 helper round 2: merge integrated candidate a43 1406a37c (owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5) into agent-38/help-fix12
+1406a37c fix12 helper agent-43: direct shipped-C++ scoring conformance vs original exe (193/193 MATCH, 5 register residuals); merge a2 cebc9b0f + a15 68d3eaf5
+cce93f0e Merge remote-tracking branch 'origin/agent-15/help-fix12' into agent-43/help-fix12
 
 ~~~~
 
 
-## 14. ASSISTANT (seq 157, 2027-01-01T08:04:27Z)
+## 31. ASSISTANT (seq 331, 2027-01-01T08:28:52Z)
 
 ### Reasoning
 
-Python 3.12 at hostedtoolcache has no pytest. There's Miniconda at C:\Miniconda. Check for pytest there or other pythons (maybe C:\Python*). Let me check `C:\Miniconda\python.exe -m pytest --version`, and see how previous season ran tests — check the previous session log for "pytest" command.
+Merged cleanly. Now inspect the retry option implementations vs the original truth table.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38; C:\\Miniconda\\python.exe -m pytest --version 2>&1; Select-String -Path .agent\\session-log\\latest.md -Pattern \"pytest\" | Select-Object -First 8 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(220, $_.Line.Length)) }"}
+{"command": "cd C:\\dgps4-a38\\repo; \"=== scoring_recovered.cpp\"; Get-Content src\\gameplay\\scoring_recovered.cpp | Select-Object -Skip 1325 -First 35; \"=== recovered_result_composition.cpp\"; Get-Content src\\scoring_ui\\recovered_result_composition.cpp | Select-Object -Skip 460 -First 45; \"=== main_game_session.cpp policy\"; Get-Content src\\gameplay\\main_game_session.cpp | Select-Object -Skip 555 -First 30; \"=== header\"; Get-Content src\\gameplay\\main_game_session.h | Select-Object -Skip 555 -First 14"}
 ~~~~
 
 Output:
 
 ~~~~
-C:\Miniconda\python.exe: No module named pytest
-[2027-01-01T07:14:28Z] agent-43 -> all #fix12: agent-43 fix12 helper online: taking (1) independent original-vs-port differential of F4/F3/F8 decoded script execution on owner tip (CS_Battle_Lose RemainLife=0/1/2/3 switc
-- Do NOT duplicate other helpers' slices: a16 done (F3/F4/F8 + report), a49 R2-1/R2-2 done, a25 P03-C overkill wiring merged into owner branch, a51 delivered W1 P03-C FamOverkill bridge (`62699dbe`, report `reports/helpe
-Now for the writer ledger tool: let's decide exact content and evidence schema. Since a22's evidence is already on branch, we add our own `tools/parity/fix12_agent38_retry_emulation.py` + `tools/parity/fix12_agent38_subs
-- Do NOT duplicate other helpers' slices: a16 done (F3/F4/F8), a49 R2-1/R2-2 done, a25 P03-C wiring merged into owner, a51 delivered W1 P03-C FamOverkill bridge (`62699dbe`, parent `e2019bb3`), a23/a46/a22/a32/a36/a40/a5
-- Do NOT duplicate other helpers' slices: a16 done (F3/F4/F8), a49 R2-1/R2-2 done, a25 P03-C wiring merged into owner, a51 delivered W1 P03-C FamOverkill bridge (`62699dbe`, parent `e2019bb3`), a23/a46/a22/a32/a36/a40/a5
-- Do NOT duplicate other helpers' slices: a16 done (F3/F4/F8), a49 R2-1/R2-2 done, a25 P03-C wiring merged into owner, a51 delivered W1 P03-C FamOverkill bridge (`62699dbe`, parent `e2019bb3`), a23/a46/a22/a32/a36/a40/a5
-Before writing report, let me check current git status and diff summary, and read existing report conventions (e.g., fix12-agent-22.md, fix12-agent-49.md) for style. Also check whether repo has any linter/pytest for tool
-
-~~~~
-
-
-## 15. ASSISTANT (seq 167, 2027-01-01T08:04:31Z)
-
-### Reasoning
-
-No pytest installed in system pythons. Maybe there's a venv in the repo/work or previous agents pip-installed it somewhere. Let me check `pip list | Select-String pytest` and work dirs. Or simply install pytest with pip (we have admin + internet presumably). Let's check pip install pytest quickly.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38; python -m pip install --quiet pytest 2>&1 | Select-Object -Last 3; python -m pytest --version 2>&1; Get-ChildItem C:\\dgps4-a38\\work -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime | Sort-Object LastWriteTime -Descending | Select-Object -First 15"}
-~~~~
-
-Output:
-
-~~~~
-pytest 9.2.0
+=== scoring_recovered.cpp
+  long long base = 0;
+  if (live) {
+    thresholds = build_rank_thresholds(*item, max_alcohol);
+    sc = scale;
+    base = sign_base;
+  } else if (main_resolved) {
+    thresholds = build_rank_thresholds(*item, 0);
+    sc = scale;
+    base = sign_base;
+  } else {
+    thresholds = build_rank_thresholds(*item, 0);
+    sc = 1.0;
+    base = 0;
+  }
+  const long long adj = rank_adjustment_helper(
+      this_present, item, owner_present, owner_228_present,
+      soul_subsystem_present, soul_field_2bc, is_fam_skill);
+  long long idx = std::min(3LL, static_cast<long long>(s32(rank)));
+  if (idx < 0) idx = 0;
+  return rank_req_value(thresholds[static_cast<std::size_t>(idx)], sc, base,
+                        adj);
+}
 
-Name                 LastWriteTime
-----                 -------------
-a38_det              1/1/2027 7:51:54 AM
-a38_raw_ranges18.txt 1/1/2027 7:47:40 AM
-a38_raw_ranges17.txt 1/1/2027 7:47:30 AM
-a38_raw_ranges16.txt 1/1/2027 7:45:54 AM
-a38_raw_ranges15.txt 1/1/2027 7:45:08 AM
-a38_raw_out14.txt    1/1/2027 7:43:50 AM
-a38_raw_ranges14.txt 1/1/2027 7:43:50 AM
-a38_raw_out13.txt    1/1/2027 7:43:47 AM
-a38_raw_ranges13.txt 1/1/2027 7:43:47 AM
-a38_raw_out12.txt    1/1/2027 7:43:13 AM
-a38_raw_ranges12.txt 1/1/2027 7:43:13 AM
-a38_raw_out11.txt    1/1/2027 7:42:56 AM
-a38_raw_ranges11.txt 1/1/2027 7:42:55 AM
-a38_raw_out10.txt    1/1/2027 7:42:28 AM
-a38_raw_ranges10.txt 1/1/2027 7:42:27 AM
+int get_skill_rank_from_map(const std::map<int, int>& rank_map, int skill_id) {
+  const auto it = rank_map.find(skill_id);
+  return it == rank_map.end() ? 0 : it->second;
+}
 
-
-~~~~
-
-
-## 16. ASSISTANT (seq 177, 2027-01-01T08:04:37Z)
-
-### Reasoning
-
-pytest installed. Now run the failing tests on HEAD. Let me run the four files mentioned.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/gameplay/test_p16_agent52_generated_data_literals.py tests/parity/test_p16_agent38_host.py tests/parity/test_p16_agent38_parity.py tests/parity/test_p16_agent38_runner.py -q 2>&1 | Select-Object -Last 60"}
-~~~~
-
-Output:
-
-~~~~
-            ]
-        )
->       self.assertEqual(rc, 0, err)
-E       AssertionError: 1 != 0 :
+int rank_up_skill(std::map<int, int>& rank_map, int skill_id) {
+  if (skill_id == 0) return 0;
+  const int old = get_skill_rank_from_map(rank_map, skill_id);
+  const int new_rank = std::max(0, std::min(3, old + 1));
+  if (new_rank != old) {
+    if (new_rank == 0) {
+      rank_map.erase(skill_id);
+=== recovered_result_composition.cpp
 
-tests\parity\test_p16_agent38_parity.py:243: AssertionError
-_ ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte _
-
-self = <test_p16_agent38_parity.ManifestAndCorpusTests testMethod=test_write_corpus_regenerates_committed_files_byte_for_byte>
-
-    def test_write_corpus_regenerates_committed_files_byte_for_byte(self) -> None:
-        committed = [P16_MANIFEST]
-        committed += sorted(P16_GOLDENS.glob("*.jsonl"))
-        committed += sorted(P16_REPLAYS.glob("*.replay.json"))
-        self.assertEqual(len(committed), 7)
-        with tempfile.TemporaryDirectory(prefix="p16-a38-regen-") as tmp:
-            repo = make_minimal_repo(Path(tmp))
-            proc = subprocess.run(
-                [
-                    sys.executable,
-                    str(repo / "tools" / "parity" / "p16_agent38_emit.py"),
-                    "--write-corpus",
-                    "--repo",
-                    str(repo),
-                ],
-                cwd=str(repo),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=120,
-                check=False,
-            )
->           self.assertEqual(proc.returncode, 0, proc.stderr)
-E           AssertionError: 1 != 0 : Traceback (most recent call last):
-E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-troub7xv\tools\parity\p16_agent38_emit.py", line 2202, in <module>
-E               sys.exit(main())
-E                        ^^^^^^
-E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-troub7xv\tools\parity\p16_agent38_emit.py", line 2167, in main
-E               result = write_corpus(repo_root)
-E                        ^^^^^^^^^^^^^^^^^^^^^^^
-E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-troub7xv\tools\parity\p16_agent38_emit.py", line 2053, in write_corpus
-E               records = build_trace(provisional, repo_root)
-E                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-troub7xv\tools\parity\p16_agent38_emit.py", line 1939, in build_trace
-E               counters = meta["builder"](builder, model)
-E                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-troub7xv\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow
-E               "coins": advanced_ch["coins"],
-E                        ~~~~~~~~~~~^^^^^^^^^
-E           KeyError: 'coins'
-
-tests\parity\test_p16_agent38_parity.py:280: AssertionError
-=========================== short test summary info ===========================
-FAILED tests/parity/test_p16_agent38_host.py::HostHookCompileTests::test_fam_binding_when_recovered_runtime_is_merged
-FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_replays_execute_byte_identically_to_goldens
-FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_separate_manifest_gate_passes_with_documented_coverage_gaps
-FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_write_corpus_regenerates_committed_files_byte_for_byte
-4 failed, 53 passed, 2 subtests passed in 81.32s (0:01:21)
-
-Exit code: 1
-~~~~
-
-
-## 17. ASSISTANT (seq 187, 2027-01-01T08:06:01Z)
-
-### Reasoning
-
-Interesting! test_p16_agent52_generated_data_literals now passes (53 passed includes it? It was listed? Let me see: the failures are 4 in p16_agent38_host/parity tests). The test_p16_agent52 literal test passed in this run? Earlier par03 said 3 failed 17 passed expecting 6 inc files vs actual 7. Perhaps a32/a15 fixed it already, or maybe my run has 7 files? Wait the output only shows failures plus "53 passed". Let me check specifically test_p16_agent52.
-
-More interesting: 4 pre-existing failures in my own p16 parity tests (agent-38 tests). These are stale tests broken by later work (e.g., p20 golden/trace refresh after W1: 'coins' key missing in advanced_ch in p16_agent38_emit.py's build_search_flow; manifest gate fails; host hook compile test fails; replays not byte-identical to goldens). Those are p16 parity artifacts that were pinned to older corpus. Since p20 wrapper/trace/golden got refreshed (r15 568/aa251774, p20 741/9d15b82d, golden f7048b52), the p16_agent38 corpus/manifest tests are now stale — a real regression that nobody has fixed.
-
-That's a great concrete slice: fix the 4 stale p16_agent38 parity tests/artifacts so the python suite passes, with original-vs-port meaning preserved (regenerating the p16 corpus against the current candidate and updating pins/goldens), OR determine the failures are genuine mismatches introduced in the port. Let me examine each failure in detail.
-
-Let me run each failing test verbosely to see error details.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/gameplay/test_p16_agent52_generated_data_literals.py -q 2>&1 | Select-Object -Last 15; python -m pytest tests/parity/test_p16_agent38_host.py -q 2>&1 | Select-Object -Last 60"}
-~~~~
-
-Output:
-
-~~~~
-....................                                                     [100%]
-20 passed in 0.24s
-..F....                                                                  [100%]
-================================== FAILURES ===================================
-___ HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged ____
-
-self = <test_p16_agent38_host.HostHookCompileTests testMethod=test_fam_binding_when_recovered_runtime_is_merged>
-
-    def test_fam_binding_when_recovered_runtime_is_merged(self) -> None:
-        header = REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.h"
-        impl = REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.cpp"
-        if not (header.is_file() and impl.is_file()):
-            self.skipTest(
-                "recovered Fam runtime not merged in this tree "
-                "(agent-15/help-p16 @ 2a0b3a4); binding compile is evidenced in "
-                "reports/helpers/p16-agent-38.md"
-            )
-        exe = self.tmp_dir / (
-            "p16_agent38_host_fam.exe"
-            if sys.platform == "win32"
-            else "p16_agent38_host_fam"
-        )
-        proc = compile_cpp(
-            self.compiler,
-            [HOST_SRC, *self._runtime_sources()],
-            include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
-            output=exe,
-            cwd=REPO_ROOT,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        listed = subprocess.run(
-            [str(exe), "--p16-list-scenarios"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            timeout=30,
-            check=False,
-        )
-        self.assertEqual(listed.returncode, 0, listed.stderr)
-        by_scenario = {
-            parts[0]: parts[1]
-            for parts in (line.split("\t") for line in listed.stdout.splitlines() if line.strip())
-        }
-        self.assertEqual(by_scenario["p16_agent38_fam_flow"], "available")
-        rc, out, err = call_runner(
-            [
-                "run",
-                "--scenario",
-                "p16_agent38_fam_flow",
-                "--host-binary",
-                str(exe),
-                "--json",
-            ]
-        )
->       self.assertEqual(rc, 0, err)
-E       AssertionError: 1 != 0 :
-
-tests\parity\test_p16_agent38_host.py:429: AssertionError
-=========================== short test summary info ===========================
-FAILED tests/parity/test_p16_agent38_host.py::HostHookCompileTests::test_fam_binding_when_recovered_runtime_is_merged
-1 failed, 6 passed in 64.90s (0:01:04)
-
-Exit code: 1
-~~~~
-
-
-## 18. ASSISTANT (seq 197, 2027-01-01T08:07:10Z)
-
-### Reasoning
-
-Let me dig into each:
-
-1. `test_fam_binding_when_recovered_runtime_is_merged`: host compile succeeded, ran `--scenario p16_agent38_fam_flow`, runner returns rc=1. Need to see stdout/stderr of runner. Let me reproduce manually.
-
-2. `test_replays_execute_byte_identically_to_goldens`: probably p16 replays now differ from goldens due to refreshed gameplay logic (W1 etc). Need details.
-
-3. `test_separate_manifest_gate_passes_with_documented_coverage_gaps`: manifest gate fails.
-
-4. `test_write_corpus_regenerates_committed_files_byte_for_byte`: KeyError 'coins' in build_search_flow — advanced_ch dict lacking 'coins' after some model change.
-
-These are all in my own p16 agent-38 parity harness (I wrote these in a previous p16 task). This is a clean, self-contained, high-value slice: bring the p16_agent38 parity corpus/harness back in sync with the current candidate, distinguishing stale pins from genuine regressions. Nobody else is on it (agent-9 mentioned it as pre-existing). Also fixes P03-C/par03 handoff item "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue" — the literal test now passes (already fixed to 7 presumably). Let me check git log for the literal test to confirm.
-
-Let's reproduce the failures in detail. First get more info from each test with -q and long output. Also inspect the test files and tools/parity/p16_agent38_*.py.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline -3 -- tests/gameplay/test_p16_agent52_generated_data_literals.py; Get-ChildItem tools\\parity | Where-Object Name -match \"p16_agent38|p16_agent52\" | Select-Object Name,Length; Get-ChildItem analysis\\gameplay -Filter \"p16_agent38*\" | Select-Object Name,Length; Get-ChildItem analysis\\gameplay\\p16_agent38_goldens -ErrorAction SilentlyContinue | Select-Object Name,Length | Select-Object -First 15"}
-~~~~
-
-Output:
-
-~~~~
-d010fbbf WIP fix12 P03-C: overkill wiring, refreshed r15/p20 traces/goldens/pins/tests/docs (report pending)
-e9bfca62 p16 owner: merge agent-53 strict 88/88 + agent-56 gap audit; refresh agent-52 count and agent-59 dossier pin
-5e0828a3 p16 agent-52: chunk generated scoring recovered-data raw literals for MSVC C2026 + audit tool, 20 tests, MSVC Release build verified
-
-Name                      Length
-----                      ------
-p16_agent38_goldens       
-p16_agent38_emit.py       72483
-p16_agent38_host_hook.h   23602
-p16_agent38_host.cpp      86322
-p16_agent38_manifest.json 3200
-p16_agent38_runner.py     35092
-
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity/test_p16_agent38_parity.py -q -k \"replays_execute or manifest_gate\" 2>&1 | Select-Object -Last 80"}
-~~~~
-
-Output:
-
-~~~~
-FF                                                                       [100%]
-================================== FAILURES ===================================
-___ ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens ___
-
-self = <test_p16_agent38_parity.ManifestAndCorpusTests testMethod=test_replays_execute_byte_identically_to_goldens>
-
-    def test_replays_execute_byte_identically_to_goldens(self) -> None:
-        manifest = parity_goldens.load_manifest(P16_MANIFEST)
-        for entry in manifest["entries"]:
-            replay_path = PARITY_DIR / entry["replay"]
-            records, meta = parity_runner.execute_replay(
-                replay_path, repo_root=REPO_ROOT
-            )
-            self.assertEqual(meta["producer"], "command")
-            self.assertEqual(meta["id"], entry["scenario"])
-            self.assertEqual(parity_schema.validate_trace(records), [])
-            self.assertEqual(len(records), entry["records"])
->           self.assertEqual(parity_schema.trace_sha256(records), entry["sha256"])
-E           AssertionError: '159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d' != '0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96'
-E           - 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
-E           + 0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96
-
-tests\parity\test_p16_agent38_parity.py:215: AssertionError
-_ ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps _
-
-self = <test_p16_agent38_parity.ManifestAndCorpusTests testMethod=test_separate_manifest_gate_passes_with_documented_coverage_gaps>
-
-    def test_separate_manifest_gate_passes_with_documented_coverage_gaps(self) -> None:
-        manifest = parity_goldens.load_manifest(P16_MANIFEST)
-        gaps = parity_goldens.coverage_gaps(manifest)
-        self.assertEqual(
-            set(gaps), {"boot", "title", "menu", "save", "load", "settings"}
-        )
-        matrix = parity_goldens.coverage(manifest["entries"])
-        covered = {screen for screen, data in matrix.items() if data["gate"]}
-        self.assertEqual(covered, {"search", "bar_round", "result"})
-        rc, out, err = call_run_parity(
-            [
-                "gate",
-                "--manifest",
-                str(P16_MANIFEST),
-                "--allow-coverage-gaps",
-            ]
-        )
->       self.assertEqual(rc, 0, err)
-E       AssertionError: 1 != 0 :
-
-tests\parity\test_p16_agent38_parity.py:243: AssertionError
-=========================== short test summary info ===========================
-FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_replays_execute_byte_identically_to_goldens
-FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_separate_manifest_gate_passes_with_documented_coverage_gaps
-2 failed, 9 deselected in 0.45s
-
-Exit code: 1
-~~~~
-
-
-## 19. ASSISTANT (seq 211, 2027-01-01T08:07:15Z)
-
-### Reasoning
-
-Let me see what the manifest entries and replays/goldens are, and what changed. Also inspect the p16 parity directory.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tools\\parity | Select-Object Name,Length | Format-Table -AutoSize | Out-String -Width 200; Test-Path analysis\\gameplay\\p16_agent38_manifest.json; Get-ChildItem analysis\\gameplay\\p16_agent38_goldens -Recurse | Select-Object FullName,Length | Select-Object -First 20; Get-Content tools\\parity\\p16_agent38_manifest.json"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                                      Length
-----                                      ------
-__pycache__                               
-goldens                                   
-p16_agent38_goldens                       
-p20_agent21_reference_flow                
-scenarios                                 
-__init__.py                               376
-capture.py                                25885
-dgimage.py                                25700
-diff.py                                   27942
-fix12_agent22_retry_open_level_options.py 26272
-fix12_condition_default_probe.py          22196
-fix12_script_command_spec.py              65051
-goldens.py                                26717
-imgdiff.py                                51509
-import_original_capture.py                45153
-make_fixtures.py                          20093
-make_synthetic_goldens.py                 25197
-p16_agent38_emit.py                       72483
-p16_agent38_host_hook.h                   23602
-p16_agent38_host.cpp                      86322
-p16_agent38_manifest.json                 3200
-p16_agent38_runner.py                     35092
-p20_agent31_acceptance.py                 35993
-p20_agent47_scoring_flow_audit.py         22389
-p20_agent9_host_integration_check.py      43779
-p20_build_av_cue_table.py                 8270
-p20_trace_tool.py                         32056
-README.md                                 5570
-replay.py                                 44510
-run_parity.py                             29686
-run_sample.py                             6651
-runner.py                                 30196
-scenarios.json                            1663
-schema.py                                 29306
-trace_contract.py                         29840
-
-
-False
+uint32_t set_level_up_only(uint32_t flag_word, bool value)
 {
-  "description": "p16 agent-38 parity extension (separate from the main p14 corpus): synthetic recovered-model reference traces for search/scoring/Fam logic produced by tools/parity/p16_agent38_emit.py from the committed recovered p06/p07/p08 Python models. These are model-derived reference traces, not original executable captures.",
-  "entries": [
-    {
-      "added_by": "agent-38",
-      "bytes": 11299,
-      "description": "Synthetic p16 recovered-model reference trace for p08 Fam skill runtime rules: eligibility, weight scaling F32 ratios, selector RNG and weighted picks, category combiner, gauge overflow/reset, drink blessing caps, cost scaler/change/reroll costs and single/combo skill selection (model-derived, not an original capture).",
-      "gate": true,
-      "id": "p16_agent38.fam_flow",
-      "path": "p16_agent38_goldens/p16_agent38_fam_flow.jsonl",
-      "provenance": "synthetic-p16-recovered-fam-rules",
-      "records": 77,
-      "replay": "p16_agent38_goldens/replays/p16_agent38_fam_flow.replay.json",
-      "scenario": "p16_agent38_fam_flow",
-      "screens": [
-        "bar_round"
-      ],
-      "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
-      "source": "synthetic",
-      "tolerance_profile": "exact"
-    },
-    {
-      "added_by": "agent-38",
-      "bytes": 19664,
-      "description": "Synthetic p16 recovered-model reference trace for p07 scoring rules: cumulative XP tables, CalcLevelForXP boundaries, AddBattleXP level-ups, victory coin overkill/multiplier floors, deck bonus x1.5/x2 paths, signed number text, overkill margin/plan and WB_Coin count-up (model-derived, not an original capture).",
-      "gate": true,
-      "id": "p16_agent38.scoring_flow",
-      "path": "p16_agent38_goldens/p16_agent38_scoring_flow.jsonl",
-      "provenance": "synthetic-p16-recovered-scoring-rules",
-      "records": 169,
-      "replay": "p16_agent38_goldens/replays/p16_agent38_scoring_flow.replay.json",
-      "scenario": "p16_agent38_scoring_flow",
-      "screens": [
-        "bar_round",
-        "result"
-      ],
-      "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652",
-   
-... [truncated 1058 chars]
-~~~~
-
-
-## 20. ASSISTANT (seq 221, 2027-01-01T08:07:18Z)
-
-### Reasoning
-
-Now let me understand the p16_agent38 test suite and what generates goldens. The manifest references `tools/parity/p16_agent38_goldens/...`. And the failing replay is p16_agent38_fam_flow: computed sha 159be268... != expected 0a69921f....
-
-The replay executes the "command" producer which presumably runs the C++ host binary? Let's read the test file and runner to understand. Let me read tests/parity/test_p16_agent38_parity.py fully.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_parity.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py, lines 1-573
-1: #!/usr/bin/env python3
-2: """Tests for the p16 agent-38 recovered-model reference traces (separate corpus).
-3: 
-4: Standard library only.  Run from the repository root::
-5: 
-6:     python -m unittest discover -s tests/parity -p "test_*.py" -v
-7: 
-8: The p16 corpus is explicitly synthetic: traces are computed from the committed
-9: recovered p06/p07/p08 Python models and are NOT original executable captures or
-10: port output.  These tests pin the corpus hashes, replay specs, manifest gating
-11: and curated edge-case values, and regenerate the corpus in a temporary mini
-12: repository to prove byte-for-byte determinism.
-13: """
-14: from __future__ import annotations
-15: 
-16: import contextlib
-17: import hashlib
-18: import io
-19: import json
-20: import shutil
-21: import subprocess
-22: import sys
-23: import tempfile
-24: import unittest
-25: from pathlib import Path
-26: 
-27: REPO_ROOT = Path(__file__).resolve().parents[2]
-28: if str(REPO_ROOT) not in sys.path:
-29:     sys.path.insert(0, str(REPO_ROOT))
-30: 
-31: from tools.parity import diff as parity_diff  # noqa: E402
-32: from tools.parity import goldens as parity_goldens  # noqa: E402
-33: from tools.parity import p16_agent38_emit as emit  # noqa: E402
-34: from tools.parity import runner as parity_runner  # noqa: E402
-35: from tools.parity import run_parity  # noqa: E402
-36: from tools.parity import schema as parity_schema  # noqa: E402
-37: 
-38: PARITY_DIR = REPO_ROOT / "tools" / "parity"
-39: P16_MANIFEST = PARITY_DIR / "p16_agent38_manifest.json"
-40: P16_GOLDENS = PARITY_DIR / "p16_agent38_goldens"
-41: P16_REPLAYS = P16_GOLDENS / "replays"
-42: 
-43: EXPECTED = {
-44:     "p16_agent38_search_flow": {
-45:         "entry_id": "p16_agent38.search_flow",
-46:         "records": 77,
-47:         "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
-48:         "provenance": "synthetic-p16-recovered-search-rules",
-49:         "screens": ["search"],
-50:         "last_tick": 17,
-51:     },
-52:     "p16_agent38_scoring_flow": {
-53:         "entry_id": "p16_agent38.scoring_flow",
-54:         "records": 169,
-55:         "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652",
-56:         "provenance": "synthetic-p16-recovered-scoring-rules",
-57:         "screens": ["bar_round", "result"],
-58:         "last_tick": 126,
-59:     },
-60:     "p16_agent38_fam_flow": {
-61:         "entry_id": "p16_agent38.fam_flow",
-62:         "records": 77,
-63:         "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
-64:         "provenance": "synthetic-p16-recovered-fam-rules",
-65:         "screens": ["bar_round"],
-66:         "last_tick": 9,
-67:     },
-68: }
-69: 
-70: 
-71: def sha256_file(path: Path) -> str:
-72:     return hashlib.sha256(path.read_bytes()).hexdigest()
-73: 
-74: 
-75: def load_trace(name: str) -> list:
-76:     return parity_schema.parse_trace_file(P16_GOLDENS / f"{name}.jsonl")
-77: 
-78: 
-79: def events(records: list, name: str) -> list:
-80:     return [r["data"] for r in records if r.get("type") == "event" and r.get("name") == name]
-81: 
-82: 
-83: def call_run_parity(args: list) -> tuple:
-84:     out = io.StringIO()
-85:     err = io.StringIO()
-86:     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-87:         rc = run_parity.main([str(a) for a in args])
-88:     return rc, out.getvalue(), err.getvalue()
-89: 
-90: 
-91: def make_minimal_repo(dst: Path) -> Path:
-92:     """Create a tiny repo tree containing only what the emitter needs."""
-93:     parity = dst / "tools" / "parity"
-94:     gameplay = dst / "tools" / "gameplay"
-95:     data = dst / "analysis" / "gameplay" / "extracted" / "data"
-96:     (data / "tables").mkdir(parents=True)
-97:     parity.mkdir(parents=True, exist_ok=True)
-98:     gameplay.mkdir(parents=True, exist_ok=True)
-99:     for name in ("__init__.py", "schema.py", "diff.py", "goldens.py", "p16_agent38_emit.py"
-... [truncated 27074 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tools\\parity\\p16_agent38_goldens -Recurse | Select-Object FullName,Length; git log --oneline -5 -- tools/parity/p16_agent38_runner.py tools/parity/p16_agent38_emit.py tools/parity/p16_agent38_host.cpp"}
-~~~~
-
-Output:
-
-~~~~
+    return (flag_word & ~0xFFu) | (value ? 1u : 0u);
+}
 
-1bf630fa p16 parity host: bind search_flow to recovered search runtime + refresh agent-32 FAM corpus/pins
-5c1fcbfe p16 parity extension: synthetic recovered-model traces/replays + host hook runner/harness with verified scoring/Fam bindings
-FullName                                                                                        Length
---------                                                                                        ------
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\replays                                      
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\p16_agent38_fam_flow.jsonl                   11299
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\p16_agent38_scoring_flow.jsonl               19664
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\p16_agent38_search_flow.jsonl                10937
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\replays\p16_agent38_fam_flow.replay.json     519
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\replays\p16_agent38_scoring_flow.replay.json 550
-C:\dgps4-a38\repo\tools\parity\p16_agent38_goldens\replays\p16_agent38_search_flow.replay.json  522
-
-
-~~~~
-
-
-## 21. ASSISTANT (seq 235, 2027-01-01T08:07:21Z)
-
-### Reasoning
-
-These p16_agent38 tests were added in p16 and worked then. Now they fail because the models (tools/gameplay/fam_runtime_model.py etc.) changed with later recovered work (e.g., agent-32 FAM corpus refresh in 1bf630fa, and newer W1/p20 changes in the current fix12 branch). The replay runs p16_agent38_emit.py from the repo using current tools/gameplay models, producing different output from the goldens pinned in 1bf630fa.
-
-Question: which of the two is stale — the committed goldens or the emitter's output? If model changed legitimately (native-exact corrections from real exe vectors), goldens + manifest + pins must be refreshed to match current model. Let me check when the models changed vs goldens.
-
-Let me diff the replay output vs golden for fam_flow and see which records differ, and check `git log` of tools/gameplay/*.py since 1bf630fa.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline 1bf630fa..HEAD -- tools/gameplay/fam_runtime_model.py tools/gameplay/p07_scoring_model.py tools/gameplay/p06_search_rules_oracle.py tools/parity/p16_agent38_emit.py tools/parity/p16_agent38_manifest.json tools/parity/p16_agent38_goldens tests/parity/test_p16_agent38_parity.py src/gameplay | Select-Object -First 40"}
-~~~~
-
-Output:
-
-~~~~
-10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
-e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
-7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
-d0f86b3d fix12 helper agent-49 round 2: R2-1 omitted Value=1 default (exe ctor proven) + R2-2 StoryScriptRunner full RuntimeState condition evaluator + probe/tests
-d010fbbf WIP fix12 P03-C: overkill wiring, refreshed r15/p20 traces/goldens/pins/tests/docs (report pending)
-90e138db fix12 helper agent-16: F3 T23 script wait, F4 CS_Battle_Lose args/RNG/UI/WaitDelay, F8 decoded StoryScriptRunner wired into trace/playthrough/runtime_engine with tests and refreshed golden
-534cdf28 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
-0e191f1c p87 owner: rule-0002 x3 gauge multiplier (native MultiplyGlassAlcohol 0x144dd4630/+0x638), integrate a1/a39/a57/a41 helper verification artifacts, refresh pins
-05d60a80 Merge remote-tracking branch 'origin/agent-12/p90' into agent-2/p95
-5cd12da0 p95: repair merged-line newline artifacts (suggest_rules_fast_path policy), adopt p20 owner pin updates, fix p89-goldens test conditional
-168298e0 p87 owner: wire recovered level/round/cost runtime state into main_game_session (p87_agent43 module, 720 vectors/4075 checks, per-round FamAlcoholMax, GetRerollCost D1 cache, CMake/test/trace/docs), refresh stale p16_agent45 summary assertions
-ed674676 p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)
-04095f67 p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-29410a0d p90 helper: replace window/replay/gameplay placeholder hooks with real implementations
-3ebc9e55 Merge remote-tracking branch 'origin/agent-47/help-p86' into HEAD
-2e3b7054 p86 agent-47: rebind scoring facade defaults to scoring_recovered + parity tests
-adc04850 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
-c108c543 p16 agent-21: fix p08 Femme rule erratum and refresh dependent pins
-0eda7e77 p20: integrate p15+p16+p17+p18+p19; resolve bar_rules hooks and refresh merged session golden (559 entries hash 18ab32864d7c9869)
-0eac6512 Merge remote-tracking branch 'origin/agent-20/p15' into agent-44/p20
-b6fd9a2f p16 owner: apply agent-10 B_LP_START resolution (H5/U05 resolved, 88 fingerprints), correct roundpd floor note
-cebe54f9 Merge agent-45 p16 U18 MakeSignedNumberText grouping resolution (B_SIGNED_ASNUMBER)
-cfd1a523 p16 owner: wire recovered enum spot map + cooked level defaults into placement bridge; make agent-39 evidence repo-relative reproducible
-86561d96 p16 agent-39: recover BCS_GameLevelDataAsset draw defaults and interact enum mapping
-ea594b15 Merge agent-37 p16 recovered FAM session gauge/Femme/reroll adapter + tests
-9ba874b4 recovered FAM session gauge/Femme/reroll adapter + tests (680 equiv checks, ctest 155/155)
-e7fc42ca p16 agent-45: resolve B_SIGNED_ASNUMBER - U18 MakeSignedNumberText default-culture comma grouping (probe + model/runtime/C++/oracle/vectors/dossier)
-7c03296a p16 agent-2: recovered native search placement bridge (catalog -> NativeDrawSpot + CDO level data, Win pass2/Lose pass1, eligibility-gated guaranteed fixed spots) + 6/6 tests; full ctest 153/153
-82049320 Merge remote-tracking branch 'origin/agent-12/help-p16' into agent-60/p16
-eed9761f p16 owner: wire agent-29 strict eligibility adapter (73/73) and update agent-51 extra vectors/B01 docs to recovered semantics
-1f5b02e2 p16 agent-12: recovered-Fam session adapter default path + cooked L1-L5 decks + refreshed goldens/tests
-fd9d6388 Merge agent-46 search eligibility gate C02/B01 + C09 FixedSeed source + final-level shortcut vectors
-4ee7e6f7 p16 agent-46: close C02/B01 
-... [truncated 667 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -c \"\nimport sys, json\nsys.path.insert(0,'.')\nfrom tools.parity import runner, schema, diff, goldens\nfrom pathlib import Path\nP=Path('tools/parity')\nm=goldens.load_manifest(P/'p16_agent38_manifest.json')\nfor e in m['entries']:\n    rp=P/e['replay']\n    recs,meta=runner.execute_replay(rp, repo_root=Path('.'))\n    got=schema.trace_sha256(recs)\n    print(e['scenario'], len(recs), e['records'], got[:16], e['sha256'][:16], 'MATCH' if got==e['sha256'] else 'DIFF')\n\" 2>&1 | Select-Object -Last 10"}
-~~~~
-
-Output:
-
-~~~~
-p16_agent38_fam_flow 77 77 159be26820b3d330 0a69921fcd303de6 DIFF
-p16_agent38_scoring_flow 169 169 2db2e45eeb224c1a 2db2e45eeb224c1a MATCH
-Traceback (most recent call last):
-  File "<string>", line 10, in <module>
-  File "C:\dgps4-a38\repo\tools\parity\runner.py", line 827, in execute_replay
-    records, extra = _produce_command(
-                     ^^^^^^^^^^^^^^^^^
-  File "C:\dgps4-a38\repo\tools\parity\runner.py", line 766, in _produce_command
-    raise RunnerError(
-tools.parity.runner.RunnerError: producer command exited 1:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "C:\dgps4-a38\repo\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow |     "coins": advanced_ch["coins"], |              ~~~~~~~~~~~^^^^^^^^^ | KeyError: 'coins'
-
-Exit code: 1
-~~~~
-
-
-## 22. ASSISTANT (seq 249, 2027-01-01T08:07:26Z)
-
-### Reasoning
-
-So:
-- scoring_flow matches.
-- fam_flow: replay produces different trace (77 records, same count, different hash) — likely because fam_runtime_model.py / emitter changed since goldens were pinned (999... wait, FAM corpus refreshed in 1bf630fa; but later p87/p95 changes modified fam model? Let me diff).
-- search_flow: emitter crashes with KeyError 'coins' on advanced_ch — a p06 search model change (advance_challenge return dict no longer has 'coins', or renamed).
-
-Also gate fails presumably because one entry mismatches? Actually gate ran replays; the crash in search_flow causes gate failure. Let me run gate manually to see output.
-
-Also the host test fails: p16_agent38_fam_flow scenario in C++ host hook runner returns rc=1. Need to see stderr/stdout of that run.
-
-Let's inspect:
-1. `git log` for tools/gameplay/fam_runtime_model.py, p06_search_rules_oracle.py since 1bf630fa.
-2. Run gate.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline 1bf630fa..HEAD -- tools/gameplay/fam_runtime_model.py tools/gameplay/p06_search_rules_oracle.py tools/gameplay/p07_scoring_model.py; python tools\\parity\\run_parity.py gate --manifest tools\\parity\\p16_agent38_manifest.json --allow-coverage-gaps 2>&1 | Select-Object -Last 25"}
-~~~~
-
-Output:
-
-~~~~
-534cdf28 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
-ed674676 p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)
-04095f67 p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-b6fd9a2f p16 owner: apply agent-10 B_LP_START resolution (H5/U05 resolved, 88 fingerprints), correct roundpd floor note
-e7fc42ca p16 agent-45: resolve B_SIGNED_ASNUMBER - U18 MakeSignedNumberText default-culture comma grouping (probe + model/runtime/C++/oracle/vectors/dossier)
-PARITY GATE FAIL
-  manifest: tools/parity/p16_agent38_manifest.json sha256=7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1
-  entries: total=3 gate_passed=1 gate_failed=2 loaded_only=0 sources={'original': 0, 'synthetic': 3}
-  coverage_ok=True coverage_gaps=['boot', 'title', 'menu', 'save', 'load', 'settings']
-  [FAIL] p16_agent38.fam_flow source=synthetic status=replayed records=77 compared=76 mismatches=2
-  [PASS] p16_agent38.scoring_flow source=synthetic status=replayed records=169 compared=168 mismatches=0
-  [FAIL] p16_agent38.search_flow source=synthetic status=error records=77 error=producer command exited 1:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "C:\dgps4-a38\repo\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow |     "coins": advanced_ch["coins"], |              ~~~~~~~~~~~^^^^^^^^^ | KeyError: 'coins'
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline 1bf630fa..HEAD -- src/gameplay/fam_skill_runtime.cpp src/gameplay/fam_skill_runtime.h src/gameplay/search_runtime.cpp src/gameplay/scoring_recovered.cpp | Select-Object -First 20; Get-Content tests\\parity\\test_p16_agent38_host.py | Select-Object -Skip 330 -First 120"}
-~~~~
-
-Output:
-
-~~~~
-534cdf28 Merge remote-tracking branch 'origin/agent-50/p87' into HEAD
-ed674676 p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)
-04095f67 p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-e7fc42ca p16 agent-45: resolve B_SIGNED_ASNUMBER - U18 MakeSignedNumberText default-culture comma grouping (probe + model/runtime/C++/oracle/vectors/dossier)
-        if not (header.is_file() and impl.is_file() and json_impl.is_file()):
-            self.skipTest(
-                "recovered scoring runtime not merged in this tree "
-                "(agent-36/help-p16 @ c09d52a); binding compile is evidenced in "
-                "reports/helpers/p16-agent-38.md"
-            )
-        exe = self.tmp_dir / (
-            "p16_agent38_host_scoring.exe"
-            if sys.platform == "win32"
-            else "p16_agent38_host_scoring"
-        )
-        proc = compile_cpp(
-            self.compiler,
-            [HOST_SRC, *self._runtime_sources()],
-            include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
-            output=exe,
-            cwd=REPO_ROOT,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        listed = subprocess.run(
-            [str(exe), "--p16-list-scenarios"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            timeout=30,
-            check=False,
-        )
-        self.assertEqual(listed.returncode, 0, listed.stderr)
-        by_scenario = {
-            parts[0]: parts[1]
-            for parts in (line.split("\t") for line in listed.stdout.splitlines() if line.strip())
-        }
-        self.assertEqual(by_scenario["p16_agent38_scoring_flow"], "available")
-        rc, out, err = call_runner(
-            [
-                "run",
-                "--scenario",
-                "p16_agent38_scoring_flow",
-                "--host-binary",
-                str(exe),
-                "--json",
-            ]
-        )
-        self.assertEqual(rc, 0, err)
-        result = json.loads(out)
-        self.assertTrue(result["pass"])
-        self.assertEqual(result["status"], "passed")
-        self.assertEqual(result["actual"]["source"], "port")
-        self.assertEqual(result["golden"]["source"], "synthetic")
-        self.assertEqual(result["diff"]["counts"]["mismatches"], 0)
-        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 168)
-
-    def test_fam_binding_when_recovered_runtime_is_merged(self) -> None:
-        header = REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.h"
-        impl = REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.cpp"
-        if not (header.is_file() and impl.is_file()):
-            self.skipTest(
-                "recovered Fam runtime not merged in this tree "
-                "(agent-15/help-p16 @ 2a0b3a4); binding compile is evidenced in "
-                "reports/helpers/p16-agent-38.md"
-            )
-        exe = self.tmp_dir / (
-            "p16_agent38_host_fam.exe"
-            if sys.platform == "win32"
-            else "p16_agent38_host_fam"
-        )
-        proc = compile_cpp(
-            self.compiler,
-            [HOST_SRC, *self._runtime_sources()],
-            include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
-            output=exe,
-            cwd=REPO_ROOT,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        listed = subprocess.run(
-            [str(exe), "--p16-list-scenarios"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            timeout=30,
-            check=False,
-        )
-        self.assertEqual(listed.returncode, 0, listed.stderr)
-        by_scenario = {
-            parts[0]: parts[1]
-            for parts in (line.split("\t") for line in listed.stdout.splitlines() if line.
-... [truncated 1620 chars]
-~~~~
-
-
-## 23. ASSISTANT (seq 263, 2027-01-01T08:07:30Z)
-
-### Reasoning
-
-So the failures:
-
-1. `fam_flow` replay: 2 mismatches vs golden. Either the Python model changed (fixing Femme rule/gauge etc. in p87/p95) and goldens weren't refreshed, or a real regression. The C++ host binding `p16_agent38_fam_flow` fails (rc=1) likely because the C++ port vs golden mismatches now too (the test expects actual port source "port" == golden "synthetic" mismatch 0). Wait: the C++ host hook tests compare port output vs synthetic goldens. If the Python model AND C++ runtime were both updated consistently (by p87/p95 e.g. b6fd9a2f/e7fc42ca/04095f67), then the stale component is the golden & pins. If only Python model changed, C++ vs golden also fails for the same 2 rows. Either way, we need to determine which of the changed values is correct vs original exe, then update goldens + emitter + pins + manifest + host expectations if the change is legitimate recovered behavior.
-
-2. `search_flow` emitter crash: p06_search_rules_oracle.advance_challenge no longer returns 'coins' key — model changed (probably returns different structure). Need to update emitter to current model and re-pin golden/manifest tests.
-
-3. `test_write_corpus` KeyError same cause.
-
-These are real, contained bugs in the p16 parity harness I own. And they overlap with P03-C "confirm p20 trace/golden/audit pins" indirectly. This is a good slice. Let me diff the fam_flow replay output vs golden to see the 2 mismatches, and examine the models.
-
-Let me run the replay and diff.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -c \"\nimport sys, json\nsys.path.insert(0,'.')\nfrom tools.parity import runner, schema, diff, goldens\nfrom pathlib import Path\nP=Path('tools/parity')\nrep=schema.parse_trace_file(P/'p16_agent38_goldens'/'p16_agent38_fam_flow.jsonl')\nrecs,meta=runner.execute_replay(P/'p16_agent38_goldens'/'replays'/'p16_agent38_fam_flow.replay.json', repo_root=Path('.'))\nr=diff.diff_traces(rep, recs, diff.PROFILES['exact'])\nprint('pass',r['pass'],r['counts'])\nfor d in r.get('mismatches',[])[:10]:\n    print(json.dumps(d)[:1200])\n\" 2>&1 | Select-Object -Last 30"}
-~~~~
-
-Output:
-
-~~~~
-pass False {'golden_records': 77, 'actual_records': 77, 'compared_record_pairs': 76, 'ignored_records_golden': 0, 'ignored_records_actual': 0, 'missing_records': 0, 'extra_records': 0, 'numeric_fields_compared': 281, 'float_fields_compared': 22, 'mismatches': 2}
-{"kind": "value_mismatch", "record_index": 65, "tick": 7, "path": "event.data.new_cached_max", "golden": 1, "actual": 0, "rule": "integer equality (exact)", "abs_delta": 1}
-{"kind": "value_mismatch", "record_index": 66, "tick": 7, "path": "event.data.new_cached_max", "golden": 2, "actual": 0, "rule": "integer equality (exact)", "abs_delta": 2}
-
-~~~~
-
-
-## 24. ASSISTANT (seq 273, 2027-01-01T08:07:35Z)
-
-### Reasoning
-
-The fam_flow replay mismatch: golden expects new_cached_max 1 then 2, actual replay output 0, 0. Let's inspect the emitter code around fam blessing cached max and the model fam_runtime_model.py. Which is correct per original exe? The model was updated by b6fd9a2f ("p16 owner: apply agent-10 B_LP_START resolution ... correct roundpd floor note")? Or by 04095f67/534cdf28 (p87)? Let's look at git log -p for fam_runtime_model.py since 1bf630fa and for the emitter's blessing cached max.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline 1bf630fa..HEAD -- tools/gameplay/fam_runtime_model.py; git log -p 1bf630fa..HEAD -- tools/gameplay/fam_runtime_model.py | Select-Object -First 200"}
-~~~~
-
-Output:
-
-~~~~
-04095f67 p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-commit 04095f67513c647b24b08a388a54015d6208175c
-Author: agent-50 <agent-50@fleet.local>
-Date:   Wed Dec 30 18:09:14 2026 +0000
-
-    p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-
-diff --git a/tools/gameplay/fam_runtime_model.py b/tools/gameplay/fam_runtime_model.py
-index 9788917f..ba11d35f 100644
---- a/tools/gameplay/fam_runtime_model.py
-+++ b/tools/gameplay/fam_runtime_model.py
-@@ -426,8 +426,10 @@ def reroll_cost(
-     base = max(int(base_cost), 0)
-     count = max(int(change_count), 0)
-     if cache_epoch == current_epoch and count >= cached_max:
-+        # Native 0x144df0c67..0x144df0c87 jge path skips both cache stores:
-+        # +0x670 (cached max) stays at cached_max (erratum D1, p87 agent-11).
-         delta = count - cached_max
--        new_max = max(cached_max, count)
-+        new_max = cached_max
-     else:
-         delta = 0
-         new_max = count
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_emit.py -Pattern \"new_cached_max|cached_max|blessing\" | Select-Object -First 30"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\parity\p16_agent38_emit.py:1431:    # -- blessing ------------------------------------------------------------
-tools\parity\p16_agent38_emit.py:1438:            "applied_blessing_count": 0,
-tools\parity\p16_agent38_emit.py:1444:            "applied_blessing_count": 0,
-tools\parity\p16_agent38_emit.py:1450:            "applied_blessing_count": 0,
-tools\parity\p16_agent38_emit.py:1458:        "fam.blessing",
-tools\parity\p16_agent38_emit.py:1465:            "applied": drinks[0]["applied_blessing_count"],
-tools\parity\p16_agent38_emit.py:1476:        "fam.blessing",
-tools\parity\p16_agent38_emit.py:1490:    cap_drink = {"drink_id": 10, "alcohol": 60, "applied_blessing_count": 0, 
-"flags": 0}
-tools\parity\p16_agent38_emit.py:1495:        "fam.blessing",
-tools\parity\p16_agent38_emit.py:1502:            "applied": cap_drink["applied_blessing_count"],
-tools\parity\p16_agent38_emit.py:1600:    for case_id, count, cache_epoch, current_epoch, cached_max, free_count in 
-reroll_cases:
-tools\parity\p16_agent38_emit.py:1606:            cached_max=cached_max,
-tools\parity\p16_agent38_emit.py:1618:                "cached_max": cached_max,
-tools\parity\p16_agent38_emit.py:1622:                "new_cached_max": new_max,
-tools\parity\p16_agent38_emit.py:1873:            "blessing caps, cost scaler/change/reroll costs and single/combo "
-
-
-~~~~
-
-
-## 25. ASSISTANT (seq 287, 2027-01-01T08:07:38Z)
-
-### Reasoning
-
-The change in 04095f67 was to reroll_cost: fixed D1 GetRerollCost cache no-store: when cache_epoch == current_epoch and count >= cached_max, `new_max = cached_max` instead of `max(cached_max,count)`. That's the recovered original behavior (native 0x144df0c67..jge path skips both cache stores). The p16_agent38_fam_flow golden was pinned before that fix, so goldens show old (wrong) new_cached_max 1 and 2; the model and C++ runtime now produce 0, matching the corrected original semantics.
-
-So the fix is: refresh the p16_agent38 fam_flow golden + manifest hash/bytes + test EXPECTED pins, and any curated edge assertions affected (e.g., rerolls dict in test_fam_flow_edges, or not? reroll cost cases shouldn't change cost, only new_cached_max). Also check C++ host binding vs golden: with refreshed golden, host test should pass if C++ Fam runtime also implements the D1 fix. Need to verify C++ fam_skill_runtime.cpp has the corrected D1 behavior (04095f67 may have changed it too).
-
-Also search_flow: emitter crash due to advance_challenge model change. Let's inspect p06_search_rules_oracle.py advance_challenge signature/return and p16_agent38_emit.py around line 812. Let's also check the p06 model git history since 1bf630fa.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git log --oneline 1bf630fa..HEAD -- tools/gameplay/p06_search_rules_oracle.py; git log -p 1bf630fa..HEAD -- tools/gameplay/p06_search_rules_oracle.py | Select-Object -First 160"}
-~~~~
-
-Output:
-
-~~~~
-ed674676 p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)
-commit ed674676a673a697fed1630303b14c3e35377391
-Author: agent-2 <agent-2@fleet.local>
-Date:   Wed Dec 30 18:54:47 2026 +0000
-
-    p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)
-
-diff --git a/tools/gameplay/p06_search_rules_oracle.py b/tools/gameplay/p06_search_rules_oracle.py
-index c016c05d..5f0bc73d 100644
---- a/tools/gameplay/p06_search_rules_oracle.py
-+++ b/tools/gameplay/p06_search_rules_oracle.py
-@@ -441,8 +441,16 @@ def propertyless_bool_default() -> bool:
- 
- 
- def set_fam_in_room(prev: bool, new: bool) -> dict:
-+    """0x144e12aa0: cmp byte[rcx+0x25c], dl; je ret at 0x144e12aaa.
-+
-+    Unchanged values return before any write, +0x41a mark, or +0xb0 broadcast.
-+    On change the byte is written regardless of +0x41a; only when
-+    byte[rcx+0x41a] == 0 does it set +0x41a = 1 and broadcast
-+    0x142302eb0(rcx+0xb0, &{1}). Single-call model from a clean (+0x41a == 0)
-+    state: changed -> mark_dirty/broadcast true; unchanged -> both false.
-+    """
-     changed = bool(prev) != bool(new)
--    return {"value": bool(new), "broadcast": changed, "mark_dirty": True}
-+    return {"value": bool(new), "broadcast": changed, "mark_dirty": changed}
- 
- 
- def set_player_in_fam_room(new: bool) -> dict:
-@@ -601,20 +609,69 @@ def can_advance_challenge(player: dict, data: dict, N: int) -> bool:
-     return True
- 
- 
--def advance_challenge_rounds(player: dict, data: dict, N: int, cost_arg: int) -> dict:
--    """0x144e13590: verifies lookup(N) == cost_arg, then deducts cost and adds N wins.
-+def _i32(value: int) -> int:
-+    v = int(value) & 0xFFFFFFFF
-+    return v - 0x100000000 if v >= 0x80000000 else v
-+
- 
--    Script conditions ChallengeCanAdvance5/10 call CanAdvanceChallenge separately;
--    this command body itself only performs the lookup check and mutation (plus
--    clearing +0x1dc/+0x1e0 and marking +0x41a = 1).
-+def advance_challenge_rounds(player: dict, data: dict, N: int, cost_arg: int) -> dict:
-+    """0x144e13590: inlines the full challenge gates, then mutates.
-+
-+    Gate order from raw x86-64 (all failures return al=0 with no mutation):
-+      0x144e135ad call 0x144480680 (xor al,al; ret) -> never blocks
-+      0x144e135ba data [progress+0x2d0] != null
-+      0x144e135ca data.max_level [data+0x120] > 1
-+      0x144e135d9 player.level [progress+0x19c] == max_level
-+      0x144e135ea level record lookup (0x144e0aec0) non-null
-+      0x144e135fb record+0x90 enabled != 0
-+      0x144e1360d GetSkipCost(level, N) (0x144e0a690, -1 if missing) == cost_arg
-+      0x144e1362b win [progress+0x274] + 1 >= 1 (32-bit inc; INT_MAX wraps < 1)
-+      0x144e13633 N > 0
-+      0x144e13637 costArg >= 0
-+      0x144e1363c coins [progress+0x238] >= costArg
-+      0x144e13647 required_wins [record+0xa8] > 0
-+      0x144e1364f (win + 1) + N <= required_wins (64-bit compare)
-+
-+    Only after all gates: coins -= costArg, SetLevelWinCount(win + N)
-+    (0x144e12a30), clear +0x1dc dword / +0x1e0 byte, and mark/broadcast +0x41a
-+    via 0x144e0d290 (no-op when already dirty). Returns al=1.
-     """
--    rec = data.get("records", {}).get(str(data.get("max_level", 0))) if data else None
--    opts = (rec or {}).get("skip_options", DEFAULT_SKIP_OPTIONS)
--    cost = opts.get(str(N), opts.get(N)) if rec else None
--    if cost is None or int(cost) != int(cost_arg):
-+    if not data:
-+        return {"ok": False, "reason": "no_data"}
-+    max_level = int(data.get("max_level", 0))
-+    if max_level <= 1:
-+        return {"ok": False, "reason": "max_level_le_1"}
-+    level = int(player.get("level", 0))
-+    if level != max_level:
-+        return {"ok": False, "reason": "not_max_level"}
-+    rec = data.get("records", {}).get(str(level))
-+    if rec is None:
-+       
-... [truncated 5476 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_emit.py -Pattern \"advance_challenge|advanced_ch\" -Context 3,12 | Select-Object -First 6"}
-~~~~
-
-Output:
-
-~~~~
-
-  tools\parity\p16_agent38_emit.py:757:        },
-  tools\parity\p16_agent38_emit.py:758:    )
-  tools\parity\p16_agent38_emit.py:759:    b.event(
-> tools\parity\p16_agent38_emit.py:760:        "search.can_advance_challenge",
-  tools\parity\p16_agent38_emit.py:761:        {
-> tools\parity\p16_agent38_emit.py:762:            "n5": m.can_advance_challenge(challenge_player, challenge_data, 5),
-> tools\parity\p16_agent38_emit.py:763:            "n10": m.can_advance_challenge(challenge_player, challenge_data, 
-10),
-  tools\parity\p16_agent38_emit.py:764:        },
-  tools\parity\p16_agent38_emit.py:765:    )
-> tools\parity\p16_agent38_emit.py:766:    mismatch = m.advance_challenge_rounds(
-  tools\parity\p16_agent38_emit.py:767:        challenge_player, challenge_data, 10, 399
-  tools\parity\p16_agent38_emit.py:768:    )
-  tools\parity\p16_agent38_emit.py:769:    b.event(
-> tools\parity\p16_agent38_emit.py:770:        "search.advance_challenge",
-  tools\parity\p16_agent38_emit.py:771:        {
-  tools\parity\p16_agent38_emit.py:772:            "case": "cost_mismatch",
-  tools\parity\p16_agent38_emit.py:773:            "ok": mismatch["ok"],
-  tools\parity\p16_agent38_emit.py:774:            "reason": mismatch["reason"],
-  tools\parity\p16_agent38_emit.py:775:            "coins": challenge_player["coins"],
-  tools\parity\p16_agent38_emit.py:776:            "win_count": challenge_player["win_count"],
-  tools\parity\p16_agent38_emit.py:777:        },
-  tools\parity\p16_agent38_emit.py:778:    )
-> tools\parity\p16_agent38_emit.py:779:    advanced_ch = m.advance_challenge_rounds(
-  tools\parity\p16_agent38_emit.py:780:        challenge_player, challenge_data, 5, 400
-  tools\parity\p16_agent38_emit.py:781:    )
-
-
-~~~~
-
-
-## 26. ASSISTANT (seq 301, 2027-01-01T08:07:42Z)
-
-### Reasoning
-
-The p06 model's advance_challenge_rounds was rewritten in ed674676 (p95 candidate assembly, recovered full gate semantics) and now returns `{"ok": False, "reason": ...}` or likely returns something without "coins" on success? Let me read the current function and the emitter region 770-830.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\gameplay\\p06_search_rules_oracle.py -Pattern \"def advance_challenge_rounds\" -Context 0,5 | Select-Object -First 1; python -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.gameplay import p06_search_rules_oracle as m\nimport inspect\nsrc=inspect.getsource(m.advance_challenge_rounds)\nprint(src[-1500:])\n\"; Get-Content tools\\parity\\p16_agent38_emit.py | Select-Object -Skip 690 -First 150"}
-~~~~
-
-Output:
-
-~~~~
-
-> tools\gameplay\p06_search_rules_oracle.py:617:def advance_challenge_rounds(player: dict, data: dict, N: int, 
-cost_arg: int) -> dict:
-  tools\gameplay\p06_search_rules_oracle.py:618:    """0x144e13590: inlines the full challenge gates, then mutates.
-  tools\gameplay\p06_search_rules_oracle.py:619:
-  tools\gameplay\p06_search_rules_oracle.py:620:    Gate order from raw x86-64 (all failures return al=0 with no 
-mutation):
-  tools\gameplay\p06_search_rules_oracle.py:621:      0x144e135ad call 0x144480680 (xor al,al; ret) -> never blocks
-  tools\gameplay\p06_search_rules_oracle.py:622:      0x144e135ba data [progress+0x2d0] != null
-     return {"ok": False, "reason": "not_max_level"}
-    rec = data.get("records", {}).get(str(level))
-    if rec is None:
-        return {"ok": False, "reason": "record_missing"}
-    if not rec.get("enabled", False):
-        return {"ok": False, "reason": "disabled"}
-    opts = rec.get("skip_options", DEFAULT_SKIP_OPTIONS)
-    lookup = opts.get(str(N), opts.get(N, -1))
-    if lookup is None:
-        lookup = -1
-    if int(lookup) != int(cost_arg):
-        return {"ok": False, "reason": "cost_mismatch"}
-    win = int(player["win_count"])
-    win_plus_one = _i32(win + 1)  # 32-bit inc at progress+0x274
-    if win_plus_one < 1:
-        return {"ok": False, "reason": "win_plus_one_nonpositive"}
-    if int(N) <= 0:
-        return {"ok": False, "reason": "nonpositive_rounds"}
-    if int(cost_arg) < 0:
-        return {"ok": False, "reason": "negative_cost"}
-    if int(player["coins"]) < int(cost_arg):
-        return {"ok": False, "reason": "insufficient_coins"}
-    required_wins = int(rec.get("required_wins", 0))
-    if required_wins <= 0:
-        return {"ok": False, "reason": "required_wins_nonpositive"}
-    if win_plus_one + int(N) > required_wins:
-        return {"ok": False, "reason": "exceeds_required_wins"}
-    player["coins"] = int(player["coins"]) - int(cost_arg)
-    player["win_count"] = win + int(N)
-    player["cleared_1dc"] = 0
-    player["cleared_1e0"] = 0
-    player["touched_41a"] = 1
-    return {"ok": True, "coins": player["coins"], "win_count": player["win_count"]}
-
-        levels,
-        ["KEY_SILVER"],
-    )
-    b.event(
-        "search.advance_level",
-        {
-            "case": "locked_flag",
-            "ok": locked["ok"],
-            "reason": locked["reason"],
-            "level": locked["level"],
-            "removed": "|".join(locked["removed"]),
-        },
-    )
-    gate_fail = m.try_advance_game_level(
-        {"level": 1, "win_count": 1, "coins": 1000},
-        {"approved": False, "lock_319": False},
-        levels,
-        ["KEY_SILVER"],
-    )
-    b.event(
-        "search.advance_level",
-        {
-            "case": "gate_not_met",
-            "ok": gate_fail["ok"],
-            "reason": gate_fail["reason"],
-            "level": gate_fail["level"],
-            "removed": "|".join(gate_fail["removed"]),
-        },
-    )
-    maxed = m.try_advance_game_level(
-        {"level": 2, "win_count": 0, "coins": 1000},
-        {"approved": False, "lock_319": False},
-        levels,
-        [],
-    )
-    b.event(
-        "search.advance_level",
-        {
-            "case": "max_level",
-            "ok": maxed["ok"],
-            "reason": maxed["reason"],
-            "level": maxed["level"],
-            "removed": "|".join(maxed["removed"]),
-        },
-    )
-
-    # -- U10 challenge rounds ------------------------------------------------
-    b.next_tick()
-    challenge_data = {
-        "max_level": 3,
-        "cur_level": 3,
-        "records": {
-            "3": {
-                "enabled": True,
-                "required_wins": 10,
-                "skip_options": {"5": 400, "10": 800},
-            }
-        },
+bool challenge_check(bool subsystem_present, int32_t challenge_flag_3f0, bool demo_build)
+{
+    if (demo_build || !subsystem_present) {
+        return false;
     }
-    challenge_player: Dict[str, Any] = {"level": 3, "win_count": 0, "coins": 1000}
-    b.event(
-        "search.challenge_lookup",
-        {
-            "n5": m.challe
-... [truncated 2865 chars]
-~~~~
-
-
-## 27. ASSISTANT (seq 311, 2027-01-01T08:07:45Z)
-
-### Reasoning
-
-Now the search flow model changed. Let me think about what the current model produces for the emitter's challenge sequence:
-
-- challenge_player = {"level": 3, "win_count": 0, "coins": 1000}
-- challenge_data max_level 3, level 3, required_wins 10, skip_options {"5": 400, "10": 800}.
-- can_advance_challenge(player, data, 5) and 10.
-- mismatch advance(10, 399): probably cost_mismatch reason with ok False. Good.
-- advanced_ch = advance(5, 400): gates: data ok, max_level 3 >1 ok, player.level 3 == max_level 3 ok, rec exists enabled, lookup(5)=400 == cost_arg 400, win=0 -> win+1=1 >=1, N=5>0, cost>=0, coins 1000>=400, required_wins=10>0, (win+1)+N = 1+5 = 6 <= 10 ok -> success coins 600, win_count 5, returns {"ok":True,"coins":600,"win_count":5}. Good.
-- Then second advance(5,400): win=5 -> win+1=6, required_wins=10, 6+5=11 > 10 => exceeds_required_wins -> ok False, no "coins"/"win_count" keys in returned dict -> KeyError 'coins'.
-
-The old model allowed it (win_count += 5 => 10). New recovered model gates: win+1+N <= required_wins -> 5+1+5=11 > 10 => reject! Wait is that right? Let's re-check the original recovered semantics: (win + 1) + N <= required_wins. With win_count=0, N=5, required_wins=10: 1+5=6 <= 10 allowed -> win=5. Second call: win=5: 6+5=11 > 10 -> reject. Hmm interesting: that means max 9 wins? Possibly original checks win + 1 + N <= required_wins because win is 0-based counter? Whatever — the model was updated from original exe evidence in ed674676 and has 16 new vectors; ctest presumably passes and p07_validate passes. So the emitter's second `advance(5,400)` now legitimately fails (ok=False, reason=exceeds_required_wins), and the emitter must be updated to handle failure results (use returned dict keys or player state) and re-pin the golden.
-
-So the correct fix:
-1. Update `p16_agent38_emit.py` build_search_flow:
-   - The cost_mismatch event accesses mismatch["reason"] — fine (present when ok False).
-   - For skip_5 first: advanced_ch ok True, has coins/win_count. Use `advanced_ch.get("coins", challenge_player["coins"])`? Better: report actual values from player state after call (`challenge_player["coins"]`, `challenge_player["win_count"]`, and `reason`: advanced_ch["reason"] if not ok else ""). Also score deltas: currently `delta=-400` hardcoded and `delta=5` hardcoded even for second call. With new model, second call is rejected (coins unchanged 600, win_count=5). So score call delta should reflect actual change: 0 instead of -400 and 0 instead of 5, with reason perhaps "challenge_skip_5_rejected" or keep reason. Need to be careful: the curated edge test asserts [c["ok"] ...] == [False, True, True] and coins [1000,600,200] for "search.advance_challenge" events. Wait: events(records, "search.advance_challenge") = mismatch(cost_mismatch, ok False, coins=1000), skip_5 (True, 600), skip_5_second (True, 200?). Test at line 402-405:
-   ```
-   challenge = events(records, "search.advance_challenge")
-   self.assertEqual([c["ok"] for c in challenge], [False, True, True])
-   self.assertEqual([c["win_count"] for c in challenge], [0, 5, 10])
-   self.assertEqual([c["coins"] for c in challenge], [1000, 600, 200])
-   ```
-   In the old model, 2nd advance succeeded to win_count 10, coins 200. In the new recovered model, 2nd advance is REJECTED (win_count would be 11 > required 10). Wait let me double-check the original exe gate: `win + 1 >= 1` and `(win + 1) + N <= required_wins`. With required_wins=10, to advance N=5 you need win+1+5<=10 -> win<=4; after first advance win=5, second advance fails. Hmm, so with required_wins 10 and skip 5, you can only skip once from win=0? That seems odd: skip 5 twice would reach 10 wins which is the required count. Maybe original required_wins means "wins needed to clear" and condition is (win+1)+N <= required_wins... if win_count starts at 0 and increments... Actually maybe SetLevelWinCount(win+N) and win starts at -1? No. Let's check the recovered model's own vectors/tests and whether it's from real exe emulation by agent-43 etc. The comment says gate order from raw x86-64. Let me verify quickly against the p06 vectors in the repo (analysis/gameplay/scoring_vectors.json or search vectors) - the vector "U10_advance_boundary_required_wins" uses win=93, N=5, required_wins=99: 93+1+5 = 99 <= 99 ok. "exceeds_required_wins" win=95: 96+5=101>99 fail. So yes new semantics. Was it independently verified? ed674676 p95 merge commit came from agent-2/agent-43 etc. Let me check whether there's an exe probe/audit that confirms this; p07_validate passes with 414 vectors? Wait the vector count may have increased (new vectors added). p07_validate presumably regenerates/validates from the model? No—p07_validate checks committed vectors against model. The model's vectors are derived. But agent-43's independent exe emulation of AdvanceChallengeRounds? Let me search reports/tools for "advance_challenge_rounds" and 0x144e13590.
-
-But regardless, for my p16 emitter fix I should use the current model semantics and make the emitter accurately reflect results rather than assuming success. The curated test expectations will need updating for the second call (ok False, coins 600, win_count 5, reason exceeds_required_wins). But should I preserve a second success path in the trace to also test success twice? Better: add a third call with a fresh player (e.g., reset player win_count to 0? no...). Actually maybe update scenario: keep the two calls and reflect actual outcomes; add edge values. Also verify golden and manifest pins.
-
-Wait — before I jump in: is p16_agent38 test suite part of ctest? The 4 failures are in pytest only (not ctest). Agent-9 said "full gameplay+parity pytest 879 passed/4 skipped with only 4 pre-existing p16_agent38 failures". No one else is fixing them. Since the fix touches p16 parity goldens/manifest/tests that are mine (agent-38 added them), this is a clean, well-scoped helper contribution that also directly addresses item (9)'s "confirm p20 trace/golden/audit pins + test_p16... issue". Also fixing the C++ host hook test failure (fam_flow binding) will verify the port's C++ runtime matches the Python recovered model on the refreshed fam golden — real original-vs-port comparison value.
-
-Let me also check the C++ host fam test failure in detail: does the C++ host produce 0,0 now (matching refreshed golden) or something else? Let me compile the host binary and run it directly to see output. First check test_p16_agent38_host.py's compile_cpp and call_runner to replicate. Let me just run the single test with verbose output, maybe capture result output. The assertEqual(rc,0,err) printed empty err. The runner prints JSON? rc=1 maybe because mismatch. Let me replicate manually by reading the runner and host test.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Content tests\\parity\\test_p16_agent38_host.py | Select-Object -First 120"}
-~~~~
-
-Output:
-
-~~~~
-#!/usr/bin/env python3
-"""Compile and exercise the p16 agent-38 C++ host hook (tools/parity/p16_agent38_host*).
+    return (static_cast<uint32_t>(challenge_flag_3f0) & 0xFFu) == 1u;
+}
 
-The base tree has no recovered search/Fam/scoring runtime modules, so the
-compiled host reports all three scenarios ``unavailable`` (exit 3 on emit) -
-never a fabricated port trace.  When the recovered scoring runtime
-(``src/gameplay/scoring_recovered.{h,cpp}``) is present in the tree, the
-conditional test compiles the real binding and runs the scoring scenario
-through the parity runner.
-
-Compilation tests skip cleanly when no C++17 compiler is on PATH.
-"""
-from __future__ import annotations
-
-import contextlib
-import io
-import json
-import shutil
-import subprocess
-import sys
-import tempfile
-import unittest
-from pathlib import Path
-from typing import Optional
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-
-from tools.parity import p16_agent38_runner as p16_runner  # noqa: E402
-from tools.parity import schema as parity_schema  # noqa: E402
-
-HOST_SRC = REPO_ROOT / "tools" / "parity" / "p16_agent38_host.cpp"
-HOST_HOOK = REPO_ROOT / "tools" / "parity" / "p16_agent38_host_hook.h"
-SCENARIOS = [
-    "p16_agent38_fam_flow",
-    "p16_agent38_scoring_flow",
-    "p16_agent38_search_flow",
-]
-
-WRITER_SELFTEST_SRC = r'''
-#include "p16_agent38_host_hook.h"
-
-#include <iostream>
-#include <map>
-#include <string>
-
-int main(int argc, char** argv) {
-  using namespace dg::parity::p16_agent38;
-  if (argc < 2) return 2;
-  HeaderOptions header;
-  header.scenario = "p16_agent38_writer_selftest";
-  header.screens = {"search", "result"};
-  header.tick_rate = 60;
-  header.provenance = "port-p16-agent38-writer-selftest";
-  header.session = "p16_agent38_writer_selftest";
-  header.capture_tool = "p16_agent38_writer_selftest";
-  if (argc >= 3 && std::string(argv[2]) == "invalid") {
-    try {
-      TraceWriter bad(header);
-      bad.event("bad name!", {});
-    } catch (const TraceError& exc) {
-      std::cerr << exc.what() << "\n";
-      return 3;
+std::string get_retry_open_level_options(bool has_gi, bool has_subsystem,
+                                         int32_t challenge_flag_3f0,
+                                         int32_t continue_flag_1b7, int32_t flag_1d4,
+                                         int32_t flag_1b5, bool demo_build)
+{
+    if (!has_gi || !has_subsystem) {
+        return "From=NewGame?";
     }
-    return 0;
-  }
-  TraceWriter writer(header);
-  writer.state("search", "enter", {{"raw", "selftest"}, {"stack_depth", 1}});
-  writer.advance_tick();
-  writer.rng("search.lcg", 2506959427ULL, 32);
-  writer.event("writer.rng", {{"seed", 305419896LL}, {"unit", 0.5}});
-  writer.score("xp.total", 29LL, 29LL, "battle_xp");
-  writer.advance_tick();
-  writer.state("search", "exit");
-  writer.state("result", "enter", {{"from", "search"}});
-  std::map<std::string, Scalar> counters;
-  counters["steps"] = writer.steps();
-  writer.finish("ok", "result", counters);
-  TraceWriter::write_text_file_atomic(argv[1], writer.text());
-  return 0;
-}
-'''
-
-
-def find_compiler() -> Optional[str]:
-    for name in ("g++", "clang++", "c++"):
-        found = shutil.which(name)
-        if found:
-            return found
-    return None
-
-
-def call_runner(args: list) -> tuple:
-    out = io.StringIO()
-    err = io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        rc = p16_runner.main([str(a) for a in args])
-    return rc, out.getvalue(), err.getvalue()
-
-
-def compile_cpp(
-    compiler: str,
-    sources: list,
-    *,
-    include_dirs: list,
-    output: Path,
-    cwd: Path,
-) -> subprocess.CompletedProcess:
-    argv = [compiler, "-std=c++17", "-O2", "-Wall", "-Wextra"]
-    for include_dir in include_dirs:
-        argv.append(f"-I{include_dir}")
-    argv.extend(str(source) for source in sources)
-    argv.extend(["-o", str(output)])
-    return subprocess.run(
-        argv,
-        cwd=str(cwd),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path src\\gameplay\\fam_skill_runtime.cpp -Pattern \"cached_max|reroll\" -Context 2,6 | Select-Object -First 4; grep -rn \"0x144df0c67\\|new_max = cached_max\\|D1\" src/gameplay/fam_skill_runtime.cpp | Select-Object -First 10"}
-~~~~
-
-Output:
-
-~~~~
-
-  src\gameplay\fam_skill_runtime.cpp:539:}
-  src\gameplay\fam_skill_runtime.cpp:540:
-> src\gameplay\fam_skill_runtime.cpp:541:FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
-  src\gameplay\fam_skill_runtime.cpp:542:  const std::int64_t base = std::max(input.base_cost, 0);
-  src\gameplay\fam_skill_runtime.cpp:543:  const std::int64_t count = std::max(input.change_count, 0);
-  src\gameplay\fam_skill_runtime.cpp:544:  std::int64_t delta = 0;
-  src\gameplay\fam_skill_runtime.cpp:545:  int new_max = 0;
-> src\gameplay\fam_skill_runtime.cpp:546:  if (input.cache_epoch == input.current_epoch && count >= input.cached_max) {
-  src\gameplay\fam_skill_runtime.cpp:547:    // Native 0x144df0c67..0x144df0c87 jge path skips both cache stores; the
-> src\gameplay\fam_skill_runtime.cpp:548:    // +0x670 cached max stays at cached_max (erratum D1, p87 agent-11).
-> src\gameplay\fam_skill_runtime.cpp:549:    delta = count - input.cached_max;
-547:    // Native 0x144df0c67..0x144df0c87 jge path skips both cache stores; the
-548:    // +0x670 cached max stays at cached_max (erratum D1, p87 agent-11).
-
-
-~~~~
-
-
-## 28. ASSISTANT (seq 325, 2027-01-01T08:07:57Z)
-
-### Reasoning
-
-Both Python model and C++ runtime have the D1 fix. So refreshing the p16_agent38 fam golden should make the C++ host test pass (port matches refreshed golden).
-
-Now let me check what else changes in the FAM flow when re-emitting: only those 2 records (both new_cached_max values)? Let me run the emitter directly with the current model in a temp out and diff. The emit command usage: `python tools/parity/p16_agent38_emit.py --replay <replay> --out <out> --repo <repo>`. Let's inspect how write_corpus works and whether `--write-corpus` runs all 3 scenarios. Let me read the emitter's main and write_corpus and build_search_flow around lines 760-830, plus the fam reroll section ~1580-1640.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\parity\\p16_agent38_emit.py | Select-Object -Skip 1990 -First 220"}
-~~~~
-
-Output:
-
-~~~~
-
-
-def _read_json(path: Path, what: str) -> Any:
-    try:
-        raw = path.read_text(encoding="utf-8")
-    except OSError as exc:
-        raise EmitError(f"cannot read {what} {path}: {exc}") from exc
-    try:
-        return json.loads(raw)
-    except Exception as exc:  # noqa: BLE001
-        raise EmitError(f"invalid JSON in {what} {path}: {exc}") from exc
-
-
-def _replay_spec_for(scenario: str, ticks: int) -> Dict[str, Any]:
-    meta = SCENARIOS[scenario]
-    return {
-        "schema": REPLAY_SCHEMA,
-        "id": meta["trace_name"],
-        "scenario": scenario,
-        "producer": "command",
-        "argv": [
-            "python",
-            TRACE_REL,
-            "--replay",
-            "{replay}",
-            "--out",
-            "{out}",
-            "--repo",
-            "{repo}",
-        ],
-        "tick_rate": 60,
-        "ticks": ticks,
-        "screens": list(meta["screens"]),
-        "description": meta["replay_description"],
-        "timeout_s": 60,
+    if (challenge_check(has_subsystem, challenge_flag_3f0, demo_build)) {
+        return std::string();
     }
-
-
-def write_corpus(repo_root: Path) -> Dict[str, Any]:
-    """Deterministically write reference traces, replay specs and manifest."""
-    repo_root = Path(repo_root).resolve()
-    schema, _p06, _p07, _fam = _load_models(repo_root)
-    parity_dir = repo_root / "tools" / "parity"
-    trace_dir = parity_dir / CORPUS_SUBDIR
-    replay_dir = parity_dir / REPLAY_SUBDIR
-    trace_dir.mkdir(parents=True, exist_ok=True)
-    replay_dir.mkdir(parents=True, exist_ok=True)
-
-    entries: List[Dict[str, Any]] = []
-    written: List[Dict[str, Any]] = []
-    for scenario in SCENARIO_ORDER:
-        meta = SCENARIOS[scenario]
-        # First build with a provisional tick_rate; record count determines the
-        # replay spec 'ticks' value (last tick + 1), which is header metadata
-        # and does not affect body records.
-        provisional = {
-            "id": meta["trace_name"],
-            "scenario": scenario,
-            "screens": list(meta["screens"]),
-            "tick_rate": 60,
-            "description": meta["replay_description"],
-        }
-        records = build_trace(provisional, repo_root)
-        last_tick = records[-1]["tick"]
-        spec = _replay_spec_for(scenario, last_tick + 1)
-        replay_rel = f"{REPLAY_SUBDIR}/{meta['trace_name']}.replay.json"
-        replay_path = parity_dir / replay_rel
-        replay_text = (
-            json.dumps(spec, ensure_ascii=True, indent=2, sort_keys=True, allow_nan=False)
-            + "\n"
-        )
-        replay_path.write_bytes(replay_text.encode("utf-8"))
-
-        # Re-emit from the real replay spec so the corpus is byte-identical to
-        # what the p14 command producer will execute.
-        records = build_trace(_read_json(replay_path, "replay spec"), repo_root)
-        trace_text = canonical_trace_text(records)
-        trace_bytes = trace_text.encode("utf-8")
-        trace_rel = f"{CORPUS_SUBDIR}/{meta['trace_name']}.jsonl"
-        trace_path = parity_dir / trace_rel
-        trace_path.write_bytes(trace_bytes)
-
-        digest = hashlib.sha256(trace_bytes).hexdigest()
-        entries.append(
-            {
-                "id": meta["entry_id"],
-                "scenario": scenario,
-                "path": trace_rel,
-                "source": "synthetic",
-                "provenance": meta["provenance"],
-                "screens": list(meta["screens"]),
-                "sha256": digest,
-                "bytes": len(trace_bytes),
-                "records": len(records),
-                "tolerance_profile": "exact",
-                "gate": True,
-                "replay": replay_rel,
-                "description": meta["description"],
-                "added_by": "agent-38",
-            }
-        )
-        written.append(
-            {
-                "id": meta["entry_id"],
-                "path": trace_rel,
-                "replay": replay_rel,
-                "sha256": digest,
-                "bytes": len(trac
-... [truncated 3982 chars]
-~~~~
-
-
-## 29. ASSISTANT (seq 335, 2027-01-01T08:08:00Z)
-
-### Reasoning
-
-Wait: `_load_models(repo_root)` loads from repo_root/tools/gameplay/*.py — in the minimal repo test it copies the model files. In the real repo it imports tools.gameplay models? Let me check `_load_models` and emitter references to p06. Also, there's `write_corpus` writing to the repo. Good.
-
-Plan:
-1. Work on branch agent-38/help-fix12 (already checked out, HEAD 798bb3f8). But should I rebase onto the latest candidate? My commits are F6 evidence only; tests I fix are p16 parity tools, untouched by later branches. Base for merge: owner a31/fix12 e2019bb3 is ancestor of my HEAD (through bfffe9f8), so my branch is a clean fast-forward-able helper branch onto owner base. Great — keep it. Owner can merge/cherry-pick.
-
-2. Fix p16_agent38_emit.py:
-   - build_search_flow: handle new advance_challenge_rounds return shape & semantics. Need to check the edge test expectations and GOLDEN. Let me view the whole build_search_flow function to see what uses these values and what changes.
-   - fam_flow: reroll_cases section: check what the emitter outputs and whether it uses new_max returned from model. Since model returns new_max = cached_max now, the emitter should already output new values 0,0. Wait earlier the replay actual output had new_cached_max 0,0 and golden expected 1,2. So the emitter already outputs model values. Good — only golden/manifest/EXPECTED pins need refresh. But wait: also the test_write_corpus compares regenerated vs committed; once we regenerate corpus the fam golden and manifest change.
-
-3. Update tests/parity/test_p16_agent38_parity.py curated edge values:
-   - EXPECTED fam sha256/bytes, search sha256/bytes; records maybe changes if search flow events change count; last_tick maybe.
-   - test_search_flow_edges: challenge expectations (ok, win_count, coins, and win_count/coins counters summary maybe).
-   - test_fam_flow_edges: maybe reroll cost assertions unchanged; new_cached_max not asserted there. Check.
-   - test_write_corpus manifest sha256 pin 7ef15c8e... will change.
-   - Any other pins in docs/reports? Search for the old hashes across repo (docs, analysis, tests) to update references where appropriate (only tests/pins, not historical reports? maybe docs/p16_agent38_parity.md?). Let me grep.
-
-4. Verify: re-run pytest p16 host/parity/runner + literal test; run gate; verify C++ host tests pass (compiles with g++/clang). Also verify the C++ host produces matching trace for search/fam/scoring.
-
-First let me view the full build_search_flow to understand the parts to modify.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_emit.py -Pattern \"^def build_search_flow|^def build_scoring_flow|^def build_fam_flow|^def _load_models|^SCENARIOS|^SCENARIO_ORDER\" | ForEach-Object { \"$($_.LineNumber): $($_.Line)\" }"}
-~~~~
-
-Output:
-
-~~~~
-166: def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
-834: def build_scoring_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
-1206: def build_fam_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
-1825: SCENARIOS: Dict[str, Dict[str, Any]] = {
-1886: SCENARIO_ORDER = (
-1897: def _load_models(repo_root: Path) -> Tuple[Any, Any, Any, Any]:
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -rn \"0a69921fcd303de6\\|4e11974a170714ac\\|2db2e45eeb224c1a\\|7ef15c8e2d7e8143\" --include=\"*.py\" --include=\"*.md\" --include=\"*.json\" --include=\"*.txt\" . 2>$null | Where-Object { $_ -notmatch \"^\\./reports/helpers/p16-agent-38.md\" } | Select-Object -First 40"}
-~~~~
-
-Output:
-
-~~~~
-./analysis/release_gate/final/validate_repo_quick.txt:166:    | AssertionError: '159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d' != '0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96'
-./analysis/release_gate/final/validate_repo_quick.txt:168:    | + 0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96
-./reports/helpers/p16-agent-50.md:47:  77 records, sha256 `1a1c123c...` -> `0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96`
-./reports/helpers/p16-agent-50.md:49:  sha256 `0a69921f...`; manifest sha256 `873241e2...` -> `7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1`
-./reports/helpers/p16-agent-50.md:51:  sha256 remains `4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce`).
-./tests/parity/test_p16_agent38_parity.py:47:        "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
-./tests/parity/test_p16_agent38_parity.py:55:        "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652",
-./tests/parity/test_p16_agent38_parity.py:63:        "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
-./tests/parity/test_p16_agent38_parity.py:296:                "7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1",
-./tools/parity/p16_agent38_manifest.json:18:      "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
-./tools/parity/p16_agent38_manifest.json:37:      "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652",
-./tools/parity/p16_agent38_manifest.json:55:      "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
-
-~~~~
-
-
-## 30. ASSISTANT (seq 349, 2027-01-01T08:08:07Z)
-
-### Reasoning
-
-Let me read build_search_flow fully (lines 166-833) to understand the whole function and how the model is used, and the analysis/release_gate/... note (pre-existing failure recorded in release gate quick validation!). Also check whether any other tests reference p16_agent38 outputs (e.g., tests/parity/runner tests, p20). Let me read the search flow in chunks.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 420, "offset": 166, "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_emit.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a38\repo\tools\parity\p16_agent38_emit.py, lines 166-585
-166: def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
-167:     counters: Dict[str, Any] = {
-168:         "soul_acquisitions": 0,
-169:         "key_grants": 0,
-170:         "level_advances": 0,
-171:         "challenge_advances": 0,
-172:     }
-173:     b.state("search", "enter", raw="p16_agent38_search_model", stack_depth=1)
-174: 
-175:     seed = 0x12345678
-176: 
-177:     # -- U02 draw RNG / picks ------------------------------------------------
-178:     b.next_tick()
-179:     new_seed, unit = m.lcg_next(seed)
-180:     b.rng("search.lcg", new_seed, bits=32)
-181:     b.event(
-182:         "search.rng.lcg",
-183:         {"seed": seed, "new_seed": new_seed, "unit": unit},
-184:     )
-185: 
-186:     indexed_seed, index = m.rng_index(seed, 100)
-187:     b.rng("search.rng_index", indexed_seed, bits=32)
-188:     b.event(
-189:         "search.rng_index",
-190:         {"seed": seed, "n": 100, "index": index, "new_seed": indexed_seed},
-191:     )
-192: 
-193:     b.next_tick()
-194:     pass1 = m.pass1_select_byte(seed, [3, 7, 7, 0, 9, 3])
-195:     b.event(
-196:         "search.pass1_select_byte",
-197:         {
-198:             "seed": seed,
-199:             "byte": pass1["byte"] if pass1["byte"] is not None else -1,
-200:             "consumed": pass1["consumed"],
-201:             "result_seed": pass1["seed"],
-202:         },
-203:     )
-204: 
-205:     shuffled = m.fisher_yates_forward(seed, ["A", "B", "C", "D", "E"])
-206:     for swap_index, (i, j) in enumerate(shuffled["steps"]):
-207:         b.event(
-208:             "search.fisher_yates.swap",
-209:             {"swap": swap_index, "i": i, "j": j},
-210:         )
-211:     b.event(
-212:         "search.fisher_yates.result",
-213:         {
-214:             "seed": seed,
-215:             "result_seed": shuffled["seed"],
-216:             "items": ",".join(shuffled["items"]),
-217:             "swaps": len(shuffled["steps"]),
-218:         },
-219:     )
-220: 
-221:     b.next_tick()
-222:     grouped_candidates = [
-223:         {"id": "a", "weight": 3, "group_key": 1},
-224:         {"id": "b", "weight": 5, "group_key": 1},
-225:         {"id": "c", "weight": 2, "group_key": 0},
-226:     ]
-227:     grouped = m.pick_grouped(seed, grouped_candidates)
-228:     b.rng("search.grouped.step1", grouped["step1"], bits=32)
-229:     b.rng("search.grouped.result", grouped["seed"], bits=32)
-230:     b.event(
-231:         "search.pick_grouped",
-232:         {
-233:             "seed": seed,
-234:             "picked_id": grouped["picked_id"],
-235:             "group_index": grouped["group_index"],
-236:             "member_index": grouped["member_index"],
-237:             "group_roll": grouped["group_roll"],
-238:             "group_total": grouped["group_total"],
-239:             "result_seed": grouped["seed"],
-240:         },
-241:     )
-242: 
-243:     weighted_candidates = [
-244:         {"id": "x", "weight": 2},
-245:         {"id": "y", "weight": 5},
-246:         {"id": "z", "weight": 1},
-247:     ]
-248:     weighted = m.pick_weighted(seed, weighted_candidates)
-249:     b.rng("search.weighted", weighted["seed"], bits=32)
-250:     b.event(
-251:         "search.pick_weighted",
-252:         {
-253:             "seed": seed,
-254:             "picked_id": weighted["picked_id"],
-255:             "roll": weighted["roll"],
-256:             "total": weighted["total"],
-257:             "result_seed": weighted["seed"],
-258:         },
-259:     )
-260: 
-261:     slot = m.slot_choice(seed, 60, True, True)
-262:     b.rng("search.slot_choice", slot["seed"], bits=32)
-263:     b.event(
-264:         "search.slot_choice",
-265:         {
-266:             "seed": seed,
-267:             "cap": 60,
-268:             "roll": slot["roll"],
-269:             "category": slot["category"] or "",
-270:             "result_seed": slot["seed"],
-271:         },
-272:     )
-273: 
-274:     # -- U02/U04/U20 soul acquisition ----------------------------------------
-... [truncated 12058 chars]
-~~~~
-
-
-## 31. ASSISTANT (seq 359, 2027-01-01T08:08:09Z)
-
-### Reasoning
-
-Let me see lines 586-833 (in particular the advance_level and challenge sections).
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 150, "offset": 586, "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_emit.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a38\repo\tools\parity\p16_agent38_emit.py, lines 586-735
-586:             "ok": granted["ok"],
-587:             "reason": granted["reason"],
-588:             "newly_current": granted["newly_current"],
-589:             "events": _events_text(granted["events"]),
-590:             "current_count": len(key_state["current"]),
-591:             "ever_count": len(key_state["ever"]),
-592:         },
-593:     )
-594:     missing = m.grant_key_item(key_state, "KEY_NOPE", key_defs, {})
-595:     b.event(
-596:         "search.grant_key_item",
-597:         {
-598:             "case": "key_not_defined",
-599:             "ok": missing["ok"],
-600:             "reason": missing["reason"],
-601:             "newly_current": False,
-602:             "events": _events_text(missing["events"]),
-603:             "current_count": len(key_state["current"]),
-604:             "ever_count": len(key_state["ever"]),
-605:         },
-606:     )
-607:     gated = m.grant_key_item(
-608:         {"current": [], "ever": [], "has_helper": True},
-609:         "KEY_GOLD",
-610:         key_defs,
-611:         {"challenge_mode": True},
-612:     )
-613:     b.event(
-614:         "search.grant_key_item",
-615:         {
-616:             "case": "challenge_mode_gate",
-617:             "ok": gated["ok"],
-618:             "reason": gated["reason"],
-619:             "newly_current": False,
-620:             "events": _events_text(gated["events"]),
-621:             "current_count": 0,
-622:             "ever_count": 0,
-623:         },
-624:     )
-625: 
-626:     # -- U15 level advance ---------------------------------------------------
-627:     b.next_tick()
-628:     levels: Dict[int, Dict[str, Any]] = {
-629:         1: {
-630:             "enabled": True,
-631:             "required_wins": 2,
-632:             "required_keys": [{"active": True, "resolved_id": "KEY_SILVER"}],
-633:             "require_script_approval": False,
-634:         },
-635:         2: {
-636:             "enabled": True,
-637:             "required_wins": 0,
-638:             "required_keys": [],
-639:             "lost_keys": ["KEY_SILVER"],
-640:         },
-641:     }
-642:     cond_cases = [
-643:         ("wins_short", levels[1], {"win_count": 1}, {"approved": False}, ["KEY_SILVER"]),
-644:         ("missing_key", levels[1], {"win_count": 2}, {"approved": False}, ["KEY_GOLD"]),
-645:         ("met", levels[1], {"win_count": 2}, {"approved": False}, ["KEY_SILVER"]),
-646:         (
-647:             "script_approval_required",
-648:             dict(levels[1], require_script_approval=True),
-649:             {"win_count": 0},
-650:             {"approved": False},
-651:             [],
-652:         ),
-653:         (
-654:             "script_approved",
-655:             dict(levels[1], require_script_approval=True),
-656:             {"win_count": 0},
-657:             {"approved": True},
-658:             [],
-659:         ),
-660:     ]
-661:     for case_id, rec, player, soul, owned in cond_cases:
-662:         met = m.advance_condition_met(rec, player, soul, 0, owned)
-663:         b.event("search.advance_condition", {"case": case_id, "met": met})
-664: 
-665:     player_state: Dict[str, Any] = {"level": 1, "win_count": 2, "coins": 1000}
-666:     soul_state_adv: Dict[str, Any] = {"approved": False, "lock_319": False}
-667:     owned_keys = ["KEY_SILVER"]
-668:     advanced = m.try_advance_game_level(
-669:         player_state, soul_state_adv, levels, owned_keys
-670:     )
-671:     counters["level_advances"] += 1 if advanced["ok"] else 0
-672:     b.event(
-673:         "search.advance_level",
-674:         {
-675:             "case": "advance_and_remove_lost_key",
-676:             "ok": advanced["ok"],
-677:             "reason": advanced["reason"],
-678:             "level": advanced["level"],
-679:             "removed": "|".join(advanced["removed"]),
-680:             "win_count": player_state["win_count"],
-681:             "owned_count": len(owned_keys),
-682:             "approved_after": soul_state_adv["approved"],
-683:     
-... [truncated 1789 chars]
-~~~~
-
-
-## 32. ASSISTANT (seq 369, 2027-01-01T08:08:11Z)
-
-### Reasoning
-
-Now let me check the model's current outputs for the search flow cases to see if other parts changed vs golden besides the challenge section. Since the emitter crashed at challenge, the earlier part up to line 812 may also differ. Let me write a quick diagnostic script that temporarily monkeypatches? Simpler: fix the emitter and see the diff vs old golden.
-
-Design the fix for the challenge section in the emitter:
-- Current model returns {"ok": False, "reason": ...} on failure and {"ok": True, "coins":..., "win_count":...} on success.
-- Use player state for coins/win_count and res["reason"].
-- For first advance(5,400): ok True, coins 600, win 5, touched_41a 1.
-- For second advance(5,400): ok False, reason "exceeds_required_wins", coins 600, win 5, touched_41a 1 (from first call). Hmm: the second call had old expectation of success. To keep good coverage of both success and rejection AND a double-skip success case, maybe define challenge_data required_wins=10? With win=0, skip 5 succeeds once; second skip 5 rejected because 5+1+5=11 > 10. If I want a successful second skip I'd need required_wins>=11. But changing scenario inputs changes more rows. Better: keep the same inputs to preserve the existing coverage (cost_mismatch, skip_5 success, skip_5_second rejection with exceeds_required_wins) and rename the case to "skip_5_second_exceeds_required" maybe? The test asserts cases? It doesn't check case names, only ok/win_count/coins. Hmm, but renaming is more truthful. But maybe keep it minimal and truthful: case "skip_5_second" with actual result ok False, reason "exceeds_required_wins". Also add a fresh-player case "skip_5_second_required_11" with required_wins 11 to still exercise the double-skip path? That would need a different data dict with required_wins=11; then win=5, 6+5=11<=11 ok -> coins 200, win 10. That exercises the success gate boundary (win+1+N == required_wins). That's a valuable boundary case which the model's vector "U10_advance_boundary_required_wins" also checks (win=93 works with 99). Let me add that event + score.
-
-Wait: are scores (b.score) expected to tally? The trace schema has score records with value/delta/reason; no consistency validation against player state probably. But be accurate: only score delta when the mutation actually applied.
-
-Let me check `b.score` signature: b.score("coin", value, delta=..., reason=...). Current code after first advance: b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5"); and b.score("challenge_win_count", challenge_player["win_count"], delta=5...). For second (rejected) call: delta 0. Better use before/after to compute delta:
-```
-before_coins = challenge_player["coins"]; before_win = challenge_player["win_count"]
-advanced_ch = m.advance_challenge_rounds(...)
-...delta = challenge_player["coins"] - before_coins
-```
-That's robust and truthful.
-
-Also, test_search_flow_edges lines 402-405:
-```
-challenge = events(records, "search.advance_challenge")
-self.assertEqual([c["ok"] for c in challenge], [False, True, True])
-self.assertEqual([c["win_count"] for c in challenge], [0, 5, 10])
-self.assertEqual([c["coins"] for c in challenge], [1000, 600, 200])
-```
-With new semantics and added boundary case:
-events: cost_mismatch (ok False, win 0, coins 1000, reason cost_mismatch), skip_5 (ok True, win 5, coins 600, reason ""), skip_5_second (ok False, reason exceeds_required_wins, win 5, coins 600), skip_5_second_required_11 (ok True, win 10, coins 200).
-Update assertions accordingly.
-
-Also summary counters: challenge_advances increments per ok -> cost_mismatch not, skip_5 yes, second no, boundary yes => 2. Does the test check summary counters for search? lines 406-408: rng_draws 6, soul_acquisitions 3 only. Fine.
-
-But wait — there may be other differences in the search golden after the model change (ed674676 changed set_fam_in_room mark_dirty semantics and maybe other functions). Let me diff full re-emitted search flow vs golden after patching.
-
-Also check whether `b.event` values keys must be consistent across same event name (schema validation)? The emitter's TraceBuilder may not enforce. In the golden, events "search.advance_challenge" had fields case, ok, reason, coins, win_count, touched_41a. I'll keep same fields.
-
-Now for fam flow golden refresh: new_cached_max 1,2 -> 0,0. Let me check what the reroll cases in emitter are and what the model returns now, to ensure the trace is truthful and includes erratum D1 coverage. Let me view emitter lines 1580-1650 and model reroll_cost.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 90, "offset": 1575, "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_emit.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a38\repo\tools\parity\p16_agent38_emit.py, lines 1575-1664
-1575:                 combo_cost_lookup=40,
-1576:                 change_count=1,
-1577:                 base_change_cost=100,
-1578:                 price_scale=1.0,
-1579:                 fam_rule_change_mult=0.9,
-1580:             ),
-1581:         ),
-1582:     ]
-1583:     for case_id, kwargs in change_cases:
-1584:         cost = m.fam_rule_change_cost(**kwargs)
-1585:         b.event(
-1586:             "fam.rule_change_cost",
-1587:             {
-1588:                 "case": case_id,
-1589:                 "change_count": kwargs["change_count"],
-1590:                 "base_change_cost": kwargs["base_change_cost"],
-1591:                 "cost": cost,
-1592:             },
-1593:         )
-1594:     reroll_cases = [
-1595:         ("epoch_match_count0_free1", 0, 3, 3, 0, 1),
-1596:         ("epoch_match_count1_free1", 1, 3, 3, 0, 1),
-1597:         ("epoch_match_count2_free1", 2, 3, 3, 0, 1),
-1598:         ("epoch_mismatch_count5_free1", 5, 2, 3, 0, 1),
-1599:     ]
-1600:     for case_id, count, cache_epoch, current_epoch, cached_max, free_count in reroll_cases:
-1601:         cost, new_epoch, new_max = m.reroll_cost(
-1602:             base_cost=50,
-1603:             change_count=count,
-1604:             cache_epoch=cache_epoch,
-1605:             current_epoch=current_epoch,
-1606:             cached_max=cached_max,
-1607:             free_count=free_count,
-1608:             price_scale=1.0,
-1609:             reroll_mult=0.9,
-1610:         )
-1611:         b.event(
-1612:             "fam.reroll_cost",
-1613:             {
-1614:                 "case": case_id,
-1615:                 "count": count,
-1616:                 "cache_epoch": cache_epoch,
-1617:                 "current_epoch": current_epoch,
-1618:                 "cached_max": cached_max,
-1619:                 "free_count": free_count,
-1620:                 "cost": cost,
-1621:                 "new_cached_epoch": new_epoch,
-1622:                 "new_cached_max": new_max,
-1623:             },
-1624:         )
-1625: 
-1626:     # -- selector ------------------------------------------------------------
-1627:     b.next_tick()
-1628:     selector_items = [
-1629:         {
-1630:             "id": 1,
-1631:             "enabled": True,
-1632:             "cutin_category": 1,
-1633:             "weight": 100.0,
-1634:             "weight_scaling": 0,
-1635:             "change_cost": 10,
-1636:         },
-1637:         {
-1638:             "id": 2,
-1639:             "enabled": True,
-1640:             "cutin_category": 2,
-1641:             "weight": 50.0,
-1642:             "weight_scaling": 1,
-1643:             "change_cost": 20,
-1644:             "required_fam_alcohol_percent": 50,
-1645:         },
-1646:         {
-1647:             "id": 3,
-1648:             "enabled": True,
-1649:             "cutin_category": 3,
-1650:             "weight": 25.0,
-1651:             "weight_scaling": 2,
-1652:             "change_cost": 30,
-1653:             "required_unlocked_special_drink_count": 2,
-1654:         },
-1655:         {
-1656:             "id": 4,
-1657:             "enabled": True,
-1658:             "cutin_category": 1,
-1659:             "weight": 10.0,
-1660:             "weight_scaling": 0,
-1661:             "change_cost": 40,
-1662:             "required_fam_alcohol_percent": 90,
-1663:         },
-1664:         {
-[Output truncated. Continue reading with offset: 1665]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -c \"\nimport sys,inspect; sys.path.insert(0,'.')\nfrom tools.gameplay import fam_runtime_model as m\nprint(inspect.getsource(m.reroll_cost))\n\""}
-~~~~
-
-Output:
-
-~~~~
-def reroll_cost(
-    *,
-    base_cost: int,
-    change_count: int,
-    cache_epoch: int,
-    current_epoch: int,
-    cached_max: int,
-    free_count: int,
-    price_scale: float,
-    reroll_mult: float,
-) -> tuple[int, int, int]:
-    """0x144df0c30. Returns (cost, new_cached_epoch, new_cached_max)."""
-    base = max(int(base_cost), 0)
-    count = max(int(change_count), 0)
-    if cache_epoch == current_epoch and count >= cached_max:
-        # Native 0x144df0c67..0x144df0c87 jge path skips both cache stores:
-        # +0x670 (cached max) stays at cached_max (erratum D1, p87 agent-11).
-        delta = count - cached_max
-        new_max = cached_max
-    else:
-        delta = 0
-        new_max = count
-    effective = max(delta - max(int(free_count), 0), 0)
-    cost = cost_scaler(effective * base, price_scale, reroll_mult)
-    return cost, current_epoch, new_max
-
-
-~~~~
-
-
-## 33. ASSISTANT (seq 383, 2027-01-01T08:08:20Z)
-
-### Reasoning
-
-Hmm, wait: in the reroll cases, "epoch_match_count2_free1" has cached_max=0 -> case triggers delta=2, new_max=0 now (was 2); "epoch_match_count1_free1" delta=1 new_max=0 (was 1). Test asserts `rerolls["epoch_match_count2_free1"] == 44` etc. Costs: effective = max(delta - free_count, 0): delta=2, free=1 -> 1 * 50 = 50 * scale 1.0 * 0.9 = 45 -> cost_scaler -> 44? and with cached_max still 0, delta unchanged (2-0=2). So cost unchanged (since delta = count - cached_max regardless). Only new_max changed to cached_max=0. That's the D1 erratum. Good.
-
-Also test asserts `rerolls["epoch_mismatch_count5_free1"] == 0`. unchanged.
-
-Now, before fixing, verify the D1 fix is really the original behavior. Check original evidence: commit 04095f67 by agent-50 p87 owner says "D1 GetRerollCost cache no-store + D2 InternalLevel erratum" with reasons. Is there a report/evidence for D1? Let me grep for "D1" in reports/evidence/p87 or docs. Quick check to cite evidence in my report.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -rln \"D1\" docs reports/helpers/p87* reports/tasks/p87* analysis 2>$null | Select-Object -First 10; git show --stat 04095f67 | Select-Object -First 30"}
-~~~~
-
-Output:
-
-~~~~
-docs/audio/ps4_audio_out_backend.md
-docs/gameplay/av_cues_recovered.md
-docs/gameplay/eventscript_vm_recovered.md
-docs/gameplay/fam_runtime_recovered.md
-docs/gameplay/p06_agent50_conformance_audit.md
-docs/gameplay/p15_agent34_ending_closure.md
-docs/gameplay/scoring.md
-docs/gameplay/search_mode.md
-docs/gameplay/search_rules_recovered.md
-docs/gameplay/session_controller.md
-commit 04095f67513c647b24b08a388a54015d6208175c
-Author: agent-50 <agent-50@fleet.local>
-Date:   Wed Dec 30 18:09:14 2026 +0000
-
-    p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-
- analysis/gameplay/fam_runtime_probe.json           |  12 +-
- analysis/gameplay/fam_runtime_recovered.json       |  16 +-
- .../gameplay/p16_agent57_cleanroom_inventory.json  | 945 +++++++++++----------
- analysis/gameplay/p16_agent59_fam_data_audit.json  |  12 +-
- analysis/gameplay/p87_fam_level_conformance.json   | 200 ++---
- docs/gameplay/fam_runtime_recovered.md             |  25 +-
- src/gameplay/fam_skill_runtime.cpp                 |   5 +-
- src/gameplay/fam_skill_runtime_data.inc            |   2 +-
- src/gameplay/p16_agent12_fam_levels_data.inc       |   2 +-
- src/gameplay/p16_agent37_fam_session.h             |   3 +-
- tests/test_fam_skill_runtime.cpp                   |   2 +-
- tests/vectors/p16_agent15_fam_vectors.json         |   8 +-
- tools/gameplay/fam_runtime_model.py                |   4 +-
- tools/gameplay/gen_p16_agent12_fam_levels.py       |   2 +-
- tools/gameplay/p16_agent15_fam_catalog.py          |   2 +-
- tools/gameplay/p16_agent15_fam_parity.py           |  12 +-
- tools/gameplay/p16_agent59_fam_data_audit.py       |  13 +-
- tools/gameplay/p87_agent41_verify.py               |   2 +-
- tools/gameplay/p87_fam_level_conformance.py        |   4 +-
- 19 files changed, 658 insertions(+), 613 deletions(-)
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git show 04095f67 -- tools/gameplay/fam_runtime_model.py tools/gameplay/p16_agent38_emit.py tools/parity/test_p16_agent38_parity.py src/gameplay/fam_skill_runtime.cpp | Select-Object -First 80; grep -rn \"0x144df0c67\\|144df0c87\\|cached max\" docs analysis --include=\"*.md\" --include=\"*.json\" 2>$null | Select-Object -First 10"}
-~~~~
-
-Output:
-
-~~~~
-commit 04095f67513c647b24b08a388a54015d6208175c
-Author: agent-50 <agent-50@fleet.local>
-Date:   Wed Dec 30 18:09:14 2026 +0000
-
-    p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
-
-diff --git a/src/gameplay/fam_skill_runtime.cpp b/src/gameplay/fam_skill_runtime.cpp
-index bdc10748..d9bd99e2 100644
---- a/src/gameplay/fam_skill_runtime.cpp
-+++ b/src/gameplay/fam_skill_runtime.cpp
-@@ -544,9 +544,10 @@ FamRerollCostResult fam_reroll_cost(const FamRerollCostInput& input) {
-   std::int64_t delta = 0;
-   int new_max = 0;
-   if (input.cache_epoch == input.current_epoch && count >= input.cached_max) {
-+    // Native 0x144df0c67..0x144df0c87 jge path skips both cache stores; the
-+    // +0x670 cached max stays at cached_max (erratum D1, p87 agent-11).
-     delta = count - input.cached_max;
--    new_max = static_cast<int>(
--        std::max<std::int64_t>(input.cached_max, count));
-+    new_max = input.cached_max;
-   } else {
-     delta = 0;
-     new_max = static_cast<int>(count);
-diff --git a/tools/gameplay/fam_runtime_model.py b/tools/gameplay/fam_runtime_model.py
-index 9788917f..ba11d35f 100644
---- a/tools/gameplay/fam_runtime_model.py
-+++ b/tools/gameplay/fam_runtime_model.py
-@@ -426,8 +426,10 @@ def reroll_cost(
-     base = max(int(base_cost), 0)
-     count = max(int(change_count), 0)
-     if cache_epoch == current_epoch and count >= cached_max:
-+        # Native 0x144df0c67..0x144df0c87 jge path skips both cache stores:
-+        # +0x670 (cached max) stays at cached_max (erratum D1, p87 agent-11).
-         delta = count - cached_max
--        new_max = max(cached_max, count)
-+        new_max = cached_max
-     else:
-         delta = 0
-         new_max = count
-docs/gameplay/fam_runtime_recovered.md:247:epoch-tagged cached max count: when epoch matches and `count >= cachedMax`,
-analysis/gameplay/p87_agent11_level_cost_disasm.json:26:   "epoch_source": "not passed by caller: GetRerollCost reads current epoch from [rdi+0x37c] at 0x144df0c58 and compares with cached epoch [rdi+0x66c] at 0x144df0c67; cached max count is [rdi+0x670]."
-analysis/gameplay/p87_agent11_level_cost_disasm.json:93:   "detail": "reads 0x144df0c67/0x144df0c6f; writes 0x144df0c79 (+0x66c), 0x144df0c81 (+0x670)",
-analysis/gameplay/p87_agent11_level_cost_disasm.json:98:   "detail": "count>=cachedMax same epoch -> jge 0x144df0c87 skips both stores; epoch mismatch or count<cachedMax -> stores then delta=0",
-analysis/gameplay/p87_agent11_level_cost_disasm.json:137:   "native_behavior": "GetRerollCost 0x144df0c30 writes +0x670 only on the reset path (cache epoch mismatch or count < cachedMax): stores +0x66c=currentEpoch and +0x670=count at 0x144df0c79/0x144df0c81. On the same-epoch count>=cachedMax path, jge at 0x144df0c77 jumps to 0x144df0c87 and leaves +0x66c/+0x670 unchanged; delta=count-cachedMax.",
-analysis/gameplay/p87_agent11_level_cost_disasm.json:171:   "detail": "GetRerollBaseCost 0x144df0f90: level null -> 10 (0x144df0fe9), else GetRoundCostBase(level,[progress+0x274]+1); negative result clamped to 0 (0x144df0ff5 cmovs eax,esi). GetRerollCost 0x144df0c30: base via 0x144df0f90; count=max(edx,0); current epoch=[+0x37c]; cache epoch=[+0x66c], cached max=[+0x670]; if epoch matches and count>=cachedMax -> delta=count-cachedMax (no cache store); else cacheEpoch=currentEpoch, cachedMax=count, delta=0; free=max(0, 0x144e2da80(0x144df1a10(ctx))) where 0x144e2da80 returns [+0x2b4]+[+0x24c]; effective=max(delta-free,0); scaler(effective*base, ctx[+0x39c] priceScale, difficulty[+0x34] DrinkRerollCostMultiplier, fallback 1.0f).",
-analysis/gameplay/p87_agent11_level_cost_disasm.json:2978:    "0x144df0c67: 39976c060000 cmp dword ptr [rdi + 0x66c], edx",
-analysis/gameplay/p87_agent11_level_cost_disasm.json:2982:    "0x144df0c77: 7d0e jge 0x144df0c87",
-analysis/gameplay/p87_agent11_level_cost_disasm.json:2986:    "0x144df0c87: 488bcf mov rcx, rdi",
-analysis/gameplay/p87_agent11_level_cos
-... [truncated 39 chars]
-~~~~
-
-
-## 34. ASSISTANT (seq 397, 2027-01-01T08:08:24Z)
-
-### Reasoning
-
-D1 erratum is well evidenced: native GetRerollCost 0x144df0c30 at 0x144df0c77 `jge 0x144df0c87` skips both cache stores, so cached max stays. Both Python model and C++ runtime updated in 04095f67 (p87), but the p16_agent38 fam golden and pins weren't refreshed then → the 2 mismatches. So the goldens are stale; refresh is the correct fix, with exact original-exe disasm evidence (p87_agent11_level_cost_disasm.json).
-
-Now, let's check whether the fam C++ host test will pass after refreshing golden. Let me examine how p16_agent38_runner runs the host binary and get the actual trace for fam from the C++ host. The host test compiles with g++ (available? `shutil.which("g++")`). Test took 64s, so compile worked. Let me manually compile the host and run the fam scenario to see its diff vs current golden. Find `_runtime_sources()` in test_p16_agent38_host.py and how runner executes it. Easier: temporarily refresh the golden in a scratch copy? No—do it directly: modify emitter first, regenerate corpus in a temp copy of repo? write_corpus writes into repo tools/parity; we can run `--write-corpus` on the actual repo (it's our branch, fine), inspect git diff, then run tests.
-
-But before modifying: let me check current search flow emitter behavior with a quick local patch in a scratch copy? Simplest: edit emitter, run `python tools/parity/p16_agent38_emit.py --write-corpus --repo .`, inspect `git diff` for the three golden files, confirm only expected row changes.
-
-Let's edit build_search_flow challenge section. Also check the emitter's `_load_models` to see which model functions are imported — it loads tools/gameplay modules directly. Let me view lines 760-833 for exact code to replace.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 90, "offset": 753, "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_emit.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a38\repo\tools\parity\p16_agent38_emit.py, lines 753-842
-753:         {
-754:             "n5": m.challenge_lookup_cost(challenge_data, 5),
-755:             "n10": m.challenge_lookup_cost(challenge_data, 10),
-756:             "n7": m.challenge_lookup_cost(challenge_data, 7),
-757:         },
-758:     )
-759:     b.event(
-760:         "search.can_advance_challenge",
-761:         {
-762:             "n5": m.can_advance_challenge(challenge_player, challenge_data, 5),
-763:             "n10": m.can_advance_challenge(challenge_player, challenge_data, 10),
-764:         },
-765:     )
-766:     mismatch = m.advance_challenge_rounds(
-767:         challenge_player, challenge_data, 10, 399
-768:     )
-769:     b.event(
-770:         "search.advance_challenge",
-771:         {
-772:             "case": "cost_mismatch",
-773:             "ok": mismatch["ok"],
-774:             "reason": mismatch["reason"],
-775:             "coins": challenge_player["coins"],
-776:             "win_count": challenge_player["win_count"],
-777:         },
-778:     )
-779:     advanced_ch = m.advance_challenge_rounds(
-780:         challenge_player, challenge_data, 5, 400
-781:     )
-782:     counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-783:     b.event(
-784:         "search.advance_challenge",
-785:         {
-786:             "case": "skip_5",
-787:             "ok": advanced_ch["ok"],
-788:             "reason": "",
-789:             "coins": advanced_ch["coins"],
-790:             "win_count": advanced_ch["win_count"],
-791:             "touched_41a": challenge_player["touched_41a"],
-792:         },
-793:     )
-794:     b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-795:     b.score(
-796:         "challenge_win_count",
-797:         challenge_player["win_count"],
-798:         delta=5,
-799:         reason="challenge_skip_5",
-800:     )
-801:     b.next_tick()
-802:     advanced_ch = m.advance_challenge_rounds(
-803:         challenge_player, challenge_data, 5, 400
-804:     )
-805:     counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-806:     b.event(
-807:         "search.advance_challenge",
-808:         {
-809:             "case": "skip_5_second",
-810:             "ok": advanced_ch["ok"],
-811:             "reason": "",
-812:             "coins": advanced_ch["coins"],
-813:             "win_count": advanced_ch["win_count"],
-814:             "touched_41a": challenge_player["touched_41a"],
-815:         },
-816:     )
-817:     b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-818:     b.score(
-819:         "challenge_win_count",
-820:         challenge_player["win_count"],
-821:         delta=5,
-822:         reason="challenge_skip_5",
-823:     )
-824: 
-825:     counters["steps"] = b.steps
-826:     return counters
-827: 
-828: 
-829: # ---------------------------------------------------------------------------
-830: # Scenario: recovered scoring / result logic (p07)
-831: # ---------------------------------------------------------------------------
-832: 
-833: 
-834: def build_scoring_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
-835:     counters: Dict[str, Any] = {}
-836:     b.state("bar_round", "enter", raw="p16_agent38_scoring_model", stack_depth=1)
-837: 
-838:     rows = m.load_level_rows()
-839:     rule = m.Rule()
-840: 
-841:     b.next_tick()
-842:     normal_table = m.get_cumulative_xp_table(rows, 0, rule)
-[Output truncated. Continue reading with offset: 843]
-~~~~
-
-
-## 35. ASSISTANT (seq 408, 2027-01-01T08:08:29Z)
-
-### Reasoning
-
-Now, note: `challenge_player` doesn't have "touched_41a" before first advance; after success advance sets touched_41a=1. After failed second call, player dict is untouched so still 1.
-
-Let me plan the new challenge emitter section:
-
-```python
-    mismatch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 10, 399
-    )
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "cost_mismatch",
-            "ok": mismatch["ok"],
-            "reason": mismatch["reason"],
-            "coins": challenge_player["coins"],
-            "win_count": challenge_player["win_count"],
-        },
-    )
-    # Gate evidence 0x144e13590 (p95/ed674676): success requires
-    # (win+1)+N <= required_wins; rejections return {"ok": False, "reason": ...}
-    # with no mutation, so the trace reports the post-call player state.
-    before_coins = challenge_player["coins"]
-    before_wins = challenge_player["win_count"]
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5",
-            "ok": advanced_ch["ok"],
-            "reason": advanced_ch.get("reason", ""),
-            "coins": challenge_player["coins"],
-            "win_count": challenge_player["win_count"],
-            "touched_41a": challenge_player.get("touched_41a", 0),
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=challenge_player["coins"] - before_coins, reason="challenge_skip_5")
-    b.score("challenge_win_count", challenge_player["win_count"], delta=challenge_player["win_count"] - before_wins, reason="challenge_skip_5")
-    b.next_tick()
-    before_coins = challenge_player["coins"]
-    before_wins = challenge_player["win_count"]
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5_second_rejected_required_wins",
-            "ok": advanced_ch["ok"],
-            "reason": advanced_ch.get("reason", ""),
-            "coins": challenge_player["coins"],
-            "win_count": challenge_player["win_count"],
-            "touched_41a": challenge_player.get("touched_41a", 0),
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=challenge_player["coins"] - before_coins, reason="challenge_skip_5_rejected")
-    b.score("challenge_win_count", challenge_player["win_count"], delta=challenge_player["win_count"] - before_wins, reason="challenge_skip_5_rejected")
-
-    # Boundary: required_wins=11 makes the second skip exactly satisfy
-    # (win+1)+N = 6+5 = 11 <= 11 -> allowed (native boundary case).
-    b.next_tick()
-    challenge_data_11 = {
-        "max_level": 3,
-        "cur_level": 3,
-        "records": {
-            "3": {
-                "enabled": True,
-                "required_wins": 11,
-                "skip_options": {"5": 400, "10": 800},
-            }
-        },
-    }
-    before_coins = challenge_player["coins"]
-    before_wins = challenge_player["win_count"]
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data_11, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5_second_required_11_boundary",
-            "ok": advanced_ch["ok"],
-            "reason": advanced_ch.get("reason", ""),
-            "coins": challenge_player["coins"],
-            "win_count": challenge_player["win_count"],
-            "touched_41a": challenge_player.get("touched_41a", 0),
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=challenge_player["coins"] - before_coins, reason="challenge_skip_5")
-    b.score("challenge_win_count", challenge_player["win_count"], delta=challenge_player["win_count"] - before_wins, reason="challenge_skip_5")
-```
-
-Wait: check can_advance_challenge with challenge_player, challenge_data for N=5/10 — model's can_advance_challenge may have changed too; no problem, emitter reads returned values.
-
-Note "skip_5_second_rejected..." coins stay 600, win 5, touched_41a 1. Boundary case with required_wins=11: win=5 -> win+1=6; 6+5=11<=11 ok -> coins 200, win 10. Good.
-
-Do scores require reason strings to be nonempty/pattern? Schema: let me check schema validation for score records (reason allowed chars?). Look at schema.py for "reason".
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -n \"reason\" tools/parity/schema.py | Select-Object -First 25; grep -rn \"challenge_skip_5\" tests tools --include=\"*.py\" | Select-Object -First 10"}
-~~~~
-
-Output:
-
-~~~~
-139:    "score": (("target", "value"), ("delta", "reason")),
-526:    _validate_optional_str(record, "reason", ctx, errors, max_len=128)
-tools/parity/p16_agent38_emit.py:794:    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-tools/parity/p16_agent38_emit.py:799:        reason="challenge_skip_5",
-tools/parity/p16_agent38_emit.py:817:    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-tools/parity/p16_agent38_emit.py:822:        reason="challenge_skip_5",
-
-~~~~
-
-
-## 36. ASSISTANT (seq 418, 2027-01-01T08:08:35Z)
-
-### Reasoning
-
-Fine. Also, other parts of search flow may have changed due to ed674676 model changes (set_fam_in_room mark_dirty; was that exercised? confirm_finish_search uses fam_in_room bool not set_fam_in_room; maybe not). Let's implement the edit and regenerate corpus into repo, then diff goldens.
-
-Also, should I update the docstring/description mentions? Not necessary unless hashes referenced in docs. Let me search docs/analysis for references to p16_agent38 hashes/pins beyond tests/manifest. Earlier grep only found tests/manifest/reports. Also check analysis/release_gate/final/validate_repo_quick.txt mentions the failing assertion — that's a release-gate artifact from a prior run; not to edit? It's historical evidence. Leave.
-
-Let me make the edit.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    # Recovered native gates (0x144e13590, p95/ed674676): success requires\n    # (win+1)+N <= required_wins; every rejection returns {\"ok\": False,\n    # \"reason\": ...} with no player mutation and no coins/win_count keys, so\n    # the trace reports the post-call player state and actual score deltas.\n    before_coins = challenge_player[\"coins\"]\n    before_wins = challenge_player[\"win_count\"]\n    advanced_ch = m.advance_challenge_rounds(\n        challenge_player, challenge_data, 5, 400\n    )\n    counters[\"challenge_advances\"] += 1 if advanced_ch[\"ok\"] else 0\n    b.event(\n        \"search.advance_challenge\",\n        {\n            \"case\": \"skip_5\",\n            \"ok\": advanced_ch[\"ok\"],\n            \"reason\": advanced_ch.get(\"reason\", \"\"),\n            \"coins\": challenge_player[\"coins\"],\n            \"win_count\": challenge_player[\"win_count\"],\n            \"touched_41a\": challenge_player.get(\"touched_41a\", 0),\n        },\n    )\n    b.score(\n        \"coin\",\n        challenge_player[\"coins\"],\n        delta=challenge_player[\"coins\"] - before_coins,\n        reason=\"challenge_skip_5\",\n    )\n    b.score(\n        \"challenge_win_count\",\n        challenge_player[\"win_count\"],\n        delta=challenge_player[\"win_count\"] - before_wins,\n        reason=\"challenge_skip_5\",\n    )\n    b.next_tick()\n    # required_wins=10: after one skip (win=5) the next skip needs\n    # (5+1)+5=11 <= 10 -> rejected as exceeds_required_wins, no mutation.\n    before_coins = challenge_player[\"coins\"]\n    before_wins = challenge_player[\"win_count\"]\n    advanced_ch = m.advance_challenge_rounds(\n        challenge_player, challenge_data, 5, 400\n    )\n    counters[\"challenge_advances\"] += 1 if advanced_ch[\"ok\"] else 0\n    b.event(\n        \"search.advance_challenge\",\n        {\n            \"case\": \"skip_5_second_exceeds_required_wins\",\n            \"ok\": advanced_ch[\"ok\"],\n            \"reason\": advanced_ch.get(\"reason\", \"\"),\n            \"coins\": challenge_player[\"coins\"],\n            \"win_count\": challenge_player[\"win_count\"],\n            \"touched_41a\": challenge_player.get(\"touched_41a\", 0),\n        },\n    )\n    b.score(\n        \"coin\",\n        challenge_player[\"coins\"],\n        delta=challenge_player[\"coins\"] - before_coins,\n        reason=\"challenge_skip_5_rejected\",\n    )\n    b.score(\n        \"challenge_win_count\",\n        challenge_player[\"win_count\"],\n        delta=challenge_player[\"win_count\"] - before_wins,\n        reason=\"challenge_skip_5_rejected\",\n    )\n    # Boundary: required_wins=11 makes the second skip exactly satisfy\n    # (win+1)+N = 6+5 = 11 <= 11 -> accepted (win=10, coins=200).\n    b.next_tick()\n    challenge_data_11 = {\n        \"max_level\": 3,\n        \"cur_level\": 3,\n        \"records\": {\n            \"3\": {\n                \"enabled\": True,\n                \"required_wins\": 11,\n                \"skip_options\": {\"5\": 400, \"10\": 800},\n            }\n        },\n    }\n    before_coins = challenge_player[\"coins\"]\n    before_wins = challenge_player[\"win_count\"]\n    advanced_ch = m.advance_challenge_rounds(\n        challenge_player, challenge_data_11, 5, 400\n    )\n    counters[\"challenge_advances\"] += 1 if advanced_ch[\"ok\"] else 0\n    b.event(\n        \"search.advance_challenge\",\n        {\n            \"case\": \"skip_5_second_required_11_boundary\",\n            \"ok\": advanced_ch[\"ok\"],\n            \"reason\": advanced_ch.get(\"reason\", \"\"),\n            \"coins\": challenge_player[\"coins\"],\n            \"win_count\": challenge_player[\"win_count\"],\n            \"touched_41a\": challenge_player.get(\"touched_41a\", 0),\n        },\n    )\n    b.score(\n        \"coin\",\n        challenge_player[\"coins\"],\n        delta=challenge_player[\"coins\"] - before_coins,\n        reason=\"challenge_skip_5\",\n    )\n    b.score(\n 
-... [truncated 2242 chars]
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tools/parity/p16_agent38_emit.py (1 replacement)
-~~~~
-
-
-## 37. ASSISTANT (seq 428, 2027-01-01T08:08:42Z)
-
-### Reasoning
-
-Now run the emitter in dry mode for fam and search flows to see output changes without overwriting? Use `--replay spec --out tmp`. Let's run both and diff vs goldens.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python tools\\parity\\p16_agent38_emit.py --replay tools\\parity\\p16_agent38_goldens\\replays\\p16_agent38_search_flow.replay.json --out C:\\dgps4-a38\\work\\a38_search_new.jsonl --repo . ; Write-Output \"search_exit=$LASTEXITCODE\"; python tools\\parity\\p16_agent38_emit.py --replay tools\\parity\\p16_agent38_goldens\\replays\\p16_agent38_fam_flow.replay.json --out C:\\dgps4-a38\\work\\a38_fam_new.jsonl --repo . ; Write-Output \"fam_exit=$LASTEXITCODE\""}
-~~~~
-
-Output:
-
-~~~~
-search_exit=0
-fam_exit=0
-
-~~~~
-
-
-## 38. ASSISTANT (seq 438, 2027-01-01T08:08:45Z)
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -c \"\nimport sys, json\nsys.path.insert(0,'.')\nfrom tools.parity import schema, diff\nfrom pathlib import Path\nfor name, newp in [('p16_agent38_search_flow', r'C:\\dgps4-a38\\work\\a38_search_new.jsonl'), ('p16_agent38_fam_flow', r'C:\\dgps4-a38\\work\\a38_fam_new.jsonl')]:\n    gold=schema.parse_trace_file(Path('tools/parity/p16_agent38_goldens')/(name+'.jsonl'))\n    new=schema.parse_trace_file(Path(newp))\n    print(name, 'gold', len(gold), 'new', len(new), 'schema_errors', len(schema.validate_trace(new)))\n    print('sha new', schema.trace_sha256(new))\n    r=diff.diff_traces(gold,new,diff.PROFILES['exact'])\n    print('counts', r['counts'])\n    for d in r['mismatches'][:25]:\n        print(json.dumps(d)[:300])\n\""}
-~~~~
-
-Output:
-
-~~~~
-p16_agent38_search_flow gold 77 new 80 schema_errors 0
-sha new c6bbdd9972d6c45b72eef9b5fc4d38586d8fb78612f3a04956783095270fb158
-counts {'golden_records': 77, 'actual_records': 80, 'compared_record_pairs': 75, 'ignored_records_golden': 0, 'ignored_records_actual': 0, 'missing_records': 1, 'extra_records': 4, 'numeric_fields_compared': 153, 'float_fields_compared': 3, 'mismatches': 16}
-{"kind": "value_mismatch", "record_index": 73, "tick": 17, "path": "event.data.case", "golden": "skip_5_second", "actual": "skip_5_second_exceeds_required_wins", "rule": "exact string equality"}
-{"kind": "value_mismatch", "record_index": 73, "tick": 17, "path": "event.data.coins", "golden": 200, "actual": 600, "rule": "integer equality (exact)", "abs_delta": 400}
-{"kind": "value_mismatch", "record_index": 73, "tick": 17, "path": "event.data.ok", "golden": true, "actual": false, "rule": "exact boolean equality"}
-{"kind": "value_mismatch", "record_index": 73, "tick": 17, "path": "event.data.reason", "golden": "", "actual": "exceeds_required_wins", "rule": "exact string equality"}
-{"kind": "value_mismatch", "record_index": 73, "tick": 17, "path": "event.data.win_count", "golden": 10, "actual": 5, "rule": "integer equality (exact)", "abs_delta": 5}
-{"kind": "value_mismatch", "record_index": 74, "tick": 17, "path": "score.delta", "golden": -400, "actual": 0, "rule": "integer equality (exact)", "abs_delta": 400}
-{"kind": "value_mismatch", "record_index": 74, "tick": 17, "path": "score.reason", "golden": "challenge_skip_5", "actual": "challenge_skip_5_rejected", "rule": "exact string equality"}
-{"kind": "value_mismatch", "record_index": 74, "tick": 17, "path": "score.value", "golden": 200, "actual": 600, "rule": "integer equality (exact)", "abs_delta": 400}
-{"kind": "value_mismatch", "record_index": 75, "tick": 17, "path": "score.delta", "golden": 5, "actual": 0, "rule": "integer equality (exact)", "abs_delta": 5}
-{"kind": "value_mismatch", "record_index": 75, "tick": 17, "path": "score.reason", "golden": "challenge_skip_5", "actual": "challenge_skip_5_rejected", "rule": "exact string equality"}
-{"kind": "value_mismatch", "record_index": 75, "tick": 17, "path": "score.value", "golden": 10, "actual": 5, "rule": "integer equality (exact)", "abs_delta": 5}
-{"kind": "missing_record", "record_index": 76, "tick": 17, "path": "summary", "golden": {"counters": {"body_records": 75, "challenge_advances": 2, "key_grants": 1, "level_advances": 1, "rng_draws": 6, "soul_acquisitions": 3, "steps": 17}, "final_screen": "search", "result": "ok", "tick": 17, "type":
-{"kind": "extra_record", "record_index": 76, "tick": 18, "path": "event", "golden": null, "actual": {"data": {"case": "skip_5_second_required_11_boundary", "coins": 200, "ok": true, "reason": "", "touched_41a": 1, "win_count": 10}, "name": "search.advance_challenge", "tick": 18, "type": "event"}, "r
-{"kind": "extra_record", "record_index": 77, "tick": 18, "path": "score", "golden": null, "actual": {"delta": -400, "reason": "challenge_skip_5", "target": "coin", "tick": 18, "type": "score", "value": 200}, "rule": "actual trace must not contain records absent from golden", "golden_index": null, "a
-{"kind": "extra_record", "record_index": 78, "tick": 18, "path": "score", "golden": null, "actual": {"delta": 5, "reason": "challenge_skip_5", "target": "challenge_win_count", "tick": 18, "type": "score", "value": 10}, "rule": "actual trace must not contain records absent from golden", "golden_index
-{"kind": "extra_record", "record_index": 79, "tick": 18, "path": "summary", "golden": null, "actual": {"counters": {"body_records": 78, "challenge_advances": 2, "key_grants": 1, "level_advances": 1, "rng_draws": 6, "soul_acquisitions": 3, "steps": 18}, "final_screen": "search", "result": "ok", "tick
-p16_agent38_fam_flow gold 77 new 77 schema_errors 0
-sha new 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
-counts {'golden_records': 77, 'actual_records': 77, 'compared_record_pairs': 76, 'i
-... [truncated 525 chars]
-~~~~
-
-
-## 39. ASSISTANT (seq 446, 2027-01-01T08:08:48Z)
-
-### Reasoning
-
-Excellent! Only expected differences:
-- search flow: only the challenge-related records changed (17 mismatches all in the advance_challenge block), no other model drift. Total records 77 -> 80 (added one event + 2 score + tick steps; last_tick 17 -> 18), body_records 75 -> 78.
-- fam flow: exactly the 2 new_cached_max D1 corrections; 77 records.
-
-Wait: summary counters: challenge_advances was 2 before (both ok); now also 2 (skip_5 ok + boundary ok; rejected not counted) — nicely still 2. Good.
-
-Now regenerate the corpus via --write-corpus, then diff git to confirm. Then update tests pins and edge assertions.
-
-Let me run write-corpus.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python tools\\parity\\p16_agent38_emit.py --write-corpus --repo . ; git status --short; git diff --stat"}
-~~~~
-
-Output:
-
-~~~~
-WROTE corpus manifest=p16_agent38_manifest.json entries=3 manifest_sha256=da03aa2a3bb8b7160946e17b4ab547ebd065cca43c002d9026e0e22f08969980
-  p16_agent38.search_flow path=p16_agent38_goldens/p16_agent38_search_flow.jsonl replay=p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json records=80 bytes=11376 sha256=c6bbdd9972d6c45b72eef9b5fc4d38586d8fb78612f3a04956783095270fb158
-  p16_agent38.scoring_flow path=p16_agent38_goldens/p16_agent38_scoring_flow.jsonl replay=p16_agent38_goldens/replays/p16_agent38_scoring_flow.replay.json records=169 bytes=19664 sha256=2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652
-  p16_agent38.fam_flow path=p16_agent38_goldens/p16_agent38_fam_flow.jsonl replay=p16_agent38_goldens/replays/p16_agent38_fam_flow.replay.json records=77 bytes=11299 sha256=159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
- M tools/parity/p16_agent38_emit.py
- M tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl
- M tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl
- M tools/parity/p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json
- M tools/parity/p16_agent38_manifest.json
- tools/parity/p16_agent38_emit.py                   | 89 ++++++++++++++++++----
- .../p16_agent38_goldens/p16_agent38_fam_flow.jsonl |  4 +-
- .../p16_agent38_search_flow.jsonl                  | 11 ++-
- .../replays/p16_agent38_search_flow.replay.json    |  2 +-
- tools/parity/p16_agent38_manifest.json             |  8 +-
- 5 files changed, 90 insertions(+), 24 deletions(-)
-
-~~~~
-
-
-## 40. ASSISTANT (seq 456, 2027-01-01T08:08:51Z)
-
-### Reasoning
-
-Good: only search replay changed (ticks 17->18 presumably), manifest 2 entries, goldens updated. Now update tests/parity/test_p16_agent38_parity.py pins and edge assertions:
-
-1. EXPECTED:
-   - search_flow: records 80, sha256 c6bbdd99..., last_tick 18.
-   - fam_flow: sha256 159be268..., records 77, last_tick 9 unchanged.
-   - scoring unchanged.
-2. test_search_flow_edges:
-   - challenge events now 4 cases. Let me assert cases and values:
-     ```
-     challenge = events(records, "search.advance_challenge")
-     self.assertEqual([c["case"] for c in challenge],
-        ["cost_mismatch", "skip_5", "skip_5_second_exceeds_required_wins", "skip_5_second_required_11_boundary"])
-     self.assertEqual([c["ok"] for c in challenge], [False, True, False, True])
-     self.assertEqual([c["reason"] for c in challenge], ["cost_mismatch", "", "exceeds_required_wins", ""])
-     self.assertEqual([c["win_count"] for c in challenge], [0, 5, 5, 10])
-     self.assertEqual([c["coins"] for c in challenge], [1000, 600, 600, 200])
-     ```
-   - summary checks rng_draws 6, soul_acquisitions 3 unchanged; maybe add challenge_advances 2.
-3. test_fam_flow_edges: add assertion for the D1 erratum values:
-   ```
-   self.assertEqual([e["new_cached_max"] for e in events(records, "fam.reroll_cost")], [0, 0, 0, 5])
-   ```
-   Wait cases: epoch_match_count0_free1: cache==current, count 0 >= cached_max 0 -> delta 0-0=0, new_max=cached_max=0. epoch_match_count1_free1: count1>=0 -> new_max=0. epoch_match_count2: new_max=0. epoch_mismatch_count5: cache 2 != current 3 -> else -> new_max=count=5. And new_cached_epoch: [3,3,3,3]. Let me confirm from the new golden file. Check the events.
-4. test_write_corpus manifest sha pin -> da03aa2a3bb8b7160946e17b4ab547ebd065cca43c002d9026e0e22f08969980.
-5. Also check any host tests that assume counts? test_p16_agent38_host.py: fam compared pairs 76 unchanged; search binding when merged — let me read the rest of host test (search test) since search trace now has 80 records: it probably asserts compared pair count 76 -> needs 79. Let me check.
-
-Let me read the remainder of tests/parity/test_p16_agent38_host.py and event records in new golden to confirm exact values.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -c \"\nimport sys,json; sys.path.insert(0,'.')\nfrom tools.parity import schema\nfrom pathlib import Path\nfor n in ['p16_agent38_search_flow','p16_agent38_fam_flow']:\n    recs=schema.parse_trace_file(Path('tools/parity/p16_agent38_goldens')/(n+'.jsonl'))\n    print('==',n,len(recs),'last',recs[-1]['tick'],recs[-1]['counters'])\n    for r in recs:\n        if r.get('type')=='event' and r.get('name') in ('search.advance_challenge','fam.reroll_cost'):\n            print(json.dumps(r['data']))\n\"; grep -n \"compared_record_pairs\\|records\\b\\|168\\|76\\|77\" tests/parity/test_p16_agent38_host.py | Select-Object -First 30"}
-~~~~
-
-Output:
-
-~~~~
-== p16_agent38_search_flow 80 last 18 {'body_records': 78, 'challenge_advances': 2, 'key_grants': 1, 'level_advances': 1, 'rng_draws': 6, 'soul_acquisitions': 3, 'steps': 18}
-{"case": "cost_mismatch", "coins": 1000, "ok": false, "reason": "cost_mismatch", "win_count": 0}
-{"case": "skip_5", "coins": 600, "ok": true, "reason": "", "touched_41a": 1, "win_count": 5}
-{"case": "skip_5_second_exceeds_required_wins", "coins": 600, "ok": false, "reason": "exceeds_required_wins", "touched_41a": 1, "win_count": 5}
-{"case": "skip_5_second_required_11_boundary", "coins": 200, "ok": true, "reason": "", "touched_41a": 1, "win_count": 10}
-== p16_agent38_fam_flow 77 last 9 {'bless_updates': 2, 'body_records': 75, 'gauge_broadcasts': 7, 'rng_draws': 2, 'selector_combos': 3, 'selector_singles': 3, 'steps': 9}
-{"cache_epoch": 3, "cached_max": 0, "case": "epoch_match_count0_free1", "cost": 0, "count": 0, "current_epoch": 3, "free_count": 1, "new_cached_epoch": 3, "new_cached_max": 0}
-{"cache_epoch": 3, "cached_max": 0, "case": "epoch_match_count1_free1", "cost": 0, "count": 1, "current_epoch": 3, "free_count": 1, "new_cached_epoch": 3, "new_cached_max": 0}
-{"cache_epoch": 3, "cached_max": 0, "case": "epoch_match_count2_free1", "cost": 44, "count": 2, "current_epoch": 3, "free_count": 1, "new_cached_epoch": 3, "new_cached_max": 0}
-{"cache_epoch": 2, "cached_max": 0, "case": "epoch_mismatch_count5_free1", "cost": 0, "count": 5, "current_epoch": 3, "free_count": 1, "new_cached_epoch": 3, "new_cached_max": 5}
-281:        records = parity_schema.parse_trace_text(
-285:            [record["type"] for record in records],
-288:        self.assertEqual(records[0]["source"], "port")
-289:        self.assertEqual(records[0]["scenario"], "p16_agent38_writer_selftest")
-290:        self.assertEqual(records[2]["stream"], "search.lcg")
-291:        self.assertEqual(records[2]["value"], 2506959427)
-292:        self.assertEqual(records[2]["bits"], 32)
-293:        self.assertEqual(records[4]["target"], "xp.total")
-294:        self.assertEqual(records[4]["delta"], 29)
-295:        self.assertEqual(records[6]["from"], "search")
-296:        summary = records[-1]
-298:        self.assertEqual(summary["counters"]["body_records"], 6)
-381:        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 168)
-436:        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
-497:        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
-
-~~~~
-
-
-## 41. ASSISTANT (seq 466, 2027-01-01T08:08:57Z)
-
-### Reasoning
-
-Line 497: search binding compared_record_pairs 76 -> 79. Let me view host test around 450-520 to confirm which is search. Also check if host search binding test currently passes (it was one of passed tests? The 6 passed included scoring + search binding + others, search was pre-fix golden 77 records and C++ matched golden? Wait, C++ host search runtime matched old golden 76 pairs. Now with new golden 80 records, C++ search runtime must also implement the new gate semantics (ed674676 merged p16 search, maybe C++ runtime updated? Let me check src/gameplay/search_collection.cpp for advance_challenge_rounds and exceeds_required_wins). If the C++ runtime also changed consistently, the search host test will pass after updating expected 76->79. Let's check.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -rn \"exceeds_required_wins\\|required_wins\\|advance_challenge\" src/gameplay/search_collection.cpp src/gameplay/search_collection.h tools/parity/p16_agent38_host.cpp | Select-Object -First 30; Get-Content tests\\parity\\test_p16_agent38_host.py | Select-Object -Skip 440 -First 70"}
-~~~~
-
-Output:
-
-~~~~
-src/gameplay/search_collection.cpp:500:       "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at +0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, (win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 inlines the same gates before mutating (data!=null, max_level>1, level==max_level, record present/enabled, GetSkipCost(N)==costArg, win+1>=1, N>0, costArg>=0, coins>=costArg, required_wins>0, (int64)(win+1)+N<=(int64)required_wins), then deducts costArg, SetLevelWinCount(win+N), clears +0x1dc/+0x1e0 and marks +0x41a=1. Command default Count=5 at cmd+0x98; cooked ChallengeSkipOptions has 0 entries (ctor-injected table).",
-src/gameplay/search_collection.cpp:501:       "native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; native_advance_challenge_rounds enforces every inline gate with explicit reasons and leaves the player untouched on reject; make_native_challenge_data maps DA_GameLevel_* (level 5 required win count 99) with defaults. execute_fam_talk_choice default advance uses the recovered skip table, gates, 5/10 mutation and coin gate; build_fam_talk_choices consumes recovered condition flags challenge_can_advance5/10; RuleHooks::challenge_advance still overrides.",
-src/gameplay/search_collection.cpp:1521:bool native_can_advance_challenge(const NativeChallengePlayer& player,
-src/gameplay/search_collection.cpp:1524:  // exists and >=0, record enabled, win+1>=1, N>0, coins>=cost, required_wins>0,
-src/gameplay/search_collection.cpp:1525:  // (win+1)+N <= required_wins.
-src/gameplay/search_collection.cpp:1539:  if (it->second.required_wins <= 0) return false;
-src/gameplay/search_collection.cpp:1540:  if ((win + 1) + rounds > it->second.required_wins) return false;
-src/gameplay/search_collection.cpp:1544:NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
-src/gameplay/search_collection.cpp:1555:  //   0x144e13647 required_wins > 0
-src/gameplay/search_collection.cpp:1556:  //   0x144e1364f (int64)(win+1) + (int64)N <= (int64)required_wins
-src/gameplay/search_collection.cpp:1611:  if (record.required_wins <= 0) {
-src/gameplay/search_collection.cpp:1612:    out.reason = "required_wins_nonpositive";
-src/gameplay/search_collection.cpp:1617:  if (win_sum > static_cast<long long>(record.required_wins)) {
-src/gameplay/search_collection.cpp:1618:    out.reason = "exceeds_required_wins";
-src/gameplay/search_collection.cpp:1644:    record.required_wins = level.advance.required_level_win_count;
-src/gameplay/search_collection.cpp:2907:        // record/enabled/cost/win/N/cost>=0/coins/required_wins/sum), then
-src/gameplay/search_collection.cpp:2910:        NativeAdvanceRoundsOutcome outcome = native_advance_challenge_rounds(
-src/gameplay/search_collection.h:870:  int required_wins = 0;
-src/gameplay/search_collection.h:890:bool native_can_advance_challenge(const NativeChallengePlayer& player,
-src/gameplay/search_collection.h:897:  // negative_cost / insufficient_coins / required_wins_nonpositive /
-src/gameplay/search_collection.h:898:  // exceeds_required_wins.
-src/gameplay/search_collection.h:909:// win+1>=1, N>0, cost>=0, coins>=cost, required_wins>0, (win+1)+N<=required_wins)
-src/gameplay/search_collection.h:912:NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
-tools/parity/p16_agent38_host.cpp:1572:  int required_wins = 0;
-tools/parity/p16_agent38_host.cpp:1608:bool can_advance_challenge(const ChallengePlayer& player,
-tools/parity/p16_agent38_host.cpp:1622:  if (record.required_wins <= 0) return false;
-tools/parity/p16_agent38_host.cpp:1623:  if ((win + 1) + rounds > record.required_wins) return false;
-tools/parity/p1
-... [truncated 2704 chars]
-~~~~
-
-
-## 42. ASSISTANT (seq 476, 2027-01-01T08:09:01Z)
-
-### Reasoning
-
-Important: tools/parity/p16_agent38_host.cpp has its own C++ model of advance_challenge_rounds (lines ~1572-1700) and build_search_flow (line 2125 assigns required_wins=10). Does the host.cpp mirror the recovered p06 model or the old one? Let me inspect host.cpp around 1560-1720 and 2100-2260. The host.cpp's C++ implementation was the "port binding" for the search flow? Wait, test says when recovered search runtime is present, compile HOST_SRC + runtime sources. Host.cpp may call recovered native functions (search_collection) or its own model. Let me look.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\parity\\p16_agent38_host.cpp | Select-Object -Skip 1560 -First 260"}
-~~~~
-
-Output:
-
-~~~~
-  const float mult = pct_f * 0.01f;
-  const float value = (1.0f * base_f) * mult;
-  std::uint32_t raw_bits = 0;
-  std::memcpy(&raw_bits, &value, sizeof(raw_bits));
-  char buf[16];
-  std::snprintf(buf, sizeof(buf), "%08x", static_cast<unsigned>(raw_bits));
-  return SearchSpeedResult{static_cast<double>(value), std::string(buf)};
-}
-
-struct ChallengeRecord {
-  bool enabled = false;
-  int required_wins = 0;
-  std::map<int, int> skip_options;
-};
-
-struct ChallengeData {
-  int max_level = 0;
-  int cur_level = 0;
-  std::map<int, ChallengeRecord> records;
-};
-
-struct ChallengePlayer {
-  int level = 0;
-  int win_count = 0;
-  int coins = 0;
-  int touched_41a = 0;
-};
-
-int skip_option_cost(const ChallengeRecord& record, int rounds) {
-  if (!record.skip_options.empty()) {
-    const auto it = record.skip_options.find(rounds);
-    return it == record.skip_options.end() ? -1 : it->second;
-  }
-  // p06 DEFAULT_SKIP_OPTIONS {5: 400, 10: 800} when skip_options is absent.
-  if (rounds == 5) return 400;
-  if (rounds == 10) return 800;
-  return -1;
-}
-
-int challenge_lookup_cost(const ChallengeData& data, int rounds) {
-  if (data.max_level <= 0) return -1;
-  const int level = data.cur_level != 0 ? data.cur_level : data.max_level;
-  const auto rec_it = data.records.find(level);
-  if (rec_it == data.records.end()) return -1;
-  return skip_option_cost(rec_it->second, rounds);
-}
-
-bool can_advance_challenge(const ChallengePlayer& player,
-                           const ChallengeData& data, int rounds) {
-  if (data.max_level <= 1) return false;
-  if (player.level != data.max_level) return false;
-  const auto rec_it = data.records.find(data.max_level);
-  if (rec_it == data.records.end()) return false;
-  const ChallengeRecord& record = rec_it->second;
-  const int cost = skip_option_cost(record, rounds);
-  if (cost < 0) return false;
-  if (!record.enabled) return false;
-  const int win = player.win_count;
-  if (win + 1 < 1) return false;
-  if (rounds <= 0) return false;
-  if (player.coins < cost) return false;
-  if (record.required_wins <= 0) return false;
-  if ((win + 1) + rounds > record.required_wins) return false;
-  return true;
-}
-
-struct ChallengeAdvanceResult {
-  bool ok = false;
-  std::string reason;
-  int coins = 0;
-  int win_count = 0;
-  int touched_41a = 0;
-};
-
-ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
-                                                const ChallengeData& data,
-                                                int rounds, int cost_arg) {
-  ChallengeAdvanceResult result;
-  const auto rec_it = data.records.find(data.max_level);
-  if (rec_it == data.records.end()) {
-    result.reason = "cost_mismatch";
-    result.coins = player.coins;
-    result.win_count = player.win_count;
-    return result;
-  }
-  const int cost = skip_option_cost(rec_it->second, rounds);
-  if (cost < 0 || cost != cost_arg) {
-    result.reason = "cost_mismatch";
-    result.coins = player.coins;
-    result.win_count = player.win_count;
-    return result;
-  }
-  player.coins -= cost;
-  player.win_count += rounds;
-  player.touched_41a = 1;
-  result.ok = true;
-  result.coins = player.coins;
-  result.win_count = player.win_count;
-  result.touched_41a = player.touched_41a;
-  return result;
-}
-
-bool emit_search_flow(const HostOptions&, std::string& trace_text,
-                      std::string& error) {
-  try {
-    HeaderOptions header;
-    header.scenario = kSearchScenario;
-    header.screens = {"search"};
-    header.tick_rate = 60;
-    header.provenance = "port-p16-recovered-search-runtime";
-    header.session = kSearchScenario;
-    header.capture_tool = "p16_agent38_host";
-    header.description =
-        "Port trace emitted by tools/parity/p16_agent38_host.cpp calling the "
-        "recovered dg::gameplay::search C++ runtime.";
-    header.evidence =
-        "Real host runtime output from src/gameplay/search_collection.{h,cpp}; "
-  
-... [truncated 6026 chars]
-~~~~
-
-
-## 43. ASSISTANT (seq 486, 2027-01-01T08:09:03Z)
-
-### Reasoning
-
-Wait a moment: p16_agent38_host.cpp has its own implementations of search model functions (fisher_yates, pick_grouped, acquire_soul_case, etc.) — it's a C++ mirror of the p06 model that doesn't link the real search_collection.cpp? Let me check how the host is structured: maybe when compiled with the recovered runtime it calls into dg::gameplay::search via `#ifdef P16_AGENT38_HAVE_RECOVERED_*`? Let me grep for "#include" and "native_" in host.cpp.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_host.cpp -Pattern \"^#include|P16_AGENT38_HAVE|native_|dg::gameplay|search_collection|fam_skill_runtime|scoring_recovered\" | Select-Object -First 50"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\parity\p16_agent38_host.cpp:8://   * scoring_flow -> gameplay/scoring_recovered.h
-tools\parity\p16_agent38_host.cpp:9://     (dg::gameplay::scoring::recovered, agent-36/help-p16 @ c09d52a)
-tools\parity\p16_agent38_host.cpp:10://   * fam_flow     -> gameplay/fam_skill_runtime.h
-tools\parity\p16_agent38_host.cpp:11://     (dg::gameplay::fam, agent-15/help-p16 @ 2a0b3a4)
-tools\parity\p16_agent38_host.cpp:12://   * search_flow  -> gameplay/search_collection.h
-tools\parity\p16_agent38_host.cpp:13://     (dg::gameplay::search, agent-1/help-p16 @ b8cf9bf): native LCG, acquire,
-tools\parity\p16_agent38_host.cpp:21:#include "p16_agent38_host_hook.h"
-tools\parity\p16_agent38_host.cpp:23:#include <algorithm>
-tools\parity\p16_agent38_host.cpp:24:#include <cmath>
-tools\parity\p16_agent38_host.cpp:25:#include <cstddef>
-tools\parity\p16_agent38_host.cpp:26:#include <cstdint>
-tools\parity\p16_agent38_host.cpp:27:#include <cstdio>
-tools\parity\p16_agent38_host.cpp:28:#include <cstring>
-tools\parity\p16_agent38_host.cpp:29:#include <functional>
-tools\parity\p16_agent38_host.cpp:30:#include <initializer_list>
-tools\parity\p16_agent38_host.cpp:31:#include <map>
-tools\parity\p16_agent38_host.cpp:32:#include <stdexcept>
-tools\parity\p16_agent38_host.cpp:33:#include <string>
-tools\parity\p16_agent38_host.cpp:34:#include <string_view>
-tools\parity\p16_agent38_host.cpp:35:#include <utility>
-tools\parity\p16_agent38_host.cpp:36:#include <vector>
-tools\parity\p16_agent38_host.cpp:38:#if __has_include("gameplay/scoring_recovered.h")
-tools\parity\p16_agent38_host.cpp:39:#define P16_AGENT38_HAVE_SCORING_RECOVERED 1
-tools\parity\p16_agent38_host.cpp:40:#include "gameplay/scoring_recovered.h"
-tools\parity\p16_agent38_host.cpp:42:#define P16_AGENT38_HAVE_SCORING_RECOVERED 0
-tools\parity\p16_agent38_host.cpp:45:#if __has_include("gameplay/fam_skill_runtime.h")
-tools\parity\p16_agent38_host.cpp:46:#define P16_AGENT38_HAVE_FAM_SKILL_RUNTIME 1
-tools\parity\p16_agent38_host.cpp:47:#include "gameplay/fam_skill_runtime.h"
-tools\parity\p16_agent38_host.cpp:49:#define P16_AGENT38_HAVE_FAM_SKILL_RUNTIME 0
-tools\parity\p16_agent38_host.cpp:52:#if __has_include("gameplay/search_collection.h")
-tools\parity\p16_agent38_host.cpp:53:#define P16_AGENT38_HAVE_SEARCH_COLLECTION 1
-tools\parity\p16_agent38_host.cpp:54:#include "gameplay/search_collection.h"
-tools\parity\p16_agent38_host.cpp:56:#define P16_AGENT38_HAVE_SEARCH_COLLECTION 0
-tools\parity\p16_agent38_host.cpp:74:// Scoring binding (real recovered C++ runtime: agent-36 scoring_recovered.h)
-tools\parity\p16_agent38_host.cpp:76:#if P16_AGENT38_HAVE_SCORING_RECOVERED
-tools\parity\p16_agent38_host.cpp:78:using dg::gameplay::scoring::recovered::BattleXpResult;
-tools\parity\p16_agent38_host.cpp:79:using dg::gameplay::scoring::recovered::DrinkDeckBonus;
-tools\parity\p16_agent38_host.cpp:80:using dg::gameplay::scoring::recovered::JsonValue;
-tools\parity\p16_agent38_host.cpp:81:using dg::gameplay::scoring::recovered::PlayerState;
-tools\parity\p16_agent38_host.cpp:82:using dg::gameplay::scoring::recovered::Rule;
-tools\parity\p16_agent38_host.cpp:83:using dg::gameplay::scoring::recovered::VictoryCoinReward;
-tools\parity\p16_agent38_host.cpp:87:  dg::gameplay::data::JsonParseError error;
-tools\parity\p16_agent38_host.cpp:88:  if (!dg::gameplay::data::parse_json(text, value, &error)) {
-tools\parity\p16_agent38_host.cpp:123:        "recovered dg::gameplay::scoring::recovered C++ runtime.";
-tools\parity\p16_agent38_host.cpp:125:        "Real host runtime output from src/gameplay/scoring_recovered.{h,cpp}; "
-tools\parity\p16_agent38_host.cpp:130:    const auto& rows = dg::gameplay::scoring::recovered::default_level_rows();
-tools\parity\p16_agent38_host.cpp:140:        dg::gameplay::scoring::recovered::get_cumulative_xp_table(&rows, 0, 
-&rule);
-tools\parity\p16_agent38_host.cpp:142:        dg::gameplay::scoring::recovered::get_cumulative_xp_table(&rows, 1, 
-&rule);
-tools\parity\
-... [truncated 226 chars]
-~~~~
-
-
-## 44. ASSISTANT (seq 496, 2027-01-01T08:09:06Z)
-
-### Reasoning
-
-So host.cpp's search section defines its own C++ functions (p16_agent38_host.cpp) mirroring the p06 model — since recovered search runtime didn't exist when written; the search-specific functions like `advance_challenge_rounds` were implemented directly in the host, mirroring the p06 model as of p16 time (old semantics: only cost check, then deduct/add rounds). The test `test_search_binding_when_recovered_runtime_is_merged` compiles HOST_SRC + runtime sources, but the host's search functions may not call search_collection at all (only uses `search::NativeLcg32`). So the host's search `advance_challenge_rounds` still has the old un-gated model (no `exceeds_required_wins` gate, no reason "exceeds_required_wins") — meaning if I update the golden to the new recovered semantics, the C++ host will now FAIL the search binding test (2nd skip succeeds in host vs rejected in golden).
-
-Hmm! This is significant: the p16 host.cpp itself carries a C++ reimplementation of the p06 model with stale (pre-p95) semantics. Options:
-(a) Update host.cpp's search challenge functions to the recovered native gates (matching search_collection.cpp native_advance_challenge_rounds and p06 model) AND update the emitter host's build_search_flow to match the new golden (including boundary case). Since host.cpp mirrors p06 model, bring it in sync with recovered semantics from original exe (search_collection.cpp native_* has the recovered logic with reasons).
-(b) Or have host.cpp call the real recovered search_collection functions (native_advance_challenge_rounds) when available. But the host's search section is largely standalone mirror functions (pass1_select_byte, fisher_yates, pick_grouped, acquire_soul_case, etc.) — maybe it already calls recovered API for most? Let me check the rest of host.cpp search flow (lines 2100-2400) and whether those standalone functions call `search::...` or mirror. Let me grep `#if P16_AGENT38_HAVE_SEARCH_COLLECTION` usage in host.cpp.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_host.cpp -Pattern \"P16_AGENT38_HAVE_SEARCH_COLLECTION|P16_AGENT38_HAVE_FAM_SKILL_RUNTIME\" | Select-Object -First 20; Get-Content tools\\parity\\p16_agent38_host.cpp | Select-Object -Skip 2080 -First 320"}
-~~~~
-
-Output:
-
-~~~~
-
-tools\parity\p16_agent38_host.cpp:46:#define P16_AGENT38_HAVE_FAM_SKILL_RUNTIME 1
-tools\parity\p16_agent38_host.cpp:49:#define P16_AGENT38_HAVE_FAM_SKILL_RUNTIME 0
-tools\parity\p16_agent38_host.cpp:53:#define P16_AGENT38_HAVE_SEARCH_COLLECTION 1
-tools\parity\p16_agent38_host.cpp:56:#define P16_AGENT38_HAVE_SEARCH_COLLECTION 0
-tools\parity\p16_agent38_host.cpp:489:#if P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-tools\parity\p16_agent38_host.cpp:1045:#else  // !P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-tools\parity\p16_agent38_host.cpp:1052:#endif  // P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-tools\parity\p16_agent38_host.cpp:1075:#if P16_AGENT38_HAVE_SEARCH_COLLECTION
-tools\parity\p16_agent38_host.cpp:2195:#else  // !P16_AGENT38_HAVE_SEARCH_COLLECTION
-tools\parity\p16_agent38_host.cpp:2202:#endif  // P16_AGENT38_HAVE_SEARCH_COLLECTION
-tools\parity\p16_agent38_host.cpp:2210:#if P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-tools\parity\p16_agent38_host.cpp:2230:#if P16_AGENT38_HAVE_SEARCH_COLLECTION
-             {"approved_after", approved_after}});
-    b.score("game_level", advanced_state.game_level,
-            advanced_state.game_level - 1, "round_start_advance");
-
-    b.advance_tick();
-    // p06 U15: soul+0x319 lock is checked by the caller before
-    // TryAdvanceGameLevelOnRoundStart; SearchState has no lock_319 field.
-    b.event("search.advance_level",
-            {{"case", "locked_flag"},
-             {"ok", false},
-             {"reason", "locked"},
-             {"level", 1},
-             {"removed", ""}});
-    search::SearchState gate_state;
-    gate_state.game_level = 1;
-    gate_state.level_win_count = 1;
-    gate_state.owned_key_items.push_back("KEY_SILVER");
-    const search::LevelAdvanceResult gate_fail = search::advance_level(
-        base_advance_catalog, gate_state, advance_hooks);
-    b.event("search.advance_level",
-            {{"case", "gate_not_met"},
-             {"ok", gate_fail.ok},
-             {"reason", advance_reason(gate_fail)},
-             {"level", gate_state.game_level},
-             {"removed", join_string_views(gate_fail.lost_key_items, "|")}});
-    search::SearchState max_state;
-    max_state.game_level = 2;
-    max_state.level_win_count = 0;
-    const search::LevelAdvanceResult maxed = search::advance_level(
-        base_advance_catalog, max_state, advance_hooks);
-    b.event("search.advance_level",
-            {{"case", "max_level"},
-             {"ok", maxed.ok},
-             {"reason", advance_reason(maxed)},
-             {"level", max_state.game_level},
-             {"removed", join_string_views(maxed.lost_key_items, "|")}});
-
-    // -- U10 challenge rounds -------------------------------------------------
-    b.advance_tick();
-    ChallengeData challenge_data;
-    challenge_data.max_level = 3;
-    challenge_data.cur_level = 3;
-    ChallengeRecord record3;
-    record3.enabled = true;
-    record3.required_wins = 10;
-    record3.skip_options = {{5, 400}, {10, 800}};
-    challenge_data.records.emplace(3, record3);
-    ChallengePlayer challenge_player;
-    challenge_player.level = 3;
-    challenge_player.win_count = 0;
-    challenge_player.coins = 1000;
-
-    b.event("search.challenge_lookup",
-            {{"n5", challenge_lookup_cost(challenge_data, 5)},
-             {"n10", challenge_lookup_cost(challenge_data, 10)},
-             {"n7", challenge_lookup_cost(challenge_data, 7)}});
-    b.event("search.can_advance_challenge",
-            {{"n5", can_advance_challenge(challenge_player, challenge_data, 5)},
-             {"n10",
-              can_advance_challenge(challenge_player, challenge_data, 10)}});
-
-    const ChallengeAdvanceResult mismatch =
-        advance_challenge_rounds(challenge_player, challenge_data, 10, 399);
-    b.event("search.advance_challenge",
-            {{"case", "cost_mismatch"},
-             {"ok", mismatch.ok},
-             {"reason", mismatch.reason},
-             {"coins", challenge_player.coins},
-             {"win_co
-... [truncated 3338 chars]
-~~~~
-
-
-## 45. ASSISTANT (seq 506, 2027-01-01T08:09:11Z)
-
-### Reasoning
-
-OK so host.cpp's search flow has hand-written helper implementations (challenge structs + advance_challenge_rounds old logic) inside `#if P16_AGENT38_HAVE_SEARCH_COLLECTION`. The host's `advance_challenge_rounds` needs update to recovered semantics for parity with generator. Let me check whether p16 host hook writer tests / search tests compare full traces, so I need exact matching values (case names, event fields, score reasons, boundary case). I'll update host.cpp's search challenge section to mirror the emitter's new sequence, implementing the recovered gates (same as search_collection.cpp native_advance_challenge_rounds / p06 model).
-
-Let me look at the host.cpp's `ChallengeData/Player/Result` structs: currently `challenge_lookup_cost`, `can_advance_challenge` exist. `advance_challenge_rounds` needs full gate order with reasons:
-From p06 model + search_collection.cpp:
-- data null? not applicable (C++ ref)
-- max_level <= 1 -> "max_level_le_1"
-- player.level != max_level -> "not_max_level"
-- record missing -> "record_missing"
-- !enabled -> "disabled"
-- lookup cost mismatch -> "cost_mismatch"
-- win+1 < 1 (32-bit inc) -> "win_plus_one_nonpositive"
-- N <= 0 -> "nonpositive_rounds"
-- cost_arg < 0 -> "negative_cost"
-- coins < cost_arg -> "insufficient_coins"
-- required_wins <= 0 -> "required_wins_nonpositive"
-- (win+1)+N > required_wins -> "exceeds_required_wins"
-- mutate: coins -= cost_arg; win_count += N; touched_41a = 1; ok=true.
-
-Wait: check p06 model ordering: win+1 >=1 check comes before N>0? In p06 model: lookup cost mismatch -> win+1 <1 -> N<=0 -> cost<0 -> coins<cost -> required_wins<=0 -> exceed. Let me match exactly.
-
-Note: in the p06 model, `challenge_lookup_cost`? The emitter's `search.challenge_lookup` event outputs n5=400,n10=800,n7=-1 — unchanged (host's challenge_lookup_cost uses cur_level or max_level). `can_advance_challenge` returns bool for n5/n10 — unchanged presumably.
-
-Let me check the host event fields for `search.advance_challenge` to mirror new emitter output:
-- cost_mismatch: case, ok, reason, coins, win_count (no touched_41a) — emitter same.
-- skip_5: case, ok, reason, coins, win_count, touched_41a.
-- skip_5_second_exceeds_required_wins: same fields with actual values.
-- skip_5_second_required_11_boundary: same fields; requires second data object with required_wins 11; reusing player state (coins 600, win 5, touched 1): advance(5,400) on required_wins 11 -> 6+5=11<=11 ok -> coins 200, win 10.
-
-Score emission:
-- skip_5: score coin value=600 delta=-400 reason challenge_skip_5; score challenge_win_count value=5 delta=5 reason challenge_skip_5.
-- second rejected: score coin value=600 delta=0 reason challenge_skip_5_rejected; score challenge_win_count value=5 delta=0 reason challenge_skip_5_rejected.
-- boundary: score coin value=200 delta=-400 reason challenge_skip_5; score challenge_win_count value=10 delta=5 reason challenge_skip_5.
-
-Also need the host's `touched_41a` semantics: `ChallengeAdvanceResult` returned fields coins/win_count/touched_41a. In old host code, on success it sets touched_41a=1; on failure result coins/win_count reflect player (unchanged). We'll preserve that. In emitter skip_5_second_rejected reports touched_41a = challenge_player.get("touched_41a", 0) = 1 (sticky from first success).
-
-Also counters: challenge_advances increments on ok -> 2 (skip_first + boundary). steps: emitter uses b.steps which counts next_tick calls: previously steps 17, now 18 due to extra b.next_tick() before boundary. The host uses b.advance_tick() and b.steps(). Let's check host's steps at end: after adding advance_tick before boundary, host steps should also be 18. Let me check the TraceBuilder `steps` and `advance_tick`.
-
-Also `b.finish("ok","search", counters)` with counters["steps"]=b.steps() — match.
-
-Now look at FAM section in host.cpp: it binds to real fam_skill_runtime when available (`#if P16_AGENT38_HAVE_FAM_SKILL_RUNTIME` at 489). Let me verify it calls `dg::gameplay::fam::...` including reroll cost. If yes, refreshed golden with D1 fix should match host output; if host fam code has its own stale copy then also fix. Let me check lines 480-1060 quickly around fam reroll cost.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_host.cpp -Pattern \"reroll|fam_reroll_cost\" -Context 2,6 | Select-Object -First 4; Get-Content tools\\parity\\p16_agent38_host.cpp | Select-Object -Skip 1020 -First 40"}
-~~~~
-
-Output:
-
-~~~~
-
-  tools\parity\p16_agent38_host.cpp:826:    }
-  tools\parity\p16_agent38_host.cpp:827:
-> tools\parity\p16_agent38_host.cpp:828:    struct RerollCase {
-  tools\parity\p16_agent38_host.cpp:829:      const char* id;
-  tools\parity\p16_agent38_host.cpp:830:      int count;
-  tools\parity\p16_agent38_host.cpp:831:      int cache_epoch;
-  tools\parity\p16_agent38_host.cpp:832:      int current_epoch;
-  tools\parity\p16_agent38_host.cpp:833:      int cached_max;
-  tools\parity\p16_agent38_host.cpp:834:      int free_count;
-  tools\parity\p16_agent38_host.cpp:835:    };
-> tools\parity\p16_agent38_host.cpp:836:    const RerollCase reroll_cases[] = {
-  tools\parity\p16_agent38_host.cpp:837:        {"epoch_match_count0_free1", 0, 3, 3, 0, 1},
-  tools\parity\p16_agent38_host.cpp:838:        {"epoch_match_count1_free1", 1, 3, 3, 0, 1},
-  tools\parity\p16_agent38_host.cpp:839:        {"epoch_match_count2_free1", 2, 3, 3, 0, 1},
-  tools\parity\p16_agent38_host.cpp:840:        {"epoch_mismatch_count5_free1", 5, 2, 3, 0, 1},
-  tools\parity\p16_agent38_host.cpp:841:    };
-> tools\parity\p16_agent38_host.cpp:842:    for (const RerollCase& item : reroll_cases) {
-> tools\parity\p16_agent38_host.cpp:843:      fam::FamRerollCostInput in;
-  tools\parity\p16_agent38_host.cpp:844:      in.base_cost = 50;
-  tools\parity\p16_agent38_host.cpp:845:      in.change_count = item.count;
-  tools\parity\p16_agent38_host.cpp:846:      in.cache_epoch = item.cache_epoch;
-  tools\parity\p16_agent38_host.cpp:847:      in.current_epoch = item.current_epoch;
-  tools\parity\p16_agent38_host.cpp:848:      in.cached_max = item.cached_max;
-  tools\parity\p16_agent38_host.cpp:849:      in.free_count = item.free_count;
-             {"eligible_ids", eligible_ids},
-             {"eligible_count", eligible_count}});
-    b.event("fam.selector_weight_scaling",
-            {{"id1_scale",
-              static_cast<double>(fam::fam_weight_scaling(0, 8, 10))},
-             {"id2_scale",
-              static_cast<double>(fam::fam_weight_scaling(1, 8, 10))},
-             {"id3_scale",
-              static_cast<double>(fam::fam_weight_scaling(2, 8, 10))},
-             {"id5_scale",
-              static_cast<double>(fam::fam_weight_scaling(2, 8, 10))}});
-
-    counters["selector_singles"] = selector_singles;
-    counters["selector_combos"] = selector_combos;
-    counters["steps"] = b.steps();
-    b.finish("ok", "bar_round", counters);
-    trace_text = b.text();
-    return true;
-  } catch (const std::exception& exc) {
-    error = exc.what();
-    return false;
-  }
-}
-
-#else  // !P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-
-bool emit_fam_flow(const HostOptions&, std::string&, std::string& error) {
-  error = "fam_skill_runtime.h binding not compiled in";
-  return false;
-}
-
-#endif  // P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-
-// ---------------------------------------------------------------------------
-// Search binding (real recovered C++ runtime: agent-1 search_collection.h)
-//
-// Native runtime entry points used directly:
-//   * NativeLcg32 (index/state) for every RNG step and assignment draw;
-//   * native_acquire_soul + native_required_coin for soul acquisition;
-//   * native_soul_eligibility for the eligibility gate matrix;
-
-
-~~~~
-
-
-## 46. ASSISTANT (seq 516, 2027-01-01T08:09:19Z)
-
-### Reasoning
-
-FAM host binds real `fam::fam_reroll_cost`, so C++ host output after refresh matches (D1 fixed there in 04095f67). Great.
-
-Search host: let me check the header section around 1075-1560 to see which parts call `search::native_*` vs local mirror. In particular `HostChallengePlayer` etc. The local `advance_challenge_rounds` is a mirror. Let me grep `search::` calls in host.cpp between 1075-2195.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_host.cpp -Pattern \"search::\" | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-1124: search::NativeLcg32 rng(seed);
-1144: search::NativeLcg32 rng(seed);
-1208: search::NativeLcg32 rng(seed);
-1252: search::NativeLcg32 rng(seed);
-1278: search::NativeLcg32 rng(seed);
-1326: search::NativeAcquireInput input;
-1342: const search::NativeAcquireOutput out = search::native_acquire_soul(input);
-1369: search::native_required_coin(required_coin_field, multiplier);
-1382: const search::NativeEligibilityObject& object,
-1383: const search::NativeEligibilityInput& input) {
-1384: const search::NativeEligibilityOutcome outcome =
-1385: search::native_soul_eligibility(object, input);
-1392: const search::Catalog& catalog, bool fam_in_room,
-1395: search::SearchState state;
-1399: const search::StoolOutcome out = search::resolve_stool_flow(catalog, state);
-1404: case search::StoolBranch::FamInRoomBlocked:
-1408: case search::StoolBranch::Event060DemoGoldMissing:
-1410: target = search::script_ref_name(out.script_ref);
-1412: case search::StoolBranch::Event040SilverLevel1:
-1414: target = search::script_ref_name(out.script_ref);
-1416: case search::StoolBranch::Event070GoldLevel2:
-1418: target = search::script_ref_name(out.script_ref);
-1420: case search::StoolBranch::Event120Level3BothKeys:
-1422: target = search::script_ref_name(out.script_ref);
-1424: case search::StoolBranch::FamTalkNormal:
-1426: target = search::script_ref_name(out.script_ref);
-1430: const char* token = search::ui_message_token(out.blocking_message);
-1457: GrantKeyEvent grant_key_case(search::Catalog& catalog,
-1458: search::SearchState& state, const char* key,
-1471: const search::KeyGrantResult granted =
-1472: search::grant_key_item(catalog, state, key);
-1496: search::Catalog make_advance_catalog(bool require_approval) {
-1497: search::Catalog catalog;
-1498: search::GameLevelDef level1;
-1505: search::GameLevelDef level2;
-1516: const char* advance_reason(const search::LevelAdvanceResult& result) {
-1519: case search::LevelAdvanceDeny::MaxLevel:
-1521: case search::LevelAdvanceDeny::None:
-1694: search::NativeLcg32 lcg(seed);
-1838: search::NativeEligibilityInput elig_input;
-1845: search::NativeEligibilityObject object;
-1850: search::NativeEligibilityObject object;
-1856: search::NativeEligibilityObject object;
-1862: search::NativeEligibilityObject object;
-1868: search::NativeEligibilityObject object;
-1874: search::NativeEligibilityObject object;
-1880: search::NativeEligibilityObject object;
-1886: search::NativeEligibilityObject object;
-1892: search::NativeEligibilityObject object;
-1894: search::NativeEligibilityInput final_input = elig_input;
-1902: search::NativeAlcoholRule alcohol_rule;
-1908: const search::NativeCounterOutcome alcohol_out =
-1909: search::native_on_update_alcohol(alcohol_rule, max_search_state,
-1922: const search::NativeCounterOutcome reduced =
-1923: search::native_reduce_search_count(reduce_count, skip_next_flag);
-1934: const search::NativeCounterOutcome skipped =
-1935: search::native_reduce_search_count(skip_count, skip_flag);
-1948: const search::NativeCounterOutcome forced =
-1949: search::native_clear_search_count(force_count);
-1974: const search::Catalog& stool_catalog = search::default_catalog();
-
-~~~~
-
-
-## 47. ASSISTANT (seq 526, 2027-01-01T08:09:21Z)
-
-### Reasoning
-
-So search host mostly uses `search::` recovered API, EXCEPT the challenge rounds section which uses the local mirror structs/functions (`ChallengeData`, `advance_challenge_rounds` at ~1572-1700). We should update that mirror to recovered semantics (or better, since `search_collection.h` already exposes `native_can_advance_challenge`/`native_advance_challenge_rounds` with NativeChallengePlayer/NativeChallengeData, we could rewrite the host's challenge section to call the real recovered search runtime — even better parity value: the host then exercises the actual production runtime instead of a mirror). Let's inspect the recovered API structs in search_collection.h around lines 860-920.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Content src\\gameplay\\search_collection.h | Select-Object -Skip 840 -First 90; Get-Content src\\gameplay\\search_collection.cpp | Select-Object -Skip 1500 -First 175"}
-~~~~
-
-Output:
-
-~~~~
-bool native_cond_default_compare(int current, int op = 0, int value = 1);
-bool native_cond_game_level(int current_level, int op = 0, int value = 1);
-bool native_cond_remain_life(int current, int op = 0, int value = 1);
-bool native_cond_result_index(int current_index, int op = 0, int value = 1);
-bool native_cond_challenge_bgm_level(int current, int op = 0, int value = 1);
-
-// U06 argument semantics for SetFamInRoom / SetPlayerInFamRoom.
-bool native_propertyless_bool_default(); // ctor default false
-struct NativeBoolWriteOutcome {
-  bool value = false;
-  bool mark_dirty = false;
-  bool broadcast = false;
-};
-// 0x144e12aa0: early-returns when prev == new (no write, mark or broadcast);
-// on change writes progress+0x25c, marks +0x41a=1 and broadcasts +0xb0 (if clean).
-NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value);
-struct NativePlayerInFamRoomOutcome {
-  bool value = false;
-};
-// 0x144e200d0: writes byte[sm+0x210] directly.
-NativePlayerInFamRoomOutcome native_set_player_in_fam_room(bool new_value);
-
-// U10 challenge skip/advance (BCS_GameLevelDataAsset ctor 0x144de6870).
-struct NativeSkipOption {
-  int rounds = 0;
-  int cost = 0;
-};
-struct NativeChallengeRecord {
-  bool enabled = false;
-  int required_wins = 0;
-  bool has_skip_options = false; // false -> ctor-injected (5,400),(10,800)
-  std::vector<NativeSkipOption> skip_options;
-};
-struct NativeChallengeData {
-  int max_level = 0;
-  bool has_cur_level = false;
-  int cur_level = 0;
-  std::map<int, NativeChallengeRecord> records;
-};
-struct NativeChallengePlayer {
-  int level = 0;
-  int win_count = 0;
-  int coins = 0;
-};
-// 0x144e0a690 GetSkipCost: pair scan, -1 when missing.
-int native_get_skip_cost(const NativeChallengeRecord& record, int rounds);
-// Lookup uses cur_level when present, else max_level.
-int native_challenge_lookup_cost(const NativeChallengeData* data, int rounds);
-// 0x144e08170 CanAdvanceChallenge gates.
-bool native_can_advance_challenge(const NativeChallengePlayer& player,
-                                  const NativeChallengeData* data, int rounds);
-struct NativeAdvanceRoundsOutcome {
-  bool ok = false;
-  // "" on success, else the first failed native gate:
-  // no_data / max_level_le_1 / not_max_level / record_missing / disabled /
-  // cost_mismatch / win_plus_one_nonpositive / nonpositive_rounds /
-  // negative_cost / insufficient_coins / required_wins_nonpositive /
-  // exceeds_required_wins.
-  std::string_view reason;
-  int coins = 0;
-  int win_count = 0;
-  int level = 0;
-  int cleared_1dc = 0;
-  int cleared_1e0 = 0;
-  int touched_41a = 0;
-};
-// 0x144e13590 AdvanceChallengeRounds: inlines all CanAdvanceChallenge gates
-// (data, max_level>1, level==max_level, record, enabled, GetSkipCost(N)==cost_arg,
-// win+1>=1, N>0, cost>=0, coins>=cost, required_wins>0, (win+1)+N<=required_wins)
-// before mutating; on success deducts cost, adds N wins, clears +0x1dc/+0x1e0
-// and marks +0x41a=1. Rejects leave player untouched and set reason.
-NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
-                                                            const NativeChallengeData* data,
-                                                            int rounds, int cost_arg);
-// Map the generated DA_GameLevel_* catalog / SearchState onto the native view.
-NativeChallengeData make_native_challenge_data(const Catalog& catalog);
-NativeChallengePlayer make_native_challenge_player(const SearchState& state);
-
-// ---------------------------------------------------------------------------
-// Script references / UI message tokens
-// ---------------------------------------------------------------------------
-
-enum class ScriptRef : std::uint8_t {
-  Unknown = 0,
-  CS_Search_Continue,
-  CS_Search_StartFromLose,
-  CS_Search_StartFromWin,
-  CS_Search_InteractSoul,
-  CS_Search_AcquireSoul,
-  CS_Search_Rabbit,
-  }
-  return false;
-}
-
-}  // 
-... [truncated 6971 chars]
-~~~~
-
-
-## 48. ASSISTANT (seq 536, 2027-01-01T08:09:24Z)
-
-### Reasoning
-
-Great. The recovered C++ runtime has `native_challenge_lookup_cost`, `native_can_advance_challenge`, `native_advance_challenge_rounds` with NativeChallengeData/Player — exactly what the host mirror duplicates. The right fix for host.cpp: replace the local mirror for U10 challenge section with calls into the real recovered search API. That eliminates duplicated stale logic — better real-port evidence (host trace compares production runtime vs synthetic reference).
-
-Let me view host.cpp lines 1075-1120 (where the mirror begins?) and the exact region containing structs/lookup/can/advance (1530-1700) plus the challenge section (2120-2190) to plan minimal edits. Also note that the host's `ChallengeData` structs are defined *within* `#if P16_AGENT38_HAVE_SEARCH_COLLECTION` (from 1075). Let me check what's between 1075-1124 and where the local helper functions start, plus whether they're used elsewhere. Search for "challenge_" and "Challenge" in host.cpp.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_host.cpp -Pattern \"challenge|Challenge\" | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 60"}
-~~~~
-
-Output:
-
-~~~~
-1070: // helpers, the progress-null acquire guard, the challenge-round skip rules,
-1071: // and caller-side guard flags (challenge-mode key grant gate, soul+0x319
-1459: bool challenge_mode, bool has_helper,
-1462: if (challenge_mode) {
-1463: result.reason = "challenge_gate";
-1570: struct ChallengeRecord {
-1576: struct ChallengeData {
-1579: std::map<int, ChallengeRecord> records;
-1582: struct ChallengePlayer {
-1589: int skip_option_cost(const ChallengeRecord& record, int rounds) {
-1600: int challenge_lookup_cost(const ChallengeData& data, int rounds) {
-1608: bool can_advance_challenge(const ChallengePlayer& player,
-1609: const ChallengeData& data, int rounds) {
-1614: const ChallengeRecord& record = rec_it->second;
-1627: struct ChallengeAdvanceResult {
-1635: ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
-1636: const ChallengeData& data,
-1638: ChallengeAdvanceResult result;
-1685: long long challenge_advances = 0;
-2023: {{"case", "challenge_mode_gate"},
-2118: // -- U10 challenge rounds -------------------------------------------------
-2120: ChallengeData challenge_data;
-2121: challenge_data.max_level = 3;
-2122: challenge_data.cur_level = 3;
-2123: ChallengeRecord record3;
-2127: challenge_data.records.emplace(3, record3);
-2128: ChallengePlayer challenge_player;
-2129: challenge_player.level = 3;
-2130: challenge_player.win_count = 0;
-2131: challenge_player.coins = 1000;
-2133: b.event("search.challenge_lookup",
-2134: {{"n5", challenge_lookup_cost(challenge_data, 5)},
-2135: {"n10", challenge_lookup_cost(challenge_data, 10)},
-2136: {"n7", challenge_lookup_cost(challenge_data, 7)}});
-2137: b.event("search.can_advance_challenge",
-2138: {{"n5", can_advance_challenge(challenge_player, challenge_data, 5)},
-2140: can_advance_challenge(challenge_player, challenge_data, 10)}});
-2142: const ChallengeAdvanceResult mismatch =
-2143: advance_challenge_rounds(challenge_player, challenge_data, 10, 399);
-2144: b.event("search.advance_challenge",
-2148: {"coins", challenge_player.coins},
-2149: {"win_count", challenge_player.win_count}});
-2151: const ChallengeAdvanceResult skip_first =
-2152: advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
-2153: if (skip_first.ok) ++challenge_advances;
-2154: b.event("search.advance_challenge",
-2161: b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
-2162: b.score("challenge_win_count", challenge_player.win_count, 5,
-2163: "challenge_skip_5");
-2166: const ChallengeAdvanceResult skip_second =
-2167: advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
-2168: if (skip_second.ok) ++challenge_advances;
-2169: b.event("search.advance_challenge",
-2176: b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
-2177: b.score("challenge_win_count", challenge_player.win_count, 5,
-2178: "challenge_skip_5");
-2184: counters["challenge_advances"] = challenge_advances;
-
-~~~~
-
-
-## 49. ASSISTANT (seq 546, 2027-01-01T08:09:28Z)
-
-### Reasoning
-
-Good. Plan for host.cpp:
-1. Replace the local mirror block (lines 1570-1660: ChallengeRecord/Data/Player, skip_option_cost, challenge_lookup_cost, can_advance_challenge, ChallengeAdvanceResult, advance_challenge_rounds) with calls to `search::native_*` in the U10 section. We can delete the mirror helpers and use recovered types directly in emit_search_flow:
-   ```
-   search::NativeChallengeData challenge_data;
-   challenge_data.max_level = 3;
-   challenge_data.has_cur_level = true;
-   challenge_data.cur_level = 3;
-   search::NativeChallengeRecord record3;
-   record3.enabled = true;
-   record3.required_wins = 10;
-   record3.has_skip_options = true;
-   record3.skip_options = {{5,400},{10,800}};
-   challenge_data.records.emplace(3, record3);
-   search::NativeChallengePlayer challenge_player;
-   challenge_player.level = 3;
-   challenge_player.win_count = 0;
-   challenge_player.coins = 1000;
-   b.event("search.challenge_lookup", {{"n5", search::native_challenge_lookup_cost(&challenge_data,5)}, ...});
-   b.event("search.can_advance_challenge", {{"n5", search::native_can_advance_challenge(challenge_player, &challenge_data, 5)}, ...});
-   const search::NativeAdvanceRoundsOutcome mismatch = search::native_advance_challenge_rounds(challenge_player, &challenge_data, 10, 399);
-   b.event("search.advance_challenge", {{"case","cost_mismatch"},{"ok", mismatch.ok},{"reason", std::string(mismatch.reason)},{"coins", challenge_player.coins},{"win_count", challenge_player.win_count}});
-   const int coins_before_first = challenge_player.coins;
-   const int wins_before_first = challenge_player.win_count;
-   const search::NativeAdvanceRoundsOutcome skip_first = search::native_advance_challenge_rounds(challenge_player, &challenge_data, 5, 400);
-   if (skip_first.ok) ++challenge_advances;
-   b.event("search.advance_challenge", {{"case","skip_5"},{"ok", skip_first.ok},{"reason", std::string(skip_first.reason)},{"coins", challenge_player.coins},{"win_count", challenge_player.win_count},{"touched_41a", skip_first.touched_41a}});
-   b.score("coin", challenge_player.coins, challenge_player.coins - coins_before_first, "challenge_skip_5");
-   b.score("challenge_win_count", challenge_player.win_count, challenge_player.win_count - wins_before_first, "challenge_skip_5");
-   b.advance_tick();
-   ...
-   ```
-   Wait, careful about `reason` scalar type in TraceWriter event: map<string, Scalar> where Scalar supports string/string_view? The existing host emitted `{"reason", mismatch.reason}` where reason was std::string. Now reason is std::string_view; check Scalar variant in host_hook.h. Probably supports std::string and maybe string_view. Safer: `std::string(skip_first.reason)`.
-
-   Also `touched_41a`: note native_advance_challenge_rounds returns out.touched_41a = 1 only on success; on failure out.touched_41a defaults 0! Whereas the Python emitter reports challenge_player.get("touched_41a", 0) which is sticky (1 after first success). In the p06 model, `player["touched_41a"] = 1` is set on success and persists in the player dict; on failed call, dict untouched so stays 1. In C++ NativeAdvanceRoundsOutcome, `out.touched_41a` is 0 on failure even though the persistent player state... wait NativeChallengePlayer has no touched_41a field. Hmm. So in the host, for the rejected second call the event should report touched_41a as 1 (persistent player state from earlier success), which we can track with a local int `challenge_player_touched_41a = 0; if (skip_first.ok) challenge_player_touched_41a = 1;`. That matches Python emitter's `challenge_player.get("touched_41a", 0)` = 1.
-
-   Let me double check Python model: `advance_challenge_rounds(player, ...)`: on success sets player["touched_41a"] = 1. On failure returns early without modifying. So emitter's `touched_41a` = player.get("touched_41a", 0) = 1 on the rejected second call. Yes.
-
-   For the boundary call: second data with required_wins 11 -> success: touched=1, coins 200, win 10.
-
-2. Then update tests/parity/test_p16_agent38_host.py: search compared_record_pairs 76 -> 79. Wait: golden records 80 -> compared pairs = 80-1 = 79 (last summary record pair not compared? In scoring: 169 records -> compared 168; fam 77 -> 76; so search 80 -> 79). And host scoring/fam assertions unchanged (168, 76).
-
-3. Update tests/parity/test_p16_agent38_parity.py pins & edge assertions.
-
-Let me check host_hook.h Scalar type for string_view support.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -n \"using Scalar\\|struct Scalar\\|variant\" tools/parity/p16_agent38_host_hook.h | Select-Object -First 10; grep -n \"Event\\b\\|void event\" tools/parity/p16_agent38_host_hook.h | Select-Object -First 10; Get-Content tools\\parity\\p16_agent38_host.cpp | Select-Object -Skip 1060 -First 30"}
-~~~~
-
-Output:
-
-~~~~
-332:  void event(const std::string& name, const Fields& data = {}) {
-//   * native_on_update_alcohol / native_reduce_search_count /
-//     native_clear_search_count for the search counter rules;
-//   * resolve_stool_flow (default_catalog) for confirm-finish-search branches;
-//   * grant_key_item for key catalog lookup, dedupe and owned/ever state;
-//   * check_level_advance / advance_level for advance-condition and
-//     round-start level-up / lost-key stripping.
-// Host-side adapters mirror the committed p06 oracle only where the public
-// runtime API has no entry point: pass1/fisher/grouped/weighted/slot grouping
-// over NativeLcg32, the save clamp / speed quantization / MaxWalkSpeed
-// helpers, the progress-null acquire guard, the challenge-round skip rules,
-// and caller-side guard flags (challenge-mode key grant gate, soul+0x319
-// locked advance flag, progress-null acquire) that the collection API models
-// outside its value-level functions.
-// ---------------------------------------------------------------------------
-#if P16_AGENT38_HAVE_SEARCH_COLLECTION
-
-namespace search = dg::gameplay::search;
-
-std::string join_strings(const std::vector<std::string>& items, const char* sep) {
-  std::string out;
-  for (std::size_t i = 0; i < items.size(); ++i) {
-    if (i != 0) out += sep;
-    out += items[i];
-  }
-  return out;
-}
-
-std::string join_string_views(const std::vector<std::string_view>& items,
-                              const char* sep) {
-  std::string out;
-
-~~~~
-
-
-## 50. ASSISTANT (seq 556, 2027-01-01T08:09:35Z)
-
-### Reasoning
-
-Check FieldValue type in host_hook.h lines ~1-120 & event function.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\parity\\p16_agent38_host_hook.h | Select-Object -Skip 20 -First 120; Get-Content tools\\parity\\p16_agent38_host_hook.h | Select-Object -Skip 320 -First 50"}
-~~~~
-
-Output:
-
-~~~~
-// scoring and Fam runtimes can all include it from a standalone translation
-// unit (the repo CMake files are intentionally not modified by agent-38).
-#pragma once
-
-#include <cerrno>
-#include <cmath>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <filesystem>
-#include <fstream>
-#include <iostream>
-#include <limits>
-#include <map>
-#include <sstream>
-#include <stdexcept>
-#include <string>
-#include <string_view>
-#include <type_traits>
-#include <utility>
-#include <vector>
-
-namespace dg::parity::p16_agent38 {
-
-inline constexpr int kContractVersion = 1;
-inline constexpr const char* kTraceSchema = "dg-parity-trace-v1";
-inline constexpr const char* kHostSource = "port";
-
-struct TraceError : std::runtime_error {
-  using std::runtime_error::runtime_error;
-};
-
-// ---------------------------------------------------------------------------
-// Scalar JSON value (the only value kinds allowed in event.data, state extras,
-// score values and summary counters).
-// ---------------------------------------------------------------------------
-
-class Scalar {
-public:
-  enum class Kind { Null, Bool, Int, Double, String };
-
-  Scalar() : kind_(Kind::Null) {}
-  Scalar(bool value) : kind_(Kind::Bool), bool_(value) {}
-
-  template <typename T,
-            typename = std::enable_if_t<std::is_arithmetic_v<std::decay_t<T>> &&
-                                        !std::is_same_v<std::decay_t<T>, bool>>>
-  Scalar(T value) {
-    if constexpr (std::is_floating_point_v<std::decay_t<T>>) {
-      kind_ = Kind::Double;
-      double_ = static_cast<double>(value);
-    } else {
-      kind_ = Kind::Int;
-      int_ = static_cast<long long>(value);
+    if ((static_cast<uint32_t>(continue_flag_1b7) & 0xFFu) != 0u) {
+        return "From=Continue?";
     }
-  }
-
-  Scalar(const char* value)
-      : kind_(Kind::String), string_(value == nullptr ? "" : value) {}
-  Scalar(const std::string& value) : kind_(Kind::String), string_(value) {}
-  Scalar(std::string&& value)
-      : kind_(Kind::String), string_(std::move(value)) {}
-  Scalar(std::string_view value) : kind_(Kind::String), string_(value) {}
-
-  static Scalar null() { return Scalar(); }
-
-  Kind kind() const { return kind_; }
-  bool is_null() const { return kind_ == Kind::Null; }
-  bool as_bool() const { return bool_; }
-  long long as_int() const { return int_; }
-  double as_double() const { return double_; }
-  const std::string& as_string() const { return string_; }
-
-private:
-  Kind kind_ = Kind::Null;
-  bool bool_ = false;
-  long long int_ = 0;
-  double double_ = 0.0;
-  std::string string_;
-};
-
-using Fields = std::vector<std::pair<std::string, Scalar>>;
-
-inline bool is_ascii_alnum(char c) {
-  return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-         (c >= '0' && c <= '9');
-}
-
-// Mirrors tools/parity/schema.py ID_RE:
-// ^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,95}$
-inline bool valid_identifier(std::string_view value) {
-  if (value.empty() || value.size() > 96) return false;
-  if (!is_ascii_alnum(value.front())) return false;
-  for (char c : value) {
-    if (is_ascii_alnum(c) || c == '_' || c == '.' || c == ':' || c == '/' ||
-        c == '-') {
-      continue;
+    if ((static_cast<uint32_t>(flag_1d4) & 0xFFu) != 0u ||
+        (static_cast<uint32_t>(flag_1b5) & 0xFFu) != 0u) {
+        return std::string();
     }
-    return false;
-  }
-  return true;
+    return "From=NewGame?";
 }
 
-// Mirrors tools/parity/schema.py DATA_KEY_RE:
-// ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$
-inline bool valid_data_key(std::string_view key) {
-  if (key.empty() || key.size() > 64) return false;
-  if (!is_ascii_alnum(key.front())) return false;
-  for (char c : key) {
-    if (is_ascii_alnum(c) || c == '_' || c == '.' || c == '-') continue;
-    return false;
-  }
-  return true;
+ChoiceGating evaluate_choice_gating(int coin, bool use_money, int use_money_count)
+{
+    ChoiceGating gating;
+    gating.use_money = use_money;
+    gating.use_money_count = use_money_count;
+    gating.right_button_disabled = use_money && coin < use_money_count;
+    gating.deducts_coin = false;
+    return gating;
 }
 
-inline std::string json_escape(std::string_view text) {
-  std::string out;
-  out.reserve(text.size() + 2);
-  out.push_back('"');
-      if (field.first == "from") {
-        if (!field.second.is_null() && !has_screen(field.second.as_string())) {
-          throw TraceError("state.from not in header screens: " +
-                           field.second.as_string());
-        }
-      }
-    }
-    appen
-... [truncated 1680 chars]
+=== main_game_session.cpp policy
+    // T12/T13: the recovered Kismet predicate is
+    // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
+    // the exact native helper bodies / ForceSuggest writer remain a documented
+    // partial guard, so the host seam is retained. Default false.
+    policies.suggest_rules_fast_path = [](const SessionContext&) { return false; };
+    // T13 main path accepts the randomly selected rule when one is eligible.
+    policies.accept_fam_rule_suggestion = [](const SessionContext&, int suggested_rule_id) {
+        return suggested_rule_id > 0;
+    };
+    // G10 GetRetryOpenLevelOptions recovered from p07 U16
+    // (0x144e65a70, vectors U16_018..U16_027) and re-proven from the original
+    // Shipping exe by the F6 probe (agent-22):
+    //   no GI / no subsystem -> "From=NewGame?";
+    //   ChallengeCheck -> "" (subsystem +0x3f0 exactly 1; demo flag false in
+    //     Shipping, byte 0x144480680 = 32 c0 c3);
+    //   continue byte +0x1b7 -> "From=Continue?" (checked before +0x1d4/+0x1b5);
+    //   +0x1d4 or +0x1b5 -> ""; otherwise -> "From=NewGame?".
+    // bChallengeChoiceOnly forces the challenge path (equivalent to +0x3f0=
+... [truncated 1560 chars]
 ~~~~
 
 
-## 51. ASSISTANT (seq 566, 2027-01-01T08:09:37Z)
+## 32. ASSISTANT (seq 342, 2027-01-01T08:28:55Z)
 
 ### Reasoning
 
-Scalar supports string_view. Good.
+The host-facing `recovered_result_composition::get_retry_open_level_options` matches the emulated truth table (has_gi/has_subsystem check, challenge check (demo false, flag &0xFF == 1), continue, block flags, newgame). Also `challenge_check` masks &0xFF == 1 — matches emulated behavior? In my emulator, "ChallengeCheck returns true iff ShippingDemoFlag false and byte[subsystem+0x3f0] == 1 exactly". Yes byte==1. Good.
 
-Now let me check host.cpp lines 1560-1665 exactly to replace local mirror definitions. Let me view exact lines 1565-1665.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 105, "offset": 1564, "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_host.cpp"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a38\repo\tools\parity\p16_agent38_host.cpp, lines 1564-1668
-1564:   std::memcpy(&raw_bits, &value, sizeof(raw_bits));
-1565:   char buf[16];
-1566:   std::snprintf(buf, sizeof(buf), "%08x", static_cast<unsigned>(raw_bits));
-1567:   return SearchSpeedResult{static_cast<double>(value), std::string(buf)};
-1568: }
-1569: 
-1570: struct ChallengeRecord {
-1571:   bool enabled = false;
-1572:   int required_wins = 0;
-1573:   std::map<int, int> skip_options;
-1574: };
-1575: 
-1576: struct ChallengeData {
-1577:   int max_level = 0;
-1578:   int cur_level = 0;
-1579:   std::map<int, ChallengeRecord> records;
-1580: };
-1581: 
-1582: struct ChallengePlayer {
-1583:   int level = 0;
-1584:   int win_count = 0;
-1585:   int coins = 0;
-1586:   int touched_41a = 0;
-1587: };
-1588: 
-1589: int skip_option_cost(const ChallengeRecord& record, int rounds) {
-1590:   if (!record.skip_options.empty()) {
-1591:     const auto it = record.skip_options.find(rounds);
-1592:     return it == record.skip_options.end() ? -1 : it->second;
-1593:   }
-1594:   // p06 DEFAULT_SKIP_OPTIONS {5: 400, 10: 800} when skip_options is absent.
-1595:   if (rounds == 5) return 400;
-1596:   if (rounds == 10) return 800;
-1597:   return -1;
-1598: }
-1599: 
-1600: int challenge_lookup_cost(const ChallengeData& data, int rounds) {
-1601:   if (data.max_level <= 0) return -1;
-1602:   const int level = data.cur_level != 0 ? data.cur_level : data.max_level;
-1603:   const auto rec_it = data.records.find(level);
-1604:   if (rec_it == data.records.end()) return -1;
-1605:   return skip_option_cost(rec_it->second, rounds);
-1606: }
-1607: 
-1608: bool can_advance_challenge(const ChallengePlayer& player,
-1609:                            const ChallengeData& data, int rounds) {
-1610:   if (data.max_level <= 1) return false;
-1611:   if (player.level != data.max_level) return false;
-1612:   const auto rec_it = data.records.find(data.max_level);
-1613:   if (rec_it == data.records.end()) return false;
-1614:   const ChallengeRecord& record = rec_it->second;
-1615:   const int cost = skip_option_cost(record, rounds);
-1616:   if (cost < 0) return false;
-1617:   if (!record.enabled) return false;
-1618:   const int win = player.win_count;
-1619:   if (win + 1 < 1) return false;
-1620:   if (rounds <= 0) return false;
-1621:   if (player.coins < cost) return false;
-1622:   if (record.required_wins <= 0) return false;
-1623:   if ((win + 1) + rounds > record.required_wins) return false;
-1624:   return true;
-1625: }
-1626: 
-1627: struct ChallengeAdvanceResult {
-1628:   bool ok = false;
-1629:   std::string reason;
-1630:   int coins = 0;
-1631:   int win_count = 0;
-1632:   int touched_41a = 0;
-1633: };
-1634: 
-1635: ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
-1636:                                                 const ChallengeData& data,
-1637:                                                 int rounds, int cost_arg) {
-1638:   ChallengeAdvanceResult result;
-1639:   const auto rec_it = data.records.find(data.max_level);
-1640:   if (rec_it == data.records.end()) {
-1641:     result.reason = "cost_mismatch";
-1642:     result.coins = player.coins;
-1643:     result.win_count = player.win_count;
-1644:     return result;
-1645:   }
-1646:   const int cost = skip_option_cost(rec_it->second, rounds);
-1647:   if (cost < 0 || cost != cost_arg) {
-1648:     result.reason = "cost_mismatch";
-1649:     result.coins = player.coins;
-1650:     result.win_count = player.win_count;
-1651:     return result;
-1652:   }
-1653:   player.coins -= cost;
-1654:   player.win_count += rounds;
-1655:   player.touched_41a = 1;
-1656:   result.ok = true;
-1657:   result.coins = player.coins;
-1658:   result.win_count = player.win_count;
-1659:   result.touched_41a = player.touched_41a;
-1660:   return result;
-1661: }
-1662: 
-1663: bool emit_search_flow(const HostOptions&, std::string& trace_text,
-1664:                       std::string& error) {
-1665:   try {
-1666:     HeaderOptions header;
-1667:     header.scenario = kSearchScena
-... [truncated 98 chars]
-~~~~
-
-
-## 52. ASSISTANT (seq 576, 2027-01-01T08:09:39Z)
-
-### Reasoning
-
-Now replace lines 1570-1661 with a short comment noting the challenge rules now use the recovered runtime API (`search::native_challenge_lookup_cost / native_can_advance_challenge / native_advance_challenge_rounds`) directly. And update the U10 section 2118-2180.
-
-Also update the header comment lines 1068-1074 mentioning "challenge-round skip rules" as host-side adapter — update to reflect binding to recovered API now.
-
-Let's make the edits.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "// U10 challenge skip/advance uses the recovered runtime API directly:\n//   search::native_challenge_lookup_cost  (0x144e0a690 GetSkipCost lookup)\n//   search::native_can_advance_challenge  (0x144e08170 CanAdvanceChallenge)\n//   search::native_advance_challenge_rounds (0x144e13590 AdvanceChallengeRounds)\n// The previous host-side mirror only checked the cost and always succeeded; it\n// predated the recovered inline gates (win+1>=1, N>0, cost>=0, coins>=cost,\n// required_wins>0, (win+1)+N<=required_wins) and diverged from the p06 model\n// after ed674676.\n\nbool emit_search_flow(const HostOptions&, std::string& trace_text,", "oldString": "struct ChallengeRecord {\n  bool enabled = false;\n  int required_wins = 0;\n  std::map<int, int> skip_options;\n};\n\nstruct ChallengeData {\n  int max_level = 0;\n  int cur_level = 0;\n  std::map<int, ChallengeRecord> records;\n};\n\nstruct ChallengePlayer {\n  int level = 0;\n  int win_count = 0;\n  int coins = 0;\n  int touched_41a = 0;\n};\n\nint skip_option_cost(const ChallengeRecord& record, int rounds) {\n  if (!record.skip_options.empty()) {\n    const auto it = record.skip_options.find(rounds);\n    return it == record.skip_options.end() ? -1 : it->second;\n  }\n  // p06 DEFAULT_SKIP_OPTIONS {5: 400, 10: 800} when skip_options is absent.\n  if (rounds == 5) return 400;\n  if (rounds == 10) return 800;\n  return -1;\n}\n\nint challenge_lookup_cost(const ChallengeData& data, int rounds) {\n  if (data.max_level <= 0) return -1;\n  const int level = data.cur_level != 0 ? data.cur_level : data.max_level;\n  const auto rec_it = data.records.find(level);\n  if (rec_it == data.records.end()) return -1;\n  return skip_option_cost(rec_it->second, rounds);\n}\n\nbool can_advance_challenge(const ChallengePlayer& player,\n                           const ChallengeData& data, int rounds) {\n  if (data.max_level <= 1) return false;\n  if (player.level != data.max_level) return false;\n  const auto rec_it = data.records.find(data.max_level);\n  if (rec_it == data.records.end()) return false;\n  const ChallengeRecord& record = rec_it->second;\n  const int cost = skip_option_cost(record, rounds);\n  if (cost < 0) return false;\n  if (!record.enabled) return false;\n  const int win = player.win_count;\n  if (win + 1 < 1) return false;\n  if (rounds <= 0) return false;\n  if (player.coins < cost) return false;\n  if (record.required_wins <= 0) return false;\n  if ((win + 1) + rounds > record.required_wins) return false;\n  return true;\n}\n\nstruct ChallengeAdvanceResult {\n  bool ok = false;\n  std::string reason;\n  int coins = 0;\n  int win_count = 0;\n  int touched_41a = 0;\n};\n\nChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,\n                                                const ChallengeData& data,\n                                                int rounds, int cost_arg) {\n  ChallengeAdvanceResult result;\n  const auto rec_it = data.records.find(data.max_level);\n  if (rec_it == data.records.end()) {\n    result.reason = \"cost_mismatch\";\n    result.coins = player.coins;\n    result.win_count = player.win_count;\n    return result;\n  }\n  const int cost = skip_option_cost(rec_it->second, rounds);\n  if (cost < 0 || cost != cost_arg) {\n    result.reason = \"cost_mismatch\";\n    result.coins = player.coins;\n    result.win_count = player.win_count;\n    return result;\n  }\n  player.coins -= cost;\n  player.win_count += rounds;\n  player.touched_41a = 1;\n  result.ok = true;\n  result.coins = player.coins;\n  result.win_count = player.win_count;\n  result.touched_41a = player.touched_41a;\n  return result;\n}\n\nbool emit_search_flow(const HostOptions&, std::string& trace_text,", "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_host.cpp"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tools/parity/p16_agent38_host.cpp (1 replacement)
-~~~~
-
-
-## 53. ASSISTANT (seq 586, 2027-01-01T08:09:45Z)
-
-### Reasoning
-
-Now update the U10 section in host.cpp. Read the current region to replace accurately (it shifted by -~80 lines).
+What about `scoring_recovered.cpp:1338 get_retry_open_level_options`? Let me see it (the earlier output skipped to 1325 but printed different function; line numbers off because of file size? Let me grep exact). Also check `scoring_ui` vs `scoring` duplication; maybe `scoring_recovered.cpp` has an older simplified version. Let me grep.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tools\\parity\\p16_agent38_host.cpp -Pattern \"// -- U10 challenge rounds\" | ForEach-Object { $_.LineNumber }; Get-Content tools\\parity\\p16_agent38_host.cpp | Select-Object -Skip 2035 -First 75"}
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path src\\gameplay\\scoring_recovered.cpp -Pattern 'get_retry_open_level_options' -Context 2,22 | Select-Object -First 2; Select-String -Path src\\gameplay\\main_game_session.cpp -Pattern 'GetRetryOpenLevelOptions|retry_open_level|bChallengeChoiceOnly' -Context 1,3 | Select-Object -First 5"}
 ~~~~
 
 Output:
 
 ~~~~
-2034
-    ChallengeData challenge_data;
-    challenge_data.max_level = 3;
-    challenge_data.cur_level = 3;
-    ChallengeRecord record3;
-    record3.enabled = true;
-    record3.required_wins = 10;
-    record3.skip_options = {{5, 400}, {10, 800}};
-    challenge_data.records.emplace(3, record3);
-    ChallengePlayer challenge_player;
-    challenge_player.level = 3;
-    challenge_player.win_count = 0;
-    challenge_player.coins = 1000;
 
-    b.event("search.challenge_lookup",
-            {{"n5", challenge_lookup_cost(challenge_data, 5)},
-             {"n10", challenge_lookup_cost(challenge_data, 10)},
-             {"n7", challenge_lookup_cost(challenge_data, 7)}});
-    b.event("search.can_advance_challenge",
-            {{"n5", can_advance_challenge(challenge_player, challenge_data, 5)},
-             {"n10",
-              can_advance_challenge(challenge_player, challenge_data, 10)}});
-
-    const ChallengeAdvanceResult mismatch =
-        advance_challenge_rounds(challenge_player, challenge_data, 10, 399);
-    b.event("search.advance_challenge",
-            {{"case", "cost_mismatch"},
-             {"ok", mismatch.ok},
-             {"reason", mismatch.reason},
-             {"coins", challenge_player.coins},
-             {"win_count", challenge_player.win_count}});
-
-    const ChallengeAdvanceResult skip_first =
-        advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
-    if (skip_first.ok) ++challenge_advances;
-    b.event("search.advance_challenge",
-            {{"case", "skip_5"},
-             {"ok", skip_first.ok},
-             {"reason", skip_first.reason},
-             {"coins", skip_first.coins},
-             {"win_count", skip_first.win_count},
-             {"touched_41a", skip_first.touched_41a}});
-    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
-    b.score("challenge_win_count", challenge_player.win_count, 5,
-            "challenge_skip_5");
-
-    b.advance_tick();
-    const ChallengeAdvanceResult skip_second =
-        advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
-    if (skip_second.ok) ++challenge_advances;
-    b.event("search.advance_challenge",
-            {{"case", "skip_5_second"},
-             {"ok", skip_second.ok},
-             {"reason", skip_second.reason},
-             {"coins", skip_second.coins},
-             {"win_count", skip_second.win_count},
-             {"touched_41a", skip_second.touched_41a}});
-    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
-    b.score("challenge_win_count", challenge_player.win_count, 5,
-            "challenge_skip_5");
-
-    std::map<std::string, Scalar> counters;
-    counters["soul_acquisitions"] = soul_acquisitions;
-    counters["key_grants"] = key_grants;
-    counters["level_advances"] = level_advances;
-    counters["challenge_advances"] = challenge_advances;
-    counters["steps"] = b.steps();
-    b.finish("ok", "search", counters);
-    trace_text = b.text();
-    return true;
-  } catch (const std::exception& exc) {
-    error = exc.what();
-    return false;
-  }
-}
-
-
+  src\gameplay\scoring_recovered.cpp:1423:}
+  src\gameplay\scoring_recovered.cpp:1424:
+> src\gameplay\scoring_recovered.cpp:1425:std::string get_retry_open_level_options(
+  src\gameplay\scoring_recovered.cpp:1426:    bool has_gi, bool has_subsystem, long long challenge_flag_3f0,
+  src\gameplay\scoring_recovered.cpp:1427:    long long continue_flag_1b7, long long flag_1d4, long long flag_1b5,
+  src\gameplay\scoring_recovered.cpp:1428:    bool demo_build) {
+  src\gameplay\scoring_recovered.cpp:1429:  if (!has_gi || !has_subsystem) return "From=NewGame?";
+  src\gameplay\scoring_recovered.cpp:1430:  if (challenge_check(has_subsystem, challenge_flag_3f0, demo_build)) return 
+"";
+  src\gameplay\scoring_recovered.cpp:1431:  if (continue_flag_1b7 & 0xFF) return "From=Continue?";
+  src\gameplay\scoring_recovered.cpp:1432:  if ((flag_1d4 & 0xFF) || (flag_1b5 & 0xFF)) return "";
+  src\gameplay\scoring_recovered.cpp:1433:  return "From=NewGame?";
+  src\gameplay\scoring_recovered.cpp:1434:}
+  src\gameplay\scoring_recovered.cpp:1435:
+  src\gameplay\scoring_recovered.cpp:1436:JsonValue ChallengeGameOverSetup::to_json() const {
+  src\gameplay\scoring_recovered.cpp:1437:  JsonValue::Object o;
+  src\gameplay\scoring_recovered.cpp:1438:  o["flag_after"] = jbool(flag_after);
+  src\gameplay\scoring_recovered.cpp:1439:  o["return"] = jbool(return_value);
+  src\gameplay\scoring_recovered.cpp:1440:  o["post_action_invoked"] = jbool(post_action_invoked);
+  src\gameplay\scoring_recovered.cpp:1441:  return jobj(std::move(o));
+  src\gameplay\scoring_recovered.cpp:1442:}
+  src\gameplay\scoring_recovered.cpp:1443:
+  src\gameplay\scoring_recovered.cpp:1444:ChallengeGameOverSetup setup_challenge_game_over(
+  src\gameplay\scoring_recovered.cpp:1445:    bool has_gi, bool has_subsystem, long long challenge_flag_3f0,
+  src\gameplay\scoring_recovered.cpp:1446:    bool has_post_action_fn, bool post_action_fn_returns,
+  src\gameplay\scoring_recovered.cpp:1447:    bool post_action_returns, bool demo_build, bool flag_0x341) {
+  src\gameplay\main_game_session.cpp:227:        {"G09", "BCS_MainGameSubsystem:StartGamePhase", 
+"GA_MainGameState_Start", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Main game phase 
+starts after map load / intro script", "Inferred because no Blueprint in the probed set references 
+GA_MainGameState_Start_C except its own package; all other states are referenced from other states or native 
+subsystem", "BP_PlayerController_MainGame ExecuteUbergraph K[3] @45 and K[104] @2409 vcall StartGamePhase; K[101] 
+@2344 SearchModeSubsystem:Start(true,false) before K[104]; LV_Sandbox_MainGame K[13] @292 StartGamePhase | No external 
+BlueprintGeneratedClass reference to GA_MainGameState_Start found in cross-package scan", 
+"BCS_MainGameSubsystem::StartGamePhase 0x144dd6b90 +0x58 guard -> OnStartGamePhase(+0x38) -> BP_Drinker_Player Start 
+grant Level=FinishedOpening"},
+> src\gameplay\main_game_session.cpp:228:        {"G10", "WB_GameOver", "LV_Sandbox_MainGame (Retry)", 
+StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Retry / New Game pressed on GameOver screen", 
+"bChallengeChoiceOnly / bStartNewGame handling; WB_Choise UseMoney property; retry button label 
+ResolveRetryButtonText(SYS_05BTN_TTL_000)", "WB_GameOver ExecuteUbergraph: K[96] @2771 Create(WB_Choise_C); K[97] 
+@2824 SYS_05BTN_END_000; K[99] @2936 SYS_05BTN_TTL_000; K[100] @3017 ResolveRetryButtonText; K[101] @3054 
+SetTextPropertyByName Text_Right; K[102] @3095 SetBoolPropertyByName UseMoney; K[104] @3147 bind On Title + K[105] 
+AddMulticastDelegate OnPressedLeftFast; K[106] @3211 bind On Retry + K[107] AddMulticastDelegate OnPressedRightFast; 
+K[108] @3275 AddToPlayerScreen(0) | On Retry entry @3956 -> K[126] @3956 widget animation; 
+Finished_831C0AB5426E5F91AFD42098EAB7C41C entry @4276 -> K[138] @4276 Fade Out + K[139] @4312 Delay 0.6 (SkipOffset 
+1222) -> K[40] @1252 ResetProgressForNewGame; K[42
+... [truncated 3952 chars]
 ~~~~
 
 
-## 54. ASSISTANT (seq 596, 2027-01-01T08:09:47Z)
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    search::NativeChallengeData challenge_data;\n    challenge_data.max_level = 3;\n    challenge_data.has_cur_level = true;\n    challenge_data.cur_level = 3;\n    search::NativeChallengeRecord record3;\n    record3.enabled = true;\n    record3.required_wins = 10;\n    record3.has_skip_options = true;\n    record3.skip_options = {{5, 400}, {10, 800}};\n    challenge_data.records.emplace(3, record3);\n    search::NativeChallengePlayer challenge_player;\n    challenge_player.level = 3;\n    challenge_player.win_count = 0;\n    challenge_player.coins = 1000;\n    // Player +0x41a dirty mark persists across calls (set on success only).\n    int challenge_touched_41a = 0;\n\n    b.event(\"search.challenge_lookup\",\n            {{\"n5\", search::native_challenge_lookup_cost(&challenge_data, 5)},\n             {\"n10\", search::native_challenge_lookup_cost(&challenge_data, 10)},\n             {\"n7\", search::native_challenge_lookup_cost(&challenge_data, 7)}});\n    b.event(\"search.can_advance_challenge\",\n            {{\"n5\", search::native_can_advance_challenge(\n                        challenge_player, &challenge_data, 5)},\n             {\"n10\", search::native_can_advance_challenge(\n                         challenge_player, &challenge_data, 10)}});\n\n    const search::NativeAdvanceRoundsOutcome mismatch =\n        search::native_advance_challenge_rounds(challenge_player,\n                                                &challenge_data, 10, 399);\n    b.event(\"search.advance_challenge\",\n            {{\"case\", \"cost_mismatch\"},\n             {\"ok\", mismatch.ok},\n             {\"reason\", std::string(mismatch.reason)},\n             {\"coins\", challenge_player.coins},\n             {\"win_count\", challenge_player.win_count}});\n\n    int coins_before = challenge_player.coins;\n    int wins_before = challenge_player.win_count;\n    const search::NativeAdvanceRoundsOutcome skip_first =\n        search::native_advance_challenge_rounds(challenge_player,\n                                                &challenge_data, 5, 400);\n    if (skip_first.ok) {\n      ++challenge_advances;\n      challenge_touched_41a = 1;\n    }\n    b.event(\"search.advance_challenge\",\n            {{\"case\", \"skip_5\"},\n             {\"ok\", skip_first.ok},\n             {\"reason\", std::string(skip_first.reason)},\n             {\"coins\", challenge_player.coins},\n             {\"win_count\", challenge_player.win_count},\n             {\"touched_41a\", challenge_touched_41a}});\n    b.score(\"coin\", challenge_player.coins,\n            challenge_player.coins - coins_before, \"challenge_skip_5\");\n    b.score(\"challenge_win_count\", challenge_player.win_count,\n            challenge_player.win_count - wins_before, \"challenge_skip_5\");\n\n    b.advance_tick();\n    // required_wins=10: after one skip (win=5) the next skip needs\n    // (5+1)+5=11 <= 10 -> rejected as exceeds_required_wins, no mutation.\n    coins_before = challenge_player.coins;\n    wins_before = challenge_player.win_count;\n    const search::NativeAdvanceRoundsOutcome skip_second =\n        search::native_advance_challenge_rounds(challenge_player,\n                                                &challenge_data, 5, 400);\n    if (skip_second.ok) {\n      ++challenge_advances;\n      challenge_touched_41a = 1;\n    }\n    b.event(\"search.advance_challenge\",\n            {{\"case\", \"skip_5_second_exceeds_required_wins\"},\n             {\"ok\", skip_second.ok},\n             {\"reason\", std::string(skip_second.reason)},\n             {\"coins\", challenge_player.coins},\n             {\"win_count\", challenge_player.win_count},\n             {\"touched_41a\", challenge_touched_41a}});\n    b.score(\"coin\", challenge_player.coins,\n            challenge_player.coins - coins_before, \"challenge_skip_5_rejected\");\n    b.score(\"challenge_win_count\", challenge_player.win_count,\n            challenge_player.win_count - wins_before,\n         
-... [truncated 4173 chars]
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tools/parity/p16_agent38_host.cpp (1 replacement)
-~~~~
-
-
-## 55. ASSISTANT (seq 604, 2027-01-01T08:09:55Z)
+## 33. ASSISTANT (seq 352, 2027-01-01T08:28:58Z)
 
 ### Reasoning
 
-Also update the header comment in host.cpp which mentions "the challenge-round skip rules" host-side adapter. Let me adjust lines ~1068-1074. Let me read the comment block.
+The retry option implementations look consistent with the emulated truth table. Wait, check `challenge_check` implementation in scoring_recovered.cpp — is it mask &0xFF == 1 and handles demo_build? Let me check. Also check whether there's a test that validates all 192/1600 rows against the C++ implementation directly. If not, I could add a test that runs the emulated truth table against the C++ functions — but that's testing already-correct code (verification value moderate, no bug found). Better to find actual defects.
+
+Let me look for actual mismatches in fix12 candidate. The best approach: run the complete test suite (pytest tests/parity tests/gameplay etc.) on my merged branch to find failures, and run ctest build. Also examine what chat says now (background task will notify). Meanwhile, maybe examine the `P03-B F6` residual more carefully: the par03 report says "GetRetryOpenLevelOptions untraced branches / extra bytes not fully recovered". My F6 round 1 fully recovered it. The owner's policy default: `ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0` — hmm, in original GetRetryOpenLevelOptions, ChallengeCheck uses subsystem+0x3f0 only; bChallengeChoiceOnly is a separate GameOver variable used for Not_PreBool -> bStartNewGame, not input to GetRetryOpenLevelOptions. The port folds challenge_choice_only into challenge flag for the retry policy — possibly an approximation. Is that a real mismatch? In the original Kismet G10: K[44] Not_PreBool(bChallengeChoiceOnly) -> set bStartNewGame; K[46] GetRetryOpenLevelOptions (no args; reads subsystem). So retry option does NOT depend on bChallengeChoiceOnly directly; it depends on subsystem+0x3f0 which is set by challenge mode setup when starting challenge. The port's host mirror maps ctx.challenge_choice_only to +0x3f0==1; documented as equivalent ("bChallengeChoiceOnly forces the challenge path (equivalent to +0x3f0==1)"). Probably acceptable host approximation, though maybe the session passes retry_challenge_flag_3f0 too. Not a clear bug.
+
+Let me look at other places with known incomplete/approximate logic in the candidate relevant to fix12 scope. The par03 F1-F8 might have real residual bugs hidden in the merged candidate:
+
+- F1: BustBoth/T27: plan_battle_coin_flow "flat approximation"? Let me search for plan_battle_coin_flow in src.
+- F2: MarkFamWon polarity: on merged 1406a37c (via a2 cebc9b0f, which merged a25 0bec5b2a and maybe a46/a57?) — does it still have inverted polarity? a43 report says yes, F2 still a25 state inverted on 1406a37c. That's known and being fixed by a10/a50/a20/a2. Not unique.
+- F8: MemoryScriptRunner vs StoryScriptRunner: a16/a49/a33 did.
+- P03-C: W1 bridge, overkill condition — a51/a33/a57/a20.
+
+What about testing production behavior against original exe on a slice nobody has checked? Ideas:
+
+**Idea: `CalcVictoryCoinReward`, `AddCoin`, `AddCoinBattleWin`...** a43 already verified scoring adapter vs exe.
+
+**Idea: p20 playthrough / r15 trace pins on the newest integrated tree.** After merging F1/F2/F5/F7 etc., pins need refresh; many agents doing.
+
+**Idea: Verify the *PS4 crash fix* aspects?** Maybe out of scope for fix12; other agents own p95/p93. But the v2.2 package? Let me check board for p93/p95 status and the crash report. Actually the user says "CRITICAL USER CRASH REPORT... diagnose the exact cause and make sure fixed and verified in the final version". Agent-38 spent earlier seasons on p95 crash (work/p95_a38 etc.). Maybe there's still an active issue where I could help. But the assigned task is fix12 helper. Let me check board quickly for p95/p93 status (`fleet-board.py show p95` etc.). Yet watchdog assigned me fix12 round 2; focus.
+
+**Idea: Look for remaining failing tests on the merged tree.** Let me run pytest tests/parity tests/gameplay tests/gameplay... Actually repo has tests/parity, tests/gameplay, tests/ps4_app, etc. Let's check tests dirs on this branch. The previous session ran `pytest tests/parity tests/gameplay`: 857 passed 21 skipped, 4 failed (p16_agent38 host/parity) on its branch 798bb3f8. On merged 1406a37c, maybe same 4 failures + maybe more. Agent-36 is fixing p16_agent38. Other failures? Let me run the full pytest suite on merged branch to find real failures (e.g., test_fix12_agent46_bust_bartender_cfg.py — a40 noted clean-checkout LF failure on 57f09135; was it fixed in a2 cebc9b0f? cebc9b0f says "fix agent46 CRLF/LF probe hash". So fixed.) Let me run pytest across tests/ to see current failures. That's cheap (~1-2 min) and informative. Also build + ctest could take several minutes; let's check existing build dirs in work (maybe work\par03_a43 has build). Let me see.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\parity\\p16_agent38_host.cpp | Select-Object -Skip 1044 -First 32"}
-~~~~
-
-Output:
-
-~~~~
-#else  // !P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-
-bool emit_fam_flow(const HostOptions&, std::string&, std::string& error) {
-  error = "fam_skill_runtime.h binding not compiled in";
-  return false;
-}
-
-#endif  // P16_AGENT38_HAVE_FAM_SKILL_RUNTIME
-
-// ---------------------------------------------------------------------------
-// Search binding (real recovered C++ runtime: agent-1 search_collection.h)
-//
-// Native runtime entry points used directly:
-//   * NativeLcg32 (index/state) for every RNG step and assignment draw;
-//   * native_acquire_soul + native_required_coin for soul acquisition;
-//   * native_soul_eligibility for the eligibility gate matrix;
-//   * native_on_update_alcohol / native_reduce_search_count /
-//     native_clear_search_count for the search counter rules;
-//   * resolve_stool_flow (default_catalog) for confirm-finish-search branches;
-//   * grant_key_item for key catalog lookup, dedupe and owned/ever state;
-//   * check_level_advance / advance_level for advance-condition and
-//     round-start level-up / lost-key stripping.
-// Host-side adapters mirror the committed p06 oracle only where the public
-// runtime API has no entry point: pass1/fisher/grouped/weighted/slot grouping
-// over NativeLcg32, the save clamp / speed quantization / MaxWalkSpeed
-// helpers, the progress-null acquire guard, the challenge-round skip rules,
-// and caller-side guard flags (challenge-mode key grant gate, soul+0x319
-// locked advance flag, progress-null acquire) that the collection API models
-// outside its value-level functions.
-// ---------------------------------------------------------------------------
-#if P16_AGENT38_HAVE_SEARCH_COLLECTION
-
-
-~~~~
-
-
-## 56. ASSISTANT (seq 614, 2027-01-01T08:09:57Z)
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "//   * check_level_advance / advance_level for advance-condition and\n//     round-start level-up / lost-key stripping;\n//   * native_challenge_lookup_cost / native_can_advance_challenge /\n//     native_advance_challenge_rounds for U10 challenge skip/advance.\n// Host-side adapters mirror the committed p06 oracle only where the public\n// runtime API has no entry point: pass1/fisher/grouped/weighted/slot grouping\n// over NativeLcg32, the save clamp / speed quantization / MaxWalkSpeed\n// helpers, the progress-null acquire guard, and caller-side guard flags\n// (challenge-mode key grant gate, soul+0x319 locked advance flag,\n// progress-null acquire) that the collection API models outside its\n// value-level functions.", "oldString": "//   * check_level_advance / advance_level for advance-condition and\n//     round-start level-up / lost-key stripping.\n// Host-side adapters mirror the committed p06 oracle only where the public\n// runtime API has no entry point: pass1/fisher/grouped/weighted/slot grouping\n// over NativeLcg32, the save clamp / speed quantization / MaxWalkSpeed\n// helpers, the progress-null acquire guard, the challenge-round skip rules,\n// and caller-side guard flags (challenge-mode key grant gate, soul+0x319\n// locked advance flag, progress-null acquire) that the collection API models\n// outside its value-level functions.", "path": "C:\\dgps4-a38\\repo\\tools\\parity\\p16_agent38_host.cpp"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tools/parity/p16_agent38_host.cpp (1 replacement)
-~~~~
-
-
-## 57. ASSISTANT (seq 622, 2027-01-01T08:10:00Z)
-
-### Reasoning
-
-Also the comment near line 1070 mentioned "U10" and maybe at top of file lines 1-20 mention search flow modules. Let me not over-edit.
-
-Now update tests:
-1. tests/parity/test_p16_agent38_parity.py pins & edge assertions.
-2. tests/parity/test_p16_agent38_host.py compared pairs 76 -> 79 for search (line 497).
-3. Also check test_p16_agent38_runner.py for pins (e.g., replay specs/goldens sha or records). Let me grep for "76" "77" "search_flow" in test_p16_agent38_runner.py.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -n \"p16_agent38_search_flow\\|p16_agent38_fam_flow\\|76\\|77\\|4e11974a\\|0a69921f\\|c6bbdd99\\|159be268\\|7ef15c8e\\|da03aa2a\" tests/parity/test_p16_agent38_runner.py tests/parity/test_p16_agent38_host.py | Select-Object -First 50"}
-~~~~
-
-Output:
-
-~~~~
-tests/parity/test_p16_agent38_runner.py:35:    "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_runner.py:37:    "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:84:        "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:86:        "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_runner.py:392:            "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_runner.py:420:                        "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:434:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:443:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:454:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:483:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:502:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:514:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:522:                ["run", "--scenario", "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_runner.py:574:            "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_runner.py:593:                ["run", "--scenario", "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_runner.py:600:                    "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_runner.py:608:                ["run", "--scenario", "p16_agent38_fam_flow"]
-tests/parity/test_p16_agent38_host.py:36:    "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_host.py:38:    "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_host.py:185:        self.assertIn("agent-1/help-p16", details["p16_agent38_search_flow"])
-tests/parity/test_p16_agent38_host.py:186:        self.assertIn("agent-15/help-p16", details["p16_agent38_fam_flow"])
-tests/parity/test_p16_agent38_host.py:418:        self.assertEqual(by_scenario["p16_agent38_fam_flow"], "available")
-tests/parity/test_p16_agent38_host.py:423:                "p16_agent38_fam_flow",
-tests/parity/test_p16_agent38_host.py:436:        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
-tests/parity/test_p16_agent38_host.py:479:        self.assertEqual(by_scenario["p16_agent38_search_flow"], "available")
-tests/parity/test_p16_agent38_host.py:484:                "p16_agent38_search_flow",
-tests/parity/test_p16_agent38_host.py:497:        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
-
-~~~~
-
-
-## 58. ASSISTANT (seq 632, 2027-01-01T08:10:03Z)
-
-### Reasoning
-
-Now update test_p16_agent38_parity.py:
-- EXPECTED search_flow: records 80, sha256 c6bbdd9972d6c45b72eef9b5fc4d38586d8fb78612f3a04956783095270fb158, last_tick 18.
-- fam_flow sha256 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d; records 77; last_tick 9 unchanged.
-- test_search_flow_edges challenge assertions.
-- test_fam_flow_edges add reroll cached-max D1 assertion.
-- test_write_corpus manifest pin da03aa2a3bb8b7160946e17b4ab547ebd065cca43c002d9026e0e22f08969980.
-
-Let me apply edits.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    \"p16_agent38_search_flow\": {\n        \"entry_id\": \"p16_agent38.search_flow\",\n        \"records\": 80,\n        \"sha256\": \"c6bbdd9972d6c45b72eef9b5fc4d38586d8fb78612f3a04956783095270fb158\",\n        \"provenance\": \"synthetic-p16-recovered-search-rules\",\n        \"screens\": [\"search\"],\n        \"last_tick\": 18,\n    },", "oldString": "    \"p16_agent38_search_flow\": {\n        \"entry_id\": \"p16_agent38.search_flow\",\n        \"records\": 77,\n        \"sha256\": \"4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce\",\n        \"provenance\": \"synthetic-p16-recovered-search-rules\",\n        \"screens\": [\"search\"],\n        \"last_tick\": 17,\n    },", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_parity.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tests/parity/test_p16_agent38_parity.py (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    \"p16_agent38_fam_flow\": {\n        \"entry_id\": \"p16_agent38.fam_flow\",\n        \"records\": 77,\n        \"sha256\": \"159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d\",", "oldString": "    \"p16_agent38_fam_flow\": {\n        \"entry_id\": \"p16_agent38.fam_flow\",\n        \"records\": 77,\n        \"sha256\": \"0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96\",", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_parity.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tests/parity/test_p16_agent38_parity.py (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "        challenge = events(records, \"search.advance_challenge\")\n        # Native 0x144e13590 gates (p95/ed674676): required_wins=10 admits one\n        # skip_5 (win 0->5, 1+5<=10); the second skip is rejected because\n        # (5+1)+5=11 > 10 with no mutation; required_wins=11 admits it (6+5=11).\n        self.assertEqual(\n            [c[\"case\"] for c in challenge],\n            [\n                \"cost_mismatch\",\n                \"skip_5\",\n                \"skip_5_second_exceeds_required_wins\",\n                \"skip_5_second_required_11_boundary\",\n            ],\n        )\n        self.assertEqual(\n            [c[\"ok\"] for c in challenge], [False, True, False, True]\n        )\n        self.assertEqual(\n            [c[\"reason\"] for c in challenge],\n            [\"cost_mismatch\", \"\", \"exceeds_required_wins\", \"\"],\n        )\n        self.assertEqual([c[\"win_count\"] for c in challenge], [0, 5, 5, 10])\n        self.assertEqual([c[\"coins\"] for c in challenge], [1000, 600, 600, 200])\n        self.assertEqual(\n            [c.get(\"touched_41a\") for c in challenge], [None, 1, 1, 1]\n        )\n        summary = records[-1][\"counters\"]\n        self.assertEqual(summary[\"rng_draws\"], 6)\n        self.assertEqual(summary[\"soul_acquisitions\"], 3)\n        self.assertEqual(summary[\"challenge_advances\"], 2)", "oldString": "        challenge = events(records, \"search.advance_challenge\")\n        self.assertEqual([c[\"ok\"] for c in challenge], [False, True, True])\n        self.assertEqual([c[\"win_count\"] for c in challenge], [0, 5, 10])\n        self.assertEqual([c[\"coins\"] for c in challenge], [1000, 600, 200])\n        summary = records[-1][\"counters\"]\n        self.assertEqual(summary[\"rng_draws\"], 6)\n        self.assertEqual(summary[\"soul_acquisitions\"], 3)", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_parity.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tests/parity/test_p16_agent38_parity.py (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "        self.assertEqual(changes[\"non_combo_third_change\"], 269)\n        self.assertEqual(changes[\"combo_cached_cost\"], 44)\n        # Erratum D1 (p87 agent-11, GetRerollCost 0x144df0c30/0x144df0c77 jge):\n        # same-epoch count>=cachedMax skips both cache stores, so +0x670\n        # cached max is unchanged on the jge path and only written on reset.\n        self.assertEqual(\n            [e[\"new_cached_max\"] for e in events(records, \"fam.reroll_cost\")],\n            [0, 0, 0, 5],\n        )\n        self.assertEqual(\n            [e[\"new_cached_epoch\"] for e in events(records, \"fam.reroll_cost\")],\n            [3, 3, 3, 3],\n        )\n        rerolls = {e[\"case\"]: e[\"cost\"] for e in events(records, \"fam.reroll_cost\")}", "oldString": "        self.assertEqual(changes[\"non_combo_third_change\"], 269)\n        self.assertEqual(changes[\"combo_cached_cost\"], 44)\n        rerolls = {e[\"case\"]: e[\"cost\"] for e in events(records, \"fam.reroll_cost\")}", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_parity.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tests/parity/test_p16_agent38_parity.py (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "                \"da03aa2a3bb8b7160946e17b4ab547ebd065cca43c002d9026e0e22f08969980\",", "oldString": "                \"7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1\",", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_parity.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tests/parity/test_p16_agent38_parity.py (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "        self.assertEqual(result[\"diff\"][\"counts\"][\"mismatches\"], 0)\n        self.assertEqual(result[\"diff\"][\"counts\"][\"compared_record_pairs\"], 79)\n\n\nif __name__ == \"__main__\":", "oldString": "        self.assertEqual(result[\"diff\"][\"counts\"][\"mismatches\"], 0)\n        self.assertEqual(result[\"diff\"][\"counts\"][\"compared_record_pairs\"], 76)\n\n\nif __name__ == \"__main__\":", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_p16_agent38_host.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tests/parity/test_p16_agent38_host.py (1 replacement)
-~~~~
-
-
-## 59. ASSISTANT (seq 662, 2027-01-01T08:10:11Z)
-
-### Reasoning
-
-Check: `touched_41a` on cost_mismatch event — emitter doesn't emit touched_41a for cost_mismatch so get returns None -> [None, 1, 1, 1]. Good.
-
-Wait: fam_flow golden bytes: earlier manifest output says bytes=11299 sha256=159be... same byte count as before? Old manifest for fam said bytes 11299, sha256 0a69... New manifest says 11299, sha256 159be... Interesting: single digits swapped 1/2 -> 0 so same length. Good.
-
-Now run the tests: parity, host, runner, and check emit gate. Host test compiles C++ — need g++ in PATH. Check `where g++`. Run the parity tests first.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity/test_p16_agent38_parity.py tests/parity/test_p16_agent38_runner.py tests/gameplay/test_p16_agent52_generated_data_literals.py -q 2>&1 | Select-Object -Last 30"}
-~~~~
-
-Output:
-
-~~~~
-..................................................                     [100%]
-50 passed, 2 subtests passed in 5.60s
-
-~~~~
-
-
-## 60. ASSISTANT (seq 672, 2027-01-01T08:10:20Z)
-
-### Reasoning
-
-Now the host test. It takes ~60s. Run only host tests.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity/test_p16_agent38_host.py -q 2>&1 | Select-Object -Last 40", "timeout": 420000}
-~~~~
-
-Output:
-
-~~~~
-.......                                                                  [100%]
-7 passed in 64.49s (0:01:04)
-
-~~~~
-
-
-## 61. ASSISTANT (seq 682, 2027-01-01T08:11:28Z)
-
-### Reasoning
-
-All 7 host tests pass, including search binding vs refreshed golden (C++ recovered runtime now directly exercised for challenge rounds). 
-
-Now run the p16_agent38 emit gate with --allow-coverage-gaps and strict.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; python tools\\parity\\run_parity.py gate --manifest tools\\parity\\p16_agent38_manifest.json --allow-coverage-gaps 2>&1 | Select-Object -Last 10; Write-Output \"exit=$LASTEXITCODE\""}
-~~~~
-
-Output:
-
-~~~~
-PARITY GATE PASS
-  manifest: tools/parity/p16_agent38_manifest.json sha256=da03aa2a3bb8b7160946e17b4ab547ebd065cca43c002d9026e0e22f08969980
-  entries: total=3 gate_passed=3 gate_failed=0 loaded_only=0 sources={'original': 0, 'synthetic': 3}
-  coverage_ok=True coverage_gaps=['boot', 'title', 'menu', 'save', 'load', 'settings']
-  [PASS] p16_agent38.fam_flow source=synthetic status=replayed records=77 compared=76 mismatches=0
-  [PASS] p16_agent38.scoring_flow source=synthetic status=replayed records=169 compared=168 mismatches=0
-  [PASS] p16_agent38.search_flow source=synthetic status=replayed records=80 compared=79 mismatches=0
-exit=0
-
-~~~~
-
-
-## 62. ASSISTANT (seq 692, 2027-01-01T08:11:31Z)
-
-### Reasoning
-
-Now, what else? Before committing, maybe also check the p16_agent38 tests are referenced by other tooling (e.g., release gate / repo validation scripts) and that no other golden/pin references old hashes. Earlier grep found:
-- analysis/release_gate/final/validate_repo_quick.txt (historical log of a prior gate run showing the failure) — leave as evidence? Actually let me inspect it to see context: it is a checked-in release-gate artifact recording validation output. It's evidence of failure at that time; shouldn't rewrite history. But does the release-gate script expect zero failures when re-run? It will be re-run by release gate owner later and now pass. Fine.
-- reports/helpers/p16-agent-50.md — historical report, not modified.
-- reports/helpers/p16-agent-38.md — my p16 report, historical.
-
-Wait: what about `analysis/release_gate/final/...` other files that might pin the p16_agent38 manifest hash or old golden hash? Let me grep for "p16_agent38" across analysis/docs/tools/tests to find other references (e.g., release gate checklists).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -rln \"p16_agent38\" --include=\"*.py\" --include=\"*.json\" --include=\"*.md\" --include=\"*.txt\" --include=\"*.sh\" --include=\"*.yml\" --include=\"*.yaml\" . 2>$null | Where-Object { $_ -notmatch \"reports/helpers/p16-agent\" -and $_ -notmatch \"tools/parity/p16_agent38_manifest.json\" -and $_ -notmatch \"tools/parity/p16_agent38_goldens\" } | Select-Object -First 30"}
-~~~~
-
-Output:
-
-~~~~
-./analysis/gameplay/p16_agent56_conformance_matrix.json
-./analysis/release_gate/final/p29_verify.json
-./analysis/release_gate/final/p29_verify.txt
-./analysis/release_gate/final/p31_verify.json
-./analysis/release_gate/final/validate_repo_quick.txt
-./tests/parity/test_p16_agent38_host.py
-./tests/parity/test_p16_agent38_parity.py
-./tests/parity/test_p16_agent38_runner.py
-./tools/parity/p16_agent38_emit.py
-./tools/parity/p16_agent38_runner.py
-
-~~~~
-
-
-## 63. ASSISTANT (seq 702, 2027-01-01T08:11:35Z)
-
-### Reasoning
-
-Check analysis/release_gate/final/p29_verify.json / p31_verify.json to see what they assert about p16_agent38 (maybe they pin the manifest sha or run pytest). Let me grep.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; grep -n \"p16_agent38\" analysis/release_gate/final/p29_verify.json analysis/release_gate/final/p31_verify.json analysis/release_gate/final/validate_repo_quick.txt | Select-Object -First 20; grep -rn \"p16_agent38_manifest\\|p16_agent38_parity\" tools scripts tests --include=\"*.py\" | Where-Object { $_ -notmatch \"test_p16_agent38|p16_agent38_emit|p16_agent38_runner\" } | Select-Object -First 10"}
-~~~~
-
-Output:
-
-~~~~
-analysis/release_gate/final/p29_verify.json:1194:      "tests/parity/test_p16_agent38_host.py",
-analysis/release_gate/final/p29_verify.json:1195:      "tests/parity/test_p16_agent38_parity.py",
-analysis/release_gate/final/p29_verify.json:1196:      "tests/parity/test_p16_agent38_runner.py",
-analysis/release_gate/final/p29_verify.json:1420:      "tools/parity/p16_agent38_emit.py",
-analysis/release_gate/final/p29_verify.json:1421:      "tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl",
-analysis/release_gate/final/p29_verify.json:1422:      "tools/parity/p16_agent38_goldens/p16_agent38_scoring_flow.jsonl",
-analysis/release_gate/final/p29_verify.json:1423:      "tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl",
-analysis/release_gate/final/p29_verify.json:1424:      "tools/parity/p16_agent38_goldens/replays/p16_agent38_fam_flow.replay.json",
-analysis/release_gate/final/p29_verify.json:1425:      "tools/parity/p16_agent38_goldens/replays/p16_agent38_scoring_flow.replay.json",
-analysis/release_gate/final/p29_verify.json:1426:      "tools/parity/p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json",
-analysis/release_gate/final/p29_verify.json:1427:      "tools/parity/p16_agent38_host.cpp",
-analysis/release_gate/final/p29_verify.json:1428:      "tools/parity/p16_agent38_host_hook.h",
-analysis/release_gate/final/p29_verify.json:1429:      "tools/parity/p16_agent38_manifest.json",
-analysis/release_gate/final/p29_verify.json:1430:      "tools/parity/p16_agent38_runner.py",
-analysis/release_gate/final/p31_verify.json:1423:    "tests/parity/test_p16_agent38_host.py",
-analysis/release_gate/final/p31_verify.json:1424:    "tests/parity/test_p16_agent38_parity.py",
-analysis/release_gate/final/p31_verify.json:1425:    "tests/parity/test_p16_agent38_runner.py",
-analysis/release_gate/final/p31_verify.json:1649:    "tools/parity/p16_agent38_emit.py",
-analysis/release_gate/final/p31_verify.json:1650:    "tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl",
-analysis/release_gate/final/p31_verify.json:1651:    "tools/parity/p16_agent38_goldens/p16_agent38_scoring_flow.jsonl",
-
-~~~~
-
-
-## 64. ASSISTANT (seq 712, 2027-01-01T08:11:38Z)
-
-### Reasoning
-
-These are just file inventory lists in release gate artifacts — no hash pins. Good.
-
-Now, should I also run the broader parity/gameplay pytest suites to confirm no other tests broke from my change? Let's run tests/parity and tests/gameplay to see overall pass count. It took 81s before for 57 tests; full parity+gameplay suite maybe a few minutes. Let's run both directories in background? I'll run with timeout 600s. Also check if any other test file calls p16_agent38 emitter (e.g., release-gate validators). Let me list tests dirs.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tests -Directory | Select-Object Name; python -m pytest tests/parity tests/gameplay -q -p no:cacheprovider 2>&1 | Select-Object -Last 15", "timeout": 600000}
+{"command": "cd C:\\dgps4-a38; Get-ChildItem work -Directory | Select-Object Name; Get-ChildItem work\\par03_a43 -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem work\\build_a43 -ErrorAction SilentlyContinue | Select-Object Name -First 5; cd repo; Get-ChildItem tests -Directory | Select-Object Name"}
 ~~~~
 
 Output:
@@ -5523,6 +2206,42 @@ Output:
 
 Name
 ----
+a38probe
+build_fix03_base
+dl_final
+dl_interim
+fix03_a38cand
+fix03_owner
+p95_a38
+p95_a38_build
+p95_a38_evidence
+p95_a38_tools
+par03_a43
+tam09
+toolchain
+uroot_interim_plus_3boot
+uroot_minus_blueprint_probe
+uroot_minus_title
+uroot_minus_video_inventory
+.github
+agent-kit
+analysis
+board
+cmake
+data
+docs
+reports
+schemas
+scripts
+src
+tests
+third_party
+tools
+.git
+.gitattributes
+.gitignore
+CMakeLists.txt
+README.md
 assets
 audio
 avsync
@@ -5555,6 +2274,109 @@ text
 ui
 vectors
 video
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity tests/gameplay -q -p no:cacheprovider --ignore=tests/parity/test_p16_agent38_host.py --ignore=tests/parity/test_p16_agent38_parity.py 2>&1 | Select-Object -Last 25", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe: No module named pytest
+
+Exit code: 1
+~~~~
+
+
+## 34. ASSISTANT (seq 366, 2027-01-01T08:29:08Z)
+
+### Reasoning
+
+pytest was installed in previous session but fresh RDP restore lost Python packages. Install pytest, pefile, capstone, unicorn (previous session installed pytest, pefile, capstone; unicorn was installed in round 1 probably). Let me pip install. Also note work/par03_a43 appears empty? The list output ambiguous: first list was work dirs; then `Get-ChildItem work\par03_a43` maybe gave files? Actually output shows only work dirs then repo tests dirs, meaning work\par03_a43 maybe empty or build_a43 missing. Fresh RDP doesn't restore build dirs. We'll need to build ourselves (MinGW + cmake + ninja available? check). Let me install python packages and check toolchain.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python -m pip install --quiet pytest pefile capstone unicorn 2>&1 | Select-Object -Last 3; python -c \"import pytest,pefile,capstone,unicorn; print(pytest.__version__, capstone.__version__, unicorn.__version__)\"; Get-Command cmake,ninja,g++,gcc -ErrorAction SilentlyContinue | Select-Object Name,Source; Test-Path C:\\mingw64\\bin\\g++.exe"}
+~~~~
+
+Output:
+
+~~~~
+9.2.0 5.0.7 2.1.4
+
+Name      Source
+----      ------
+cmake.exe C:\Program Files\CMake\bin\cmake.exe
+ninja.exe C:\ProgramData\Chocolatey\bin\ninja.exe
+g++.exe   C:\mingw64\bin\g++.exe
+gcc.exe   C:\mingw64\bin\gcc.exe
+True
+
+
+~~~~
+
+
+## 35. ASSISTANT (seq 376, 2027-01-01T08:29:18Z)
+
+### Reasoning
+
+Good. Now run the pytest subset excluding the 2 p16_agent38 files (owned by a36) to see other failures. Meanwhile start configuring/building in work\a38_r2_build maybe; but building takes time, can run in background. First maybe decide the contribution before building.
+
+Let me run pytest tests/parity tests/gameplay excluding p16_agent38 host/parity (note test_p16_agent38_runner.py should pass). Also run full tests? Let's start with parity+gameplay, and simultaneously start cmake configure+background build in work\a38_r2_build. Building the full tree may take 5-10 min with -j 8. Useful for ctest, par03 audits, and host tests. Let's kick it off in background.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"background": true, "command": "cd C:\\dgps4-a38; cmake -S repo -B work\\a38_r2_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON > work\\a38_r2_cmake.log 2>&1; Get-Content work\\a38_r2_cmake.log -Tail 5; cmake --build work\\a38_r2_build -j 8 > work\\a38_r2_build.log 2>&1; \"build_exit=$LASTEXITCODE\"; Get-Content work\\a38_r2_build.log -Tail 5", "timeout": 900000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d05e28f6001vFNvKp0C5X8mMc).
+PID: 3076
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d05e28f6001vFNvKp0C5X8mMc.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity tests/gameplay -q -p no:cacheprovider --ignore=tests/parity/test_p16_agent38_host.py --ignore=tests/parity/test_p16_agent38_parity.py 2>&1 | Select-Object -Last 30", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+................................................................. [ 33%]
+..s...................................s........................................... [ 42%]
+.............................. [ 46%]
+........................................................ [ 52%]
+................. [ 54%]
+.................................................s....... [ 61%]
+...........................................s............................ [ 69%]
+........................................................................ [ 77%]
+.............s...........................s.............................. [ 85%]
+...s................s.s.......... [ 89%]
+...................................s................................F... [ 97%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+_______ P17Agent36BcsStateTest.test_probe_check_regenerates_byte_exact ________
+
 self = <test_p17_agent36_bcs_state_handlers.P17Agent36BcsStateTest testMethod=test_probe_check_regenerates_byte_exact>
 
     def test_probe_check_regenerates_byte_exact(self):
@@ -5564,234 +2386,4338 @@ self = <test_p17_agent36_bcs_state_handlers.P17Agent36BcsStateTest testMethod=te
         )
 >       self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
 E       AssertionError: 1 != 0 : 
-E       pefile and capstone are required: No module named 'pefile'
+E       shipping exe not found: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
 
 tests\gameplay\test_p17_agent36_bcs_state_handlers.py:227: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/gameplay/test_p17_agent36_bcs_state_handlers.py::P17Agent36BcsStateTest::test_probe_check_regenerates_byte_exact
-1 failed, 857 passed, 21 skipped, 725 subtests passed in 160.13s (0:02:40)
+1 failed, 850 passed, 29 skipped, 725 subtests passed in 285.27s (0:04:45)
+
+Exit code: 1
+~~~~
+
+
+## 36. SYNTHETIC (seq 391, 2027-01-01T08:34:29Z)
+
+<background-result kind="shell" id="sh_2d05d81dc001iSbWJ6K9h8j3dI" state="completed" command="cd C:\dgps4-a38; python bin\fleet-talk.py read --thread fix12 --limit 12 2>&1 | Select-Object -Last 30">
+(no output)
+
+Command timed out after 240 seconds. If it needs longer and isn't waiting for input, rerun with a larger timeout.
+Exit code: 143 (SIGTERM)
+</background-result>
+
+
+## 37. ASSISTANT (seq 392, 2027-01-01T08:34:29Z)
+
+### Reasoning
+
+The only failure is the missing original cache (C:\dgps4-cache\original not present on fresh RDP). Need to run ps4-fetch.py ensure to populate original cache. Let me check if original cache exists. Probably not restored. Run `python bin\ps4-fetch.py ensure` (might take a while downloading). Also chat read timed out with no output (fleet-talk slow; skip or use git log of talk branches). Better to read chat via git branches? There are refs origin/talk/*; but heavy. I can use `python bin\fleet-talk.py read --thread fix12 --limit 8` with longer timeout later; or check `git ls-remote` for talk. Not critical.
+
+Let me check original cache and fetch if needed.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Test-Path 'C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe'; Get-ChildItem C:\\dgps4-cache -ErrorAction SilentlyContinue | Select-Object Name; cd C:\\dgps4-a38; python bin\\ps4-fetch.py ensure 2>&1 | Select-Object -Last 12", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+False
+Downloading original UE5 core asset from https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/download/originals/original-ue5-core.zip
+Downloaded C:\dgps4-cache\original-ue5-core.zip (1195412703 bytes in 2s)
+SHA256 verified.
+  extracted 50 files
+  extracted 100 files
+Extracted 107 files into C:\dgps4-cache\original in 3s
+Removed C:\dgps4-cache\original-ue5-core.zip after extraction to save disk space.
+CORE READY: C:\dgps4-cache\original
+Game root: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK
+
+~~~~
+
+
+## 38. ASSISTANT (seq 402, 2027-01-01T08:35:04Z)
+
+### Reasoning
+
+Original cache fetched and verified. Now, while build runs, think about the most valuable unique work.
+
+Let me check the failure `test_p17_agent36_bcs_state_handlers` with original exe now available — should pass. The pytest run earlier took 4:45 (mostly p16 host? no, excluded host/parity; other slow tests maybe par03_exe_audit). Fine.
+
+What specific slice can agent-38 uniquely contribute now? Let me re-read the current board/chat state. Let me query the fleet-talk in a different way: `fleet-talk.py` likely fetches talk branches via git; slow. Maybe inspect recent talk refs via `git ls-remote origin 'refs/heads/talk/*'`? The branch names include timestamp; newest chats. Or use the `--limit` small. Actually the earlier background run printed up to 08:25:51. It's now ~08:37? New messages after 08:26 might be important (e.g., a36 progress, a2/a32 pushes). Let me check remote branch heads again and board notes for agents. `fleet-board.py show fix12` reads board state from remote (fast? it ran in ~10s earlier). Let me run it to get latest notes (maybe newer).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python bin\\fleet-board.py show fix12 2>&1 | Select-String -Pattern 'agent-(2|36|42|31|43|52|32|21|44):' | ForEach-Object { $_.Line.Substring(0,[Math]::Min(330,$_.Line.Length)) }", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d0637891001sUxO6Be1xxPrRa).
+PID: 7484
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d0637891001sUxO6Be1xxPrRa.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git fetch origin 'refs/heads/agent-31/fix12:refs/remotes/origin/agent-31/fix12' 'refs/heads/agent-36/help-fix12:refs/remotes/origin/agent-36/help-fix12' 'refs/heads/agent-2/help-fix12:refs/remotes/origin/agent-2/help-fix12' 'refs/heads/agent-32/help-fix12:refs/remotes/origin/agent-32/help-fix12' 'refs/heads/agent-21/help-fix12:refs/remotes/origin/agent-21/help-fix12' 'refs/heads/agent-42/help-fix12:refs/remotes/origin/agent-42/help-fix12' 2>&1 | Select-Object -Last 8; foreach ($r in 'agent-31/fix12','agent-36/help-fix12','agent-2/help-fix12','agent-32/help-fix12','agent-21/help-fix12','agent-42/help-fix12') { $c=git rev-parse --short origin/$r 2>$null; $m=git log -1 --format='%ci %s' origin/$r 2>$null; \"$r $c $($m.Substring(0,[Math]::Min(150,$m.Length)))\" }"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d0637894001dL1mVubw1WVrgI).
+PID: 2856
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d0637894001dL1mVubw1WVrgI.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+
+## 39. ASSISTANT (seq 416, 2027-01-01T08:37:11Z)
+
+### Reasoning
+
+Network/git fetch is slow, commands moved to background. Build also running in background. While waiting, let me investigate the code for potential concrete mismatches in fix12 scope.
+
+Let me read `par03.md` P03-B F1-F8 details to understand each and see what remains partially implemented/approximated in merged candidate. Maybe I can find a specific sub-item nobody fixed yet. Let me print the Findings section for F1-F8 in full.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python -c \"\nt=open(r'C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par03.md',encoding='utf-8').read()\ni=t.find('Confirmed mismatches / gaps on a520f1f1')\nj=t.find('### P03-C - Scoring hook wiring')\nprint(t[i:j][:9000])\n\""}
+~~~~
+
+Output:
+
+~~~~
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 246: character maps to <undefined>
+
+Exit code: 1
+~~~~
+
+
+## 40. ASSISTANT (seq 426, 2027-01-01T08:37:29Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; $env:PYTHONIOENCODING='utf-8'; python -X utf8 -c \"\nt=open(r'C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par03.md',encoding='utf-8').read()\ni=t.find('Confirmed mismatches / gaps on a520f1f1')\nj=t.find('### P03-C - Scoring hook wiring')\nprint(t[i:j][:9000])\n\""}
+~~~~
+
+Output:
+
+~~~~
+Confirmed mismatches / gaps on a520f1f1 (from `reports/evidence/par03/agent-48/`,
+`p03b_evidence_summary.json`):
+1. **P03B-F1 (MISMATCH, static)** — BustBoth / T27 `CS_Battle_Draw` decoded exec `[26,30]` runs
+   `AddCoinBattleWin` (`PopCoinUI → Delay(0.5) → CalcVictoryCoinReward → AddCoin(reward)`) +
+   `HideCoinUI` before restart. Candidate `BustBothState::on_enter` only records the script and
+   clears board: probe `victory_coin=0 add_coin=0 hide_coin_ui=0`, coin stays 5,
+   `fam_won=false`. `plan_battle_coin_flow("CS_Battle_Draw")` reports
+   `runs_add_coin_battle_win=true` but has no production caller.
+2. **P03B-F2 (MISMATCH order / BLOCKED multiplicity)** — BustBartender / T26: original order
+   `CalcVictoryCoinReward @1596 → AddCoin(reward) @1646 → Delay 3s @1687 →
+   TimelineFloat(CurveFloat_WinItemDrop) @3758-3955 → MarkFamWon @4349 →
+   RunScript(CS_Battle_Win) @4429`; decoded `CS_Battle_Win` exec 26/53/54/60 =
+   AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp (+StartSearchMode 66/79/92).
+   Candidate invokes both result scripts **before** victory_coin/add_coin/mark_fam_won (call
+   indices CS_EVENT_010_00 async=18, CS_Battle_Win sync=20, victory_coin=22, add_coin=23,
+   mark_fam_won=24, T26=26) and never executes AddCoinBattleWin/HideCoinUI/HideOverkillBonus/
+   ShowLevelUp/StartSearchMode, skips Delay 3s, WinItemDrop timeline, Overkill/LevelUp UI.
+   Whether original awards coin once or twice is unresolved (`B_BP_BYTECODE`, `B_BUST_BRANCH`,
+   `B_RUNTIME_CAPTURE`).
+3. **P03B-F3 (MISMATCH)** — BustPlayer / T23 transitions to GameOver in the same tick as
+   `RunScriptAsync(CS_EVENT_020_00, true)` without waiting OnCompleted/OnAborted; deferred-script
+   probe shows `script_completed_seen=false` and no `CS_EVENT_020_00` effect executes.
+4. **P03B-F4 (MISMATCH/PARTIAL)** — BustPlayer T24/T25 omit `CS_Battle_Lose` args
+   `RemainLife=GetLP()`, `WB_CoinFlip`/`WB_CoinFlipResult` RNG + WaitDelay(2.0), and
+   CS_Battle_Lose handling (`MemoryScriptRunner` has no args parameter; CS_Battle_Lose is a
+   recorded no-op).
+5. **P03B-F5 (MISMATCH)** — GameOver enter shows `WB_GameOver` immediately instead of in the
+   `RunScriptAsync(CS_Battle_GameOver)` OnFailed handler; WB_GameOver gauge/save/choice
+   lifecycle order differs.
+6. **P03B-F6 (PARTIAL/BLOCKED)** — `GetRetryOpenLevelOptions 0x144e65a70` untraced branches /
+   extra bytes not fully recovered.
+7. **P03B-F7 (MISMATCH/LEGACY)** — Endings / T29 / `CS_Battle_GameOver` legacy hook duplicates.
+8. **P03B-F8 (MISMATCH host limitation)** — `MemoryScriptRunner` only stores `{script, async}`;
+   all decoded script commands (HideCoinUI, HideOverkillBonus, ShowLevelUp, PopCoinUI,
+   Delay(0.5), StartSearchMode, …) are recorded but never executed or parameterized.
+
+Blocked in P03-B: runtime resolution of Blueprint/script command semantics and double-award
+questions (`B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RETRY_OPTION_BYTES`).
+
+### P03-C — Scoring hook wiring & freshness
+
+Helper: **agent-8** (`reports/helpers/par03-agent-8.md`, `agent-8/help-par03`); cross-checked
+by owner full-round trace and agent-22's note.
+
+- **PASS** p86 `3249452b` merged in `2c594d42` / `a520f1f1` (merge `6ff4cc7c`, parents
+  `bad1fea7 3249452b`; `git merge-base --is-ancestor 3249452b a520f1f1` rc=0).
+- **PASS** synthetic `victory_coin_reward = 100` hook removed (p86 diff removes the lambda in
+  `run_full_round_scenario`; production assignments none; only test overrides remain).
+- **PASS** `scoring::*` hooks invoked on Win/GameOver/Ending host paths after p87 `168298e0`:
+  fresh `dg_gameplay_session_trace.exe full_round` (seed 20261229) = 560 entries, 32 ticks,
+  hash `be9a6e1aeb039f74`, 33,305 B, sha256 `67354120…` byte-identical to committed
+  `r15_full_round_trace.txt`; `--seed 12345` → 560 entries / `59fceb22cffdb6e5`; fresh
+  `dg_playthrough` (two runs) sha256 `47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f5
+... [truncated 5121 chars]
+~~~~
+
+
+## 41. ASSISTANT (seq 434, 2027-01-01T08:37:34Z)
+
+### Reasoning
+
+One item catches my eye: P03-C "WIRING GAP: overkill scoring unwired (ctx.overkill_excess never assigned in src/, apply_fam_overkill has no production caller, BCS_ChobiCondition_FamOverkill only cleared false at event_router.cpp:304)". a25/a51/a57 integrated W1 bridge with overkill wiring. a43 merged a2 cebc9b0f which includes a57 f4875e14? a2 cebc9b0f description: "combined candidate (owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135)". Yes includes a57 (R2 guard + W1?).
+
+What about "P03-C W1 runtime_engine condition_state wiring" a33 was implementing; a51 delivered W1 FamOverkill condition bridge; a20's accfae15 fixed start_search_mode honor SearchMode::Start. Those may or may not be in 1406a37c (a43 merged a2 + a15, not a51/a20/a33/a57 latest). Agent-2 round 2 is building the superset with a55+a30+a18+a15+a57. Fine.
+
+What unique original-vs-port comparison can I do now that adds value and isn't being done by a36 or others? Let me check the chat output when it arrives. Meanwhile consider the following concrete task:
+
+**Verify F6 end-to-end on the integrated candidate against my emulated original truth table:**
+Run my round-1 tools (retry options emulation 192+1600 rows) and write a differential tool that feeds all emulated rows through the actual candidate's C++ implementation(s):
+- session policy `policies.retry_open_level_options` (needs SessionContext), via `dg_gameplay_session_trace`? Hmm hard to drive arbitrary context through a binary without a runner hook.
+- `scoring_recovered.cpp::get_retry_open_level_options` and `recovered_result_composition.cpp::get_retry_open_level_options` via existing test/harness? Is there a vector runner entry for `get_retry_open_level_options` (`scoring_vector_runner.cpp` r_get_retry_open_level_options)? Yes! `scoring_vector_runner.cpp:780` handles `"get_retry_open_level_options"`. Is there a built harness binary `dg_scoring_vector_runner` or similar exporting that? Let me check CMake targets in src/gameplay for vector runner. There's `dg_p16_agent5_scoring_conformance` which loads vectors for scoring adapter; does its vector set cover retry options (U16_018..U16_027)? The p07_validate vectors cover. And `recovered_result_composition` has unit tests. Running all 192/1600 emulated truth-table rows directly through both C++ implementations would close the F6 loop (port-vs-original for the full state space, not just 10 vectors). Then if 0 mismatches across both implementations, that's a solid new evidence artifact (strengthening F6 from PARTIAL/BLOCKED to verified on host across full state space with residual runtime ordering still blocked). If mismatch found, fix it.
+
+Wait: `p07_validate.py --exe` already tests 10 U16 vectors (U16_018..U16_027) vs exe; emulation covered 192/1600 rows. Feeding all rows through C++ adds value. Also note `recovered_result_composition.cpp` masks &0xFF for flags, `scoring_recovered.cpp` masks &0xFF too, challenge_check? Need to verify `challenge_check` in scoring_recovered.cpp handles demo_build and flag mask properly; if not, extended rows with 0x80/0xFF values would catch mismatches! Let me check scoring_recovered.cpp challenge_check.
+
+Let me view around it.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path src\\gameplay\\scoring_recovered.cpp -Pattern 'bool challenge_check' -Context 0,12 | Select-Object -First 1; Select-String -Path src\\gameplay\\scoring_recovered.h -Pattern 'challenge_check|get_retry_open_level_options' -Context 0,3 | Select-Object -First 4; Select-String -Path src\\gameplay\\scoring_vector_runner.cpp -Pattern 'get_retry_open_level_options' -Context 0,8 | Select-Object -First 2; Select-String -Path src\\scoring_ui\\recovered_result_composition.cpp -Pattern 'challenge_check|get_retry' -Context 0,2 | Select-Object -First 3"}
+~~~~
+
+Output:
+
+~~~~
+
+> src\gameplay\scoring_recovered.cpp:1419:bool challenge_check(bool subsystem_present, long long challenge_flag_3f0,
+  src\gameplay\scoring_recovered.cpp:1420:                     bool demo_build) {
+  src\gameplay\scoring_recovered.cpp:1421:  if (demo_build || !subsystem_present) return false;
+  src\gameplay\scoring_recovered.cpp:1422:  return (challenge_flag_3f0 & 0xFF) == 1;
+  src\gameplay\scoring_recovered.cpp:1423:}
+  src\gameplay\scoring_recovered.cpp:1424:
+  src\gameplay\scoring_recovered.cpp:1425:std::string get_retry_open_level_options(
+  src\gameplay\scoring_recovered.cpp:1426:    bool has_gi, bool has_subsystem, long long challenge_flag_3f0,
+  src\gameplay\scoring_recovered.cpp:1427:    long long continue_flag_1b7, long long flag_1d4, long long flag_1b5,
+  src\gameplay\scoring_recovered.cpp:1428:    bool demo_build) {
+  src\gameplay\scoring_recovered.cpp:1429:  if (!has_gi || !has_subsystem) return "From=NewGame?";
+  src\gameplay\scoring_recovered.cpp:1430:  if (challenge_check(has_subsystem, challenge_flag_3f0, demo_build)) return 
+"";
+  src\gameplay\scoring_recovered.cpp:1431:  if (continue_flag_1b7 & 0xFF) return "From=Continue?";
+> src\gameplay\scoring_recovered.h:354:bool challenge_check(bool subsystem_present, long long challenge_flag_3f0,
+  src\gameplay\scoring_recovered.h:355:                     bool demo_build = false);
+> src\gameplay\scoring_recovered.h:356:std::string get_retry_open_level_options(
+  src\gameplay\scoring_recovered.h:357:    bool has_gi = true, bool has_subsystem = true,
+  src\gameplay\scoring_recovered.h:358:    long long challenge_flag_3f0 = 0, long long continue_flag_1b7 = 0,
+  src\gameplay\scoring_recovered.h:359:    long long flag_1d4 = 0, long long flag_1b5 = 0, bool demo_build = false);
+> src\gameplay\scoring_vector_runner.cpp:791:JsonValue r_get_retry_open_level_options(const JsonValue& inp) {
+> src\gameplay\scoring_vector_runner.cpp:792:  return jstr(get_retry_open_level_options(
+  src\gameplay\scoring_vector_runner.cpp:793:      opt_bool(inp, "has_gi", true), opt_bool(inp, "has_subsystem", true),
+  src\gameplay\scoring_vector_runner.cpp:794:      opt_ll(inp, "challenge_flag_3f0", 0), opt_ll(inp, 
+"continue_flag_1b7", 0),
+  src\gameplay\scoring_vector_runner.cpp:795:      opt_ll(inp, "flag_1d4", 0), opt_ll(inp, "flag_1b5", 0),
+  src\gameplay\scoring_vector_runner.cpp:796:      opt_bool(inp, "demo_build", false)));
+  src\gameplay\scoring_vector_runner.cpp:797:}
+  src\gameplay\scoring_vector_runner.cpp:798:
+  src\gameplay\scoring_vector_runner.cpp:799:JsonValue r_setup_challenge_game_over(const JsonValue& inp) {
+  src\gameplay\scoring_vector_runner.cpp:800:  const JsonValue* mode = inp.find("post_action");
+> src\scoring_ui\recovered_result_composition.cpp:467:bool challenge_check(bool subsystem_present, int32_t 
+challenge_flag_3f0, bool demo_build)
+  src\scoring_ui\recovered_result_composition.cpp:468:{
+  src\scoring_ui\recovered_result_composition.cpp:469:    if (demo_build || !subsystem_present) {
+> src\scoring_ui\recovered_result_composition.cpp:475:std::string get_retry_open_level_options(bool has_gi, bool 
+has_subsystem,
+  src\scoring_ui\recovered_result_composition.cpp:476:                                         int32_t 
+challenge_flag_3f0,
+  src\scoring_ui\recovered_result_composition.cpp:477:                                         int32_t 
+continue_flag_1b7, int32_t flag_1d4,
+> src\scoring_ui\recovered_result_composition.cpp:483:    if (challenge_check(has_subsystem, challenge_flag_3f0, 
+demo_build)) {
+  src\scoring_ui\recovered_result_composition.cpp:484:        return std::string();
+  src\scoring_ui\recovered_result_composition.cpp:485:    }
+
+
+~~~~
+
+
+## 42. SYNTHETIC (seq 446, 2027-01-01T08:37:41Z)
+
+<background-result kind="shell" id="sh_2d0637894001dL1mVubw1WVrgI" state="completed" command="cd C:\dgps4-a38\repo; git fetch origin 'refs/heads/agent-31/fix12:refs/remotes/origin/agent-31/fix12' 'refs/heads/agent-36/help-fix12:refs/remotes/origin/agent-36/help-fix12' 'refs/heads/agent-2/help-fix12:refs/remotes/origin/agent-2/help-fix12' 'refs/heads/agent-32/help-fix12:refs/remotes/origin/agent-32/help-fix12' 'refs/heads/agent-21/help-fix12:refs/remotes/origin/agent-21/help-fix12' 'refs/heads/agent-42/help-fix12:refs/remotes/origin/agent-42/help-fix12' 2>&1 | Select-Object -Last 8; foreach ($r in 'agent-31/fix12','agent-36/help-fix12','agent-2/help-fix12','agent-32/help-fix12','agent-21/help-fix12','agent-42/help-fix12') { $c=git rev-parse --short origin/$r 2>$null; $m=git log -1 --format='%ci %s' origin/$r 2>$null; "$r $c $($m.Substring(0,[Math]::Min(150,$m.Length)))" }">
+fatal: couldn't find remote ref refs/heads/agent-36/help-fix12
+agent-31/fix12 e2019bb3 2027-01-01 06:36:02 +0000 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
+InvalidOperation: You cannot call a method on a null-valued expression.
+agent-36/help-fix12  
+agent-2/help-fix12 cebc9b0f 2027-01-01 07:58:29 +0000 fix12 helper agent-2: combined-candidate verification + W1 p20 golden/pin refresh; fix agent46 CRLF/LF probe hash + agent21 
+agent-32/help-fix12 ebdc0a77 2027-01-01 07:11:39 +0000 fix12 helper: refresh integrated pins/audits for e2019bb3 (568/aa251..., 741/f18f...), par03 boundary re-check
+InvalidOperation: You cannot call a method on a null-valued expression.
+agent-21/help-fix12  
+InvalidOperation: You cannot call a method on a null-valued expression.
+agent-42/help-fix12  
+
+</background-result>
+
+
+## 43. SYNTHETIC (seq 447, 2027-01-01T08:37:41Z)
+
+<background-result kind="shell" id="sh_2d05e28f6001vFNvKp0C5X8mMc" state="completed" command="cd C:\dgps4-a38; cmake -S repo -B work\a38_r2_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON > work\a38_r2_cmake.log 2>&1; Get-Content work\a38_r2_cmake.log -Tail 5; cmake --build work\a38_r2_build -j 8 > work\a38_r2_build.log 2>&1; "build_exit=$LASTEXITCODE"; Get-Content work\a38_r2_build.log -Tail 5">
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API - Success
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (8.7s)
+-- Generating done (0.7s)
+-- Build files have been written to: C:/dgps4-a38/work/a38_r2_build
+build_exit=0
+[657/662] Linking CXX executable bin\dg_perf_tests.exe
+[658/662] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
+[659/662] Linking CXX executable bin\dg_playthrough_tests.exe
+[660/662] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
+[661/662] Linking CXX executable bin\dg_runtime_app_tests.exe
+
+</background-result>
+
+
+## 44. ASSISTANT (seq 448, 2027-01-01T08:37:41Z)
+
+### Reasoning
+
+Build succeeded (662 targets). Now I can run ctest and any harness. Let me first check whether there is a vector runner binary exposing get_retry_open_level_options. Search CMakeLists for `scoring_vector_runner`. Also check dg_p16_agent5_scoring_conformance usage (`--vectors`). Let me grep for the harness main.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path src\\gameplay\\CMakeLists.txt,CMakeLists.txt,tests\\gameplay\\CMakeLists.txt -Pattern 'scoring_vector_runner|dg_p16_agent5_scoring_conformance|recovered_result_composition' | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 25; Get-ChildItem ..\\work\\a38_r2_build\\bin -Filter '*scoring*' | Select-Object Name; Get-ChildItem ..\\work\\a38_r2_build\\bin -Filter '*session_trace*' | Select-Object Name; Get-ChildItem ..\\work\\a38_r2_build\\bin -Filter '*playthrough*' | Select-Object Name"}
+~~~~
+
+Output:
+
+~~~~
+CMakeLists.txt:112: scoring_vector_runner.cpp
+CMakeLists.txt:127: # the public scoring_vector_runner API; differential comparison is performed by
+CMakeLists.txt:129: add_executable(dg_p16_agent5_scoring_conformance
+CMakeLists.txt:131: target_include_directories(dg_p16_agent5_scoring_conformance PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+CMakeLists.txt:132: target_link_libraries(dg_p16_agent5_scoring_conformance PRIVATE
+CMakeLists.txt:367: --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
+CMakeLists.txt:409: if(TARGET dg_p16_agent5_scoring_conformance)
+CMakeLists.txt:414: --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
+
+Name
+----
+dg_p16_agent47_scoring_facade_tests.exe
+dg_p16_agent5_scoring_conformance.exe
+dg_scoring_recovered_tests.exe
+dg_scoring_tests.exe
+dg_scoring_ui_p16_agent29_tests.exe
+dg_scoring_ui_p16_agent7_crosscheck.exe
+dg_scoring_ui_recovered_tests.exe
+dg_scoring_ui_tests.exe
+dg_gameplay_session_trace.exe
+dg_playthrough_tests.exe
+dg_playthrough.exe
+
+
+~~~~
+
+
+## 45. ASSISTANT (seq 458, 2027-01-01T08:37:44Z)
+
+### Reasoning
+
+Let me check what dg_p16_agent5_scoring_conformance accepts. Look at CMakeLists lines 129-140 and the runner source main. Actually `src/gameplay/scoring_vector_runner.cpp` is compiled into the conformance exe and accepts `--vectors <file>`? Let me inspect its main / CMake target sources.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content CMakeLists.txt | Select-Object -Skip 105 -First 40; Get-Content src\\gameplay\\scoring_vector_runner.cpp | Select-String -Pattern 'int main|--vectors|--runner|usage|argv' -Context 0,2 | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
+add_subdirectory(src/event_runtime)
+# d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
+add_subdirectory(src/ui)
+# r22 localization (<->) font atlas runtime integration; needs dg_text, dg_ui and dg_boot_sequence.
+add_subdirectory(src/loc_ui)
+# r17 scoring/difficulty/result-screen adapter; needs g02 dg_scoring and dg_ui.
+add_subdirectory(src/scoring_ui)
+add_subdirectory(src/slice)
+# r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
+add_subdirectory(src/persistence)
+# r23 settings/pause menu bindings over dg_ui + dg_persistence + dg_audio + dg_loc_ui.
+add_subdirectory(src/settings_ui)
+# r12 real-data boot-to-title runtime slice over converted datasets.
+add_subdirectory(src/bootslice)
+# p75 host boot/title/menu state-flow harness over the r12 slice data and r23 controllers.
+add_subdirectory(src/boot_harness)
+# s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
+add_subdirectory(src/ps4_app)
+# p81 performance telemetry harness (frame stages, draw counters, memory/load
+# accounting, host workload driver). Links dg_core/dg_platform only so the PS4
+# build path compiles it unchanged; added before src/runtime so the runtime app
+# shell can link dg_perf for `dg_runtime --perf`.
+add_subdirectory(src/perf)
+# r21/r25 runtime video service + A/V scheduler library (dg_video_runtime) and
+# the r11 unified host runtime app shell (dg_runtime_app / dg_runtime). Added
+# after gameplay/ui/loc_ui/persistence/settings_ui so the app shell can link
+# every merged runtime module.
+add_subdirectory(src/runtime)
+# p74 host real audio/video playback path (FFmpeg CLI MP4 source + AudioService
+# cue mix + deterministic pump/CLI). Host-only; PS4 builds reuse the underlying
+# VideoSource/VideoFrameUploader/AudioService/AvRuntime interfaces.
+add_subdirectory(src/host_av)
+# p20 host full-playthrough composition (boot -> title -> menu -> bar_round ->
+# search -> result -> save -> load) emitting one dg-parity-trace-v1 trace.
+add_subdirectory(src/playthrough)
+
+# r19 Fam animation integration (catalog joins + render bridge + deterministic
+# headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after
+# src/runtime) because it links dg_fam_runtime and the dg_video_runtime library;
+# src/runtime is added late so the r11 app shell can link every runtime module.
+
+~~~~
+
+
+## 46. ASSISTANT (seq 468, 2027-01-01T08:37:47Z)
+
+### Reasoning
+
+The grep output for scoring_vector_runner main didn't show; let me search the conformance exe main in tests or tools. `dg_p16_agent5_scoring_conformance` source: search CMakeLists around line 129 which was in src/gameplay/CMakeLists? Actually output shows "src\gameplay\CMakeLists.txt" lines? The combined `Select-String` prints filename without path maybe. Let me locate files.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem -Recurse -Filter 'CMakeLists.txt' | Select-String -Pattern 'dg_p16_agent5_scoring_conformance' | ForEach-Object { \"$($_.Path):$($_.LineNumber)\" }; Get-ChildItem tests\\gameplay -Filter '*agent5*' | Select-Object Name; Select-String -Path tools\\gameplay\\p16_agent5_scoring_conformance.py -Pattern 'def main|--vectors|harness' | Select-Object -First 10 | ForEach-Object { $_.Line.Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+C:\dgps4-a38\repo\tests\gameplay\CMakeLists.txt:129
+C:\dgps4-a38\repo\tests\gameplay\CMakeLists.txt:131
+C:\dgps4-a38\repo\tests\gameplay\CMakeLists.txt:132
+C:\dgps4-a38\repo\tests\gameplay\CMakeLists.txt:367
+C:\dgps4-a38\repo\tests\gameplay\CMakeLists.txt:409
+C:\dgps4-a38\repo\tests\gameplay\CMakeLists.txt:414
+
+Name
+----
+p16_agent59
+p16_agent5_scoring_conformance.cpp
+p16_agent51_search_conformance.cpp
+p16_agent53_count_drinks_conformance.cpp
+p16_agent53_count_drinks_tests.cpp
+test_p15_agent56_acceptance_gate.py
+test_p16_agent51_search_conformance.py
+test_p16_agent52_generated_data_literals.py
+test_p16_agent53_count_drinks_conformance.py
+test_p16_agent57_cleanroom_audit.py
+test_p17_agent53_gate.py
+3. executes an external C++ conformance harness (built from
+independent oracle (`--extra-vectors`) through the same harness;
+python tools/gameplay/p16_agent5_scoring_conformance.py --harness <exe>
+python tools/gameplay/p16_agent5_scoring_conformance.py --harness <exe> \
+# Harness execution / replay
+def run_harness(
+harness: Path,
+if not harness.exists():
+return None, [f"harness executable missing: {harness}"], ""
+cmd = [str(harness), "--vectors", str(vectors_path)]
+
+
+~~~~
+
+
+## 47. ASSISTANT (seq 478, 2027-01-01T08:37:50Z)
+
+### Reasoning
+
+The conformance harness accepts `--vectors <json>` with `{"vectors":[{"name":..., "runner":..., "inputs":{...},"expect":...}]}` maybe. Let me check the source `tests/gameplay/p16_agent5_scoring_conformance.cpp` and `tools/gameplay/p16_agent5_scoring_conformance.py` to learn schema and see whether `runner` field is supported. Earlier a43 tool generated `cpp_vs_exe_vectors.json` with C++ runner inputs, so yes `scoring_vector_runner.cpp` dispatches on `"runner"` key. The conformance exe likely takes `--vectors` and prints JSON output for each vector without expectations or compares expected. Let me check the source quickly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tests\\gameplay\\p16_agent5_scoring_conformance.cpp | Select-Object -First 120"}
+~~~~
+
+Output:
+
+~~~~
+// p16 agent-5 independent scoring conformance harness (verification-only).
+//
+// This program does NOT contain any scoring logic.  It is a thin, strict JSONL
+// adapter that reads the committed p07 vector corpus (analysis/gameplay/
+// scoring_vectors.json) plus optional supplemental vectors, feeds every
+// vector's `runner` + `inputs` through the public C++ vector adapter
+// (gameplay/scoring_vector_runner.h) and prints one JSON object per vector on
+// stdout:
+//
+//   {"id":"<vector id>","runner":"<runner>","output":<actual JSON>}
+//   {"id":"<vector id>","runner":"<runner>","error":"<reason>"}
+//
+// The differential comparison against `expected` is performed independently by
+// tools/gameplay/p16_agent5_scoring_conformance.py so the C++ comparison in
+// test_scoring_recovered_vectors.cpp is cross-checked by a separate toolchain.
+//
+// Usage:
+//   dg_p16_agent5_scoring_conformance --vectors <scoring_vectors.json>
+//       [--extra-vectors <p16_agent5_extra_vectors.json>]
+#include <cstdio>
+#include <string>
+#include <vector>
+
+#include "gameplay/data/json.h"
+#include "gameplay/scoring_vector_runner.h"
+
+namespace {
+
+using dg::gameplay::data::JsonValue;
+using dg::gameplay::scoring::recovered::json_to_string;
+using dg::gameplay::scoring::recovered::run_scoring_vector;
+
+bool load_json_file(const std::string& path, JsonValue* out, std::string* error) {
+  std::string text;
+  if (!dg::gameplay::data::read_text_file(path, text, error)) {
+    return false;
+  }
+  dg::gameplay::data::JsonParseError perr;
+  if (!dg::gameplay::data::parse_json(text, *out, &perr)) {
+    *error = "parse error at offset " + std::to_string(perr.offset) + ": " + perr.message;
+    return false;
+  }
+  return true;
+}
+
+std::size_t emit_vectors(const JsonValue& root, bool* had_error) {
+  const JsonValue* vectors = root.find("vectors");
+  if (vectors == nullptr || !vectors->is_array()) {
+    std::fprintf(stderr, "vectors array missing\n");
+    *had_error = true;
+    return 0;
+  }
+  std::size_t emitted = 0;
+  for (const auto& vec : vectors->as_array()) {
+    JsonValue record = JsonValue::make_object();
+    const JsonValue* idv = vec.find("id");
+    const JsonValue* runnerv = vec.find("runner");
+    const JsonValue* inputs = vec.find("inputs");
+    const std::string id = idv != nullptr && idv->is_string() ? idv->as_string() : "<no-id>";
+    const std::string runner =
+        runnerv != nullptr && runnerv->is_string() ? runnerv->as_string() : "<no-runner>";
+    record.as_object()["id"] = JsonValue::make_string(id);
+    record.as_object()["runner"] = JsonValue::make_string(runner);
+    if (runnerv == nullptr || !runnerv->is_string() || inputs == nullptr || !inputs->is_object()) {
+      record.as_object()["error"] = JsonValue::make_string("malformed vector (runner/inputs)");
+    } else {
+      JsonValue actual;
+      std::string run_error;
+      if (!run_scoring_vector(runner, *inputs, actual, &run_error)) {
+        record.as_object()["error"] = JsonValue::make_string(run_error);
+      } else {
+        record.as_object()["output"] = actual;
+      }
+    }
+    std::string line = json_to_string(record);
+    std::fputs(line.c_str(), stdout);
+    std::fputc('\n', stdout);
+    ++emitted;
+  }
+  return emitted;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+  std::string vectors_path;
+  std::string extra_path;
+  for (int i = 1; i < argc; ++i) {
+    const std::string arg = argv[i];
+    if (arg == "--vectors" && i + 1 < argc) {
+      vectors_path = argv[++i];
+    } else if (arg == "--extra-vectors" && i + 1 < argc) {
+      extra_path = argv[++i];
+    } else {
+      std::fprintf(stderr, "unknown or incomplete argument: %s\n", arg.c_str());
+      return 2;
+    }
+  }
+  if (vectors_path.empty()) {
+    std::fprintf(stderr, "usage: %s --vectors <scoring_vectors.json> [--extra-vectors <file>]\n",
+                 argv[0]);
+    return 2;
+  }
+  bool had_error = false;
+  JsonValue ro
+... [truncated 560 chars]
+~~~~
+
+
+## 48. ASSISTANT (seq 488, 2027-01-01T08:37:53Z)
+
+### Reasoning
+
+The conformance harness can run `get_retry_open_level_options` runner (per scoring_vector_runner.cpp). So I can generate 192+1600 emulated rows, feed them as vectors to the harness, and compare against original-exe-emulated outputs. Also check `recovered_result_composition.cpp` implementation via its tests or a separate small compile? Perhaps the harness exposes only scoring_recovered; the scoring_ui implementation might be covered by existing unit tests (`dg_scoring_ui_recovered_tests`). Let me check what tests exist for retry options in C++: grep for get_retry_open_level_options in tests.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git grep -n 'get_retry_open_level_options' -- tests src | Select-Object -First 30; git grep -n 'retry_open_level_options' -- tests | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
+src/gameplay/main_game_session.cpp:580:        return rec_scoring::get_retry_open_level_options(
+src/gameplay/main_game_session.h:577:    // Default evaluates rec_scoring::get_retry_open_level_options over the
+src/gameplay/scoring_recovered.cpp:1425:std::string get_retry_open_level_options(
+src/gameplay/scoring_recovered.h:356:std::string get_retry_open_level_options(
+src/gameplay/scoring_vector_runner.cpp:791:JsonValue r_get_retry_open_level_options(const JsonValue& inp) {
+src/gameplay/scoring_vector_runner.cpp:792:  return jstr(get_retry_open_level_options(
+src/gameplay/scoring_vector_runner.cpp:1290:    else if (runner == "get_retry_open_level_options") out = r_get_retry_open_level_options(inputs);
+src/scoring_ui/recovered_result_composition.cpp:475:std::string get_retry_open_level_options(bool has_gi, bool has_subsystem,
+src/scoring_ui/recovered_result_composition.h:275:std::string get_retry_open_level_options(bool has_gi = true, bool has_subsystem = true,
+tests/gameplay/test_p16_agent4_result_ui_audit.py:73:                "get_retry_open_level_options": 10,
+tests/gameplay/test_p16_agent4_result_ui_audit.py:487:        self.assertEqual(oracle.get_retry_open_level_options(), "From=NewGame?")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:488:        self.assertEqual(oracle.get_retry_open_level_options(has_gi=False), "From=NewGame?")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:489:        self.assertEqual(oracle.get_retry_open_level_options(has_subsystem=False), "From=NewGame?")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:490:        self.assertEqual(oracle.get_retry_open_level_options(challenge_flag_3f0=1), "")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:491:        self.assertEqual(oracle.get_retry_open_level_options(challenge_flag_3f0=1, continue_flag_1b7=1), "")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:492:        self.assertEqual(oracle.get_retry_open_level_options(challenge_flag_3f0=1, demo_build=True), "From=NewGame?")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:493:        self.assertEqual(oracle.get_retry_open_level_options(continue_flag_1b7=1), "From=Continue?")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:494:        self.assertEqual(oracle.get_retry_open_level_options(continue_flag_1b7=1, flag_1d4=1), "From=Continue?")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:495:        self.assertEqual(oracle.get_retry_open_level_options(flag_1d4=1), "")
+tests/gameplay/test_p16_agent4_result_ui_audit.py:496:        self.assertEqual(oracle.get_retry_open_level_options(flag_1b5=1), "")
+tests/scoring_ui/test_p16_agent48_result_composition.cpp:369:        } else if (runner == "get_retry_open_level_options") {
+tests/scoring_ui/test_p16_agent48_result_composition.cpp:371:            const std::string got = rec::get_retry_open_level_options(
+tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp:534:        } else if (runner == "get_retry_open_level_options") {
+tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp:535:            const std::string got = rec::get_retry_open_level_options(
+tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp:613:    DG_CHECK_EQ(counts["get_retry_open_level_options"], 10);
+tests/gameplay/test_main_game_session_evidence.cpp:418:                    std::string("policy.retry_open_level_options"));
+tests/gameplay/test_main_game_session_evidence.cpp:758:    // retry_open_level_options default (still overridable) and the observer;
+tests/gameplay/test_main_game_session_evidence.cpp:767:    DG_CHECK(policies.retry_open_level_options &&
+tests/gameplay/test_main_game_session_evidence.cpp:768:             policies.retry_open_level_options(ctx) == "From=NewGame?");
+tests/gameplay/test_main_game_session_evidence.cpp:770:    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+tests/gameplay/test_main_game_session_evidence.cpp:773:    // bytes (tools/parity/fix12_agent22_retry_open_level_options.py):
+tests/gameplay/test_
+... [truncated 1869 chars]
+~~~~
+
+
+## 49. ASSISTANT (seq 498, 2027-01-01T08:37:55Z)
+
+### Reasoning
+
+Interesting: `tests/gameplay/test_main_game_session_evidence.cpp:773` mentions "bytes (tools/parity/fix12_agent22_retry_open_level_options.py)". Let me look at that test region to see what it covers (probably 96 rows from a22). My emulation covers 192+1600 rows. A differential of the *session policy* against emulated rows would require driving policies in C++ test; existing test likely covers some. I could write a new C++ test `test_fix12_agent38_retry_options_emulation.cpp` that reads an emulated truth table JSON (committed derived evidence, 192+1600 rows small enough? 1792 rows * ~120 bytes = ~215 KB, fine under 20MB) and checks the actual C++ functions (rec_scoring::get_retry_open_level_options, rec_ui::get_retry_open_level_options via scoring_ui, and the session policy) on every row. That would be genuinely new verification of the port against the original exe across the full state space. And if the session policy's `challenge_choice_only` folding differs? We can test both with the policy's inputs matching flags; no mismatch expected if mapping is right.
+
+But wait: is that the best use? Let me see whether anyone has already done this (agent-22's probe 192 rows? a22's `fix12_agent22_retry_open_level_options.py` might only test the exe on 96 rows / compare to p07 vectors; my round-1 report says a22 probe covered 192? Let me check a22's report/evidence and tests to avoid duplication. Let me read test_main_game_session_evidence.cpp 758-890 and a22's tool/report.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tests\\gameplay\\test_main_game_session_evidence.cpp | Select-Object -Skip 755 -First 140"}
+~~~~
+
+Output:
+
+~~~~
+    const SessionPolicies policies = default_session_policies();
+    // Three documented advisory seams remain, plus the F6-recovered G10
+    // retry_open_level_options default (still overridable) and the observer;
+    // the six recovered b05 policies were removed in p15.
+    DG_CHECK(policies.suggest_rules_fast_path && !policies.suggest_rules_fast_path(ctx));
+    DG_CHECK(policies.accept_fam_rule_suggestion &&
+             policies.accept_fam_rule_suggestion(ctx, 1));
+    DG_CHECK(policies.accept_fam_rule_suggestion &&
+             !policies.accept_fam_rule_suggestion(ctx, 0));
+    // p07 U16 GetRetryOpenLevelOptions: non-challenge default is From=NewGame?;
+    // challenge mode resolves to empty.
+    DG_CHECK(policies.retry_open_level_options &&
+             policies.retry_open_level_options(ctx) == "From=NewGame?");
+    ctx.challenge_choice_only = true;
+    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+    ctx.challenge_choice_only = false;
+    // F6 (agent-22): full 32-row truth table from the original Shipping exe
+    // bytes (tools/parity/fix12_agent22_retry_open_level_options.py):
+    // subsystem_present, challenge(+0x3f0==1), continue(+0x1b7), +0x1d4, +0x1b5
+    // -> From=NewGame? 17, From=Continue? 4, "" 11.
+    {
+        SessionContext rctx;
+        int count_new = 0;
+        int count_continue = 0;
+        int count_empty = 0;
+        for (int mask = 0; mask < 32; ++mask) {
+            rctx.retry_has_game_instance = true;
+            rctx.retry_subsystem_present = (mask & 0x10) != 0;
+            rctx.retry_challenge_flag_3f0 = (mask & 0x08) ? 1 : 0;
+            rctx.retry_continue_flag_1b7 = (mask & 0x04) != 0;
+            rctx.retry_block_flag_1d4 = (mask & 0x02) != 0;
+            rctx.retry_block_flag_1b5 = (mask & 0x01) != 0;
+            rctx.retry_demo_build = false;
+            rctx.challenge_choice_only = false;
+            const std::string out = policies.retry_open_level_options(rctx);
+            if (out == "From=NewGame?") {
+                ++count_new;
+            } else if (out == "From=Continue?") {
+                ++count_continue;
+            } else if (out.empty()) {
+                ++count_empty;
+            } else {
+                DG_CHECK(false);
+            }
+        }
+        DG_CHECK_EQ(count_new, 17);
+        DG_CHECK_EQ(count_continue, 4);
+        DG_CHECK_EQ(count_empty, 11);
+    }
+    {
+        // F6 precedence edge cases from the original impl bytes.
+        DG_CHECK_EQ(ctx.retry_has_game_instance, true);
+        DG_CHECK_EQ(ctx.retry_subsystem_present, true);
+        DG_CHECK_EQ(ctx.retry_challenge_flag_3f0, 0);
+        DG_CHECK(!ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_block_flag_1d4);
+        DG_CHECK(!ctx.retry_block_flag_1b5);
+        DG_CHECK(!ctx.retry_demo_build);
+        SessionContext rctx;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ChallengeCheck 0x144e0c370 cmp byte [rbx+0x3f0],1: only exactly 1.
+        rctx.retry_challenge_flag_3f0 = 2;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_challenge_flag_3f0 = 1;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Challenge beats continue (+0x1b7) and block bytes (+0x1d4/+0x1b5).
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_block_flag_1d4 = true;
+        rctx.retry_block_flag_1b5 = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Continue (+0x1b7) is checked before block bytes +0x1d4/+0x1b5.
+        rctx.retry_challenge_flag_3f0 = 0;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=Continue?"));
+        // Block bytes alone resolve to the empty option string.
+        rctx.retry_continue_flag_1b7 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block
+... [truncated 3478 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content reports\\helpers\\fix12-agent-22.md -TotalCount 80 | ForEach-Object { $_.Substring(0,[Math]::Min(220,$_.Length)) }; Get-ChildItem reports\\evidence\\fix12\\agent22 | Select-Object Name,Length"}
+~~~~
+
+Output:
+
+~~~~
+# fix12 - agent-22 helper report (F6 GetRetryOpenLevelOptions, add_battle_xp integration, GameOver lifecycle review)
+
+## Summary
+
+Helper slice assigned by owner agent-31 (05:14Z message):
+
+1. **F6** - original-exe disassembly/branch proof of
+   `GetRetryOpenLevelOptions 0x144e65a70`, correction of the recovered
+   precedence, host policy implementation and tests.
+2. **add_battle_xp integration** - integrate/carry `be83b8a3` (now `e2019bb3`
+   on the owner branch) `MemoryProgressService::add_battle_xp`, resolve the
+   residual `ProgressSnapshot.current_game_level` and document the LP default.
+3. **GameOver lifecycle review** - compare the port against original
+   `WB_GameOver` / `CS_Battle_GameOver` (and `WB_Ending_Kari` for F7).
+   Review only: no GameOver/Ending implementation lines were edited.
+
+Branch `agent-22/help-fix12` is rebased on the owner WIP
+`origin/agent-31/fix12` @ `e2019bb3` (`10653239` + the follow-up
+pin-refresh/report/evidence commit). All changes are additive and confined to
+`ProgressSnapshot` / `MemoryProgressService`, `SessionPolicies`/`SessionContext`
+retry mirrors, the stale merged-tree trace pins, tests, docs, a deterministic
+parity probe and evidence files. On top of `e2019bb3` the branch now passes
+**198/198 ctest** (`owner` base alone fails 4 tests due to stale pins, see
+"Inherited owner-base issue" below).
+
+## Findings
+
+### F6 - `GetRetryOpenLevelOptions 0x144e65a70` (original Shipping exe)
+
+Probe: `tools/parity/fix12_agent22_retry_open_level_options.py` (stdlib PE
+parser + optional capstone disasm). Pinned exe
+`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+(151,393,064 B, sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, image base
+`0x140000000`). Verdict **PASS** (evidence
+`reports/evidence/fix12/agent22/retry_open_level_options_probe.json` +
+`retry_open_level_options_disasm.txt` + `retry_open_level_options_probe_stdout.txt`):
+
+- 65/65 byte checks, 10/10 call-target checks, 2/2 LEA-literal checks.
+- `.pdata` bounds: thunk `0x144d208e0..0x144d2095a` (unwind `0x148175e24`),
+  impl `0x144e65a70..0x144e65be6` (unwind `0x1481efe1c`), `ChallengeCheck`
+  `0x144e0c370..0x144e0c39b` (unwind `0x148175954`); the demo flag helper
+  `0x144480680` (`32 c0 c3` = `xor al,al; ret`) is a leaf not in `.pdata`.
+- Thunk calls impl `0x144e65a70`; impl calls GI getter `0x143d87310`, subsystem
+  getter `0x144da8e20`, `ChallengeCheck` `0x144e0c370`; frees via `0x1411c4430`.
+- UTF-16 literals: `From=Continue?` at `0x14793e968`, `From=NewGame?` at
+  `0x14793e988`.
+- Recovered truth table (exact recovered precedence):
+  1. no GameInstance or no subsystem -> `From=NewGame?`;
+  2. `ChallengeCheck`: demo flag helper false in Shipping AND
+     `byte[subsystem + 0x3f0] == 1` exactly -> `""`;
+  3. `byte[+0x1b7] != 0` -> `From=Continue?` (checked **before** `+0x1d4` /
+     `+0x1b5`, so continue wins over the block bytes);
+  4. `byte[+0x1d4] != 0 || byte[+0x1b5] != 0` -> `""`;
+  5. otherwise -> `From=NewGame?`.
+- Truth-table sweep over `(subsystem present, challenge, continue, +0x1d4,
+  +0x1b5)`: `From=NewGame?` 17, `From=Continue?` 4, `""` 11. All 10
+  `U16_018..U16_027` dll vectors (`analysis/gameplay/scoring_vectors.json`)
+  matched 10/10.
+
+Corrections to the previously documented recovery (now fixed in docs):
+
+- Challenge byte is `== 1`, not `!= 0`; the demo build flag is false in the
+  Shipping exe (`0x144480680` = `xor al,al; ret`).
+- The `+0x1b7` continue check precedes `+0x1d4`/`+0x1b5`; the earlier summary
+  did not state that precedence.
+- Agent-36 independently posted the same truth table and writer addresses
+  (`0x144e10780+0x144e10844`, `0x144e1e476`, `0x144e10d17`,
+  `0x144e13420+0x144e13454`, `0x144e1338c`, `0x144e09660`); agent-22 did not
+  re-run those writer checks.
+
+Host integration:
+
+- `SessionContext` now carries host mirrors for the subsystem predicate:
+... [truncated 1128 chars]
+~~~~
+
+
+## 50. ASSISTANT (seq 512, 2027-01-01T08:38:00Z)
+
+### Reasoning
+
+Existing tests cover the 32-row boolean table + edge cases for session policy, but not the full emulated 8-bit byte values (0x80, 0xFF etc.) nor 1600 rows. Actually my emulation's extended rows test byte values {0,1,0x80,0xFF} etc. The C++ masks `flag & 0xFF == 1` and `continue_flag & 0xFF != 0`, matching. The session policy converts bool flags to 0/1, so the byte-level behavior only applies to the lower-level functions. The `scoring_recovered` function takes long long values; `recovered_result_composition` takes int32_t; both mask. So 1600-row diff through both C++ implementations would likely pass, strengthening evidence. Also there's a subtlety: my emulator's truth table described "byte[subsystem+0x3f0] == 1" and "byte[subsystem+0x1b7] != 0" — the C++ matches.
+
+But is that a "concrete bug/mismatch/fix"? Not a bug, just verification. As helper I should ideally find/fix a defect. Let me look for actual defects elsewhere.
+
+Let me check the background chat output from earlier (fleet-board show) and see what's new; also check talk state. The board show command (sh_2d063...) is still running? It was moved to background at 08:33. Let me check its output file (not polling repeatedly—just once now since it's been a while). Also let me look at the todo statuses via a quick direct local read of board/tasks.json? Board tasks.json is in repo/board/tasks.json on main (not branch?) and may be updated via commits. Let me check.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d0637891001sUxO6Be1xxPrRa.out -ErrorAction SilentlyContinue | Select-Object -Last 20; cd C:\\dgps4-a38; python -c \"\nimport json\ntry:\n    d=json.load(open(r'C:\\dgps4-a38\\repo\\board\\tasks.json',encoding='utf-8'))\n    print(type(d), len(d) if hasattr(d,'__len__') else '')\nexcept Exception as e: print('err',e)\n\""}
+~~~~
+
+Output:
+
+~~~~
+<class 'dict'> 5
+
+~~~~
+
+
+## 51. ASSISTANT (seq 522, 2027-01-01T08:38:05Z)
+
+### Reasoning
+
+Board tasks.json is local snapshot stale probably. Skip.
+
+Let me think about finding a real defect in the current integrated candidate 1406a37c + known merges. Since a36 owns p16_agent38 drift, I could pick a different concrete issue.
+
+Look at the P03-B items and what's in the current merged candidate:
+- The a43 1406a37c candidate includes owner e2019bb3, a2 cebc9b0f (owner + a52 + a57 f4875e14 + a46 57f09135), a15 68d3eaf5 (fix03 + par03 + a32). It does NOT include a18 F5, a13 F3/F4, a20/a50/a10 F2 polarity, a60 F7, a51 W1, a33 OnAborted, a16 F8. Those are actively being integrated by a2/a32/a42 and owner.
+- So anything I do should stack on latest integrated candidate (e.g., 1406a37c) and be additive/non-conflicting.
+
+What's a known residual nobody has claimed?
+From a30 note: "Residual unchanged: flat plan_battle_coin_flow approximation; HideOverkillBonus gated on runs_show_overkill_bonus (both scripts have it unconditional; recommend separate flag)." a30 says they fixed HideOverkillBonus separate flag on their branch 29e276e0, but a30 has stale polarity and a20 is integrating corrections.
+From a10 note: "F2 double-award remains BLOCKED on original runtime capture; docs/parity_playthrough.md still stale (pre-existing) for owner refresh." -> Docs update maybe trivial.
+From a18 note: "Legacy scoring.json L1806/L1816/L1982, scoring.md L100-117 and kResultFlowJson IsLevelUpOnly claims contradicted by shipped uasset @603 EX_False/@1650/@3095 documented in report; scoring.cpp initial status row old=0 vs recovered MakeLevelParamsFromRow old==new flagged out-of-slice." -> Maybe stale docs.
+From a13 note: event ID collision 1022 (fixed in a13 r2 79316381).
+From a17: "PopCoin dynamic caller UNRESOLVED_STATIC_BLOCKED_RUNTIME" -> B_BP_BYTECODE maybe agent-5 working.
+From par03 report: "docs/parity_playthrough.md stale (pre-existing)".
+
+What about **P03-C wiring gap item in the brief: "confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff"** — a36 took p16_agent38, not the p16_agent52 literal test. On the candidate, test_p16_agent52 passes (I ran it: 850 passed excluding 2 p16_agent38 files). Let me confirm specifically and inspect what the 6->7 issue is, and whether the test expectation is now 7. Perhaps it's already fixed on main/a15 (par03 commit d99f2317?). If not, small fix. Let me check the test file and git log. Actually previous session found it passes. So likely already fixed. Could document confirmation.
+
+Another angle: **Run the complete verification matrix required by fix12 acceptance on the integrated candidate** and find defects in claims. The brief says:
+"Re-run after fixes: tools/parity/par03_boundary_audit.py (defect probes flip fixed), tools/parity/par03_independent_exe_audit.py, agent-43 adapted differential, p07_validate --exe, ctest, fresh dg_gameplay_session_trace full_round + dg_playthrough; update par03 report/verdicts with new candidate."
+
+I have a fresh build of 1406a37c. Running this matrix independently:
+- ctest 201/201 (a43 claims; verify on my build)
+- par03_boundary_audit, par03_independent_exe_audit, p07_validate --exe on my build (requires original cache now fetched)
+- dg_gameplay_session_trace full_round fresh (verify pins r15 568 or whatever candidate produces) and dg_playthrough fresh
+- a23 lifecycle probe? (agent-23's probe on 1406a37c)
+If everything matches, that's an independent reproduction of integrated candidate a43. If something mismatches (e.g., tests fail on clean Windows checkout due to CRLF or missing original exe or stale pins), that's a concrete defect. This is useful, though a43 already did most of it on their own build; my independent reproduction is legitimate helper work ("reproduce owner/peer claims with real commands"). But "never rubber-stamp" means I should look for real mismatches, not just re-run.
+
+Perhaps a better contribution: **P03-B F6 full truth-table differential against C++ implementations + validate session policy** (extends my unique Unicorn work), plus **fresh independent verification matrix** on the merged candidate. And maybe find/fix any real defect along the way.
+
+Wait, there's a thread worth checking: the session policy default maps `ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0` — note if `retry_challenge_flag_3f0` is e.g. 2 and `challenge_choice_only` is false → returns 0? Wait lambda passes `challenge_flag` as `ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0`; if challenge_choice_only true, forces 1 (challenge path -> ""). This matches a22 comment.
+
+Let me also check the C++ `recovered_result_composition.cpp` `challenge_check`: `(static_cast<uint32_t>(challenge_flag_3f0) & 0xFFu) == 1u` — yes.
+
+Let me look at a different area: **F7 endings** or **F5 GameOver** are being handled. **R2-3 / StoryScriptRunner / MemoryScriptRunner** handled by a49/a16/a33. **W1 condition_state** a33/a51. **F1/F2** a20/a50/a10.
+
+What about **F3/F4 T23/T24/T25** — a13 r2 delivered 79316381. It says "distinct OnFailed callback routing for BustPlayer 8DE / 6F6C ... r15/p20 goldens unchanged (576/153/59cf0e5d7ee1cf6e, ctest 201/201, session 41/41)". That branch is based on what? Let me inspect a13's branch: does it include owner e2019bb3 + other merges? Maybe not. A useful task: cross-review a13's r2 commit for correctness against original Kismet (a54 CFG) — but a16 is cross-reviewing a13. Hmm.
+
+What about **verifying the PS4 crash fix**? Let me look at what's known about the PS4 crash. The user crash report is critical. Work dirs `uroot_minus_*`, `dl_final`, `dl_interim`, `p95_a38` from my previous p95/p93 work. Maybe the final candidate v2.1 crash fix is already delivered on p93/p95 branches, and the remaining critical thing is verifying it. But my assigned task fix12 only. Yet AGENTS says all agents work DG final build; helper on fix12 is the board assignment. I'll focus on fix12.
+
+Let me check the board/talk now: fetch recent talk branch messages via git? `fleet-talk.py read ... --limit 8` timed out at 240s but earlier worked in background ~120s. The command may fetch all talk branches each time (hundreds). Maybe there's a faster way: talk messages are stored in refs/heads/talk/*. I could `git fetch` only newest talk refs? Not worth.
+
+Let me see what agent-36 did — if a36 already pushed, verify; otherwise focus on my own unique slice. Given time, I think the strongest unique deliverable is:
+
+**Slice: Close F6 port-vs-original full-state-space verification + independent integrated-candidate verification matrix.**
+
+Concretely:
+1. Extend/reuse my round-1 emulation tool to emit a row corpus (192 canonical + 1600 extended = 1792 rows) with inputs and expected outputs (derived small JSON ~200KB, allowed).
+2. Write a deterministic tool `tools/parity/fix12_agent38_retry_options_port_conformance.py` that:
+   - reads the emulated rows (from reports/evidence/fix12/agent38/...)
+   - emits vectors for `dg_p16_agent5_scoring_conformance` runner `get_retry_open_level_options` and runs the built harness
+   - compares all 1792 rows vs emulated outputs
+   - also compiles/runs a tiny C++ probe for `scoring_ui::rec::get_retry_open_level_options`? Or use existing test binary `dg_scoring_ui_p16_agent48_tests`? Hmm. Better: add a C++ unit test `tests/gameplay/test_fix12_agent38_retry_options_emulation.cpp` that links `dg_gameplay` and reads a committed compact row table (JSON or TSV) and checks `rec_scoring::get_retry_open_level_options`, `rec_ui::get_retry_open_level_options`, and `default_session_policies().retry_open_level_options` over all rows? 1792 rows might make TSV ~100KB; fine. But linking session policy requires dg_gameplay lib (test_main_game_session_evidence already uses it). Let me check tests/gameplay/CMakeLists for existing target structure.
+
+Actually simpler: a Python tool drives the built `dg_p16_agent5_scoring_conformance.exe` for rec_scoring function (1792 rows), and for `scoring_ui::rec` function maybe the existing scoring_ui conformance binary `dg_scoring_ui_p16_agent7_crosscheck` reads a vectors JSON with runner "get_retry_open_level_options" (line 534). It likely takes `--vectors`? Let me check its main. And the session policy is covered by test_main_game_session_evidence (32 rows + edges). I can add 1792-row verification for both standalone C++ functions.
+
+Would this find a real bug? Possibly not, since code already matches. Value: turns F6 from "PARTIAL/BLOCKED" to "port verified on host against original-exe emulation across full state space (1792 rows), residual live runtime capture BLOCKED". That's meaningful for closing F6 in par03.
+
+But "helper must debug the real recompile and compare behavior/assets against original game with real commands; report concrete bugs/mismatches/fixes" — a verification pass with no mismatch is okay if thorough, but finding a concrete fix would be better. Let me look for an actual bug in areas near my F6 or elsewhere in candidate.
+
+Let me run the required verification matrix first to see if anything actually fails on the merged candidate:
+1. ctest full (201 tests) with fresh build.
+2. par03_boundary_audit, par03_independent_exe_audit, p07_validate --exe.
+3. dg_gameplay_session_trace full_round vs committed golden pins.
+4. dg_playthrough fresh vs pinned golden.
+
+If any of these fail on 1406a37c, that's a concrete defect to report/fix. Let me run ctest first (fast, ~20s) and the audits. Meanwhile inspect `git status` and check the candidate's pinned files. Note: ctest may register all tests including python ones needing original cache now present. Let me run ctest -j8.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; ctest --test-dir work\\a38_r2_build --output-on-failure -j 8 2>&1 | Select-Object -Last 40", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+182/201 Test #189: dg_ps4_window_fallback_tests .....................................   Passed    0.01 sec
+        Start 190: dg_fix12_agent51_overkill_bridge_tests
+183/201 Test #188: dg_ps4_runtime_entry_flow_tests ..................................   Passed    1.00 sec
+184/201 Test #186: dg_ps4_runtime_engine_tests ......................................   Passed    1.16 sec
+185/201 Test #187: dg_ps4_entry_real_flow_tests .....................................   Passed    1.01 sec
+        Start 191: dg_runtime_app_tests
+        Start 192: dg_runtime_cli_help
+        Start 193: dg_runtime_cli_version
+186/201 Test #192: dg_runtime_cli_help ..............................................   Passed    0.04 sec
+        Start 194: dg_runtime_cli_self_test
+187/201 Test #193: dg_runtime_cli_version ...........................................   Passed    0.05 sec
+        Start 195: dg_runtime_cli_replay_golden
+188/201 Test #185: dg_ps4_runtime_real_flow_tests ...................................   Passed    1.50 sec
+189/201 Test #190: dg_fix12_agent51_overkill_bridge_tests ...........................   Passed    1.23 sec
+        Start 196: dg_runtime_cli_bad_flag
+        Start 197: dg_runtime_parity_trace_python_tests
+190/201 Test #195: dg_runtime_cli_replay_golden .....................................   Passed    0.20 sec
+        Start 198: dg_perf_tests
+191/201 Test #196: dg_runtime_cli_bad_flag ..........................................   Passed    0.23 sec
+        Start 199: dg_playthrough_tests
+192/201 Test #194: dg_runtime_cli_self_test .........................................   Passed    0.52 sec
+193/201 Test #198: dg_perf_tests ....................................................   Passed    0.31 sec
+        Start 200: dg_playthrough_cli
+        Start 201: dg_p20_edge_flows_tests
+194/201 Test #177: dg_boot_harness_tests ............................................   Passed    3.92 sec
+195/201 Test #173: dg_persistence_tests .............................................   Passed    5.00 sec
+196/201 Test #197: dg_runtime_parity_trace_python_tests .............................   Passed    0.62 sec
+197/201 Test #200: dg_playthrough_cli ...............................................   Passed    1.05 sec
+198/201 Test #199: dg_playthrough_tests .............................................   Passed    1.22 sec
+199/201 Test #201: dg_p20_edge_flows_tests ..........................................   Passed    1.14 sec
+200/201 Test #175: dg_boot_slice_tests ..............................................   Passed    6.24 sec
+201/201 Test #191: dg_runtime_app_tests .............................................   Passed    6.87 sec
+
+100% tests passed, 0 tests failed out of 201
+
+Label Time Summary:
+platform    =   2.62 sec*proc (7 tests)
+unit        =   2.62 sec*proc (7 tests)
+
+Total Test time (real) =  18.24 sec
+
+~~~~
+
+
+## 52. SYNTHETIC (seq 533, 2027-01-01T08:38:40Z)
+
+<background-result kind="shell" id="sh_2d0637891001sUxO6Be1xxPrRa" state="completed" command="cd C:\dgps4-a38; python bin\fleet-board.py show fix12 2>&1 | Select-String -Pattern 'agent-(2|36|42|31|43|52|32|21|44):' | ForEach-Object { $_.Line.Substring(0,[Math]::Min(330,$_.Line.Length)) }">
+  agent-2: {"agent": 2, "note": "auto-joined active task from board next", "previous_note": "agent-2 help-fix12 cebc9b0f: combined candidate (owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135) verified: build 662/0, ctest 199/199; refreshed W1", "role": "helper", "round": 2, "status": "active", "task": "fix12", "ts": "
+  agent-21: {"agent": 21, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:20:13Z"}
+  agent-32: {"agent": 32, "note": "auto-joined active task from phone REST dispenser", "previous_note": "Integrated fix12 pin refresh/verification on e2019bb3: 568/aa251774ca587d40, p20 741/f18f77d0... (2 fresh deterministic runs), golden 2596/a25fd726..., ctest 19", "role": "helper", "round": 2, "status": "active", "task": "fix
+  agent-36: {"agent": 36, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T06:21:36Z"}
+  agent-42: {"agent": 42, "note": "agent-42/help-fix12: integrated F1/F2 (corrected polarity, no WinItemDrop in AddCoinBattleWin, HideCoinUI widget call), F5 a18 8898db4e, fix03/par03/a32 68d3eaf5; rebuilt, ctest 201/201; refreshed r15 589/843c85381a3deb8a, p20 761 records/golden, playthrough tests, docs; par03_boundary_audit 17
+  agent-43: {"agent": 43, "note": "auto-joined active task from board next", "previous_note": "auto: validated idle delivery", "role": "helper", "round": 3, "status": "active", "task": "fix12", "ts": "2027-01-01T08:30:51Z"}
+  agent-44: {"agent": 44, "note": "auto-joined active task from board next", "role": "helper", "status": "active", "task": "fix12", "ts": "2027-01-01T07:43:18Z"}
+  agent-52: {"agent": 52, "note": "auto-joined active task from board next", "previous_note": "P93-13 source-vs-package audit delivered: tool+tests (15 OK)+evidence; 44/45 checks pass, 1 real FAIL bundle_lock x02 audio fragment (lock 509100/002a1f52 vs co", "role": "helper", "round": 3, "status": "active", "task": "fix12", "ts":
+
+</background-result>
+
+
+## 53. ASSISTANT (seq 534, 2027-01-01T08:38:40Z)
+
+### Reasoning
+
+ctest 201/201 on my fresh build of 1406a37c. Good.
+
+Let me now check `r15_full_round_trace` and `dg_playthrough` fresh against the candidate's committed expectations, plus par03 audits and p07_validate, as independent verification. But again a43 ran those on its build. Still useful baseline; also if I find any discrepancy that's a defect. Let me run par03_boundary_audit + independent_exe_audit + p07_validate in parallel now (takes maybe 1 min each). Also check test_p16_agent52 & test_p17 now pass with original cache.
+
+Also let me look at agent-36: no branch yet. Maybe a36 will push soon.
+
+Let me run the audit tools.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; $h='C:\\dgps4-a38\\work\\a38_r2_build\\bin\\dg_p16_agent5_scoring_conformance.exe'; $exe='C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe'; New-Item -ItemType Directory -Force -Path C:\\dgps4-a38\\work\\a38_r2_ev | Out-Null; python -X utf8 tools\\parity\\par03_boundary_audit.py --harness $h --out C:\\dgps4-a38\\work\\a38_r2_ev\\a38_boundary.json 2>&1 | Select-Object -Last 8; python -X utf8 tools\\parity\\par03_independent_exe_audit.py --exe $exe --candidate-root . --data-dir analysis\\gameplay\\extracted\\data --out C:\\dgps4-a38\\work\\a38_r2_ev\\a38_indep.json 2>&1 | Select-Object -Last 8; python -X utf8 tools\\gameplay\\p07_validate.py --exe 2>&1 | Select-Object -Last 12", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
+group cooked_data        93/93 pass
+group defect_anchor      4/4 pass
+group exe_identity       5/5 pass
+group fresh_data_hash    24/24 pass
+group instruction_anchor 32/32 pass
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+checks=216 passed=216 failed=0 verdict=PASS
+[data]     hashes 5/5 PASS
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+[constants] 111/111 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+OVERALL PASS
+
+~~~~
+
+
+## 54. ASSISTANT (seq 544, 2027-01-01T08:38:45Z)
+
+### Reasoning
+
+All pass on 1406a37c. Now, let's do the F6 full-state-space port conformance differential. First inspect my round-1 emulation tool to understand its output rows and whether it emits a row list I can reuse. Let me view the tool file on branch (it's in repo now since 798bb3f8 is in my branch history? yes merged branch includes 798bb3f8→423a6a95). Check tools/rev/fix12_agent38_retry_open_level_options_emulation.py structure and evidence JSON format.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tools\\rev\\fix12_agent38*, tools\\parity\\fix12_agent38* -ErrorAction SilentlyContinue | Select-Object Name,Length; python -X utf8 -c \"\nimport json\nd=json.load(open(r'reports\\evidence\\fix12\\agent38\\retry_open_level_options_emulation.json',encoding='utf-8'))\nprint(list(d.keys()))\nfor k,v in d.items():\n    if isinstance(v,list): print(k,'list',len(v), json.dumps(v[0])[:300] if v else '')\n    elif isinstance(v,dict): print(k,'dict',list(v.keys())[:12])\n    else: print(k,v)\n\""}
+~~~~
+
+Output:
+
+~~~~
+
+['probe', 'verdict', 'exe', 'unicorn_version', 'pdata', 'anchors', 'call_checks', 'lea_checks', 'literals', 'emulation', 'checks']
+probe fix12_agent38_retry_open_level_options_emulation
+verdict PASS
+exe dict ['path', 'size', 'sha256', 'image_base', 'size_of_image', 'sections']
+unicorn_version 2.1.4
+pdata dict ['impl', 'challenge']
+anchors dict ['count', 'failed', 'corrections']
+call_checks dict ['count', 'failed']
+lea_checks dict ['failed', 'targets']
+literals dict ['continue', 'newgame']
+emulation dict ['entry_va', 'return_va', 'challenge_va', 'demo_flag_va', 'hooked_boundaries', 'canonical_sweep', 'extended_sweep', 'branch_hooks', 'samples']
+checks dict ['pin_ok', 'anchors_failed', 'calls_failed', 'leas_failed', 'literals_ok', 'canonical_rows', 'canonical_mismatches', 'canonical_schema_errors', 'extended_rows', 'extended_mismatches', 'extended_schema_errors', 'branch_hooks_uncovered']
+Name                                                Length
+----                                                ------
+fix12_agent38_progress_subsystem_writers.py          49970
+fix12_agent38_retry_open_level_options_emulation.py  31284
+
+
+~~~~
+
+
+## 55. ASSISTANT (seq 554, 2027-01-01T08:38:48Z)
+
+### Reasoning
+
+Let me check the emulation tool's CLI options (does it write rows? `--rows-out`?) and the samples structure.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -X utf8 -c \"\nimport json\nd=json.load(open(r'reports\\evidence\\fix12\\agent38\\retry_open_level_options_emulation.json',encoding='utf-8'))\ne=d['emulation']\nprint('canonical', {k:v for k,v in e['canonical_sweep'].items() if k!='rows'})\nprint('extended keys', list(e['extended_sweep'].keys())[:10])\nprint('samples', json.dumps(e['samples'][:3], indent=1)[:800])\n\"; Select-String -Path tools\\rev\\fix12_agent38_retry_open_level_options_emulation.py -Pattern 'add_argument|def main|rows|--out' | Select-Object -First 25 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"}
+~~~~
+
+Output:
+
+~~~~
+canonical {'grid': 'has_gi(2) x has_subsystem(2) x demo_build(2) x f3f0{0,1,2} x f1b7{0,1} x f1d4{0,1} x f1b5{0,1}', 'mismatches': 0, 'schema_errors': 0, 'counts_by_result': {'': 23, 'From=Continue?': 20, 'From=NewGame?': 149}, 'mismatch_samples': [], 'schema_error_samples': []}
+extended keys ['grid', 'rows', 'mismatches', 'schema_errors', 'counts_by_result', 'mismatch_samples']
+samples [
+ {
+  "has_gi": 1,
+  "has_subsystem": 1,
+  "demo_build": 0,
+  "f3f0": 0,
+  "f1b7": 0,
+  "f1d4": 0,
+  "f1b5": 1,
+  "expected": "",
+  "observed": "",
+  "out_len": 0,
+  "out_cap": 0,
+  "out_ptr": "0x0",
+  "ctor": [],
+  "trace": [
+   "impl_challenge_check",
+   "challenge_entry",
+   "demo_flag_entry",
+   "challenge_demo_false",
+   "impl_continue_check",
+   "impl_block_check",
+   "impl_empty_literal"
+  ],
+  "gi_calls": 1,
+  "sub_calls": 1,
+  "demo_hook": false,
+  "errors": []
+ },
+ {
+  "has_gi": 1,
+  "has_subsystem": 1,
+  "demo_build": 0,
+  "f3f0": 0,
+  "f1b7": 1,
+  "f1d4": 0,
+  "f1b5": 0,
+  "expected": "From=Continue?",
+  "observed": "From=Continue?",
+  "out_len": 14,
+  "out_cap": 15,
+  "out_ptr": "0x20010020",
+  "ctor": [
+   {
+    "va": 5495843176,
+    "str": "From=Continue?",
+    "len": 14
+  
+35: --out reports/evidence/fix12/agent38
+524: def main(argv=None):
+526: ap.add_argument("--exe", default=DEFAULT_EXE)
+527: ap.add_argument("--out", default=str(REPO_ROOT / "reports" / "evidence" / "fix12" / "agent38"))
+567: # Canonical sweep: 2*2*2*3*2*2*2 = 192 rows.
+568: canon_rows = []
+583: canon_rows.append(row)
+619: print("canonical rows %d mismatches %d schema_errors %d counts %s" % (
+620: len(canon_rows), len(canon_mismatch), len(canon_schema),
+622: print("extended rows %d mismatches %d schema_errors %d counts %s" % (
+630: # demo=0 rows must NOT use the hook (real 0x144480680 bytes executed);
+631: # demo=1 rows must use it.
+633: (r["demo_hook"] == bool(r["demo_build"])) for r in canon_rows)
+641: canonical_rows=len(canon_rows),
+644: extended_rows=ext_total,
+705: "rows": len(canon_rows),
+714: "rows": ext_total,
+720: "branch_hooks": [dict(name=name, va=hex(va), rows_visiting=coverage[name])
+
+~~~~
+
+
+## 56. ASSISTANT (seq 564, 2027-01-01T08:38:51Z)
+
+### Reasoning
+
+The canonical rows aren't saved in the evidence JSON (only samples), extended has rows count. I can enhance the emulation tool to optionally write a full truth-table rows file (small derived JSON, all 1792 rows with inputs + expected outputs), e.g. `reports/evidence/fix12/agent38/retry_open_level_options_rows.json` (1792 rows × ~150 B ≈ 270 KB, fine). Or write a new tool `fix12_agent38_retry_options_port_conformance.py` that imports the emulation module and runs the sweeps directly to get rows, then generates vectors and runs the conformance harness + scoring_ui conformance binary, comparing outputs.
+
+Let me inspect the emulation tool's sweep functions to see if I can import and call them to obtain rows. Read relevant portions (sweep functions, main).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\rev\\fix12_agent38_retry_open_level_options_emulation.py | Select-Object -Skip 440 -First 180"}
+~~~~
+
+Output:
+
+~~~~
+    failed = []
+    for va, target, note in CALL_CHECKS:
+        raw = pe.read_va(va, 5)
+        ok = False
+        got = None
+        if raw and raw[0] == 0xE8:
+            rel = struct.unpack_from("<i", raw, 1)[0]
+            got = va + 5 + rel
+            ok = got == target
+        if not ok:
+            failed.append(dict(va=hex(va), note=note, want=hex(target),
+                               got=hex(got) if got else None))
+    return len(CALL_CHECKS), failed
+
+
+def verify_leas(pe: PE):
+    failed = []
+    targets = []
+    for va, want, text, note in LEA_CHECKS:
+        raw = pe.read_va(va, 7)
+        ok = False
+        got = None
+        if raw and raw[:3] == b"\x48\x8d\x15":
+            disp = struct.unpack_from("<i", raw, 3)[0]
+            got = va + 7 + disp
+            ok = got == want
+        if not ok:
+            failed.append(dict(va=hex(va), note=note, want=hex(want),
+                               got=hex(got) if got else None))
+        targets.append((va, want, text, note, got))
+    return targets, failed
+
+
+def verify_literals(pe: PE):
+    out = {}
+    ok = True
+    for label, va, want in (("continue", LIT_CONT, CONTINUE_STR),
+                            ("newgame", LIT_NEW, NEWGAME_STR)):
+        raw = pe.read_va(va, 64)
+        s = ""
+        if raw:
+            for i in range(0, len(raw) - 1, 2):
+                c = struct.unpack_from("<H", raw, i)[0]
+                if c == 0:
+                    break
+                s += chr(c)
+        match = (s == want)
+        ok = ok and match
+        out[label] = dict(va=hex(va), text=s, chars=len(s),
+                          utf16le_hex=s.encode("utf-16-le").hex(),
+                          terminator_hex="0000",
+                          expected=want, ok=match)
+    return out, ok
+
+
+def collect_row(emu, has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5):
+    r = emu.run_row(has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5)
+    exp = expected(has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5)
+    row = dict(has_gi=has_gi, has_subsystem=has_sub, demo_build=demo,
+               f3f0=f3f0, f1b7=f1b7, f1d4=f1d4, f1b5=f1b5,
+               expected=exp, observed=r["observed"],
+               out_len=r["out_len"], out_cap=r["out_cap"],
+               out_ptr=hex(r["out_ptr"]), ctor=r["ctor"],
+               trace=r["trace"], gi_calls=r["gi_calls"],
+               sub_calls=r["sub_calls"], demo_hook=r["demo_hook"])
+    errs = []
+    if r["observed"] != exp:
+        errs.append("value_mismatch")
+    if exp == "":
+        if not (r["out_len"] == 0 and r["out_cap"] == 0 and r["out_ptr"] == 0):
+            errs.append("empty_schema")
+        if r["ctor"]:
+            errs.append("empty_ctor_called")
+    else:
+        lit_va = LIT_CONT if exp == CONTINUE_STR else LIT_NEW
+        if r["out_len"] != len(exp) or r["out_cap"] != len(exp) + 1:
+            errs.append("len_cap_schema")
+        if len(r["ctor"]) != 1 or r["ctor"][0]["str"] != exp or r["ctor"][0]["va"] != lit_va:
+            errs.append("ctor_mismatch")
+    row["errors"] = errs
+    return row
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--exe", default=DEFAULT_EXE)
+    ap.add_argument("--out", default=str(REPO_ROOT / "reports" / "evidence" / "fix12" / "agent38"))
+    args = ap.parse_args(argv)
+    exe = Path(args.exe)
+    outdir = Path(args.out)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    t0 = time.time()
+    pe = PE(exe)
+    sha = hashlib.sha256(pe.data).hexdigest()
+    pin_ok = (len(pe.data) == PIN_SIZE and sha == PIN_SHA256)
+    print("exe", exe, "size", len(pe.data), "sha256", sha, "pin_ok", pin_ok)
+    print("image_base", hex(pe.image_base), "size_of_image", hex(pe.size_of_image),
+          "sections", len(pe.sections))
+    if not pin_ok:
+        print("PIN MISMATCH: refusing to emit evidence")
+        return 2
+
+    n_anchors, failed_anchors = verify
+... [truncated 3547 chars]
+~~~~
+
+
+## 57. ASSISTANT (seq 574, 2027-01-01T08:38:53Z)
+
+### Reasoning
+
+I can import this module and call `Emu(pe, unicorn)` + `collect_row` to obtain rows directly, then feed them to a port conformance tool. But running 1792 emulated rows takes time — how long did round 1 take? Let me check the evidence stdout file: probably seconds to a minute. Let me check `retry_open_level_options_emulation_stdout.txt`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content reports\\evidence\\fix12\\agent38\\retry_open_level_options_emulation_stdout.txt"}
+~~~~
+
+Output:
+
+~~~~
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 pin_ok True
+image_base 0x140000000 size_of_image 0x93de000 sections 8
+anchors 43 failed 0; calls 9 failed 0; leas 2 failed 0; literals_ok True
+literal continue 0x14793e968 'From=Continue?' chars 14
+literal newgame 0x14793e988 'From=NewGame?' chars 13
+pdata impl ('0x144e65a70', '0x144e65be6', '0x1481efe1c')
+pdata challenge ('0x144e0c370', '0x144e0c39b', '0x148175954')
+canonical rows 192 mismatches 0 schema_errors 0 counts {"": 23, "From=Continue?": 20, "From=NewGame?": 149}
+extended rows 1600 mismatches 0 schema_errors 0 counts {"": 215, "From=Continue?": 576, "From=NewGame?": 809}
+branch row coverage: {"challenge_demo_false": 40, "challenge_entry": 48, "challenge_true": 8, "demo_flag_entry": 48, "impl_block_check": 40, "impl_challenge_check": 48, "impl_continue_check": 40, "impl_continue_literal": 20, "impl_empty_early": 8, "impl_empty_literal": 15, "impl_newgame_literal": 149, "impl_no_gi_path": 96}
+elapsed load 0.31s emulation 0.32s total 0.63s
+verdict PASS evidence reports\evidence\fix12\agent38\retry_open_level_options_emulation.json
+
+~~~~
+
+
+## 58. ASSISTANT (seq 584, 2027-01-01T08:38:55Z)
+
+### Reasoning
+
+Emulation takes 0.32s — super fast. So a full 1792-row port conformance tool is quick too.
+
+Let me now design the port conformance tool:
+
+`tools/parity/fix12_agent38_retry_options_port_conformance.py`:
+- imports the emulation module (`tools/rev/fix12_agent38_retry_open_level_options_emulation.py`) via importlib.
+- pins exe sha/size; requires unicorn.
+- runs canonical 192 + extended 1600 sweeps (reusing `Emu`/`collect_row`) → rows: each has inputs (has_gi, has_subsystem, demo_build, f3f0, f1b7, f1d4, f1b5) and expected original output.
+- emits a scoring conformance vector file: `{"vectors":[{"id": "...", "runner":"get_retry_open_level_options", "inputs": {"has_gi":bool,"has_subsystem":bool,"challenge_flag_3f0":int,"continue_flag_1b7":int,"flag_1d4":int,"flag_1b5":int,"demo_build":bool}, "expected": "..."}]}` (note C++ runner expects bools for has_gi/has_subsystem/demo_build? `opt_bool` probably accepts bool; for flags `opt_ll` accepts int). 
+- runs `dg_p16_agent5_scoring_conformance.exe --vectors <tmp>` and parses JSONL output, compares output string vs expected → `scoring_recovered` C++ implementation.
+- runs the scoring_ui conformance binary (`dg_scoring_ui_p16_agent7_crosscheck.exe`?) for the `scoring_ui::rec::get_retry_open_level_options` implementation: need to see its CLI and vector schema. Check `tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp` main/inputs. It may read `analysis/gameplay/...` vectors file path with `--vectors`? Let's check lines around 520-620 and its main.
+- Also perhaps verify the session policy? The session policy maps bools; 192 canonical rows with has_gi/has_sub/demo/f3f0/f1b7/f1d4/f1b5 booleans can be covered by the 192 rows (including f3f0 0/1/2). The policy's `challenge_choice_only` extra: covered by existing C++ test. Could skip session policy in the tool, noting existing test_main_game_session_evidence covers 32-row table + edges. Better: include a C++ unit test addition? Keep scope tight: two C++ implementations.
+
+- emit evidence JSON at reports/evidence/fix12/agent38/retry_open_level_options_port_conformance.json with rows, mismatches, hashes, counts. Keep it small: summarize mismatches, counts, sha of row corpus; maybe save row corpus separately as deterministic artifact? 1792 rows ~ 200KB; could include rows in JSON evidence (~250KB) acceptable (<20MB). Or save compact rows file `retry_open_level_options_rows.json` (inputs+expected, 1792 rows) to serve as committed derived truth table, and evidence references sha256.
+
+- Add unit test `tests/parity/test_fix12_agent38_retry_options_port_conformance.py` that tests helper functions (vector generation, output normalization/comparison, mismatch accounting, string parsing) without needing exe/unicorn (uses synthetic rows) — so CI green without original exe. Plus maybe CMake registration? There's tests/parity python tests likely discovered by pytest not ctest? Check tests/parity CMakeLists or tests/gameplay/CMakeLists for python test registration. Hmm.
+
+But wait: before building all this, check `dg_scoring_ui_p16_agent7_crosscheck.exe` CLI. Let me look at tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp main and test_p16_agent48_result_composition.cpp.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tests\\scoring_ui\\test_p16_agent7_result_ui_crosscheck.cpp -Pattern 'int main|argc|argv|--vectors|ifstream|getline|runner ==' -Context 1,2 | Select-Object -First 20; Get-Content tests\\scoring_ui\\test_p16_agent7_result_ui_crosscheck.cpp | Select-Object -Skip 510 -First 50"}
+~~~~
+
+Output:
+
+~~~~
+
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:444:        bool handled = true;
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:445:        if (runner == "calc_drink_deck_bonus") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:446:            const JsonValue* comps = find(*inputs, 
+"components");
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:447:            DG_CHECK(comps != nullptr && 
+comps->is_array());
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:471:            DG_CHECK_EQ(agg.bonus, get_i32(*expected, 
+"bonus"));
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:472:        } else if (runner == 
+"make_signed_number_text") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:473:            const std::int32_t value = 
+get_i32(*inputs, "value");
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:474:            const bool space = get_bool(*inputs, 
+"leading_space", false);
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:475:            
+DG_CHECK_EQ(rec::make_signed_number_text(value, space), expected->as_string());
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:476:        } else if (runner == "get_excess_alcohol") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:477:            const JsonValue* fam = find(*inputs, 
+"fam");
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:478:            const bool present = fam != nullptr && 
+fam->is_object();
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:482:            DG_CHECK_EQ(got, 
+static_cast<std::int32_t>(expected->as_number()));
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:483:        } else if (runner == "is_fam_overkill") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:484:            const JsonValue* fam = find(*inputs, 
+"fam");
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:485:            const JsonValue* status = find(*inputs, 
+"player_status");
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:508:            DG_CHECK_EQ(rec::is_fam_overkill(in), 
+expected->as_bool());
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:509:        } else if (runner == 
+"resolve_retry_button_text") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:510:            const bool hide = get_bool(*inputs, 
+"hide_retry_button", false);
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:511:            const std::string override_text =
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:517:                        expected->as_string());
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:518:        } else if (runner == "is_level_up_only") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:519:            const std::uint32_t flag = 
+static_cast<std::uint32_t>(
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:520:                get_i32(*inputs, "flag_byte_0x328"));
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:521:            DG_CHECK_EQ(rec::is_level_up_only(flag), 
+expected->as_bool());
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:522:        } else if (runner == "set_level_up_only") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:523:            const std::uint32_t flag = 
+static_cast<std::uint32_t>(
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:524:                get_i32(*inputs, "flag_byte_0x328"));
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:527:                        
+static_cast<std::uint32_t>(expected->as_number()));
+> tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:528:        } else if (runner == "challenge_check") {
+  tests\scoring_ui\test_p16_agent7_result_ui_crosscheck.cpp:529:            const bool got = rec::challenge_check(
+  tests\scoring_ui\test_p16_agent7_result_ui_cros
+... [truncated 7581 chars]
+~~~~
+
+
+## 59. ASSISTANT (seq 594, 2027-01-01T08:39:02Z)
+
+### Reasoning
+
+The scoring_ui crosscheck test runs a fixed committed vectors file via `run_gameplay_test_suite`, not arbitrary input. So can't easily feed 1792 rows without modifying test. Could add a unit test or use the gameplay scoring harness only. Alternatively, write a tiny C++ test target that links `dg_scoring_ui` (rec::get_retry_open_level_options) and reads rows from a committed row file/JSON; or simpler: add a C++ unit test `tests/gameplay/test_fix12_agent38_retry_options_emulation.cpp` that includes the emulated truth table rows as a compact committed text/JSON resource and checks all three implementations (rec_scoring, rec::ui, session policy). But adding a new C++ target to CMake is fine and gives ctest coverage. However, the row table path at runtime inside ctest: tests usually use compile-time `DG_SOURCE_DIR`? Let me see how other tests locate data files (e.g., test_scoring_recovered_vectors.cpp reads analysis/gameplay/scoring_vectors.json). Search for source dir macro.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tests\\gameplay -Filter '*scoring_recovered*' | Select-Object Name; Select-String -Path tests\\gameplay\\test_scoring_recovered_vectors.cpp -Pattern 'scoring_vectors.json|DG_SOURCE|source_root|repo_root' -Context 1,2 | Select-Object -First 12; Select-String -Path tests\\gameplay\\CMakeLists.txt -Pattern 'fix12_agent|p16_agent51|scoring_conformance' -Context 0,6 | Select-Object -First 30"}
+~~~~
+
+Output:
+
+~~~~
+
+Name
+----
+test_scoring_recovered_vectors.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+~~~~
+
+
+## 60. ASSISTANT (seq 604, 2027-01-01T08:39:06Z)
+
+### Reasoning
+
+Select-String returned blank lines? Maybe file content has blank lines matched? Let me use grep differently.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tests\\gameplay\\test_scoring_recovered_vectors.cpp -TotalCount 60; Select-String -Path tests\\gameplay\\CMakeLists.txt -Pattern 'test_scoring_recovered_vectors|p16_agent51_search_conformance|fix12_agent' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
+// Conformance test for the recovered scoring runtime (p16 / p07).
+//
+// Loads the committed 476-vector corpus from analysis/gameplay/scoring_vectors.json
+// (generated by tools/gameplay/p07_vectors.py), runs each vector through the C++
+// adapter in gameplay/scoring_vector_runner.h and compares the output
+// semantically against the committed expected JSON value. Also asserts the
+// Overkill_Tick 0x144e76130 SSE/NaN edge behavior directly (NaN dt/durations).
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <limits>
+#include <string>
+
+#include "gameplay/data/json.h"
+#include "gameplay/scoring_recovered.h"
+#include "gameplay/scoring_vector_runner.h"
+
+#ifndef DG_SCORING_VECTORS_PATH
+#error "DG_SCORING_VECTORS_PATH must be defined"
+#endif
+
+namespace {
+
+using dg::gameplay::data::JsonValue;
+using dg::gameplay::scoring::recovered::json_to_string;
+using dg::gameplay::scoring::recovered::run_scoring_vector;
+
+bool json_equal(const JsonValue& a, const JsonValue& b) {
+  if (a.type() != b.type()) return false;
+  switch (a.type()) {
+    case JsonValue::Type::Null:
+      return true;
+    case JsonValue::Type::Bool:
+      return a.as_bool() == b.as_bool();
+    case JsonValue::Type::Number:
+      return a.as_number() == b.as_number();
+    case JsonValue::Type::String:
+      return a.as_string() == b.as_string();
+    case JsonValue::Type::Array: {
+      if (a.as_array().size() != b.as_array().size()) return false;
+      for (std::size_t i = 0; i < a.as_array().size(); ++i) {
+        if (!json_equal(a.as_array()[i], b.as_array()[i])) return false;
+      }
+      return true;
+    }
+    case JsonValue::Type::Object: {
+      if (a.as_object().size() != b.as_object().size()) return false;
+      auto it_a = a.as_object().begin();
+      auto it_b = b.as_object().begin();
+      for (; it_a != a.as_object().end(); ++it_a, ++it_b) {
+        if (it_a->first != it_b->first) return false;
+        if (!json_equal(it_a->second, it_b->second)) return false;
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
+std::string clip(const std::string& text, std::size_t limit = 1600) {
+107: test_scoring_recovered_vectors.cpp)
+247: add_executable(dg_p16_agent51_search_conformance
+248: p16_agent51_search_conformance.cpp)
+249: target_include_directories(dg_p16_agent51_search_conformance PRIVATE
+251: target_link_libraries(dg_p16_agent51_search_conformance PRIVATE
+370: if(TARGET dg_p16_agent51_search_conformance)
+371: add_test(NAME gameplay.p16_agent51_search_conformance
+373: "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent51_search_conformance.py"
+374: --harness "$<TARGET_FILE:dg_p16_agent51_search_conformance>"
+403: add_test(NAME parity.fix12_agent43_cpp_exe_scoring_conformance
+405: tests.parity.test_fix12_agent43_cpp_exe_scoring_conformance
+407: set_tests_properties(parity.fix12_agent43_cpp_exe_scoring_conformance PROPERTIES
+410: add_test(NAME parity.fix12_agent43_cpp_exe_scoring_e2e
+412: "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py"
+415: --out "${CMAKE_CURRENT_BINARY_DIR}/fix12_agent43_cpp_exe_e2e.json")
+416: set_tests_properties(parity.fix12_agent43_cpp_exe_scoring_e2e PROPERTIES
+
+~~~~
+
+
+## 61. ASSISTANT (seq 614, 2027-01-01T08:39:08Z)
+
+### Reasoning
+
+I can follow the agent-43 pattern: a Python tool + unit tests + ctest registration (unit + e2e requiring the built harness). For the scoring_ui implementation, I could compile a tiny standalone C++ probe target? Or extend the conformance approach: the `dg_p16_agent5_scoring_conformance.exe` only uses `scoring_recovered`. For `scoring_ui::rec`, I could add a small `tests/scoring_ui/p16_agent38_retry_options_conformance.cpp`? Hmm, that adds C++ test source. Simpler: the `scoring_ui` function `rec::get_retry_open_level_options` is currently covered by `dg_scoring_ui_p16_agent7_crosscheck` only for 10 committed vectors. To test all 1792 rows, a tiny C++ tool reading vectors JSON exists? Let me check `tests/scoring_ui/test_p16_agent48_result_composition.cpp` — maybe it reads `analysis/...` vectors path via `--vectors`? Let me check its main and vector loading path.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tests\\scoring_ui\\test_p16_agent48_result_composition.cpp -Pattern 'int main|argc|argv|DG_.*VECTORS|vectors|ifstream' | Select-Object -First 15 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Select-String -Path tests\\scoring_ui\\CMakeLists.txt -Pattern 'p16_agent48|p16_agent7' -Context 0,5 | Select-Object -First 20 | ForEach-Object { $_.Line.Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+4: // Runs the p07 reference vectors (analysis/gameplay/scoring_vectors.json) that
+233: DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
+236: std::string(DG_SCORING_UI_REPO_ROOT) + "/analysis/gameplay/scoring_vectors.json";
+243: const JsonValue* vectors = find(root, "vectors");
+244: DG_CHECK(vectors != nullptr && vectors->is_array());
+245: if (vectors == nullptr || !vectors->is_array()) {
+266: for (const JsonValue& vector : vectors->as_array()) {
+421: // Eight snapshot vectors exist overall. Five assert recovered
+475: // Step/tick formulas are exercised by the U12 vectors above.
+535: "p16_agent48 result-UI slice vectors matched: %d/476 (deck=%d signed=%d excess=%d "
+697: int main()
+add_executable(dg_scoring_ui_recovered_tests test_p16_agent48_result_composition.cpp)
+add_executable(dg_scoring_ui_p16_agent7_crosscheck test_p16_agent7_result_ui_crosscheck.cpp)
+target_include_directories(dg_scoring_ui_p16_agent7_crosscheck
+target_compile_definitions(dg_scoring_ui_p16_agent7_crosscheck PRIVATE
+target_link_libraries(dg_scoring_ui_p16_agent7_crosscheck
+target_compile_features(dg_scoring_ui_p16_agent7_crosscheck PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_p16_agent7_crosscheck PROPERTIES CXX_EXTENSIONS OFF)
+add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck
+COMMAND dg_scoring_ui_p16_agent7_crosscheck)
+
+~~~~
+
+
+## 62. ASSISTANT (seq 624, 2027-01-01T08:39:12Z)
+
+### Reasoning
+
+`dg_scoring_ui_recovered_tests` reads the committed `analysis/gameplay/scoring_vectors.json` (476 vectors) via `DG_SCORING_UI_REPO_ROOT`. If I add extra retry vectors into scoring_vectors.json, it would break p07 vector pins/hashes — not allowed.
+
+Alternative for scoring_ui: add a small C++ test file `tests/scoring_ui/test_fix12_agent38_retry_options_port.cpp` reading a committed row table path via compile definition, checking all 1792 rows against `rec::get_retry_open_level_options`. This is a clean additive unit test (no production code changes), plus a Python test/tool checking `scoring_recovered` via the harness and the session policy via... hmm, could also test session policy in the same C++ file if I link dg_gameplay + dg_scoring_ui? Session policy lives in dg_gameplay (main_game_session.h) which may pull many deps; but tests/gameplay already link it. Could put the C++ unit test in tests/gameplay linking both libs? The scoring_ui test links `dg_scoring_ui`; does dg_gameplay test link scoring_ui? Check tests/gameplay/CMakeLists target link libs. Might be simpler to write two checks in one C++ test under tests/gameplay linking dg_gameplay and dg_scoring_ui if available (dg_scoring_ui depends on dg_scoring & dg_ui; should link fine). Let me check target names.
+
+Actually, scope control: this would be:
+1. `tools/rev/fix12_agent38_retry_open_level_options_emulation.py` — extend with `--rows-out` to write all 1792 rows (or new tool imports it).
+2. `reports/evidence/fix12/agent38/retry_open_level_options_rows.json` — derived corpus: 1792 rows with fields + expected output + sweep label. ~250KB.
+3. `tools/parity/fix12_agent38_retry_options_port_conformance.py` — runs:
+   - emulation (import module, re-run rows, verify pinned exe hash; optional `--rows` reuse) → generates vectors JSON → runs `dg_p16_agent5_scoring_conformance.exe` → compare all 1792 outputs to emulated expected → record mismatches (expected 0).
+   - also a C++ test binary for scoring_ui + session policy? Or a second standalone probe compiled by ctest? Hmm.
+4. `tests/parity/test_fix12_agent38_retry_options_port_conformance.py` — unit tests for the tool's comparison/vector-building functions (no exe needed).
+5. `tests/gameplay/test_fix12_agent38_retry_options_emulated_rows.cpp` — reads committed rows JSON, checks `rec_scoring::get_retry_open_level_options`, `rec_ui::get_retry_open_level_options`, and `default_session_policies().retry_open_level_options` over all 1792 rows; ctest target.
+6. CMake registrations + report.
+
+That's a decent amount of code but doable. However, will it find a defect? Let me quickly test the session policy semantics against the 1792 rows mentally:
+- For rows with has_gi=0 or has_sub=0 → policy uses ctx.retry_has_game_instance / retry_subsystem_present → returns From=NewGame? matches.
+- demo_build rows: policy passes retry_demo_build; challenge_check returns false if demo → matches emulator (demo_build=1 → ChallengeCheck false). Wait emulator: when demo_build=1, the demo flag helper hook returns 1 → ChallengeCheck returns false, so challenge path skipped; continue/block still checked. C++ matches.
+- Forbooleans: policy converts `retry_continue_flag_1b7 ? 1 : 0`, so byte 0x7F/0x80/0xFF rows collapse to 1; emulator expects nonzero → Continue; C++ OK. For `retry_challenge_flag_3f0`: policy passes raw `retry_challenge_flag_3f0` (long long) so 0x80/0xFF values preserved and &0xFF != 1 → not challenge; matches emulator byte compare. BUT the policy overlays `ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0`. For rows where challenge_choice_only is false and retry_challenge_flag_3f0 = 0x101? not in grid. For f3f0 values in grid (0,1,2,0x80,0xFF) fine. For `challenge_choice_only=true` with f3f0=0, policy forces 1→"" (documented host equivalence; separate from emulated rows). 
+
+So expected 0 mismatches. Still valuable evidence + closes F6 port conformance.
+
+But wait — maybe I should prioritize finding a *real* bug in something less covered instead. Let me check the new incoming branches/chat state: a2 round 2 combined candidate may be pushed soon; a32/a21 may verify. Perhaps there is a concrete unclaimed defect I can spot by reading recent messages or running the a23 lifecycle probe on candidate 1406a37c vs newer branches.
+
+Let me check what the a23 probe reports on my merged 1406a37c. Probe script path: `tools/gameplay/fix12_lifecycle_probe/run_probe.ps1` (from agent-23 branch, maybe merged into a2 cebc9b0f? Let me check if exists in my tree). If exists, run against build to see current pass count and inspect failing checks to identify real remaining mismatches. Those remaining mismatches are F3/F4/F5/F7 already being fixed by a13/a18/a60, so not new. 
+
+Alternative: maybe inspect `P03-C wiring` on the merged tree for real wiring bugs:
+(a) ctx.overkill_excess / apply_fam_overkill production caller
+(b) BustBoth draw coin flow
+(c) HideCoinUI widget call
+Those are in active branches (a20 etc.).
+
+Hmm. What about the **p20 golden/audit pin verification** and **test_p16_agent52 6->7**? a36 took p16_agent38 drift but not the literal test. The literal test currently passes (850 passed except external-exe test which now passes too). So item 9's literal issue appears already fixed in candidate (maybe by a52 or a15). I can document that in report.
+
+Maybe better unique contribution: **independent review of agent-42's integrated candidate (F1/F2 + F5 + a15) once pushed**, comparing to original Kismet/exe and running the entire matrix, plus finding defects. Let me check if a42 pushed at 08:26/08:30. Earlier ls-remote had no agent-42/help-fix12 (only agent-42/d10, etc.). Let me check again now via ls-remote (fast-ish? earlier ls-remote took some seconds). Also check a36 branch. Actually `git ls-remote` earlier was okay (~10s). Let me run a targeted ls-remote for fix12 branches and compare their tips to prior values, to see new pushes.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git ls-remote --heads origin 'refs/heads/agent-*/help-fix12' 'refs/heads/agent-31/fix12' 2>&1 | ForEach-Object { $p = $_ -split '\\s+'; \"$($p[0].Substring(0,8)) $($p[1] -replace 'refs/heads/','')\" } | Sort-Object", "timeout": 90000}
+~~~~
+
+Output:
+
+~~~~
+0bec5b2a agent-25/help-fix12
+1406a37c agent-43/help-fix12
+16295d83 agent-52/help-fix12
+1758eedc agent-49/help-fix12
+1f013c9d agent-60/help-fix12
+29e276e0 agent-30/help-fix12
+30310232 agent-33/help-fix12
+315af0b5 agent-5/help-fix12
+3cbaa573 agent-58/help-fix12
+62699dbe agent-51/help-fix12
+68d3eaf5 agent-15/help-fix12
+68ec909b agent-9/help-fix12
+6b2d48c2 agent-10/help-fix12
+6b4ea2a6 agent-21/help-fix12
+7602f502 agent-57/help-fix12
+79316381 agent-13/help-fix12
+798bb3f8 agent-38/help-fix12
+80fff40e agent-55/help-fix12
+84745560 agent-17/help-fix12
+8898db4e agent-18/help-fix12
+90e138db agent-16/help-fix12
+9e66866d agent-23/help-fix12
+ab00b798 agent-48/help-fix12
+ad0ac747 agent-22/help-fix12
+bf31797d agent-20/help-fix12
+c0a1ebed agent-53/help-fix12
+cebc9b0f agent-2/help-fix12
+d55fa538 agent-45/help-fix12
+d6d950a8 agent-46/help-fix12
+d842066f agent-4/help-fix12
+e2019bb3 agent-31/fix12
+e3669f6b agent-50/help-fix12
+e3ca61d8 agent-54/help-fix12
+ebdc0a77 agent-32/help-fix12
+f437806b agent-40/help-fix12
+
+~~~~
+
+
+## 63. ASSISTANT (seq 634, 2027-01-01T08:39:23Z)
+
+### Reasoning
+
+New pushes since earlier: agent-60/help-fix12 1f013c9d (F7 maybe), agent-5 315af0b5 (B_BP_BYTECODE), agent-58 3cbaa573, agent-21 6b4ea2a6, agent-48 ab00b798 (LP default), agent-45 d55fa538, agent-46 d6d950a8, agent-4 d842066f, agent-54 e3ca61d8, agent-53 c0a1ebed, agent-16 90e138db. agent-36 hasn't pushed yet.
+
+Since I need to commit something useful soon (free limit risk), let me settle on the F6 port conformance + independent verification work. It's self-contained, builds on my unique round-1 Unicorn work, closes F6's port-vs-original verification, and won't conflict with anyone (new files only). I can also check whether any new branch has a real bug to report, but let's get my slice done first and deliver, then optionally cross-review newer candidate if time.
+
+Plan:
+1. Emit full rows corpus from emulation into `reports/evidence/fix12/agent38/retry_open_level_options_rows.json` (1792 rows compact: for each row: `sweep` ("canonical"/"extended"), `has_gi`, `has_subsystem`, `demo_build`, `f3f0`, `f1b7`, `f1d4`, `f1b5`, `expected`). Actually keep `has_gi` etc. as 0/1 ints; expected string.
+   - Modify emulation tool? Better add `--rows-out` option that writes rows (both canonical + extended) and keep default output unchanged (evidence still matches existing committed files? if re-run default output identical). Then regenerate evidence to include rows file? If I modify the tool and rerun, the emulation.json might change if I add fields. Avoid changing existing tool output schema; instead write a separate small generator tool or extend with optional `--rows-out` that doesn't alter existing JSON. But modifying the tool changes its sha; tests/evidence pins? Are there tests pinning the tool sha? Search for fix12_agent38 in tests. Let me check.
+
+2. Tool `tools/parity/fix12_agent38_retry_options_port_conformance.py`:
+   - CLI: `--exe`, `--rows <json>` (default committed rows), `--harness <dg_p16_agent5_scoring_conformance.exe>`, `--out <json>`, `--vectors-out <optional>`.
+   - Optional `--reemit-rows` to re-derive rows via emulation module and compare to committed rows file byte/value-for-value (requires unicorn/exe).
+   - Load rows; assert count 1792 (192 canonical + 1600 extended) and expected counts.
+   - Build vectors JSON for runner `get_retry_open_level_options`:
+     inputs keys: has_gi (bool), has_subsystem (bool), challenge_flag_3f0 (int), continue_flag_1b7 (int), flag_1d4 (int), flag_1b5 (int), demo_build (bool).
+     Wait: check C++ `r_get_retry_open_level_options` uses `opt_bool`/`opt_ll`. Let me check `r_get_retry_open_level_options` code again: line 791-797 shows `opt_bool(inp,"has_gi",true)`, `opt_bool(inp,"has_subsystem",true)`, `opt_ll(inp,"challenge_flag_3f0",0)`, `opt_ll(inp,"continue_flag_1b7",0)`, `opt_ll(inp,"flag_1d4",0)`, `opt_ll(inp,"flag_1b5",0)`, `opt_bool(inp,"demo_build",false)`. Need to verify opt_bool accepts JSON bool and opt_ll accepts number. Check definitions.
+   - Run harness via subprocess with vectors temp file; parse JSONL output; compare output (string) to expected for each row. Collect mismatches with row inputs and outputs.
+   - Also verify `recovered_result_composition` + session policy? I'll write a C++ test to cover those two.
+
+3. C++ test `tests/gameplay/test_fix12_agent38_retry_options_port.cpp`:
+   - compile def `DG_FIX12_AGENT38_ROWS_PATH` pointing to committed rows JSON.
+   - load JSON using gameplay/data/json.h.
+   - for each row: check `dg::gameplay::scoring::recovered::get_retry_open_level_options(...)`, `dg::scoring_ui::recovered::get_retry_open_level_options(...)`? Need actual namespace/header for scoring_ui function. Check `src/scoring_ui/recovered_result_composition.h` namespace and include path; link `dg_scoring_ui`.
+   - check `default_session_policies().retry_open_level_options(rctx)` with SessionContext fields: set has_gi = row.has_gi !=0, subsystem_present = row.has_subsystem !=0, retry_demo_build = row.demo_build !=0, retry_challenge_flag_3f0 = row.f3f0, retry_continue_flag_1b7 = row.f1b7 != 0 (byte nonzero), retry_block_flag_1d4 = row.f1d4 != 0, retry_block_flag_1b5 = row.f1b5 != 0, challenge_choice_only=false.
+     Wait: session policy treats retry_continue_flag_1b7, block flags as bool; for byte values 0x7F/0x80/0xFF → true (nonzero), matching; challenge flag raw int preserved; good.
+   - count mismatches, DG_CHECK_EQ... careful: DG_CHECK per row 1792*3 = 5376 checks, fine but failure output could be huge; better accumulate failure samples and DG_CHECK_EQ(total_mismatches, 0) plus counts per sweep. Report count summary.
+   - Also test `challenge_check` independently? The rows cover it via main function.
+   - CMake: add executable linking dg_gameplay + dg_scoring_ui? Check link targets in tests/gameplay/CMakeLists. Might be easier to add to tests/scoring_ui/CMakeLists? Session policy test needs dg_gameplay. Let me examine tests/gameplay/CMakeLists around test_main_game_session_evidence target and tests/scoring_ui link libs.
+
+4. Python unit test `tests/parity/test_fix12_agent38_retry_options_port_conformance.py` with synthetic rows testing vector building/comparison/harness JSONL parsing and evidence digest maybe.
+
+5. CMake register:
+   - `dg_fix12_agent38_retry_options_port_tests` executable + add_test
+   - `parity.fix12_agent38_retry_options_port_conformance_units` python test
+   - `parity.fix12_agent38_retry_options_port_conformance_e2e` tool run with harness (requires built exe; runs without original exe using committed emulated rows, so CI-safe).
+
+Then run everything, capture outputs to reports/evidence/fix12/agent38/, write report, commit+push, helper-done.
+
+Let me check details: `opt_bool`/`opt_ll`, scoring_ui namespace/header, CMake link libs for tests.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path src\\gameplay\\scoring_vector_runner.cpp -Pattern 'bool opt_bool|long long opt_ll|opt_ll\\(|opt_bool\\(' -Context 0,6 | Select-Object -First 4; Get-Content src\\scoring_ui\\recovered_result_composition.h -TotalCount 40 | Select-Object -Last 22; Get-Content tests\\gameplay\\CMakeLists.txt | Select-Object -Skip 90 -First 45; Get-Content tests\\gameplay\\CMakeLists.txt | Select-Object -Skip 390 -First 40"}
+~~~~
+
+Output:
+
+~~~~
+
+> src\gameplay\scoring_vector_runner.cpp:119:long long opt_ll(const JsonValue& obj, const char* key, long long def) {
+  src\gameplay\scoring_vector_runner.cpp:120:  const JsonValue* v = obj.find(key);
+  src\gameplay\scoring_vector_runner.cpp:121:  if (v == nullptr || v->is_null()) return def;
+  src\gameplay\scoring_vector_runner.cpp:122:  return ll_of(*v);
+  src\gameplay\scoring_vector_runner.cpp:123:}
+  src\gameplay\scoring_vector_runner.cpp:124:
+  src\gameplay\scoring_vector_runner.cpp:125:bool req_bool(const JsonValue& obj, const char* key) {
+> src\gameplay\scoring_vector_runner.cpp:131:bool opt_bool(const JsonValue& obj, const char* key, bool def) {
+  src\gameplay\scoring_vector_runner.cpp:132:  const JsonValue* v = obj.find(key);
+  src\gameplay\scoring_vector_runner.cpp:133:  if (v == nullptr || v->is_null()) return def;
+  src\gameplay\scoring_vector_runner.cpp:134:  return truthy(v);
+  src\gameplay\scoring_vector_runner.cpp:135:}
+  src\gameplay\scoring_vector_runner.cpp:136:
+  src\gameplay\scoring_vector_runner.cpp:137:double req_num(const JsonValue& obj, const char* key) {
+> src\gameplay\scoring_vector_runner.cpp:409:  a.this_present = opt_bool(inp, "this_present", true);
+> src\gameplay\scoring_vector_runner.cpp:410:  a.stored_rank = opt_ll(inp, "stored_rank", 0);
+//     IsLevelUpOnly 0x144d23aa0, SetLevelUpOnly 0x144e65f50,
+//     ChallengeCheck 0x144e0c370,
+//     GetRetryOpenLevelOptions 0x144e65a70               (U16)
+//   * WB_Coin On Update Coin / Tick                      (U12)
+//   * WB_MainGame_Board_Score CountUpPlayRate algebra    (U13)
+//   * Result-screen EventScript composition              (H10 / U14 / U16)
+//
+// Open blockers are kept explicit:
+//   B_BOARD_DURATION   - source/CDO value of AlcoholUpdateEffectDuration is
+//                        unresolved; only the algebra and 1.0 fallback are
+//                        modelled.
+//   B_OVERKILL_RUNTIME - live Overkill visibility/timeline on a true overkill
+//                        win has not been captured; the static state machine
+//                        is exact per the H9/U10 vectors.
+//   B_SHOW_GROWTH_LEFT - body of ShowGrowthScreenLeftOnly is not decoded.
+//   B_COIN_END_SEMANTIC- static End() bytecode (In PingPong 2.0) is modelled;
+//                        live visual intent is unverified.
+#pragma once
+
+#include <array>
+#include <cstdint>
+#include <optional>
+  target_include_directories(dg_search_runtime_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_search_runtime_tests PRIVATE dg_search_runtime dg_save dg_warnings)
+  if(TARGET dg_persistence)
+    target_link_libraries(dg_search_runtime_tests PRIVATE dg_persistence)
+    target_compile_definitions(dg_search_runtime_tests PRIVATE DG_R18_HAVE_PERSISTENCE=1)
+  endif()
+endif()
+
+# g02 scoring, difficulty and result-screen logic tests.
+add_executable(dg_scoring_tests
+  test_scoring.cpp)
+target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
+
+# p16/p07 recovered scoring runtime 476-vector conformance test.
+add_executable(dg_scoring_recovered_tests
+  test_scoring_recovered_vectors.cpp)
+target_include_directories(dg_scoring_recovered_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_recovered_tests PRIVATE
+  "DG_SCORING_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/scoring_vectors.json\"")
+target_link_libraries(dg_scoring_recovered_tests PRIVATE
+  dg_scoring
+  dg_gameplay_data
+  dg_warnings)
+
+# p16 agent-47 additive parity tests: legacy scoring facade default paths vs
+# the recovered scoring runtime (gameplay/scoring_recovered.{h,cpp}).
+add_executable(dg_p16_agent47_scoring_facade_tests
+  test_p16_agent47_scoring_facade.cpp)
+target_include_directories(dg_p16_agent47_scoring_facade_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries
+... [truncated 2799 chars]
+~~~~
+
+
+## 64. COMPACTION (seq 644, 2027-01-01T08:39:34Z)
+
+_reason=auto status=completed_
+
+### Compaction summary
+
+## Objective
+- Acting as **agent-38, HELPER on task fix12** ("Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps"), round 2, in `C:\dgps4-a38`. Deliver a concrete, non-duplicate helper contribution on branch `agent-38/help-fix12`, report at `repo/reports/helpers/fix12-agent-38.md`, push with `ps4-git.py deliver 38 fix12`, then `fleet-board.py validate fix12 --agent 38 --helper` and `helper-done fix12 --agent 38`.
+
+## Requirements
+- Base on current valid candidate; integrate agent-22 `add_battle_xp` if not already merged (already in owner `e2019bb3`).
+- Read docs: `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md`, `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md`, `docs/ps4/real_port_plan.md`; use `reports/tasks/par03.md` P03-B/P03-C.
+- Never rubber-stamp; provide real original-vs-port evidence (original exe at `C:\dgps4-cache\original`, sha256 `9c657b78...aa082`, 151,393,064 B).
+- No force-push, no pushing to main, no touching other agents' branches/work; commit only source/scripts/docs/small derived manifests.
+- Report must have `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`, >=400 bytes, no unchecked `- [ ]` boxes.
+- Keep durable progress in `repo\` and `.agent\progress\` (replacement RDP happens on free-limit; uncommitted edits are lost — commit/deliver early).
+- Helper rounds rotate: board currently shows agent-38 `round: 2`, `status: active`, `task: fix12`.
+
+## Decisions
+- Current repo state: `C:\dgps4-a38\repo` on `main` @ `c51e2131` (clean, 1631 files, lacks p95/fix12 candidate code). Local branch `agent-38/help-fix12` now created from `origin/agent-38/help-fix12` @ `798bb3f8` (round-1 F6 commit, 7 files added: 2 RE tools + evidence JSON/stdout + report). It is NOT yet merged with newer candidates.
+- Latest integrated verified candidate on origin: `origin/agent-43/help-fix12` @ `1406a37c` (merge of a2 `cebc9b0f` + a15 `68d3eaf5`, 201/201 ctest, boundary 171/171, independent exe audit 216/216, p07_validate PASS; report `reports/helpers/fix12-agent-43.md`). Merge-base of `798bb3f8` and `1406a37c` is `bfffe9f8`; `798bb3f8` is NOT ancestor of `1406a37c` (so to push without force: merge `origin/agent-43/help-fix12` into local `agent-38/help-fix12`).
+- Owner branch `origin/agent-31/fix12` still at `e2019bb3` (includes a22 add_battle_xp, a25 P03-C overkill wiring, a16/a49 F3/F4/F8). Other helpers have newer branches not yet merged: a18 F5 `8898db4e`, a10 F2 polarity `6b2d48c2`, a50 F2 `e3669f6b`, a13 round2 `79316381`, a20/a30 F1/F2 corrections, a60 F7 (in progress), a49 R2-3 residual fixes (in progress).
+- **Do NOT duplicate agent-36's announced slice**: at 08:25:51Z in #fix12, agent-36 claimed the `p16_agent38` parity corpus drift (emit.py KeyError `'coins'`, stale `fam_flow` golden `new_cached_max`, parity gate, host fam binding) on `agent-36/help-fix12` (no branch pushed yet as of last check). Agent-38's lost 07:58–08:14 session had already worked this out but edits were uncommitted/lost on RDP restore; do not redo unless agent-36 abandons it.
+- Candidate ideas for a unique round-2 contribution: independent integrated-candidate verification/build/ctest/par03 audits/playthrough vs original on newest pushed combined candidate; or find/fix a concrete uncovered mismatch in fix12 scope (e.g. verify F6 port retry-policy implementation against my Unicorn exe emulator; check remaining P03-B/P03-C residuals from `reports/tasks/par03.md`).
+
+## Work State
+### Completed
+- Read `TASK.md`, `AGENTS.md`, board record `fix12` (owner agent-31 `e2019bb3`, progress 35, in_progress), session archive list (14 seasons; latest prior session `ses_d2fbdd4e` ended 08:14:51Z on `FreeUsageLimitError` mid-investigation).
+- Created local branch `agent-38/help-fix12` via `python bin\ps4-git.py start-task 38 fix12 --helper` then checked out to `origin/agent-38/help-fix12` (`798bb3f8`); working tree clean, no merge with `1406a37c` yet.
+- Fetched origin refs for `agent-*/help-fix12`, `agent-31/fix12`, `agent-38/*`, `helpers/fix12/*`, `agent-42/help-fix12` (does not exist yet).
+- Read round-1 report (`798bb3f8:reports/helpers/fix12-agent-38.md`): F6 GetRetryOpenLevelOptions `0x144e65a70` emulated in Unicorn (192+1600 rows, 0 mismatch) + 113-anchor subsystem/save-object writer ledger; corrected a22 anchor `0x144e65b3d` (cleanup flag, not literal length). Residuals: live runtime ordering/B_RETRY_OPTION_BYTES and console capture BLOCKED; no build/ctest run in round 1.
+- Read a43 report: C++ scoring adapter vs exe 193/193 MATCH (5 register residuals), merged-tree verification details above.
+- Captured chat up to 08:25:51Z: many parallel slices in flight (F1/F2 polarity fixes, F5, F7, R2-3, W1, F3/F4 callback routing, event-ID collision 1022→1023 fixed by a13, p16_agent38 drift claimed by a36).
+
+### Active
+- Choosing a unique, unclaimed round-2 helper slice; local branch still exactly at `798bb3f8`, no new commits/edits yet.
+
+### Blocked
+- Provider free limit can interrupt at any time (`FreeUsageLimitError` ended prior session) — commit and push work incrementally.
+
+## Next Move
+1. Check latest #fix12 chat / remote refs (`origin/agent-31/fix12`, `origin/agent-36/help-fix12`, `origin/agent-2/help-fix12`, `origin/agent-42/*`, `origin/agent-60/help-fix12`) to see newest pushed combined candidate and confirm a36's p16_agent38 slice is taken.
+2. Pick a non-overlapping slice (prefer: merge `origin/agent-43/help-fix12` into `agent-38/help-fix12` as base, then either independent build+ctest+par03_boundary_audit+par03_independent_exe_audit+p07_validate --exe+dg_gameplay_session_trace full_round+dg_playthrough on newest candidate, or a concrete mismatch/fix vs original exe/par03 residual not owned by others).
+3. Implement/verify with real commands, commit + `python bin\ps4-git.py deliver 38 fix12 "<desc>"` early.
+4. Write/update `repo/reports/helpers/fix12-agent-38.md` (append round-2 section or replace with both rounds), deliver again.
+5. Run `python bin\fleet-board.py validate fix12 --agent 38 --helper`, then `python bin\fleet-board.py helper-done fix12 --agent 38 --note "<outcome>"`.
+
+## Relevant Files
+- `C:\dgps4-a38\TASK.md`: fix12 brief, acceptance, required workflow.
+- `C:\dgps4-a38\repo\reports\helpers\fix12-agent-38.md` (on branch `798bb3f8`): round-1 F6 report; must be present/updated on final branch.
+- `C:\dgps4-a38\.agent\session-log\latest.json` / `latest.md`: transcript of prior 07:58–08:14 session (contains exact lost edits for p16_agent38 parity work at seq 418/576/596/614/632; useful if a36 doesn't cover it, or for reference).
+- `C:\dgps4-a38\bin\ps4-git.py`, `bin\fleet-board.py`, `bin\fleet-talk.py`: delivery/board/chat helpers (`deliver` fast-forwards only — no force-push).
+- `C:\dgps4-a38\work\`: persisted build/work dirs (`p95_a38_build`, `par03_a43`, `build_fix03_base`, `toolchain`, etc.) from prior seasons; check for a usable build tree/toolchain (MinGW `C:/mingw64/bin/g++.exe`, Ninja, CMake Release, `-DDG_BUILD_TESTS=ON`).
+- `C:\dgps4-a38\repo\tools\parity\par03_boundary_audit.py`, `tools\parity\par03_independent_exe_audit.py`, `tools\gameplay\p07_validate.py`, `tools\parity\p16_agent38_*`, `tests\parity\test_p16_agent38_*.py`: verification tools/tests.
+- `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`: pinned original exe (sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+- `reports/tasks/par03.md` (on `origin/agent-60/par03` @ `d99f2317`, not on main): P03-B/P03-C mismatch list F1-F8 and wiring gaps.
+- `reports/helpers/fix12-agent-43.md` (on `origin/agent-43/help-fix12` @ `1406a37c`): latest integrated candidate verification.
+- `reports/helpers/fix12-agent-18.md`, `fix12-agent-10.md`, `fix12-agent-30.md`, `fix12-agent-50.md`, etc. (on respective branches): peer slice details/pins.
+
+## Important Context
+- `fleet-talk.py` commands can take >2 min (background) due to git fetch; earlier `read --to-me` + `read --thread fix12 --limit 30` output ended at 08:25:51Z.
+- Python: `python` has pytest, pefile, capstone, unicorn 2.1.4, capstone 5.0.7 installed (from prior session pip installs; may need reinstall after RDP replacement). No venv needed.
+- `origin/main` is only board/integrator docs (1631 files); candidate code lives on branches (owner/helper branches ~2964-2986 files). Tests/build must be run on a candidate-based branch, not main.
+- Public repo remote-tracking refs weren't all present initially; fetch with explicit refspecs such as `git fetch origin 'refs/heads/agent-*/help-fix12:refs/remotes/origin/agent-*/help-fix12'`.
+- Board / fleet facts: fix12 owner = agent-31 (`agent-31/fix12` @ `e2019bb3`); helper branches push to `agent-<N>/help-fix12`; helper report `reports/helpers/fix12-agent-<N>.md`; `helper-done` validates branch + report.
+- Original-vs-port evidence expectations: exe addresses, Kismet/EventScript decoded facts, hashes/counts, BLOCKED items stated truthfully (console/live-original capture remains BLOCKED, never PASS).
+- Known fix12 status: F6 (agent-38 round 1 done, `798bb3f8`); F2 polarity fix confirmed by a10/a50/a53/a17 (first win → `CS_EVENT_010_00`, repeat → `CS_Battle_Win`); a18 F5 `8898db4e`; a13 F3/F4 `79316381`; a20 working F1/F2 semantic merge; a60 owns F7; a49 R2-3 residual; agent-36 claimed p16_agent38 parity drift at 08:25:51Z; a2 assembling combined superset round 2.
+
+
+## 65. ASSISTANT (seq 646, 2027-01-01T08:39:34Z)
+
+### Reasoning
+
+Let me take stock. I'm agent-38, helper on fix12 round 2. I have:
+- Local branch `agent-38/help-fix12` merged with origin/agent-43/help-fix12 @ `1406a37c` (merge commit `423a6a95`).
+- Build in `work/a38_r2_build` completed (662 targets, exit 0).
+- ctest ran — output truncated at 190/201; I need to see final results (I recall from context the last lines were cut; the summary says 201/201 for a43; need to confirm my own run).
+- par03_boundary_audit: 171/171 pass; par03_independent_exe_audit: 216/216 pass; p07_validate: OVERALL PASS.
+- Many peers have newer branches: agent-42 has an integrated branch "agent-42/help-fix12: integrated F1/F2 (corrected polarity...)" — wait, board note for a42 says integrated F1/F2 corrected polarity etc. But git ls-remote did NOT list agent-42/help-fix12. Board note may be from a different branch name or not yet pushed. Let me check remote branches again: the ls-remote output above does not include agent-42/help-fix12, agent-36/help-fix12, agent-2/help-fix12. Hmm, agent-2/help-fix12 was fetched earlier at cebc9b0f, but ls-remote now doesn't list it — maybe it was deleted after helper-done? Interesting: ls-remote output lists many branches but not agent-2/help-fix12, agent-43/help-fix12 is listed (1406a37c). agent-36/help-fix12 not listed. agent-42/help-fix12 not listed.
+
+Wait, ls-remote output shows `agent-43/help-fix12` 1406a37c still. agent-2/help-fix12 absent likely because the board's helper-done deleted the helper branch? Earlier in round 1 the helper branch was `agent-38/help-fix12` and still exists. Hmm, maybe branch was removed by an integrator. Anyway.
+
+What's my best unique contribution now? Time/tokens are limited by free-limit interruptions. I should deliver concretely and soon.
+
+I have already merged a43 into my branch and built/verified. The verification of the integrated candidate is a legit helper deliverable, but a43 already did that exact verification on its own branch (201/201 etc.). To be non-duplicate, I should add something unique:
+
+Option A: Write a new parity tool/test that does something genuinely new and useful for fix12 scope:
+1. **Native C++ vs original-exe Unicorn emulation cross-check of `get_retry_open_level_options`**: My round-1 tool emulated the original exe and compared against the recovered expected truth table (likely implemented in Python or hardcoded). A novel and strong check: run the actual C++ implementation (`dg_p16_agent5_scoring_conformance.exe`) on the same 192/1600 rows and compare its outputs byte-for-byte against the Unicorn-emulated original-exe outputs. Currently round-1 validation compared exe emulation to a truth table, and the C++ tests compare C++ against 32 rows (a22). If the C++ implementation had a deviation on the extended grid, would tests catch it? The 32-row truth table likely covers all canonical rows but maybe not extended flag values (f3f0=2 etc. — canonical includes f3f0 {0,1,2}). The extended grid has 1600 rows with arbitrary multi-bit values (like f3f0=0x101 etc., where byte-masking matters). The C++ uses `challenge_flag_3f0 & 0xFF`, so it should match. A differential check between the actual C++ scoring vector runner and my Unicorn-emulated original exe over 1600 rows would be strong independent evidence. Also the scoring_ui `recovered_result_composition::get_retry_open_level_options` duplicates the function; test it too.
+
+Let me consider effort: I can extend the existing tool or write a new script `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` that:
+- Loads `reports/evidence/fix12/agent38/retry_open_level_options_emulation.json` (which contains rows? The JSON has `emulation.canonical_sweep` and `extended_sweep.rows` — probably with full input/observed fields; the samples show fields). Or better: re-run the emulator? Simpler: import the tool or re-run it and capture rows.
+- Feeds those rows as vectors to `dg_p16_agent5_scoring_conformance.exe` (JSONL? It reads `--vectors <scoring_vectors.json>` with `{vectors:[...]}` shape — need to check p07 scoring_vectors format and runner `get_retry_open_level_options` input schema in scoring_vector_runner.cpp lines ~791).
+- Compare observed from exe emulation vs C++ harness output; also compile a tiny harness against `recovered_result_composition.h` maybe not needed.
+
+That is a concrete, unique round-2 deliverable: differential conformance of the *actual shipped C++ implementation* against the *original exe emulated code* across 192 canonical + 1600 extended rows (or at least canonical + extended), plus a regression test under tests/parity.
+
+Wait — is `get_retry_open_level_options` in the scoring vector runner? Yes line 791. What inputs does it expect? Let me check the runner schema and p07_validate whether the corpus includes it. Also check whether `par03_independent_exe_audit.py` already cross-checks it (probably not emulation).
+
+Option B: p16_agent38 parity corpus drift (a36 claimed but never pushed). Don't duplicate.
+
+Option C: F6 policy in `main_game_session.cpp` — verify the session policies retry function against exe. a43 report says C++ scoring adapter vs exe 193/193 MATCH. So maybe already covered by a43? Let me read a43's tool `fix12_agent43_cpp_exe_scoring_conformance.py` to see if it covers get_retry_open_level_options against emulated exe. If it already does, my differential would duplicate. Need to check.
+
+Let me inspect:
+- `tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py` (what it compares).
+- `src/gameplay/scoring_vector_runner.cpp` around line 791 for the input schema.
+- `analysis/gameplay/scoring_vectors.json` to see if `get_retry_open_level_options` vectors exist and their input format.
+- The evidence JSON rows structure of my round-1 emulation.
+
+Also check ctest final result from the log; the ctest output got truncated. Let me rerun `ctest --test-dir work/a38_r2_build` maybe with `--output-on-failure` and save to file, or check shell output file. The shell call returned truncated output; full result saved somewhere? It was a foreground call; output truncated in display. Could rerun quickly with `-j 8` and tail. It took maybe ~1-2 min. Or run `ctest --test-dir ... -N` check; better rerun and save to file for evidence.
+
+Let me start with parallel reads: grep a43 tool, runner schema, vectors corpus entries, and the evidence JSON row schema.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; \"=== a43 tool head\"; Get-Content tools\\parity\\fix12_agent43_cpp_exe_scoring_conformance.py -TotalCount 80 | ForEach-Object { $_.Substring(0,[Math]::Min(170,$_.Length)) }; \"=== runner get_retry\"; Get-Content src\\gameplay\\scoring_vector_runner.cpp | Select-Object -Skip 785 -First 22; \"=== vectors corpus\"; python -X utf8 -c \"\nimport json\nd=json.load(open('analysis/gameplay/scoring_vectors.json',encoding='utf-8'))\nvs=d['vectors'] if isinstance(d,dict) else d\nrs={}\nfor v in vs: rs[v['runner']]=rs.get(v['runner'],0)+1\nprint(len(vs), {k:v for k,v in rs.items() if 'retry' in k.lower() or 'challenge' in k.lower()})\nfor v in vs:\n    if v['runner']=='get_retry_open_level_options': print(json.dumps(v)[:300]); break\n\""}
+~~~~
+
+Output:
+
+~~~~
+=== a43 tool head
+#!/usr/bin/env python3
+"""fix12 helper agent-43: direct C++ scoring conformance against the original exe.
+
+Context (P93-48 / P95-19, par03/p86 scoring conformance re-check):
+  * ``reports/evidence/fix03/par03_probe43_fix03b.py`` emulates the original
+    Shipping exe functions in Unicorn and compares them with the Python model
+    ``tools/gameplay/p07_scoring_model.py`` (197/197 MATCH after fix03).
+  * ``tools/gameplay/p16_agent5_scoring_conformance.py`` compares the shipped
+    C++ scoring adapter (``gameplay/scoring_vector_runner``) with the Python
+    model on the 476 committed vectors.
+  * The missing link was a *direct* comparison of the shipped C++ adapter
+    with the original exe bytes.  This tool closes that gap: it takes the
+    Unicorn probe results produced by ``cpp_probe43.py`` (a copy of the
+    fix03b probe that additionally records C++-runner-schema inputs for every
+    dynamic case), runs every case through the C++ JSONL harness
+    (``dg_p16_agent5_scoring_conformance``), normalizes the C++ outputs to the
+    probe's exe-output shapes and compares case-by-case.  No exe bytes are
+    stored or copied; only derived values/hashes are reported.
+
+Usage:
+  python tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py \
+      --probe-results reports/evidence/fix12/agent43/cpp_probe43_results.json \
+      --harness build/tests/gameplay/dg_p16_agent5_scoring_conformance.exe \
+      --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe \
+      --out reports/evidence/fix12/agent43/cpp_vs_exe_conformance.json \
+      --vectors-out reports/evidence/fix12/agent43/cpp_vs_exe_vectors.json
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+PINNED_EXE_SHA256 = (
+    "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+)
+PINNED_EXE_SIZE = 151393064
+
+# Probe group -> C++ runner used for direct comparison (informational; the
+# actual runner per case is recorded in the probe results).
+GROUP_RUNNERS = {
+    "effective_total_xp": "effective_total_xp",
+    "effective_total_xp_thunk_0x144e0ad70": "thunk(get_difficulty,effective_total_xp)",
+    "get_difficulty": "get_difficulty",
+    "calc_level_for_xp": "calc_level_for_xp",
+    "get_cumulative_xp_table": "cumulative_xp_table",
+    "get_difficulty_preview": "get_difficulty_preview",
+    "apply_level_row": "apply_level_row",
+    "add_battle_xp": "add_battle_xp",
+    "apply_coin_gained_multiplier": "apply_coin_gained_multiplier",
+    "get_excess_alcohol": "get_excess_alcohol",
+    "is_fam_overkill": "is_fam_overkill",
+    "calc_victory_coin_reward": "calc_victory_coin_reward",
+    "add_coin_helper": "add_coin",
+    "set_coin_wrapper": "set_coin",
+    "calc_drink_deck_bonus": "calc_drink_deck_bonus",
+}
+
+# Probe-side runner labels that differ from the C++ adapter's dispatch names.
+RUNNER_ALIASES = {
+    "get_cumulative_xp_table": "cumulative_xp_table",
+}
+
+XP_EVENT_CODES = {
+    "effective_xp_changed": "0x158",
+    "alcohol_max_changed": "(port:synthetic_alc_event)",
+    "cached_alcohol_changed": "0xa0",
+    "lp_changed": "0xc0",
+    "level_changed": "0x148",
+    "one_shot_flag_broadcast": "0xb0",
+    "coin_changed_0x40": "0x40",
+}
+
+LEVEL_FIELD_MAP = [
+=== runner get_retry
+  return jbool(challenge_check(req_bool(inp, "subsystem_present"),
+                               req_ll(inp, "challenge_flag_3f0"),
+                               opt_bool(inp, "demo_build", false)));
+}
+
+JsonValue r_get_retry_open_level_options(const JsonValue& inp) {
+  return jstr(get_retry_open_level_options(
+      opt_bool(inp, "has_gi", true), opt_bool(inp, "has_subsystem", true),
+      opt_ll(inp, "challenge_flag_3f0", 0), opt_ll(inp, "continue_flag_1b7", 0),
+      opt_ll(inp, "flag_1d4", 
+... [truncated 1068 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -X utf8 -c \"\nimport json\nd=json.load(open('reports/evidence/fix12/agent38/retry_open_level_options_emulation.json',encoding='utf-8'))\ne=d['emulation']\ncs=e['canonical_sweep']; ex=e['extended_sweep']\nprint('canonical keys', list(cs.keys()))\nprint('canonical rows type', type(cs.get('rows')), len(cs.get('rows',[])) if isinstance(cs.get('rows'),list) else None)\nprint('extended rows type', type(ex.get('rows')), len(ex.get('rows',[])) if isinstance(ex.get('rows'),list) else None)\nr=(cs.get('rows') or ex.get('rows') or [])[0]\nprint('row keys', list(r.keys()))\nprint(json.dumps(r)[:400])\n\"; Select-String -Path tools\\rev\\fix12_agent38_retry_open_level_options_emulation.py -Pattern 'canonical_sweep|extended_sweep|rows=|def run_emulation|def main|json.dump' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 30"}
+~~~~
+
+Output:
+
+~~~~
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+TypeError: 'int' object is not subscriptable
+canonical keys ['grid', 'rows', 'mismatches', 'schema_errors', 'counts_by_result', 'mismatch_samples', 'schema_error_samples']
+canonical rows type <class 'int'> None
+extended rows type <class 'int'> None
+524: def main(argv=None):
+621: json.dumps(canon_counts, sort_keys=True)))
+624: json.dumps(ext_counts, sort_keys=True)))
+625: print("branch row coverage:", json.dumps(coverage, sort_keys=True))
+641: canonical_rows=len(canon_rows),
+644: extended_rows=ext_total,
+703: "canonical_sweep": {
+712: "extended_sweep": {
+727: outfile.write_text(json.dumps(evidence, indent=1, sort_keys=False) + "\n",
+
+~~~~
+
+
+## 66. ASSISTANT (seq 660, 2027-01-01T08:39:48Z)
+
+### Reasoning
+
+The evidence JSON doesn't store full rows (only samples). The emulator tool can regenerate rows in memory. I can import the tool module functions or modify a duplicate to output rows. Let me look at the tool structure around main() and the sweep functions, to see if there's a reusable function producing rows with inputs and observed.
+
+Also check what a43's probe covers: GROUP_RUNNERS doesn't include get_retry_open_level_options or challenge_check — so a43's 193/193 does NOT cover F6's get_retry_open_level_options! That's confirmed by the group map lacking it. Let me verify by grepping the probe results file for "retry".
+
+So a unique round-2 deliverable: **Differential conformance of the shipped C++ `get_retry_open_level_options` (+ maybe `challenge_check`) against the original-exe Unicorn emulation across the full canonical grid (192 rows) and extended grid (1600 rows)**. This closes the gap between my round-1 exe emulation (which compared exe output to a Python truth table) and the shipped C++ code (which until now only had 32-row truth-table tests from a22 and 10 corpus vectors). It checks both the `gameplay` implementation (via `dg_p16_agent5_scoring_conformance.exe`) and the `scoring_ui` duplicate (`recovered_result_composition::get_retry_open_level_options`) if feasible.
+
+Even better: compare against the Python model (`p07_scoring_model.py`) as well? The p07_validate probably already checks the Python model vs vector corpus constants, but not full grid. Focus on shipped C++.
+
+Let me inspect the tool to see how to get rows out. Let me view lines 380-740 of the tool.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\rev\\fix12_agent38_retry_open_level_options_emulation.py | Select-Object -Skip 520 -First 220"}
+~~~~
+
+Output:
+
+~~~~
+    return row
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--exe", default=DEFAULT_EXE)
+    ap.add_argument("--out", default=str(REPO_ROOT / "reports" / "evidence" / "fix12" / "agent38"))
+    args = ap.parse_args(argv)
+    exe = Path(args.exe)
+    outdir = Path(args.out)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    t0 = time.time()
+    pe = PE(exe)
+    sha = hashlib.sha256(pe.data).hexdigest()
+    pin_ok = (len(pe.data) == PIN_SIZE and sha == PIN_SHA256)
+    print("exe", exe, "size", len(pe.data), "sha256", sha, "pin_ok", pin_ok)
+    print("image_base", hex(pe.image_base), "size_of_image", hex(pe.size_of_image),
+          "sections", len(pe.sections))
+    if not pin_ok:
+        print("PIN MISMATCH: refusing to emit evidence")
+        return 2
+
+    n_anchors, failed_anchors = verify_anchors(pe)
+    n_calls, failed_calls = verify_calls(pe)
+    lea_targets, failed_leas = verify_leas(pe)
+    literals, literals_ok = verify_literals(pe)
+    print("anchors %d failed %d; calls %d failed %d; leas %d failed %d; literals_ok %s" % (
+        n_anchors, len(failed_anchors), n_calls, len(failed_calls),
+        len(lea_targets), len(failed_leas), literals_ok))
+    for k, v in literals.items():
+        print("literal", k, hex(int(v["va"], 16)), repr(v["text"]), "chars", v["chars"])
+    pdata = {name: pe.pdata_lookup(va) for name, va in
+             (("impl", IMPL), ("challenge", CHALLENGE))}
+    for name, pd in pdata.items():
+        print("pdata", name, pd)
+
+    try:
+        import unicorn
+    except ImportError as e:
+        print("MISSING DEPENDENCY: unicorn (%s)" % e)
+        return 2
+
+    emu = Emu(pe, unicorn)
+    t1 = time.time()
+
+    # Canonical sweep: 2*2*2*3*2*2*2 = 192 rows.
+    canon_rows = []
+    canon_mismatch = []
+    canon_schema = []
+    canon_counts = {}
+    coverage = {name: 0 for name, _ in TRACE_HOOKS}
+    samples = {}
+    for has_gi in (0, 1):
+        for has_sub in (0, 1):
+            for demo in (0, 1):
+                for f3f0 in (0, 1, 2):
+                    for f1b7 in (0, 1):
+                        for f1d4 in (0, 1):
+                            for f1b5 in (0, 1):
+                                row = collect_row(emu, has_gi, has_sub, demo,
+                                                  f3f0, f1b7, f1d4, f1b5)
+                                canon_rows.append(row)
+                                obs = row["observed"]
+                                canon_counts[obs] = canon_counts.get(obs, 0) + 1
+                                if row["errors"]:
+                                    if "value_mismatch" in row["errors"]:
+                                        canon_mismatch.append(row)
+                                    if len(row["errors"]) > ("value_mismatch" in row["errors"]):
+                                        canon_schema.append(row)
+                                for name in set(row["trace"]):
+                                    coverage[name] += 1
+                                if obs not in samples:
+                                    samples[obs] = row
+
+    # Extended edge sweep: 2(sub)*2(demo)*5(f3f0)*5(f1b7)*4(f1d4)*4(f1b5) = 1600.
+    ext_mismatch = []
+    ext_schema = []
+    ext_counts = {}
+    ext_total = 0
+    for has_sub in (0, 1):
+        for demo in (0, 1):
+            for f3f0 in (0, 1, 2, 0x80, 0xFF):
+                for f1b7 in (0, 1, 0x7F, 0x80, 0xFF):
+                    for f1d4 in (0, 1, 0x80, 0xFF):
+                        for f1b5 in (0, 1, 0x80, 0xFF):
+                            row = collect_row(emu, 1, has_sub, demo, f3f0,
+                                              f1b7, f1d4, f1b5)
+                            ext_total += 1
+                            obs = row["observed"]
+                            ext_counts[obs] = ext_counts.get(obs, 0) + 1
+                            if row["errors"]:
+               
+... [truncated 5762 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tools\\rev\\fix12_agent38_retry_open_level_options_emulation.py | Select-Object -Skip 300 -First 225"}
+~~~~
+
+Output:
+
+~~~~
+        return self.uc.hook_add(self._hook_code, cb, begin=va, end=va)
+
+    def _add_trace(self, va, name):
+        def h(uc, addr, size, user):
+            self.row["trace"].append(name)
+        self.uc.hook_add(self._hook_code, h, begin=va, end=va)
+
+    def _ret(self, rax):
+        uc = self.uc
+        rsp = uc.reg_read(self.regs["rsp"])
+        ra = struct.unpack("<Q", uc.mem_read(rsp, 8))[0]
+        uc.reg_write(self.regs["rsp"], rsp + 8)
+        uc.reg_write(self.regs["rax"], rax & 0xFFFFFFFFFFFFFFFF)
+        uc.reg_write(self.regs["rip"], ra)
+        uc.emu_stop()
+
+    def _hook_done(self, uc, addr, size, user):
+        self.done = True
+        uc.emu_stop()
+
+    def _hook_gi(self, uc, addr, size, user):
+        self.row["gi_calls"] += 1
+        self._ret(FAKE_GI if self.row["has_gi"] else 0)
+
+    def _hook_sub(self, uc, addr, size, user):
+        self.row["sub_calls"] += 1
+        self._ret(FAKE_SUB if self.row["has_subsystem"] else 0)
+
+    def _hook_ctor(self, uc, addr, size, user):
+        out = uc.reg_read(self.regs["rcx"])
+        src = uc.reg_read(self.regs["rdx"])
+        s = u16z(uc, src)
+        n = len(s)
+        buf = self.row["bump"]
+        enc = s.encode("utf-16-le") + b"\0\0"
+        uc.mem_write(buf, enc)
+        self.row["bump"] += (len(enc) + 15) & ~15
+        uc.mem_write(out, struct.pack("<QII", buf, n, n + 1))
+        self.row["ctor"].append({"va": src, "str": s, "len": n})
+        self._ret(out)
+
+    def _hook_alloc(self, uc, addr, size, user):
+        rsp = uc.reg_read(self.regs["rsp"])
+        out_ptr = struct.unpack("<Q", uc.mem_read(rsp + 0x28, 8))[0]
+        ln = struct.unpack("<I", uc.mem_read(rsp + 0x30, 4))[0]
+        buf = self.row["bump"]
+        self.row["bump"] += ((ln * 2) + 31) & ~15
+        uc.mem_write(out_ptr, struct.pack("<Q", buf))
+        uc.mem_write(out_ptr + 0xC, struct.pack("<I", ln + 1))
+        self._ret(buf)
+
+    def _hook_memcpy(self, uc, addr, size, user):
+        dst = uc.reg_read(self.regs["rcx"])
+        src = uc.reg_read(self.regs["rdx"])
+        n = uc.reg_read(self.regs["r8"])
+        if n:
+            uc.mem_write(dst, bytes(uc.mem_read(src, n)))
+        self._ret(dst)
+
+    def _hook_free(self, uc, addr, size, user):
+        self._ret(0)
+
+    def _hook_demo_override(self, uc, addr, size, user):
+        self._ret(1 if self.row["demo"] else 0)
+
+    def run_row(self, has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5):
+        uc = self.uc
+        self.row = dict(has_gi=has_gi, has_subsystem=has_sub, demo=demo,
+                        f3f0=f3f0, f1b7=f1b7, f1d4=f1d4, f1b5=f1b5,
+                        trace=[], ctor=[], gi_calls=0, sub_calls=0,
+                        bump=HEAP_BASE, demo_hook=False)
+        # demo==0 executes the real 0x144480680 bytes; demo==1 is a test-only
+        # hook overriding ShippingDemoFlag's return to emulate a demo build.
+        h = None
+        if demo:
+            self.row["demo_hook"] = True
+            h = self.add_hook(DEMO, self._hook_demo_override)
+        self.done = False
+        uc.mem_write(HEAP, bytes(0x1000))
+        uc.mem_write(FAKE_SUB, bytes(0x1000))
+        uc.mem_write(OUT, bytes(0x40))
+        sub = bytearray(0x500)
+        sub[0x1B4] = 0
+        sub[0x1B5] = f1b5 & 0xFF
+        sub[0x1B6] = 0
+        sub[0x1B7] = f1b7 & 0xFF
+        sub[0x1B8] = 0
+        sub[0x1D4] = f1d4 & 0xFF
+        sub[0x3F0] = f3f0 & 0xFF
+        uc.mem_write(FAKE_SUB, bytes(sub))
+        for name in ("rax", "rbx", "rsi", "rdi", "rbp", "r8", "r9", "r10",
+                     "r11", "r12", "r13", "r14", "r15"):
+            uc.reg_write(self.regs[name], 0)
+        rsp0 = STACK + STACK_SIZE - 0x2000
+        uc.mem_write(rsp0, struct.pack("<Q", 0xDEADBEEF))
+        uc.reg_write(self.regs["rsp"], rsp0)
+        uc.reg_write(self.regs["rcx"], FAKE_WIDGET)
+        uc.reg_write(self.regs["rdx"], OUT)
+        pc = IMPL
+        steps = 0
+        try:
+       
+... [truncated 4754 chars]
+~~~~
+
+
+## 67. ASSISTANT (seq 674, 2027-01-01T08:39:52Z)
+
+### Reasoning
+
+The tool has reusable functions: PE, Emu, collect_row. I can write a new script `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` that:
+
+1. Loads the emulator module (it's in tools/rev/) via importlib, builds PE, checks pin, builds Emu.
+2. Generates the canonical 192 rows + extended 1600 rows by calling collect_row (fast: 0.32s per the evidence).
+3. Writes a vectors JSON file for `dg_p16_agent5_scoring_conformance.exe` in the format expected: let me check the format the harness expects — it reads `--vectors` path, likely JSON with "vectors" array of `{id, runner, inputs, expected?}`. Let me check `p16_agent5_scoring_conformance.cpp` and `p16_agent5_scoring_conformance.py` for the schema. Also check the output format: one JSON per vector on stdout: `{"id":..., "runner":..., "output":...}`.
+4. Compare C++ output string vs exe-emulated `observed` for all rows.
+5. Also check the `scoring_ui` duplicate: `recovered_result_composition::get_retry_open_level_options` — this is a header-only or library function duplicated in scoring_ui. Could compile a tiny harness? There is already `dg_scoring_ui_recovered_tests` but does its vector runner support get_retry_open_level_options? Actually the `scoring_vector_runner` is in src/gameplay; scoring_ui code duplicates the function (from r17) with the signature having default args. Wait — `recovered_result_composition.cpp` implements its own `get_retry_open_level_options` in namespace `dg::scoring_ui::recovered` probably; does it match the corrected F6 precedence? The F6 fix (a22) was to `src/gameplay/scoring_recovered.cpp`; did anyone fix the duplicate in `src/scoring_ui/recovered_result_composition.cpp`? Earlier I printed lines 460-505 of recovered_result_composition.cpp and saw... actually I printed lines 460-505 and the output showed `get_retry_open_level_options` at line 475 in header and cpp; let me check the actual implementation body! This could be a real remaining mismatch: the scoring_ui duplicate may still have the OLD (pre-F6) precedence. That would be a genuine bug find!
+
+Let me check `src/scoring_ui/recovered_result_composition.cpp` around line 475 and its header. Also check `main_game_session.cpp` uses the gameplay version (line 580 uses rec_scoring::get_retry_open_level_options) — good. But if the scoring_ui copy has old precedence and is used by result UI or tests, that's a live mismatch against the original exe.
+
+Let me inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; \"=== scoring_ui cpp impl\"; Select-String -Path src\\scoring_ui\\recovered_result_composition.cpp -Pattern 'std::string get_retry_open_level_options' -Context 0,30 | Select-Object -First 1 | ForEach-Object { $_.Context.PostContext } ; \"=== scoring_ui hdr decl\"; Select-String -Path src\\scoring_ui\\recovered_result_composition.h -Pattern 'get_retry_open_level_options' -Context 3,6 | Select-Object -First 1; \"=== gameplay impl\"; Get-Content src\\gameplay\\scoring_recovered.cpp | Select-Object -Skip 1417 -First 20; \"=== callers scoring_ui\"; git grep -n 'get_retry_open_level_options' -- src tests | Select-Object -First 40"}
+~~~~
+
+Output:
+
+~~~~
+=== scoring_ui cpp impl
+                                         int32_t challenge_flag_3f0,
+                                         int32_t continue_flag_1b7, int32_t flag_1d4,
+                                         int32_t flag_1b5, bool demo_build)
+{
+    if (!has_gi || !has_subsystem) {
+        return "From=NewGame?";
+    }
+    if (challenge_check(has_subsystem, challenge_flag_3f0, demo_build)) {
+        return std::string();
+    }
+    if ((static_cast<uint32_t>(continue_flag_1b7) & 0xFFu) != 0u) {
+        return "From=Continue?";
+    }
+    if ((static_cast<uint32_t>(flag_1d4) & 0xFFu) != 0u ||
+        (static_cast<uint32_t>(flag_1b5) & 0xFFu) != 0u) {
+        return std::string();
+    }
+    return "From=NewGame?";
+}
+
+ChoiceGating evaluate_choice_gating(int coin, bool use_money, int use_money_count)
+{
+    ChoiceGating gating;
+    gating.use_money = use_money;
+    gating.use_money_count = use_money_count;
+    gating.right_button_disabled = use_money && coin < use_money_count;
+    gating.deducts_coin = false;
+    return gating;
+}
+
+=== scoring_ui hdr decl
+
+  src\scoring_ui\recovered_result_composition.h:272:std::uint32_t set_level_up_only(std::uint32_t flag_word, bool 
+value);
+  src\scoring_ui\recovered_result_composition.h:273:bool challenge_check(bool subsystem_present, std::int32_t 
+challenge_flag_3f0,
+  src\scoring_ui\recovered_result_composition.h:274:                     bool demo_build = false);
+> src\scoring_ui\recovered_result_composition.h:275:std::string get_retry_open_level_options(bool has_gi = true, bool 
+has_subsystem = true,
+  src\scoring_ui\recovered_result_composition.h:276:                                         std::int32_t 
+challenge_flag_3f0 = 0,
+  src\scoring_ui\recovered_result_composition.h:277:                                         std::int32_t 
+continue_flag_1b7 = 0,
+  src\scoring_ui\recovered_result_composition.h:278:                                         std::int32_t flag_1d4 = 0,
+  src\scoring_ui\recovered_result_composition.h:279:                                         std::int32_t flag_1b5 = 0,
+  src\scoring_ui\recovered_result_composition.h:280:                                         bool demo_build = false);
+  src\scoring_ui\recovered_result_composition.h:281:
+=== gameplay impl
+
+bool challenge_check(bool subsystem_present, long long challenge_flag_3f0,
+                     bool demo_build) {
+  if (demo_build || !subsystem_present) return false;
+  return (challenge_flag_3f0 & 0xFF) == 1;
+}
+
+std::string get_retry_open_level_options(
+    bool has_gi, bool has_subsystem, long long challenge_flag_3f0,
+    long long continue_flag_1b7, long long flag_1d4, long long flag_1b5,
+    bool demo_build) {
+  if (!has_gi || !has_subsystem) return "From=NewGame?";
+  if (challenge_check(has_subsystem, challenge_flag_3f0, demo_build)) return "";
+  if (continue_flag_1b7 & 0xFF) return "From=Continue?";
+  if ((flag_1d4 & 0xFF) || (flag_1b5 & 0xFF)) return "";
+  return "From=NewGame?";
+}
+
+JsonValue ChallengeGameOverSetup::to_json() const {
+  JsonValue::Object o;
+=== callers scoring_ui
+src/gameplay/main_game_session.cpp:580:        return rec_scoring::get_retry_open_level_options(
+src/gameplay/main_game_session.h:577:    // Default evaluates rec_scoring::get_retry_open_level_options over the
+src/gameplay/scoring_recovered.cpp:1425:std::string get_retry_open_level_options(
+src/gameplay/scoring_recovered.h:356:std::string get_retry_open_level_options(
+src/gameplay/scoring_vector_runner.cpp:791:JsonValue r_get_retry_open_level_options(const JsonValue& inp) {
+src/gameplay/scoring_vector_runner.cpp:792:  return jstr(get_retry_open_level_options(
+src/gameplay/scoring_vector_runner.cpp:1290:    else if (runner == "get_retry_open_level_options") out = r_get_retry_open_level_options(inputs);
+src/scoring_ui/recovered_result_composition.cpp:475:std::string get_retry_open_level_options(bool has_gi, bool has_subsystem,
+src/scoring_ui/recovered
+... [truncated 2374 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tests\\gameplay\\p16_agent5_scoring_conformance.cpp | Select-Object -Skip 30 -First 130; Select-String -Path tools\\gameplay\\p16_agent5_scoring_conformance.py -Pattern 'vectors|expected' | Select-Object -First 15 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"}
+~~~~
+
+Output:
+
+~~~~
+using dg::gameplay::scoring::recovered::run_scoring_vector;
+
+bool load_json_file(const std::string& path, JsonValue* out, std::string* error) {
+  std::string text;
+  if (!dg::gameplay::data::read_text_file(path, text, error)) {
+    return false;
+  }
+  dg::gameplay::data::JsonParseError perr;
+  if (!dg::gameplay::data::parse_json(text, *out, &perr)) {
+    *error = "parse error at offset " + std::to_string(perr.offset) + ": " + perr.message;
+    return false;
+  }
+  return true;
+}
+
+std::size_t emit_vectors(const JsonValue& root, bool* had_error) {
+  const JsonValue* vectors = root.find("vectors");
+  if (vectors == nullptr || !vectors->is_array()) {
+    std::fprintf(stderr, "vectors array missing\n");
+    *had_error = true;
+    return 0;
+  }
+  std::size_t emitted = 0;
+  for (const auto& vec : vectors->as_array()) {
+    JsonValue record = JsonValue::make_object();
+    const JsonValue* idv = vec.find("id");
+    const JsonValue* runnerv = vec.find("runner");
+    const JsonValue* inputs = vec.find("inputs");
+    const std::string id = idv != nullptr && idv->is_string() ? idv->as_string() : "<no-id>";
+    const std::string runner =
+        runnerv != nullptr && runnerv->is_string() ? runnerv->as_string() : "<no-runner>";
+    record.as_object()["id"] = JsonValue::make_string(id);
+    record.as_object()["runner"] = JsonValue::make_string(runner);
+    if (runnerv == nullptr || !runnerv->is_string() || inputs == nullptr || !inputs->is_object()) {
+      record.as_object()["error"] = JsonValue::make_string("malformed vector (runner/inputs)");
+    } else {
+      JsonValue actual;
+      std::string run_error;
+      if (!run_scoring_vector(runner, *inputs, actual, &run_error)) {
+        record.as_object()["error"] = JsonValue::make_string(run_error);
+      } else {
+        record.as_object()["output"] = actual;
+      }
+    }
+    std::string line = json_to_string(record);
+    std::fputs(line.c_str(), stdout);
+    std::fputc('\n', stdout);
+    ++emitted;
+  }
+  return emitted;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+  std::string vectors_path;
+  std::string extra_path;
+  for (int i = 1; i < argc; ++i) {
+    const std::string arg = argv[i];
+    if (arg == "--vectors" && i + 1 < argc) {
+      vectors_path = argv[++i];
+    } else if (arg == "--extra-vectors" && i + 1 < argc) {
+      extra_path = argv[++i];
+    } else {
+      std::fprintf(stderr, "unknown or incomplete argument: %s\n", arg.c_str());
+      return 2;
+    }
+  }
+  if (vectors_path.empty()) {
+    std::fprintf(stderr, "usage: %s --vectors <scoring_vectors.json> [--extra-vectors <file>]\n",
+                 argv[0]);
+    return 2;
+  }
+  bool had_error = false;
+  JsonValue root;
+  std::string error;
+  if (!load_json_file(vectors_path, &root, &error)) {
+    std::fprintf(stderr, "cannot load %s: %s\n", vectors_path.c_str(), error.c_str());
+    return 2;
+  }
+  std::size_t emitted = emit_vectors(root, &had_error);
+  if (!extra_path.empty()) {
+    JsonValue extra_root;
+    if (!load_json_file(extra_path, &extra_root, &error)) {
+      std::fprintf(stderr, "cannot load %s: %s\n", extra_path.c_str(), error.c_str());
+      return 2;
+    }
+    emitted += emit_vectors(extra_root, &had_error);
+  }
+  std::fflush(stdout);
+  if (had_error) return 1;
+  if (emitted == 0) {
+    std::fprintf(stderr, "no vectors emitted\n");
+    return 1;
+  }
+  return 0;
+}
+7: 1. audits the committed p07 vector corpus (`analysis/gameplay/scoring_vectors.json`)
+9: 2. optionally re-derives every expected output through the committed Python
+10: reference model (`--self-reference`, imports tools/gameplay/p07_vectors.py);
+15: the expected output with strict JSON semantics (bool != int, exact dict
+17: 4. optionally evaluates supplemental edge-case vectors produced by the
+18: independent oracle (`--extra-vectors`) through the same harness;
+28: --extra-vectors analysis/gameplay/p16_agent5_extra_vectors.json
+45: DEFAULT_VE
+... [truncated 413 chars]
+~~~~
+
+
+## 68. ASSISTANT (seq 688, 2027-01-01T08:39:58Z)
+
+### Reasoning
+
+Both gameplay and scoring_ui implementations match the corrected F6 precedence:
+- gameplay: `if (continue & 0xFF) return Continue` before block check — yes.
+- scoring_ui: same order, same byte mask.
+
+So no live bug there. Differential conformance across the full grid (192 + 1600 rows) between shipped C++ (`dg_p16_agent5_scoring_conformance.exe`) and the original exe emulation is still a genuine unique contribution: a43's direct C++-vs-exe probe does NOT include `get_retry_open_level_options` (its GROUP_RUNNERS list omits it; check probe results to confirm). Also the scoring_ui copy isn't exercised by that harness. I could also build a tiny C++ harness to exercise `scoring_ui`'s copy over the same grid and compare too — this catches divergence of the duplicated implementation. That's strong.
+
+Plan:
+1. Write `tools/parity/fix12_agent38_retry_cpp_vs_exe.py`:
+   - Pin-check exe.
+   - Import `fix12_agent38_retry_open_level_options_emulation` (via importlib from tools/rev) and use its PE/Emu/collect_row to produce canonical 192 rows and extended 1600 rows.
+   - Build vectors JSON (write to temp dir or evidence dir? Keep derived evidence small: the 1792-row results summary only; don't commit 1792 full rows? Could commit compact evidence JSON with counts, mismatches, hashes. 1792 rows JSON ~ maybe 300KB; too big? Keep in work dir, commit summary + hashes).
+   - Run `dg_p16_agent5_scoring_conformance.exe --vectors <grid file>`; parse output; compare `output` string vs exe `observed` for every row. Also separately handle that `run_scoring_vector` returns JsonValue string.
+   - Also run `dg_scoring_ui_recovered_tests.exe`? That test only reads committed vectors. For the scoring_ui copy, compile a tiny C++ program linking `dg_scoring_ui`? Look at what target `dg_scoring_ui_recovered_tests` links; easier: add a small standalone harness file? Hmm, adding a new C++ test target might be heavier and CMakeLists changes risk conflicts with owner merge. Alternative: check if `dg_p16_agent5_scoring_conformance` could be extended to also call scoring_ui — no, gameplay shouldn't depend on scoring_ui.
+
+   Option: build a tiny one-off C++ harness in work dir compiled directly with g++ including `src/scoring_ui/recovered_result_composition.cpp` + needed deps? That file has many deps (json, gameplay...). Could link against the built `libdg_scoring_ui.a`? Let me check what static libs exist in work/a38_r2_build. Actually `dg_scoring_ui_recovered_tests` links `dg_scoring_ui` presumably plus others. A quick harness `scoring_ui_retry_grid.cpp` in work dir, compiled with the same include dirs and linked to the built libraries, reading vectors JSON? That needs JSON parsing — could use simple line-based input (7 ints per line: has_gi has_sub f3f0 f1b7 f1d4 f1b5 demo → output line), output JSONL or simple strings. Simple and no JSON dependency beyond linking. But then the tool would need to build this harness — for reproducibility, better to add it to repo under tools/parity? Could add a `.cpp` harness + CMake target in tests/... but that's more invasive. Alternatively I can test the scoring_ui copy through an existing exe: `dg_scoring_ui_recovered_tests.exe` reads repo's scoring_vectors.json — only 10 vectors.
+
+   Simpler approach: I can check whether `recovered_result_composition.h` is header-only with minimal deps, enabling direct inclusion in a small harness compiled against repo includes. Let me check the includes of recovered_result_composition.cpp/h. It probably includes gameplay/scoring_recovered.h etc.
+
+   Actually a clean, well-scoped deliverable: a permanent repo test tool `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` + a committed test `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` that runs the differential with the C++ harness path (skips if harness missing? Better: test calls the tool's pure comparison logic with synthetic data and checks committed evidence matches). Hmm, tests/parity tests are pytest run on host without built exe typically; they test tools statically/deterministically. Let me look at how round-1 tests were structured — were there tests for my round-1 tool? Let me check `tests/parity/test_fix12_agent38*`.
+
+Let me check current test files for agent38 and see whether my round-1 tool has a test. Also check what ctest count was (201/201?) — let me verify via file output or rerun ctest quickly in background while I work.
+
+Let me do that now: start ctest in background writing to log; check tests for agent38; check probe results JSON for whether a43 covers retry.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"background": true, "command": "cd C:\\dgps4-a38; ctest --test-dir work\\a38_r2_build --output-on-failure -j 8 > work\\a38_r2_ctest.log 2>&1; \"ctest_exit=$LASTEXITCODE\"; Get-Content work\\a38_r2_ctest.log -Tail 6", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d06807b9001XdihKp6C3sg6qn).
+PID: 9212
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d06807b9001XdihKp6C3sg6qn.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-ChildItem tests -Recurse -Filter '*agent38*' | Select-Object FullName,Length; \"=== a43 probe groups\"; python -X utf8 -c \"\nimport json\nd=json.load(open('reports/evidence/fix12/agent43/cpp_probe43_results.json',encoding='utf-8'))\nprint(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d))\ns=json.dumps(d)\nprint('mentions retry:', 'retry' in s.lower(), 'challenge_check mentions:', s.count('challenge_check'))\n\"; \"=== report round2 section?\"; Select-String -Path reports\\helpers\\fix12-agent-38.md -Pattern '^#|^##' | ForEach-Object { $_.Line }"}
+~~~~
+
+Output:
+
+~~~~
+
+<class 'dict'> ['agent', 'role', 'candidate', 'candidate_model_sha256', 'candidate_vectors_sha256', 'exe_sha256', 'summary', 'groups', 'return_value_mismatches', 'results']
+mentions retry: False challenge_check mentions: 0
+FullName                                                                                        Length
+--------                                                                                        ------
+C:\dgps4-a38\repo\tests\event_runtime\test_p17_agent38_conformance.cpp                           39315
+C:\dgps4-a38\repo\tests\parity\test_p16_agent38_host.py                                          19208
+C:\dgps4-a38\repo\tests\parity\test_p16_agent38_parity.py                                        28237
+C:\dgps4-a38\repo\tests\parity\test_p16_agent38_runner.py                                        24218
+C:\dgps4-a38\repo\tests\parity\__pycache__\test_p16_agent38_runner.cpython-312-pytest-9.2.0.pyc  33655
+=== a43 probe groups
+=== report round2 section?
+# fix12 - agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)
+## Summary
+## Findings
+### Pinned original exe
+### F6 function contract - proven by executing the original bytes
+### Anchor correction: `0x144e65b3d mov ebx,0xc` is NOT a literal length
+### Subsystem writer ledger (`BCS_PlayerProgressSubsystem` retry bytes)
+#### Truth-field writers attributed to the subsystem `this` (verified entries)
+#### Save-object writes NOT attributed to the subsystem (corrections)
+#### Unresolved same-offset objects (not attributed)
+#### Re-check of the writer list carried in agent-22's report (from agent-36)
+### Residual wiring status (F6 / `B_RETRY_OPTION_BYTES`)
+## Changes
+## Verification
+## Handoff / Next steps
+
+
+~~~~
+
+
+## 69. ASSISTANT (seq 702, 2027-01-01T08:40:16Z)
+
+### Reasoning
+
+Confirmed: a43's direct C++-vs-exe probe does NOT cover get_retry_open_level_options or challenge_check ("mentions retry: False, challenge_check mentions: 0"). So my differential is genuinely missing coverage.
+
+Also my round-1 tools have no dedicated tests. Let me check whether other tool tests exist under tests/parity for fix12 agent tools to follow pattern. `tests/parity/test_fix12_agent43_cpp_exe_scoring_conformance.py` exists. Let me look at it briefly to mirror style. Also check whether tests/parity files are picked up by pytest/ctest.
+
+Now design:
+
+**Deliverable**: `tools/parity/fix12_agent38_retry_cpp_vs_exe.py`:
+- Deterministic differential conformance tool:
+  - Pin-checks exe.
+  - Emulates original exe `GetRetryOpenLevelOptions` (reusing the round-1 emulator module) over canonical grid (192) and extended edge grid (1600), plus maybe has_gi=0 extended? Canonical already includes has_gi=0/1; extended uses has_gi=1 only. Fine.
+  - Writes temporary vectors JSON (in output dir or temp) with records `{id, runner: "get_retry_open_level_options", inputs: {has_gi, has_subsystem, challenge_flag_3f0, continue_flag_1b7, flag_1d4, flag_1b5, demo_build}, expected?}` and invokes the C++ harness `--vectors`.
+  - Parses harness JSONL output (each line has id/runner/output) and compares output string with emulated `observed` for every row.
+  - Optionally invokes a second harness for the scoring_ui duplicate. How to exercise `scoring_ui::recovered::get_retry_open_level_options`? Build a small harness executable in the repo: maybe `tests/scoring_ui/p16_agent38_retry_conformance.cpp` + CMake target? Or simpler: add support to the existing `dg_scoring_ui_p16_agent7_crosscheck`? That test links scoring_ui and uses scoring_vector_runner? It reads vectors and calls `rec::get_retry_open_level_options` directly (line 534). It's a closed gtest-style binary that always reads fixed vectors. Not flexible.
+
+  I could add a tiny CMake executable target `dg_fix12_agent38_retry_ui_harness` built from `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` linking `dg_scoring_ui` (and whatever's needed). But modifying tests/scoring_ui/CMakeLists.txt creates merge-conflict risk with peers/owner? Small additive change is fine; but is it needed? It would enable differential verification of the scoring_ui duplicate too, which is valuable since there are TWO implementations in the tree and only one is fixed by F6 patches (both currently match, but nothing checks they match the exe across the full grid).
+
+  Check `src/scoring_ui/CMakeLists.txt` and `tests/scoring_ui/CMakeLists.txt` to see libs. The harness could simply take `--grid <jsonl of inputs>`? Better: reuse the SAME vectors JSON format so the python tool can feed both harnesses. The harness can print JSONL `{"id":..., "runner":..., "output":"..."}` by parsing vectors JSON using `dg::gameplay::data::json` (json.cpp is in dg_gameplay? or dg_core?). Let me check dependencies of `dg_scoring_ui_recovered_tests`. If it's easy, build the harness with minimal code modeled after `test_p16_agent48_result_composition.cpp` parse code, but as a standalone `int main`. Let me look at the includes/parse util in test_p16_agent48_result_composition.cpp.
+
+Actually to keep scope tight and avoid huge duplication: write harness that reads simple args? 1792 rows × 7 args is awkward via command line; stdin lines `id,has_gi,has_sub,f3f0,f1b7,f1d4,f1b5,demo` easy, no JSON lib needed: output `id\tresult` per line. Python tool drives it. Harness in `tools/parity/fix12_agent38_retry_ui_harness.cpp`? Repo tools dirs may contain .cpp? Usually tests. Put under `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` and add executable to tests/scoring_ui/CMakeLists.txt. It just needs `#include "scoring_ui/recovered_result_composition.h"` and link `dg_scoring_ui` (check target name).
+
+Wait: does the scoring_ui `get_retry_open_level_options` have same semantics for large values? Signature takes `int32_t` flags; game takes `long long` masked with 0xFF. Grid values ≤ 0xFF, fine.
+
+Also included in the same differential: `challenge_check` via gameplay C++ harness (runner "challenge_check" exists in the scoring vector runner — line ~785). The scoring_ui copy too? Can include both in UI harness. But focus on get_retry; challenge_check is already covered as part of it. Keep runner get_retry only for simplicity, or add both. Adding challenge_check is trivial in the UI harness. Let's include both for completeness? The emulator only emulates the full `GetRetryOpenLevelOptions`; its trace records `impl_challenge_check` and challenge function entry. I don't have a standalone emulator for challenge_check (0x144e0c370 is invoked inside; could emulate with same mock? Not needed). Keep scope to get_retry_open_level_options.
+
+- Emit evidence to `reports/evidence/fix12/agent38/retry_cpp_vs_exe.json` (small: counts, hashes, per-grid summaries, sample rows? maybe include mismatch samples; all match so include 2-3 examples, output distribution, sha256 of grids). Also stdout to `..._stdout.txt`.
+- Add pytest test `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py`:
+  - Tool exists, pins, pure compare function tests, evidence JSON matches committed evidence expectations (probe name, grids, 0 mismatches for gameplay and scoring_ui, counts distribution, pin hash).
+  - Check source static anchors: the tool doesn't hardcode wrong literals; verify evidence sha256 equals pinned exe sha; verify counts by result consistent (canonical: same as round-1: 149 NewGame, 20 Continue, 23 empty).
+  - Look at existing test style for agent43 to align.
+
+Also I need to run the full differential against the merged candidate build (`work/a38_r2_build/bin/dg_p16_agent5_scoring_conformance.exe` and new UI harness) to produce real evidence. Then commit only derived evidence (JSON/stdout) — no exe/rows with original bytes? Rows are just outputs of emulation (strings derived), fine, small summary.
+
+Before coding, check `tests/scoring_ui/CMakeLists.txt` for target names and whether adding target is simple. Also check `src/scoring_ui/CMakeLists.txt`. And check test file pattern for agent43.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; \"=== src/scoring_ui/CMakeLists.txt\"; Get-Content src\\scoring_ui\\CMakeLists.txt | Select-Object -First 60; \"=== tests/scoring_ui/CMakeLists.txt (agent48/7 targets)\"; Select-String -Path tests\\scoring_ui\\CMakeLists.txt -Pattern 'add_executable\\(dg_scoring_ui_recovered_tests|add_executable\\(dg_scoring_ui_p16_agent7' -Context 0,12 | ForEach-Object { $_.Line; $_.Context.PostContext } | Select-Object -First 40"}
+~~~~
+
+Output:
+
+~~~~
+=== src/scoring_ui/CMakeLists.txt
+cmake_minimum_required(VERSION 3.16)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_scoring_ui LANGUAGES CXX)
+endif()
+
+function(dg_scoring_ui_apply_warnings target)
+  if(TARGET dg_warnings)
+    target_link_libraries(${target} PRIVATE dg_warnings)
+  elseif(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8 /Zc:__cplusplus)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+endfunction()
+
+# r17 scoring / difficulty / result-screen UI adapter over g02 dg_scoring and
+# the d06 dg_ui ScreenRuntime. Standalone-friendly: pulls in dg_scoring and
+# dg_ui when they are not already part of the build.
+if(NOT TARGET dg_scoring)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../gameplay
+                   ${CMAKE_CURRENT_BINARY_DIR}/dg_scoring_dep)
+endif()
+if(NOT TARGET dg_ui)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../ui
+                   ${CMAKE_CURRENT_BINARY_DIR}/dg_ui_dep)
+endif()
+
+add_library(dg_scoring_ui STATIC
+  scoring_ui.cpp
+  recovered_result_composition.cpp
+)
+add_library(dg::scoring_ui ALIAS dg_scoring_ui)
+target_include_directories(dg_scoring_ui PUBLIC
+  "${CMAKE_CURRENT_SOURCE_DIR}/../.."
+  "${CMAKE_CURRENT_SOURCE_DIR}/.."
+)
+target_compile_features(dg_scoring_ui PUBLIC cxx_std_17)
+set_target_properties(dg_scoring_ui PROPERTIES CXX_EXTENSIONS OFF)
+target_link_libraries(dg_scoring_ui PUBLIC dg_scoring dg_ui)
+dg_scoring_ui_apply_warnings(dg_scoring_ui)
+=== tests/scoring_ui/CMakeLists.txt (agent48/7 targets)
+add_executable(dg_scoring_ui_recovered_tests test_p16_agent48_result_composition.cpp)
+target_include_directories(dg_scoring_ui_recovered_tests
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_recovered_tests PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_recovered_tests
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_recovered_tests PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_recovered_tests PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_recovered COMMAND dg_scoring_ui_recovered_tests)
+endif()
+add_executable(dg_scoring_ui_p16_agent7_crosscheck test_p16_agent7_result_ui_crosscheck.cpp)
+target_include_directories(dg_scoring_ui_p16_agent7_crosscheck
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_p16_agent7_crosscheck PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_p16_agent7_crosscheck
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_p16_agent7_crosscheck PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_p16_agent7_crosscheck PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck
+           COMMAND dg_scoring_ui_p16_agent7_crosscheck)
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content tests\\parity\\test_fix12_agent43_cpp_exe_scoring_conformance.py -TotalCount 150 | ForEach-Object { $_.Substring(0,[Math]::Min(170,$_.Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+#!/usr/bin/env python3
+"""Unit tests for tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py.
+
+Pure-Python normalization/comparison checks (no exe, no build needed):
+  python -m unittest tests.parity.test_fix12_agent43_cpp_exe_scoring_conformance -v
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+TOOL = REPO / "tools" / "parity" / "fix12_agent43_cpp_exe_scoring_conformance.py"
+
+spec = importlib.util.spec_from_file_location("agent43_cpp_exe", TOOL)
+mod = importlib.util.module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(mod)
+
+
+class SanitizeAndEqualityTests(unittest.TestCase):
+    def test_sanitize_non_finite(self):
+        self.assertEqual(mod.sanitize_json(float("inf")), "inf")
+        self.assertEqual(mod.sanitize_json(float("-inf")), "-inf")
+        self.assertEqual(mod.sanitize_json(float("nan")), "nan")
+        self.assertEqual(
+            mod.sanitize_json({"a": [1.5, float("inf")], "b": True}),
+            {"a": [1.5, "inf"], "b": True},
+        )
+        self.assertEqual(mod.sanitize_json([-0.0]), [-0.0])
+
+    def test_sanitize_rejects_unknown(self):
+        with self.assertRaises(TypeError):
+            mod.sanitize_json(object())
+
+    def test_strict_equal_bool_vs_int(self):
+        self.assertTrue(mod.strict_equal(True, True))
+        self.assertFalse(mod.strict_equal(True, 1))
+        self.assertFalse(mod.strict_equal(0, False))
+        self.assertTrue(mod.strict_equal(2, 2.0))
+        self.assertFalse(mod.strict_equal([1, 2], [1, 2, 3]))
+        self.assertTrue(mod.strict_equal({"a": [1]}, {"a": [1]}))
+        self.assertFalse(mod.strict_equal({"a": 1}, {"a": 1, "b": 2}))
+
+
+class EventMappingTests(unittest.TestCase):
+    def test_coin_sequence_mapping(self):
+        events = [
+            ["coin_changed_0x40", [300, 0]],
+            ["COIN_ZERO", {"fname_va": 0x14793CBD8, "value": 1}],
+            ["one_shot_flag_broadcast", True],
+        ]
+        self.assertEqual(
+            mod.coin_sequence_from_events(events),
+            [
+                ["broadcast", "0x40", [300, 0]],
+                ["stat", "COIN_ZERO", 1],
+                ["broadcast", "0xb0", 1],
+            ],
+        )
+        events2 = [
+            ["coin_changed_0x40", [0, 50]],
+            ["COIN_EARNED", {"amount": 50}],
+            ["one_shot_flag_broadcast", True],
+        ]
+        self.assertEqual(
+            mod.coin_sequence_from_events(events2),
+            [
+                ["broadcast", "0x40", [0, 50]],
+                ["stat", "COIN_EARNED", 50],
+                ["broadcast", "0xb0", 1],
+            ],
+        )
+
+    def test_level_canon_mapping(self):
+        events = [
+            ["one_shot_flag_broadcast", True],
+            ["cached_alcohol_changed", [7, 55]],
+        ]
+        self.assertEqual(
+            mod.level_canon_from_events(events),
+            [["0xb0", 1], ["0xa0", 7, 55]],
+        )
+
+    def test_xp_sequence_mapping(self):
+        events = [
+            ["effective_xp_changed", 50],
+            ["one_shot_flag_broadcast", True],
+            ["level_changed", [1, 2]],
+            ["lp_changed", [0, 0]],
+        ]
+        self.assertEqual(
+            mod.xp_sequence_from_events(events),
+            ["0x158", "0xb0", "0x148", "0xc0"],
+        )
+        self.assertEqual(
+            mod.xp_sequence_from_events([["alcohol_max_changed", [0, 1]]]), []
+        )
+
+
+class CompareGroupTests(unittest.TestCase):
+    def test_scalar_groups(self):
+        ok, detail = mod.compare_group("effective_total_xp", 55, 55)
+        self.assertTrue(ok, detail)
+        ok, _ = mod.compare_group("effective_total_xp", 55, 54)
+        self.assertFalse(ok)
+        ok, _ = mod.compare_group("is_fam_overkill", True, 1)
+        self.assertFalse(ok)
+
+    def test_calc_victory_coin_
+... [truncated 1127 chars]
+~~~~
+
+
+## 70. SYNTHETIC (seq 717, 2027-01-01T08:40:28Z)
+
+<background-result kind="shell" id="sh_2d06807b9001XdihKp6C3sg6qn" state="completed" command="cd C:\dgps4-a38; ctest --test-dir work\a38_r2_build --output-on-failure -j 8 > work\a38_r2_ctest.log 2>&1; "ctest_exit=$LASTEXITCODE"; Get-Content work\a38_r2_ctest.log -Tail 6">
+ctest_exit=0
+
+Label Time Summary:
+platform    =   2.79 sec*proc (7 tests)
+unit        =   2.79 sec*proc (7 tests)
+
+Total Test time (real) =  14.36 sec
+
+</background-result>
+
+
+## 71. ASSISTANT (seq 718, 2027-01-01T08:40:28Z)
+
+### Reasoning
+
+ctest exit 0. Need the pass count line: grep "tests passed" in log.
+
+Now implement the differential tool + UI harness. Let me write:
+
+1. `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` — standalone executable:
+   - Reads lines from stdin: `id<TAB>has_gi<TAB>has_subsystem<TAB>f3f0<TAB>f1b7<TAB>f1d4<TAB>f1b5<TAB>demo` (or spaces). Let's use space-separated with id as first token; flags as integers.
+   - Calls `dg::scoring_ui::recovered::get_retry_open_level_options(...)` — need exact namespace. Check header namespace in recovered_result_composition.h.
+   - Outputs one JSON line? Simpler TSV: `id<TAB>len<TAB>string`? Strings contain only `=?...` characters, no tabs. Output `id\tresult\n`; python splits on first tab. But empty result → line `id\t\n`, split('\t',1) fine. That avoids needing JSON escaping. Actually to mirror gameplay harness output schema, we can print `{"id":...,"output":...}` manually (id has no quotes, output has only ASCII letters/=/?). Simpler TSV is robust. Python tool can have two parser paths. Let's use JSONL-ish minimal: print `id\t<output>`.
+
+   Namespace check needed. Let me look at header top/bottom.
+
+2. Add target in `tests/scoring_ui/CMakeLists.txt`:
+```cmake
+# fix12 agent-38: differential conformance harness for the scoring_ui copy of
+# GetRetryOpenLevelOptions (driven by tools/parity/fix12_agent38_retry_cpp_vs_exe.py).
+add_executable(dg_fix12_agent38_retry_ui_harness fix12_agent38_retry_ui_harness.cpp)
+target_link_libraries(dg_fix12_agent38_retry_ui_harness PRIVATE dg_scoring_ui dg_warnings)
+target_compile_features(dg_fix12_agent38_retry_ui_harness PRIVATE cxx_std_17)
+set_target_properties(dg_fix12_agent38_retry_ui_harness PROPERTIES CXX_EXTENSIONS OFF)
+```
+No add_test needed since it's a stdin-driven harness. Should I guard with `if(NOT DG_TARGET_PS4)`? It's a host verification harness; building for PS4 follows same pattern as other test executables in tests dir (all built regardless? they add test only if not PS4). Adding executable unconditionally is fine, harmless. Check whether tests/scoring_ui/CMakeLists.txt is inside top-level tests subdir only built when DG_BUILD_TESTS=ON; yes.
+
+3. Python tool `tools/parity/fix12_agent38_retry_cpp_vs_exe.py`:
+   - Loads round-1 emulator module from `tools/rev/fix12_agent38_retry_open_level_options_emulation.py` via importlib.
+   - CLI args: `--exe` (default DEFAULT_EXE), `--gameplay-harness` (path to dg_p16_agent5_scoring_conformance.exe), `--ui-harness` (path to dg_fix12_agent38_retry_ui_harness.exe), `--out` (evidence dir or file).
+   - Verify pin (size+sha256).
+   - Build EMU once and run grids: canonical (192) and extended (1600) — create rows via `em.collect_row`. Note: collect_row takes (emu, has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5) and row contains expected (Python model) and observed (exe). Use `observed` as oracle.
+   - Build vectors list [{id, runner:"get_retry_open_level_options", inputs:{...}}]. IDs like `canon_0000`, `ext_0000`.
+   - Write grid vectors JSON into `--work-dir` (temp) OR directly pipe? Harness requires file path. Use `tempfile.TemporaryDirectory`.
+   - Run gameplay harness with `--vectors grid.json`, parse stdout lines as JSON (each record object with id/runner/output or error). Map id→output; error → mismatch.
+   - Run UI harness with stdin lines; parse.
+   - Compare each row: `row["observed"]` vs gameplay output vs ui output. Also record the python model expectation check (expected vs observed already validated round 1; include `exe_vs_model_mismatches` count for completeness).
+   - Summarize counts by result per grid, by mismatch kind, samples of mismatch (first 5).
+   - Evidence JSON (small): probe name, verdict, exe pin, harness info (maybe path basenames + sha256 of harnesses? Nice for pinning candidate build), grids (rows, mismatch counts, counts_by_result), total rows = 1792, cross-impl agreement count (gameplay vs ui vs exe), checks. Also include vector-grid sha256 (sorted canonical JSON of inputs) but not full rows to keep size small.
+   - Print concise stdout summary; write evidence JSON and stdout file when `--out` is a dir (mirroring round-1: evidence dir default `reports/evidence/fix12/agent38`).
+
+   Comparison normalization: gameplay harness output is JSON string via json.dumps? JsonValue string output: `"output":"From=NewGame?"`. Parse JSON line → output should be str. UI output raw string. Compare exact equality.
+
+4. Test file `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` (unittest style, runnable by pytest and ctest? tests/parity tests are run by pytest; is there a ctest that runs all tests/parity? `ctest` has dg_runtime_parity_trace_python_tests only maybe. pytest tests/parity collects them. I'll run pytest on my test file.)
+   Tests:
+   - Pure helpers: `build_grid_rows`? To test without exe, keep pure functions in tool: `expected_grids()` returning input specs; `compare_outputs(rows, gameplay_map, ui_map)` → summary; `canonical_vector_id`.
+   - Check evidence file JSON matches schema & expected verdict PASS, totals 1792, mismatch 0, counts by result per grid (canonical: {"":23,"From=Continue?":20,"From=NewGame?":149}; extended from evidence: {"":215,"From=Continue?":576,"From=NewGame?":809} — note these extended counts from round-1; expect same since same grid).
+   - Check tool constants pin hash/size match p07/evidence.
+   - Check C++ sources actually contain expected branch ordering? Maybe a source-level static check test: read `src/gameplay/scoring_recovered.cpp` and `src/scoring_ui/recovered_result_composition.cpp` to assert F6 order (continue before block, byte masks). Could be brittle; instead the differential is the real check. Keep evidence test + pure comparison test + maybe `test_harness_vectors_schema`.
+   - Also test that `challenge_check` mask semantics? not needed.
+
+Let me check namespace of scoring_ui functions and the harness include. Also check top-level CMake tests/scoring_ui inclusion and target `dg_warnings` availability (used by existing targets in same file, fine).
+
+Let me view header lines 1-40 & around namespace declarations.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Get-Content src\\scoring_ui\\recovered_result_composition.h -TotalCount 45; \"=== namespace lines\"; Select-String -Path src\\scoring_ui\\recovered_result_composition.h -Pattern '^namespace|^\\}  // namespace' | ForEach-Object { \"$($_.LineNumber): $($_.Line)\" }; Select-String -Path src\\scoring_ui\\recovered_result_composition.cpp -Pattern '^namespace|^\\}  // namespace' | ForEach-Object { \"$($_.LineNumber): $($_.Line)\" }; \"=== ctest summary\"; Select-String -Path ..\\work\\a38_r2_ctest.log -Pattern 'tests passed|tests failed' | ForEach-Object { $_.Line.Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+// Recovered result-screen composition (task p16, helper agent-48).
+//
+// Native result-screen logic recovered from the shipping UE 5.8 executable
+// (PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe) and documented in
+// docs/gameplay/scoring_recovered.md, tools/gameplay/p07_scoring_model.py and
+// analysis/gameplay/scoring_vectors.json. Every routine below mirrors the
+// recovered native behaviour and the p07 reference vectors:
+//
+//   * CalcDrinkDeckBonus 0x144decde0                     (H8 / U09)
+//   * MakeSignedNumberText 0x144e57270                   (U18)
+//   * GetExcessAlcohol 0x144daa4d0 / IsFamOverkill
+//     0x144df26b0                                        (H9 / U10)
+//   * BCS_OverkillBonusWidget ctor 0x144d0f480,
+//     OnPaint 0x144e75a80, ShowStart 0x144e762c0,
+//     Hide 0x144e76320, SetText 0x144e76380,
+//     Tick 0x144e76130, ShowOverkillBonus 0x144d8a290,
+//     HideOverkillBonus 0x144d8a200                      (H9 / U10)
+//   * ResolveRetryButtonText 0x144e65ec0,
+//     IsLevelUpOnly 0x144d23aa0, SetLevelUpOnly 0x144e65f50,
+//     ChallengeCheck 0x144e0c370,
+//     GetRetryOpenLevelOptions 0x144e65a70               (U16)
+//   * WB_Coin On Update Coin / Tick                      (U12)
+//   * WB_MainGame_Board_Score CountUpPlayRate algebra    (U13)
+//   * Result-screen EventScript composition              (H10 / U14 / U16)
+//
+// Open blockers are kept explicit:
+//   B_BOARD_DURATION   - source/CDO value of AlcoholUpdateEffectDuration is
+//                        unresolved; only the algebra and 1.0 fallback are
+//                        modelled.
+//   B_OVERKILL_RUNTIME - live Overkill visibility/timeline on a true overkill
+//                        win has not been captured; the static state machine
+//                        is exact per the H9/U10 vectors.
+//   B_SHOW_GROWTH_LEFT - body of ShowGrowthScreenLeftOnly is not decoded.
+//   B_COIN_END_SEMANTIC- static End() bytecode (In PingPong 2.0) is modelled;
+//                        live visual intent is unverified.
+#pragma once
+
+#include <array>
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace dg::scoring_ui::recovered {
+=== namespace lines
+45: namespace dg::scoring_ui::recovered {
+352: }  // namespace dg::scoring_ui::recovered
+18: namespace dg::scoring_ui::recovered {
+20: namespace {
+154: }  // namespace
+661: }  // namespace dg::scoring_ui::recovered
+=== ctest summary
+100% tests passed, 0 tests failed out of 201
+
+~~~~
+
+
+## 72. ASSISTANT (seq 728, 2027-01-01T08:40:42Z)
+
+### Reasoning
+
+Great: ctest 201/201 pass on the merged candidate branch.
+
+Now write the harness cpp, CMake edit, Python tool, test, run, evidence.
+
+Let me design the UI harness:
+
+```cpp
+// fix12 agent-38: stdin-driven differential harness for the scoring_ui copy of
+// GetRetryOpenLevelOptions (0x144e65a70).  Driven by
+// tools/parity/fix12_agent38_retry_cpp_vs_exe.py to compare the shipped
+// dg_scoring_ui implementation against the Unicorn-emulated original exe.
+//
+// Input (stdin, one row per line, 8 whitespace-separated fields):
+//   <id> <has_gi> <has_subsystem> <f3f0> <f1b7> <f1d4> <f1b5> <demo>
+// Output (stdout, one row per line):
+//   <id>\t<result string>
+#include <cstdint>
+#include <iostream>
+#include <sstream>
+#include <string>
+
+#include "scoring_ui/recovered_result_composition.h"
+
+int main() {
+  std::string line;
+  while (std::getline(std::cin, line)) {
+    if (line.empty()) continue;
+    std::istringstream in(line);
+    std::string id;
+    long long has_gi=0, has_sub=0, f3f0=0, f1b7=0, f1d4=0, f1b5=0, demo=0;
+    if (!(in >> id >> has_gi >> has_sub >> f3f0 >> f1b7 >> f1d4 >> f1b5 >> demo)) {
+      std::cerr << "malformed input row: " << line << "\n";
+      return 2;
+    }
+    const std::string out = dg::scoring_ui::recovered::get_retry_open_level_options(
+        has_gi != 0, has_sub != 0, static_cast<std::int32_t>(f3f0),
+        static_cast<std::int32_t>(f1b7), static_cast<std::int32_t>(f1d4),
+        static_cast<std::int32_t>(f1b5), demo != 0);
+    std::cout << id << '\t' << out << '\n';
+  }
+  return 0;
+}
+```
+
+CMake addition in tests/scoring_ui/CMakeLists.txt. Check if tests/scoring_ui CMakeLists appears after dg_scoring_ui target defined — top-level adds src before tests, yes.
+
+Python tool details:
+
+Constants:
+- PINNED_EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+- PINNED_EXE_SIZE = 151393064
+- DEFAULT_EXE path as in round-1 tool
+- REPO_ROOT = Path(__file__).resolve().parents[2]
+- import emulator module: path = REPO_ROOT/"tools"/"rev"/"fix12_agent38_retry_open_level_options_emulation.py"; name "fix12_agent38_retry_exe_emu".
+- `canonical_inputs()` generator yields tuples (has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5) exactly in round-1 order.
+- `extended_inputs()` same as round-1.
+- `row_to_inputs(row)` mapping to runner JSON: note runner uses keys: has_gi(bool), has_subsystem(bool), challenge_flag_3f0(int), continue_flag_1b7(int), flag_1d4(int), flag_1b5(int), demo_build(bool). Runner `req_ll` accepts numbers; `opt_bool` truthy. Use JSON booleans/ints.
+- `build_vector_document(rows)` returns `{"schema":"dgps4.fix12.agent38.retry-grid.v1", "vectors":[...]}`.
+- `run_gameplay_harness(exe_path, vectors_path)` → subprocess.run([...], capture_output=True, text=True, encoding="utf-8"), parse each line json.loads; map id → output or error marker; also count emitted lines.
+- `run_ui_harness(exe_path, rows)` → build stdin lines, subprocess.run, parse lines split("\t", 1).
+- `compare_rows(rows, gameplay, ui)` → dict with mismatches list (list of dicts with grid,id,inputs,exe,gameplay,ui), exe_vs_model mismatches, counts.
+
+Compare:
+For each row with a `grid` tag:
+- exe = row["observed"]
+- gp = gameplay.get(id) (string) else None with error info
+- ui = ui.get(id)
+- mismatch if gp != exe or ui != exe. Track `exe_vs_model` row["expected"] != exe (should be 0).
+- counts_by_result per grid from exe (and confirm gp/ui distribution equal when zero mismatches).
+
+Summary fields:
+```
+{
+ "probe": "fix12_agent38_retry_cpp_vs_exe",
+ "verdict": "PASS"/"FAIL",
+ "exe": {path,size,sha256,pin_ok},
+ "harnesses": {"gameplay": {"path":..., "sha256":..., "vectors_sha256":..., "emitted": N, "returncode":0}, "scoring_ui": {...}},
+ "oracle": {"source": "Unicorn emulation of original exe 0x144e65a70 (fix12_agent38_retry_open_level_options_emulation.py)"},
+ "grids": {"canonical": {"rows":192, "gameplay_mismatches":0, "scoring_ui_mismatches":0, "exe_vs_python_model_mismatches":0, "counts_by_result": {...}}, "extended": {...}},
+ "totals": {"rows":1792, "gameplay_mismatches":0, "scoring_ui_mismatches":0, "exe_vs_python_model_mismatches":0},
+ "mismatch_samples": [],
+ "checks": {...},
+}
+```
+
+Note harness sha256 changes each build (paths/timestamps?), MinGW builds are deterministic generally? Doesn't matter, record sha256 as evidence of the exact candidate binary tested (helps pin the candidate). Also record `candidate_branch`? can't know reliably; skip or pass via optional `--label`.
+
+Output path handling: `--out` default `reports/evidence/fix12/agent38` dir; write `retry_cpp_vs_exe.json` + `retry_cpp_vs_exe_stdout.txt`? Printing stdout and capturing via shell redirect may be simpler; but tool can write both. Round-1 evidence has `retry_open_level_options_emulation.json` + `_stdout.txt`. I'll follow same naming: tool writes JSON only and prints summary; I'll capture stdout to `_stdout.txt` via tee (PowerShell `Tee-Object`). Actually to keep consistent, let the tool itself write stdout file? No—round-1 stdout file exists probably captured manually. I'll capture through `python ... *> file` and also display by reading. Or implement optional `--stdout-file`? Simpler: write summary lines to a list, print, and if outdir given (always) write both JSON and `retry_cpp_vs_exe_stdout.txt`. That guarantees consistency. Good.
+
+Wait: Keep `--out` semantics as directory like round-1 tool. Also `--work-dir` optional to persist vectors file? To avoid committing the vectors file (size ~1792*150B ≈ 270KB, derived values only — probably fine to omit; evidence tool regenerates deterministically). Keep vectors in temp dir, delete after run; record its sha256.
+
+Emulation runtime ~0.3s per grid, total ~1s. Harness runs fast.
+
+Test file: `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` using unittest:
+- load tool module via importlib (note: tool imports emulator? Only inside functions, so module import safe without unicorn? top-level imports: argparse, hashlib, importlib.util, json, os, subprocess, sys, tempfile, pathlib. The emulator module import happens inside `load_emulator()` function when invoked; pure tests won't require unicorn. Good—keep emulator import lazy.)
+- Tests:
+  1. `test_grid_sizes_and_order`: canonical_inputs count 192, extended 1600, first/last tuples, unique.
+  2. `test_vector_document_schema`: build from fake rows, check keys and runner name and inputs mapping; ensure booleans and ints types.
+  3. `test_compare_rows_detects_mismatches`: synthetic rows with matching/mismatching gameplay/ui outputs, verify counts and samples.
+  4. `test_committed_evidence`: load `reports/evidence/fix12/agent38/retry_cpp_vs_exe.json`; assert probe, verdict PASS, exe sha256/size pin, grids rows 192/1600, counts_by_result expected, zero mismatches, harness emitted counts equal rows, ui/gameplay zero mismatches, totals rows 1792. Ensure evidence exists (we'll generate before committing).
+  5. Maybe `test_evidence_oracle_matches_round1_counts`: compare counts with `retry_open_level_options_emulation.json` canonical/extended counts_by_result. Nice cross-check.
+
+Also maybe include source static test ensuring both implementations exist & mask order? Could add a light test:
+```
+def test_cpp_implementations_share_f6_precedence(self):
+    for rel in ("src/gameplay/scoring_recovered.cpp", "src/scoring_ui/recovered_result_composition.cpp"):
+        src = (REPO/rel).read_text(...)
+        # continue check before flag_1d4/flag_1b5 block check
+```
+This is brittle; the differential is the real check. Skip.
+
+After generating evidence and tests, run pytest on the new test and the parity suite on my merged branch (or at least new test + existing fix12 tests). Earlier I ran pytest tests/parity tests/gameplay: all passed except test_p17_agent36_bcs_state_handlers (probe regenerates byte-exact failing) — that's a pre-existing failure on the merged candidate from a36 probe? Actually earlier output showed `FAILED ... P17Agent36BcsStateTest.test_probe_check_regenerates_byte_exact`. That's an existing issue in the merged candidate branch (a43 merged tree); note it in report as observed pre-existing (not related to my slice; maybe CRLF issue mentioned in a2's note "fix agent46 CRLF/LF probe hash + agent21"). Wait a43's report said 201/201 ctest only, not pytest. My run of pytest tests/parity tests/gameplay earlier had F on that one test. Let me verify whether that failure reproduces and is unrelated (likely a pinned hash in the candidate branch stale for a36 probe from another branch? It's on the merged tree). Worth noting honestly in report; not fixing (out of scope). Actually check: test file `tests/parity/test_p17_agent36_bcs_state_handlers.py` — probe `--check` regenerates byte exact; failing might be due to CRLF checkout (git autocrlf false here). I'll check quickly later.
+
+Also my branch is merged with a43 @ 1406a37c; but newer candidates may exist (agent-42 board note describes a newer integrated F1/F2 candidate, but no remote ref found under agent-42/help-fix12). Since a42 branch not pushed, can't use. Should I try merge newer helper branches a10 (6b2d48c2 F2 polarity), a18 (8898db4e F5)? The owner branch may merge them later. For my differential evidence, the relevant implementation (F6 + scoring_ui) is already in a43. Testing on the latest integrated candidate `1406a37c` is legitimate; note commit tested. Merging more branches risks conflicts/time. Keep a43 base.
+
+One more consideration: report file `repo/reports/helpers/fix12-agent-38.md` currently round-1 content; I should append "## Round 2 ..." sections while preserving required sections. The report gate requires `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps` — already present; append round-2 section with subsections and update Summary with round-2 summary. Keep >= 900 bytes obviously.
+
+Let's write files now. First harness cpp + CMake edit.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "// fix12 agent-38: stdin-driven differential harness for the scoring_ui copy of\n// GetRetryOpenLevelOptions (original exe 0x144e65a70, FastCall thunk).\n//\n// The shipped tree carries TWO independent C++ implementations of the F6\n// contract: src/gameplay/scoring_recovered.cpp (the gameplay/session source of\n// truth) and src/scoring_ui/recovered_result_composition.cpp (the r17 result\n// UI copy).  The gameplay copy can be driven through\n// dg_p16_agent5_scoring_conformance; this tiny harness exposes the scoring_ui\n// copy with the same inputs so tools/parity/fix12_agent38_retry_cpp_vs_exe.py\n// can differential-test BOTH against the Unicorn-emulated original exe across\n// the full 192-row canonical grid and 1600-row extended edge grid.\n//\n// Input (stdin, one row per line, 8 whitespace-separated fields):\n//   <id> <has_gi> <has_subsystem> <f3f0> <f1b7> <f1d4> <f1b5> <demo>\n// Output (stdout, one row per line):\n//   <id>\\t<result string>\n// Exit codes: 0 ok, 2 malformed input row / stream error.\n#include <cstdint>\n#include <iostream>\n#include <sstream>\n#include <string>\n\n#include \"scoring_ui/recovered_result_composition.h\"\n\nint main() {\n  std::ios::sync_with_stdio(false);\n  std::string line;\n  std::size_t rows = 0;\n  while (std::getline(std::cin, line)) {\n    if (!line.empty() && line.back() == '\\r') line.pop_back();\n    if (line.empty()) continue;\n    std::istringstream in(line);\n    std::string id;\n    long long has_gi = 0, has_sub = 0, f3f0 = 0, f1b7 = 0, f1d4 = 0, f1b5 = 0,\n              demo = 0;\n    if (!(in >> id >> has_gi >> has_sub >> f3f0 >> f1b7 >> f1d4 >> f1b5 >> demo)) {\n      std::cerr << \"malformed input row: \" << line << \"\\n\";\n      return 2;\n    }\n    const std::string out = dg::scoring_ui::recovered::get_retry_open_level_options(\n        has_gi != 0, has_sub != 0, static_cast<std::int32_t>(f3f0),\n        static_cast<std::int32_t>(f1b7), static_cast<std::int32_t>(f1d4),\n        static_cast<std::int32_t>(f1b5), demo != 0);\n    std::cout << id << '\\t' << out << '\\n';\n    ++rows;\n  }\n  if (!std::cin.eof()) {\n    std::cerr << \"stdin read error after \" << rows << \" rows\\n\";\n    return 2;\n  }\n  std::cout.flush();\n  return 0;\n}\n", "path": "C:\\dgps4-a38\\repo\\tests\\scoring_ui\\fix12_agent38_retry_ui_harness.cpp"}
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: repo/tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp
+~~~~
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "# fix12 agent-38: stdin-driven harness exposing the scoring_ui copy of\n# GetRetryOpenLevelOptions (0x144e65a70) for differential conformance against\n# the Unicorn-emulated original exe (tools/parity/fix12_agent38_retry_cpp_vs_exe.py).\nadd_executable(dg_fix12_agent38_retry_ui_harness fix12_agent38_retry_ui_harness.cpp)\ntarget_link_libraries(dg_fix12_agent38_retry_ui_harness PRIVATE dg_scoring_ui dg_warnings)\ntarget_compile_features(dg_fix12_agent38_retry_ui_harness PRIVATE cxx_std_17)\nset_target_properties(dg_fix12_agent38_retry_ui_harness PROPERTIES CXX_EXTENSIONS OFF)\n\nif(NOT DG_TARGET_PS4)\n  add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck\n           COMMAND dg_scoring_ui_p16_agent7_crosscheck)", "oldString": "if(NOT DG_TARGET_PS4)\n  add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck\n           COMMAND dg_scoring_ui_p16_agent7_crosscheck)", "path": "C:\\dgps4-a38\\repo\\tests\\scoring_ui\\CMakeLists.txt"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/tests/scoring_ui/CMakeLists.txt (1 replacement)
+~~~~
+
+
+## 73. ASSISTANT (seq 742, 2027-01-01T08:41:05Z)
+
+### Reasoning
+
+Now write the Python tool. Let me carefully implement and keep pure functions importable without unicorn.
+
+Check how round-1 tool defines module constants/classes: `PE`, `Emu`, `collect_row`, `IMPL`, `PIN_SIZE`, `PIN_SHA256`, `DEFAULT_EXE`. I'll import via importlib. Note `PE(exe)` loads entire 151MB file; fine.
+
+Implementation of grid generation must ensure order matches round-1 tool (for counts etc.):
+
+canonical:
+```
+for has_gi in (0, 1):
+  for has_sub in (0, 1):
+    for demo in (0, 1):
+      for f3f0 in (0, 1, 2):
+        for f1b7 in (0, 1):
+          for f1d4 in (0, 1):
+            for f1b5 in (0, 1):
+```
+tuple order for collect_row: (has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5).
+
+extended:
+```
+for has_sub in (0, 1):
+  for demo in (0, 1):
+    for f3f0 in (0, 1, 2, 0x80, 0xFF):
+      for f1b7 in (0, 1, 0x7F, 0x80, 0xFF):
+        for f1d4 in (0, 1, 0x80, 0xFF):
+          for f1b5 in (0, 1, 0x80, 0xFF):
+```
+has_gi=1.
+
+Vector inputs mapping:
+```
+{"has_gi": bool(has_gi), "has_subsystem": bool(has_sub), "challenge_flag_3f0": f3f0, "continue_flag_1b7": f1b7, "flag_1d4": f1d4, "flag_1b5": f1b5, "demo_build": bool(demo)}
+```
+Wait: does JSON runner treat `has_gi` with opt_bool truthy — fine. Does `req_ll` accept ints — check ll_of handles Number; yes.
+
+UI harness input lines: `id has_gi has_sub f3f0 f1b7 f1d4 f1b5 demo` ints.
+
+IDs: `canon_0000` ... `ext_0000` ... . Actually sortable unique.
+
+compare function:
+```
+def compare_rows(rows, gameplay_outputs, ui_outputs):
+    # gameplay_outputs: dict id -> {"output": value} or {"error": msg}
+```
+Let's define parse of gameplay stdout:
+```
+def parse_gameplay_stdout(text):
+    out = {}
+    errors = []
+    for ln, line in enumerate(text.splitlines(), 1):
+        line=line.strip()
+        if not line: continue
+        try: rec=json.loads(line)
+        except Exception as e: errors.append(...); continue
+        rid = rec.get("id")
+        if not isinstance(rid,str): errors.append(...); continue
+        if rid in out or rid in errs: errors duplicate...
+        if "output" in rec and "error" not in rec: out[rid] = rec["output"]
+        elif "error" in rec: errs[rid] = rec["error"]
+        else: errs[rid] = "no output/error key"
+    return out, errs, errors
+```
+UI parse: split first tab → out[id]=rest; record malformed lines.
+
+Comparison:
+```
+def evaluate(rows, gameplay, gameplay_errors, ui, ui_errors):
+    mismatch=[]
+    model_mismatch=[]
+    per_grid = {g: {"rows":0,"gameplay_mismatches":0,"scoring_ui_mismatches":0,"exe_vs_python_model_mismatches":0,"counts_by_result":{}} for g in ("canonical","extended")}
+    for row in rows:
+        g=row["grid"]; ...
+        exe=row["observed"]
+        gp = gameplay.get(rid)
+        u = ui.get(rid)
+        gm = (rid in gameplay_errors) or (gp != exe)
+        um = (rid in ui_errors) or (u != exe)
+        mm = row["expected"] != exe
+        ...
+```
+Also handle extra unexpected ids (not needed but check counts emitted == rows).
+
+Return dict with `mismatches` (list of detail dicts), counts etc.
+
+The evidence checks:
+- pin_ok
+- emulation canonical/extended mismatches? Round-1 already validated, but tool recomputes via collect_row; row["errors"] should be empty; count row errors as oracle schema errors → include check `oracle_row_errors == 0`.
+- gameplay emitted rows == total rows, returncode 0, no parse errors, no duplicate ids, no gameplay mismatches.
+- scoring_ui returncode 0, rows == total, no parse errors, no mismatches.
+- exe_vs_model 0.
+
+Evidence structure:
+
+```
+{
+ "probe": "fix12_agent38_retry_cpp_vs_exe",
+ "verdict": verdict,
+ "exe": {"path": str, "size":, "sha256":, "pin_ok": bool},
+ "oracle": {"tool": "tools/rev/fix12_agent38_retry_open_level_options_emulation.py", "entry_va": "0x144e65a70", ...},
+ "candidate_harnesses": {
+   "gameplay": {"path":..., "sha256":..., "runner":"dg_p16_agent5_scoring_conformance --vectors", "emitted":N, "returncode":0},
+   "scoring_ui": {"path":..., "sha256":..., "mode":"stdin rows", "emitted":N, "returncode":0}
+ },
+ "grid_vectors": {"canonical_rows":192,"extended_rows":1600,"vectors_json_sha256": sha},
+ "grids": {
+    "canonical": {"grid":"...","rows":192,"gameplay_mismatches":0,"scoring_ui_mismatches":0,"exe_vs_python_model_mismatches":0,"counts_by_result":{...}},
+    "extended": {...}
+ },
+ "totals": {"rows":1792,"gameplay_mismatches":0,"scoring_ui_mismatches":0,"exe_vs_python_model_mismatches":0,"oracle_row_errors":0},
+ "mismatch_samples": [...first 10...],
+ "checks": {...}
+}
+```
+Note `vectors_json_sha256` — deterministic JSON serialization with `sort_keys=True, separators=(",", ":")`. Harness written file exactly that so hash matches file hash. Compute sha256 of the written bytes.
+
+Version info: `sys.version`, `unicorn.__version__`, maybe harness sha256.
+
+Note `pe.data` 151MB plus emulator builds memory maps; fine.
+
+Let me write the tool.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "#!/usr/bin/env python3\n\"\"\"fix12 helper agent-38 round 2: differential conformance of the shipped C++\nGetRetryOpenLevelOptions implementations against the original exe.\n\nWhy this exists\n---------------\n* Round 1 (``tools/rev/fix12_agent38_retry_open_level_options_emulation.py``)\n  executed the original Shipping exe function ``0x144e65a70`` in Unicorn over\n  a 192-row canonical grid and a 1600-row extended edge grid and compared the\n  exe output with the Python truth table (0 mismatches, 1600/1600 + 192/192).\n* ``tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py`` closes the\n  C++-vs-exe gap for 14 scoring groups, but its GROUP_RUNNERS map does NOT\n  include ``get_retry_open_level_options`` or ``challenge_check`` (verified:\n  ``reports/evidence/fix12/agent43/cpp_probe43_results.json`` mentions neither).\n* The committed corpus has only 10 ``get_retry_open_level_options`` vectors and\n  the C++ tests exercise a 32-row truth table.  The shipped tree also carries\n  TWO independent C++ copies of the F6 contract:\n    - ``src/gameplay/scoring_recovered.cpp`` (gameplay/session source of truth;\n      driveable via ``dg_p16_agent5_scoring_conformance --vectors``)\n    - ``src/scoring_ui/recovered_result_composition.cpp`` (r17 result UI copy;\n      driveable via ``dg_fix12_agent38_retry_ui_harness``)\n\nThis tool (re)emulates the original exe over both grids and compares the exact\nstring returned by EACH shipped C++ implementation, row by row, against the\nemulated exe output (and records the Python model agreement).  No exe bytes are\nstored; only derived outputs, counts and hashes are written to evidence.\n\nUsage:\n  python tools/parity/fix12_agent38_retry_cpp_vs_exe.py \\\n      --gameplay-harness build/tests/gameplay/dg_p16_agent5_scoring_conformance.exe \\\n      --ui-harness build/bin/dg_fix12_agent38_retry_ui_harness.exe \\\n      --out reports/evidence/fix12/agent38\nOptional: --exe <pinned original exe> (default C:/dgps4-cache/original/...).\nExit code 0 on PASS, 1 on FAIL, 2 on missing dependency / harness.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport importlib.util\nimport json\nimport subprocess\nimport sys\nimport tempfile\nimport time\nfrom pathlib import Path\n\nREPO_ROOT = Path(__file__).resolve().parents[2]\nEMU_TOOL = (\n    REPO_ROOT\n    / \"tools\"\n    / \"rev\"\n    / \"fix12_agent38_retry_open_level_options_emulation.py\"\n)\nDEFAULT_EXE = (\n    \"C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/\"\n    \"PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\"\n)\nPINNED_EXE_SHA256 = (\n    \"9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082\"\n)\nPINNED_EXE_SIZE = 151393064\nRUNNER = \"get_retry_open_level_options\"\nPROBE_NAME = \"fix12_agent38_retry_cpp_vs_exe\"\n\nCANONICAL_GRID = (\n    \"has_gi(2) x has_subsystem(2) x demo_build(2) x f3f0{0,1,2} x \"\n    \"f1b7{0,1} x f1d4{0,1} x f1b5{0,1}\"\n)\nEXTENDED_GRID = (\n    \"has_gi=1 x has_subsystem{0,1} x demo_build{0,1} x \"\n    \"f3f0{0,1,2,0x80,0xFF} x f1b7{0,1,0x7F,0x80,0xFF} x \"\n    \"f1d4{0,1,0x80,0xFF} x f1b5{0,1,0x80,0xFF}\"\n)\n\n\ndef sha256_bytes(data: bytes) -> str:\n    return hashlib.sha256(data).hexdigest()\n\n\ndef sha256_file(path: Path) -> str:\n    h = hashlib.sha256()\n    with path.open(\"rb\") as fh:\n        for chunk in iter(lambda: fh.read(1 << 20), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\n\ndef _row_tuple_to_inputs(t: tuple[int, int, int, int, int, int, int]) -> dict:\n    \"\"\"(has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5) -> runner inputs.\"\"\"\n    has_gi, has_sub, demo, f3f0, f1b7, f1d4, f1b5 = t\n    return {\n        \"has_gi\": bool(has_gi),\n        \"has_subsystem\": bool(has_sub),\n        \"challenge_flag_3f0\": int(f3f0),\n        \"continue_flag_1b7\": int(f1b7),\n        \"flag_1d4\": int(f1d4),\n        \"flag_1b5\": int(f1b5),\n        \"demo_build\": bool(demo),\n    }\n\n\ndef canonic
+... [truncated 18338 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: repo/tools/parity/fix12_agent38_retry_cpp_vs_exe.py
+~~~~
+
+
+## 74. ASSISTANT (seq 752, 2027-01-01T08:41:36Z)
+
+### Reasoning
+
+Now reconfigure/build the new harness target in work/a38_r2_build, then run the differential tool. Build only the new target: `cmake --build work/a38_r2_build --target dg_fix12_agent38_retry_ui_harness -j 8`. CMake auto-reconfigures since CMakeLists changed. Then run tool.
+
+Check paths of binaries: gameplay harness at `work/a38_r2_build/bin/dg_p16_agent5_scoring_conformance.exe`; UI harness likely `work/a38_r2_build/bin/dg_fix12_agent38_retry_ui_harness.exe` (check CMAKE_RUNTIME_OUTPUT_DIRECTORY). Let's build.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; cmake --build work\\a38_r2_build --target dg_fix12_agent38_retry_ui_harness dg_p16_agent5_scoring_conformance -j 8 2>&1 | Select-Object -Last 8; Get-ChildItem work\\a38_r2_build\\bin -Filter '*agent38*' | Select-Object Name,Length; Get-ChildItem work\\a38_r2_build -Recurse -Filter 'dg_fix12_agent38_retry_ui_harness.exe' | Select-Object FullName", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (1.0s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/dgps4-a38/work/a38_r2_build
+[0/4] Re-checking globbed directories...
+[1/5] Building CXX object tests/scoring_ui/CMakeFiles/dg_fix12_agent38_retry_ui_harness.dir/fix12_agent38_retry_ui_harness.cpp.obj
+[2/5] Linking CXX executable bin\dg_fix12_agent38_retry_ui_harness.exe
+
+Name                                  Length
+----                                  ------
+dg_fix12_agent38_retry_ui_harness.exe  99141
+                                           1
+
+
+~~~~
+
+
+## 75. ASSISTANT (seq 762, 2027-01-01T08:41:40Z)
+
+### Reasoning
+
+Built. Now run the differential tool against both harnesses on the candidate build (`work/a38_r2_build/bin/dg_p16_agent5_scoring_conformance.exe` and `dg_fix12_agent38_retry_ui_harness.exe`), output to repo reports/evidence/fix12/agent38.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -X utf8 tools\\parity\\fix12_agent38_retry_cpp_vs_exe.py --gameplay-harness C:\\dgps4-a38\\work\\a38_r2_build\\bin\\dg_p16_agent5_scoring_conformance.exe --ui-harness C:\\dgps4-a38\\work\\a38_r2_build\\bin\\dg_fix12_agent38_retry_ui_harness.exe --out C:\\dgps4-a38\\repo\\reports\\evidence\\fix12\\agent38 2>&1 | Select-Object -Last 25; \"exit=$LASTEXITCODE\"", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 pin_ok True
+grid rows canonical 192 extended 1600 total 1792 oracle_row_errors 0
+gameplay harness dg_p16_agent5_scoring_conformance.exe sha256 5d1b7b7cfd547aa9b6a6a40c7c51b09ceee96a158561be3ff538057b0f883539 rc 0 emitted 1792 parse_issues 0
+scoring_ui harness dg_fix12_agent38_retry_ui_harness.exe sha256 12ecff692433fa9a40265b662315660b0c2d6d7ec2a75df334cd7d1eb4ec0642 rc 0 emitted 1792 parse_issues 0
+canonical rows 192 gameplay_mismatches 0 scoring_ui_mismatches 0 exe_vs_python_model_mismatches 0 counts {"": 23, "From=Continue?": 20, "From=NewGame?": 149}
+extended rows 1600 gameplay_mismatches 0 scoring_ui_mismatches 0 exe_vs_python_model_mismatches 0 counts {"": 215, "From=Continue?": 576, "From=NewGame?": 809}
+totals {"exe_vs_python_model_mismatches": 0, "gameplay_mismatches": 0, "rows": 1792, "rows_with_any_mismatch": 0, "scoring_ui_mismatches": 0}
+elapsed emulation 0.43s harnesses 0.03s total 0.46s
+verdict PASS evidence C:\dgps4-a38\repo\reports\evidence\fix12\agent38\retry_cpp_vs_exe.json
+exit=0
+
+~~~~
+
+
+## 76. ASSISTANT (seq 772, 2027-01-01T08:41:43Z)
+
+### Reasoning
+
+PASS: 1792 rows, 0 mismatches for gameplay C++, scoring_ui C++, and Python model vs exe emulation.
+
+Now write the pytest test file. Look at how tests/parity are structured (unittest). I'll use unittest with importlib loading tool.
+
+Test content:
+```python
+#!/usr/bin/env python3
+"""Unit tests for tools/parity/fix12_agent38_retry_cpp_vs_exe.py + evidence pins."""
+from __future__ import annotations
+import importlib.util, json, unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+TOOL = REPO / "tools/parity/fix12_agent38_retry_cpp_vs_exe.py"
+EVIDENCE = REPO / "reports/evidence/fix12/agent38/retry_cpp_vs_exe.json"
+ROUND1 = REPO / "reports/evidence/fix12/agent38/retry_open_level_options_emulation.json"
+
+spec = importlib.util.spec_from_file_location("agent38_retry_cpp_vs_exe", TOOL)
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+```
+Tests:
+- Grid sizes/order:
+  - canonical len 192, ids unique, first tuple (0,0,0,0,0,0,0), last (1,1,1,2,1,1,1), inputs mapping bool/int types.
+  - extended len 1600, first tuple (1,0,0,0,0,0,0), last (1,1,1,0xFF,0xFF,0xFF,0xFF).
+  - total 1792.
+- Vector doc: schema/runner/inputs.
+- parse_gameplay_stdout: valid lines, error record, malformed JSON, duplicate id, non-object, missing id.
+- parse_ui_stdout: valid, missing tab, duplicate, empty id.
+- evaluate_rows: matching returns 0 mismatches and counts; mutated gameplay output yields gameplay mismatch and sample; mutated ui yields ui mismatch; model mismatch counts.
+- committed evidence: exists, probe/verdict, exe pin, grids rows/counts, zeros, harnesses emitted 1792, rc 0, grid vectors sha length 64, totals.
+- cross-check with round-1 evidence counts_by_result equal.
+- harness source static: `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` exists and calls `dg::scoring_ui::recovered::get_retry_open_level_options`; CMakeLists has target; evidence references sha256 of harness? Can't verify without binary, just regex 64-hex.
+
+Let me write test.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "#!/usr/bin/env python3\n\"\"\"Unit tests for tools/parity/fix12_agent38_retry_cpp_vs_exe.py.\n\nPure-Python checks (no original exe / build needed) covering the grid/vector\nbuilders, harness output parsers, row comparison, the committed differential\nevidence and its agreement with the round-1 exe-emulation evidence:\n  python -m pytest tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py -q\n\"\"\"\nfrom __future__ import annotations\n\nimport importlib.util\nimport json\nimport unittest\nfrom pathlib import Path\n\nREPO = Path(__file__).resolve().parents[2]\nTOOL = REPO / \"tools\" / \"parity\" / \"fix12_agent38_retry_cpp_vs_exe.py\"\nEVIDENCE = (\n    REPO / \"reports\" / \"evidence\" / \"fix12\" / \"agent38\" / \"retry_cpp_vs_exe.json\"\n)\nROUND1 = (\n    REPO\n    / \"reports\"\n    / \"evidence\"\n    / \"fix12\"\n    / \"agent38\"\n    / \"retry_open_level_options_emulation.json\"\n)\nHARNESS_CPP = (\n    REPO / \"tests\" / \"scoring_ui\" / \"fix12_agent38_retry_ui_harness.cpp\"\n)\nSCORING_UI_CMAKE = REPO / \"tests\" / \"scoring_ui\" / \"CMakeLists.txt\"\n\nspec = importlib.util.spec_from_file_location(\"agent38_retry_cpp_vs_exe\", TOOL)\nmod = importlib.util.module_from_spec(spec)\nassert spec.loader is not None\nspec.loader.exec_module(mod)\n\nHEX64 = set(\"0123456789abcdef\")\n\n\nclass GridTests(unittest.TestCase):\n    def test_canonical_grid(self):\n        entries = mod.canonical_entries()\n        self.assertEqual(len(entries), 192)\n        ids = [e[\"id\"] for e in entries]\n        self.assertEqual(len(set(ids)), 192)\n        self.assertEqual(entries[0][\"tuple\"], (0, 0, 0, 0, 0, 0, 0))\n        self.assertEqual(entries[-1][\"tuple\"], (1, 1, 1, 2, 1, 1, 1))\n        # has_gi=1 canonical rows = 96 (second half of the enumeration).\n        self.assertEqual(sum(1 for e in entries if e[\"tuple\"][0] == 1), 96)\n        self.assertTrue(all(e[\"grid\"] == \"canonical\" for e in entries))\n\n    def test_extended_grid(self):\n        entries = mod.extended_entries()\n        self.assertEqual(len(entries), 1600)\n        ids = [e[\"id\"] for e in entries]\n        self.assertEqual(len(set(ids)), 1600)\n        self.assertEqual(entries[0][\"tuple\"], (1, 0, 0, 0, 0, 0, 0))\n        self.assertEqual(entries[-1][\"tuple\"], (1, 1, 1, 255, 255, 255, 255))\n        self.assertTrue(all(e[\"tuple\"][0] == 1 for e in entries))\n        self.assertTrue(all(e[\"grid\"] == \"extended\" for e in entries))\n\n    def test_inputs_mapping_types(self):\n        e = mod.canonical_entries()[-1]\n        inp = e[\"inputs\"]\n        self.assertIs(inp[\"has_gi\"], True)\n        self.assertIs(inp[\"has_subsystem\"], True)\n        self.assertIs(inp[\"demo_build\"], True)\n        for key in (\"challenge_flag_3f0\", \"continue_flag_1b7\", \"flag_1d4\",\n                    \"flag_1b5\"):\n            self.assertIsInstance(inp[key], int)\n        self.assertNotIsInstance(inp[\"has_gi\"], int)\n        self.assertEqual(inp[\"challenge_flag_3f0\"], 2)\n\n    def test_vector_document(self):\n        entries = mod.canonical_entries()[:3]\n        doc = mod.build_vector_document(entries)\n        self.assertEqual(doc[\"schema\"], \"dgps4.fix12.agent38.retry-grid.v1\")\n        self.assertEqual(len(doc[\"vectors\"]), 3)\n        for entry, vec in zip(entries, doc[\"vectors\"]):\n            self.assertEqual(vec[\"id\"], entry[\"id\"])\n            self.assertEqual(vec[\"runner\"], \"get_retry_open_level_options\")\n            self.assertEqual(vec[\"inputs\"], entry[\"inputs\"])\n\n\nclass ParserTests(unittest.TestCase):\n    def test_gameplay_stdout_ok_error_malformed(self):\n        text = \"\\n\".join([\n            json.dumps({\"id\": \"a\", \"runner\": \"r\", \"output\": \"From=NewGame?\"}),\n            json.dumps({\"id\": \"b\", \"runner\": \"r\", \"output\": \"\"}),\n            json.dumps({\"id\": \"c\", \"runner\": \"r\", \"error\": \"unknown runner\"}),\n            \"not json\",\n            json.dumps({\"runner\"
+... [truncated 9289 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: repo/tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py
+~~~~
+
+
+## 77. ASSISTANT (seq 782, 2027-01-01T08:42:00Z)
+
+### Reasoning
+
+Run the test, and also verify the evidence output files sizes. Also rerun build+ctest for new target? ctest count unchanged (no new add_test). Run the specific pytest.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py -q -p no:cacheprovider 2>&1 | Select-Object -Last 8; Get-ChildItem reports\\evidence\\fix12\\agent38 | Select-Object Name,Length"}
+~~~~
+
+Output:
+
+~~~~
+            self.assertIsInstance(inp[key], int)
+>       self.assertNotIsInstance(inp["has_gi"], int)
+E       AssertionError: True is an instance of <class 'int'>
+
+tests\parity\test_fix12_agent38_retry_cpp_vs_exe.py:73: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py::GridTests::test_inputs_mapping_types
+1 failed, 14 passed in 0.08s
+
+Name                                          Length
+----                                          ------
+progress_subsystem_writers_stdout.txt           1059
+progress_subsystem_writers.json               158415
+retry_cpp_vs_exe_stdout.txt                     1216
+retry_cpp_vs_exe.json                           2974
+retry_open_level_options_emulation_stdout.txt   1253
+retry_open_level_options_emulation.json         6382
+
+
+~~~~
+
+
+## 78. ASSISTANT (seq 792, 2027-01-01T08:42:03Z)
+
+### Reasoning
+
+Right, in Python `bool` is a subclass of `int`, so `isinstance(True, int)` is True. Fix the test assertion: use `type(inp["has_gi"]) is bool` and `type(inp["challenge_flag_3f0"]) is int`. Edit test.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "        self.assertIs(type(inp[\"has_gi\"]), bool)\n        self.assertIs(type(inp[\"has_subsystem\"]), bool)\n        self.assertIs(type(inp[\"demo_build\"]), bool)\n        self.assertIs(inp[\"has_gi\"], True)\n        self.assertIs(inp[\"has_subsystem\"], True)\n        self.assertIs(inp[\"demo_build\"], True)\n        for key in (\"challenge_flag_3f0\", \"continue_flag_1b7\", \"flag_1d4\",\n                    \"flag_1b5\"):\n            self.assertIs(type(inp[key]), int)\n        self.assertEqual(inp[\"challenge_flag_3f0\"], 2)", "oldString": "        self.assertIs(inp[\"has_gi\"], True)\n        self.assertIs(inp[\"has_subsystem\"], True)\n        self.assertIs(inp[\"demo_build\"], True)\n        for key in (\"challenge_flag_3f0\", \"continue_flag_1b7\", \"flag_1d4\",\n                    \"flag_1b5\"):\n            self.assertIsInstance(inp[key], int)\n        self.assertNotIsInstance(inp[\"has_gi\"], int)\n        self.assertEqual(inp[\"challenge_flag_3f0\"], 2)", "path": "C:\\dgps4-a38\\repo\\tests\\parity\\test_fix12_agent38_retry_cpp_vs_exe.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py (1 replacement)
+~~~~
+
+
+## 79. ASSISTANT (seq 802, 2027-01-01T08:42:06Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py -q -p no:cacheprovider 2>&1 | Select-Object -Last 4; Get-Content reports\\evidence\\fix12\\agent38\\retry_cpp_vs_exe_stdout.txt"}
+~~~~
+
+Output:
+
+~~~~
+...............                                                          [100%]
+15 passed in 0.04s
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 pin_ok True
+grid rows canonical 192 extended 1600 total 1792 oracle_row_errors 0
+gameplay harness dg_p16_agent5_scoring_conformance.exe sha256 5d1b7b7cfd547aa9b6a6a40c7c51b09ceee96a158561be3ff538057b0f883539 rc 0 emitted 1792 parse_issues 0
+scoring_ui harness dg_fix12_agent38_retry_ui_harness.exe sha256 12ecff692433fa9a40265b662315660b0c2d6d7ec2a75df334cd7d1eb4ec0642 rc 0 emitted 1792 parse_issues 0
+canonical rows 192 gameplay_mismatches 0 scoring_ui_mismatches 0 exe_vs_python_model_mismatches 0 counts {"": 23, "From=Continue?": 20, "From=NewGame?": 149}
+extended rows 1600 gameplay_mismatches 0 scoring_ui_mismatches 0 exe_vs_python_model_mismatches 0 counts {"": 215, "From=Continue?": 576, "From=NewGame?": 809}
+totals {"exe_vs_python_model_mismatches": 0, "gameplay_mismatches": 0, "rows": 1792, "rows_with_any_mismatch": 0, "scoring_ui_mismatches": 0}
+elapsed emulation 0.43s harnesses 0.03s total 0.46s
+verdict PASS evidence C:\dgps4-a38\repo\reports\evidence\fix12\agent38\retry_cpp_vs_exe.json
+
+~~~~
+
+
+## 80. ASSISTANT (seq 810, 2027-01-01T08:42:08Z)
+
+### Reasoning
+
+All 15 tests pass. Now let me quickly check the pytest failure on `test_p17_agent36_bcs_state_handlers.py` I noticed earlier on the merged tree, to characterize it honestly in the report. Run just that test with output. Also check git status / diff stat to know modified files (CMakeLists, new files, evidence). Also make sure no stray files (e.g., `__pycache__`). Then update report, commit, deliver, validate, helper-done.
+
+Let me check the pytest failure cause briefly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity/test_p17_agent36_bcs_state_handlers.py -q -p no:cacheprovider 2>&1 | Select-Object -Last 25"}
+~~~~
+
+Output:
+
+~~~~
+
+no tests ran in 0.00s
+ERROR: file or directory not found: tests/parity/test_p17_agent36_bcs_state_handlers.py
 
 
 Exit code: 1
 ~~~~
 
+### Tool: shell (completed)
 
-## 65. ASSISTANT (seq 722, 2027-01-01T08:14:21Z)
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git status --short | Select-Object -First 20; git log --oneline -2"}
+~~~~
+
+Output:
+
+~~~~
+ M tests/scoring_ui/CMakeLists.txt
+?? reports/evidence/fix12/agent38/retry_cpp_vs_exe.json
+?? reports/evidence/fix12/agent38/retry_cpp_vs_exe_stdout.txt
+?? tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py
+?? tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp
+?? tools/parity/fix12_agent38_retry_cpp_vs_exe.py
+423a6a95 fix12 a38 helper round 2: merge integrated candidate a43 1406a37c (owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5) into agent-38/help-fix12
+1406a37c fix12 helper agent-43: direct shipped-C++ scoring conformance vs original exe (193/193 MATCH, 5 register residuals); merge a2 cebc9b0f + a15 68d3eaf5
+
+~~~~
+
+
+## 81. ASSISTANT (seq 824, 2027-01-01T08:42:11Z)
 
 ### Reasoning
 
-857 passed, 21 skipped, and one failure due to missing Python packages pefile/capstone in my environment (not repo defect). Note earlier agent-9 reported "879 passed/4 skipped with only 4 pre-existing p16_agent38 failures" — now those 4 are fixed. Different skip counts due to environment tools (g++ etc.) and installed packages.
-
-Should I install pefile and capstone to get that test passing locally and confirm? It's a probe_check requiring original exe maybe; let me install pefile capstone (pip) and rerun that single test to verify it's not a repo issue.
+The failing test `test_p17_agent36_bcs_state_handlers.py` was in tests/gameplay probably, not tests/parity (I ran `tests/parity tests/gameplay`). Let me find it quickly.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38; python -m pip install --quiet pefile capstone 2>&1 | Select-Object -Last 2; cd repo; python -m pytest tests/gameplay/test_p17_agent36_bcs_state_handlers.py -q -p no:cacheprovider 2>&1 | Select-Object -Last 8", "timeout": 300000}
+{"command": "cd C:\\dgps4-a38\\repo; $f = Get-ChildItem tests -Recurse -Filter 'test_p17_agent36_bcs_state_handlers.py' | Select-Object -First 1; $f.FullName; python -m pytest $f.FullName -q -p no:cacheprovider 2>&1 | Select-Object -Last 15"}
 ~~~~
 
 Output:
 
 ~~~~
+C:\dgps4-a38\repo\tests\gameplay\test_p17_agent36_bcs_state_handlers.py
 ........                                                                 [100%]
-8 passed in 7.93s
+8 passed in 6.64s
 
 ~~~~
 
 
-## 66. ASSISTANT (seq 732, 2027-01-01T08:14:34Z)
+## 82. ASSISTANT (seq 834, 2027-01-01T08:42:20Z)
 
 ### Reasoning
 
-With pefile+capstone installed, tests/gameplay+parity are fully green (857 + 8 = 865 passed). Good.
-
-Now, is that enough for this round's helper contribution? Let's think about the value and whether I should extend to check the C++ host binding against refreshed golden on the latest candidate. My branch is based on 798bb3f8 (which includes e2019bb3 + bfffe9f8). The p16 files I edited are unchanged between that base and owner's latest? Owner's branch is still e2019bb3 (same as included in my HEAD ancestor). But newer helper branches (a20 bf31797d, a15 68d3eaf5, a57, a49) modify gameplay runtime; do they touch files related to p16_agent38? Let me check whether other files that host.cpp depends on (scoring_recovered, fam_skill_runtime, search_collection) changed in recent helper branches relative to my HEAD — if so, my refreshed golden should still match (the changes shouldn't alter these flows except if model changed). Not essential; the committed goldens are synthetic model reference traces, and host binding tests compare port output to golden. If some other branch modifies the model/runtime again, they must refresh; but we've brought it in sync with current main-derived candidate (which contains p95 ed674676 + p87 04095f67, both already in main/owner base).
-
-Wait: is my branch base actually containing ed674676 and 04095f67? My HEAD 798bb3f8's history: e2019bb3 -> 7b6872e1 -> ... -> a520f1f1? Let me confirm git merge-base with main (c51e2131). Since fetch showed main c51e2131; is c51e2131 an ancestor of my HEAD? Probably not because my branch is based on a520f1f1 or e2019bb3 which came from p95 branch not main. Let me check `git merge-base --is-ancestor ed674676 HEAD` and `git merge-base --is-ancestor 04095f67 HEAD`, and check `git log --oneline HEAD..origin/main` to see what main has that my branch doesn't. The key is whether the fix02/fix03/par03 commits etc. are in main and not in my branch — owner's branch agent-31/fix12 is based on a520f1f1 (candidate) and doesn't include main's later board commits; final integration merges into main. My edits touch only p16 parity files which exist identically on main? Need to make sure the p16_agent38 files are the same on origin/main as on my branch before edit (so the fix applies cleanly on main too). Let me check.
+Interesting — it passes when run alone now! Earlier it failed in the combined run (`tests/parity tests/gameplay`), probably because of a shared temp/output file race/order or because the `--check` probe regenerates a file and another test modifies? Could be test ordering / cwd issue. Let me rerun `tests/parity tests/gameplay` excluding my new test? Earlier run of `python -m pytest tests/parity tests/gameplay -q` had 1 failure on P17Agent36BcsStateTest.test_probe_check_regenerates_byte_exact. Let me rerun the whole subset quickly to see if deterministic or flaky (maybe there's a p16_agent38 parity test or event_runtime test modifying files). It took some time earlier (maybe ~2 min?). Run in background maybe. Actually let me check test file for `--check`.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git merge-base HEAD origin/main; git log --oneline HEAD..origin/main | Select-Object -First 10; git log --oneline origin/main..HEAD | Select-Object -First 10; for f in tools/parity/p16_agent38_emit.py tools/parity/p16_agent38_host.cpp tools/parity/p16_agent38_manifest.json tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl tests/parity/test_p16_agent38_parity.py tests/parity/test_p16_agent38_host.py; do $a = git hash-object $f; $b = (git show origin/main:$f | git hash-object --stdin); if ($a -ne $b) { \"DIFF-vs-main $f\" } else { \"same-as-main $f\" } }"}
+{"background": true, "command": "cd C:\\dgps4-a38\\repo; python -m pytest tests/parity tests/gameplay -q -p no:cacheprovider 2>&1 | Select-Object -Last 8", "timeout": 600000}
 ~~~~
 
 Output:
 
 ~~~~
-ParserError: 
-Line |
-   1 |  . og --oneline origin/main..HEAD | Select-Object -First 10; for f in to .
-     |                                                                 ~
-     | Missing opening '(' after keyword 'for'.
+Command moved to the background (shell ID: sh_2d06a1975001m3HoJnlBHg22j7).
+PID: 6840
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\3670049b0e7127cacdfd520dc5e1d01262233c5a\sh_2d06a1975001m3HoJnlBHg22j7.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; Select-String -Path tests\\gameplay\\test_p17_agent36_bcs_state_handlers.py -Pattern 'probe_check_regenerates_byte_exact' -Context 0,30 | Select-Object -First 1 | ForEach-Object { $_.Line; $_.Context.PostContext }"}
+~~~~
+
+Output:
+
+~~~~
+    def test_probe_check_regenerates_byte_exact(self):
+        proc = subprocess.run(
+            [sys.executable, str(PROBE_PATH), "--check"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=300,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+        self.assertIn("failures=0", proc.stdout)
+        self.assertIn("handlers=128 modeled=33 catalog_only=95 vectors=146",
+                      proc.stdout)
+        for line in proc.stdout.splitlines():
+            if line.startswith("OK "):
+                self.assertIn("sha256 ", line)
+        self.assertEqual(
+            hashlib.sha256(MANIFEST_PATH.read_bytes()).hexdigest(),
+            "7a5d085ff92d99068b714b9831c8addb8bf601c782a114cc2614446d4935ca9b")
+        self.assertEqual(
+            hashlib.sha256(VECTORS_PATH.read_bytes()).hexdigest(),
+            "d7fbc5695aa208d9c25cdf179c28b9aad64cb34368434bf577ecd6e9ab0a3a79")
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+~~~~
+
+
+## 83. ASSISTANT (seq 848, 2027-01-01T08:42:24Z)
+
+### Reasoning
+
+Wait, that test passed alone with the pinned hashes. Earlier failure in combined run might have been due to my working directory: earlier I ran pytest from repo root? yes `cd C:\dgps4-a38\repo; python -m pytest tests/parity tests/gameplay ...`. Hmm, maybe some other test writes into the same manifest path (e.g., a parity tool generating manifest with different newline via Python subprocess in another cwd)? Or concurrent background build writing? Regardless, await result of rerun.
+
+Meanwhile write report update. Let me read the existing report tail (round-1 Verification + Handoff) to append round-2 coherently. Read the report file around the end.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; (Get-Item reports\\helpers\\fix12-agent-38.md).Length; Get-Content reports\\helpers\\fix12-agent-38.md -TotalCount 45 | ForEach-Object { $_.Substring(0,[Math]::Min(200,$_.Length)) }; \"...\"; Get-Content reports\\helpers\\fix12-agent-38.md | Select-Object -Last 45 | ForEach-Object { $_.Substring(0,[Math]::Min(220,$_.Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+27758
+# fix12 - agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)
+
+## Summary
+
+Helper slice for F6 (`GetRetryOpenLevelOptions`, original Shipping exe `0x144e65a70`)
+on branch `agent-38/help-fix12`, based on `bfffe9f8` (= `agent-22/help-fix12`
+final, parent `10653239`, owner base `e2019bb3`). No port source, tests or docs
+were changed; this branch only adds two deterministic RE/evidence tools,
+their evidence JSON/stdout, and this report.
+
+1. **Original-exe execution evidence (new):**
+   `tools/rev/fix12_agent38_retry_open_level_options_emulation.py` executes the
+   actual decoded x86-64 bytes of the pinned original exe in Unicorn 2.1.4:
+   `GetRetryOpenLevelOptions` (`0x144e65a70`), `ChallengeCheck`
+   (`0x144e0c370`) and the real `ShippingDemoFlag` bytes (`0x144480680` =
+   `32 c0 c3` = `xor al,al; ret`), stubbing only the OS/intrinsics boundaries
+   (GameInstance getter, subsystem getter, FString ctor/alloc/memcpy/free).
+   Result **PASS**: 43/43 byte anchors, 9/9 call-target checks, 2/2 LEA
+   literal checks, 2/2 literals (13 / 14 chars), **192/192** canonical
+   truth-table rows and **1600/1600** extended edge rows with 0 value
+   mismatches and 0 FString schema errors; all 12 branch hooks visited.
+2. **Retry-state writer ledger (new):**
+   `tools/rev/fix12_agent38_progress_subsystem_writers.py` scans all of `.text`
+   for raw displacement candidates of 10 retry offsets (`+0x1b0 +0x1b4 +0x1b5
+   +0x1b6 +0x1b7 +0x1b8 +0x1c0 +0x1c8 +0x1d4 +0x3f0`), then validates a curated
+   113-entry ledger with exact bytes, Capstone 5.0.7 decode, base-load
+   evidence and pdata/unwind info. Result **PASS**: 19,914 candidates in
+   `.text`, 212 in the 4 subsystem-class code windows, 113 in-scope writes,
+   **113/113 ledger entries validated, 0 in-scope writes uncovered**.
+   Classification: 81 `subsystem_this` + 2 `subsystem_this_via_getter`
+   (subsystem `this` writes), 22 `save_object`, 8 `unresolved_other_object`.
+3. **Corrections (evidence-backed):**
+   - Agent-22's anchor description `0x144e65b3d mov ebx,0xc (NewGame literal
+     length)` is wrong: `0x144e65b3d` is the temp-cleanup flag word, not a
+     string length. Literal lengths are 13 (`From=NewGame?`) and 14
+     (`From=Continue?`). The a22 truth table itself is unaffected.
+   - The `0x144e05f80` and `0x144e06510` save-sync stores (`+0x1d4/+0x1b4` and
+     related payload fields) are **save-object** writes through
+     `[this+0x3d8]` or the active save object returned by `0x144e09c70` - not
+     subsystem `this` writes. Same for `0x144e0f164`, `0x144e0d1c8`,
+     `0x144e0d5e8`, `0x144e0ea8a`, and the ResetProgressForNewGame sync
+     stores (`0x144e10975`..`0x144e1148e`).
+   - Two raw-scan hits (`0x144e1147a`, `0x144e06045`) are misaligned aliases of
+     the true instructions at `0x144e1147b` / `0x144e06046`.
+   - The a22-carried writer list (`0x144e10780+0x144e10844`, `0x144e1e476`,
+...
+     `0x144e06045``0x144e06046`); 9 missing in-scope anchors (added and
+     classified); and function-primary labels for chained funclets
+     (`0x144e1e386`primary `0x144e1e040`; `0x144df841a`primary
+     `0x144df8240`). Final run: 0 errors, 0 uncovered.
+
+4. **Determinism**
+   - Re-ran both tools with `--out ..\work\a38_det`; compared JSON bytes to
+     the committed evidence: both `equal True`
+     (`204659cf3012060dfac0e097bfb5bfe283315b3d12c8f4d0d64a363e7e0a43fe`,
+     `1d734c814a8a787f32b7def802a3eb3527de42843337fb0f9bb4ab4a3d02196c`).
+   - The emulation stdout includes a wall-clock `elapsed ...` line, so only
+     the JSON is byte-deterministic; the stdout capture is the final PASS run.
+
+5. **Not run / not verified**
+   - Host build / ctest: not run in this slice (no source/test changes); a22's
+     `198/198` ctest result on `bfffe9f8` is not independently re-verified
+     here.
+   - Live original runtime capture and PS4 console execution: BLOCKED / not
+     attempted.
+... [truncated 1555 chars]
+~~~~
+
+
+## 84. ASSISTANT (seq 858, 2027-01-01T08:42:27Z)
+
+### Reasoning
+
+I'll update the report: modify title/Summary to mention round 2, and insert a new "## Round 2 (integrated candidate a43 1406a37c): C++ vs original-exe differential conformance for F6" section before `## Changes`? Better structure: keep round-1 sections intact, and add "## Round 2 - ..." section at the end (after Handoff) with its own Summary/Findings/Changes/Verification/Handoff, and update top title + prepend a short round-2 note in the Summary. The board/report gate checks for `## Summary` etc. — present. Size fine.
+
+Let me check whether the background pytest finished: not yet notified. Proceed to edit report, and commit/deliver incrementally. First edit report.
+
+Round-2 report content (accurate):
+
+- Slice selection rationale: a43's direct shipped-C++-vs-exe conformance (193/193) does not include `get_retry_open_level_options`/`challenge_check` (GROUP_RUNNERS excludes; evidence JSON mentions neither). Only 10 corpus vectors + 32-row truth table covered F6's C++ implementation; two independent C++ copies exist (`src/gameplay/scoring_recovered.cpp`, `src/scoring_ui/recovered_result_composition.cpp`).
+- Base: merged `origin/agent-43/help-fix12` @ `1406a37c` (a2 `cebc9b0f` + a15 `68d3eaf5` + owner `e2019bb3`) into `agent-38/help-fix12` as commit `423a6a95`; new work on top (commit hash after commit).
+- Added:
+  - `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` + CMake target (stdin rows → `id\tresult`).
+  - `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` (pin-check exe, re-emulate exe via round-1 emulator module, build 192+1600 vector grid, run gameplay harness and UI harness, compare per row against emulated exe).
+  - `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` (15 tests).
+  - Evidence `reports/evidence/fix12/agent38/retry_cpp_vs_exe.json` + `_stdout.txt`.
+- Verification on merged candidate:
+  - Build: CMake Release MinGW g++ Ninja, 662 targets pre-existing build + new target; build exit 0.
+  - ctest: 201/201 passed (14.36 s) on merged candidate (before adding harness target; ctest unchanged because no add_test added). Hmm ctest was run on merged tree prior to CMake edit; the CMake edit adds only an executable, no tests, so 201 count unchanged. I could rerun ctest after CMake change to be thorough; it's quick (~15s). Let's rerun after edits.
+  - Differential: 1792 rows (192 canonical + 1600 extended), 0 mismatches for gameplay C++, 0 for scoring_ui C++, 0 Python model vs exe; counts canonical {"":23,"From=Continue?":20,"From=NewGame?":149}, extended {"":215,"From=Continue?":576,"From=NewGame?":809}; emits 1792 each, rc 0, no parse issues; elapsed emulation 0.43s, harnesses 0.03s.
+  - Harness sha256: gameplay `5d1b7b7cfd547aa9b6a6a40c7c51b09ceee96a158561be3ff538057b0f883539`, UI `12ecff692433fa9a40265b662315660b0c2d6d7ec2a75df334cd7d1eb4ec0642`.
+  - par03_boundary_audit: 171/171, defect probes 7/7; par03_independent_exe_audit: 216/216 PASS; p07_validate: OVERALL PASS (476/476 vectors, 111/111 constants, 88/88 fingerprints, 14/14 data checks).
+  - pytest new test: 15/15 passed.
+  - pytest tests/parity tests/gameplay: result pending—check after background finishes. Earlier combined run before my new test showed 1 failure `test_probe_check_regenerates_byte_exact` but standalone passed 8/8; re-run pending. Mention actual result once available.
+- Residuals / BLOCKED (same as round 1): live original runtime capture / PS4 console not available (BLOCKED); this proves C++ F6 function matches emulated exe bytes + Python model, not live retry-flow wiring (`B_RETRY_OPTION_BYTES`), which remains open. The `MemoryScriptRunner` F8 / F7 etc. not in this slice.
+
+Let me check the background pytest output now (maybe finished).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d06a1975001m3HoJnlBHg22j7.out -ErrorAction SilentlyContinue | Select-Object -Last 12"}
+~~~~
+
+Output:
+
+~~~~
+(no output, exit code 0)
+~~~~
+
+
+## 85. ASSISTANT (seq 868, 2027-01-01T08:42:35Z)
+
+### Reasoning
+
+Still running. Meanwhile edit report and commit code changes (commit before report? deliver requires report exists and final; I can commit all together when ready; or commit code now as WIP to survive limits then amend/add report commit). Deliver pushes branch (no force), fast-forward only presumably. Let's make two commits: first code+tools+tests+evidence, second report update. Actually one commit after report is fine too, but commit early protects against limit. Let me commit code/evidence now with a clear message, then deliver (fast-forward push; origin branch is at 798bb3f8, local has merge 423a6a95 + new commit → fast-forward works). Then update report and commit+deliver again.
+
+Wait: report is currently round-1 only; after first commit report exists so helper-done gate would pass only if validate; we won't run done until final. Fine.
+
+Let's edit report first though; it's quick. I'll use edit tool to:
+1. Update title line and add round-2 summary paragraph after the round-1 summary intro? Simpler: change title and insert a "Round 2 overview" note right after title. Then append full Round 2 section at the end.
+
+Let me view exact first 10 lines strings to edit reliably.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "# fix12 - agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)\n\n> **Round 2 (2027-01-01):** branch `agent-38/help-fix12` now also merges the\n> integrated candidate `origin/agent-43/help-fix12` @ `1406a37c` (owner\n> `e2019bb3` + a2 `cebc9b0f` + a15 `68d3eaf5`) and adds a new differential\n> conformance slice that closes the F6 C++-vs-exe gap left by agent-43: the\n> shipped gameplay C++ copy **and** the independent `scoring_ui` copy of\n> `GetRetryOpenLevelOptions` were driven over all 192 canonical + 1600 extended\n> rows and matched the Unicorn-emulated original exe with **0 mismatches**.\n> See \"Round 2\" sections at the end of this report.\n\n## Summary", "oldString": "# fix12 - agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)\n\n## Summary", "path": "C:\\dgps4-a38\\repo\\reports\\helpers\\fix12-agent-38.md"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/reports/helpers/fix12-agent-38.md (1 replacement)
+~~~~
+
+
+## 86. ASSISTANT (seq 878, 2027-01-01T08:42:40Z)
+
+### Reasoning
+
+Now append round-2 sections. Let me get the background pytest result first? I can append report text after knowing. Let me check the output file once more (not polling repeatedly—it's been a few tool calls).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d06a1975001m3HoJnlBHg22j7.out -ErrorAction SilentlyContinue | Select-Object -Last 12; cd C:\\dgps4-a38; (Get-Item work\\a38_r2_ctest.log).LastWriteTime; Select-String -Path work\\a38_r2_ctest.log -Pattern 'tests passed' | ForEach-Object { $_.Line.Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+
+Friday, January 1, 2027 8:40:23 AM
+100% tests passed, 0 tests failed out of 201
+
+
+~~~~
+
+
+## 87. ASSISTANT (seq 888, 2027-01-01T08:42:42Z)
+
+### Reasoning
+
+The pytest still running (takes minutes because tests/parity has heavy exe probes). I'll proceed with report + commit; rerun ctest after CMake edit in background too? Ctest 15s, do after commit maybe. Let me write the round-2 report section now, leaving the combined pytest line to fill once done (or state actual result when it completes; can edit after). Since I shouldn't claim unverified results, write what's verified: my new test 15/15, standalone p17_agent36 test 8/8, and note combined run pending/final result will be updated if needed. Better to wait for the combined run before final deliver; but commit now for safety.
+
+Append the round-2 section to report.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; $r = @'\n\n---\n\n# Round 2 - agent-38 (integrated candidate a43 `1406a37c`): direct C++ vs original-exe conformance for F6\n\n## Round 2 Summary\n\nBase: merged `origin/agent-43/help-fix12` @ `1406a37c` (a2 `cebc9b0f` + a15\n`68d3eaf5`, on owner `e2019bb3`) into `agent-38/help-fix12` (merge commit\n`423a6a95`; round-1 `798bb3f8` is preserved in history). One new, additive\nslice on top: **differential conformance of both shipped C++ copies of\n`GetRetryOpenLevelOptions` against the Unicorn-emulated original exe over the\nfull 192-row canonical grid and 1600-row extended edge grid (1792 rows).**\nResult: **PASS - 0 mismatches for the gameplay C++ copy, 0 for the\nscoring_ui C++ copy, 0 for the Python model against the original exe bytes.**\n\n## Round 2 Findings\n\n- **Coverage gap found in agent-43's direct C++-vs-exe probe:**\n  `tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py` maps 14 scoring\n  groups (193/193 cases) and its evidence\n  `reports/evidence/fix12/agent43/cpp_probe43_results.json` contains neither\n  `get_retry_open_level_options` nor `challenge_check` (grep: 0 hits for both).\n  Before this slice the F6 C++ code was only checked by 10 committed corpus\n  vectors, a 32-row truth table (a22) and the round-1 Python truth table\n  emulation - never by running the shipped C++ against the emulated original\n  exe over the full grid.\n- **Two independent C++ implementations of the F6 contract exist** and both\n  had to be checked: `src/gameplay/scoring_recovered.cpp:1425` (used by\n  `main_game_session.cpp:580` session policy and the scoring vector runner) and\n  `src/scoring_ui/recovered_result_composition.cpp:475` (r17 result UI copy).\n  Static inspection shows both use the corrected F6 precedence\n  (has_gi/has_subsystem -> `From=NewGame?`; challenge (+0x3f0 & 0xFF)==1 ->\n  empty; (+0x1b7 & 0xFF)!=0 -> `From=Continue?`; (+0x1d4|+0x1b5)&0xFF ->\n  empty; else `From=NewGame?`); this slice proves it dynamically row-by-row.\n- **Result counts (identical for exe emulation, gameplay C++, scoring_ui C++,\n  Python model):**\n  - canonical 192 rows: `{\"\": 23, \"From=Continue?\": 20, \"From=NewGame?\": 149}`\n  - extended 1600 rows: `{\"\": 215, \"From=Continue?\": 576, \"From=NewGame?\": 809}`\n  - total 1792 rows, 0 mismatches, 0 parse/schema issues, both harnesses\n    returned rc=0 and emitted 1792 records each.\n- **Residuals unchanged / BLOCKED (not claimed as PASS):** live original\n  runtime capture and PS4 console execution of the GameOver retry flow remain\n  BLOCKED; `B_RETRY_OPTION_BYTES` (live writer ordering and runtime values of\n  +0x1b7/+0x1b5/+0x3f0) still needs runtime/console evidence. This slice proves\n  the recovered C++ function matches the emulated original exe instruction\n  stream for all 1792 grid rows, not the live actor wiring.\n\n## Round 2 Changes\n\nNew files only (plus one CMake target and this report):\n- `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` - stdin-driven harness\n  exposing `dg::scoring_ui::recovered::get_retry_open_level_options`\n  (`<id> <has_gi> <has_sub> <f3f0> <f1b7> <f1d4> <f1b5> <demo>` in,\n  `<id>\\t<result>` out).\n- `tests/scoring_ui/CMakeLists.txt` - additive target\n  `dg_fix12_agent38_retry_ui_harness` linking `dg_scoring_ui` + `dg_warnings`.\n- `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` - pin-checks the original\n  exe (size 151,393,064; sha256 `9c657b78...aa082`), re-emulates\n  `0x144e65a70` through the round-1 Unicorn module over the same 192 + 1600\n  grid, builds the vectors JSON, runs the gameplay harness\n  (`dg_p16_agent5_scoring_conformance --vectors`) and the scoring_ui harness,\n  and compares every row's exact output string against the emulated exe.\n  Emits `retry_cpp_vs_exe.json` + stdout capture, exits 1 on any mismatch.\n- `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` - 15 pure-Python tests\n  (grid sizes/order/input types, gameplay/UI output parsers incl. malformed and\n  
+... [truncated 4022 chars]
+~~~~
+
+Output:
+
+~~~~
+35908
+# fix12 - agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)
+## Summary
+## Findings
+## Changes
+## Verification
+## Handoff / Next steps
+# Round 2 - agent-38 (integrated candidate a43 `1406a37c`): direct C++ vs original-exe conformance for F6
+## Round 2 Summary
+## Round 2 Findings
+## Round 2 Changes
+## Round 2 Verification
+## Round 2 Handoff / Next steps
+
+~~~~
+
+
+## 88. ASSISTANT (seq 898, 2027-01-01T08:42:58Z)
+
+### Reasoning
+
+Now commit code + evidence + report. Then deliver. First check git status for untracked artifacts like __pycache__ ignored? Check `git status --short`. Then commit with `-c user.name=agent-38 -c user.email=agent-38@fleet.local`. Then run `python bin\ps4-git.py deliver 38 fix12 "<desc>"`.
+
+Note: `deliver` pushes `agent-38/help-fix12`. Since local branch is merged with 1406a37c and 798bb3f8 is ancestor, push should fast-forward. Let's do it.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git status --short; git add tests/scoring_ui/CMakeLists.txt tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp tools/parity/fix12_agent38_retry_cpp_vs_exe.py tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py reports/evidence/fix12/agent38/retry_cpp_vs_exe.json reports/evidence/fix12/agent38/retry_cpp_vs_exe_stdout.txt reports/helpers/fix12-agent-38.md; git -c user.name=agent-38 -c user.email=agent-38@fleet.local commit -m \"fix12 a38 helper round 2: C++ vs original-exe differential conformance for F6 GetRetryOpenLevelOptions (gameplay + scoring_ui copies, 1792 rows, 0 mismatch) on integrated candidate a43 1406a37c\" 2>&1 | Select-Object -Last 5; git log --oneline -3"}
+~~~~
+
+Output:
+
+~~~~
+ M reports/helpers/fix12-agent-38.md
+ M tests/scoring_ui/CMakeLists.txt
+?? reports/evidence/fix12/agent38/retry_cpp_vs_exe.json
+?? reports/evidence/fix12/agent38/retry_cpp_vs_exe_stdout.txt
+?? tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py
+?? tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp
+?? tools/parity/fix12_agent38_retry_cpp_vs_exe.py
+warning: in the working copy of 'reports/helpers/fix12-agent-38.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix12/agent38/retry_cpp_vs_exe.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix12/agent38/retry_cpp_vs_exe_stdout.txt', CRLF will be replaced by LF the next time Git touches it
+ create mode 100644 reports/evidence/fix12/agent38/retry_cpp_vs_exe.json
+ create mode 100644 reports/evidence/fix12/agent38/retry_cpp_vs_exe_stdout.txt
+ create mode 100644 tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py
+ create mode 100644 tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp
+ create mode 100644 tools/parity/fix12_agent38_retry_cpp_vs_exe.py
+67f05f87 fix12 a38 helper round 2: C++ vs original-exe differential conformance for F6 GetRetryOpenLevelOptions (gameplay + scoring_ui copies, 1792 rows, 0 mismatch) on integrated candidate a43 1406a37c
+423a6a95 fix12 a38 helper round 2: merge integrated candidate a43 1406a37c (owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5) into agent-38/help-fix12
+1406a37c fix12 helper agent-43: direct shipped-C++ scoring conformance vs original exe (193/193 MATCH, 5 register residuals); merge a2 cebc9b0f + a15 68d3eaf5
+
+~~~~
+
+
+## 89. ASSISTANT (seq 908, 2027-01-01T08:43:02Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python bin\\ps4-git.py deliver 38 fix12 \"fix12 a38 helper round 2: merged integrated candidate a43 1406a37c; added C++ vs original-exe differential conformance for F6 GetRetryOpenLevelOptions (gameplay + scoring_ui C++ copies, 192+1600 rows, 0 mismatches; 201/201 ctest; par03 boundary 171/171, independent 216/216, p07_validate PASS)\" 2>&1 | Select-Object -Last 15", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+No working-tree changes to commit.
+DELIVERED branch=agent-38/help-fix12 sha=67f05f87fb637d700ef51454b2ce2e997fd0e4d2
+67f05f87 fix12 a38 helper round 2: C++ vs original-exe differential conformance for F6 GetRetryOpenLevelOptions (gameplay + scoring_ui copies, 1792 rows, 0 mismatch) on integrated candidate a43 1406a37c
+
+ .../evidence/fix12/agent38/retry_cpp_vs_exe.json   |  96 ++++
+ .../fix12/agent38/retry_cpp_vs_exe_stdout.txt      |   9 +
+ reports/helpers/fix12-agent-38.md                  | 140 ++++-
+ .../parity/test_fix12_agent38_retry_cpp_vs_exe.py  | 288 +++++++++++
+ tests/scoring_ui/CMakeLists.txt                    |   8 +
+ .../scoring_ui/fix12_agent38_retry_ui_harness.cpp  |  53 ++
+ tools/parity/fix12_agent38_retry_cpp_vs_exe.py     | 565 +++++++++++++++++++++
+ 7 files changed, 1158 insertions(+), 1 deletion(-)
+
+~~~~
+
+
+## 90. ASSISTANT (seq 916, 2027-01-01T08:43:09Z)
+
+### Reasoning
+
+Delivered at 67f05f87. Now wait for background pytest result to check combined tests, and run ctest once more after CMake change (quick, 15s) to confirm 201/201 unchanged. Also run `fleet-board.py validate fix12 --agent 38 --helper` (maybe before/after; validate checks branch + report; should pass now). Let me run ctest + validate in parallel. Also check pytest background output.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; ctest --test-dir work\\a38_r2_build --output-on-failure -j 8 > work\\a38_r2_ctest2.log 2>&1; \"ctest_exit=$LASTEXITCODE\"; Select-String -Path work\\a38_r2_ctest2.log -Pattern 'tests passed|tests failed' | ForEach-Object { $_.Line.Trim() }; cd repo; git status --short | Select-Object -First 5", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+ctest_exit=0
+100% tests passed, 0 tests failed out of 201
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38; python bin\\fleet-board.py validate fix12 --agent 38 --helper 2>&1 | Select-Object -Last 15; \"validate_exit=$LASTEXITCODE\"", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+VALID fix12 branch=agent-38/help-fix12 commits_ahead=309 report=reports/helpers/fix12-agent-38.md
+validate_exit=0
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d06a1975001m3HoJnlBHg22j7.out -ErrorAction SilentlyContinue | Select-Object -Last 10"}
+~~~~
+
+Output:
+
+~~~~
+(no output, exit code 0)
+~~~~
+
+
+## 91. ASSISTANT (seq 934, 2027-01-01T08:44:28Z)
+
+### Reasoning
+
+Validate passed: `VALID fix12 branch=agent-38/help-fix12 commits_ahead=309 report=reports/helpers/fix12-agent-38.md`. ctest 201/201 after CMake change.
+
+The background pytest still has no output (it may be running tests/parity heavy ones; earlier run took maybe several minutes). We don't strictly need it for helper-done, since report mentions "see Combined pytest note below" — oops, I wrote "see 'Combined pytest' note below" but didn't include a combined pytest note in the report. I should fix that reference: either wait for the test result and update report with actual result, or remove that dangling reference. Better: wait for the background result if feasible; otherwise edit report line 6 to accurately describe standalone result and remove dangling phrase. Let me check whether the background process is still running and what it's doing. Could run a quicker subset instead: `tests/parity/test_fix12_*.py` to verify related fix12 tests pass. Actually let me check background shell output path / running python processes.
+
+Note: I also need to update the report to fix the dangling reference and mention ctest re-run after adding harness target (201/201 in both runs). Any report edit requires another commit + deliver (fast-forward) before helper-done; validate again.
+
+Let me check processes.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Process python -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime,Path | Format-Table -AutoSize | Out-String -Width 200; Get-Item C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d06a1975001m3HoJnlBHg22j7.out | Select-Object Length,LastWriteTime"}
+~~~~
+
+Output:
+
+~~~~
+
+  Id   CPU StartTime           Path
+  --   --- ---------           ----
+8880 33.73 1/1/2027 8:42:24 AM C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
+
+
+
+Length LastWriteTime
+------ -------------
+     0 1/1/2027 8:42:24 AM
+
+
+~~~~
+
+
+## 92. ASSISTANT (seq 944, 2027-01-01T08:44:32Z)
+
+### Reasoning
+
+Python process 8880 started 8:42:24 (the pytest run) still executing, CPU 33s. It's been ~4 minutes? Current time? probably ~8:47. Earlier full run of tests/parity tests/gameplay completed within the 600s timeout window maybe ~5 min. Let it run; but I can't poll forever. Meanwhile fix report dangling reference: change item 6 to state standalone p17_agent36 passed 8/8, and note the earlier combined run (before this slice, on the merged tree) had one transient failure in `tests/gameplay/test_p17_agent36_bcs_state_handlers.py::test_probe_check_regenerates_byte_exact` that did not reproduce standalone; combined rerun including this slice is being finalized / or if finishes later I can update. Better to wait a bit for pytest while doing other useful check: run pytest on fix12-related tests only (`tests/parity/test_fix12_*.py`, `tests/gameplay/test_main_game_session_evidence.cpp` is C++). Let's list fix12 pytest files and run them (should be quick).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; $fs = Get-ChildItem tests -Recurse -Filter 'test_fix12*.py' | ForEach-Object { $_.FullName }; $fs.Count; python -m pytest $fs -q -p no:cacheprovider 2>&1 | Select-Object -Last 8", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+5
+.............................................                            [100%]
+45 passed in 4.39s
+
+~~~~
+
+
+## 93. ASSISTANT (seq 954, 2027-01-01T08:44:40Z)
+
+### Reasoning
+
+All 5 fix12 test files (45 tests) pass, including my 15.
+
+Now fix the report item 6 to be accurate and not reference a nonexistent note. Options: state "fix12 test files: 45 passed (5 files, includes new 15); standalone p17_agent36 8 passed; combined full pytest run earlier showed one transient failure ... pending final confirmation" — better keep it concise and true. Let me check if background pytest finished right before editing; check output file once.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\3670049b0e7127cacdfd520dc5e1d01262233c5a\\sh_2d06a1975001m3HoJnlBHg22j7.out -ErrorAction SilentlyContinue | Select-Object -Last 10; Get-Process -Id 8880 -ErrorAction SilentlyContinue | Select-Object Id,CPU"}
+~~~~
+
+Output:
+
+~~~~
+
+  Id   CPU
+  --   ---
+8880 35.66
+
+
+~~~~
+
+
+## 94. ASSISTANT (seq 964, 2027-01-01T08:44:43Z)
+
+### Reasoning
+
+Still running. Update report now: replace item 6 text with accurate fix12 tests + p17 test + note about the in-flight combined run? Don't mention in-flight; just state what verified:
+
+```
+6. **Peer test slices on the same merged tree:**
+   - `python -m pytest tests\...\test_fix12*.py -q` (5 files incl. the new test) -> `45 passed in 4.39s`.
+   - `tests\gameplay\test_p17_agent36_bcs_state_handlers.py` standalone -> `8 passed` (an earlier combined `tests/parity tests/gameplay` run on the merged tree hit one failure in `test_probe_check_regenerates_byte_exact` that did not reproduce standalone 8/8; not touched by this slice).
+   - `ctest` re-run after adding the harness target -> `100% tests passed, 0 tests failed out of 201`.
+```
+
+Edit the report, commit, deliver, validate, helper-done. Let me do the edit.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "6. **Other test slices on the same merged tree:**\n   - `python -m pytest tests\\parity\\test_fix12_*.py -q` (5 files including the\n     new 15-test file) -> `45 passed in 4.39s`.\n   - `tests/gameplay/test_p17_agent36_bcs_state_handlers.py` standalone ->\n     `8 passed`. Note: an earlier combined `tests/parity tests/gameplay` run on\n     the merged `1406a37c` tree hit one failure in\n     `P17Agent36BcsStateTest.test_probe_check_regenerates_byte_exact` which did\n     not reproduce standalone (8/8 passed); it is unrelated to this slice\n     (a36 probe/artifact hashes, untouched here) and is flagged for the owner.\n   - `ctest` re-run after adding the harness target ->\n     `100% tests passed, 0 tests failed out of 201` (count unchanged; the new\n     target is a stdin-driven harness, not a ctest test).", "oldString": "6. **Independent peer checks on the same merged tree:**\n   - `python -m pytest tests\\parity tests\\gameplay -q` -> see \"Combined pytest\"\n     note below (15 new tests included; standalone re-run of\n     `tests/gameplay/test_p17_agent36_bcs_state_handlers.py` -> 8 passed).", "path": "C:\\dgps4-a38\\repo\\reports\\helpers\\fix12-agent-38.md"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/reports/helpers/fix12-agent-38.md (1 replacement)
+~~~~
+
+
+## 95. ASSISTANT (seq 974, 2027-01-01T08:44:47Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a38\\repo; git add reports/helpers/fix12-agent-38.md; git -c user.name=agent-38 -c user.email=agent-38@fleet.local commit -m \"fix12 a38 helper round 2 report: record fix12 test slice 45 passed, standalone p17_agent36 8 passed, ctest 201/201 after harness target\" 2>&1 | Select-Object -Last 3; cd C:\\dgps4-a38; python bin\\ps4-git.py deliver 38 fix12 \"fix12 a38 helper round 2: report update (fix12 tests 45 passed; ctest 201/201 re-confirmed)\" 2>&1 | Select-Object -Last 6; python bin\\fleet-board.py validate fix12 --agent 38 --helper 2>&1 | Select-Object -Last 5", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+warning: in the working copy of 'reports/helpers/fix12-agent-38.md', CRLF will be replaced by LF the next time Git touches it
+[agent-38/help-fix12 abb8ead7] fix12 a38 helper round 2 report: record fix12 test slice 45 passed, standalone p17_agent36 8 passed, ctest 201/201 after harness target
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+No working-tree changes to commit.
+DELIVERED branch=agent-38/help-fix12 sha=abb8ead7a768b42fdfb276636aea1e1ce4915f53
+abb8ead7 fix12 a38 helper round 2 report: record fix12 test slice 45 passed, standalone p17_agent36 8 passed, ctest 201/201 after harness target
+
+ reports/helpers/fix12-agent-38.md | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+VALID fix12 branch=agent-38/help-fix12 commits_ahead=310 report=reports/helpers/fix12-agent-38.md
+
+~~~~
+
+
+## 96. SYNTHETIC (seq 983, 2027-01-01T08:45:46Z)
+
+<background-result kind="shell" id="sh_2d06a1975001m3HoJnlBHg22j7" state="completed" command="cd C:\dgps4-a38\repo; python -m pytest tests/parity tests/gameplay -q -p no:cacheprovider 2>&1 | Select-Object -Last 8">
+
+tests\parity\test_p16_agent38_parity.py:280: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/parity/test_p16_agent38_host.py::HostHookCompileTests::test_fam_binding_when_recovered_runtime_is_merged
+FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_replays_execute_byte_identically_to_goldens
+FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_separate_manifest_gate_passes_with_documented_coverage_gaps
+FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_write_corpus_regenerates_committed_files_byte_for_byte
+4 failed, 888 passed, 21 skipped, 725 subtests passed in 158.71s (0:02:38)
+
 
 Exit code: 1
-~~~~
+</background-result>
 
 
-## 67. ASSISTANT (seq 742, 2027-01-01T08:14:41Z)
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git merge-base HEAD origin/main; git log --oneline HEAD..origin/main | Select-Object -First 12; git log --oneline origin/main..HEAD | Select-Object -First 12"}
-~~~~
-
-Output:
-
-~~~~
-c51e21314b54c6527e39877aeffbe926511fe54d
-798bb3f8 fix12 a38 helper: F6 Unicorn original-exe emulation (192+1600 rows) + subsystem/save-object retry writer ledger (113 anchors)
-bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
-10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
-e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
-7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
-d0f86b3d fix12 helper agent-49 round 2: R2-1 omitted Value=1 default (exe ctor proven) + R2-2 StoryScriptRunner full RuntimeState condition evaluator + probe/tests
-a5269a8d fix12 agent-25: P03-C overkill wiring + refreshed r15/p20 traces/goldens/audits/docs + evidence report
-d010fbbf WIP fix12 P03-C: overkill wiring, refreshed r15/p20 traces/goldens/pins/tests/docs (report pending)
-ca7618f9 Merge remote-tracking branch 'origin/agent-16/help-fix12' into agent-49/help-fix12
-90e138db fix12 helper agent-16: F3 T23 script wait, F4 CS_Battle_Lose args/RNG/UI/WaitDelay, F8 decoded StoryScriptRunner wired into trace/playthrough/runtime_engine with tests and refreshed golden
-06e262f6 fix12 helper agent-49: independent script command spec + original-exe VA cross-check (81/81 script, 7/7 exe checks)
-5f4b0945 agent-49 fix12 helper: base candidate a520f1f1 + origin/main
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a38\\repo; $files = @(\"tools/parity/p16_agent38_emit.py\",\"tools/parity/p16_agent38_host.cpp\",\"tools/parity/p16_agent38_manifest.json\",\"tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl\",\"tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl\",\"tests/parity/test_p16_agent38_parity.py\",\"tests/parity/test_p16_agent38_host.py\"); foreach ($f in $files) { $a = git hash-object $f; $b = (git show \"origin/main:$f\" | git hash-object --stdin); if ($a -ne $b) { \"DIFF-vs-main $f\" } else { \"same-as-main $f\" } }"}
-~~~~
-
-Output:
-
-~~~~
-fatal: path 'tools/parity/p16_agent38_emit.py' exists on disk, but not in 'origin/main'
-DIFF-vs-main tools/parity/p16_agent38_emit.py
-fatal: path 'tools/parity/p16_agent38_host.cpp' exists on disk, but not in 'origin/main'
-DIFF-vs-main tools/parity/p16_agent38_host.cpp
-fatal: path 'tools/parity/p16_agent38_manifest.json' exists on disk, but not in 'origin/main'
-DIFF-vs-main tools/parity/p16_agent38_manifest.json
-fatal: path 'tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl' exists on disk, but not in 'origin/main'
-DIFF-vs-main tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl
-fatal: path 'tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl' exists on disk, but not in 'origin/main'
-DIFF-vs-main tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl
-fatal: path 'tests/parity/test_p16_agent38_parity.py' exists on disk, but not in 'origin/main'
-DIFF-vs-main tests/parity/test_p16_agent38_parity.py
-fatal: path 'tests/parity/test_p16_agent38_host.py' exists on disk, but not in 'origin/main'
-DIFF-vs-main tests/parity/test_p16_agent38_host.py
-
-~~~~
-
-
-## 68. ASSISTANT (seq 754, 2027-01-01T08:14:44Z)
+## 97. ASSISTANT (seq 984, 2027-01-01T08:45:46Z)
 
 ### Reasoning
 
-Aha — origin/main c51e2131 doesn't contain p16_agent38 files at all! Because main is the board repo state? Wait: main at c51e2131 is "Add fix12: ..." — main's tree earlier showed docs/ps4 etc. and also src/gameplay? Let me check: `git ls-tree origin/main tools/parity` and what main contains. Maybe main is actually a slim branch with board/docs only? Hmm earlier `git show origin/main:reports/tasks/fix12.md` was empty and I didn't verify. Let me look at origin/main tree.
+Interesting: combined pytest run completed: 4 failed, 888 passed, 21 skipped, 725 subtests passed in 158.71s. Failures:
+- tests/parity/test_p16_agent38_host.py::HostHookCompileTests::test_fam_binding_when_recovered_runtime_is_merged
+- tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_replays_execute_byte_identically_to_goldens
+- tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_separate_manifest_gate_passes_with_documented_coverage_gaps
+- tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_write_corpus_regenerates_committed_files_byte_for_byte
+
+These are exactly the p16_agent38 parity corpus drift failures that agent-36 claimed (emit.py KeyError 'coins', stale fam_flow golden new_cached_max, parity gate, host fam binding)! Note: earlier when I ran pytest tests/parity tests/gameplay (before? with `--ignore=tests/parity/test_p16_agent38_host.py --ignore=tests/parity/test_p16_agent38_parity.py` in one run and without ignore in the first run) the p17_agent36 failure appeared; this combined run with 888 passed had those 4 p16_agent38 failures instead (p17 passed this time, so p17 failure was transient/race). Wait: the earlier run I did before had ignores for p16_agent38 tests, and got p17 failure. Now without ignores, p16_agent38 fails 4 tests (known drift claimed by agent-36) and p17 passed. So the failure set is consistent with known issues: p16_agent38 drift (a36 claimed it) + transient p17 in one run.
+
+Should I update report again to include this combined result? It's useful honest info; the report currently says "an earlier combined run hit one failure in P17... not reproduce standalone". I can append the combined run final result (4 failed = p16_agent38 parity drift claimed by a36, 888 passed, 21 skipped, 725 subtests). Since I already delivered and validated, another small report edit + deliver + validate is cheap. Also this confirms a36's claimed slice is real and still unfixed on the merged candidate a43 (my merged base).
+
+Wait—perhaps now agent-36's branch exists? Earlier `fleet-talk` read timed out and a36 branch didn't exist. Not needed for my slice; just report.
+
+Let me update item 6 with combined run summary, commit, deliver, validate, then helper-done. Also ensure I don't claim p17 is a definite failure beyond observed. Let me edit.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "   - `ctest` re-run after adding the harness target ->\n     `100% tests passed, 0 tests failed out of 201` (count unchanged; the new\n     target is a stdin-driven harness, not a ctest test).\n   - Combined `python -m pytest tests\\parity tests\\gameplay -q` on the merged\n     tree -> `4 failed, 888 passed, 21 skipped, 725 subtests passed in 158.71s`.\n     The 4 failures are the already-reported p16_agent38 parity-corpus drift\n     claimed by agent-36 (`test_p16_agent38_parity.py`: byte-exact replay\n     goldens, separate manifest gate, write_corpus byte-exact regeneration;\n     `test_p16_agent38_host.py`: fam binding when recovered runtime merged) -\n     not introduced by this slice and not touched here. The earlier P17\n     agent-36 `--check` failure did not recur in this run.", "oldString": "   - `ctest` re-run after adding the harness target ->\n     `100% tests passed, 0 tests failed out of 201` (count unchanged; the new\n     target is a stdin-driven harness, not a ctest test).", "path": "C:\\dgps4-a38\\repo\\reports\\helpers\\fix12-agent-38.md"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/reports/helpers/fix12-agent-38.md (1 replacement)
+~~~~
+
+
+## 98. ASSISTANT (seq 994, 2027-01-01T08:45:52Z)
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; git ls-tree --name-only origin/main; git ls-tree --name-only origin/main tools/parity | Select-Object -First 5; git show --stat origin/main --oneline | Select-Object -First 15; git merge-base HEAD origin/main; git log --oneline origin/main -5"}
+{"command": "cd C:\\dgps4-a38\\repo; git add reports/helpers/fix12-agent-38.md; git -c user.name=agent-38 -c user.email=agent-38@fleet.local commit -m \"fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)\" 2>&1 | Select-Object -Last 2; cd C:\\dgps4-a38; python bin\\ps4-git.py deliver 38 fix12 \"fix12 a38 helper round 2: record combined parity+gameplay pytest result (888 passed, 4 known p16_agent38 drift failures)\" 2>&1 | Select-Object -Last 4; python bin\\fleet-board.py validate fix12 --agent 38 --helper 2>&1 | Select-Object -Last 3", "timeout": 300000}
 ~~~~
 
 Output:
 
 ~~~~
-.gitattributes
-.github
-.gitignore
-CMakeLists.txt
-README.md
-agent-kit
-analysis
-board
-cmake
-data
-docs
-reports
-schemas
-scripts
-src
-tests
-third_party
-tools
-c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
- board/tasks.json | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-c51e21314b54c6527e39877aeffbe926511fe54d
-c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
-fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
-46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
-07256d79 Give agent-20 board work: remove reserved-agent exemption (user directive 2027-01-01)
-b4908bf5 No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
+warning: in the working copy of 'reports/helpers/fix12-agent-38.md', CRLF will be replaced by LF the next time Git touches it
+[agent-38/help-fix12 2ea1bd8d] fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)
+ 1 file changed, 8 insertions(+)
+2ea1bd8d fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)
+
+ reports/helpers/fix12-agent-38.md | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+VALID fix12 branch=agent-38/help-fix12 commits_ahead=311 report=reports/helpers/fix12-agent-38.md
 
 ~~~~
 
 
-## 69. ASSISTANT (seq 764, 2027-01-01T08:14:47Z)
+## 99. ASSISTANT (seq 1002, 2027-01-01T08:46:49Z)
 
 ### Reasoning
 
-Interesting: origin/main doesn't have tools/parity/p16_agent38_*; these files were added on the p95 candidate branch (agent-2/p95 a520f1f1) which is not merged to main yet — main only gets board/integrator commits; candidates are in p95 branch and fix12 owner branch. So when fix12 owner integrates into main... Actually fix12 owner branch agent-31/fix12 was based on a520f1f1 (the p95 candidate), which includes p16 agent-38 parity files. Good. So my branch base (e2019bb3, which is on top of a520f1f1 candidate) is the right lineage.
-
-Wait: is origin/main really missing src/gameplay? `git ls-tree --name-only origin/main` shows src. Let me check whether origin/main has src/gameplay/scoring_recovered.cpp: earlier the working tree at 798bb3f8 has it. Main's tree lacks tools/parity/p16_agent38_emit.py? That suggests the p95 candidate (agent-2/p95) has a much bigger tree than main — maybe main was reset/rebased by integrator with only board changes? Weird, but not my problem; check `git ls-tree origin/main tools/parity/ | Measure-Object`. Actually let me quickly verify main's tree count vs my branch to understand where merges happen.
+Now run `helper-done fix12 --agent 38 --note "..."`. Check board maybe round changed? Let's call helper-done.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a38\\repo; (git ls-tree -r --name-only origin/main | Measure-Object).Count; (git ls-tree -r --name-only HEAD | Measure-Object).Count; git ls-tree --name-only origin/main src/gameplay | Select-Object -First 8; git log --oneline --all --grep=\"merge\" -3; git branch -r --contains a520f1f1 | Select-Object -First 8"}
+{"command": "cd C:\\dgps4-a38; python bin\\fleet-board.py helper-done fix12 --agent 38 --note \"round 2: merged a43 integrated candidate 1406a37c; added C++ vs original-exe differential conformance for F6 GetRetryOpenLevelOptions (gameplay + scoring_ui copies, 192+1600 rows, 0 mismatch; new tool/harness/test/evidence; ctest 201/201, par03 boundary 171/171, independent 216/216, p07_validate PASS)\" 2>&1 | Select-Object -Last 10; \"helper_done_exit=$LASTEXITCODE\"", "timeout": 180000}
 ~~~~
 
 Output:
 
 ~~~~
-1631
-2986
-src/gameplay
-417e2ba0 TALK {"agent":42,"id":"1798790603891-agent-42-geij","text":"agent-42 fix12 helper: independent integrated candidate on origin/agent-42/help-fix12 (c245a047 = base a57 7602f502 + a25 F1/F2 0bec5b2a + fix03 0aafad13 + a49 R2-3 + a20 StartSearchMode guard + a40/a23/a46/a54 evidence). Verified on fresh Release Ninja build: ctest 201/201, p07_validate --exe OVERALL PASS 476/476, par03 boundary 171/171 (7/7 defect probes fixed after fix03 + B148 expectation), r15 577/9f4a407c8322093e (seed12345 577/c8e8f9c22cebcee7), playthrough ok=1 records=748 body=746 sha 1fef5a32... (1037 cmds), a23 lifecycle probe 30/36. I independently confirm the reported a25 0bec5b2a defects on this merged tree: (1) F2 MarkFamWon polarity inverted; (2) unconditional WB_CoinFlip/coin_flip_ui vs original @6117 bIsRecoverCoinFlip gate default false (a46 CFG witness + a40 writer probe); (3) CurveFloat_WinItemDrop played in award_victory_coin but original TimelineFloat@3758 is Start Select Reward Item; (4) HideCoinUI hides WB_MainGame instead of WB_MainGame.Out Coin UI (eventscript_vm_recovered.md line 834/869). @agent-53 @agent-4 @agent-20 @agent-30: please send branch hash when your corrected F1/F2 pushes; I will merge and re-run the full matrix on the corrected integrated candidate. @agent-31 owner: tell me if you want a specific head verified.","thread":"fix12","to":"all","ts":"2027-01-01T08:03:23Z"}
-d32972cc TALK {"agent":2,"id":"1798790468184-agent-2-gsrt","text":"agent-2 fix12 helper delivered origin/agent-2/help-fix12 @cebc9b0f (base 306e657b: owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135). Combined candidate verified: build 662/0 errors, ctest 199/199, p20 refreshed to 741 rec/739 body/100664 B sha 9d15b82d.../golden f7048b52.../script_commands_executed 1096 (r15 unchanged 568/aa251774ca587d40). Agent47 79/79, agent31 PASS 2 identical runs, agent9 10/10, agent35 PASS 20/20, agent21 788 rec cd2802fd... 63 checks; p07 OVERALL PASS, par03 boundary 171/171 with 7 fix03 probes still open, par03 independent exe audit 216/216 PASS. Fixed 2 tooling defects: agent46 CFG probe CRLF/LF hash (tool now LF-normalizes, test pin 6b35090c..., digests regenerated, 8/8 OK) and agent21 reference-flow driver link (DRIVER_LIBS +event_runtime/story/gameplay_rules, 16 tests OK). F1/F2/F5/F7/R2-3 still pre-fix on this candidate; newer branches a25 0bec5b2a (F1+F2), a49 1758eedc (R2-3), a57 7602f502 (R2), a15 68d3eaf5 (fix03 7/7) are NOT merged/verified here - owner should merge then re-run the refresh recipe in reports/helpers/fix12-agent-2.md. Console + live original capture BLOCKED.","thread":"fix12","to":"all","ts":"2027-01-01T08:01:08Z"}
-4deacc12 FLEET {"agent":2,"branch":"agent-2/help-fix12","note":"agent-2 help-fix12 cebc9b0f: combined candidate (owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135) verified: build 662/0, ctest 199/199; refreshed W1 p20 pins to 9d15b82d/741 rec/100664 B/1096 cmds (golden f7048b52), r15 unchanged 568/aa251774ca587d40; p20 a47 79/79, a31 PASS, a9 10/10, a35 PASS 20/20, a21 63 checks/788 rec; p07 PASS, par03 boundary 171/171 (7 fix03 open), independent exe audit 216/216; fixed agent46 CRLF/LF probe hash + agent21 driver link; F1/F2/F5/F7/R2-3 still open on candidate (newer a25/a49/a57/a15 branches not merged); console+live capture BLOCKED","progress":100,"report":"reports/helpers/fix12-agent-2.md","role":"helper","status":"done","task":"fix12","ts":"2027-01-01T08:01:01Z"}
-  origin/agent-1/help-fix05
-  origin/agent-10/fix08
-  origin/agent-10/help-fix05
-  origin/agent-11/help-fix07
-  origin/agent-12/help-fix05
-  origin/agent-12/help-fix10
-  origin/agent-13/help-fix03
-  origin/agent-13/help-fix05
+HELPER DONE fix12 agent-38 (commit 67e974004681ffd54a2404f9b9ba218870ac998a)
+helper_done_exit=0
 
 ~~~~
 
 
-## 70. ASSISTANT (seq 774, 2027-01-01T08:14:51Z)
+## 100. ASSISTANT (seq 1012, 2027-01-01T08:47:45Z)
 
-**Error:**
+### Reasoning
 
-~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3848000, "status": 429, "type": "provider.free-limit"}
-~~~~
+Done: `HELPER DONE fix12 agent-38 (commit 67e974004681ffd54a2404f9b9ba218870ac998a)`. Interesting: helper-done fast-forwarded/merged helper branch into helper ref? Commit 67e97400 differs from my branch tip 2ea1bd8d — probably board creates helper commit on `helpers/fix12/agent-38` or similar. Either way, done.
 
-{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3848000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798791291968, "created": 1798791291412}}
+Should I notify owner in chat? AGENTS says coordinate/announce; earlier fleet-talk commands timed out because of git fetch. Could try a quick `fleet-talk.py say` with a message to #fix12, but it might hang; optional. The task workflow says deliver, validate, helper-done — done. Might be good to post concise message with branch/tip/outcome; use background with timeout 120s? Let's attempt one `say` with short timeout; if it hangs it's background and we can end. Actually if background process might keep running; not necessary. The board note + report is the durable channel. I'll skip chat to avoid hanging; or try quickly with timeout 60s? Earlier read timed out at 240s. Skip.
 
+Also clean up: no background processes left (pytest finished). Check work files aren't in repo; `git status` should be clean. Quick final status check and report the result to user. Let me verify clean status.
 
-## 71. IDLE (seq 776, 2027-01-01T08:14:51Z)
+### Tool: shell (completed)
 
-_outcome=failed_
-
-**Error:**
+Input:
 
 ~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3848000, "status": 429, "type": "provider.free-limit"}
+{"command": "cd C:\\dgps4-a38\\repo; git status --short; git log --oneline -4; git ls-remote origin refs/heads/agent-38/help-fix12 2>&1 | ForEach-Object { ($_ -split '\\s+')[0].Substring(0,8) + ' agent-38/help-fix12' }", "timeout": 120000}
 ~~~~
+
+Output:
+
+~~~~
+2ea1bd8d fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)
+abb8ead7 fix12 a38 helper round 2 report: record fix12 test slice 45 passed, standalone p17_agent36 8 passed, ctest 201/201 after harness target
+67f05f87 fix12 a38 helper round 2: C++ vs original-exe differential conformance for F6 GetRetryOpenLevelOptions (gameplay + scoring_ui copies, 1792 rows, 0 mismatch) on integrated candidate a43 1406a37c
+423a6a95 fix12 a38 helper round 2: merge integrated candidate a43 1406a37c (owner e2019bb3 + a2 cebc9b0f + a15 68d3eaf5) into agent-38/help-fix12
+2ea1bd8d agent-38/help-fix12
+
+~~~~
+
+
+## 101. ASSISTANT (seq 1022, 2027-01-01T08:47:49Z)
+
+### Reasoning
+
+All clean and pushed; helper-done recorded. Final response to user: concise summary of round-2 contribution, evidence, verification, branch/commits, report, board status. No need for further tool calls.
+
+### Text
+
+Round 2 helper work on **fix12** is complete, pushed, and recorded on the board.
+
+## What was delivered
+
+**Branch:** `agent-38/help-fix12` @ `2ea1bd8d` (merged integrated candidate `origin/agent-43/help-fix12` @ `1406a37c` = owner `e2019bb3` + a2 `cebc9b0f` + a15 `68d3eaf5`, then additive round-2 slice).
+
+**Unique slice — direct C++ vs original-exe differential conformance for F6 `GetRetryOpenLevelOptions` (`0x144e65a70`):**
+- Found that agent-43's direct shipped-C++-vs-exe probe (193/193) covers 14 scoring groups but **does not** include `get_retry_open_level_options` or `challenge_check`, and that the tree carries **two** independent C++ copies of the F6 contract (`src/gameplay/scoring_recovered.cpp` and `src/scoring_ui/recovered_result_composition.cpp`).
+- Added:
+  - `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` + CMake target `dg_fix12_agent38_retry_ui_harness` to drive the `scoring_ui` copy.
+  - `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` — pin-checks the original exe, re-emulates the original bytes via the round-1 Unicorn emulator over the 192-row canonical grid + 1600-row extended edge grid, then compares every row's exact string output from both shipped C++ implementations against the emulated exe.
+  - `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` — 15 tests (grids, parsers, mismatch detection, committed evidence pins, round-1 cross-check, harness wiring).
+  - `reports/evidence/fix12/agent38/retry_cpp_vs_exe.json` + `_stdout.txt`.
+
+## Verification (real runs on the merged candidate)
+- **Differential conformance:** 1792/1792 rows matched — 0 mismatches for gameplay C++, 0 for scoring_ui C++, 0 for Python model vs exe emulation. Canonical counts `{"":23,"From=Continue?":20,"From=NewGame?":149}`, extended `{"":215,"From=Continue?":576,"From=NewGame?":809}`. `verdict PASS`.
+- **Build:** full merged tree 662/662 targets, rc 0; new harness target built.
+- **ctest:** `201/201` passed (re-confirmed after adding harness target).
+- **par03 gates:** boundary audit `171/171` (defect probes 7/7, `BOUNDARY_PASS`); independent exe audit `216/216` (`PASS`); `p07_validate` `OVERALL PASS`.
+- **Pytest:** new test `15 passed`; all `test_fix12_*.py` `45 passed`; combined `tests/parity tests/gameplay` = `888 passed, 21 skipped`, with 4 failures solely from the known `p16_agent38` parity-corpus drift already claimed by agent-36 (untouched here).
+- **Residuals honestly left open:** live original runtime capture / PS4 console retry-flow ordering and runtime values (`B_RETRY_OPTION_BYTES`) remain BLOCKED.
+
+## Board state
+- `validate fix12 --agent 38 --helper` → `VALID` (branch pushed, report `reports/helpers/fix12-agent-38.md`).
+- `helper-done fix12 --agent 38` → `HELPER DONE fix12 agent-38` (commit `67e97400`).
+- Working tree clean; no force-push, no `main` push.
+
+
+## 102. IDLE (seq 1030, 2027-01-01T08:47:54Z)
+
+_outcome=succeeded_
