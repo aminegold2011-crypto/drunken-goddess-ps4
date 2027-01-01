@@ -36,11 +36,10 @@ struct GlyphSlot {
     bool valid = false;
     bool has_bitmap = false;
     bool missing = false;      // original codepoint was not found anywhere
-    bool via_bitmap = false;   // rendered with the embedded 5x7 fallback font
     bool overflow = false;     // bitmap did not fit in the atlas (no quad emitted)
     bool from_cache = false;
 
-    uint32_t face_index = kInvalidFaceIndex;  // kBitmapFaceIndex for embedded font
+    uint32_t face_index = kInvalidFaceIndex;  // faces[] index
     uint32_t codepoint = 0;                   // original requested codepoint
     uint32_t render_codepoint = 0;            // glyph actually drawn (replacement on miss)
     uint32_t size_q4 = 0;                     // quantized pixel size (1/4 px units)
@@ -76,8 +75,11 @@ public:
     const Config& config() const { return config_; }
 
     // Resolves + rasterizes (if needed) + packs a glyph. Returned slot is a
-    // value copy; safe to keep across later atlas insertions. Missing glyphs
-    // return the replacement glyph with `missing = true`.
+    // value copy; safe to keep across later atlas insertions. A missing
+    // codepoint resolves to the face's U+FFFD replacement when available
+    // (`missing = true`); when no face has the codepoint or a replacement, the
+    // returned slot has valid = false, missing = true, face_index =
+    // kInvalidFaceIndex, zero advance and no bitmap.
     GlyphSlot ensure(const FontStack& stack, char32_t codepoint, float pixel_size);
 
     const std::vector<AtlasPage>& pages() const { return pages_; }

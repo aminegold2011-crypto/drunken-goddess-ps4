@@ -1,0 +1,86 @@
+# tools/parity — golden trace parity harness (p14)
+
+Standard-library Python 3 tooling shared by the original-game capture tasks
+(p02/p49/p50), the port replay emitters (p51/p20), the p15–p20 implementation
+tasks, p52 screenshot diff and CI. Normative documentation:
+[`docs/parity.md`](../../docs/parity.md).
+
+## Layout
+
+| path | role |
+|---|---|
+| `schema.py` | `dg-parity-trace-v1` JSONL schema, strict parser/validator, canonical writer |
+| `diff.py` | deterministic trace diff + tolerance profiles (`exact`, `numeric`, `runtime`) → `dg-parity-diff-v1` |
+| `goldens.py` | golden corpus manifest (`dg-parity-golden-index` v1) loader/validator/add/remove |
+| `runner.py` | replay specs (`dg-parity-replay-v1`) and producers: `synthetic-vector`, `dg-runtime` (real host runtime adapter), `command` (external JSONL emitter) |
+| `run_parity.py` | CLI (`schema`, `validate`, `validate-manifest`, `add-golden`, `diff`, `replay`, `host-smoke`, `gate`) |
+| `make_synthetic_goldens.py` | deterministic generator for the synthetic unit-vector seed corpus |
+| `goldens/manifest.json` | committed golden index: 3 original reference captures (`gate: false`) + 6 synthetic unit vectors (`gate: true`), 9 entries / 446 records; sha256 `accc66b5...f3f8400` |
+| `goldens/originals/*/*.jsonl` | real original reference traces transcribed from committed raw capture evidence (p02.full_flow, p49.boot_title, p49.late_flow); shipping exe SHA-256 pinned |
+| `goldens/synthetic/*.jsonl` | clearly labelled synthetic unit vectors — harness fixtures, **not** game evidence |
+| `goldens/replays/*.replay.json` | replay specs for the synthetic seed (and future port/original replay specs) |
+
+## Quick start
+
+Run from the repository root:
+
+```powershell
+python tools/parity/run_parity.py schema
+python tools/parity/run_parity.py validate --trace tools/parity/goldens/synthetic/synthetic.settings.jsonl
+python tools/parity/run_parity.py validate-manifest --manifest tools/parity/goldens/manifest.json
+python tools/parity/run_parity.py diff --golden G.jsonl --actual A.jsonl --profile runtime --json
+python tools/parity/run_parity.py replay --replay tools/parity/goldens/replays/synthetic.settings.replay.json --out out.jsonl
+python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json
+python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --require-original --host-smoke   # needs built dg_runtime
+python -m unittest discover -s tests/parity -p "test_*.py" -v
+```
+
+Exit codes: `0` pass, `1` validation/parity failure, `2` usage/harness error.
+`gate` writes a deterministic JSON report with `--report FILE`.
+
+## Synthetic seed corpus
+
+`make_synthetic_goldens.py` deterministically generates
+`goldens/replays/synthetic.*.replay.json`, `goldens/synthetic/*.jsonl` and
+`goldens/manifest.json` covering boot/title/menu, bar_round, search, result,
+save_load and settings. All entries are `source: "synthetic"`,
+`provenance: "synthetic-unit-vector"` — never cite them as original-game
+behaviour. Regenerate with:
+
+```powershell
+python tools/parity/make_synthetic_goldens.py
+```
+
+## Adding real goldens and port replays
+
+See [`docs/parity.md`](../../docs/parity.md) §7 for the full workflow. In short:
+
+```powershell
+# Original capture (must carry original_exe_sha256 = shipping exe sha256)
+python tools/parity/run_parity.py add-golden `
+  --manifest tools/parity/goldens/manifest.json `
+  --trace <capture.jsonl> --id p02.<scenario> --expect-source original `
+  --capture session=<id> --description "<what/where captured>" --added-by <agent/task>
+
+# Attach a real port replay spec and gate it once parity is achievable
+python tools/parity/run_parity.py add-golden --manifest tools/parity/goldens/manifest.json `
+  --trace <same capture.jsonl> --id p02.<scenario> --replace `
+  --replay replays/p02.<scenario>.replay.json --gate --profile runtime
+python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json --require-original
+```
+
+Replay producers:
+
+- `synthetic-vector` — synthetic fixtures only.
+- `dg-runtime` — runs a built `dg_runtime` host binary with a generated input
+  script and transcribes `dg_runtime_trace_v1` into `dg-parity-trace-v1`
+  (`source: "port"`); host binary auto-discovered from `build/host/bin/...`.
+- `command` — runs an external JSONL emitter (`argv` with `{replay}`, `{out}`,
+  `{repo}` placeholders); integration point for p51/p20.
+
+## CI
+
+`tools/ci/validate_repo.py` runs `parity-harness-tests` and `parity-gate`.
+`.github/workflows/build-host.yml` runs the unit tests and
+`gate --host-smoke` on both Linux GCC and Windows MSVC after building the host
+runtime.

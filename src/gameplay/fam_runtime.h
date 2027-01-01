@@ -1,5 +1,6 @@
 // Drunken Goddess Reflux PS4 port - Fam character animation and trick
-// sequence runtime (task g04, clean-room).
+// sequence runtime (task g04; Fam skill/cut-in rules recovered in p08 and
+// integrated in p16 via gameplay/fam_skill_runtime.h).
 //
 // Evidence base: analysis/gameplay/fam_animations.json (task b11) distilled
 // into the compact runtime manifest analysis/gameplay/fam_runtime_manifest.json
@@ -38,17 +39,19 @@
 //     loop_source=media_player_setting_unresolved and can be overridden per
 //     play request (FamPlayRequest::loop_override).
 //   * The entry If condition BCS_ChobiCondition_FamTrickCutIn serializes no
-//     properties. b17 native ctor/evaluator analysis confirmed default
-//     Op=Equal, Value=None -> predicate computed_trick == None, so
-//     ThenCommands (true: fullscreen movie T_FAM_RULE_CUTIN) is the no-trick
-//     branch and ElseCommands (false: DA_FamTrickCutIn flipbook) is the
-//     non-None-trick branch. FamTrickCutInRequest::cutin_movie_branch still
-//     selects the branch explicitly until gameplay callers computing the
-//     trick enum are decoded.
+//     properties; p08 recovered its native defaults (Op=Equal, Value=None ->
+//     computed category == 0) and the active-skill category combiner
+//     (0x144dce340). Set FamTrickCutInRequest::use_recovered_conditions and
+//     computed_cutin_category to evaluate
+//     fam_trick_cutin_evaluate(computed_cutin_category, op, rhs), routing
+//     category 0 to PlayFullscreenMovie T_FAM_RULE_CUTIN and categories 1..9
+//     to the sound switch + PlayFamTrickCutIn flipbook. Legacy requests can
+//     still set cutin_movie_branch explicitly.
 //   * The trailing root If on BCS_ChobiCondition_FamTableLevel serializes
-//     Value=4 without Op; b17 confirmed default Op=Equal, so the predicate is
-//     table_level == 4. It can be replaced through
-//     FamTrickCutInRequest::trailing_level_predicate.
+//     Value=4 without Op; p08 confirmed the evaluator
+//     (fam_table_level_evaluate, 0x144d91720) and default table_level == 4.
+//     Recovered-condition requests evaluate the configured op/rhs unless
+//     FamTrickCutInRequest::trailing_level_predicate overrides it.
 //   * The trailing idle animation DA_FamAnim_Idle_C_06_Loop is played on the
 //     attached FamCharacterRuntime (wait=false). The trick sequence itself
 //     never renders; it only requests sounds, movies, cut-in frames and the
@@ -70,6 +73,7 @@
 #include <string_view>
 #include <vector>
 
+#include "gameplay/fam_skill_runtime.h"
 #include "video/video_source.h"
 #include "video/video_uploader.h"
 
@@ -274,7 +278,26 @@ struct FamSkillItem {
   std::string cutin_category;  // Bottle/Rule/Card/None
   std::string cutin_category_raw;
   std::vector<FamSkillEffect> effects;
+
+  // Recovered Fam skill data (p08; see gameplay/fam_skill_runtime.h). These
+  // fields are optional in the manifest; when absent parse_fam_manifest falls
+  // back to the recovered cooked-data catalog for the matching id.
+  int cutin_category_value = 0;  // 0 None, 1 Bottle, 2 Rule, 3 Card
+  bool enabled = true;           // bIsEnabled +0x30 (false for ids 5/10/16)
+  int required_unlocked_special_drink_count = 0;
+  std::vector<int> required_unlocked_drink_ids;
+  int required_fam_alcohol_percent = 0;
+  std::string item_name_key;
 };
+
+// Recovered eligibility inputs for a manifest skill item.
+FamSkillEligibility skill_item_eligibility(const FamSkillItem& item);
+// Runs the recovered eligibility check (0x144dcda50 outer / 0x144dce0f0
+// inner). The caller is responsible for the separate bIsEnabled selector gate.
+bool skill_item_eligible(const FamSkillItem& item,
+                         const std::vector<FamUnlockedDrink>& unlocked_drinks,
+                         int fam_alcohol, int fam_alcohol_max,
+                         bool ignore_alcohol_condition = false);
 
 struct FamTrickFlow {
   std::string flow_script;      // CS_Battle_FamRule_CutIn
@@ -304,6 +327,15 @@ struct FamTrickFlow {
   // combo_threshold, else Combo1.
   std::string select_sound(std::string_view cutin_key, int table_level) const;
   std::string select_cutin_flipbook(std::string_view cutin_key) const;
+  // Recovered active-skill CutInCategory combiner (0x144dce340). Ids <= 0 are
+  // empty slots; each non-empty id resolves to its numeric CutInCategory
+  // (manifest cutin_category_value, or the recovered catalog category when the
+  // manifest omits the id). Returns the combined value 0..9.
+  int combined_cutin_category(const std::vector<int>& active_skill_item_ids) const;
+  // Combined category 0..9 -> manifest FamTrickCutIn enum key (Bottle,
+  // BottleRule, ...); returns "" when the category is 0 (movie branch).
+  std::string combined_cutin_key(
+      const std::vector<int>& active_skill_item_ids) const;
 };
 
 // True when the skill item's CutInCategory is Bottle/Rule/Card (items with
@@ -840,8 +872,10 @@ class FamSequencePlayer {
 // ---------------------------------------------------------------------------
 
 struct FamTrickCutInRequest {
-  // EBCS_FamTrickCutIn enum key from manifest.trick.cutins. Required; a
-  // skill item with CutInCategory None does not trigger this sequence.
+  // EBCS_FamTrickCutIn enum key from manifest.trick.cutins. Required for
+  // legacy requests; recovered-condition requests derive it from
+  // computed_cutin_category when empty (and skip it on the movie branch /
+  // category 0, which has no in-scene cut-in).
   std::string cutin_key;
   // BCS_ChobiCondition_FamTableLevel input (default switch case: Combo2 when
   // >= combo_threshold (4), else Combo1; trailing root If: default predicate
@@ -855,14 +889,38 @@ struct FamTrickCutInRequest {
   // Optional override for the trailing FamTableLevel predicate. When empty the
   // runtime uses `table_level == manifest.trick.trailing_level_value`.
   std::function<bool(int)> trailing_level_predicate;
+
+  // Recovered condition routing (p08). When true:
+  //   * the entry branch is selected by
+  //     fam_trick_cutin_evaluate(computed_cutin_category, cutin_condition_op,
+  //     cutin_condition_rhs) instead of cutin_movie_branch (serialized default
+  //     Op=Equal(0), Value=None(0) => true iff computed_cutin_category == 0);
+  //     the true (movie) branch emits Wait -> FullscreenMovie only, while the
+  //     false branch emits Wait -> PlaySound -> PlayCutIn (script-exact);
+  //   * unless trailing_level_predicate is set, the trailing idle predicate is
+  //     fam_table_level_evaluate(table_level, trailing_level_op,
+  //     trailing_level_rhs), where a negative trailing_level_rhs (default -1)
+  //     uses manifest.trick.trailing_level_value (4).
+  // With use_recovered_conditions == false the legacy explicit
+  // cutin_movie_branch / equality behavior is preserved unchanged.
+  bool use_recovered_conditions = false;
+  int computed_cutin_category = 0;
+  int cutin_condition_op = 0;   // ECBS_CompareOp, Equal = 0
+  int cutin_condition_rhs = 0;  // FamTrickCategory::None = 0
+  int trailing_level_op = 0;    // ECBS_CompareOp, Equal = 0
+  int trailing_level_rhs = -1;  // < 0 -> manifest trailing_level_value
 };
 
 // Builds the deterministic cut-in sequence from manifest.trick:
 //   Wait(entry_wait_seconds) ->
-//   PlaySound(selected cue) ->
-//   branch: FullscreenMovie(fullscreen_movie, chroma_key, wait=false)
-//        or PlayCutIn(cutin flipbook, blocking for 42f/24fps = 1.75 s) ->
+//   branch (BCS_ChobiCondition_FamTrickCutIn):
+//     true  -> FullscreenMovie(fullscreen_movie, chroma_key, wait=false)
+//     false -> PlaySound(selected cue) -> PlayCutIn(cutin flipbook,
+//              blocking for 42f/24fps = 1.75 s) ->
 //   [if trailing predicate true] PlayAnimation(trailing_animation, wait=false)
+// The then-branch is serialized ThenCommands (movie); the else-branch is
+// ElseCommands (sound switch + trick cut-in). Legacy requests keep the older
+// behavior of also emitting the sound step on the movie branch.
 // Invalid cutin_key / missing manifest entries return sequence.valid=false
 // with sequence.error set.
 FamSequence build_trick_cutin_sequence(const FamManifest& manifest,

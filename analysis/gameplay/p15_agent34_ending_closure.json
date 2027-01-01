@@ -1,0 +1,3865 @@
+{
+ "blueprint_ending_assets": {
+  "Ending": {
+   "asset_file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+   "cdo_name": "Default__GA_MainGameState_Ending_C",
+   "cdo_property_names": [
+    "Ending ID"
+   ],
+   "class_name": "GA_MainGameState_Ending_C",
+   "ending_id": -1,
+   "ending_name": null,
+   "export_count": 3,
+   "export_names": [
+    "GA_MainGameState_Ending_C",
+    "GetDisplayText",
+    "Default__GA_MainGameState_Ending_C"
+   ],
+   "function_count": 1,
+   "functions": [
+    {
+     "kismet_count": 21,
+     "name": "GetDisplayText",
+     "script_expression_count": 21
+    }
+   ],
+   "get_display_text": {
+    "export_index": 1,
+    "format_arguments_ordered": [
+     "Name",
+     "ID"
+    ],
+    "format_key": "976ECF63436FBECE0BE87BA4FB1E4DC1",
+    "format_source": "ED:{ID}-{Name}",
+    "kismet_count": 21,
+    "script_expression_count": 21,
+    "summary_calls": []
+   },
+   "package": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending",
+   "parent": "BCS_MainGameStateAbility",
+   "parent_evidence": "CDO.Class.Super",
+   "script_expressions": 21
+  },
+  "Ending_01": {
+   "asset_file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+   "cdo_name": "Default__GA_MainGameState_Ending_01_C",
+   "cdo_property_names": [
+    "Ending ID",
+    "Ending Name",
+    "UberGraphFrame"
+   ],
+   "class_name": "GA_MainGameState_Ending_01_C",
+   "ending_id": 1,
+   "ending_name": "敗北",
+   "export_count": 4,
+   "export_names": [
+    "GA_MainGameState_Ending_01_C",
+    "ExecuteUbergraph_GA_MainGameState_Ending_01",
+    "K2_ActivateAbility",
+    "Default__GA_MainGameState_Ending_01_C"
+   ],
+   "function_count": 2,
+   "functions": [
+    {
+     "kismet_count": 11,
+     "name": "ExecuteUbergraph_GA_MainGameState_Ending_01",
+     "script_expression_count": 11
+    },
+    {
+     "kismet_count": 3,
+     "name": "K2_ActivateAbility",
+     "script_expression_count": 3
+    }
+   ],
+   "k2_activate_ability": {
+    "calls": [
+     "Function'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C:ExecuteUbergraph_GA_MainGameState_Ending_01'"
+    ],
+    "export_index": 2,
+    "script_expression_count": 3
+   },
+   "package": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01",
+   "parent": "GA_MainGameState_Ending_C",
+   "parent_evidence": "CDO.Class.Super",
+   "script_expressions": 14,
+   "ubergraph": {
+    "add_to_player_screen_count": 1,
+    "add_to_player_screen_kismet_indices": [
+     5
+    ],
+    "calls_parent_k2_activate_ability_count": 1,
+    "create_wb_ending_kari": {
+     "count": 1,
+     "kismet_indices": [
+      1
+     ],
+     "target_object_const": "WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'"
+    },
+    "export_index": 1,
+    "kismet_count": 11,
+    "message_source_string": "アハハハハ！　死は救い！　死は救い！\\r\\nまったくもって、死は救いだねえ！",
+    "message_text_key": "D7C4F3C04187C6B2839848BE2A35306E",
+    "script_expression_count": 11,
+    "set_ending_id": {
+     "count": 1,
+     "kismet_indices": [
+      2
+     ],
+     "value_source": "self.Ending ID (inherited CDO Ending ID=1)"
+    },
+    "set_message_count": 1,
+    "set_message_kismet_indices": [
+     4
+    ],
+    "summary_calls": [
+     "Class'/Script/UMG.WidgetBlueprintLibrary:Create'",
+     "Class'/Script/UMG.UserWidget:AddToPlayerScreen'",
+     "Class'/Script/GameplayAbilities.GameplayAbility:K2_ActivateAbility'"
+    ]
+   }
+  },
+  "Ending_02": {
+   "asset_file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+   "cdo_name": "Default__GA_MainGameState_Ending_02_C",
+   "cdo_property_names": [
+    "Ending ID",
+    "Ending Name"
+   ],
+   "class_name": "GA_MainGameState_Ending_02_C",
+   "ending_id": 2,
+   "ending_name": "通常勝利",
+   "export_count": 2,
+   "export_names": [
+    "GA_MainGameState_Ending_02_C",
+    "Default__GA_MainGameState_Ending_02_C"
+   ],
+   "function_count": 0,
+   "functions": [],
+   "has_functions": false,
+   "package": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02",
+   "parent": "GA_MainGameState_Ending_C",
+   "parent_evidence": "CDO.Class.Super",
+   "script_expressions": 0
+  }
+ },
+ "bust_bartender_direct_ending": {
+  "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+  "direct_presentation_bypasses_ending_01_02": true,
+  "ending_ids_created": [
+   5,
+   6
+  ],
+  "followup_widget_create": {
+   "kismet_index": 298,
+   "target": "/Game/Bacchus/Art/UI/Choice/WB_Choise.WB_Choise_C"
+  },
+  "function": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+  "kismet_count": 334,
+  "script_expression_count": 334,
+  "wb_ending_kari_creations": [
+   {
+    "add_to_player_screen_kismet_index": 292,
+    "create_kismet_index": 290,
+    "create_local": "CallFunc_Create_ReturnValue_4",
+    "ending_id": 5,
+    "set_ending_id_kismet_index": 291
+   },
+   {
+    "add_to_player_screen_kismet_index": 296,
+    "create_kismet_index": 294,
+    "create_local": "CallFunc_Create_ReturnValue_3",
+    "ending_id": 6,
+    "set_ending_id_kismet_index": 295
+   }
+  ]
+ },
+ "classification": {
+  "blocker": "B-T29-BLUEPRINT-ENDING-TRIGGER",
+  "blueprint_ending_assets_status": {
+   "GA_MainGameState_Ending": "abstract-style base ability: 3 exports, only GetDisplayText (FText key 976ECF63436FBECE0BE87BA4FB1E4DC1 source ED:{ID}-{Name}), CDO Ending ID=-1, no NextStateAbilityClass, zero outbound links",
+   "GA_MainGameState_Ending_01": "dead static blueprint: CDO Ending ID=1 Ending Name=敗北, K2_ActivateAbility->ubergraph creates WB_Ending_Kari_C, sets Ending ID from self CDO, sets Message text key D7C4F3C04187C6B2839848BE2A35306E, AddToPlayerScreen, calls parent K2_ActivateAbility; zero external importers/NameMap refs",
+   "GA_MainGameState_Ending_02": "dead static blueprint: 2 exports (class+CDO only), CDO Ending ID=2 Ending Name=通常勝利, no functions; zero external importers/NameMap refs"
+  },
+  "confidence": "high_static_runtime_breakpoint_confirmation_pending",
+  "evidence_summary": {
+   "achieve_ending_impl_callers_e8": [
+    "0x144d1abde",
+    "0x144d72391"
+   ],
+   "ending_01_02_name_hits_outside_self": 0,
+   "ending_01_external_class_importers": [],
+   "ending_02_external_class_importers": [],
+   "ending_inbound_links": {
+    "Ending": [],
+    "Ending_01": [],
+    "Ending_02": []
+   },
+   "event_script_ending_command_scripts": 11,
+   "event_script_ending_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "exe_blueprint_ending_string_hits": 0,
+   "next_state_link_count": 10,
+   "packages_scanned": 4201,
+   "resolver_callers_e8": [
+    "0x144ccec85",
+    "0x144e03a45"
+   ],
+   "state_count": 22
+  },
+  "limitations": [
+   "Static evidence only; no live game process, debugger breakpoint or runtime trace was captured.",
+   "The full package scan reads IoPackage import/name maps and does not execute Blueprint bytecode or reflection; runtime path-based construction could only occur if a string path existed in exe/packages, and none was found for Ending_01/_02.",
+   "StateProbe flattens FText StringTableEntry keys and instanced Image paths in its property summary; ending text keys/thumbnails are taken from the committed decoded EventScript JSON and cross-checked by class/export/property/numeric equality.",
+   "Native pseudocode semantics are limited to observed instruction-level anchors; UE property-name resolution inside the resolver's virtual call [vtable+0x790] is not symbolically renamed beyond the recovered vtable/global offsets."
+  ],
+  "runtime_pending_probe": {
+   "blocker_reference": {
+    "p05_blocker_id": "B-T29-BLUEPRINT-ENDING-TRIGGER",
+    "p05_next_probe": "Runtime set breakpoint/log on 0x144e051a0 and on BP Ending abilities during normal gameover/clear; if never hit, formally classify Blueprint Ending states as dead assets in shipped build."
+   },
+   "breakpoints": [
+    "0x144e051a0 (AchieveEnding impl) and caller 0x144d72391 / wrapper 0x144d72190",
+    "0x144d86610 (ShowEnding) and 0x144d7f010 (HideEnding)",
+    "0x144d38f20 (transition resolver) / 0x144e03940 (TransitionToNextState)",
+    "BP_Ending_01/_02 classes or UObject load events for GA_MainGameState_Ending_01_C / _02_C"
+   ],
+   "procedure": "Attach debugger on the shipped Windows build (or instrument load/exec), play GameOver (BustPlayer->GameOver), normal clear and challenge clear paths, record hits. Expect AchieveEnding/ShowEnding/HideEnding and WB_Ending_Kari hits for endings; expect zero hits/loads for GA_MainGameState_Ending_01/_02. If zero, finalize dead-asset classification; if either loads, capture the caller and update T29.",
+   "status": "runtime confirmation not performed in this static slice; required final check"
+  },
+  "shipped_ending_paths": [
+   "EventScript ending commands in 11 decoded scripts: BCS_ChobiCommand_AchieveEnding (EndingID 1..11) + BCS_ChobiCommand_ShowEnding + BCS_ChobiCommand_HideEnding",
+   "Native ending commands: AchieveEnding impl 0x144e051a0 (exec thunk 0x144d1ab70, command wrapper 0x144d72190) and ShowEnding 0x144d86610 / HideEnding 0x144d7f010 (vtable/data qword slots 0x147881af8 and 0x147866260)",
+   "Direct Blueprint presentation: GA_MainGameState_BustBartender ExecuteUbergraph creates WB_Ending_Kari_C twice (K290/K294), SetIntPropertyByName Ending ID=5 (K291) and 6 (K295), AddToPlayerScreen (K292/K296), then creates WB_Choise_C (K298)",
+   "WB_Ending_Kari presentation: runs CS_Battle_GameOver, formats Ending ID {ID} text key A277EB524F4944BE08AEC28EB59328A1, sets TextBlock_EndingID/TextBlock_EndingMessage, Delay 5s, calls BCS_PlayerProgressSubsystem:AchieveEnding(Ending ID), creates WB_GameOver_C and virtual To GameOver"
+  ],
+  "static_closure": true,
+  "t29_resolution": "Static closure for T29 'Ending trigger (unobserved) -> Ending_01 / Ending_02': no static trigger path exists in the shipped content. GA_MainGameState_Ending_01/_02 have zero external hard imports or NameMap references in all 4201 cooked packages, zero game/exe package strings in the shipping exe, zero state-graph inbound links and zero EventScript or decoded script references. Shipped endings are EventScript commands (AchieveEnding/ShowEnding/HideEnding, Ending IDs 1..11) backed by native commands 0x144e051a0 / 0x144d86610 / 0x144d7f010, plus direct Blueprint creation of WB_Ending_Kari_C in GA_MainGameState_BustBartender (Ending ID 5 and 6) and in the statically unreachable Ending_01 (Ending ID 1 via inherited CDO). Runtime breakpoint confirmation is the remaining final gate before dropping T29 from the state machine.",
+  "verdict": "blueprint_ending_abilities_unreachable_dead_assets_in_shipped_build"
+ },
+ "event_script_ending": {
+  "command_counts": {
+   "BCS_ChobiCommand_AchieveEnding": 11,
+   "BCS_ChobiCommand_HideEnding": 11,
+   "BCS_ChobiCommand_ShowEnding": 11
+  },
+  "condition_counts": {
+   "BCS_ChobiCondition_EndingAchieved": 6,
+   "BCS_ChobiCondition_EndingReachedThisRun": 8,
+   "BCS_ChobiCondition_OneNightEnding": 1
+  },
+  "conditions": [
+   {
+    "class_name": "BCS_ChobiCondition_EndingAchieved",
+    "export_index": 60,
+    "properties": {
+     "EndingID": 3
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingAchieved",
+    "export_index": 61,
+    "properties": {
+     "EndingID": 3
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingAchieved",
+    "export_index": 62,
+    "properties": {
+     "EndingID": 3
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingAchieved",
+    "export_index": 23,
+    "properties": {
+     "EndingID": 7,
+     "bNegate": true
+    },
+    "script": "Search/Painting/CS_Search_Painting_Bar"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingAchieved",
+    "export_index": 28,
+    "properties": {
+     "EndingID": 7,
+     "bNegate": true
+    },
+    "script": "Search/Painting/CS_Search_Painting_FamRoom"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingAchieved",
+    "export_index": 26,
+    "properties": {
+     "EndingID": 7,
+     "bNegate": true
+    },
+    "script": "Search/Painting/CS_Search_Painting_Toilet"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 40,
+    "properties": {
+     "EndingID": 2,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_090/CS_EVENT_090_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 63,
+    "properties": {
+     "EndingID": 4,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 64,
+    "properties": {
+     "EndingID": 3,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 65,
+    "properties": {
+     "EndingID": 8,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 66,
+    "properties": {
+     "EndingID": 4,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 67,
+    "properties": {
+     "EndingID": 3,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 68,
+    "properties": {
+     "EndingID": 8,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_EndingReachedThisRun",
+    "export_index": 69,
+    "properties": {
+     "EndingID": 8,
+     "bNegate": true
+    },
+    "script": "Event/EVENT_120/CS_EVENT_120_00"
+   },
+   {
+    "class_name": "BCS_ChobiCondition_OneNightEnding",
+    "export_index": 41,
+    "properties": {},
+    "script": "Event/EVENT_090/CS_EVENT_090_00"
+   }
+  ],
+  "cs_battle_gameover_probe_crosscheck": {
+   "asset": "CS_Battle_GameOver",
+   "decoded_commands": [
+    {
+     "class_name": "BCS_ChobiCommand_AchieveEnding",
+     "export_index": 0,
+     "numeric_values": {
+      "EndingID": 1
+     },
+     "property_names": [
+      "EndingID"
+     ]
+    },
+    {
+     "class_name": "BCS_ChobiCommand_HideEnding",
+     "export_index": 2,
+     "numeric_values": {
+      "FadeSeconds": 0.3,
+      "KeepBackSeconds": 0.2
+     },
+     "property_names": [
+      "FadeSeconds",
+      "KeepBackSeconds"
+     ]
+    },
+    {
+     "class_name": "BCS_ChobiCommand_ShowEnding",
+     "export_index": 4,
+     "numeric_values": {
+      "FadeSeconds": 0.3
+     },
+     "property_names": [
+      "FadeSeconds",
+      "Heading",
+      "Image",
+      "Name",
+      "Voice"
+     ]
+    }
+   ],
+   "fresh_state_probe_commands": [
+    {
+     "class_name": "BCS_ChobiCommand_AchieveEnding",
+     "export_index": 0,
+     "numeric_values": {
+      "EndingID": 1
+     },
+     "property_names": [
+      "EndingID"
+     ]
+    },
+    {
+     "class_name": "BCS_ChobiCommand_HideEnding",
+     "export_index": 2,
+     "numeric_values": {
+      "FadeSeconds": 0.3,
+      "KeepBackSeconds": 0.2
+     },
+     "property_names": [
+      "FadeSeconds",
+      "KeepBackSeconds"
+     ]
+    },
+    {
+     "class_name": "BCS_ChobiCommand_ShowEnding",
+     "export_index": 4,
+     "numeric_values": {
+      "FadeSeconds": 0.3
+     },
+     "property_names": [
+      "FadeSeconds",
+      "Heading",
+      "Image",
+      "Name",
+      "Voice"
+     ]
+    }
+   ],
+   "matched": true,
+   "note": "StateProbe flattens StringTableEntry FText and instanced Image struct to text placeholders; class/export/property names and numeric values are compared, keys/thumbnails come from decoded JSON."
+  },
+  "ending_blueprint_ref_strings": [],
+  "ending_id_to_keys": {
+   "1": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_000",
+    "voice": "END_000_VOICE"
+   },
+   "10": {
+    "heading": "END_HEADING_HAPPY",
+    "name": "END_090",
+    "voice": "END_090_VOICE"
+   },
+   "11": {
+    "heading": "END_HEADING_HAPPY",
+    "name": "END_100",
+    "voice": "END_100_VOICE"
+   },
+   "2": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_010",
+    "voice": "END_010_VOICE"
+   },
+   "3": {
+    "heading": "END_HEADING_TRUE_Q",
+    "name": "END_020",
+    "voice": "END_020_VOICE"
+   },
+   "4": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_030",
+    "voice": "END_030_VOICE"
+   },
+   "5": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_040",
+    "voice": "END_040_VOICE"
+   },
+   "6": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_050",
+    "voice": "END_050_VOICE"
+   },
+   "7": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_060",
+    "voice": "END_060_VOICE"
+   },
+   "8": {
+    "heading": "END_HEADING_BAD",
+    "name": "END_070",
+    "voice": "END_070_VOICE"
+   },
+   "9": {
+    "heading": "END_HEADING_TRUE",
+    "name": "END_080",
+    "voice": "END_080_VOICE"
+   }
+  },
+  "ending_id_to_thumbnail": {
+   "1": "T_ENDING_000",
+   "10": "T_ENDING_090",
+   "11": "T_ENDING_100",
+   "2": "T_ENDING_010",
+   "3": "T_ENDING_020",
+   "4": "T_ENDING_030",
+   "5": "T_ENDING_040",
+   "6": "T_ENDING_050",
+   "7": "T_ENDING_060",
+   "8": "T_ENDING_070",
+   "9": "T_ENDING_080"
+  },
+  "ending_ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "localization": {
+   "all_keys_have_language_count": true,
+   "asset_file": "Bacchus/Text/DA_LocalizeTextData_EndingCall.uasset",
+   "heading_samples_first_two_languages": {
+    "END_HEADING_BAD": [
+     "BAD END",
+     "BAD END"
+    ],
+    "END_HEADING_HAPPY": [
+     "HAPPY END",
+     "HAPPY END"
+    ],
+    "END_HEADING_TRUE": [
+     "TRUE END",
+     "TRUE END"
+    ],
+    "END_HEADING_TRUE_Q": [
+     "TRUE END?",
+     "TRUE END?"
+    ]
+   },
+   "key_count": 26,
+   "keys": [
+    "END_000",
+    "END_000_VOICE",
+    "END_010",
+    "END_010_VOICE",
+    "END_020",
+    "END_020_VOICE",
+    "END_030",
+    "END_030_VOICE",
+    "END_040",
+    "END_040_VOICE",
+    "END_050",
+    "END_050_VOICE",
+    "END_060",
+    "END_060_VOICE",
+    "END_070",
+    "END_070_VOICE",
+    "END_080",
+    "END_080_VOICE",
+    "END_090",
+    "END_090_VOICE",
+    "END_100",
+    "END_100_VOICE",
+    "END_HEADING_BAD",
+    "END_HEADING_TRUE_Q",
+    "END_HEADING_TRUE",
+    "END_HEADING_HAPPY"
+   ],
+   "language_count": 15,
+   "languages": [
+    "ja",
+    "en",
+    "zh-hans",
+    "zh-hant",
+    "ko",
+    "fr",
+    "de",
+    "pl",
+    "ru",
+    "pt-br",
+    "es",
+    "es-419",
+    "it",
+    "tr",
+    "th"
+   ],
+   "text_counts": {
+    "END_000": 15,
+    "END_000_VOICE": 15,
+    "END_010": 15,
+    "END_010_VOICE": 15,
+    "END_020": 15,
+    "END_020_VOICE": 15,
+    "END_030": 15,
+    "END_030_VOICE": 15,
+    "END_040": 15,
+    "END_040_VOICE": 15,
+    "END_050": 15,
+    "END_050_VOICE": 15,
+    "END_060": 15,
+    "END_060_VOICE": 15,
+    "END_070": 15,
+    "END_070_VOICE": 15,
+    "END_080": 15,
+    "END_080_VOICE": 15,
+    "END_090": 15,
+    "END_090_VOICE": 15,
+    "END_100": 15,
+    "END_100_VOICE": 15,
+    "END_HEADING_BAD": 15,
+    "END_HEADING_HAPPY": 15,
+    "END_HEADING_TRUE": 15,
+    "END_HEADING_TRUE_Q": 15
+   }
+  },
+  "non_ending_state_ref_strings": [
+   "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.GA_MainGameState_Start_C"
+  ],
+  "script_keys_missing_from_localization": [],
+  "scripts": [
+   {
+    "achieve": {
+     "ending_id": 1,
+     "export_index": 0,
+     "top_level_order": 5
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver",
+    "category": "Battle",
+    "ending_id": 1,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 5,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 18,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 7,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 5,
+     "HideEnding": 18,
+     "ShowEnding": 7
+    },
+    "hide": {
+     "export_index": 2,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.2,
+     "top_level_order": 18
+    },
+    "script": "Battle/CS_Battle_GameOver",
+    "show": {
+     "export_index": 4,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_000",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000",
+     "thumbnail_name": "T_ENDING_000",
+     "top_level_order": 7,
+     "voice": {
+      "key": "END_000_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 2,
+     "export_index": 0,
+     "top_level_order": 30
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+    "category": "Event",
+    "ending_id": 2,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 30,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 36,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 31,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 30,
+     "HideEnding": 36,
+     "ShowEnding": 31
+    },
+    "hide": {
+     "export_index": 7,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 36
+    },
+    "script": "Event/EVENT_100/CS_EVENT_100_00",
+    "show": {
+     "export_index": 15,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_010",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_010.T_ENDING_010",
+     "thumbnail_name": "T_ENDING_010",
+     "top_level_order": 31,
+     "voice": {
+      "key": "END_010_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 3,
+     "export_index": 0,
+     "top_level_order": null
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+    "category": "Event",
+    "ending_id": 3,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [
+       {
+        "branch_index": 107,
+        "branch_property": "ElseCommands",
+        "parent_class": "CBS_Command_If",
+        "parent_export_index": 117,
+        "parent_name": "CBS_Command_If_1"
+       }
+      ],
+      "exec_position": null,
+      "kind": "nested",
+      "top_level_parent": {
+       "class_name": "CBS_Command_If",
+       "export_index": 117,
+       "name": "CBS_Command_If_1"
+      },
+      "top_level_parent_exec_position": 32
+     },
+     "HideEnding": {
+      "branch_path": [
+       {
+        "branch_index": 112,
+        "branch_property": "ElseCommands",
+        "parent_class": "CBS_Command_If",
+        "parent_export_index": 117,
+        "parent_name": "CBS_Command_If_1"
+       }
+      ],
+      "exec_position": null,
+      "kind": "nested",
+      "top_level_parent": {
+       "class_name": "CBS_Command_If",
+       "export_index": 117,
+       "name": "CBS_Command_If_1"
+      },
+      "top_level_parent_exec_position": 32
+     },
+     "ShowEnding": {
+      "branch_path": [
+       {
+        "branch_index": 108,
+        "branch_property": "ElseCommands",
+        "parent_class": "CBS_Command_If",
+        "parent_export_index": 117,
+        "parent_name": "CBS_Command_If_1"
+       }
+      ],
+      "exec_position": null,
+      "kind": "nested",
+      "top_level_parent": {
+       "class_name": "CBS_Command_If",
+       "export_index": 117,
+       "name": "CBS_Command_If_1"
+      },
+      "top_level_parent_exec_position": 32
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": null,
+     "HideEnding": null,
+     "ShowEnding": null
+    },
+    "hide": {
+     "export_index": 34,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": null
+    },
+    "script": "Event/EVENT_END02/CS_EVENT_END02_00",
+    "show": {
+     "export_index": 61,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_TRUE_Q",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_020",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_020.T_ENDING_020",
+     "thumbnail_name": "T_ENDING_020",
+     "top_level_order": null,
+     "voice": {
+      "key": "END_020_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 4,
+     "export_index": 0,
+     "top_level_order": 67
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+    "category": "Event",
+    "ending_id": 4,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 67,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 73,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 68,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 67,
+     "HideEnding": 73,
+     "ShowEnding": 68
+    },
+    "hide": {
+     "export_index": 17,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 73
+    },
+    "script": "Event/EVENT_END03/CS_EVENT_END03_00",
+    "show": {
+     "export_index": 32,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_030",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_030.T_ENDING_030",
+     "thumbnail_name": "T_ENDING_030",
+     "top_level_order": 68,
+     "voice": {
+      "key": "END_030_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 5,
+     "export_index": 0,
+     "top_level_order": 31
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+    "category": "Event",
+    "ending_id": 5,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 31,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 37,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 32,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 31,
+     "HideEnding": 37,
+     "ShowEnding": 32
+    },
+    "hide": {
+     "export_index": 7,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 37
+    },
+    "script": "Event/EVENT_END05/CS_EVENT_END05_00",
+    "show": {
+     "export_index": 15,
+     "fade_seconds": 0.0,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_040",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_040.T_ENDING_040",
+     "thumbnail_name": "T_ENDING_040",
+     "top_level_order": 32,
+     "voice": {
+      "key": "END_040_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 6,
+     "export_index": 0,
+     "top_level_order": 47
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+    "category": "Event",
+    "ending_id": 6,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 47,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 53,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 48,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 47,
+     "HideEnding": 53,
+     "ShowEnding": 48
+    },
+    "hide": {
+     "export_index": 7,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 53
+    },
+    "script": "Event/EVENT_END06/CS_EVENT_END06_00",
+    "show": {
+     "export_index": 24,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_050",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_050.T_ENDING_050",
+     "thumbnail_name": "T_ENDING_050",
+     "top_level_order": 48,
+     "voice": {
+      "key": "END_050_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 7,
+     "export_index": 0,
+     "top_level_order": 76
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+    "category": "Event",
+    "ending_id": 7,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 76,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 82,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 77,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 76,
+     "HideEnding": 82,
+     "ShowEnding": 77
+    },
+    "hide": {
+     "export_index": 14,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 82
+    },
+    "script": "Event/EVENT_END07/CS_EVENT_END07_01",
+    "show": {
+     "export_index": 38,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_060",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_060.T_ENDING_060",
+     "thumbnail_name": "T_ENDING_060",
+     "top_level_order": 77,
+     "voice": {
+      "key": "END_060_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 8,
+     "export_index": 0,
+     "top_level_order": 63
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+    "category": "Event",
+    "ending_id": 8,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 63,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 71,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 64,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 63,
+     "HideEnding": 71,
+     "ShowEnding": 64
+    },
+    "hide": {
+     "export_index": 20,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 71
+    },
+    "script": "Event/EVENT_END08/CS_EVENT_END08_00",
+    "show": {
+     "export_index": 41,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_BAD",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_070",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_070.T_ENDING_070",
+     "thumbnail_name": "T_ENDING_070",
+     "top_level_order": 64,
+     "voice": {
+      "key": "END_070_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 9,
+     "export_index": 0,
+     "top_level_order": 76
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+    "category": "Event",
+    "ending_id": 9,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 76,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 82,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 77,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 76,
+     "HideEnding": 82,
+     "ShowEnding": 77
+    },
+    "hide": {
+     "export_index": 13,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 82
+    },
+    "script": "Event/EVENT_END09/CS_EVENT_END09_00",
+    "show": {
+     "export_index": 31,
+     "fade_seconds": 0.3,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_TRUE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": null,
+     "name": {
+      "key": "END_080",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_080.T_ENDING_080",
+     "thumbnail_name": "T_ENDING_080",
+     "top_level_order": 77,
+     "voice": {
+      "key": "END_080_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 10,
+     "export_index": 0,
+     "top_level_order": 92
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+    "category": "Event",
+    "ending_id": 10,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 92,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 98,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 93,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 92,
+     "HideEnding": 98,
+     "ShowEnding": 93
+    },
+    "hide": {
+     "export_index": 28,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 0.7,
+     "top_level_order": 98
+    },
+    "script": "Event/EVENT_END10/CS_EVENT_END10_00",
+    "show": {
+     "export_index": 45,
+     "fade_seconds": 0.3,
+     "focus_x": 0.458,
+     "focus_y": 0.425,
+     "heading": {
+      "key": "END_HEADING_HAPPY",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": "EBCS_EndingLayout::Full",
+     "name": {
+      "key": "END_090",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_090.T_ENDING_090",
+     "thumbnail_name": "T_ENDING_090",
+     "top_level_order": 93,
+     "voice": {
+      "key": "END_090_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": 1.55
+    }
+   },
+   {
+    "achieve": {
+     "ending_id": 11,
+     "export_index": 0,
+     "top_level_order": 47
+    },
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+    "category": "Event",
+    "ending_id": 11,
+    "exec_contexts": {
+     "AchieveEnding": {
+      "branch_path": [],
+      "exec_position": 47,
+      "kind": "top_level"
+     },
+     "HideEnding": {
+      "branch_path": [],
+      "exec_position": 56,
+      "kind": "top_level"
+     },
+     "ShowEnding": {
+      "branch_path": [],
+      "exec_position": 48,
+      "kind": "top_level"
+     }
+    },
+    "exec_positions": {
+     "AchieveEnding": 47,
+     "HideEnding": 56,
+     "ShowEnding": 48
+    },
+    "hide": {
+     "export_index": 18,
+     "fade_seconds": 0.3,
+     "keep_back_seconds": 1.0,
+     "top_level_order": 56
+    },
+    "script": "Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+    "show": {
+     "export_index": 34,
+     "fade_seconds": 0.0,
+     "focus_x": null,
+     "focus_y": null,
+     "heading": {
+      "key": "END_HEADING_HAPPY",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "layout": "EBCS_EndingLayout::Full",
+     "name": {
+      "key": "END_100",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "thumbnail": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_100.T_ENDING_100",
+     "thumbnail_name": "T_ENDING_100",
+     "top_level_order": 48,
+     "voice": {
+      "key": "END_100_VOICE",
+      "source_string": "",
+      "table_id": "DA_LocalizeTextData_EndingCall"
+     },
+     "zoom": null
+    }
+   }
+  ],
+  "scripts_with_ending_commands": 11,
+  "source_assets_count": 126,
+  "source_counts_block": {
+   "assets": 126,
+   "errors": 0,
+   "exports_decoded": 6547,
+   "exports_failed": 0,
+   "exports_total": 6547,
+   "properties_decoded": 6541,
+   "trailing_4_zero_bytes_ok": 6547,
+   "trailing_bytes_stripped": 26188
+  },
+  "source_exports_total": 6547,
+  "term_occurrences_in_decoded_json": {
+   "GA_MainGameState_": 4,
+   "GA_MainGameState_Ending": 0,
+   "GA_MainGameState_Ending_01": 0,
+   "GA_MainGameState_Ending_02": 0,
+   "WB_Ending": 0,
+   "WB_Ending_Kari": 0
+  }
+ },
+ "exe_analysis": {
+  "absent_strings": [
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "GA_MainGameState_Ending",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "GA_MainGameState_",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "Ending_01",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "Ending_02",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "WB_Ending_Kari",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "WB_Ending",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "EndingCall",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "MainGame/State/ED",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   },
+   {
+    "ascii_addrs": [],
+    "ascii_count": 0,
+    "probe": "GA_MainGameState_Start",
+    "utf16_addrs": [],
+    "utf16_count": 0
+   }
+  ],
+  "anchors": {
+   "achieve_ending_command_wrapper": "0x144d72190",
+   "achieve_ending_exec_thunk": "0x144d1ab70",
+   "achieve_ending_impl": "0x144e051a0",
+   "hide_ending": "0x144d7f010",
+   "resolver_exec_thunk": "0x144ccea50",
+   "show_ending": "0x144d86610",
+   "transition_resolver": "0x144d38f20",
+   "transition_to_next_state": "0x144e03940"
+  },
+  "disassembly_facts": {
+   "achieve_ending": {
+    "command_wrapper": {
+     "achieve_call_at": "0x144d72391",
+     "achieve_call_target": "0x144e051a0",
+     "array_count_offset": "0x70",
+     "array_count_read_at": "0x144d722bf",
+     "array_data_offset": "0x68",
+     "array_data_read_at": "0x144d722c5",
+     "calls_achieve_only_when_entry_found": true,
+     "ending_id_offset": "0x98",
+     "ending_id_read_at": "0x144d722b1",
+     "entry_byte_compare_at": "0x144d72334",
+     "entry_byte_offset": "0x18",
+     "entry_id_compare_at": "0x144d72339",
+     "entry_id_offset": "0x20",
+     "entry_size": "0x38",
+     "entry_size_imul_at": "0x144d72328",
+     "function_range": [
+      "0x144d72190",
+      "0x144d723ae"
+     ],
+     "gate_je_at": "0x144d7238a",
+     "gate_je_target": "0x144d72396",
+     "nonpositive_branch_at": "0x144d722b9",
+     "nonpositive_branch_target": "0x144d7235d",
+     "pre_call_at": "0x144d72373",
+     "pre_call_target": "0x144cc7f10"
+    },
+    "exec_thunk": {
+     "call_at": "0x144d1abde",
+     "call_target": "0x144e051a0",
+     "function_range": [
+      "0x144d1ab70",
+      "0x144d1abf3"
+     ],
+     "param_int_load_at": "0x144d1abcc"
+    },
+    "impl_head": {
+     "function_range": [
+      "0x144e051a0",
+      "0x144e051c2"
+     ],
+     "next_call_at": "0x144e051bd",
+     "next_call_target": "0x144e09c70",
+     "zero_guard_je_at": "0x144e051a2",
+     "zero_guard_target": "0x144e05387",
+     "zero_guard_test_at": "0x144e051a0"
+    }
+   },
+   "resolver_exec_thunk": {
+    "context_class_global": "0x1476a4fb0",
+    "context_class_lea_at": "0x144cceb12",
+    "context_class_store_at": "0x144cceb19",
+    "context_class_store_slot": "[rbp+0x50]",
+    "function_range": [
+     "0x144ccea50",
+     "0x144cced27"
+    ],
+    "helper_call_at": "0x144ccec46",
+    "helper_call_target": "0x144862630",
+    "resolver_call_at": "0x144ccec85",
+    "resolver_call_target": "0x144d38f20",
+    "result_load_at": "0x144ccec90",
+    "result_store_at": "0x144ccec99",
+    "result_store_dest": "[r14]"
+   },
+   "transition_resolver": {
+    "cleanup_calls": [
+     {
+      "call_at": "0x144d39019",
+      "target": "0x144863ab0"
+     },
+     {
+      "call_at": "0x144d39021",
+      "target": "0x144863fd0"
+     }
+    ],
+    "function_range": [
+     "0x144d38f20",
+     "0x144d39048"
+    ],
+    "invalid_result_sets_out_minus_one_at": "0x144d3900e",
+    "null_obj_check": {
+     "minus_one_value": -1,
+     "sets_out_minus_one_at": "0x144d38f5f",
+     "test_at": "0x144d38f5a"
+    },
+    "result_flags_check": {
+     "fail_branch_at": "0x144d38ff7",
+     "fail_branch_target": "0x144d3900e",
+     "flags_table_global": "0x14891bb00",
+     "load_at": "0x144d38fd8",
+     "mask": "0x10200000",
+     "test_at": "0x144d38ff2"
+    },
+    "result_index_check": {
+     "cmp_at": "0x144d38fc3",
+     "index_global": "0x14891bb08"
+    },
+    "valid_result_call": {
+     "call_at": "0x144d39007",
+     "target": "0x1448dee70"
+    },
+    "virtual_lookup": {
+     "indirect_call_at": "0x144d38fac",
+     "load_at": "0x144d38f84",
+     "vtable_slot_offset": "0x790"
+    }
+   },
+   "transition_to_next_state": {
+    "context_field_store_at": "0x144e03a12",
+    "function_range": [
+     "0x144e03940",
+     "0x144e03a6b"
+    ],
+    "manager_flag_guard": {
+     "byte_offset": "0x18d",
+     "mask": 8,
+     "skip_branch_at": "0x144e039a3",
+     "skip_target": "0x144e03a4a",
+     "test_at": "0x144e0399c"
+    },
+    "resolver_args": {
+     "r8_lea_at": "0x144e03a36",
+     "r9_lea_at": "0x144e03a2a",
+     "rcx_out_int_leaat": "0x144e03a41",
+     "rdx_from_call_at": "0x144e03a3e",
+     "stack_arg5_at": "0x144e03a3a",
+     "stack_arg5_value": 0,
+     "stack_arg5_zero_edi_at": "0x144e039b7",
+     "stack_arg6_at": "0x144e03a2e",
+     "stack_arg6_value": -1
+    },
+    "resolver_call_at": "0x144e03a45",
+    "resolver_call_target": "0x144d38f20",
+    "resolver_context_class_global": "0x1476a4fb0",
+    "resolver_context_class_lea_at": "0x144e039b0",
+    "source_state_field": {
+     "mov_at": "0x144e039a9",
+     "offset": "0x490"
+    },
+    "tail_jump_at": "0x144e03a64",
+    "tail_jump_vtable_offset": "0x430",
+    "this_param_stored_at": "0x144e03957",
+    "world_or_owner_call_at": "0x144e03a25",
+    "world_or_owner_call_target": "0x14487b540",
+    "zero_edi_at": "0x144e039b7"
+   }
+  },
+  "e8_callers": {
+   "achieve_ending_command_wrapper_0x144d72190": [],
+   "achieve_ending_exec_thunk_0x144d1ab70": [],
+   "achieve_ending_impl_0x144e051a0": [
+    "0x144d1abde",
+    "0x144d72391"
+   ],
+   "hide_ending_0x144d7f010": [],
+   "resolver_exec_thunk_0x144ccea50": [],
+   "show_ending_0x144d86610": [],
+   "transition_resolver_0x144d38f20": [
+    "0x144ccec85",
+    "0x144e03a45"
+   ],
+   "transition_to_next_state_0x144e03940": []
+  },
+  "ending_command_class_strings": {
+   "BCS_ChobiCommand_AchieveEnding": {
+    "ascii": [],
+    "utf16": [
+     "0x147840b12",
+     "0x14785e5b0"
+    ]
+   },
+   "BCS_ChobiCommand_HideEnding": {
+    "ascii": [],
+    "utf16": [
+     "0x14784a2a2",
+     "0x1478662a8"
+    ]
+   },
+   "BCS_ChobiCommand_ShowEnding": {
+    "ascii": [],
+    "utf16": [
+     "0x147867672",
+     "0x147881b40"
+    ]
+   }
+  },
+  "image_base": "0x140000000",
+  "key_instructions": [
+   {
+    "addr": "0x144d38f5a",
+    "asm": "test rdx, rdx",
+    "bytes": "4885d2",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38f5f",
+    "asm": "mov dword ptr [rcx], 0xffffffff",
+    "bytes": "c701ffffffff",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38f84",
+    "asm": "mov rbp, qword ptr [rax + 0x790]",
+    "bytes": "488ba890070000",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38fac",
+    "asm": "call rbp",
+    "bytes": "ffd5",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38fc3",
+    "asm": "cmp eax, dword ptr [rip + 0x3be2b3f]",
+    "bytes": "3b053f2bbe03",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38fd8",
+    "asm": "mov rax, qword ptr [rip + 0x3be2b21]",
+    "bytes": "488b05212bbe03",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38ff2",
+    "asm": "test eax, 0x10200000",
+    "bytes": "a900002010",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38ff7",
+    "asm": "jne 0x144d3900e",
+    "bytes": "7515",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d38ff9",
+    "asm": "mov r9, rdi",
+    "bytes": "4c8bcf",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d39007",
+    "asm": "call 0x1448dee70",
+    "bytes": "e8645ebaff",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d3900e",
+    "asm": "mov dword ptr [rbx], 0xffffffff",
+    "bytes": "c703ffffffff",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d39019",
+    "asm": "call 0x144863ab0",
+    "bytes": "e892aab2ff",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144d39021",
+    "asm": "call 0x144863fd0",
+    "bytes": "e8aaafb2ff",
+    "region": "transition_resolver"
+   },
+   {
+    "addr": "0x144e03957",
+    "asm": "mov rbx, rcx",
+    "bytes": "488bd9",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e0399c",
+    "asm": "test byte ptr [rax + 0x18d], 8",
+    "bytes": "f6808d01000008",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e039a3",
+    "asm": "jne 0x144e03a4a",
+    "bytes": "0f85a1000000",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e039a9",
+    "asm": "mov rcx, qword ptr [rbx + 0x490]",
+    "bytes": "488b8b90040000",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e039b0",
+    "asm": "lea rax, [rip + 0x28a15f9]",
+    "bytes": "488d05f9158a02",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e039b7",
+    "asm": "xor edi, edi",
+    "bytes": "33ff",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a12",
+    "asm": "mov qword ptr [rbp + 0x6f], rcx",
+    "bytes": "48894d6f",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a25",
+    "asm": "call 0x14487b540",
+    "bytes": "e8167ba7ff",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a2a",
+    "asm": "lea r9, [rbp - 0x59]",
+    "bytes": "4c8d4da7",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a2e",
+    "asm": "mov dword ptr [rsp + 0x28], 0xffffffff",
+    "bytes": "c7442428ffffffff",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a36",
+    "asm": "lea r8, [rbp + 0x6f]",
+    "bytes": "4c8d456f",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a3a",
+    "asm": "mov dword ptr [rsp + 0x20], edi",
+    "bytes": "897c2420",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a41",
+    "asm": "lea rcx, [rbp + 0x67]",
+    "bytes": "488d4d67",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a45",
+    "asm": "call 0x144d38f20",
+    "bytes": "e8d654f3ff",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144e03a64",
+    "asm": "jmp qword ptr [rax + 0x430]",
+    "bytes": "48ffa030040000",
+    "region": "transition_to_next_state"
+   },
+   {
+    "addr": "0x144cceb12",
+    "asm": "lea rax, [rip + 0x29d6497]",
+    "bytes": "488d0597649d02",
+    "region": "resolver_exec_thunk"
+   },
+   {
+    "addr": "0x144cceb19",
+    "asm": "mov qword ptr [rbp + 0x50], rdi",
+    "bytes": "48897d50",
+    "region": "resolver_exec_thunk"
+   },
+   {
+    "addr": "0x144ccec46",
+    "asm": "call 0x144862630",
+    "bytes": "e8e539b9ff",
+    "region": "resolver_exec_thunk"
+   },
+   {
+    "addr": "0x144ccec85",
+    "asm": "call 0x144d38f20",
+    "bytes": "e896a20600",
+    "region": "resolver_exec_thunk"
+   },
+   {
+    "addr": "0x144ccec90",
+    "asm": "mov ecx, dword ptr [rax]",
+    "bytes": "8b08",
+    "region": "resolver_exec_thunk"
+   },
+   {
+    "addr": "0x144ccec99",
+    "asm": "mov dword ptr [r14], ecx",
+    "bytes": "41890e",
+    "region": "resolver_exec_thunk"
+   },
+   {
+    "addr": "0x144d1abcc",
+    "asm": "mov edx, dword ptr [rsp + 0x38]",
+    "bytes": "8b542438",
+    "region": "achieve_ending_exec_thunk"
+   },
+   {
+    "addr": "0x144d1abde",
+    "asm": "call 0x144e051a0",
+    "bytes": "e8bda50e00",
+    "region": "achieve_ending_exec_thunk"
+   },
+   {
+    "addr": "0x144e051a0",
+    "asm": "test edx, edx",
+    "bytes": "85d2",
+    "region": "achieve_ending_impl_head"
+   },
+   {
+    "addr": "0x144e051a2",
+    "asm": "je 0x144e05387",
+    "bytes": "0f84df010000",
+    "region": "achieve_ending_impl_head"
+   },
+   {
+    "addr": "0x144e051bd",
+    "asm": "call 0x144e09c70",
+    "bytes": "e8ae4a0000",
+    "region": "achieve_ending_impl_head"
+   },
+   {
+    "addr": "0x144d722b1",
+    "asm": "mov edi, dword ptr [rsi + 0x98]",
+    "bytes": "8bbe98000000",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d722b9",
+    "asm": "jle 0x144d7235d",
+    "bytes": "0f8e9e000000",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d722bf",
+    "asm": "mov esi, dword ptr [rax + 0x70]",
+    "bytes": "8b7070",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d722c5",
+    "asm": "mov rbp, qword ptr [rax + 0x68]",
+    "bytes": "488b6868",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d72328",
+    "asm": "imul rdx, rax, 0x38",
+    "bytes": "486bd038",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d72334",
+    "asm": "cmp byte ptr [rcx + 0x18], bl",
+    "bytes": "385918",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d72339",
+    "asm": "cmp dword ptr [rcx + 0x20], edi",
+    "bytes": "397920",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d72373",
+    "asm": "call 0x144cc7f10",
+    "bytes": "e8985bf5ff",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d7238a",
+    "asm": "je 0x144d72396",
+    "bytes": "740a",
+    "region": "achieve_ending_command_wrapper"
+   },
+   {
+    "addr": "0x144d72391",
+    "asm": "call 0x144e051a0",
+    "bytes": "e80a2e0900",
+    "region": "achieve_ending_command_wrapper"
+   }
+  ],
+  "present_strings": {
+   "AchieveEnding": {
+    "ascii": [
+     "0x1478d1270"
+    ],
+    "utf16": [
+     "0x147840b34",
+     "0x14785e5d2"
+    ]
+   },
+   "GetDisplayText": {
+    "ascii": [
+     "0x147579b70",
+     "0x147579bf8"
+    ],
+    "utf16": [
+     "0x147579b10",
+     "0x147579b80"
+    ]
+   },
+   "HideEnding": {
+    "ascii": [],
+    "utf16": [
+     "0x14784a2c4",
+     "0x1478662ca",
+     "0x147938fa0"
+    ]
+   },
+   "NextStateAbilityClass": {
+    "ascii": [
+     "0x1478d3960"
+    ],
+    "utf16": []
+   },
+   "ShowEnding": {
+    "ascii": [],
+    "utf16": [
+     "0x147867694",
+     "0x147881b62",
+     "0x1479393e8"
+    ]
+   },
+   "TransitionToNextState": {
+    "ascii": [
+     "0x1478d2d38"
+    ],
+    "utf16": []
+   }
+  },
+  "qword_refs": {
+   "achieve_ending_command_wrapper_0x144d72190": [
+    "0x14785e568"
+   ],
+   "achieve_ending_exec_thunk_0x144d1ab70": [
+    "0x147919318"
+   ],
+   "achieve_ending_impl_0x144e051a0": [],
+   "hide_ending_0x144d7f010": [
+    "0x147866260"
+   ],
+   "resolver_exec_thunk_0x144ccea50": [
+    "0x147852228"
+   ],
+   "show_ending_0x144d86610": [
+    "0x147881af8"
+   ],
+   "transition_resolver_0x144d38f20": [],
+   "transition_to_next_state_0x144e03940": []
+  },
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "string_rip_refs": {
+   "hide_ending": {
+    "function_range": [
+     "0x144d7f010",
+     "0x144d7f1eb"
+    ],
+    "refs": [
+     {
+      "addr": "0x144d7f092",
+      "asm": "lea r8, [rip + 0x2bb9f07]",
+      "target_string_va": "0x147938fa0"
+     },
+     {
+      "addr": "0x144d7f119",
+      "asm": "lea r8, [rip + 0x2bb9e80]",
+      "target_string_va": "0x147938fa0"
+     }
+    ],
+    "rip_string_ref_count": 2,
+    "string_probe": "HideEnding",
+    "target_string_vas": [
+     "0x147938fa0"
+    ]
+   },
+   "show_ending": {
+    "function_range": [
+     "0x144d86610",
+     "0x144d8693d"
+    ],
+    "refs": [
+     {
+      "addr": "0x144d866ef",
+      "asm": "lea r8, [rip + 0x2bb2cf2]",
+      "target_string_va": "0x1479393e8"
+     },
+     {
+      "addr": "0x144d8672f",
+      "asm": "lea r8, [rip + 0x2bb2cb2]",
+      "target_string_va": "0x1479393e8"
+     },
+     {
+      "addr": "0x144d867c3",
+      "asm": "lea r8, [rip + 0x2bb2c1e]",
+      "target_string_va": "0x1479393e8"
+     },
+     {
+      "addr": "0x144d86805",
+      "asm": "lea r8, [rip + 0x2bb2bdc]",
+      "target_string_va": "0x1479393e8"
+     }
+    ],
+    "rip_string_ref_count": 4,
+    "string_probe": "ShowEnding",
+    "target_string_vas": [
+     "0x1479393e8"
+    ]
+   }
+  }
+ },
+ "helper": "agent-34",
+ "inputs": {
+  "import_scan": {
+   "import_match_count": 54,
+   "name_match_count": 28,
+   "packages_failed": 0,
+   "packages_scanned": 4201,
+   "pattern": "GA_MainGameState_|WB_Ending",
+   "schema": "dgps4.agent34_import_scan/1",
+   "sha256": "546e0273c49f338f49c9e865e94d0962d00a9d7b147815be825a65d8bac9f300",
+   "size": 43423
+  },
+  "repo_inputs": {
+   "analysis/gameplay/bar_state_machine_recovered.json": {
+    "sha256": "1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649",
+    "size": 328429
+   },
+   "analysis/gameplay/blueprint_probe.json": {
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "size": 119926
+   },
+   "analysis/gameplay/event_scripts_decoded.json": {
+    "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "size": 3447156
+   },
+   "analysis/iostore/packages.jsonl": {
+    "sha256": "1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18",
+    "size": 2347718
+   }
+  },
+  "shipping_exe": {
+   "image_base": "0x140000000",
+   "label": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "size": 151393064
+  },
+  "state_probe": {
+   "asset_files": [
+    "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+    "Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.uasset",
+    "Bacchus/Art/UI/Ending/WB_Ending.uasset",
+    "Bacchus/EventScript/Battle/CS_Battle_GameOver.uasset",
+    "Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending.uasset",
+    "Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending.uasset",
+    "Bacchus/Gameplay/MainGame/DA_MainGameRule.uasset",
+    "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+    "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+    "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+    "Bacchus/Text/DA_LocalizeTextData_EndingCall.uasset"
+   ],
+   "cue4parse_version": "1.2.2.202612",
+   "engine": {
+    "egame": "GAME_UE5_8"
+   },
+   "failed_count": 0,
+   "loaded_count": 31,
+   "requested_count": 31,
+   "schema": "dgps4.state_probe/1",
+   "sha256": "c73b378f6928b13abe7468fc776ab9692ecf78eef485d88d5aaad5cbb4a3eb26",
+   "size": 2540213,
+   "tool": "tools/gameplay/state_probe"
+  }
+ },
+ "iostore_inventory": {
+  "ending_related_count": 16,
+  "ending_related_packages": [
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_010",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_020",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_030",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_040",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_050",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_060",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_070",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_080",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_090",
+   "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_100",
+   "/Game/Bacchus/Art/UI/Ending/WB_Ending",
+   "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending",
+   "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01",
+   "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02",
+   "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari"
+  ],
+  "packages_jsonl_sha256": "1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18",
+  "packages_jsonl_size": 2347718,
+  "thumbnail_count": 11,
+  "thumbnail_names": [
+   "T_ENDING_000",
+   "T_ENDING_010",
+   "T_ENDING_020",
+   "T_ENDING_030",
+   "T_ENDING_040",
+   "T_ENDING_050",
+   "T_ENDING_060",
+   "T_ENDING_070",
+   "T_ENDING_080",
+   "T_ENDING_090",
+   "T_ENDING_100"
+  ],
+  "total_packages": 4201,
+  "type_counts": {
+   "uasset": 4179,
+   "umap": 22
+  }
+ },
+ "package_scan": {
+  "elapsed_seconds": 5.2,
+  "ending_01_02_name_hits_outside_self": [],
+  "ending_target_imports": {
+   "Ending": {
+    "all_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset"
+    ],
+    "cdo_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset"
+    ],
+    "cdo_name": "Default__GA_MainGameState_Ending_C",
+    "class_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset"
+    ],
+    "class_name": "GA_MainGameState_Ending_C",
+    "external_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset"
+    ]
+   },
+   "Ending_01": {
+    "all_importers": [],
+    "cdo_importers": [],
+    "cdo_name": "Default__GA_MainGameState_Ending_01_C",
+    "class_importers": [],
+    "class_name": "GA_MainGameState_Ending_01_C",
+    "external_importers": []
+   },
+   "Ending_02": {
+    "all_importers": [],
+    "cdo_importers": [],
+    "cdo_name": "Default__GA_MainGameState_Ending_02_C",
+    "class_importers": [],
+    "class_name": "GA_MainGameState_Ending_02_C",
+    "external_importers": []
+   },
+   "WB_Ending_Kari": {
+    "all_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+    ],
+    "cdo_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+    ],
+    "cdo_name": "Default__WB_Ending_Kari_C",
+    "class_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+    ],
+    "class_name": "WB_Ending_Kari_C",
+    "external_importers": [
+     "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+    ]
+   }
+  },
+  "errors": [],
+  "import_match_count": 54,
+  "importers": {
+   "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset": 4,
+   "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset": 4,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset": 4,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset": 6,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset": 4,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset": 4,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset": 4,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset": 2,
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset": 2
+  },
+  "importers_count": 19,
+  "imports": [
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C'",
+    "import_index": 0,
+    "name": "GA_MainGameState_Ending_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "full": "GA_MainGameState_Ending_C'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.Default__GA_MainGameState_Ending_C'",
+    "import_index": 15,
+    "name": "Default__GA_MainGameState_Ending_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.Default__GA_MainGameState_Ending_C"
+   },
+   {
+    "class": "WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "full": "WB_Ending_Kari_C'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.Default__WB_Ending_Kari_C'",
+    "import_index": 23,
+    "name": "Default__WB_Ending_Kari_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.Default__WB_Ending_Kari_C"
+   },
+   {
+    "class": "Class'/Script/UMG.WidgetBlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "full": "WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'",
+    "import_index": 24,
+    "name": "WB_Ending_Kari_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C'",
+    "import_index": 0,
+    "name": "GA_MainGameState_Ending_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+    "full": "GA_MainGameState_Ending_C'/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.Default__GA_MainGameState_Ending_C'",
+    "import_index": 4,
+    "name": "Default__GA_MainGameState_Ending_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.Default__GA_MainGameState_Ending_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_SelectGlassBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+    "full": "GA_MainGameState_SelectGlassBartender_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.Default__GA_MainGameState_SelectGlassBartender_C'",
+    "import_index": 52,
+    "name": "Default__GA_MainGameState_SelectGlassBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.Default__GA_MainGameState_SelectGlassBartender_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_ChoiseSkillItem_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "full": "GA_MainGameState_ChoiseSkillItem_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.Default__GA_MainGameState_ChoiseSkillItem_C'",
+    "import_index": 89,
+    "name": "Default__GA_MainGameState_ChoiseSkillItem_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.Default__GA_MainGameState_ChoiseSkillItem_C"
+   },
+   {
+    "class": "WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "full": "WB_Ending_Kari_C'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.Default__WB_Ending_Kari_C'",
+    "import_index": 139,
+    "name": "Default__WB_Ending_Kari_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.Default__WB_Ending_Kari_C"
+   },
+   {
+    "class": "Class'/Script/UMG.WidgetBlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "full": "WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'",
+    "import_index": 149,
+    "name": "WB_Ending_Kari_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_ChoiseSkillItem_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_GameOver_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "full": "GA_MainGameState_ChoiseSkillItem_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.Default__GA_MainGameState_ChoiseSkillItem_C'",
+    "import_index": 57,
+    "name": "Default__GA_MainGameState_ChoiseSkillItem_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.Default__GA_MainGameState_ChoiseSkillItem_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "full": "GA_MainGameState_GameOver_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.Default__GA_MainGameState_GameOver_C'",
+    "import_index": 58,
+    "name": "Default__GA_MainGameState_GameOver_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.Default__GA_MainGameState_GameOver_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C'",
+    "import_index": 12,
+    "name": "GA_MainGameState_BustBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C'",
+    "import_index": 13,
+    "name": "GA_MainGameState_BustBoth_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C'",
+    "import_index": 14,
+    "name": "GA_MainGameState_BustPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "full": "GA_MainGameState_BustBartender_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.Default__GA_MainGameState_BustBartender_C'",
+    "import_index": 125,
+    "name": "Default__GA_MainGameState_BustBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.Default__GA_MainGameState_BustBartender_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "full": "GA_MainGameState_BustBoth_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.Default__GA_MainGameState_BustBoth_C'",
+    "import_index": 126,
+    "name": "Default__GA_MainGameState_BustBoth_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.Default__GA_MainGameState_BustBoth_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "full": "GA_MainGameState_BustPlayer_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.Default__GA_MainGameState_BustPlayer_C'",
+    "import_index": 127,
+    "name": "Default__GA_MainGameState_BustPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.Default__GA_MainGameState_BustPlayer_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C'",
+    "import_index": 4,
+    "name": "GA_MainGameState_SuggestChangeRules_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+    "full": "GA_MainGameState_SuggestChangeRules_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.Default__GA_MainGameState_SuggestChangeRules_C'",
+    "import_index": 79,
+    "name": "Default__GA_MainGameState_SuggestChangeRules_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.Default__GA_MainGameState_SuggestChangeRules_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_SelectGlassBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_SelectGlassPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "full": "GA_MainGameState_SelectGlassBartender_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.Default__GA_MainGameState_SelectGlassBartender_C'",
+    "import_index": 45,
+    "name": "Default__GA_MainGameState_SelectGlassBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.Default__GA_MainGameState_SelectGlassBartender_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "full": "GA_MainGameState_SelectGlassPlayer_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.Default__GA_MainGameState_SelectGlassPlayer_C'",
+    "import_index": 46,
+    "name": "Default__GA_MainGameState_SelectGlassPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.Default__GA_MainGameState_SelectGlassPlayer_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.GA_MainGameState_1stCheers_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_1stCheers_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.GA_MainGameState_1stCheers_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.GA_MainGameState_1stCheers_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+    "full": "GA_MainGameState_1stCheers_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.Default__GA_MainGameState_1stCheers_C'",
+    "import_index": 15,
+    "name": "Default__GA_MainGameState_1stCheers_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.Default__GA_MainGameState_1stCheers_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_SuggestChangeRules_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+    "full": "GA_MainGameState_SuggestChangeRules_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.Default__GA_MainGameState_SuggestChangeRules_C'",
+    "import_index": 69,
+    "name": "Default__GA_MainGameState_SuggestChangeRules_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.Default__GA_MainGameState_SuggestChangeRules_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.GA_MainGameState_ShuffleDrinksOnBoard_C'",
+    "import_index": 3,
+    "name": "GA_MainGameState_ShuffleDrinksOnBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.GA_MainGameState_ShuffleDrinksOnBoard_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.GA_MainGameState_ShuffleDrinksOnBoard_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "full": "GA_MainGameState_ShuffleDrinksOnBoard_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.Default__GA_MainGameState_ShuffleDrinksOnBoard_C'",
+    "import_index": 77,
+    "name": "Default__GA_MainGameState_ShuffleDrinksOnBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.Default__GA_MainGameState_ShuffleDrinksOnBoard_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_PlayDrinkToBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+    "full": "GA_MainGameState_PlayDrinkToBoard_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.Default__GA_MainGameState_PlayDrinkToBoard_C'",
+    "import_index": 25,
+    "name": "Default__GA_MainGameState_PlayDrinkToBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.Default__GA_MainGameState_PlayDrinkToBoard_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.GA_MainGameState_SelectedGlassBoth_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_SelectedGlassBoth_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.GA_MainGameState_SelectedGlassBoth_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "import_index": 3,
+    "name": "GA_MainGameState_SelectGlassPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.GA_MainGameState_SelectedGlassBoth_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "full": "GA_MainGameState_SelectedGlassBoth_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.Default__GA_MainGameState_SelectedGlassBoth_C'",
+    "import_index": 48,
+    "name": "Default__GA_MainGameState_SelectedGlassBoth_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.Default__GA_MainGameState_SelectedGlassBoth_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "full": "GA_MainGameState_SelectGlassPlayer_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.Default__GA_MainGameState_SelectGlassPlayer_C'",
+    "import_index": 49,
+    "name": "Default__GA_MainGameState_SelectGlassPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.Default__GA_MainGameState_SelectGlassPlayer_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C'",
+    "import_index": 4,
+    "name": "GA_MainGameState_SelectGlassBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset",
+    "full": "GA_MainGameState_SelectGlassBartender_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.Default__GA_MainGameState_SelectGlassBartender_C'",
+    "import_index": 81,
+    "name": "Default__GA_MainGameState_SelectGlassBartender_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.Default__GA_MainGameState_SelectGlassBartender_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_SelectGlassPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "full": "GA_MainGameState_SelectGlassPlayer_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.Default__GA_MainGameState_SelectGlassPlayer_C'",
+    "import_index": 96,
+    "name": "Default__GA_MainGameState_SelectGlassPlayer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.Default__GA_MainGameState_SelectGlassPlayer_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.GA_MainGameState_Cheer_C'",
+    "import_index": 1,
+    "name": "GA_MainGameState_Cheer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.GA_MainGameState_Cheer_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.GA_MainGameState_DrawCard_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_DrawCard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.GA_MainGameState_DrawCard_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.GA_MainGameState_Cheer_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "full": "GA_MainGameState_Cheer_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.Default__GA_MainGameState_Cheer_C'",
+    "import_index": 55,
+    "name": "Default__GA_MainGameState_Cheer_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.Default__GA_MainGameState_Cheer_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.GA_MainGameState_DrawCard_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "full": "GA_MainGameState_DrawCard_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.Default__GA_MainGameState_DrawCard_C'",
+    "import_index": 56,
+    "name": "Default__GA_MainGameState_DrawCard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.Default__GA_MainGameState_DrawCard_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.GA_MainGameState_SelectTrickCard_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_SelectTrickCard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.GA_MainGameState_SelectTrickCard_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.GA_MainGameState_SelectTrickCard_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset",
+    "full": "GA_MainGameState_SelectTrickCard_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.Default__GA_MainGameState_SelectTrickCard_C'",
+    "import_index": 73,
+    "name": "Default__GA_MainGameState_SelectTrickCard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.Default__GA_MainGameState_SelectTrickCard_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "import_index": 2,
+    "name": "GA_MainGameState_PlayDrinkToBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+    "full": "GA_MainGameState_PlayDrinkToBoard_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.Default__GA_MainGameState_PlayDrinkToBoard_C'",
+    "import_index": 61,
+    "name": "Default__GA_MainGameState_PlayDrinkToBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.Default__GA_MainGameState_PlayDrinkToBoard_C"
+   },
+   {
+    "class": "Class'/Script/Engine.BlueprintGeneratedClass'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+    "full": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "import_index": 4,
+    "name": "GA_MainGameState_PlayDrinkToBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C"
+   },
+   {
+    "class": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+    "full": "GA_MainGameState_PlayDrinkToBoard_C'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.Default__GA_MainGameState_PlayDrinkToBoard_C'",
+    "import_index": 84,
+    "name": "Default__GA_MainGameState_PlayDrinkToBoard_C",
+    "path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.Default__GA_MainGameState_PlayDrinkToBoard_C"
+   }
+  ],
+  "name_match_count": 28,
+  "name_matches": [
+   {
+    "file": "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer",
+     "GA_MainGameState_1stCheers_C",
+     "GA_MainGameState_BustBartender_C",
+     "GA_MainGameState_BustBoth_C",
+     "GA_MainGameState_BustPlayer_C",
+     "GA_MainGameState_Cheer_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Art/UI/Ending/WB_Ending.uasset",
+    "names": [
+     "/Game/Bacchus/Art/UI/Ending/WB_Ending",
+     "Default__WB_Ending_C",
+     "WB_Ending_C"
+    ]
+   },
+   {
+    "file": "Bacchus/EventScript/Search/CS_Search_DoorToBar.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start",
+     "GA_MainGameState_Start_C"
+    ]
+   },
+   {
+    "file": "Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start",
+     "GA_MainGameState_Start_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/Character/Player/BP_Drinker_Player.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start",
+     "GA_MainGameState_Start_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending",
+     "Default__GA_MainGameState_Ending_C",
+     "GA_MainGameState_Ending_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending",
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01",
+     "Default__GA_MainGameState_Ending_01_C",
+     "ExecuteUbergraph_GA_MainGameState_Ending_01",
+     "GA_MainGameState_Ending_01_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending",
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02",
+     "Default__GA_MainGameState_Ending_02_C",
+     "GA_MainGameState_Ending_02_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari",
+     "Default__WB_Ending_Kari_C",
+     "ExecuteUbergraph_WB_Ending_Kari",
+     "WB_Ending_Kari_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers",
+     "Default__GA_MainGameState_1stCheers_C",
+     "ExecuteUbergraph_GA_MainGameState_1stCheers",
+     "GA_MainGameState_1stCheers_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender",
+     "Default__GA_MainGameState_BustBartender_C",
+     "ExecuteUbergraph_GA_MainGameState_BustBartender",
+     "GA_MainGameState_BustBartender_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth",
+     "Default__GA_MainGameState_BustBoth_C",
+     "ExecuteUbergraph_GA_MainGameState_BustBoth",
+     "GA_MainGameState_BustBoth_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer",
+     "Default__GA_MainGameState_BustPlayer_C",
+     "ExecuteUbergraph_GA_MainGameState_BustPlayer",
+     "GA_MainGameState_BustPlayer_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer",
+     "Default__GA_MainGameState_Cheer_C",
+     "ExecuteUbergraph_GA_MainGameState_Cheer",
+     "GA_MainGameState_Cheer_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem",
+     "Default__GA_MainGameState_ChoiseSkillItem_C",
+     "ExecuteUbergraph_GA_MainGameState_ChoiseSkillItem",
+     "GA_MainGameState_ChoiseSkillItem_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip",
+     "Default__GA_MainGameState_CoinFlip_C",
+     "ExecuteUbergraph_GA_MainGameState_CoinFlip",
+     "GA_MainGameState_CoinFlip_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck",
+     "Default__GA_MainGameState_CustomDeck_C",
+     "ExecuteUbergraph_GA_MainGameState_CustomDeck",
+     "GA_MainGameState_CustomDeck_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard",
+     "Default__GA_MainGameState_DrawCard_C",
+     "ExecuteUbergraph_GA_MainGameState_DrawCard",
+     "GA_MainGameState_DrawCard_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver",
+     "Default__GA_MainGameState_GameOver_C",
+     "ExecuteUbergraph_GA_MainGameState_GameOver",
+     "GA_MainGameState_GameOver_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard",
+     "Default__GA_MainGameState_PlayDrinkToBoard_C",
+     "ExecuteUbergraph_GA_MainGameState_PlayDrinkToBoard",
+     "GA_MainGameState_PlayDrinkToBoard_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol",
+     "Default__GA_MainGameState_ReduceAlcohol_C",
+     "ExecuteUbergraph_GA_MainGameState_ReduceAlcohol",
+     "GA_MainGameState_ReduceAlcohol_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender",
+     "Default__GA_MainGameState_SelectGlassBartender_C",
+     "ExecuteUbergraph_GA_MainGameState_SelectGlassBartender",
+     "GA_MainGameState_SelectGlassBartender_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer",
+     "Default__GA_MainGameState_SelectGlassPlayer_C",
+     "ExecuteUbergraph_GA_MainGameState_SelectGlassPlayer",
+     "GA_MainGameState_SelectGlassPlayer_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard",
+     "Default__GA_MainGameState_SelectTrickCard_C",
+     "ExecuteUbergraph_GA_MainGameState_SelectTrickCard",
+     "GA_MainGameState_SelectTrickCard_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth",
+     "Default__GA_MainGameState_SelectedGlassBoth_C",
+     "ExecuteUbergraph_GA_MainGameState_SelectedGlassBoth",
+     "GA_MainGameState_SelectedGlassBoth_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard",
+     "Default__GA_MainGameState_ShuffleDrinksOnBoard_C",
+     "ExecuteUbergraph_GA_MainGameState_ShuffleDrinksOnBoard",
+     "GA_MainGameState_ShuffleDrinksOnBoard_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start",
+     "Default__GA_MainGameState_Start_C",
+     "ExecuteUbergraph_GA_MainGameState_Start",
+     "GA_MainGameState_Start_C"
+    ]
+   },
+   {
+    "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+    "names": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules",
+     "Default__GA_MainGameState_SuggestChangeRules_C",
+     "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules",
+     "GA_MainGameState_SuggestChangeRules_C"
+    ]
+   }
+  ],
+  "non_state_name_match_files": [
+   "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+   "Bacchus/Art/UI/Ending/WB_Ending.uasset",
+   "Bacchus/EventScript/Search/CS_Search_DoorToBar.uasset",
+   "Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch.uasset",
+   "Bacchus/Gameplay/Character/Player/BP_Drinker_Player.uasset",
+   "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset"
+  ],
+  "packages_failed": 0,
+  "packages_scanned": 4201,
+  "pattern": "GA_MainGameState_|WB_Ending",
+  "schema": "dgps4.agent34_import_scan/1"
+ },
+ "probe_aux_assets": {
+  "CS_Battle_GameOver": {
+   "asset_file": "Bacchus/EventScript/Battle/CS_Battle_GameOver.uasset",
+   "export_count": 20,
+   "first_export_name": "BCS_ChobiCommand_AchieveEnding_0",
+   "first_export_type": "BCS_ChobiCommand_AchieveEnding",
+   "function_count": 0
+  },
+  "DA_LevelLook_L4": {
+   "asset_file": "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+   "export_count": 1,
+   "first_export_name": "DA_LevelLook_L4",
+   "first_export_type": "BCS_LevelLookDataAsset",
+   "function_count": 0
+  },
+  "DA_MainGameRule": {
+   "asset_file": "Bacchus/Gameplay/MainGame/DA_MainGameRule.uasset",
+   "cdo_property_names": [
+    "AutoSaveToastClass",
+    "CheckSkillItem",
+    "DrinkDeckPatterns",
+    "DrinkTransformRules",
+    "EscapeSpecialSouls",
+    "FamAnimationChooserTable",
+    "FamSkillItemDataAssets",
+    "GameLevelDatas",
+    "HardModifiers",
+    "InitialAlcoholMax",
+    "InitialUnlockedDrinks",
+    "LevelLookSrsOutlineMaterial",
+    "LevelRoundBannerClass",
+    "MaxSearchAvailableCount",
+    "NegaPulse",
+    "PlayerLevelDataTable",
+    "SearchAvailableCountDenominator",
+    "SelfDestructTrick",
+    "SelfDestructUseCount",
+    "TrickCancelButtonClass",
+    "TrickCancelButtonOffset"
+   ],
+   "ending_named_properties": [],
+   "export_count": 1,
+   "first_export_name": "DA_MainGameRule",
+   "first_export_type": "BCS_MainGameRuleDataAsset",
+   "function_count": 0
+  },
+  "DA_StaffRoll_Ending": {
+   "asset_file": "Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending.uasset",
+   "export_count": 1,
+   "first_export_name": "DA_StaffRoll_Ending",
+   "first_export_type": "BCS_StaffRollDataAsset",
+   "function_count": 0
+  },
+  "DT_StaffRoll_Ending": {
+   "asset_file": "Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending.uasset",
+   "export_count": 1,
+   "first_export_name": "DT_StaffRoll_Ending",
+   "first_export_type": "DataTable",
+   "function_count": 0
+  },
+  "T_ENDING_000": {
+   "asset_file": "Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.uasset",
+   "export_count": 1,
+   "first_export_name": "T_ENDING_000",
+   "first_export_type": "Texture2D",
+   "function_count": 0
+  },
+  "WB_Ending": {
+   "asset_file": "Bacchus/Art/UI/Ending/WB_Ending.uasset",
+   "export_count": 26,
+   "first_export_name": "RootCanvas",
+   "first_export_type": "CanvasPanel",
+   "function_count": 0,
+   "parent": "BCS_EndingWidget",
+   "parent_evidence": "CDO.Class.Super"
+  }
+ },
+ "schema": "dgps4.p15_agent34_ending_closure/1",
+ "scope_note": "B-T29-BLUEPRINT-ENDING-TRIGGER static closure: Blueprint ending abilities GA_MainGameState_Ending/_01/_02, the 22-state NextStateAbilityClass/object-const graph, full-package hard-import/name scan, native ending anchors and EventScript ending commands.",
+ "self_digest": "sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540",
+ "slice": "B-T29-BLUEPRINT-ENDING-TRIGGER",
+ "state_graph": {
+  "ending_base_class_importers_from_inheritance": [
+   "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+   "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset"
+  ],
+  "ending_state_inbound_links": {
+   "Ending": [],
+   "Ending_01": [],
+   "Ending_02": []
+  },
+  "ending_state_outbound_links": {
+   "Ending": {
+    "next": null,
+    "object_const": []
+   },
+   "Ending_01": {
+    "next": null,
+    "object_const": []
+   },
+   "Ending_02": {
+    "next": null,
+    "object_const": []
+   }
+  },
+  "import_scan_matches_outbound_links": {
+   "1stCheers": true,
+   "BustBartender": true,
+   "BustBoth": true,
+   "BustPlayer": true,
+   "Cheer": true,
+   "ChoiseSkillItem": true,
+   "CoinFlip": true,
+   "CustomDeck": true,
+   "DrawCard": true,
+   "Ending": true,
+   "Ending_01": true,
+   "Ending_02": true,
+   "GameOver": true,
+   "PlayDrinkToBoard": true,
+   "ReduceAlcohol": true,
+   "SelectGlassBartender": true,
+   "SelectGlassPlayer": true,
+   "SelectTrickCard": true,
+   "SelectedGlassBoth": true,
+   "ShuffleDrinksOnBoard": true,
+   "Start": true,
+   "SuggestChangeRules": true
+  },
+  "next_state_link_count": 10,
+  "next_state_links": {
+   "ChoiseSkillItem": "SuggestChangeRules",
+   "CustomDeck": "1stCheers",
+   "DrawCard": "SuggestChangeRules",
+   "PlayDrinkToBoard": "ShuffleDrinksOnBoard",
+   "ReduceAlcohol": "PlayDrinkToBoard",
+   "SelectTrickCard": "SelectGlassPlayer",
+   "SelectedGlassBoth": "DrawCard",
+   "ShuffleDrinksOnBoard": "SelectTrickCard",
+   "Start": "PlayDrinkToBoard",
+   "SuggestChangeRules": "PlayDrinkToBoard"
+  },
+  "object_const_links": {
+   "1stCheers": [
+    "SelectGlassBartender"
+   ],
+   "BustBartender": [
+    "ChoiseSkillItem"
+   ],
+   "BustPlayer": [
+    "ChoiseSkillItem",
+    "GameOver"
+   ],
+   "Cheer": [
+    "BustBartender",
+    "BustBoth",
+    "BustPlayer"
+   ],
+   "CoinFlip": [
+    "SelectGlassBartender",
+    "SelectGlassPlayer"
+   ],
+   "SelectGlassBartender": [
+    "SelectGlassPlayer",
+    "SelectedGlassBoth"
+   ],
+   "SelectGlassPlayer": [
+    "SelectGlassBartender"
+   ],
+   "SelectedGlassBoth": [
+    "Cheer"
+   ],
+   "ShuffleDrinksOnBoard": [
+    "SelectTrickCard"
+   ]
+  },
+  "state_count": 22,
+  "states": [
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+    "class_name": "GA_MainGameState_1stCheers_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 9,
+    "function_count": 7,
+    "id": "1stCheers",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SelectGlassBartender"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "SelectGlassBartender"
+    ],
+    "object_const_state_refs": [
+     "SelectGlassBartender"
+    ],
+    "outbound_targets": [
+     "SelectGlassBartender"
+    ],
+    "script_expressions": 112,
+    "state_name": "FText[Base]:最初の乾杯:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "class_name": "GA_MainGameState_BustBartender_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 31,
+    "function_count": 29,
+    "id": "BustBartender",
+    "imported_ending_helpers": [
+     "WB_Ending_Kari"
+    ],
+    "imported_state_targets": [
+     "ChoiseSkillItem"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "ChoiseSkillItem"
+    ],
+    "object_const_state_refs": [
+     "ChoiseSkillItem"
+    ],
+    "outbound_targets": [
+     "ChoiseSkillItem"
+    ],
+    "script_expressions": 427,
+    "state_name": "FText[Base]:嘔吐 BT :"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+    "class_name": "GA_MainGameState_BustBoth_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 8,
+    "function_count": 6,
+    "id": "BustBoth",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [],
+    "script_expressions": 47,
+    "state_name": "FText[Base]:嘔吐 両者:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "class_name": "GA_MainGameState_BustPlayer_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 19,
+    "function_count": 17,
+    "id": "BustPlayer",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "ChoiseSkillItem",
+     "GameOver"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "ChoiseSkillItem",
+     "GameOver"
+    ],
+    "object_const_state_refs": [
+     "ChoiseSkillItem",
+     "GameOver"
+    ],
+    "outbound_targets": [
+     "ChoiseSkillItem",
+     "GameOver"
+    ],
+    "script_expressions": 218,
+    "state_name": "FText[Base]:嘔吐 PL :"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+    "class_name": "GA_MainGameState_Cheer_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 45,
+    "function_count": 43,
+    "id": "Cheer",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "BustBartender",
+     "BustBoth",
+     "BustPlayer"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "BustBartender",
+     "BustBoth",
+     "BustPlayer"
+    ],
+    "object_const_state_refs": [
+     "BustBartender",
+     "BustBoth",
+     "BustPlayer"
+    ],
+    "outbound_targets": [
+     "BustBartender",
+     "BustBoth",
+     "BustPlayer"
+    ],
+    "script_expressions": 745,
+    "state_name": "FText[Base]:乾杯:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+    "class_name": "GA_MainGameState_ChoiseSkillItem_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 20,
+    "function_count": 18,
+    "id": "ChoiseSkillItem",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SuggestChangeRules"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C'",
+    "next_state_target": "SuggestChangeRules",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "SuggestChangeRules"
+    ],
+    "script_expressions": 228,
+    "state_name": "FText[Base]:LvUp報酬選択:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+    "class_name": "GA_MainGameState_CoinFlip_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 7,
+    "function_count": 5,
+    "id": "CoinFlip",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SelectGlassBartender",
+     "SelectGlassPlayer"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "SelectGlassBartender",
+     "SelectGlassPlayer"
+    ],
+    "object_const_state_refs": [
+     "SelectGlassBartender",
+     "SelectGlassPlayer"
+    ],
+    "outbound_targets": [
+     "SelectGlassBartender",
+     "SelectGlassPlayer"
+    ],
+    "script_expressions": 100,
+    "state_name": "FText[Base]:コインフリップ:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+    "class_name": "GA_MainGameState_CustomDeck_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 4,
+    "function_count": 2,
+    "id": "CustomDeck",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "1stCheers"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.GA_MainGameState_1stCheers_C'",
+    "next_state_target": "1stCheers",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "1stCheers"
+    ],
+    "script_expressions": 9,
+    "state_name": "FText[Base]:酒デッキカスタム:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+    "class_name": "GA_MainGameState_DrawCard_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 14,
+    "function_count": 12,
+    "id": "DrawCard",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SuggestChangeRules"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C'",
+    "next_state_target": "SuggestChangeRules",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "SuggestChangeRules"
+    ],
+    "script_expressions": 204,
+    "state_name": "FText[Base]:ドローカード:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+    "class_name": "GA_MainGameState_Ending_C",
+    "ending_id": -1,
+    "ending_name": null,
+    "export_count": 3,
+    "function_count": 1,
+    "id": "Ending",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [],
+    "is_ending_state": true,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [],
+    "script_expressions": 21,
+    "state_name": null
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+    "class_name": "GA_MainGameState_Ending_01_C",
+    "ending_id": 1,
+    "ending_name": "敗北",
+    "export_count": 4,
+    "function_count": 2,
+    "id": "Ending_01",
+    "imported_ending_helpers": [
+     "WB_Ending_Kari"
+    ],
+    "imported_state_targets": [
+     "Ending"
+    ],
+    "is_ending_state": true,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [],
+    "script_expressions": 14,
+    "state_name": null
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+    "class_name": "GA_MainGameState_Ending_02_C",
+    "ending_id": 2,
+    "ending_name": "通常勝利",
+    "export_count": 2,
+    "function_count": 0,
+    "id": "Ending_02",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "Ending"
+    ],
+    "is_ending_state": true,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [],
+    "script_expressions": 0,
+    "state_name": null
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.uasset",
+    "class_name": "GA_MainGameState_GameOver_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 8,
+    "function_count": 6,
+    "id": "GameOver",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [],
+    "script_expressions": 51,
+    "state_name": "FText[Base]:ゲームオーバー:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "class_name": "GA_MainGameState_PlayDrinkToBoard_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 15,
+    "function_count": 13,
+    "id": "PlayDrinkToBoard",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "ShuffleDrinksOnBoard"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.GA_MainGameState_ShuffleDrinksOnBoard_C'",
+    "next_state_target": "ShuffleDrinksOnBoard",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "ShuffleDrinksOnBoard"
+    ],
+    "script_expressions": 294,
+    "state_name": "FText[Base]:酒デッキを選択:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+    "class_name": "GA_MainGameState_ReduceAlcohol_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 6,
+    "function_count": 4,
+    "id": "ReduceAlcohol",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "PlayDrinkToBoard"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "next_state_target": "PlayDrinkToBoard",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "PlayDrinkToBoard"
+    ],
+    "script_expressions": 33,
+    "state_name": "FText[Base]:酔い度減少:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+    "class_name": "GA_MainGameState_SelectGlassBartender_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 12,
+    "function_count": 10,
+    "id": "SelectGlassBartender",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SelectGlassPlayer",
+     "SelectedGlassBoth"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "SelectGlassPlayer",
+     "SelectedGlassBoth"
+    ],
+    "object_const_state_refs": [
+     "SelectGlassPlayer",
+     "SelectedGlassBoth"
+    ],
+    "outbound_targets": [
+     "SelectGlassPlayer",
+     "SelectedGlassBoth"
+    ],
+    "script_expressions": 93,
+    "state_name": "FText[Base]:グラス選択 BT:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset",
+    "class_name": "GA_MainGameState_SelectGlassPlayer_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 16,
+    "function_count": 14,
+    "id": "SelectGlassPlayer",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SelectGlassBartender"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": null,
+    "next_state_target": null,
+    "object_const_links": [
+     "SelectGlassBartender"
+    ],
+    "object_const_state_refs": [
+     "SelectGlassBartender",
+     "SelectGlassPlayer"
+    ],
+    "outbound_targets": [
+     "SelectGlassBartender"
+    ],
+    "script_expressions": 258,
+    "state_name": "FText[Base]:グラス選択 PL:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "class_name": "GA_MainGameState_SelectTrickCard_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 28,
+    "function_count": 26,
+    "id": "SelectTrickCard",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SelectGlassPlayer"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C'",
+    "next_state_target": "SelectGlassPlayer",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "SelectGlassPlayer"
+    ],
+    "script_expressions": 369,
+    "state_name": "FText[Base]:トリックカード選択:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+    "class_name": "GA_MainGameState_SelectedGlassBoth_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 13,
+    "function_count": 11,
+    "id": "SelectedGlassBoth",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "Cheer",
+     "DrawCard"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.GA_MainGameState_DrawCard_C'",
+    "next_state_target": "DrawCard",
+    "object_const_links": [
+     "Cheer"
+    ],
+    "object_const_state_refs": [
+     "Cheer"
+    ],
+    "outbound_targets": [
+     "Cheer",
+     "DrawCard"
+    ],
+    "script_expressions": 155,
+    "state_name": "FText[Base]:両グラス選択後:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset",
+    "class_name": "GA_MainGameState_ShuffleDrinksOnBoard_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 7,
+    "function_count": 5,
+    "id": "ShuffleDrinksOnBoard",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "SelectTrickCard"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.GA_MainGameState_SelectTrickCard_C'",
+    "next_state_target": "SelectTrickCard",
+    "object_const_links": [
+     "SelectTrickCard"
+    ],
+    "object_const_state_refs": [
+     "SelectTrickCard"
+    ],
+    "outbound_targets": [
+     "SelectTrickCard"
+    ],
+    "script_expressions": 110,
+    "state_name": "FText[Base]:酒をシャッフル:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+    "class_name": "GA_MainGameState_Start_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 16,
+    "function_count": 14,
+    "id": "Start",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "PlayDrinkToBoard"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "next_state_target": "PlayDrinkToBoard",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "PlayDrinkToBoard"
+    ],
+    "script_expressions": 145,
+    "state_name": "FText[Base]:ゲーム開始:"
+   },
+   {
+    "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+    "class_name": "GA_MainGameState_SuggestChangeRules_C",
+    "ending_id": null,
+    "ending_name": null,
+    "export_count": 28,
+    "function_count": 26,
+    "id": "SuggestChangeRules",
+    "imported_ending_helpers": [],
+    "imported_state_targets": [
+     "PlayDrinkToBoard"
+    ],
+    "is_ending_state": false,
+    "next_state_ability_class_raw": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C'",
+    "next_state_target": "PlayDrinkToBoard",
+    "object_const_links": [],
+    "object_const_state_refs": [],
+    "outbound_targets": [
+     "PlayDrinkToBoard"
+    ],
+    "script_expressions": 304,
+    "state_name": "FText[Base]:Fam ルール提案:"
+   }
+  ],
+  "states_without_outbound_links": [
+   "BustBoth",
+   "Ending",
+   "Ending_01",
+   "Ending_02",
+   "GameOver"
+  ]
+ },
+ "task": "p15",
+ "wb_ending_kari": {
+  "asset_file": "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+  "class_name": "WB_Ending_Kari_C",
+  "export_count": 17,
+  "flow": {
+   "achieve_ending_arg": "Ending ID (instance variable)",
+   "achieve_ending_call": true,
+   "creates_wb_game_over": true,
+   "delay_seconds": 5.0,
+   "format_arg_from": "Ending ID (Conv_IntToInt64)",
+   "format_arg_name": "ID",
+   "format_text_key": "A277EB524F4944BE08AEC28EB59328A1",
+   "format_text_source": "Ending ID {ID}",
+   "instance_vars_referenced": [
+    "Ending ID",
+    "TextBlock_EndingID",
+    "Message",
+    "TextBlock_EndingMessage"
+   ],
+   "message_arg_from": "Message (instance variable)",
+   "run_script_asset": "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver.CS_Battle_GameOver",
+   "run_script_relative": "Battle/CS_Battle_GameOver",
+   "set_text_targets_ordered": [
+    "TextBlock_EndingID",
+    "TextBlock_EndingMessage"
+   ],
+   "subsystem_class": "BCS_PlayerProgressSubsystem",
+   "summary_calls": [
+    "Class'/Script/UMG.WidgetBlueprintLibrary:Create'",
+    "Class'/Script/UMG.UserWidget:AddToPlayerScreen'",
+    "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AchieveEnding'"
+   ],
+   "summary_object_consts": [
+    "WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'",
+    "Class'/Script/UMG.Default__WidgetBlueprintLibrary'",
+    "CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver.CS_Battle_GameOver'",
+    "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'"
+   ],
+   "virtual_functions": [
+    "RemoveFromParent",
+    "To GameOver",
+    "SetText"
+   ]
+  },
+  "function_count": 3,
+  "functions": [
+   {
+    "calls": [
+     "Function'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C:ExecuteUbergraph_WB_Ending_Kari'"
+    ],
+    "kismet_count": 3,
+    "name": "Construct",
+    "script_expression_count": 3
+   },
+   {
+    "calls": [
+     "Class'/Script/UMG.WidgetBlueprintLibrary:Create'",
+     "Class'/Script/UMG.UserWidget:AddToPlayerScreen'",
+     "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AchieveEnding'"
+    ],
+    "kismet_count": 33,
+    "name": "ExecuteUbergraph_WB_Ending_Kari",
+    "script_expression_count": 33
+   },
+   {
+    "calls": [
+     "Function'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C:ExecuteUbergraph_WB_Ending_Kari'"
+    ],
+    "kismet_count": 3,
+    "name": "To GameOver",
+    "script_expression_count": 3
+   }
+  ],
+  "has_end_id_textblock": true,
+  "has_end_message_textblock": true,
+  "package": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari",
+  "parent": "UserWidget",
+  "textblock_widgets": [
+   "TextBlock_EndingID",
+   "TextBlock_EndingMessage"
+  ]
+ }
+}

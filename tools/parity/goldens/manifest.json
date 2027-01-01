@@ -1,0 +1,239 @@
+{
+  "description": "p14 golden parity corpus index: synthetic unit vectors (clearly labelled harness fixtures) plus original captures added via tools/parity/run_parity.py add-golden/import-p02.",
+  "entries": [
+    {
+      "added_by": "agent-1/help-p20",
+      "bytes": 27434,
+      "capture": {
+        "capture": "p02",
+        "curated_shots": "32",
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "raw_crlf_sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+        "raw_inputs": "122",
+        "raw_records": "1292",
+        "source_manifest": "analysis/rev/captures/golden_manifest.json",
+        "source_trace": "analysis/rev/captures/trace.jsonl",
+        "tick_rate": "1000",
+        "trace_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620"
+      },
+      "description": "ORIGINAL capture reference (not synthetic): p02 interactive WARP capture of the shipping UE 5.8 build: 32 curated 960x540 frames from boot through bar rounds, result, pause/settings, save/load and search mode (capture ended via ctl exit; summary result quit); 32 curated real frames, 122 raw SendInput records, tick_rate=1000 (tick==raw t_ms). Reference-only gate=false until a port replay emitter covers this scenario.",
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p02.full_flow",
+      "path": "originals/p02/p02.full_flow.jsonl",
+      "provenance": "original-p02-capture-transcription-p20-agent1",
+      "records": 178,
+      "scenario": "p02_full_flow",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round",
+        "search",
+        "result",
+        "load",
+        "settings",
+        "pause",
+        "cutscene"
+      ],
+      "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "source": "original",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-1/help-p20",
+      "bytes": 6920,
+      "capture": {
+        "capture": "p49_boot_title",
+        "curated_shots": "13",
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "raw_inputs": "11",
+        "raw_records": "216",
+        "source_manifest": "analysis/rev/captures/p49/boot_title/manifest.json",
+        "source_trace": "analysis/rev/captures/p49/boot_title/trace.jsonl",
+        "tick_rate": "1000",
+        "trace_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d"
+      },
+      "description": "ORIGINAL capture reference (not synthetic): p49 fresh-launch WARP capture: language select -> legal notice -> boot video -> title -> settings -> difficulty -> opening cutscene; 13 curated real frames, 11 raw SendInput records, tick_rate=1000 (tick==raw t_ms). Reference-only gate=false until a port replay emitter covers this scenario.",
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p49.boot_title",
+      "path": "originals/p49/p49.boot_title.jsonl",
+      "provenance": "original-p49-boot-title-capture-transcription-p20-agent1",
+      "records": 32,
+      "scenario": "p49_boot_title",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "settings",
+        "cutscene"
+      ],
+      "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+      "source": "original",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-1/help-p20",
+      "bytes": 17896,
+      "capture": {
+        "capture": "p49_late_flow",
+        "curated_shots": "21",
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "raw_inputs": "70",
+        "raw_records": "771",
+        "source_manifest": "analysis/rev/captures/p49/late_flow/manifest.json",
+        "source_trace": "analysis/rev/captures/p49/late_flow/trace.jsonl",
+        "tick_rate": "1000",
+        "trace_sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067"
+      },
+      "description": "ORIGINAL capture reference (not synthetic): p49 seeded-save Continue late-flow WARP capture: title -> bar rounds turns 1-4 with rule change -> round-end dialogue -> level result -> pause/settings -> Drunken Deception deck (capture ended via interactive ctl exit; summary result quit); 21 curated real frames, 70 raw SendInput records, tick_rate=1000 (tick==raw t_ms). Reference-only gate=false until a port replay emitter covers this scenario.",
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p49.late_flow",
+      "path": "originals/p49/p49.late_flow.jsonl",
+      "provenance": "original-p49-late-flow-capture-transcription-p20-agent1",
+      "records": 106,
+      "scenario": "p49_late_flow",
+      "screens": [
+        "title",
+        "menu",
+        "bar_round",
+        "search",
+        "result",
+        "settings",
+        "pause",
+        "cutscene"
+      ],
+      "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+      "source": "original",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2607,
+      "description": "SYNTHETIC fixture (not game evidence): bar_round scoring, rng, audio and HUD fixture.",
+      "gate": true,
+      "id": "synthetic.bar_round",
+      "path": "synthetic/synthetic.bar_round.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 24,
+      "replay": "replays/synthetic.bar_round.replay.json",
+      "scenario": "bar_round",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round"
+      ],
+      "sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2247,
+      "description": "SYNTHETIC fixture (not game evidence): boot/title/menu screen transition and focus fixture.",
+      "gate": true,
+      "id": "synthetic.boot_title_menu",
+      "path": "synthetic/synthetic.boot_title_menu.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 19,
+      "replay": "replays/synthetic.boot_title_menu.replay.json",
+      "scenario": "boot_title_menu",
+      "screens": [
+        "boot",
+        "title",
+        "menu"
+      ],
+      "sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 1806,
+      "description": "SYNTHETIC fixture (not game evidence): result screen score summary and confirm fixture.",
+      "gate": true,
+      "id": "synthetic.result",
+      "path": "synthetic/synthetic.result.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 14,
+      "replay": "replays/synthetic.result.replay.json",
+      "scenario": "result",
+      "screens": [
+        "bar_round",
+        "result"
+      ],
+      "sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2855,
+      "description": "SYNTHETIC fixture (not game evidence): save/load/delete slot fixture.",
+      "gate": true,
+      "id": "synthetic.save_load",
+      "path": "synthetic/synthetic.save_load.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 25,
+      "replay": "replays/synthetic.save_load.replay.json",
+      "scenario": "save_load",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "save",
+        "load"
+      ],
+      "sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2732,
+      "description": "SYNTHETIC fixture (not game evidence): search mode tab/query/result fixture.",
+      "gate": true,
+      "id": "synthetic.search",
+      "path": "synthetic/synthetic.search.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 25,
+      "replay": "replays/synthetic.search.replay.json",
+      "scenario": "search",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "search"
+      ],
+      "sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2606,
+      "description": "SYNTHETIC fixture (not game evidence): settings slider/toggle/cancel fixture.",
+      "gate": true,
+      "id": "synthetic.settings",
+      "path": "synthetic/synthetic.settings.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 23,
+      "replay": "replays/synthetic.settings.replay.json",
+      "scenario": "settings",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "settings"
+      ],
+      "sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    }
+  ],
+  "schema": "dg-parity-golden-index",
+  "version": 1
+}

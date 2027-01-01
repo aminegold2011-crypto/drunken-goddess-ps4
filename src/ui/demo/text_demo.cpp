@@ -55,7 +55,6 @@ struct RenderSummary {
     uint32_t glyphs = 0;
     uint32_t quads = 0;
     uint32_t missing = 0;
-    uint32_t fallback = 0;
     uint32_t overflow = 0;
     uint32_t uploads = 0;
     std::size_t atlas_pages = 0;
@@ -65,8 +64,8 @@ struct RenderSummary {
 template <typename FillRect>
 RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, int height,
                            TextRenderer& renderer, const FontStack& body_stack,
-                           const FontStack& heading_stack, const FontStack& bitmap_only_stack,
-                           std::size_t font_count, const char* backend_label)
+                           const FontStack& heading_stack, std::size_t font_count,
+                           const char* backend_label)
 {
     const float sx = static_cast<float>(width) / 960.0f;
     const float sy = static_cast<float>(height) / 540.0f;
@@ -84,7 +83,6 @@ RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, in
         sum.glyphs += m.glyph_count;
         sum.quads += m.quad_count;
         sum.missing += m.missing_glyph_count;
-        sum.fallback += m.bitmap_fallback_count;
         sum.overflow += m.overflow_count;
         sum.uploads += m.texture_upload_count;
     };
@@ -145,12 +143,6 @@ RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, in
         "tinted quad per glyph through the d04 renderer sink.",
         wrap_style, RectF{X(48), Y(424), X(470), Y(72)}, wrap_options));
 
-    TextStyle bitmap_style;
-    bitmap_style.pixel_size = 16.0f;  // builtin 5x7 font -> integer scale 2 (12 px cells)
-    bitmap_style.rgba = 0x8FE3B0FFu;
-    accumulate(renderer.draw(sink, bitmap_only_stack, "Builtin 5x7: 0123456789",
-                             bitmap_style, RectF{X(548), Y(430), 0, 0}));
-
     TextStyle footer_style;
     footer_style.pixel_size = 13.0f;
     footer_style.rgba = 0x7F8BA8FFu;
@@ -158,7 +150,7 @@ RenderSummary render_scene(RenderSink& sink, FillRect&& fill_rect, int width, in
         "fonts=" + std::to_string(font_count) +
         " atlas_pages=" + std::to_string(renderer.atlas().pages().size()) +
         " quads=" + std::to_string(sum.quads) + " missing=" + std::to_string(sum.missing) +
-        " bitmap_fallback=" + std::to_string(sum.fallback) + " host_sink=" + backend_label;
+        " host_sink=" + backend_label;
     accumulate(renderer.draw(sink, body_stack, footer, footer_style,
                              RectF{X(48), Y(504), 0, 0}));
 
@@ -184,9 +176,9 @@ void print_fonts_and_stats(const std::string& out_path, int width, int height,
     }
     std::printf("\n");
     std::printf(
-        "  lines=%u glyphs=%u quads=%u missing=%u bitmap_fallback=%u overflow=%u "
+        "  lines=%u glyphs=%u quads=%u missing=%u overflow=%u "
         "texture_uploads=%u atlas_pages=%zu atlas_bytes=%zu draw_calls=%llu%s\n",
-        sum.lines, sum.glyphs, sum.quads, sum.missing, sum.fallback, sum.overflow, sum.uploads,
+        sum.lines, sum.glyphs, sum.quads, sum.missing, sum.overflow, sum.uploads,
         sum.atlas_pages, sum.atlas_bytes, static_cast<unsigned long long>(draw_calls),
         extra.c_str());
     std::printf("  framebuffer_fnv1a64=%016llx\n", static_cast<unsigned long long>(hash));
@@ -265,7 +257,6 @@ int main(int argc, char** argv)
     }
     add_candidates(heading_stack, fonts.cjk, 2, &heading_fonts);
 
-    FontStack bitmap_only_stack;  // exercises the embedded 5x7 fallback path
     const std::size_t font_count = body_fonts.size() + heading_fonts.size();
 
     if (backend == "software") {
@@ -277,7 +268,7 @@ int main(int argc, char** argv)
         };
         const RenderSummary sum =
             render_scene(sink, fill, width, height, renderer, body_stack, heading_stack,
-                         bitmap_only_stack, font_count, "SoftwareQuadSink");
+                         font_count, "SoftwareQuadSink");
         if (!sink.write_ppm(out_path)) {
             std::fprintf(stderr, "failed to write %s\n", out_path.c_str());
             return 1;
@@ -344,8 +335,7 @@ int main(int argc, char** argv)
             };
             TextRenderer renderer;
             sum = render_scene(sink, fill, width, height, renderer, body_stack, heading_stack,
-                               bitmap_only_stack, font_count,
-                               "D04RenderSink+d04-SoftwareBackend");
+                               font_count, "D04RenderSink+d04-SoftwareBackend");
             renderer.release_textures(sink);
             if (!d04.endFrame(&error)) {
                 std::fprintf(stderr, "d04 endFrame failed: %s\n", error.c_str());

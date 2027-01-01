@@ -1,0 +1,1099 @@
+{
+ "schema": "dgps4.capture_plan/1",
+ "name": "p49_owner_late_seeded_960x540",
+ "description": "Owner scripted late-flow capture of the original Drunken Goddess Reflux UE 5.8 shipping build under D3D11 WARP at 960x540 from a real in-game post-round autosave (GameData.sav 3985 B sha256 A24DDB8273BC551EA17A55D1FE3E0AF9382701C91E6A068DFE408C353BD927B2, SystemData.sav 1866 B sha256 7F28E2308EC9B68E2B4735BCE0E1529629639698708B70D2E517E0A81C67BCB0 installed via --seed-dir; neither save is committed). Steps replay the real SendInput timeline of the verified interactive run search_a37 (94 shots, every click/key/wait recorded in its ctl_step trace) without human think-time gaps, covering seeded Title -> Continue exploration -> E search/talk -> bar Turn 1 board -> glass Choose/drink -> Turn 2 Lock In + skill cut-in -> Turn 3 Lock In/cut-in -> hand-size deck/discard -> Rule Change Water Chaser -> Turn 4 board -> Pick a Shot cut-in -> LEVEL result -> post-level exploration -> pause -> Settings General/Sound/Language -> Drunken Deception.",
+ "resolution": [
+  960,
+  540
+ ],
+ "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+ "seed_saves": {
+  "GameData.sav": "A24DDB8273BC551EA17A55D1FE3E0AF9382701C91E6A068DFE408C353BD927B2",
+  "SystemData.sav": "7F28E2308EC9B68E2B4735BCE0E1529629639698708B70D2E517E0A81C67BCB0"
+ },
+ "steps": [
+  {
+   "op": "launch"
+  },
+  {
+   "op": "wait_window",
+   "timeout": 120,
+   "position": true,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "op": "sleep",
+   "ms": 95800
+  },
+  {
+   "op": "shot",
+   "tag": "probe_boot"
+  },
+  {
+   "op": "key",
+   "key": "ENTER",
+   "hold_ms": 100,
+   "wait_ms": 2000
+  },
+  {
+   "op": "sleep",
+   "sec": 12
+  },
+  {
+   "op": "shot",
+   "tag": "probe_title"
+  },
+  {
+   "op": "click",
+   "x": 878,
+   "y": 514,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 12
+  },
+  {
+   "op": "shot",
+   "tag": "probe_title2",
+   "state": "title_seeded",
+   "note": "Title screen with existing saves (Continue enabled)"
+  },
+  {
+   "op": "click",
+   "x": 479,
+   "y": 356,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "sleep",
+   "sec": 20
+  },
+  {
+   "op": "shot",
+   "tag": "probe_continue",
+   "state": "explore_bar",
+   "note": "Exploration: bar room view after Continue"
+  },
+  {
+   "op": "key",
+   "key": "E",
+   "hold_ms": 100,
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "probe_e"
+  },
+  {
+   "op": "hold",
+   "key": "W",
+   "ms": 1500,
+   "sleep_ms": 800
+  },
+  {
+   "op": "hold",
+   "key": "W",
+   "ms": 2200,
+   "sleep_ms": 800
+  },
+  {
+   "op": "hold",
+   "key": "W",
+   "ms": 2200,
+   "sleep_ms": 1000
+  },
+  {
+   "op": "shot",
+   "tag": "walk3"
+  },
+  {
+   "op": "key",
+   "key": "E",
+   "hold_ms": 90,
+   "wait_ms": 2000
+  },
+  {
+   "op": "sleep",
+   "sec": 8
+  },
+  {
+   "op": "shot",
+   "tag": "search_talk_menu",
+   "state": "search_talk_menu",
+   "note": "E interact / talk menu in exploration"
+  },
+  {
+   "op": "sleep",
+   "sec": 5
+  },
+  {
+   "op": "shot",
+   "tag": "search_talk_options",
+   "state": "search_talk_options",
+   "note": "Search/talk options panel"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 300,
+   "button": "left",
+   "wait_ms": 2000
+  },
+  {
+   "op": "shot",
+   "tag": "search_talk_c1"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 222,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "search_challenge",
+   "state": "search_challenge",
+   "note": "Search branch: bar challenge start dialogue"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 470,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_start"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_start_b",
+   "state": "bar_round_turn1",
+   "note": "Bar round board (hand + Challenge Bonus)"
+  },
+  {
+   "op": "click",
+   "x": 492,
+   "y": 255,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_sel_mid",
+   "state": "hand_select",
+   "note": "Hand card selected / Lock In"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_lockin"
+  },
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_lock_result",
+   "state": "lock_in_result",
+   "note": "Lock In result / Choose prompt"
+  },
+  {
+   "op": "click",
+   "x": 478,
+   "y": 476,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_choose_after"
+  },
+  {
+   "op": "click",
+   "x": 338,
+   "y": 380,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_glass_sel"
+  },
+  {
+   "op": "click",
+   "x": 478,
+   "y": 476,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_choose"
+  },
+  {
+   "op": "click",
+   "x": 338,
+   "y": 385,
+   "button": "left",
+   "wait_ms": 1200
+  },
+  {
+   "op": "click",
+   "x": 478,
+   "y": 476,
+   "button": "left",
+   "wait_ms": 800
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_choose2"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_after_choose2b"
+  },
+  {
+   "op": "click",
+   "x": 337,
+   "y": 258,
+   "button": "left",
+   "wait_ms": 2200
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_glass_chosen"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "challenge_glass_chosen_b",
+   "state": "drink_choose",
+   "note": "Choose screen with glass highlighted"
+  },
+  {
+   "op": "click",
+   "x": 333,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "c_hl"
+  },
+  {
+   "op": "click",
+   "x": 333,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "c_dbl"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "c_grabbed",
+   "state": "glass_grab",
+   "note": "Choose screen: glass grabbed"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "c_sel"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 2600
+  },
+  {
+   "op": "shot",
+   "tag": "c_drank",
+   "state": "drink_result",
+   "note": "Drink / skill resolved ('That hits the spot!')"
+  },
+  {
+   "op": "click",
+   "x": 492,
+   "y": 255,
+   "button": "left",
+   "wait_ms": 1200
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_sel"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_after_lockin"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_after_lockin_b"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_lockin2",
+   "state": "turn2_lockin",
+   "note": "Turn 2 Lock In (second click triggers cut-in)"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t2_lockin2b"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 250,
+   "button": "left",
+   "wait_ms": 1400
+  },
+  {
+   "op": "shot",
+   "tag": "skill_glass_hl",
+   "state": "skill_cutin",
+   "note": "Turn 2 skill cut-in ('I'll take it all. Every last bit.')"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 250,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "skill_glass_grab"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "c2_hl",
+   "state": "choose_2",
+   "note": "Choose screen during Turn 2 skill flow"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "c2_grab"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "c2_after"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "c2_sel"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "c2_drank"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "c2_drank_b"
+  },
+  {
+   "op": "click",
+   "x": 492,
+   "y": 255,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin1"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin1b"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 432,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin2",
+   "state": "turn3_lockin",
+   "note": "Turn 3 Lock In with 2-card skill cut-in"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_lockin2b"
+  },
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_choose_wait"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_hl"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 2800
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t3_grab"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_state"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_state_b",
+   "state": "deck_limit",
+   "note": "Hand Size Limit Exceeded: deck/discard screen"
+  },
+  {
+   "op": "click",
+   "x": 300,
+   "y": 385,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "discard_card_sel",
+   "state": "deck_card_selected",
+   "note": "Deck/discard screen: card selected"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "discard_after"
+  },
+  {
+   "op": "click",
+   "x": 858,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "discard_confirm",
+   "state": "discard",
+   "note": "Discard confirm (red Discard button)"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "discard_confirm_b"
+  },
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "after_discard_wait"
+  },
+  {
+   "op": "click",
+   "x": 860,
+   "y": 438,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "after_rule_accept"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "after_rule_accept_b",
+   "state": "rule_change",
+   "note": "Rule Change panel / Accept (Water Chaser)"
+  },
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "after_cutin_wait",
+   "state": "rule_change_cutin",
+   "note": "Rule Change cut-in art"
+  },
+  {
+   "op": "click",
+   "x": 425,
+   "y": 245,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_sel",
+   "state": "turn4_board",
+   "note": "Turn 4 board with Water Chaser bottles"
+  },
+  {
+   "op": "click",
+   "x": 860,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 3000
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_lock1"
+  },
+  {
+   "op": "click",
+   "x": 860,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 3500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_lock2"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_lock2b"
+  },
+  {
+   "op": "sleep",
+   "sec": 4
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_choose_wait"
+  },
+  {
+   "op": "click",
+   "x": 335,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_hl"
+  },
+  {
+   "op": "click",
+   "x": 335,
+   "y": 375,
+   "button": "left",
+   "wait_ms": 2800
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_grab"
+  },
+  {
+   "op": "click",
+   "x": 720,
+   "y": 445,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "after_skip_skill"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "after_skip_skill_b"
+  },
+  {
+   "op": "click",
+   "x": 330,
+   "y": 335,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_hl2"
+  },
+  {
+   "op": "click",
+   "x": 330,
+   "y": 335,
+   "button": "left",
+   "wait_ms": 2800
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_grab2",
+   "state": "pick_a_shot",
+   "note": "Pick a Shot framed cut-in / Choose"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 360,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_sel2"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 479,
+   "button": "left",
+   "wait_ms": 3200
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_drank"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "r2_t4_drank_b"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg1"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg2"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg3",
+   "state": "level_result",
+   "note": "LEVEL result screen (LEVEL 1/20 stats)"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "end_dlg4"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 370,
+   "button": "left",
+   "wait_ms": 2500
+  },
+  {
+   "op": "shot",
+   "tag": "after_level_ok"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "after_level_ok_b",
+   "state": "post_level_explore",
+   "note": "Post-result exploration / bar room view"
+  },
+  {
+   "op": "key",
+   "key": "ESC",
+   "hold_ms": 90,
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "pause_menu",
+   "state": "pause_menu",
+   "note": "In-game pause MENU"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "post_d1"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "post_d2"
+  },
+  {
+   "op": "click",
+   "x": 480,
+   "y": 430,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "post_d3"
+  },
+  {
+   "op": "click",
+   "x": 640,
+   "y": 260,
+   "button": "left",
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "settings_general",
+   "state": "settings_general",
+   "note": "Pause -> Settings General tab"
+  },
+  {
+   "op": "click",
+   "x": 482,
+   "y": 156,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "settings_sound",
+   "state": "settings_sound",
+   "note": "Pause -> Settings Sound tab"
+  },
+  {
+   "op": "click",
+   "x": 749,
+   "y": 156,
+   "button": "left",
+   "wait_ms": 1600
+  },
+  {
+   "op": "shot",
+   "tag": "settings_language"
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "settings_language_b",
+   "state": "settings_language",
+   "note": "Pause -> Settings Language tab (13 languages)"
+  },
+  {
+   "op": "click",
+   "x": 815,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "settings_back1"
+  },
+  {
+   "op": "click",
+   "x": 815,
+   "y": 450,
+   "button": "left",
+   "wait_ms": 1500
+  },
+  {
+   "op": "shot",
+   "tag": "pause_again"
+  },
+  {
+   "op": "click",
+   "x": 640,
+   "y": 202,
+   "button": "left",
+   "wait_ms": 2200
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_menu"
+  },
+  {
+   "op": "sleep",
+   "sec": 1
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_menu_b",
+   "state": "drunken_deception",
+   "note": "Drunken Deception menu from pause"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "current_check"
+  },
+  {
+   "op": "key",
+   "key": "ESC",
+   "hold_ms": 90,
+   "wait_ms": 1800
+  },
+  {
+   "op": "shot",
+   "tag": "esc_check"
+  },
+  {
+   "op": "sleep",
+   "sec": 3
+  },
+  {
+   "op": "shot",
+   "tag": "esc_check_b",
+   "state": "pause_after_esc",
+   "note": "Pause/menu after ESC from Drunken Deception"
+  },
+  {
+   "op": "click",
+   "x": 640,
+   "y": 202,
+   "button": "left",
+   "wait_ms": 3500
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_1"
+  },
+  {
+   "op": "sleep",
+   "sec": 2
+  },
+  {
+   "op": "shot",
+   "tag": "drunken_deception_2"
+  },
+  {
+   "op": "exit"
+  }
+ ]
+}
