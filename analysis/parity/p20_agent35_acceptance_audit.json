@@ -27,9 +27,9 @@
   },
   "candidate": {
     "binary": {
-      "bytes": 5899215,
+      "bytes": 6512037,
       "path": "dg_playthrough.exe",
-      "sha256": "daf7ad8549dd5cb78ebb1a937188e8ee257fd2efaafdd28eda273a1802ba8767"
+      "sha256": "6af6b545e3b1eddb5c8e5a23b4bf67287b3a5631d136c8b1e6dcb853cb59cbae"
     },
     "docs_keywords": {
       "docs_bytes": 23600,
@@ -125,38 +125,17 @@
       }
     },
     "git": {
-      "branch": "agent-25/help-fix12",
-      "head": "a520f1f10b4615923f5560f90e2937974afea171",
+      "branch": "agent-52/help-fix12",
+      "head": "bfffe9f8ec39fdd2a45904a76cc79973c81db3f3",
       "status_porcelain": [
         "M analysis/gameplay/r15_full_round_trace.txt",
         " M analysis/parity/p20_agent21_reference_flow_evidence.json",
-        " M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M analysis/parity/p20_agent35_acceptance_audit.json",
-        " M analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
-        " M analysis/parity/p20_agent9_host_integration.json",
         " M analysis/parity/p20_full_playthrough.trace.jsonl",
         " M analysis/parity/p20_trace_golden.json",
-        " M docs/gameplay/session_controller.md",
-        " M docs/parity_playthrough.md",
-        " M src/event_runtime/include/dg/event_runtime/event_router.hpp",
-        " M src/event_runtime/src/event_router.cpp",
-        " M src/gameplay/main_game_session.cpp",
-        " M src/gameplay/main_game_session.h",
-        " M src/playthrough/playthrough.cpp",
-        " M src/ps4_app/runtime_engine.cpp",
-        " M src/ps4_app/runtime_engine.h",
-        " M tests/event_runtime/test_event_router.cpp",
-        " M tests/gameplay/test_main_game_session_results.cpp",
-        " M tests/gameplay/test_main_game_session_scenario.cpp",
-        " M tests/gameplay/test_p16_agent52_generated_data_literals.py",
         " M tests/parity/test_p20_agent21_reference_flow.py",
         " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
-        " M tests/playthrough/CMakeLists.txt",
-        " M tests/ps4_app/test_runtime_engine.cpp",
-        " M tests/ps4_app/test_runtime_real_flow.cpp",
         " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
-        " M tools/parity/p20_agent47_scoring_flow_audit.py",
-        " M tools/qa/p20_agent35_acceptance_audit.py"
+        " M tools/parity/p20_agent47_scoring_flow_audit.py"
       ]
     },
     "golden_manifest": {
@@ -232,9 +211,9 @@
         "sha256": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f"
       },
       "playthrough_source": {
-        "bytes": 68622,
+        "bytes": 70544,
         "path": "src/playthrough/playthrough.cpp",
-        "sha256": "1d20ae2602e73c5f4d6801fed1c2989fb3668bb4ba731ce715fe53a4c9b8b21d"
+        "sha256": "1fb3a404f125a6c82dd363114ae178fae05aca2394f3c88bdf72d9c46e0f1873"
       },
       "playthrough_tests": {
         "bytes": 9240,
@@ -242,9 +221,9 @@
         "sha256": "286e7864daa407ab560fca673c2e77a84d45dcd7b622f56df1062abe9f75f6ba"
       },
       "reference_trace": {
-        "bytes": 100266,
+        "bytes": 100664,
         "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
-        "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+        "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
       },
       "task_report": {
         "bytes": 13663,
@@ -254,7 +233,7 @@
       "trace_golden": {
         "bytes": 2596,
         "path": "analysis/parity/p20_trace_golden.json",
-        "sha256": "a3b3cb8e1cfdb5d8393e483ce84915a2d0b700f8a2d62e4b0a14388ea0533c2a"
+        "sha256": "a25fd7264a22f092141f46e7496fd7c0262bb1c315bc993835e3fb9fc00ca443"
       },
       "video_inventory": {
         "bytes": 491557,
@@ -339,7 +318,7 @@
       "all_growth_events": [
         {
           "data": {
-            "seq": 557,
+            "seq": 559,
             "state": "GameOver"
           },
           "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
@@ -490,7 +469,7 @@
       "ok": true
     },
     "deliverables.reference_trace_and_golden": {
-      "detail": "reference_trace_sha=0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b trace_sha=0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b golden_sha=0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b golden_error=None",
+      "detail": "reference_trace_sha=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 trace_sha=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 golden_sha=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 golden_error=None",
       "ok": true
     },
     "deliverables.runner_source": {
@@ -518,7 +497,7 @@
       "ok": true
     },
     "run.deterministic": {
-      "detail": "rc1=0 rc2=0 bytes1=100266 bytes2=100266 sha1=0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b same=True",
+      "detail": "rc1=0 rc2=0 bytes1=100664 bytes2=100664 sha1=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 same=True",
       "ok": true
     },
     "trace.audio_cues_resolve": {
@@ -538,7 +517,7 @@
       "ok": true
     },
     "trace.cue_types": {
-      "detail": "counts={'input': 39, 'event': 564, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
+      "detail": "counts={'input': 39, 'event': 566, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
       "ok": true
     },
     "trace.header_and_summary": {
@@ -600,20 +579,20 @@
         "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
       },
       "summary.json": {
-        "bytes": 2189,
-        "sha256": "cbd91d0241d426999609f0c91a9e78876c4ef37d23fc447ba2ed6f51c1f5f841"
+        "bytes": 2382,
+        "sha256": "a288ea21236c93526d7535b8b2c3d2b34d579ef2bc7449f2d7b7024ec560fded"
       },
       "trace.jsonl": {
-        "bytes": 100266,
-        "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+        "bytes": 100664,
+        "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
       }
     },
-    "run1_stdout": "ok=1 records=739 body_records=737 final_tick=2674 final_screen=load sha256=0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b trace=run1\\trace.jsonl",
-    "run1_trace_bytes": 100266,
-    "run1_trace_sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b",
-    "run2_stdout": "ok=1 records=739 body_records=737 final_tick=2674 final_screen=load sha256=0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b trace=run2\\trace.jsonl",
-    "run2_trace_bytes": 100266,
-    "run2_trace_sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b",
+    "run1_stdout": "ok=1 records=741 body_records=739 final_tick=2674 final_screen=load sha256=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 trace=run1\\trace.jsonl",
+    "run1_trace_bytes": 100664,
+    "run1_trace_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
+    "run2_stdout": "ok=1 records=741 body_records=739 final_tick=2674 final_screen=load sha256=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 trace=run2\\trace.jsonl",
+    "run2_trace_bytes": 100664,
+    "run2_trace_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
     "trace_paths": [
       "run1/trace.jsonl",
       "run2/trace.jsonl"
@@ -665,7 +644,10 @@
       ]
     },
     "eventscript": {
-      "includes": [],
+      "includes": [
+        "dg/story/script.hpp",
+        "gameplay/story_script_runner.h"
+      ],
       "linked": false,
       "note": "EventScript/event_runtime VM linkage is required by the p20 brief 'using recovered EventScript/gameplay/UI/save/input/AV cue logic'; absence is reported as a gap unless explicitly documented."
     },
@@ -677,9 +659,11 @@
         "dg/save/bcs_save.hpp",
         "dg/save/bcs_settings_ini.hpp",
         "dg/save/gameplay.hpp",
+        "dg/story/script.hpp",
         "gameplay/main_game_session.h",
         "gameplay/scoring.h",
         "gameplay/search_runtime.h",
+        "gameplay/story_script_runner.h",
         "playthrough/playthrough.h",
         "scoring_ui/scoring_ui.h",
         "ui/flow/ui_flow_runtime.h",
@@ -857,11 +841,11 @@
       "unresolved_in_av_cue_table": [],
       "unresolved_in_manifest": []
     },
-    "bytes": 100266,
+    "bytes": 100664,
     "canonical_errors": [],
     "cues": {
       "audio": 14,
-      "event": 564,
+      "event": 566,
       "input": 39,
       "save": 8,
       "ui": 32,
@@ -871,7 +855,7 @@
     "growth_events": [
       {
         "data": {
-          "seq": 557,
+          "seq": 559,
           "state": "GameOver"
         },
         "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
@@ -934,10 +918,10 @@
     "monotonic_ticks": true,
     "p14_schema_errors": [],
     "p14_schema_ok": true,
-    "records": 739,
+    "records": 741,
     "records_by_type": {
       "audio": 14,
-      "event": 564,
+      "event": 566,
       "header": 1,
       "input": 39,
       "save": 8,
@@ -1081,7 +1065,7 @@
         }
       ]
     },
-    "schema_sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b",
+    "schema_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
     "score_records": [
       {
         "delta": 1600,
@@ -1159,7 +1143,7 @@
       }
     },
     "session_xp_events": 2,
-    "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b",
+    "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
     "stage_replace_states": [
       {
         "from": "title",
@@ -1219,12 +1203,12 @@
         "audio_cue_records": 14,
         "audio_cue_scripts": 5,
         "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
-        "body_records": 737,
+        "body_records": 739,
         "boot_harness_records": 108,
         "boot_harness_ticks": 2550,
         "final_tick": 2674,
         "menu_bound": 27,
-        "records": 739,
+        "records": 741,
         "result_bound": 37,
         "result_status_rows": 4,
         "save_profile_bytes": 4623,
@@ -1233,17 +1217,20 @@
         "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
         "save_system_bytes": 1869,
         "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "script_commands_executed": 1089,
         "script_dispatches": 57,
+        "script_executions": 57,
+        "script_faults": 0,
         "search_coins": 50,
         "search_events": 8,
         "search_log_hash": "6851bd110e522968",
         "search_log_hash_low32": 240265576,
         "search_rabbit_coin": 50,
-        "session_entries": 566,
+        "session_entries": 568,
         "session_score_records": 1,
         "session_states": 15,
         "session_ticks": 32,
-        "session_trace_hash": "1f78bbcd77032a08"
+        "session_trace_hash": "aa251774ca587d40"
       },
       "final_screen": "load",
       "result": "ok",

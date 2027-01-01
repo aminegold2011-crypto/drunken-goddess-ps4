@@ -800,6 +800,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       }
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
+      status.gameplay_script_show_overkill_bonus_commands =
+          show_overkill_commands;
       // fix12 R2-3: route the decoded OutputEvents recorded by every
       // execution through the EventRouter so the bound RuntimeDialogue/
       // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState

@@ -78,7 +78,9 @@ TEST_CASE("playthrough.compose_full_flow") {
     CHECK(result.records > 500);
     CHECK(result.body_records + 2 == result.records);
     CHECK_EQ(result.final_screen, std::string("load"));
-    CHECK(result.final_tick >= 2674);
+    // a13 fix12: bar_round grew 32 -> 153 ticks (BustPlayer WaitDelay 2.0), so
+    // the later stages shift by +121 (final tick 2674 -> 2795).
+    CHECK(result.final_tick >= 2795);
     CHECK(has_screen(result.screens, "boot"));
     CHECK(has_screen(result.screens, "title"));
     CHECK(has_screen(result.screens, "menu"));

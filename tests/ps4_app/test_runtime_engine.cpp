@@ -187,7 +187,10 @@ int main() {
   CHECK(status.boot_reached_title);
   CHECK_STR(status.boot_phase, std::string("title"));
   CHECK(status.gameplay_round_ran);
-  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
+  // a13 fix12 BustPlayer F3/F4: the recovered Start CoinFlip -> press ->
+  // WB_CoinFlipResult -> WaitDelay(2.0 s) chain makes the round take 153
+  // ticks (was 32) and adds 8 trace rows (was 568 / aa251774ca587d40).
+  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
   // fix12 F8 + F2 (polarity corrected per original MarkFamWon 0x144e0d530):

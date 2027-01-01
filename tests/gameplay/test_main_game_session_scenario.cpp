@@ -127,7 +127,7 @@ DG_TEST(r15_full_round_scenario_golden) {
         DG_CHECK(!entry.state.empty());
         previous_tick = entry.tick;
     }
-    DG_CHECK_EQ(first.trace.back().tick, 32ULL);
+    DG_CHECK_EQ(first.trace.back().tick, 153ULL);
 
     // Confirmed / hypothesized transition counts observed in the round.
     const auto& counts = expected_transition_counts();
@@ -177,10 +177,23 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "amount=1600 coin=0->1600"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
+    // a13 fix12: async BustPlayer coin-flip sequence + explicit end-ability rows.
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(scenario_has(first, "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(scenario_has(first, "coin_flip_ui", "BustPlayer",
+                          "OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
+    DG_CHECK(scenario_has(first, "wait_delay", "BustPlayer", "WaitDelay=2.000000"));
+    DG_CHECK(scenario_has(first, "coin_flip_finish", "BustPlayer",
+                          "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+    DG_CHECK(scenario_has(first, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
+    DG_CHECK(scenario_has(first, "restart_glass", "BustPlayer", "index=0"));
+    DG_CHECK(scenario_has(first, "restart_glass", "BustPlayer", "index=2 slot=2 final_drink=10 Restart@2504"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
                           "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
                           "to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100"));
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@290"));
     DG_CHECK(scenario_has(first, "growth_transition", "GameOver",
                           "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 "
                           "finished=true"));

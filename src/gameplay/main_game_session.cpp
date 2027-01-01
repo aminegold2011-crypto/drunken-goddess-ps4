@@ -56,6 +56,8 @@ std::string_view event_type_name(dg::core::EventType type) {
     case session_events::kGameOverRetry: return "GameOver.Retry";
     case session_events::kGameOverTitle: return "GameOver.Title";
     case session_events::kReroll: return "Reroll";
+    case session_events::kCoinFlipPressed: return "BustPlayer.CoinFlip.Pressed";
+    case session_events::kGameOverSkipGrowth: return "GameOver.SkipGrowth";
     case dg::core::event_type::kAppQuit: return "App.Quit";
     case dg::core::event_type::kMenuConfirm: return "Menu.Confirm";
     case dg::core::event_type::kMenuCancel: return "Menu.Cancel";
@@ -86,8 +88,8 @@ const std::array<StateSpec, kStateCount>& state_specs() {
         {StateIndex::BustBoth, "BustBoth", "GA_MainGameState_BustBoth.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C", "嘔吐 両者:", "", StateIndex::Count, 18, GamePhase::MainGameResult, StatusCheckPhase::None, false, false, true, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO terminal tag Camera.Mode.Near; K[4] @127 RunScriptAsync(CS_Battle_Draw), K[1] @10 K2_EndAbility (T27)"},
         {StateIndex::GameOver, "GameOver", "GA_MainGameState_GameOver.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C", "ゲームオーバー:", "", StateIndex::Count, 19, GamePhase::GameOver, StatusCheckPhase::None, false, false, true, "", 0, {}, -99, "CDO terminal; K[2] @108 RunScriptAsync(CS_Battle_GameOver), creates WB_GameOver_C; WB_GameOver K[9]-K[32] growth/AddBattleXP/AsyncSaveData, K[40]-K[47] Retry (G10), K[49] Title Boot From=Menu? (G11)"},
         {StateIndex::Ending, "Ending", "GA_MainGameState_Ending.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C", "", "", StateIndex::Count, 20, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, -1, "CDO Ending ID=-1; GetDisplayText formats Name/ID; no transition calls observed (abstract template, Q2)"},
-        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats message, AchieveEnding, To GameOver (T28)"},
-        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports); inherits ending family behavior (hypothesized, Q2)"},
+        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari runs CS_Battle_GameOver sync once, formats 'Ending ID 1', Delay(5.0), AchieveEnding(1), creates WB_GameOver directly, RemoveFromParent; no GameOver state transition (T28 is a UI/widget hook, not a state change)"},
+        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports, no functions); Q2 hypothesis keeps the ending-family widget flow (localized message falls back to formatted ID; no GameOver state transition)"},
     }};
     return table;
 }
@@ -358,6 +360,13 @@ void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone don
     }
 }
 
+void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
+                                    ScriptDone on_aborted, ScriptDone on_failed) {
+    // Memory double: every script succeeds, so OnFailed is never dispatched.
+    (void)on_failed;
+    run_script(request, std::move(done), std::move(on_aborted));
+}
+
 void MemoryScriptRunner::pump() {
     std::vector<Pending> pending = std::move(pending_);
     pending_.clear();
@@ -488,9 +497,8 @@ void MemoryPresentationService::hide_widget(std::string_view widget) {
     push("hide_widget", std::string(widget));
 }
 
-void MemoryPresentationService::call_widget_function(std::string_view widget,
-                                                     std::string_view function) {
-    push("widget_function", std::string(widget) + "." + std::string(function));
+void MemoryPresentationService::out_coin_ui(std::string_view widget) {
+    push("out_coin_ui", std::string(widget));
 }
 
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
@@ -639,8 +647,94 @@ void SessionContext::record_active(std::string_view action, std::uint64_t tick,
     record(action, active_trace_name(*this), tick, std::move(detail));
 }
 
+void SessionContext::apply_script_execution_effects() {
+    auto* story_runner = dynamic_cast<StoryScriptRunner*>(scripts.get());
+    if (story_runner == nullptr) {
+        // MemoryScriptRunner / RecordingRunner doubles record calls only and
+        // expose no decoded event stream.
+        applied_script_runner = nullptr;
+        applied_script_executions = 0;
+        return;
+    }
+    if (applied_script_runner != scripts.get()) {
+        applied_script_runner = scripts.get();
+        applied_script_executions = 0;
+    }
+    if (applying_script_effects) {
+        return;
+    }
+    applying_script_effects = true;
+    auto payload_string = [](const dg::story::OutputEvent& event,
+                             std::string_view key) -> std::string {
+        const dg::story::Json* value = event.payload.find(key);
+        return value != nullptr && value->is_string() ? value->as_string()
+                                                      : std::string{};
+    };
+    auto payload_number = [](const dg::story::OutputEvent& event,
+                             std::string_view key, double fallback) -> double {
+        const dg::story::Json* value = event.payload.find(key);
+        return value != nullptr && value->is_number() ? value->as_double()
+                                                      : fallback;
+    };
+    // Re-read executions().size() each pass and copy the event list: a
+    // presentation adapter may re-enter run_script and grow the runner's
+    // execution vector while effects are applied (the nested call returns
+    // early through the reentrancy guard and this outer loop consumes it).
+    while (applied_script_executions < story_runner->executions().size()) {
+        const std::size_t index = applied_script_executions++;
+        const std::vector<dg::story::OutputEvent> events =
+            story_runner->executions()[index].events;
+        for (const dg::story::OutputEvent& event : events) {
+            if (event.kind == "achieve_ending") {
+                const int ending_id =
+                    static_cast<int>(payload_number(event, "ending_id", 0.0));
+                if (ending_id > 0 && progress) {
+                    progress->achieve_ending(ending_id);
+                }
+            } else if (event.kind == "show_ending") {
+                // BCS_ChobiCommand_ShowEnding (0x144d86610) applies the
+                // decoded Heading/Name/Voice text keys to the ending widget.
+                // ShowEnding x11 all carry T_ENDING_*, END_HEADING_*,
+                // END_*_VOICE and END_* (docs/gameplay/av_cues_recovered.md).
+                if (presentation) {
+                    presentation->show_widget("WB_Ending");
+                    const std::string heading_key =
+                        payload_string(event, "heading_key");
+                    if (!heading_key.empty()) {
+                        presentation->set_text("WB_Ending.Heading", heading_key);
+                    }
+                    const std::string name_key =
+                        payload_string(event, "name_key");
+                    if (!name_key.empty()) {
+                        presentation->set_text("WB_Ending.Name", name_key);
+                    }
+                    // Voice cue by key name convention (END_000_VOICE ->
+                    // /Game/Bacchus/Audio/Voice/END_000_VOICE); the exe-level
+                    // lookup is a documented hypothesis (av_cues_recovered.md).
+                    const std::string voice_key =
+                        payload_string(event, "voice_key");
+                    if (!voice_key.empty()) {
+                        presentation->play_audio(voice_key);
+                    }
+                }
+            } else if (event.kind == "hide_ending") {
+                if (presentation) {
+                    presentation->hide_widget("WB_Ending");
+                }
+            } else if (event.kind == "fade_in" || event.kind == "fade_out") {
+                if (presentation) {
+                    presentation->start_camera_fade(
+                        payload_number(event, "duration", 0.0));
+                }
+            }
+        }
+    }
+    applying_script_effects = false;
+}
+
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
-                                const ScriptRunArgs& args, ScriptDone on_aborted) {
+                                const ScriptRunArgs& args, ScriptDone on_aborted,
+                                ScriptDone on_failed) {
     last_script = std::string(script_id);
     ++running_scripts;
     std::string detail = std::string(script_id) + (async ? " async" : " sync");
@@ -656,6 +750,8 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
         }
         last_script_completed = script_copy;
         record("script_completed", active_trace_name(*this), current_tick, script_copy);
+        // Apply decoded script effects before the continuation observes them.
+        apply_script_execution_effects();
         if (cb) {
             cb();
         }
@@ -666,10 +762,30 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
         }
         last_script_completed = script_copy;
         record("script_aborted", active_trace_name(*this), current_tick, script_copy);
+        apply_script_execution_effects();
         if (cb) {
             cb();
         }
     };
+    // OnFailed has its own continuation. When the caller did not supply one,
+    // leave the callback empty so the runner falls back to on_aborted (and
+    // finally on_complete), matching the pre-fix 2-callback contract.
+    ScriptDone fail;
+    if (on_failed) {
+        fail = [this, script_copy, cb = std::move(on_failed)]() {
+            if (running_scripts > 0) {
+                --running_scripts;
+            }
+            last_script_completed = script_copy;
+            record("script_failed", active_trace_name(*this), current_tick, script_copy);
+            // Same contract as finish/abort: a faulted execution's decoded
+            // events (if any) are applied before the OnFailed continuation.
+            apply_script_execution_effects();
+            if (cb) {
+                cb();
+            }
+        };
+    }
     if (!scripts) {
         finish();
         return;
@@ -678,7 +794,11 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     request.script_id = script_copy;
     request.async = async;
     request.args = args;
-    scripts->run_script(request, std::move(finish), std::move(abort));
+    scripts->run_script(request, std::move(finish), std::move(abort), std::move(fail));
+    // StoryScriptRunner records its execution before returning (even when an
+    // async completion callback is deferred); consume it now so script
+    // effects are visible to the caller before any pump().
+    apply_script_execution_effects();
 }
 
 // ---------------------------------------------------------------------------
@@ -695,6 +815,23 @@ using dg::core::StateMachine;
 using dg::core::TickContext;
 
 std::string bool_text(bool value) { return value ? "true" : "false"; }
+
+// Trace rows are line-oriented (seq|tick|action|state|detail); keep embedded
+// CR/LF in recovered localized ending text escaped.
+std::string escape_trace_detail(std::string_view text) {
+    std::string out;
+    out.reserve(text.size());
+    for (const char ch : text) {
+        if (ch == '\r') {
+            out += "\\r";
+        } else if (ch == '\n') {
+            out += "\\n";
+        } else {
+            out.push_back(ch);
+        }
+    }
+    return out;
+}
 
 // SendGameplayEventToAll broadcasts carry a marker payload so the session's
 // own input handlers never mistake a re-broadcast tag (for example
@@ -1895,20 +2032,37 @@ public:
         begin_gameplay_state(ctx, StateIndex::BustPlayer, sm);
         ctx.last_bust_outcome = "BustPlayer";
 
-        // T23/T24/T25 recovered (p05): K[139] @3704 GetLP -> K[141]
-        // EqualEqual_IntInt(0) -> K[142] JumpIfNot -> K[143] Jump @567:
-        //   LP==0 -> RunScriptAsync(CS_EVENT_020_00) -> OnCompleted_8DE /
-        //     OnAborted_8DE -> GiveAbilityAndActivateOnce(GameOver_C) @100
-        //     (T23). The transition must wait for the script callback.
-        //   LP!=0 -> RunScriptAsync(CS_Battle_Lose) with CBS_ScriptArgs
-        //     {RemainLife: GetLP()} @1542/@1579/@1615. OnStarted presents
-        //     WB_CoinFlip_C; OnPressed_Event removes it and creates
-        //     WB_CoinFlipResult_C with CoinFlip Result = RandomBool() and
-        //     IsFront = CoinFlipResult, then WaitDelay(2.0) @3466. OnFinish_37D1:
-        //     true -> Shuffle(false)@3965 + glass Restart@2504 + Turn.End@2857
-        //     + ChoiseSkillItem_C@3070 (T25); false ->
-        //     BCS_SearchModeSubsystem::Start(false,false)@3867 + K2_EndAbility@1988
-        //     (T24, or GameOver if LP reaches 0).
+        // Bytecode truth (agent-54 CFG digest 791a876c...; 162 stmts,
+        // 27/27 witness paths):
+        // K2_ActivateAbility @863 -> @943 EqualEqual_IntInt(GetLP, 0) @977:
+        //  LP==0 -> RunScriptAsync(CS_EVENT_020_00, empty args) @1089; bind
+        //    8DE callbacks @1169..; OnCompleted @305 and OnAborted @61 ->
+        //    GiveAbilityAndActivateOnce(GameOver_C) @100 + K2_EndAbility @290
+        //    (T23). OnStarted @329 and OnFailed @41 are no-ops.
+        //  LP!=0 -> CBS_ScriptArgs{RemainLife=GetLP} @1542/@1579;
+        //    RunScriptAsync(CS_Battle_Lose) @1615; bind 6F6C callbacks;
+        //    OnCompleted @403 / OnFailed @349 -> K2_EndAbility @368;
+        //    OnStarted @427 / OnAborted @383 are no-ops; Activate @1951.
+        // Start CoinFlip @3275 creates WB_CoinFlip_C @447, adds it to screen
+        // @519 and binds OnPressed @2036; the asset has NO local caller
+        // (external trigger unresolved, B_RUNTIME_CAPTURE). The host starts it
+        // after activation and delivers WB_CoinFlip.OnPressed through the
+        // kCoinFlipPressed session event.
+        // OnPressed_Event @2078 removes WB_CoinFlip and local-calls Result
+        // @26 -> @3628 (DoOnce @3633..@3699): RandomBool @3285 ->
+        // CoinFlip Result @3305 -> Create WB_CoinFlipResult_C @3325, set
+        // IsFront @3378, AddToPlayerScreen @3419, WaitDelay(2.0) @3466
+        // (no SkipOffset) -> OnFinish_37D1 @4114 after 2.0 s.
+        // OnFinish @4071 removes WB_CoinFlipResult and JumpIfNot @3921:
+        //  true -> GlassPlacementHandler.Shuffle(false) @3965 -> per-glass
+        //    Restart loop @2610/@2504 -> Turn.End @2857 ->
+        //    GiveAbilityAndActivateOnce(ChoiseSkillItem_C) @3070 (T25) ->
+        //    K2_EndAbility @3260.
+        //  false -> local-call Bust @3906 -> re-read GetLP @3734:
+        //    LP==0 -> DoOnce @567..@837 -> GameOver_C @633 + K2_EndAbility
+        //      @823 (T23);
+        //    LP!=0 -> SearchModeSubsystem::Start(false,false) @3867 +
+        //      K2_EndAbility @1988 (T24) then pop back to the caller.
         const int lp = ctx.progress->get_lp();
         const bool lp_exhausted = lp == 0;
         ctx.record("lp_check", name(), sm.tick_index(),
@@ -1927,61 +2081,174 @@ public:
                 replace_with(
                     *machine, self, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
                     "CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)");
+                self->record("end_ability", "BustPlayer", machine->tick_index(),
+                             "K2_EndAbility@290");
             };
-            // K[48] RunScriptAsync(CS_EVENT_020_00); OnCompleted_8DE and
-            // OnAborted_8DE share the same GiveAbilityAndActivateOnce target.
+            // RunScriptAsync(CS_EVENT_020_00) @1089; OnCompleted_8DE @305 and
+            // OnAborted_8DE @61 share the GameOver grant; OnStarted_8DE @329
+            // and OnFailed_8DE @41 are no-ops (a failed script must NOT route
+            // to T23 GameOver, a54 callback table).
             ctx.run_script("CS_EVENT_020_00", true, on_script_finished, ScriptRunArgs{},
-                           on_script_finished);
+                           on_script_finished, []() {});
             return;
         }
 
-        ScriptRunArgs lose_args; // CBS_ScriptArgs built at K[1542]/K[1579]
+        ScriptRunArgs lose_args; // CBS_ScriptArgs built at @1542/@1579
         lose_args.ints.emplace("RemainLife", lp);
-        ctx.run_script("CS_Battle_Lose", true, {}, lose_args); // K[65] @1615
+        StateMachine* machine = &sm;
+        const std::shared_ptr<SessionContext> self = ctx_;
+        // 6F6C callbacks: OnCompleted @403 and OnFailed @349 -> K2_EndAbility
+        // @368; OnAborted @383 is a no-op. Separate callbacks keep an abort
+        // from firing the end-ability handler and a failure from being lost.
+        auto on_lose_end = [self, machine]() {
+            if (self->active_state != StateIndex::BustPlayer) {
+                return;
+            }
+            self->record("end_ability", "BustPlayer", machine->tick_index(),
+                         "K2_EndAbility@368");
+        };
+        ctx.run_script("CS_Battle_Lose", true, on_lose_end, lose_args,
+                       []() {},       // OnAborted_6F6C @383 no-op
+                       on_lose_end);  // OnFailed_6F6C @349 -> @368
 
-        // CS_Battle_Lose OnStarted -> WB_CoinFlip_C; OnPressed_Event ->
-        // RemoveFromParent(WB_CoinFlip) -> WB_CoinFlipResult_C.
-        bool coin_result = ctx.bust_coin_flip_result;
-        const char* coin_source = "fixed";
-        if (!ctx.bust_coin_flip_fix_result) {
-            coin_result = (ctx.rng.next_u64() & 1u) != 0u; // RandomBool()
-            ctx.bust_coin_flip_result = coin_result;
-            coin_source = "rng";
-        }
+        // Start CoinFlip @3275: Create WB_CoinFlip_C + AddToPlayerScreen(0).
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_CoinFlip");
+        }
+        ctx.record("coin_flip_start", name(), sm.tick_index(),
+                   "StartCoinFlip@3275 WB_CoinFlip_C AddToPlayerScreen OnPressed bound");
+        phase_ = Phase::WaitingPress;
+    }
+
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        if (event.type == session_events::kCoinFlipPressed &&
+            phase_ == Phase::WaitingPress) {
+            on_coin_pressed(sm);
+            return EventResult::Consumed;
+        }
+        return EventResult::PassThrough;
+    }
+
+    void update(StateMachine& sm, const TickContext& tick) override {
+        if (phase_ != Phase::WaitingDelay) {
+            return;
+        }
+        if (tick.elapsed + 1e-9 < finish_elapsed_) {
+            return;
+        }
+        on_finish(sm);
+    }
+
+private:
+    enum class Phase : std::uint8_t { Idle, WaitingPress, WaitingDelay, Finished };
+
+    void on_coin_pressed(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        if (result_done_) {
+            return; // Result DoOnce @3628 already closed.
+        }
+        result_done_ = true;
+        // OnPressed_Event @2078: RemoveFromParent(WB_CoinFlip) -> localcall
+        // Result @26.
+        if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_CoinFlip");
             ctx.presentation->show_widget("WB_CoinFlipResult");
         }
+        coin_result_ = ctx.bust_coin_flip_result;
+        coin_source_ = "fixed";
+        if (!ctx.bust_coin_flip_fix_result) {
+            coin_result_ = (ctx.rng.next_u64() & 1u) != 0u; // RandomBool() @3285
+            ctx.bust_coin_flip_result = coin_result_;
+            coin_source_ = "rng";
+        }
         ctx.record("coin_flip_ui", name(), sm.tick_index(),
                    "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=" +
-                       bool_text(coin_result) + " source=" + coin_source);
-        // WB_CoinFlipResult OnConstruct WaitDelay(2.0) @3466 before OnFinish_37D1.
+                       bool_text(coin_result_) + " source=" + coin_source_);
+        // WB_CoinFlipResult AddToPlayerScreen + WaitDelay(2.0) @3466.
         ctx.record("wait_delay", name(), sm.tick_index(),
-                   "WaitDelay=2.000000 IsFront=" + bool_text(coin_result));
+                   "WaitDelay=2.000000 IsFront=" + bool_text(coin_result_));
         ctx.record("bust_coin_flip_result", name(), sm.tick_index(),
-                   "CoinFlipResult=" + bool_text(coin_result));
-        if (!coin_result) {
-            ctx.last_bust_transition = "T24";
-            ctx.record("transition", name(), sm.tick_index(),
-                       "to=SearchMode T24 (subsystem sub-loop)");
-            ctx.record("search_mode_start", name(), sm.tick_index(),
-                       "SearchModeService::start(false, false)@3867");
-            if (ctx.search_mode) {
-                ctx.search_mode->start(false, false);
-            }
-            ctx.record("end_ability", name(), sm.tick_index(), "K[78] K2_EndAbility");
-            sm.request_pop();
+                   "CoinFlipResult=" + bool_text(coin_result_));
+        finish_elapsed_ = sm.elapsed() + 2.0;
+        phase_ = Phase::WaitingDelay;
+    }
+
+    void on_finish(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        phase_ = Phase::Finished;
+        // OnFinish_37D1 @4114: RemoveFromParent(WB_CoinFlipResult_C) @4071.
+        if (ctx.presentation) {
+            ctx.presentation->hide_widget("WB_CoinFlipResult");
+        }
+        ctx.record("coin_flip_finish", name(), sm.tick_index(),
+                   "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult) CoinFlipResult=" +
+                       bool_text(coin_result_));
+        if (!coin_result_) {
+            bust(sm);
             return;
         }
 
+        // True branch @3935..@3260.
         ctx.last_bust_transition = "T25";
-        ctx.record("shuffle", name(), sm.tick_index(), "Shuffle(false)@3965");
-        ctx.record("restart_glasses", name(), sm.tick_index(), "RestartGlassLoop@2504");
-        broadcast(sm, ctx, name(), session_events::kTurnEnd); // K[108] @2857
+        ctx.record("shuffle", name(), sm.tick_index(),
+                   "GlassPlacementHandler.Shuffle(false)@3965 glasses=" +
+                       std::to_string(ctx.board_glasses.size()));
+        ctx.record("restart_glasses", name(), sm.tick_index(),
+                   "RestartGlassLoop@2504 count=" +
+                       std::to_string(ctx.board_glasses.size()));
+        for (std::size_t i = 0; i < ctx.board_glasses.size(); ++i) {
+            const bar::BuiltGlass& glass = ctx.board_glasses[i];
+            ctx.record("restart_glass", name(), sm.tick_index(),
+                       "index=" + std::to_string(i) + " slot=" +
+                           std::to_string(glass.slot) + " final_drink=" +
+                           std::to_string(glass.final_drink_id) + " Restart@2504");
+        }
+        broadcast(sm, ctx, name(), session_events::kTurnEnd); // @2857
         replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::ChoiseSkillItem, "T25",
                      "ChoiseSkillItem_C@3070 after Turn.End");
+        ctx.record("end_ability", name(), sm.tick_index(), "K2_EndAbility@3260");
     }
+
+    // local-call Bust @3906 (entry @3704): re-reads GetLP @3734.
+    void bust(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        const int lp = ctx.progress->get_lp();
+        const bool lp_exhausted = lp == 0;
+        ctx.record("lp_check", name(), sm.tick_index(),
+                   "Bust@3734 GetLP=" + std::to_string(lp) +
+                       " EqualEqual_IntInt(0)=" + bool_text(lp_exhausted));
+        if (lp_exhausted) {
+            // DoOnce @567..@837: only the first Bust() call grants GameOver.
+            if (bust_done_) {
+                ctx.record("bust_doonce_skip", name(), sm.tick_index(),
+                           "DoOnce closed @567..@837");
+                return;
+            }
+            bust_done_ = true;
+            ctx.last_bust_transition = "T23";
+            replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
+                         "Bust@3734 LP==0 -> GameOver_C@633 (DoOnce)");
+            ctx.record("end_ability", name(), sm.tick_index(), "K2_EndAbility@823");
+            return;
+        }
+        ctx.last_bust_transition = "T24";
+        ctx.record("search_mode_start", name(), sm.tick_index(),
+                   "SearchModeService::start(false, false)@3867");
+        if (ctx.search_mode) {
+            ctx.search_mode->start(false, false);
+        }
+        ctx.record("end_ability", name(), sm.tick_index(), "K2_EndAbility@1988");
+        ctx.record("transition", name(), sm.tick_index(),
+                   "to=SearchMode T24 (subsystem sub-loop)");
+        sm.request_pop();
+    }
+
+    Phase phase_ = Phase::Idle;
+    bool result_done_ = false; // Result DoOnce @3628
+    bool bust_done_ = false;   // Bust DoOnce @567..@837
+    bool coin_result_ = false;
+    const char* coin_source_ = "fixed";
+    double finish_elapsed_ = 0.0;
 };
 
 // ---------------------------------------------------------------------------
@@ -2076,7 +2343,7 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
             // (non-empty guard) and call their local virtual OutCoinUI().
-            ctx.presentation->call_widget_function("WB_MainGame", "OutCoinUI");
+            ctx.presentation->out_coin_ui("WB_MainGame");
         }
     }
     if (plan.runs_hide_overkill_bonus) {
@@ -2316,82 +2583,128 @@ public:
     explicit GameOverState(std::shared_ptr<SessionContext> ctx)
         : SessionStateBase(std::move(ctx), StateIndex::GameOver) {}
 
+    // Per-entry lifecycle state shared with the RunScriptAsync completion
+    // callbacks (one-shot across OnCompleted/OnAborted/OnFailed).
+    struct Flow {
+        bool script_flow_done = false;
+        bool skip_available = false;
+        bool paused_after_start = false;
+        bool finished = false;
+        bool choice_shown = false;
+        std::uint64_t started_tick = 0;
+        scoring::GrowthTransitionResult growth;
+    };
+
     void on_enter(StateMachine& sm) override {
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::GameOver, sm);
-        ctx.run_script("CS_Battle_GameOver", true); // K[2] @108 RunScriptAsync
-        if (ctx.presentation) {
-            ctx.presentation->show_widget("WB_GameOver");
-        }
-        const scoring::ScoringCatalog& catalog = ctx.scoring_catalog();
-        const scoring::ResultScreenLayout layout =
-            scoring::result_screen_layout(ctx.challenge_choice_only);
-        scoring::GrowthTransitionInput input;
-        input.difficulty = ctx.progress->difficulty();
-        input.total_xp_before = ctx.progress->total_xp();
-        input.player_level_before = ctx.progress->player_level();
-        input.run_alcohol_consumed = ctx.progress->get_run_alcohol_consumed();
-        input.skip = false;
-        input.challenge_choice_only = ctx.challenge_choice_only;
-        if (ctx.policies.retry_text_override_key) {
-            input.retry_text_override_key = ctx.policies.retry_text_override_key(ctx);
-        }
-        input.hide_retry_button =
-            ctx.policies.retry_text_hidden && ctx.policies.retry_text_hidden(ctx);
-        const scoring::GrowthTransitionResult growth =
-            scoring::simulate_growth_transition(catalog, input, ctx.scoring_hooks);
-        if (growth.ok) {
-            const int new_total = ctx.progress->add_battle_xp(growth.battle_xp.xp_granted);
-            ctx.last_xp_granted = growth.battle_xp.xp_granted;
-            ctx.record("growth_transition", name(), sm.tick_index(),
-                       "xp_granted=" + std::to_string(growth.battle_xp.xp_granted) +
-                           " total_xp=" + std::to_string(growth.battle_xp.total_xp_before) +
-                           "->" + std::to_string(growth.battle_xp.total_xp_after) +
-                           " level=" + std::to_string(growth.battle_xp.level_before) + "->" +
-                           std::to_string(growth.battle_xp.level_after) +
-                           " ticks=" + std::to_string(growth.ticks_executed) +
-                           " finished=" + bool_text(growth.finished));
-            ctx.record("add_battle_xp", name(), sm.tick_index(),
-                       "xp=" + std::to_string(growth.battle_xp.xp_granted) +
-                           " total_xp=" + std::to_string(new_total) +
-                           " level=" + std::to_string(ctx.progress->player_level()));
-            if (ctx.presentation) {
-                ctx.presentation->show_choice_dialog(growth.choice);
+        auto flow = std::make_shared<Flow>();
+        flow->started_tick = sm.tick_index();
+        flow_ = flow;
+        auto self = ctx_;
+        StateMachine* machine = &sm;
+        // GA_MainGameState_GameOver K2_ActivateAbility @108
+        // RunScriptAsync(CS_Battle_GameOver): OnStarted @192/215 is a no-op;
+        // OnCompleted @256/279, OnAborted @320/343 and OnFailed @384/407 all
+        // enter the shared completion block @508 (Create WB_GameOver_C ->
+        // SetupChallengeGameOver @561 -> bPlayFadeIn=false @603 ->
+        // AddToPlayerScreen(0) @636). WB_GameOver and the growth flow therefore
+        // wait for the script callback (direct shipping-uasset Kismet,
+        // reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json).
+        auto on_done = [self, machine, flow]() {
+            if (flow->script_flow_done) {
+                return;
             }
-            ctx.record("choice_dialog", name(), sm.tick_index(),
-                       choice_dialog_detail(growth.choice));
-        } else {
-            ctx.record("growth_failed", name(), sm.tick_index(), growth.error);
+            flow->script_flow_done = true;
+            if (self->active_state != StateIndex::GameOver || self->level_exited) {
+                return;
+            }
+            run_completion(*self, *machine, flow);
+        };
+        ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done);
+    }
+
+    void update(StateMachine& sm, const dg::core::TickContext& tick) override {
+        (void)tick;
+        auto flow = flow_;
+        if (!flow || !flow->paused_after_start || flow->finished) {
+            return;
         }
-        ctx.record("growth_layout", name(), sm.tick_index(),
-                   "retry_map=" + std::string(layout.retry_map) +
-                       " title_map=" + std::string(layout.title_map) +
-                       " title_option=" + std::string(layout.title_option) +
-                       " fade_out_delay=" + std::to_string(layout.fade_out_delay_seconds));
-        ctx.progress->async_save_data();
-        ctx.record("async_save_data", name(), sm.tick_index(), "K[32] AsyncSaveData");
+        // Host seam growth_pause_after_start: the entry tick (started_tick)
+        // stops after WB_GameOver_Gauge Start Update/bind/AsyncSaveData/
+        // ResetSkip/SetSkipAvailable(true). A kGameOverSkipGrowth event is
+        // dispatched in the event phase before this update, so SkipGrowth wins
+        // when requested; otherwise OnFinishUpdate runs on the next tick.
+        if (sm.tick_index() <= flow->started_tick) {
+            return;
+        }
+        flow->paused_after_start = false;
+        ctx_->current_tick = sm.tick_index();
+        finish_growth(*ctx_, sm, flow, false);
     }
 
 protected:
     EventResult handle_game_event(StateMachine& sm, const Event& event) override {
         SessionContext& ctx = *ctx_;
+        auto flow = flow_;
+        const bool skip = event.type == session_events::kGameOverSkipGrowth;
         const bool retry = event.type == session_events::kGameOverRetry;
         const bool title = event.type == session_events::kGameOverTitle;
-        if (!retry && !title) {
+        if (!skip && !retry && !title) {
+            return EventResult::PassThrough;
+        }
+        if (!flow || !flow->script_flow_done) {
+            // WB_GameOver_C does not exist until CS_Battle_GameOver completes
+            // (GA_MainGameState_GameOver @508), so its SkipButton/WB_Choise
+            // inputs cannot fire yet.
+            return EventResult::PassThrough;
+        }
+        if (skip) {
+            if (!flow->skip_available || flow->finished) {
+                ctx.record("growth_skip_ignored", name(), sm.tick_index(),
+                           "skip_available=" + bool_text(flow->skip_available) +
+                               " growth_finished=" + bool_text(flow->finished) +
+                               " (SkipButton.SetSkipAvailable(false))");
+                return EventResult::Consumed;
+            }
+            // SkipButton OnSkipRequested @4460 -> SkipGrowth():
+            // WB_GameOver_Gauge.SkipToEnd() + SkipButton.SetSkipAvailable(false).
+            flow->skip_available = false;
+            flow->paused_after_start = false;
+            ctx.record("growth_skip", name(), sm.tick_index(),
+                       "OnSkipRequested @4460 SkipGrowth -> WB_GameOver_Gauge.SkipToEnd() + "
+                       "SkipButton.SetSkipAvailable(false)");
+            ctx.record("skip_button", name(), sm.tick_index(),
+                       "SetSkipAvailable(false) SkipGrowth skip_available=false");
+            finish_growth(ctx, sm, flow, true);
+            return EventResult::Consumed;
+        }
+        if (!flow->choice_shown) {
+            // WB_Choise_C is only created by ShowChoiseUI @2771 (normal
+            // completion when IsLevelUpOnly=false, or the challenge
+            // bChallengeChoiceOnly branch). Without it there are no Retry/Title
+            // buttons.
             return EventResult::PassThrough;
         }
         const scoring::ResultScreenLayout layout =
             scoring::result_screen_layout(ctx.challenge_choice_only);
+        const double choice_fade = layout.fade_out_choice_seconds;
+        const double delay_seconds = layout.fade_out_delay_seconds;
         if (ctx.presentation) {
-            ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
+            ctx.presentation->start_camera_fade(delay_seconds);
         }
         if (retry) {
-            // WB_GameOver On Retry: fade + 0.6s Delay -> ResetProgressForNewGame ->
-            // AsyncSaveData -> GetRetryOpenLevelOptions -> OpenLevelBySoftObjectPtr.
+            // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
+            // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
+            // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
+            // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
+            // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
             ctx.record("gameover_retry", name(), sm.tick_index(),
                        "On Retry WB_Choise right button fade_out_delay=" +
-                           std::to_string(layout.fade_out_delay_seconds));
+                           std::to_string(delay_seconds) +
+                           " fade_out_choice=" + std::to_string(choice_fade) +
+                           " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
             ctx.progress->reset_progress_for_new_game();
             ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
                        "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
@@ -2416,10 +2729,14 @@ protected:
             ctx.level_exited = true;
             sm.request_clear();
         } else {
-            // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
+            // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
+            // WB_Choise.Fade Out() -> @1746 Delay(0.6) -> entry 1594
+            // OpenLevelBySoftObjectPtr(Boot, "From=Menu?") (no reset/save).
             ctx.record("gameover_title", name(), sm.tick_index(),
                        "On Title WB_Choise left button fade_out_delay=" +
-                           std::to_string(layout.fade_out_delay_seconds));
+                           std::to_string(delay_seconds) +
+                           " fade_out_choice=" + std::to_string(choice_fade) +
+                           " K@4116 FadeOut K@1710 WB_Choise.FadeOut K@1746 Delay");
             ctx.record("transition", name(), sm.tick_index(),
                        "to=Boot G11 options=" + std::string(layout.title_option));
             if (ctx.navigation) {
@@ -2431,6 +2748,269 @@ protected:
         }
         return EventResult::Consumed;
     }
+
+private:
+    // Shared completion block @508 (RunScriptAsync OnCompleted/OnAborted/
+    // OnFailed) + WB_GameOver Construct @2338 -> AddToPlayerScreen(0) @636.
+    static void run_completion(SessionContext& ctx, StateMachine& sm,
+                               const std::shared_ptr<Flow>& flow) {
+        ctx.current_tick = sm.tick_index();
+        const scoring::ScoringCatalog& catalog = ctx.scoring_catalog();
+        const scoring::ResultScreenLayout layout =
+            scoring::result_screen_layout(ctx.challenge_choice_only);
+
+        // @508 Create WB_GameOver_C -> @561 SetupChallengeGameOver (native
+        // 0x144e65fd0: challenge check false -> unchanged; true -> widget
+        // byte +0x341=1 + post actions; port mirror challenge_choice_only) ->
+        // @603 EX_False store WB_GameOver.bPlayFadeIn=false (direct shipping
+        // uasset; the legacy scoring.json/scoring.md bPlayFadeIn=true claim is
+        // stale) -> @636 AddToPlayerScreen(0).
+        ctx.record("wb_gameover_create", "GameOver", sm.tick_index(),
+                   "K@508 Create WB_GameOver_C SetupChallengeGameOver@561 changed=" +
+                       bool_text(ctx.challenge_choice_only) + " widget_byte_0x341=" +
+                       (ctx.challenge_choice_only ? "1" : "0") +
+                       " bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636");
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_GameOver");
+        }
+
+        // WB_GameOver Construct entry @2338: SkipButton.SetSkipAvailable(false).
+        ctx.record("skip_button", "GameOver", sm.tick_index(),
+                   "SetSkipAvailable(false) K@2338 skip_available=false");
+
+        if (ctx.challenge_choice_only) {
+            // Construct @2371 JumpIfNot bChallengeChoiceOnly: true falls
+            // through -> VerticalBox_67.SetVisibility(Collapsed) @2385 +
+            // SkipButton.SetVisibility(Collapsed) @2423 -> L15 Delay(self,0.2)
+            // skip(70) -> L70 ShowChoiseUI. Init/Gauge/GetLevelParams/
+            // AddBattleXP/AsyncSaveData/ResetSkip are bypassed.
+            ctx.record("growth_controls_hidden", "GameOver", sm.tick_index(),
+                       "K@2371 bChallengeChoiceOnly=true JumpIfNot fallthrough "
+                       "VerticalBox_67.SetVisibility(Collapsed) @2385 "
+                       "SkipButton.SetVisibility(Collapsed) @2423");
+            ctx.record("delay", "GameOver", sm.tick_index(),
+                       "L15 Delay(self,0.2) skip(70) -> L70 ShowChoiseUI "
+                       "(challenge_choice_only bypasses Init/GetLevelParams/AddBattleXP/AsyncSaveData)");
+            std::string override_key;
+            if (ctx.policies.retry_text_override_key) {
+                override_key = ctx.policies.retry_text_override_key(ctx);
+            }
+            const bool hide_retry =
+                ctx.policies.retry_text_hidden && ctx.policies.retry_text_hidden(ctx);
+            const scoring::ChoiceDialogModel choice =
+                scoring::build_choice_dialog(catalog, override_key, ctx.scoring_hooks, hide_retry);
+            emit_choice_ui(ctx, sm, choice);
+            flow->choice_shown = true;
+            flow->finished = true;
+            record_growth_layout(ctx, sm, layout);
+            return;
+        }
+
+        // Construct @2371 JumpIfNot: bChallengeChoiceOnly=false -> Init():
+        // Gauge.Init(GetTotalXP(), GetPlayerLevel()) L2466-2471; bPlayFadeIn is
+        // false (@603) so the FadeIn proxy is skipped and L2660
+        // Delay(self,0.2) leads to main flow entry 85.
+        const int total_xp_before = ctx.progress->total_xp();
+        const int level_before = ctx.progress->player_level();
+        ctx.record("gauge_init", "GameOver", sm.tick_index(),
+                   "WB_GameOver_Gauge.Init(GetTotalXP()=" + std::to_string(total_xp_before) +
+                       ", GetPlayerLevel()=" + std::to_string(level_before) +
+                       ") L2466-2471 bPlayFadeIn=false @603");
+        ctx.record("delay", "GameOver", sm.tick_index(),
+                   "K@2660 Delay(self,0.2) -> main flow entry 85");
+
+        // Main flow entry 85, loop @108/@131: GetLevelParams(GetPlayerLevel())
+        // -> Add Status Up Item(DisplayName, OldValue, NewValue) @611 BEFORE
+        // AddBattleXP. Recovered MakeLevelParamsFromRow 0x144e03bd0 (flag=0,
+        // H4/U04) emits all 4 descriptors with OldValue == NewValue == current
+        // value, so the initial rows are created with old==new (no arrow/SE).
+        const std::vector<scoring::LevelStatRow> initial_rows =
+            scoring::level_stat_rows(catalog, level_before, ctx.scoring_hooks);
+        for (const scoring::LevelStatRow& row : initial_rows) {
+            const std::string category =
+                std::string(row.display_key.empty() ? row.parameter_name : row.display_key);
+            const scoring::StatusUpUpdate upd =
+                scoring::evaluate_status_up_update(row.value, row.value);
+            ctx.record("status_up_item", "GameOver", sm.tick_index(),
+                       "phase=GetLevelParams@131 AddStatusUpItem@611 category=" + category +
+                           " param=" + std::string(row.parameter_name) +
+                           " old=" + std::to_string(row.value) +
+                           " new=" + std::to_string(row.value) +
+                           " arrow=" + bool_text(upd.arrow_visible) +
+                           " new_visible=" + bool_text(upd.new_visible));
+        }
+
+        scoring::GrowthTransitionInput input;
+        input.difficulty = ctx.progress->difficulty();
+        input.total_xp_before = total_xp_before;
+        input.player_level_before = level_before;
+        input.run_alcohol_consumed = ctx.progress->get_run_alcohol_consumed();
+        input.skip = false;
+        input.challenge_choice_only = false;
+        if (ctx.policies.retry_text_override_key) {
+            input.retry_text_override_key = ctx.policies.retry_text_override_key(ctx);
+        }
+        input.hide_retry_button =
+            ctx.policies.retry_text_hidden && ctx.policies.retry_text_hidden(ctx);
+        flow->growth = scoring::simulate_growth_transition(catalog, input, ctx.scoring_hooks);
+        const scoring::GrowthTransitionResult& growth = flow->growth;
+        if (growth.ok) {
+            ctx.record("growth_transition", "GameOver", sm.tick_index(),
+                       "xp_granted=" + std::to_string(growth.battle_xp.xp_granted) +
+                           " total_xp=" + std::to_string(growth.battle_xp.total_xp_before) +
+                           "->" + std::to_string(growth.battle_xp.total_xp_after) +
+                           " level=" + std::to_string(growth.battle_xp.level_before) + "->" +
+                           std::to_string(growth.battle_xp.level_after) +
+                           " ticks=" + std::to_string(growth.ticks_executed) +
+                           " finished=" + bool_text(growth.finished));
+            // @680/@710 GetRunAlcoholConsumed() -> @760 AddBattleXP(...) ->
+            // @819 Status Up Param.
+            const int new_total = ctx.progress->add_battle_xp(growth.battle_xp.xp_granted);
+            ctx.last_xp_granted = growth.battle_xp.xp_granted;
+            ctx.record("add_battle_xp", "GameOver", sm.tick_index(),
+                       "xp=" + std::to_string(growth.battle_xp.xp_granted) +
+                           " total_xp=" + std::to_string(new_total) +
+                           " level=" + std::to_string(ctx.progress->player_level()));
+            // @846 WB_GameOver_Gauge.Start Update(); @882/905 bind
+            // OnFinishUpdate; @946/969 bind OnLevelUp.
+            ctx.record("gauge_update", "GameOver", sm.tick_index(),
+                       "Start Update() @846 BindDelegate OnFinishUpdate @882/905 "
+                       "BindDelegate OnLevelUp @946/969");
+        } else {
+            ctx.record("growth_failed", "GameOver", sm.tick_index(), growth.error);
+        }
+
+        // K[1010]/K[1040] AsyncSaveData runs after binding the gauge delegates
+        // and BEFORE OnFinishUpdate / ShowChoiseUI.
+        ctx.progress->async_save_data();
+        ctx.record("async_save_data", "GameOver", sm.tick_index(), "K[32] AsyncSaveData");
+
+        if (!growth.ok) {
+            flow->finished = true;
+            record_growth_layout(ctx, sm, layout);
+            return;
+        }
+
+        // @1082 SkipButton.ResetSkip() -> @1114 SkipButton.SetSkipAvailable(true).
+        ctx.record("skip_button", "GameOver", sm.tick_index(),
+                   "ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true");
+        flow->skip_available = true;
+        if (ctx.growth_pause_after_start) {
+            flow->paused_after_start = true;
+        } else {
+            finish_growth(ctx, sm, flow, false);
+        }
+        record_growth_layout(ctx, sm, layout);
+    }
+
+    // ShowChoiseUI @2771: Create WB_Choise_C; Text_Left = SYS_05BTN_END_000;
+    // Text_Right = ResolveRetryButtonText(MakeLiteralText("SYS_05BTN_TTL_000"));
+    // UseMoney=false @3095; bind OnPressedLeftFast->On Title,
+    // OnPressedRightFast->On Retry; AddToPlayerScreen(0) @3275.
+    static void emit_choice_ui(SessionContext& ctx, StateMachine& sm,
+                               const scoring::ChoiceDialogModel& dialog) {
+        ctx.record("choice_ui", "GameOver", sm.tick_index(),
+                   "K@1695 ShowChoiseUI @2771 Create WB_Choise_C Text_Left=" +
+                       dialog.left_text_key +
+                       " Text_Right=ResolveRetryButtonText(\"SYS_05BTN_TTL_000\")=" +
+                       dialog.right_text_key +
+                       " UseMoney=" + bool_text(dialog.use_money) +
+                       " K@3095 AddToPlayerScreen(0) @3275");
+        if (ctx.presentation) {
+            ctx.presentation->show_choice_dialog(dialog);
+        }
+        ctx.record("choice_dialog", "GameOver", sm.tick_index(), choice_dialog_detail(dialog));
+    }
+
+    // Gauge tick collection + On Finish Update entry 4367: SkipButton
+    // SetSkipAvailable(false); Delay(self,0.2) @4400 -> entry 1650
+    // IsLevelUpOnly -> NotifyGrowthFinished @1684 (true, no choice UI) or
+    // ShowChoiseUI @1695 (false). via_skip models SkipGrowth -> Gauge.SkipToEnd
+    // @4088 (snap CurrentXP/CurrentLevel To target, optional OnLevelUp).
+    static void finish_growth(SessionContext& ctx, StateMachine& sm,
+                              const std::shared_ptr<Flow>& flow, bool via_skip) {
+        if (flow->finished) {
+            return;
+        }
+        flow->finished = true;
+        flow->skip_available = false;
+        const scoring::GrowthTransitionResult& growth = flow->growth;
+        if (!growth.ok) {
+            return;
+        }
+        if (via_skip) {
+            const scoring::BattleXpResult& bx = growth.battle_xp;
+            ctx.record("gauge_skip_to_end", "GameOver", sm.tick_index(),
+                       "WB_GameOver_Gauge.SkipToEnd @4088 snap total_xp=" +
+                           std::to_string(bx.total_xp_after) + " level=" +
+                           std::to_string(bx.level_after) + " leveled_up=" +
+                           bool_text(bx.level_before != bx.level_after));
+        }
+        // OnLevelUp entry 4455 -> goto L2715 -> L2101
+        // GetLevelUpParamDiff(Old_Level, New_Level) -> Add Status Up Item @1963.
+        // A tick-driven level-up has per-tick diffs in growth.level_up_diffs;
+        // SkipToEnd snaps directly to the target level and fires OnLevelUp
+        // once (skip_start_level -> target level), so compute that single
+        // GetLevelUpParamDiff(old, new) from the same recovered builder.
+        std::vector<scoring::LevelParamDiff> diffs;
+        if (via_skip) {
+            const scoring::BattleXpResult& bx = growth.battle_xp;
+            if (bx.level_before != bx.level_after) {
+                diffs = scoring::level_up_param_diff(ctx.scoring_catalog(), bx.level_before,
+                                                     bx.level_after, ctx.scoring_hooks);
+            }
+        } else {
+            diffs = growth.level_up_diffs;
+        }
+        for (const scoring::LevelParamDiff& diff : diffs) {
+            const std::string category =
+                std::string(diff.display_key.empty() ? diff.parameter_name : diff.display_key);
+            const scoring::StatusUpUpdate upd =
+                scoring::evaluate_status_up_update(diff.old_value, diff.new_value);
+            ctx.record("status_up_item", "GameOver", sm.tick_index(),
+                       "phase=OnLevelUp@4455 GetLevelUpParamDiff@2101 AddStatusUpItem@1963 "
+                       "category=" + category + " param=" + std::string(diff.parameter_name) +
+                           " old=" + std::to_string(diff.old_value) +
+                           " new=" + std::to_string(diff.new_value) +
+                           " arrow=" + bool_text(upd.arrow_visible) +
+                           " new_visible=" + bool_text(upd.new_visible));
+        }
+        ctx.record("finish_update", "GameOver", sm.tick_index(),
+                   "OnFinishUpdate @4367 SkipButton.SetSkipAvailable(false) @4367");
+        ctx.record("delay", "GameOver", sm.tick_index(),
+                   "OnFinishUpdate Delay(self,0.2) @4400 -> entry 1650 IsLevelUpOnly");
+        if (ctx.growth_is_level_up_only) {
+            ctx.record("notify_growth_finished", "GameOver", sm.tick_index(),
+                       "K@1650 IsLevelUpOnly=true K@1684 NotifyGrowthFinished notified=true "
+                       "no_WB_Choise no_choice_dialog");
+            return;
+        }
+        emit_choice_ui(ctx, sm, growth.choice);
+        flow->choice_shown = true;
+    }
+
+    static void record_growth_layout(SessionContext& ctx, StateMachine& sm,
+                                     const scoring::ResultScreenLayout& layout) {
+        // Legacy substring prefix kept stable for existing trace checks; the
+        // extra fields record both fade phases (0.5 choice FadeOut + 0.6
+        // Delay), the @603 bPlayFadeIn=false and the @2371 layout flags.
+        // scoring::result_screen_layout keeps b_play_fade_in=true for its own
+        // tests (cross-agent contract); GameOver overrides it from the direct
+        // shipping-uasset Kismet (EX_False @603).
+        ctx.record("growth_layout", "GameOver", sm.tick_index(),
+                   "retry_map=" + std::string(layout.retry_map) +
+                       " title_map=" + std::string(layout.title_map) +
+                       " title_option=" + std::string(layout.title_option) +
+                       " fade_out_delay=" + std::to_string(layout.fade_out_delay_seconds) +
+                       " fade_out_choice=" + std::to_string(layout.fade_out_choice_seconds) +
+                       " init_delay=" + std::to_string(layout.init_delay_seconds) +
+                       " b_play_fade_in=false bPlayFadeIn_source=K@603_EX_False"
+                       " growth_controls_hidden=" + bool_text(layout.growth_controls_hidden) +
+                       " skip_button_available=" + bool_text(layout.skip_button_available) +
+                       " challenge_choice_only=" + bool_text(layout.challenge_choice_only));
+    }
+
+    std::shared_ptr<Flow> flow_;
 };
 
 // ---------------------------------------------------------------------------
@@ -2457,14 +3037,35 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
     SessionContext& ctx = *ctx_ptr;
     const std::string_view trace_state = state_id(index);
     ctx.last_ending_id = ending_id;
+    // GA_MainGameState_Ending_01 @10 Create WB_Ending_Kari_C -> @63 set Ending
+    // ID -> @104/@235 Message text -> @276 AddToPlayerScreen(0).
+    // Evidence: analysis/gameplay/p15_agent34_ending_closure.json
+    // (blueprint_ending_assets.Ending_01.ubergraph).
     if (ctx.presentation) {
         ctx.presentation->show_widget("WB_Ending_Kari");
+        ctx.presentation->set_text("WB_Ending_Kari.EndingID",
+                                   std::to_string(ending_id));
     }
-    ctx.ending_message = "Ending ID " + std::to_string(ending_id);
+    if (ending_id == 1) {
+        // Formatted localized text key D7C4F3C04187C6B2839848BE2A35306E:
+        // source string from the original game's text table (CRLF matches
+        // WB_Ending_Kari TextBlock_EndingMessage layout key
+        // FC3AE0394E9E2485770CACB7705C3FAB source_string).
+        ctx.ending_message_key = "D7C4F3C04187C6B2839848BE2A35306E";
+        ctx.ending_message =
+            "アハハハハ！　死は救い！　死は救い！\r\n"
+            "まったくもって、死は救いだねえ！";
+    } else {
+        // Ending_02 is a CDO-only package (2 exports, no functions, Q2); no
+        // localized message asset exists. Keep the formatted ID as fallback.
+        ctx.ending_message_key.clear();
+        ctx.ending_message = "Ending ID " + std::to_string(ending_id);
+    }
     if (ctx.presentation) {
         ctx.presentation->set_text("WB_Ending_Kari.Message", ctx.ending_message);
     }
-    ctx.record("ending_message", trace_state, sm.tick_index(), ctx.ending_message);
+    ctx.record("ending_message", trace_state, sm.tick_index(),
+               escape_trace_detail(ctx.ending_message));
     const scoring::EndingPresentation presentation =
         scoring::resolve_ending_presentation(ctx.scoring_catalog(), ending_id);
     ctx.record("ending_presentation", trace_state, sm.tick_index(),
@@ -2473,22 +3074,46 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
                    " growth_left_only=" + bool_text(presentation.growth_left_only) +
                    " growth_retry_key=" + std::string(presentation.growth_retry_text_key) +
                    " command_none=" + bool_text(presentation.growth_command_none));
-    // WB_Ending_Kari: Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver);
-    // Format message; Delay; AchieveEnding; vcall To GameOver.
+    // WB_Ending_Kari Construct @244: RunScript(CS_Battle_GameOver) synchronous,
+    // exactly once. The decoded script itself runs AchieveEnding(1),
+    // ShowEnding(T_ENDING_000/END_HEADING_BAD/END_000_VOICE/END_000), FadeIn
+    // and HideEnding (story_bundle.json cs_battle_gameover; agent-23 Kismet).
     ctx.run_script("CS_Battle_GameOver", false);
+    // @563 Format 'Ending ID {ID}' (key A277EB524F4944BE08AEC28EB59328A1)
+    // -> @654/@699 SetText.
+    ctx.ending_id_text = "Ending ID " + std::to_string(ending_id);
     if (ctx.presentation) {
-        ctx.presentation->show_widget("WB_GameOver");
+        ctx.presentation->set_text("WB_Ending_Kari.TextBlock_EndingID",
+                                   ctx.ending_id_text);
     }
-    ctx.record("delay", trace_state, sm.tick_index(), "WB_Ending_Kari Delay before AchieveEnding");
+    ctx.record("ending_id_text", trace_state, sm.tick_index(), ctx.ending_id_text);
+    // @744 Delay(5.0) SkipOffset=30 -> @829 AchieveEnding -> @45 Create
+    // WB_GameOver_C -> @98 AddToPlayerScreen(0) -> @15 RemoveFromParent.
+    // The WB_GameOver widget is created directly: the original Ending_01 path
+    // has no GA_MainGameState_GameOver state transition and never runs
+    // CS_Battle_GameOver a second time (agent-23 F7 correction).
+    ctx.record("delay", trace_state, sm.tick_index(),
+               "WB_Ending_Kari Delay(5.0) before AchieveEnding");
     ctx.progress->achieve_ending(ending_id);
     ctx.record("achieve_ending", trace_state, sm.tick_index(),
                "ending_id=" + std::to_string(ending_id));
-    std::string detail = "to=GameOver T28";
+    if (ctx.presentation) {
+        ctx.presentation->show_widget("WB_GameOver");
+    }
+    std::string detail = "WB_GameOver direct create (@45/@98; no GameOver state)";
     if (!note.empty()) {
         detail += " " + std::string(note);
     }
-    ctx.record("transition", trace_state, sm.tick_index(), std::move(detail));
-    sm.request_replace(make_state_impl(StateIndex::GameOver, ctx_ptr));
+    ctx.record("ending_gameover_widget", trace_state, sm.tick_index(),
+               std::move(detail));
+    if (ctx.presentation) {
+        ctx.presentation->hide_widget("WB_Ending_Kari");
+    }
+    ctx.record("ending_remove_from_parent", trace_state, sm.tick_index(),
+               "WB_Ending_Kari RemoveFromParent @15");
+    // Deliberately no sm.request_replace(GameOverState): Ending_01 stays the
+    // active state (top=Ending_01, depth unchanged), matching the shipped
+    // WB_Ending_Kari -> WB_GameOver widget path.
 }
 
 class Ending01State final : public SessionStateBase {
@@ -2499,7 +3124,7 @@ public:
     void on_enter(StateMachine& sm) override {
         ctx_->current_tick = sm.tick_index();
         begin_gameplay_state(*ctx_, StateIndex::Ending_01, sm);
-        run_ending_family(sm, ctx_, StateIndex::Ending_01, 1, "WB_Ending_Kari To GameOver");
+        run_ending_family(sm, ctx_, StateIndex::Ending_01, 1, "no state transition; direct WB_GameOver widget");
     }
 };
 
@@ -2514,7 +3139,7 @@ public:
         // Ending_02 is a CDO-only package (2 exports); inherited ending-family
         // behavior is hypothesized in b05 (Q2).
         run_ending_family(sm, ctx_, StateIndex::Ending_02, 2,
-                          "hypothesized inherited ending family behavior (Q2)");
+                          "inherited ending family hypothesis (Q2; no state transition)");
     }
 };
 
@@ -2723,6 +3348,7 @@ void MainGameSession::pump(dg::core::StateMachine& machine) {
     context_->current_tick = machine.tick_index();
     if (context_->scripts) {
         context_->scripts->pump();
+        context_->apply_script_execution_effects();
     }
     maybe_start_game_phase(*context_, machine, context_);
 }
@@ -2939,7 +3565,11 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     accept_bottles();
     pick_trick();
     pick_player_glass(0, 40); // strong drink busts Player
-    pick_fam_glass(1, 10);
+    pick_fam_glass(1, 10); // Cheer resolves -> BustPlayer, Start CoinFlip -> WB_CoinFlip
+    // WB_CoinFlip OnPressed -> Result (IsFront=true + WB_CoinFlipResult + WaitDelay 2.0).
+    driver.push(kCoinFlipPressed);
+    driver.step();
+    driver.step(120); // WaitDelay(2.0) -> OnFinish_37D1 -> Shuffle/Restart/Turn.End -> T25
     driver.push(kConfirm); // ChoiseSkillItem break path (K[129]) -> T14 -> fast T12
     driver.step();
 
