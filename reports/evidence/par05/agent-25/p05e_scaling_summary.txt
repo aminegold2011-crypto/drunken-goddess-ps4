@@ -1,0 +1,68 @@
+P05-E original 1280x720 captures + resolution/scaling parity (agent-25 helper, par05)
+
+original 1280 bundle: 14 shots, sha_verified=True, trace_sha_verified=True, trace_screenshots=14, session_end=False, exe_sha_ok=True
+args: -windowed -ResX=1280 -ResY=720 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash
+
+Original self-consistency (fresh 1280x720 -> downscaled -> vs committed 960x540):
+fresh1280                      orig960                                MAE    SSIM    >8% bboxDelta
+001_p1.png                     001_01_lang_select.png                4.07  0.9307   5.74 color= 0.00078 all= 0.01759
+002_p2.png                     001_01_lang_select.png                5.15  0.9223   6.50 color= 0.00078 all= 0.05925
+003_p3_hover.png               002_02_lang_select_confirm_hover.png    4.67  0.9285   6.19 color= 0.00324 all= 0.04213
+004_p4_legal.png               003_03_legal_notice.png               8.13  0.8876   6.37 color= 0.00926 all= 0.07176
+005_p5_splash.png              (no committed 960 counterpart)
+006_p6.png                     004_04_splash_alliance.png            0.41  0.9946   1.06 color=    None all=     0.0
+007_p7.png                     005_04b_boot_video_card.png           0.61  0.9966   2.82 color=     0.0 all= 0.03148
+008_p8.png                     (no committed 960 counterpart)
+009_p9_title.png               006_05_title.png                      6.50  0.9369  24.95 color= 0.01068 all= 0.11343
+010_p10_title_b.png            006_05_title.png                      6.95  0.9347  26.77 color= 0.00521 all= 0.11343
+011_p11_settings_general.png   007_06_settings_general.png           7.72  0.8195  12.66 color= 0.00371 all= 0.00371
+012_p12_settings_sound.png     008_07_settings_sound.png             5.05  0.8860   9.09 color= 0.00278 all=  0.0037
+013_p13_settings_language.png  009_08_settings_language.png          5.49  0.8995  11.17 color= 0.00139 all=  0.0037
+014_p14_difficulty.png         009_08_settings_language.png          5.59  0.9045  10.82 color= 0.34213 all= 0.34213
+p14 label check: matched 009_08_settings_language MAE=5.5897 vs claimed 011_10_difficulty MAE=29.5305
+
+Green heading bbox (normalized x0,y0,x1,y1; pixel size) for Settings('SETTINGS'):
+  orig960    settings_general [0.42604, 0.04259, 0.57396, 0.07593] [142, 18]
+  orig1280   settings_general [0.42578, 0.04167, 0.57344, 0.07639] [189, 25]
+  cand 960x540   settings_basic   [0.45208, 0.03704, 0.54792, 0.06111] [92, 13]
+  cand 1280x720  settings_basic   [0.45234, 0.03611, 0.54766, 0.06111] [122, 18]
+  cand 1920x1080 settings_basic   [0.45208, 0.03704, 0.54792, 0.06111] [184, 26]
+  cand 2560x1440 settings_basic   [0.45195, 0.03681, 0.54805, 0.06111] [246, 35]
+
+candidate frames verified: 76 (16:9) + 15 (extra aspect), all_fnv_match=True, cross-res stat diffs=0
+Candidate self-scaling (downscaled to 960x540 vs native 960):
+scenario                   1280 MAE    SSIM    >8%   bboxD | 1920 MAE   bboxD | 2560 MAE   bboxD
+language_select              1.2461  0.9825   3.35 0.00324 |   1.2205 0.00185 |   1.1490 0.00254
+boot                         1.0664  0.9895   1.72 0.00078 |   1.1268 0.00052 |   1.0176 0.00078
+title_default                2.1202  0.9717   7.02 0.00186 |   2.0085 0.00186 |   1.9383 0.00117
+settings_basic               2.4605  0.9617   7.12 0.00093 |   2.4893 0.00093 |   2.2660 0.00052
+settings_sound               1.7708  0.9752   4.88 0.00093 |   1.7722 0.00093 |   1.5799 0.00046
+settings_language            2.4731  0.9655   7.42 0.00139 |   2.3391 0.00093 |   2.2302  0.0007
+difficulty_select            2.0026  0.9755   5.17 0.00463 |   1.9253 0.00185 |   1.8044 0.00046
+comic                        0.5862  0.9930   0.66    None |   0.5485    None |   0.5323    None
+title_has_save               2.1113  0.9718   7.00 0.00186 |   1.9995 0.00186 |   1.9293 0.00117
+search_level_round_banner    0.1160  0.9987   0.24    None |   0.1098    None |   0.0987    None
+search_mode                  0.4779  0.9947   1.27 0.00463 |   0.4516 0.00278 |   0.4509 0.00301
+choice_simple                2.0133  0.9738   6.53 0.00186 |   1.9109 0.00186 |   1.8400 0.00117
+bar_hud                      0.6740  0.9920   1.72 0.00157 |   0.6660 0.00105 |   0.6405 0.00118
+trick_list                   0.9371  0.9887   2.05 0.00092 |   0.8495 0.00092 |   0.8429 0.00046
+game_over                    0.5873  0.9927   1.07 0.00046 |   0.5679 0.00092 |   0.5551 0.00115
+game_menu                    1.9870  0.9729   5.67 0.00092 |   1.8841 0.00185 |   1.7584 0.00116
+choice                       0.4765  0.9947   1.25 0.00157 |   0.4440 0.00105 |   0.4425 0.00118
+game_menu_title_confirm      0.6109  0.9863   1.37 0.00139 |   0.5944 0.00093 |   0.5431 0.00069
+drink_result                 0.3944  0.9956   0.99 0.00157 |   0.3736 0.00105 |   0.3758 0.00118
+self-scaling summary: {"1280x720": {"mae_min": 0.116, "mae_max": 2.4731, "mae_mean": 1.269, "ssim_min": 0.96165, "ssim_max": 0.99869, "pct_gt8_max": 7.425, "worst_mae_scenario": "settings_language", "worst_ssim_scenario": "settings_basic"}, "1920x1080": {"mae_min": 0.1098, "mae_max": 2.4893, "mae_mean": 1.2253, "ssim_min": 0.95888, "ssim_max": 0.99878, "pct_gt8_max": 6.923, "worst_mae_scenario": "settings_basic", "worst_ssim_scenario": "settings_basic"}, "2560x1440": {"mae_min": 0.0987, "mae_max": 2.266, "mae_mean": 1.1576, "ssim_min": 0.96633, "ssim_max": 0.99886, "pct_gt8_max": 7.005, "worst_mae_scenario": "settings_basic", "worst_ssim_scenario": "settings_basic"}}
+extra-aspect letterbox: ALL OK (15 frames, outside_nonclear max=0)
+
+Cross original-vs-port at same resolution and cross-resolution:
+tag                    scenario            960 MAE    SSIM 1280 MAE    SSIM  o12d-c9  o9-c12d
+p1                     language_select        6.59  0.9066     6.81  0.9188     7.04     6.36
+p2                     language_select        6.59  0.9066     6.78  0.9194     7.01     6.36
+p3_hover               language_select        4.65  0.9192     5.13  0.9290     5.39     4.44
+p4_legal               boot                   8.90  0.8658     8.50  0.8880     8.53     8.88
+p9_title               title_default         17.16  0.8083    15.99  0.8294    16.86    17.74
+p10_title_b            title_default         17.16  0.8083    15.01  0.8376    15.89    17.74
+p11_settings_general   settings_basic        25.15  0.4767    25.03  0.5064    25.07    25.53
+p12_settings_sound     settings_sound        18.95  0.5950    19.24  0.6183    19.44    19.15
+p13_settings_language  settings_language     19.92  0.5455    20.22  0.5772    20.53    20.19
+p14_difficulty         settings_language     19.92  0.5455    20.23  0.5760    20.53    20.19
