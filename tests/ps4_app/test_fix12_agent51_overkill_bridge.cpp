@@ -236,16 +236,18 @@ int main() {
   //    polarity (0x144e0d530 returns TRUE on the fresh save): BustBartender
   //    runs only CS_EVENT_010_00 (not CS_Battle_Win), so the full round
   //    executes 56 scripts and 974 decoded commands; with default
-  //    bIsRecoverCoinFlip=false (no WB_CoinFlip_C @4963 rows) the session trace
-  //    is 576 entries / 3a80607ffc002bcb.
+  //    bIsRecoverCoinFlip=false (no WB_CoinFlip_C @4963 rows) the merged
+  //    fix12e tree (a57 R3 a13 F3/F4 + a60 F7 + a18 F5 + a20 F1/F2 union;
+  //    fix03 scoring changes leave this trace unchanged) is 597 entries /
+  //    153 ticks / d4693f732f73531a, matching helper agent-47 b590bd1f.
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
-    CHECK_EQ(round.ticks, std::uint64_t(32));
-    CHECK_EQ(round.trace.size(), std::size_t(576));
-    CHECK_STR(round.trace_hash, std::string("3a80607ffc002bcb"));
+    CHECK_EQ(round.ticks, std::uint64_t(153));
+    CHECK_EQ(round.trace.size(), std::size_t(597));
+    CHECK_STR(round.trace_hash, std::string("d4693f732f73531a"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -275,6 +277,11 @@ int main() {
       CHECK_EQ(event_010->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"),
                1);
       CHECK_EQ(event_010->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
+      // Typed show_overkill_bonus event emitted by the mapped handler for the
+      // single BCS_ChobiCommand_ShowOverkillBonus execution (W1 condition
+      // FamOverkill If_1 Then branch, export 27).
+      CHECK_EQ(event_010->event_count("show_overkill_bonus"), 1);
+      CHECK_EQ(event_010->class_count("BCS_ChobiCommand_ShowOverkillBonus"), 1);
     }
   }
 
@@ -284,8 +291,11 @@ int main() {
   //    on_overkill_evaluated -> apply_battle_overkill update is visible to
   //    the decoded scripts. With corrected F2 only CS_EVENT_010_00 runs at
   //    T26 (56 scripts); the W1 FamOverkill If_1 adds +2 commands over the
-  //    972 baseline of the other scripts (-> 974), and the F1/F2 trace is
-  //    576 entries / 3a80607ffc002bcb.
+  //    972 baseline of the other scripts (-> 974), and the merged fix12e
+  //    trace is 597 entries / 153 ticks / d4693f732f73531a. The single
+  //    ShowOverkillBonus command must also be visible on the production
+  //    RuntimeEngineStatus counter (gameplay_script_show_overkill_bonus_commands
+  //    == 1, restored here after a20's F2 pin refresh dropped the assertion).
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
@@ -329,9 +339,10 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
+      CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
       CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));

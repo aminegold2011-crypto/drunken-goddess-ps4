@@ -58,11 +58,11 @@ original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`576` trace entries, `32` ticks, hash `3a80607ffc002bcb`, other seed `4e4b5d9d06901372`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`597` trace entries, `153` ticks, hash `d4693f732f73531a`, other seed `d0bde3b8aeb579cc`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win; on the merged fix12e tree the a57 R3 baseline a13 F3/F4 (+121 ticks, +8 rows, 576/153/`59cf0e5d7ee1cf6e`) and a18 F5 (+13 GameOver lifecycle rows, 589/153/`571eb369dfbe3c52`) combine with the a20 F1/F2 union: 597 entries / 153 ticks / `d4693f732f73531a`, matching helper agent-47 `b590bd1f`) |
 | `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands, BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
 | `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 57-execution bridge summary (`unrouted_events == 0`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (576 entries, hash `3a80607ffc002bcb`, 34,823 bytes LF, SHA-256 `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (597 entries, hash `d4693f732f73531a`, 37,533 bytes LF, SHA-256 `162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c`) |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -344,23 +344,24 @@ Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 ..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed merged p87+p95+fix12 output (LF bytes, header `scenario=full_round` + 576 entries +
-trailers):
+Observed merged fix12e output (LF bytes, header `scenario=full_round` + 597 entries +
+trailers; a57 R3 baseline + a20 F1/F2 union + fix03 scoring merge):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 576 (`format_trace` lines) |
-| Ticks | 32 |
-| Trace hash (FNV-1a 64) | `3a80607ffc002bcb` |
-| CLI file size / SHA-256 | 34,823 bytes / `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e` |
-| Seed 12345 hash | `4e4b5d9d06901372` (same 576 entries/32 ticks, different text/hash) |
+| Trace entries | 597 (`format_trace` lines) |
+| Ticks | 153 |
+| Trace hash (FNV-1a 64) | `d4693f732f73531a` |
+| CLI file size / SHA-256 | 37,533 bytes / `162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c` |
+| Seed 12345 hash | `d0bde3b8aeb579cc` (same 597 entries/153 ticks, different text/hash) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
 `analysis/gameplay/r15_full_round_trace.txt` is refreshed from the merged
-p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 576-entry golden
-above. This tree combines agent-50's corrected F2 MarkFamWon polarity (fresh
+fix12e CLI (`dg_gameplay_session_trace full_round`) to the 597-entry golden
+above (fix12e helper agent-57 regenerated it; bytes are identical to helper
+agent-47 `b590bd1f`). This tree combines agent-50's corrected F2 MarkFamWon polarity (fresh
 save returns TRUE -> CS_EVENT_010_00 @4410), agent-30's F2 gate/cross-review
 (default `bIsRecoverCoinFlip=false` takes @6168 Bust -> MarkFamWon @4349 ->
 RunScriptAsync @4546 and never creates `WB_CoinFlip_C` @4963; HideOverkillBonus
@@ -394,7 +395,7 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
   suite on the merged fix12 F1/F2 tree).
 - Session target `dg_gameplay_session_tests`: **40/40** tests; evidence,
   flow, results, decoded-script runner (fix12 F8), and scenario golden with
-  576 entries/32 ticks/hash `3a80607ffc002bcb`, seed sensitivity, all 57
+  597 entries/153 ticks/hash `d4693f732f73531a`, seed sensitivity, all 57
   transition counts. `dg_scoring_tests` **17/17** tests (overkill
   Show/Hide flag checks).
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,

@@ -142,13 +142,16 @@ TEST_CASE("playthrough.compose_full_flow") {
                         CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 4.0);
                         // fix12 helper agent-50 (corrected F2 tree): T26 runs
                         // one async CS_EVENT_010_00 (56 session scripts, 59
-                        // commands incl. W1 +2), and the F1/F2 result flow
-                        // expands the full-round session trace to 576 entries.
+                        // commands incl. W1 +2), and on the merged fix12e tree
+                        // (a13 F3/F4 + a18 F5 + a20 F1/F2, with fix03 scoring
+                        // changes leaving the trace unchanged) the full-round
+                        // session trace is 597 entries / 153 ticks, hash
+                        // d4693f732f73531a.
                         CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
                                  974.0);
                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
-                        CHECK_EQ(counters->get_number("session_entries", 0), 576.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 597.0);
                     }
                 }
             } else if (type == "save") {

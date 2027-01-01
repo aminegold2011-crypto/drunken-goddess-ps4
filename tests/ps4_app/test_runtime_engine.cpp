@@ -197,10 +197,12 @@ int main() {
   // launch_gameplay ran the 56 session scripts through StoryScriptRunner over
   // the loaded decoded story bundle (126 scripts). T26 runs a single async
   // CS_EVENT_010_00 (first win -> MarkFamWon TRUE) instead of the old
-  // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and the F1/F2 result flow
-  // with default bIsRecoverCoinFlip=false produces the 576-entry trace
-  // 3a80607ffc002bcb.
-  CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
+  // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56). Merged fix12e tree (a57
+  // R3 a13 F3/F4 + a60 F7 + a18 F5 + a20 F1/F2 union): 597 trace entries,
+  // 153 ticks, hash d4693f732f73531a (the F1/F2 union alone had 576/32 /
+  // 3a80607ffc002bcb, stale on this tree). fix03 scoring merges leave these
+  // traces unchanged; matches helper agent-47 b590bd1f.
+  CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
@@ -210,6 +212,14 @@ int main() {
   // the W1 FamOverkill If_1 bridge adds +2 commands (57 -> 59):
   // 915 + 59 = 974.
   CHECK_EQ(status.gameplay_script_commands, 974LL);
+  // W1/ShowOverkillBonus verification (agent-57): the single T26 result script
+  // CS_EVENT_010_00 runs If_1's Then branch on the turn-4 overkill state,
+  // emitting TiltBoard_0 + ShowOverkillBonus_0 (decoded class
+  // BCS_ChobiCommand_ShowOverkillBonus). CS_Battle_Win If_9 is not dispatched
+  // by the F2 full round (its ShowOverkillBonus_0 is covered standalone in
+  // dg_fix12_agent51_overkill_bridge_tests section A). Counter restored here
+  // after a20's F2 pin refresh dropped the assertion.
+  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
