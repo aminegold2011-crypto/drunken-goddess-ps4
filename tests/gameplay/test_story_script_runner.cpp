@@ -444,6 +444,98 @@ DG_TEST(fix12_bust_player_t23_waits_for_on_completed_and_on_aborted) {
     }
 }
 
+DG_TEST(fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed) {
+    // a54 callback table for GA_MainGameState_BustPlayer:
+    //   8DE (LP==0, CS_EVENT_020_00): OnCompleted@305 / OnAborted@61 ->
+    //       GameOver@100 + K2_EndAbility@290; OnFailed@41 is a NO-OP.
+    //   6F6C (LP!=0, CS_Battle_Lose): OnCompleted@403 / OnFailed@349 ->
+    //       K2_EndAbility@368; OnAborted@383 is a NO-OP.
+    // A runner-reported failure (missing, faulted or unfinished script) must
+    // reach OnFailed only, never OnCompleted or OnAborted.
+    auto empty_library = std::make_shared<const story::ScriptLibrary>();
+    {
+        // 8DE OnFailed_8DE @41 no-op: a failed CS_EVENT_020_00 must NOT
+        // transition to GameOver (T23) or emit K2_EndAbility@290.
+        auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(0);
+        rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_EVENT_020_00 async"));
+        DG_CHECK(trace_has(ctx, "script_failed", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!trace_has(ctx, "script_completed", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!has_transition(ctx, "T23"));
+        DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@290"));
+        DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+        DG_CHECK(ctx.active_state == StateIndex::BustPlayer);
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK(runner->has_call("CS_EVENT_020_00"));
+    }
+    {
+        // 6F6C OnFailed_6F6C @349 -> K2_EndAbility @368: a failed
+        // CS_Battle_Lose must still emit the end-ability row that the old
+        // on_aborted=no-op routing silently dropped.
+        auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(2);
+        rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer",
+                           "CS_Battle_Lose async RemainLife=2"));
+        DG_CHECK(trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "BustPlayer", "CS_Battle_Lose"));
+        DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@290"));
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+    }
+    {
+        // 6F6C OnAborted_6F6C @383 is a no-op: aborting a pending
+        // CS_Battle_Lose must not emit K2_EndAbility@368 / script_failed,
+        // while OnCompleted (pump) does emit it.
+        const auto library = bundle_library();
+        DG_CHECK(library != nullptr);
+        if (library == nullptr) {
+            return;
+        }
+        StoryScriptRunner::Options options;
+        options.defer_async_callbacks = true;
+        {
+            auto runner = std::make_shared<StoryScriptRunner>(library, options);
+            SessionRig rig(runner);
+            rig.progress->set_lp(2);
+            rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK_EQ(runner->pending_count(), static_cast<std::size_t>(1));
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            runner->abort_pending();
+            DG_CHECK(trace_has(ctx, "script_aborted", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(!trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            DG_CHECK_EQ(ctx.running_scripts, 0);
+        }
+        {
+            auto runner = std::make_shared<StoryScriptRunner>(library, options);
+            SessionRig rig(runner);
+            rig.progress->set_lp(2);
+            rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            rig.session.pump(rig.machine);
+            DG_CHECK(trace_has(ctx, "script_completed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            DG_CHECK(!trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK_EQ(ctx.running_scripts, 0);
+        }
+    }
+}
+
 DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);

@@ -359,6 +359,13 @@ void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone don
     }
 }
 
+void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
+                                    ScriptDone on_aborted, ScriptDone on_failed) {
+    // Memory double: every script succeeds, so OnFailed is never dispatched.
+    (void)on_failed;
+    run_script(request, std::move(done), std::move(on_aborted));
+}
+
 void MemoryScriptRunner::pump() {
     std::vector<Pending> pending = std::move(pending_);
     pending_.clear();
@@ -636,7 +643,8 @@ void SessionContext::record_active(std::string_view action, std::uint64_t tick,
 }
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
-                                const ScriptRunArgs& args, ScriptDone on_aborted) {
+                                const ScriptRunArgs& args, ScriptDone on_aborted,
+                                ScriptDone on_failed) {
     last_script = std::string(script_id);
     ++running_scripts;
     std::string detail = std::string(script_id) + (async ? " async" : " sync");
@@ -666,6 +674,22 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
             cb();
         }
     };
+    // OnFailed has its own continuation. When the caller did not supply one,
+    // leave the callback empty so the runner falls back to on_aborted (and
+    // finally on_complete), matching the pre-fix 2-callback contract.
+    ScriptDone fail;
+    if (on_failed) {
+        fail = [this, script_copy, cb = std::move(on_failed)]() {
+            if (running_scripts > 0) {
+                --running_scripts;
+            }
+            last_script_completed = script_copy;
+            record("script_failed", active_trace_name(*this), current_tick, script_copy);
+            if (cb) {
+                cb();
+            }
+        };
+    }
     if (!scripts) {
         finish();
         return;
@@ -674,7 +698,7 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     request.script_id = script_copy;
     request.async = async;
     request.args = args;
-    scripts->run_script(request, std::move(finish), std::move(abort));
+    scripts->run_script(request, std::move(finish), std::move(abort), std::move(fail));
 }
 
 // ---------------------------------------------------------------------------
@@ -1943,11 +1967,12 @@ public:
                 self->record("end_ability", "BustPlayer", machine->tick_index(),
                              "K2_EndAbility@290");
             };
-            // RunScriptAsync(CS_EVENT_020_00) @1089; OnCompleted_8DE and
-            // OnAborted_8DE share the GameOver grant; OnStarted/OnFailed are
-            // no-ops (the runner only invokes on_complete/on_aborted here).
+            // RunScriptAsync(CS_EVENT_020_00) @1089; OnCompleted_8DE @305 and
+            // OnAborted_8DE @61 share the GameOver grant; OnStarted_8DE @329
+            // and OnFailed_8DE @41 are no-ops (a failed script must NOT route
+            // to T23 GameOver, a54 callback table).
             ctx.run_script("CS_EVENT_020_00", true, on_script_finished, ScriptRunArgs{},
-                           on_script_finished);
+                           on_script_finished, []() {});
             return;
         }
 
@@ -1955,19 +1980,19 @@ public:
         lose_args.ints.emplace("RemainLife", lp);
         StateMachine* machine = &sm;
         const std::shared_ptr<SessionContext> self = ctx_;
-        // 6F6C callbacks: OnCompleted/OnFailed -> K2_EndAbility @368;
-        // OnAborted @383 is a no-op (separate no-op abort callback keeps an
-        // abort from firing the completed handler).
-        ctx.run_script(
-            "CS_Battle_Lose", true,
-            [self, machine]() {
-                if (self->active_state != StateIndex::BustPlayer) {
-                    return;
-                }
-                self->record("end_ability", "BustPlayer", machine->tick_index(),
-                             "K2_EndAbility@368");
-            },
-            lose_args, []() {}); // RunScriptAsync @1615
+        // 6F6C callbacks: OnCompleted @403 and OnFailed @349 -> K2_EndAbility
+        // @368; OnAborted @383 is a no-op. Separate callbacks keep an abort
+        // from firing the end-ability handler and a failure from being lost.
+        auto on_lose_end = [self, machine]() {
+            if (self->active_state != StateIndex::BustPlayer) {
+                return;
+            }
+            self->record("end_ability", "BustPlayer", machine->tick_index(),
+                         "K2_EndAbility@368");
+        };
+        ctx.run_script("CS_Battle_Lose", true, on_lose_end, lose_args,
+                       []() {},       // OnAborted_6F6C @383 no-op
+                       on_lose_end);  // OnFailed_6F6C @349 -> @368
 
         // Start CoinFlip @3275: Create WB_CoinFlip_C + AddToPlayerScreen(0).
         if (ctx.presentation) {
