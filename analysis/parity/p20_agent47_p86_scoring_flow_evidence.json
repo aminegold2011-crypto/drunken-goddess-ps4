@@ -11,6 +11,104 @@
     "trace_sha256": "changes after p86 merge; must be regenerated and re-audited with tools/parity/p20_agent47_scoring_flow_audit.py",
     "victory_coin_detail": "base=0 coins=0 resolved=true unresolved="
   },
+  "fix12_integrated_refresh": {
+    "agent": 32,
+    "audit_result": {
+      "checks_passed": "79/79",
+      "command": "python -X utf8 tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+      "fresh_json": "reports/evidence/fix12/agent32/p20_agent47_audit_fresh.json",
+      "result": "PASS (p86 scoring/result transitions conform)",
+      "tool_default_hash": "aa251774ca587d40",
+      "unit_tests": "python -X utf8 -m unittest tests.parity.test_p20_agent47_scoring_flow_audit -> Ran 9 tests OK"
+    },
+    "evidence_policy": "Pre-p86 and owner-WIP sections and the a25 fix12_p03c_refresh block are kept verbatim as historical evidence. Current integrated fix12 pins and results are in this fix12_integrated_refresh block.",
+    "p20_full_playthrough": {
+      "add_coin": [
+        "amount=1600 coin=0->1600"
+      ],
+      "body_records": 739,
+      "bytes": 100664,
+      "overkill_events": [
+        "player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
+        "player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4",
+        "player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6",
+        "player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120",
+        "player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
+        "player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
+      ],
+      "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "record_counts": {
+        "audio": 14,
+        "event": 566,
+        "header": 1,
+        "input": 39,
+        "save": 8,
+        "score": 4,
+        "state": 74,
+        "summary": 1,
+        "ui": 32,
+        "video": 2
+      },
+      "records": 741,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "session_entries": 568,
+      "session_ticks": 32,
+      "session_trace_hash": "aa251774ca587d40",
+      "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
+      "victory_coin": [
+        "base=800 coins=1600 resolved=true unresolved="
+      ]
+    },
+    "r15_reference_trace": {
+      "add_coin_line": "365|20|add_coin|BustBartender|amount=1600 coin=0->1600",
+      "bytes_lf": 34063,
+      "entries": 568,
+      "extra_fix12_rows": [
+        "460|26|coin_flip_ui|BustPlayer|WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed",
+        "461|26|wait_delay|BustPlayer|WaitDelay=2.000000 IsFront=true",
+        "458|26|script|BustPlayer|CS_Battle_Lose async RemainLife=1"
+      ],
+      "hash": "aa251774ca587d40",
+      "overkill_lines": [
+        "82|5|overkill|Cheer|player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
+        "169|10|overkill|Cheer|player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4",
+        "255|15|overkill|Cheer|player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6",
+        "350|20|overkill|Cheer|player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120",
+        "447|26|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
+        "542|31|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
+      ],
+      "path": "analysis/gameplay/r15_full_round_trace.txt",
+      "recovered_basis": "BCS_ChobiCondition_FamOverkill 0x144d91550; IsFamOverkill 0x144df26b0; GetExcessAlcohol 0x144daa4d0; margin CDO +0xec=10; CalcVictoryCoinReward 0x144ded2b0 (base = 2*(player_intox + fam_intox) + 5*excess when excess >= 10, fam rule 1 MultiplyCostCoin x2 => 800*2=1600).",
+      "seed12345_bytes": 34063,
+      "seed12345_hash": "11582cb9482299e1",
+      "seed12345_sha256": "7cf876aa0ff883c40657a16b0c6ca859a58e09cd09106f5fb2aa00d0b6dc5a44",
+      "sha256": "bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2",
+      "ticks": 32,
+      "victory_coin_line": "364|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved="
+    },
+    "tool_pins_after": {
+      "ADD_COIN": {
+        "amount": 1600,
+        "coin_after": 1600,
+        "coin_before": 0
+      },
+      "P86_SEED12345_ENTRIES": 568,
+      "P86_SEED12345_HASH": "11582cb9482299e1",
+      "P86_SESSION_ENTRIES": 568,
+      "P86_SESSION_TICKS": 32,
+      "P86_SESSION_TRACE_HASH": "aa251774ca587d40",
+      "VICTORY_COIN": {
+        "base": 800,
+        "coins": 1600,
+        "resolved": "true",
+        "unresolved": ""
+      }
+    },
+    "why": "Integrated fix12 merge of a16 F3/F4 (+2 BustPlayer rows), a49 R2-1/R2-2 condition evaluation, a25 P03-C overkill wiring and a22 add_battle_xp; refreshed the stale mixed 562/566 pins to the actual integrated output 568 entries / aa251774ca587d40, playthrough 741 records / 100664 B / f18f77d0..."
+  },
   "fix12_p03c_refresh": {
     "audit_result": {
       "checks_passed": "79/79",
@@ -188,7 +286,7 @@
     "sha": "3249452b2fa56f4ab10db2e13459453a72c566f4"
   },
   "slice": "scoring/result transition verification in host playthrough trace; verify p86 scoring evidence matches p20 flow",
-  "status": "historical pre-p86 owner WIP trace audit (kept verbatim); current merged p95+fix12 P03-C trace re-audited PASS 79/79 in fix12_p03c_refresh",
+  "status": "historical pre-p86 owner WIP trace audit (kept verbatim); fix12_p03c_refresh is the historical a25 P03-C-only snapshot kept for provenance; current integrated fix12 pins (568 / aa251774ca587d40, 741 / f18f77d0...) are re-audited PASS 79/79 in fix12_integrated_refresh",
   "task": "p20",
   "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
   "tool_audit_version": "p20-agent47-scoring-flow-v1",
