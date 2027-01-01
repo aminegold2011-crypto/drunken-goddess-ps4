@@ -1,0 +1,75 @@
+{
+  "schema": "dgps4.p95.agent42.slice-regression.v1",
+  "generated_utc": "2027-01-01T00:25:00Z",
+  "auditor": "agent-42 (p95 helper, P95-17 slice-integration regression verifier)",
+  "candidate": {
+    "branch": "origin/agent-2/p95",
+    "commit": "a900566a502579624460917ada274978ec62195b",
+    "commit_utc": "2026-12-30T19:30:02Z",
+    "subject": "p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests",
+    "worktree": "C:/dgps4-a42/work/p95-candidate (detached)"
+  },
+  "original_cache": {
+    "root": "C:/dgps4-cache/original",
+    "exe": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_bytes": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "slice_ancestry": {
+    "p86": {"head": "3249452b", "ancestor": true, "slice_ahead": 0, "merge_base": "3249452b", "verdict": "MERGED"},
+    "p87": {"head": "385fbe40", "ancestor": false, "slice_ahead": 8, "merge_base": "c108c543", "files_same": 3, "files_differ": 38, "files_missing": 18, "verdict": "NOT_INTEGRATED"},
+    "p88": {"head": "b9c4a242", "ancestor": true, "slice_ahead": 0, "merge_base": "b9c4a242", "verdict": "MERGED"},
+    "p89": {"head": "890d7b8b", "ancestor": false, "slice_ahead": 8, "merge_base": "1297c60f", "unmerged_commit_files": 30, "files_same": 27, "files_differ": 0, "files_missing": 3, "note": "3 missing files only from reverted helper merge agent-42/help-p89 (p89 commit d580e24c); key p89 files SAME", "verdict": "CONTENT_PRESENT_ANCESTRY_DIFFERS"},
+    "p90": {"head": "ca30da08", "ancestor": true, "slice_ahead": 0, "merge_base": "ca30da08", "verdict": "MERGED"},
+    "p91": {"head": "6d4211a6", "ancestor": true, "slice_ahead": 0, "merge_base": "6d4211a6", "verdict": "MERGED"},
+    "p92": {"head": "078516f5", "ancestor": false, "slice_ahead": 6, "merge_base": "b4cdd43c", "p92_core_files_touched": 42, "p92_core_same": 20, "p92_core_differ": 7, "p92_core_missing": 15, "note": "missing verify_p28.py, agent16/entry_audit.py, verify_p91_entry.py, p28/p91 helper reports and 7 evidence logs; candidate ps4_entry.cpp blob 9d8061bd != p92 head blob 49e21e93", "verdict": "PARTIAL_NOT_AUDITED_ON_CANDIDATE"},
+    "p93": {"head": "a8fc9f2a", "ancestor": true, "slice_ahead": 0, "merge_base": "a8fc9f2a", "verdict": "MERGED_BUT_NO_FINAL_SINGLE_FILE_V21_ARTIFACT"},
+    "p94": {"head": "b4b9ec56", "ancestor": false, "slice_ahead": 3, "merge_base": "1297c60f", "unmerged_commit_files": 78, "files_same": 74, "files_differ": 4, "files_missing": 0, "note": "4 differing files superseded by later p90/p93 commits: docs/ps4/device_testing.md, docs/ps4/packaging.md, tools/ci/audit_repo.py, tools/ci/test_audit_repo.py", "verdict": "CONTENT_MOSTLY_PRESENT_ANCESTRY_DIFFERS"}
+  },
+  "checks": {
+    "clean_host_build": {"generator": "Ninja", "compiler": "g++ 14.2.0 MinGW-w64", "config": "Release", "std": 20, "steps": 655, "exit_code": 0},
+    "ctest": {"total": 197, "passed": 197, "failed": 0, "exit_code": 0},
+    "dg_ui_tests": {"passed": 122, "failed": 0, "total": 122, "exit_code": 0},
+    "dg_scoring_ui_tests": {"passed": 11, "failed": 0, "total": 11, "exit_code": 0},
+    "scoring_tests": {"dg_scoring_tests": "17/17", "dg_scoring_recovered_tests": "414/414 + 19/19", "dg_scoring_ui_recovered_tests": "2/2", "dg_scoring_ui_p16_agent29_tests": "10/10", "dg_scoring_ui_p16_agent7_crosscheck": "2/2", "all_exit_code": 0},
+    "dg_settings_ui_tests": {"passed": 15, "total": 15, "exit_code": 0},
+    "p06_search_rules_unittest": {"ran": 40, "result": "OK", "exit_code": 0},
+    "p88_ui_unittests": {"cmd": "python -m unittest tests.ui.test_p88_parity tests.ui.test_p88_capture_harness", "ran": 75, "skipped": 1, "result": "OK", "exit_code": 0},
+    "p88_parity_validate": {"exit_code": 1, "reason": "local C:/dgps4-cache/p88/originals cache absent; 2 errors (p49_boot_title, p49_late_flow originals dirs missing), 66 entries, 57 mapped, 9 no_port_scenario", "committed_evidence_sha256": "9ad5c993273db9b525a8222a8e83d445d64f4a7cd7af13e99a9309f65b7c543e", "matches_report_pin": true},
+    "tests_parity_discovery": {
+      "cmd": "python -m unittest discover -s tests\\parity -p \"test_*.py\" -v",
+      "ran": 309, "failures": 2, "errors": 1, "skipped": 4, "exit_code": 1,
+      "failing": [
+        "ERROR test_replays_execute_byte_identically_to_goldens (test_p16_agent38_parity.ManifestAndCorpusTests) - p16_agent38_emit.py:812 KeyError 'coins'",
+        "FAIL test_separate_manifest_gate_passes_with_documented_coverage_gaps (test_p16_agent38_parity.ManifestAndCorpusTests) - rc 1 != 0",
+        "FAIL test_write_corpus_regenerates_committed_files_byte_for_byte (test_p16_agent38_parity.ManifestAndCorpusTests) - rc 1 != 0 (same KeyError)"
+      ],
+      "root_cause": "candidate commit ed674676 updated tools/gameplay/p06_search_rules_oracle.py advance_challenge_rounds() with native gate (win+1)+N<=required_wins; second skip_5 call now correctly returns ok=false without 'coins', so tools/parity/p16_agent38_emit.py:812 fails; tools/parity/p16_agent38_goldens/* were not regenerated (last touched 1bf630fa 12:44Z, before 18:54Z oracle update)"
+    },
+    "p20_playthrough": {
+      "fresh_trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "committed_golden_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "check_golden_exit": 1,
+      "records": 732, "bytes": 99102,
+      "differing_records": 3,
+      "indices": [723, 727, 731],
+      "save_size": [5752, 4623],
+      "save_sha256": ["7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7", "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"],
+      "note": "same drift as agent-31: ed674676 native search placement reduces GameData.sav SearchState.SoulAssignments 12->3; committed p20 trace/golden/docs pins stale"
+    },
+    "strict_wave5_no_placeholders": {"cmd": "python tools\\ci\\check_wave5_no_placeholders.py --root . --strict", "result": "PASS", "blockers": 0, "warnings": 0, "files_scanned": 290, "exit_code": 0},
+    "p77_placeholder_ratchet_gate": {"cmd": "python tools\\qa\\placeholder_scan.py --root . --gate --strict-stale --baseline analysis\\placeholder_scan.json", "exit_code": 1, "baseline_findings": 554, "current_findings": 522, "new": 28, "stale": 60, "note": "p90 reports PASS new=0 stale=0 on p90 branch; candidate post-p90 merges/commits (p86/p16 search/p95) broke ratchet; baseline refresh required"},
+    "parity_gate_require_original": {"cmd": "python tools\\parity\\run_parity.py gate --require-original", "exit_code": 0, "gate_passed": 6, "gate_failed": 0, "original_loaded": 3, "synthetic_replayed": 6, "coverage_gaps": 0, "note": "proves corpus/schema/synthetic replay only; p89 reports ORIGINAL_PARITY_GAP 0/6 exact-profile diffs, 0/6 semantic matches"},
+    "manifest_sha256": {"path": "tools/parity/goldens/manifest.json", "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400", "bytes": 10278, "matches_p89_report_pin": true},
+    "release_gate": {"cmd": "python tools\\ps4\\release_gate\\release_gate.py --root . --evidence-dir analysis\\release_gate\\final --tree-label \"agent-42 p95 slice audit a900566a\" --json-out <tmp> --quiet", "exit_code": 2, "status": "BLOCKED", "release_ready": false, "host_checks_passed": false, "blockers": 15, "console_gates_pass": 0, "console_gates_pending": 12, "tree_head": "a900566a502579624460917ada274978ec62195b", "dirty": false},
+    "release_truth_gate": {"cmd": "python tools\\ci\\release_truth_gate.py --root . --with-device-selftest --tree-label \"agent-42 p95 slice audit\"", "exit_code": 3, "result": "PENDING 12/12 gates, 0 verified PASS"},
+    "verify_p30_release_reference": {"cmd": "python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis\\bundle_v2", "exit_code": 0, "result": "PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0"},
+    "reports_present_on_candidate": {"reports/tasks/p87.md": false, "reports/tasks/p93.md": false, "reports/tasks/p95.md": false},
+    "p93_v21_evidence": {"file": "reports/evidence/p93/verify_p30_release_v21_artifact.json", "verdict": "PASS", "checks_passed": 161, "expected_pkg_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e", "note": "split-release 2-part artifact from old base (chat: agent-55/35/29); not single-file v2.1, not built from a900566a; final fixed ELF must be f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208 (not be81fbd2)"}
+  },
+  "verdict": {
+    "signoff": "BLOCKED",
+    "release_ready": false,
+    "summary": "Candidate a900566a builds cleanly (655 steps) and passes ctest 197/197 + p90 UI/scoring tests, but slice integration is incomplete: p87 NOT integrated (18 missing/38 differ), p92 missing 15 p92-core files incl strict entry audit tools and candidate ps4_entry differs from p92 audited head, p16 search oracle update broke 3 tests/parity p16_agent38 tests, p20 golden stale, p77 ratchet gate broken (28 new/60 stale), p87/p93/p95 reports absent, no final single-file v2.1 PKG from candidate head and 12/12 console gates PENDING."
+  }
+}
