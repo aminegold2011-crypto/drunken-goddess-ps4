@@ -1,0 +1,5054 @@
+{
+  "schema": "dgps4.fam-runtime.v1",
+  "generator": "tools/gameplay/build_fam_runtime_manifest.py",
+  "generator_version": "1.0.0",
+  "source_schema": "dgps4.fam-animations.v1",
+  "source": {
+    "path": "fam_animations.json",
+    "bytes": 3088333,
+    "sha256": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c"
+  },
+  "headline": {
+    "selected_packages_union": 786,
+    "main_assets": 537,
+    "all_event_scripts": 189,
+    "trick_assets": 29,
+    "audio_assets": 52,
+    "animation_das": 72,
+    "media_backed_das": 62,
+    "flipbook_backed_das": 10,
+    "movies": 54,
+    "flipbooks": 30,
+    "sprites": 158,
+    "textures": 186,
+    "mouth_clips": 11,
+    "chooser_tables": 2,
+    "event_scripts_with_script": 126,
+    "relevant_scripts": 45,
+    "script_command_exports": 6054,
+    "trick_skill_items": 19,
+    "trick_cutin_entries": 9,
+    "audio_waves": 52
+  },
+  "characters": {
+    "rig_asset": "/Game/Bacchus/Gameplay/Character/Fam/BP_BT0000",
+    "character_types": [
+      "A",
+      "B",
+      "C"
+    ],
+    "root_relative_location": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 170.0
+    },
+    "root_relative_scale": {
+      "x": 0.075,
+      "y": 0.075,
+      "z": 0.075
+    },
+    "flipbook_front_rotation_yaw": -90.0,
+    "flipbook_back_rotation_yaw": -90.0,
+    "movie_plane_relative_location": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 170.0
+    },
+    "movie_plane_relative_rotation": {
+      "pitch": 0.0,
+      "yaw": -90.0,
+      "roll": 90.0
+    },
+    "movie_plane_relative_scale": {
+      "x": 2.816,
+      "y": 1.584,
+      "z": 5.28
+    },
+    "lip_sync_mouth_table": "DA_FamMouthTable",
+    "mouth_clip_count": 11,
+    "mouth_clip_names": [
+      "STANDBY_A_TYPEA_01",
+      "STANDBY_A_TYPEA_02",
+      "STANDBY_A_TYPEA_04",
+      "STANDBY_A_TYPEA_05",
+      "STANDBY_A_TYPEA_06",
+      "STANDBY_A_TYPEA_08",
+      "STANDBY_A_TYPEA_09",
+      "STANDBY_A_TYPEA_10",
+      "STANDBY_A_TYPEA_13",
+      "STANDBY_A_TYPEA_03",
+      "CHEERS_A_TYPEA_Still"
+    ],
+    "alcohol_max": 15,
+    "level_up_threshold": 5,
+    "level_up_threshold_offset_max": 2,
+    "media_players": [
+      "MP_MainGame_Fam_00",
+      "MP_MainGame_Fam_01"
+    ]
+  },
+  "animations": [
+    {
+      "name": "DA_FamAnim_Bow_A_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Bow/DA_FamAnim_Bow_A_01",
+      "phase": "Bow",
+      "phase_key": "bow",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_BOW_A",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.416667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Cheer_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Cheer/DA_FamAnim_Cheer_A_00",
+      "phase": "Cheer",
+      "phase_key": "cheer",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_CHEERS_A_TYPEA",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Cheer_A_00_1frame",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Cheer/DA_FamAnim_Cheer_A_00_1frame",
+      "phase": "Cheer",
+      "phase_key": "cheer",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": "1frame",
+      "backend": "media",
+      "media_source": "T_FAM_CHEERS_A_TYPEA_Still",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_da_disabled",
+      "loop_raw": "Disabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.25,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Cheer_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Cheer/DA_FamAnim_Cheer_B_00",
+      "phase": "Cheer",
+      "phase_key": "cheer",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_CHEERS_A_TYPEB",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 1.291667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Cheer_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Cheer/DA_FamAnim_Cheer_C_00",
+      "phase": "Cheer",
+      "phase_key": "cheer",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_CHEERS_A_TYPEC_01",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 1.291667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Offset_C",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "offset_z": 20.0
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Cheer_C_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Cheer/DA_FamAnim_Cheer_C_01",
+      "phase": "Cheer",
+      "phase_key": "cheer",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_CHEERS_A_TYPEC_02",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 3.416667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Drink_A_Key",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_A_Key",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Key",
+      "character_type": "A",
+      "sequence_index": null,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_KEY",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_da_disabled",
+      "loop_raw": "Disabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.875,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Drink_Final_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Final_C_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Final",
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_TYPEC_02",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 4.333333,
+      "script": {
+        "name": "CS_FamAnim_Drink_Final_C_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Final_C_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_DrinkStrong_C_C"
+        },
+        {
+          "class": "BP_FamAnim_Timeline_C",
+          "curve_vector": "CurveVector_FamAnim_DrinkStrong",
+          "loop": true,
+          "keep_alive": true
+        },
+        {
+          "class": "BCS_FamAnimationObject_DisplayTransform",
+          "start_time": 4.1,
+          "blend_in_time": 0.0,
+          "scale_multiplier": 1.2,
+          "offset_x": 0.0,
+          "offset_y": -5.0,
+          "offset_z": -12.0,
+          "bring_to_front": true,
+          "keep_alive": true
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Drink_Strong_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Strong_A_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Strong",
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_TYPEA_02",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 3.583333,
+      "script": {
+        "name": "CS_FamAnim_Drink_Strong_A_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_A_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_RunEventScript_C",
+          "event_script": "DA_EventScript_FamAnim_Drink_Strong"
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Drink_Strong_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Strong_B_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Strong",
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_B_TYPEA_02",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.916667,
+      "script": {
+        "name": "CS_FamAnim_Drink_Strong_B_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_B_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_RunEventScript_C",
+          "event_script": "DA_EventScript_FamAnim_Drink_Strong"
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Drink_Strong_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Strong_C_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Strong",
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_TYPEC_02",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 4.333333,
+      "script": {
+        "name": "CS_FamAnim_Drink_Strong_C_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_C_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_DrinkStrong_C_C"
+        },
+        {
+          "class": "BP_FamAnim_Timeline_C",
+          "curve_vector": "CurveVector_FamAnim_DrinkStrong",
+          "loop": true,
+          "keep_alive": true
+        },
+        {
+          "class": "BCS_FamAnimationObject_DisplayTransform",
+          "start_time": 4.1,
+          "blend_in_time": 0.0,
+          "scale_multiplier": 1.2,
+          "offset_x": 0.0,
+          "offset_y": -5.0,
+          "offset_z": -12.0,
+          "bring_to_front": true,
+          "keep_alive": true
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Drink_Weak_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Weak_A_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Weak",
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_TYPEA_01",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 3.291667,
+      "script": {
+        "name": "CS_FamAnim_Drink_Weak_A_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_A_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Drink_Weak_A_00_NoVoice",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Weak_A_00_NoVoice",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Weak",
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": "NoVoice",
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_TYPEA_01",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 3.291667,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Drink_Weak_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Weak_B_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Weak",
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_B_TYPEA_01",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.625,
+      "script": {
+        "name": "CS_FamAnim_Drink_Weak_B_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_B_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Drink_Weak_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Drink/DA_FamAnim_Drink_Weak_C_00",
+      "phase": "Drink",
+      "phase_key": "drink",
+      "variant": "Weak",
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_DRINK_A_TYPEC_01",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 3.5,
+      "script": {
+        "name": "CS_FamAnim_Drink_Weak_C_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_C_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Timeline_C",
+          "curve_vector": "CurveVector_FamAnim_DrinkStrong",
+          "loop": true,
+          "keep_alive": true
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Event_010_00",
+      "package_path": "/Game/Bacchus/EventScript/Event/EVENT_010/DA_FamAnim_Event_010_00",
+      "phase": "Event_010",
+      "phase_key": "event_010",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_PUKE_A_02_FRONT_Event_010_00",
+        "back": "PF_FAM_PUKE_A_02_BACK_Event_010_00",
+        "loop": false,
+        "keep_loaded": false,
+        "front_frames": 1,
+        "back_frames": 1,
+        "front_duration_seconds": 0.041667,
+        "back_duration_seconds": 0.041667
+      },
+      "loop": false,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": false,
+      "reopen_on_replay": null,
+      "duration_seconds": 0.041667,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Offset_C",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "offset_z": 5.0
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Event_010_01",
+      "package_path": "/Game/Bacchus/EventScript/Event/EVENT_010/DA_FamAnim_Event_010_01",
+      "phase": "Event_010",
+      "phase_key": "event_010",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_PUKE_A_02_FRONT_Event_010_01",
+        "back": "PF_FAM_PUKE_A_02_BACK_Event_010_01",
+        "loop": false,
+        "keep_loaded": false,
+        "front_frames": 1,
+        "back_frames": 1,
+        "front_duration_seconds": 0.041667,
+        "back_duration_seconds": 0.041667
+      },
+      "loop": false,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": false,
+      "reopen_on_replay": null,
+      "duration_seconds": 0.041667,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Offset_C",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "offset_z": 5.0
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Event_010_02",
+      "package_path": "/Game/Bacchus/EventScript/Event/EVENT_010/DA_FamAnim_Event_010_02",
+      "phase": "Event_010",
+      "phase_key": "event_010",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 2,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_PUKE_A_02_FRONT_Event_010_02",
+        "back": "PF_FAM_PUKE_A_02_BACK_Event_010_02",
+        "loop": false,
+        "keep_loaded": false,
+        "front_frames": 27,
+        "back_frames": 27,
+        "front_duration_seconds": 1.125,
+        "back_duration_seconds": 1.125
+      },
+      "loop": false,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": false,
+      "reopen_on_replay": null,
+      "duration_seconds": 1.125,
+      "script": {
+        "name": "CS_EVENT_010_01",
+        "package_path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_01"
+      },
+      "referenced_by_script_path": true,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Offset_C",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "offset_z": 5.0
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Idle_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_A_00",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_01",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_A_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_A_01",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_02",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_A_02",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_A_02",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 2,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_03",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_A_03",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_A_03",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 3,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_04",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_A_04",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_A_04",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 4,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_05",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_B_00",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEB_01",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_B_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_B_01",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEB_02",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.5,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_01",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_01",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.25,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Timeline_C",
+          "curve_vector": "CurveVector_FamAnim_Idle_C_01",
+          "loop": true,
+          "keep_alive": true
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_02",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_02",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 2,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_STANDBY_A_TYPEC_02_FRONT",
+        "back": "PF_FAM_STANDBY_A_TYPEC_02_BACK",
+        "loop": true,
+        "keep_loaded": true,
+        "front_frames": 6,
+        "back_frames": 6,
+        "front_duration_seconds": 0.4,
+        "back_duration_seconds": 0.4
+      },
+      "loop": true,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": true,
+      "reopen_on_replay": null,
+      "duration_seconds": 0.4,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_03",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_03",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 3,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_03",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.25,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_04",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_04",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 4,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_04",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.958333,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_05",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_05",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 5,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_05",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_06",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_06",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 6,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_06",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_da_disabled",
+      "loop_raw": "Disabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.791667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_06_Loop",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_06_Loop",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 6,
+      "suffix": "Loop",
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_06",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.791667,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Idle_C_07",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/DA_FamAnim_Idle_C_07",
+      "phase": "Idle",
+      "phase_key": "idle",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 7,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_07",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Puke_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Puke/DA_FamAnim_Puke_00",
+      "phase": "Puke",
+      "phase_key": "puke",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_PUKE_A_01_FRONT",
+        "back": "PF_FAM_PUKE_A_01_BACK",
+        "loop": false,
+        "keep_loaded": false,
+        "front_frames": 33,
+        "back_frames": 33,
+        "front_duration_seconds": 1.375,
+        "back_duration_seconds": 1.375
+      },
+      "loop": false,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": false,
+      "reopen_on_replay": null,
+      "duration_seconds": 1.375,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Offset_C",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "offset_z": 5.0
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Puke_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Puke/DA_FamAnim_Puke_01",
+      "phase": "Puke",
+      "phase_key": "puke",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_PUKE_A_02_FRONT",
+        "back": "PF_FAM_PUKE_A_02_BACK",
+        "loop": false,
+        "keep_loaded": false,
+        "front_frames": 37,
+        "back_frames": 37,
+        "front_duration_seconds": 1.541667,
+        "back_duration_seconds": 1.541667
+      },
+      "loop": false,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": false,
+      "reopen_on_replay": null,
+      "duration_seconds": 1.541667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": [
+        {
+          "class": "BP_FamAnim_Offset_C",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "offset_z": 5.0
+        }
+      ]
+    },
+    {
+      "name": "DA_FamAnim_Puke_02",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Puke/DA_FamAnim_Puke_02",
+      "phase": "Puke",
+      "phase_key": "puke",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 2,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_PUKE_A_03",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Puke_03",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Puke/DA_FamAnim_Puke_03",
+      "phase": "Puke",
+      "phase_key": "puke",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 3,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_PUKE_A_04",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 4.958333,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Puke_04",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Puke/DA_FamAnim_Puke_04",
+      "phase": "Puke",
+      "phase_key": "puke",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 4,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_PUKE_A_05",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Puke_05",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Puke/DA_FamAnim_Puke_05",
+      "phase": "Puke",
+      "phase_key": "puke",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 5,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_PUKE_A_06",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 5.5,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_A_00",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_RESULT_A_TYPEA_02",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.541667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_A_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_A_01",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "FP_FAM_RESULT_A_TYPEA_01_FRONT",
+        "back": "FP_FAM_RESULT_A_TYPEA_01_BACK",
+        "loop": true,
+        "keep_loaded": false,
+        "front_frames": 20,
+        "back_frames": 20,
+        "front_duration_seconds": 0.833333,
+        "back_duration_seconds": 0.833333
+      },
+      "loop": true,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": true,
+      "reopen_on_replay": null,
+      "duration_seconds": 0.833333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_B_00",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_RESULT_A_TYPEB_02",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.541667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_B_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_B_01",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "FP_FAM_RESULT_A_TYPEB_01_FRONT",
+        "back": "FP_FAM_RESULT_A_TYPEB_01_BACK",
+        "loop": true,
+        "keep_loaded": false,
+        "front_frames": 20,
+        "back_frames": 20,
+        "front_duration_seconds": 1.333333,
+        "back_duration_seconds": 1.333333
+      },
+      "loop": true,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": true,
+      "reopen_on_replay": null,
+      "duration_seconds": 1.333333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_C_00",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_RESULT_A_TYPEC",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.958333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_C_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_C_01",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "FP_FAM_RESULT_A_TYPEC_01_FRONT",
+        "back": "FP_FAM_RESULT_A_TYPEC_01_BACK",
+        "loop": true,
+        "keep_loaded": false,
+        "front_frames": 4,
+        "back_frames": 4,
+        "front_duration_seconds": 0.266667,
+        "back_duration_seconds": 0.266667
+      },
+      "loop": true,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": true,
+      "reopen_on_replay": null,
+      "duration_seconds": 0.266667,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Result_Final_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Result/DA_FamAnim_Result_Final_C_00",
+      "phase": "Result",
+      "phase_key": "result",
+      "variant": "Final",
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEC_07",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 1.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_01",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_01",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_02",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_02",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 2,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_02",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_03",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_03",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 3,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_03",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_04",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_04",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 4,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_04",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_05",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_05",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 5,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_05",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_06",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_06",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 6,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_06",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_07",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_07",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 7,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_07",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_08",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_08",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 8,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_08",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_09",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_09",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 9,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_09",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_10",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_10",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 10,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_10",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_11",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_11",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 11,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_11",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_12",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_12",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 12,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_12",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_13",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_13",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 13,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_13",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_14",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_14",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 14,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_14",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_15",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_15",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 15,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_15",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": true,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_CLOSE",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_CLOSE",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": null,
+      "suffix": "CLOSE",
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_CLOSE",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.083333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_STANDBY_A_TYPEA_MABATAKI",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Idle/Standby/DA_FamAnim_STANDBY_A_TYPEA_MABATAKI",
+      "phase": "STANDBY",
+      "phase_key": "standby",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": null,
+      "suffix": "MABATAKI",
+      "backend": "media",
+      "media_source": "T_FAM_STANDBY_A_TYPEA_MABATAKI",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 2.0,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Shuffle_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Shuffle/DA_FamAnim_Shuffle_A_00",
+      "phase": "Shuffle",
+      "phase_key": "shuffle",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_SHUFFLE_A_TYPEB",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.958333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Suggest_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Suggest/DA_FamAnim_Suggest_A_00",
+      "phase": "Suggest",
+      "phase_key": "suggest",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_SUGGEST_A_TYPEA",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 0.583333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Suggest_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Suggest/DA_FamAnim_Suggest_B_00",
+      "phase": "Suggest",
+      "phase_key": "suggest",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_SUGGEST_A_TYPEB",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 0.583333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Suggest_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Suggest/DA_FamAnim_Suggest_C_00",
+      "phase": "Suggest",
+      "phase_key": "suggest",
+      "variant": null,
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_SUGGEST_A_TYPEC",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": true,
+      "duration_seconds": 0.583333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Suggest_Yes_A_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Suggest/DA_FamAnim_Suggest_Yes_A_00",
+      "phase": "Suggest",
+      "phase_key": "suggest",
+      "variant": "Yes",
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_YES_A_TYPEA",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.333333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Suggest_Yes_B_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Suggest/DA_FamAnim_Suggest_Yes_B_00",
+      "phase": "Suggest",
+      "phase_key": "suggest",
+      "variant": "Yes",
+      "character_type": "B",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_YES_A_TYPEB",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.333333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Suggest_Yes_C_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Suggest/DA_FamAnim_Suggest_Yes_C_00",
+      "phase": "Suggest",
+      "phase_key": "suggest",
+      "variant": "Yes",
+      "character_type": "C",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_YES_A_TYPEC",
+      "flipbook": null,
+      "loop": false,
+      "loop_source": "media_player_setting_unresolved",
+      "loop_raw": "UseMediaPlayerSetting",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.333333,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Win_00",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Win/DA_FamAnim_Win_00",
+      "phase": "Win",
+      "phase_key": "win",
+      "variant": null,
+      "character_type": "A",
+      "sequence_index": 0,
+      "suffix": null,
+      "backend": "flipbook",
+      "media_source": null,
+      "flipbook": {
+        "front": "PF_FAM_WIN_A_TYPEA_FRONT",
+        "back": "PF_FAM_WIN_A_TYPEA_BACK",
+        "loop": false,
+        "keep_loaded": false,
+        "front_frames": 32,
+        "back_frames": 32,
+        "front_duration_seconds": 1.333333,
+        "back_duration_seconds": 1.333333
+      },
+      "loop": false,
+      "loop_source": "flipbook_b_looping",
+      "loop_raw": false,
+      "reopen_on_replay": null,
+      "duration_seconds": 1.333333,
+      "script": {
+        "name": "CS_FamAnim_Win_00",
+        "package_path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Win_00"
+      },
+      "referenced_by_script_path": false,
+      "modifiers": []
+    },
+    {
+      "name": "DA_FamAnim_Win_01",
+      "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Win/DA_FamAnim_Win_01",
+      "phase": "Win",
+      "phase_key": "win",
+      "variant": null,
+      "character_type": "B",
+      "sequence_index": 1,
+      "suffix": null,
+      "backend": "media",
+      "media_source": "T_FAM_WIN_A_TYPEB",
+      "flipbook": null,
+      "loop": true,
+      "loop_source": "media_da_enabled",
+      "loop_raw": "Enabled",
+      "reopen_on_replay": false,
+      "duration_seconds": 0.5,
+      "script": null,
+      "referenced_by_script_path": false,
+      "modifiers": []
+    }
+  ],
+  "media_sources": [
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_01",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_01.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1173679,
+      "sha256": "c77b64ebd81599fdf07ed79bc882a9ba220524251fcc00e083448c8a9cc632ed",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_02",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1159096,
+      "sha256": "712aa5a0bb424fed6dff69be674c2daac3603bd558a1ed2c46e712c0eeef584b",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_03",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_03.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1171285,
+      "sha256": "5fb7627a7a7e55b16e00fce00ce4042704ebe5ffaa7ec6f84691815ba695c4b5",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_04",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_04.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1177780,
+      "sha256": "a206a26248aca9d319adf0a31e3031dab1c3db04c29641143a95c769b7546414",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_05",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_05.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1163532,
+      "sha256": "3db242294c66b1c257a5f64e604d0c417f8ace22bc2ad788b6f60c05612f028f",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_06",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_06.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1154477,
+      "sha256": "6382c2179cab7aca2462783e67aff6926a22691e86234796e4a9817b8b71e7c0",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_07",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_07.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1175997,
+      "sha256": "16807239bcbaf6be2f980153cadde498333eb3ee8027a9059d824d7b2f361173",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_08",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_08.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1153131,
+      "sha256": "feb3d96ce6bc100b949e8a5ef5656a42d3b93c1e76ba3f0a2cad67abd78ef5a0",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_09",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_09.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1172375,
+      "sha256": "3a52f824a11631b9ec060e6e92cb7fef58b27405d73d378eddcdab55fe4c6a53",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_10",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_10.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1163172,
+      "sha256": "8adf64d37391d9cbf624c67cae28128dff681386f048143b8ef169b4ead69ef3",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_11",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_11.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1173026,
+      "sha256": "af1cb7cafd478d926ae305a2de7f73b1a8703c588836e1842edb24eb6272e895",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_12",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_12.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1159482,
+      "sha256": "1a526e63742e14280740be0849ad0f063905eeaf6fe94522fd27edde06cadde7",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_13",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_13.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1164650,
+      "sha256": "32c6b798b5d3d4e25a45c285beb9f3c72c1170fe55eda30f816a6fc20d4914d0",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_14",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_14.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1165009,
+      "sha256": "6847ded76f0e4ddc681f5a438386474308b615c0f8b4f0a9d77d43ad0576335e",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_15",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_15.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1153097,
+      "sha256": "b158f87f2012b52e7bc7bc490d37d3b90cc217e919a323166426aacf5e7270fe",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_CLOSE",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_CLOSE.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 2,
+      "duration_seconds": 0.083333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 119088,
+      "sha256": "17b30a96ab8f9c8be579d5c3898568c3016e600568b8380e321d1cca2c43b887",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_MABATAKI",
+      "file_path": "./Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 48,
+      "duration_seconds": 2.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1224923,
+      "sha256": "6e6e557340fda60ded6d0ec7635881f0d0b9ca26b8eff38176911fac215422b3",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_BOW_A",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_BOW_A.mp4",
+      "mp4_filename": "T_FAM_BOW_A.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 34,
+      "duration_seconds": 1.416667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1337362,
+      "sha256": "42b292570dba8ed3664143f6a87f84f7f9d69f36887d70105a215ad14e30ee5b",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEA",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA.mp4",
+      "mp4_filename": "T_FAM_CHEERS_A_TYPEA.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 24,
+      "duration_seconds": 1.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 872272,
+      "sha256": "a88c02d55c54de1ab9bca417d79ec77bd3e84386e58d08adddef8a68ec39f331",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEA_Still",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4",
+      "mp4_filename": "T_FAM_CHEERS_A_TYPEA_Still.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 6,
+      "duration_seconds": 0.25,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 167588,
+      "sha256": "2a28e738437ea39148df265239034e9d9606282e924cca81ffe7bf46868517bb",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEB",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEB.mp4",
+      "mp4_filename": "T_FAM_CHEERS_A_TYPEB.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 31,
+      "duration_seconds": 1.291667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1694745,
+      "sha256": "8569671be825334532f68ac3a2fdae95fcb1cabb0e108d6c2894c519acc937cc",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEC_01",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_01.mp4",
+      "mp4_filename": "T_FAM_CHEERS_A_TYPEC_01.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 31,
+      "duration_seconds": 1.291667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 736539,
+      "sha256": "39408cbabea623a08bdbf479ea0fa20df4595279e001834c3b3b4ea676296252",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEC_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_02.mp4",
+      "mp4_filename": "T_FAM_CHEERS_A_TYPEC_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 82,
+      "duration_seconds": 3.416667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 2168780,
+      "sha256": "744596e0f823c507e2606ee7454d4baa83d7b2f612297c569b103a69189236f3",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_A_KEY",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_A_KEY.mp4",
+      "mp4_filename": "T_FAM_DRINK_A_KEY.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 69,
+      "duration_seconds": 2.875,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1745972,
+      "sha256": "59ea48dd7ed1aee49947b074c3c7dfa1c713d98f73816e1e953c77ff032dbf60",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEA_01",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_01.mp4",
+      "mp4_filename": "T_FAM_DRINK_A_TYPEA_01.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 79,
+      "duration_seconds": 3.291667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1665921,
+      "sha256": "8774ff1e404065ee8c629aa94dafd0ab46c52ae5c08b8b97477d77e887fa382b",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEA_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_02.mp4",
+      "mp4_filename": "T_FAM_DRINK_A_TYPEA_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 86,
+      "duration_seconds": 3.583333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 3004057,
+      "sha256": "0e2d0940d804cb224689e716f714352b48edf74318aa32b2c51c157525ac26e2",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEC_01",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_01.mp4",
+      "mp4_filename": "T_FAM_DRINK_A_TYPEC_01.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 84,
+      "duration_seconds": 3.5,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 2141252,
+      "sha256": "d7405d8f010600f106c149807281db5dd65b4858690e29c95cf7563909b262cf",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEC_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_02.mp4",
+      "mp4_filename": "T_FAM_DRINK_A_TYPEC_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 104,
+      "duration_seconds": 4.333333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 4298431,
+      "sha256": "6771c1e090c5ae4bfc1c699240aa325c083389fe338404c9e3b2ace99d50b24d",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_B_TYPEA_01",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_01.mp4",
+      "mp4_filename": "T_FAM_DRINK_B_TYPEA_01.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 63,
+      "duration_seconds": 2.625,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1632619,
+      "sha256": "eb7adb8881b8b7bf28a4a0e8eb69ca00253f47dc29768192714be810356de29a",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_DRINK_B_TYPEA_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_02.mp4",
+      "mp4_filename": "T_FAM_DRINK_B_TYPEA_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 70,
+      "duration_seconds": 2.916667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 3339472,
+      "sha256": "70384216a55a1fa97af40c4ee635f2353c6d1557177910931eb70490ed633929",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_PUKE_A_03",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_PUKE_A_03.mp4",
+      "mp4_filename": "T_FAM_PUKE_A_03.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 24,
+      "duration_seconds": 1.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 801813,
+      "sha256": "3c9dba5e4e8649fb62936592d9371b63e8cbb6e531cb757e28882e083b17f75b",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_PUKE_A_04",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_PUKE_A_04.mp4",
+      "mp4_filename": "T_FAM_PUKE_A_04.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 119,
+      "duration_seconds": 4.958333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 5667964,
+      "sha256": "3a70791d9f99ea7a4a966014cef5054b0d0c6dd6847aab8aa543b5ffc93dc04f",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_PUKE_A_05",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_PUKE_A_05.mp4",
+      "mp4_filename": "T_FAM_PUKE_A_05.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 24,
+      "duration_seconds": 1.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1397664,
+      "sha256": "513c5bed017805d902978691736f1389d69b4dc31cd89d501becdb0a4f26b4c0",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_PUKE_A_06",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_PUKE_A_06.mp4",
+      "mp4_filename": "T_FAM_PUKE_A_06.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 132,
+      "duration_seconds": 5.5,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 6652345,
+      "sha256": "6afe502c1bd64b13fa3e075e8f9f30897cb13dc0704519da7bcda9c2fd5b477a",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_RESULT_A_TYPEA_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEA_02.mp4",
+      "mp4_filename": "T_FAM_RESULT_A_TYPEA_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 13,
+      "duration_seconds": 0.541667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 657395,
+      "sha256": "5a88cc69cd871a0362537ef8ecbe5fbae70b7d4b737c588456b55e84c00b92bd",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_RESULT_A_TYPEB_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEB_02.mp4",
+      "mp4_filename": "T_FAM_RESULT_A_TYPEB_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 13,
+      "duration_seconds": 0.541667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 662842,
+      "sha256": "41645e1d015a57ddbe405441c05576ec45f5d50e19712c5af463f6419cc2b8ce",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_RESULT_A_TYPEC",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEC.mp4",
+      "mp4_filename": "T_FAM_RESULT_A_TYPEC.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 23,
+      "duration_seconds": 0.958333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1248177,
+      "sha256": "095e44872a298e704f4e9fb33511654ad62543b78ae866ad9034fcd2c37fcfc7",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_RULE_CUTIN",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+      "mp4_filename": "T_FAM_RULE_CUTIN.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 42,
+      "duration_seconds": 1.749958,
+      "profile_level": "Main@L4.2",
+      "pixel_format": "yuv420p",
+      "bytes": 653707,
+      "sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+      "has_audio": false,
+      "audio_streams": 0,
+      "faststart": false,
+      "ps4_action": "remux_faststart",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_SHUFFLE_A_TYPEB",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_SHUFFLE_A_TYPEB.mp4",
+      "mp4_filename": "T_FAM_SHUFFLE_A_TYPEB.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 23,
+      "duration_seconds": 0.958333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 386738,
+      "sha256": "4dbe4eb3af2cea12b2513877dae5e3a98adf890f02094dbf4fb08efbdd17b671",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEB_01",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEB.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 24,
+      "duration_seconds": 1.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 969718,
+      "sha256": "44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": true
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEB_02",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_02.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEB_02.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 12,
+      "duration_seconds": 0.5,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 616555,
+      "sha256": "a1ed7ff216484ef40310b819bd916663a215ec0c124a29127e521f353183631a",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_01",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_01.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEC_01.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 6,
+      "duration_seconds": 0.25,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 181107,
+      "sha256": "3d593767e357f879e62d237103d6cd12418b8ed5c26d549960ef40d5fac2e9a4",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_03",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_03.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEC_03.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 6,
+      "duration_seconds": 0.25,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 240028,
+      "sha256": "1ab84de1f6a5b087b90cea949ba39ffee851d27058f9f21b84accd9f50f4cf6a",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_04",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_04.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEC_04.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 47,
+      "duration_seconds": 1.958333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 1458898,
+      "sha256": "5231e9d746a703b7083590a3050088c8c60e2fafdc70456c4e33bb6b2fdb9c89",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_05",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_05.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEC_05.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 24,
+      "duration_seconds": 1.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 283240,
+      "sha256": "b03ad888834b99a5f03d4a3fa5fdef47537b9d47c8141b1968b1f4cc5b66845d",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_06",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_06.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEC_06.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 19,
+      "duration_seconds": 0.791667,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 226454,
+      "sha256": "afbd447ee9a35be3d18b24176c191299e4bd22714c9f46a9e861098f83828f2f",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_07",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+      "mp4_filename": "T_FAM_STANDBY_A_TYPEC_07.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 24,
+      "duration_seconds": 1.0,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 445146,
+      "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_SUGGEST_A_TYPEA",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEA.mp4",
+      "mp4_filename": "T_FAM_SUGGEST_A_TYPEA.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 14,
+      "duration_seconds": 0.583333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 709064,
+      "sha256": "d524beb303ccfd04515a1fc4359d1364e22aa1dd545e3bf2b7a138987822070a",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_SUGGEST_A_TYPEB",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEB.mp4",
+      "mp4_filename": "T_FAM_SUGGEST_A_TYPEB.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 14,
+      "duration_seconds": 0.583333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 703331,
+      "sha256": "ac0b8899b035db4d5cfc0c45537453a451f559a1f27ab090b6bebfc9d45773db",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_SUGGEST_A_TYPEC",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEC.mp4",
+      "mp4_filename": "T_FAM_SUGGEST_A_TYPEC.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 14,
+      "duration_seconds": 0.583333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 724570,
+      "sha256": "2ae894c2eac8229d55550e971a094c6cd4893e5277b915dfe8fc896bf64ab1ad",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_WIN_A_TYPEB",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_WIN_A_TYPEB.mp4",
+      "mp4_filename": "T_FAM_WIN_A_TYPEB.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 12,
+      "duration_seconds": 0.5,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 596718,
+      "sha256": "ea65e16e4970bb07ec9b63b5f0ee4b80330f55c3f7b9097df2b089acdfbc9c59",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_YES_A_TYPEA",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_YES_A_TYPEA.mp4",
+      "mp4_filename": "T_FAM_YES_A_TYPEA.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 8,
+      "duration_seconds": 0.333333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 505347,
+      "sha256": "de40e2c7e154a76cbc826eb31e6aab7235521dfe39063968bb94e2a3c4328dd9",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_YES_A_TYPEB",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_YES_A_TYPEB.mp4",
+      "mp4_filename": "T_FAM_YES_A_TYPEB.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 8,
+      "duration_seconds": 0.333333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 503078,
+      "sha256": "fc51cc76f9c265b7a8bb714aeef00e92258c2a0b9cca3d67ee838d717c7c90e2",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    },
+    {
+      "name": "T_FAM_YES_A_TYPEC",
+      "file_path": "./Bacchus/Movie/Fam/T_FAM_YES_A_TYPEC.mp4",
+      "mp4_filename": "T_FAM_YES_A_TYPEC.mp4",
+      "width": 2560,
+      "height": 1440,
+      "fps": 24.0,
+      "fps_fraction": "24/1",
+      "frame_count": 8,
+      "duration_seconds": 0.333333,
+      "profile_level": "Main@L5.0",
+      "pixel_format": "yuv420p",
+      "bytes": 511319,
+      "sha256": "a7b9ed01332bb415ec736465e79f870dcb902d8ce0106ec6dad0a3e8bfd64fe7",
+      "has_audio": true,
+      "audio_streams": 1,
+      "faststart": true,
+      "ps4_action": "transcode_1080p_h264_l42",
+      "filename_mismatch": false
+    }
+  ],
+  "flipbooks": [
+    {
+      "name": "FP_FAM_RESULT_A_TYPEA_01_BACK",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 20,
+      "duration_seconds": 0.833333,
+      "unique_sprite_count": 3,
+      "runs": [
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_BACK_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_BACK_0001",
+          "frames": 9
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_BACK_0010_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_BACK_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_BACK_0013_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_BACK_0013",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_BACK_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_BACK_0001",
+          "frames": 5
+        }
+      ]
+    },
+    {
+      "name": "FP_FAM_RESULT_A_TYPEA_01_FRONT",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 20,
+      "duration_seconds": 0.833333,
+      "unique_sprite_count": 3,
+      "runs": [
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_FRONT_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_FRONT_0001",
+          "frames": 9
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_FRONT_0010_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_FRONT_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_FRONT_0013_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_FRONT_0013",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEA_01_FRONT_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEA_01_FRONT_0001",
+          "frames": 5
+        }
+      ]
+    },
+    {
+      "name": "FP_FAM_RESULT_A_TYPEB_01_BACK",
+      "area": "character",
+      "fps": 15.0,
+      "fps_serialized": false,
+      "fps_default_used": true,
+      "num_frames": 20,
+      "duration_seconds": 1.333333,
+      "unique_sprite_count": 3,
+      "runs": [
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_BACK_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_BACK_0001",
+          "frames": 9
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_BACK_0010_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_BACK_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_BACK_0013_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_BACK_0013",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_BACK_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_BACK_0001",
+          "frames": 5
+        }
+      ]
+    },
+    {
+      "name": "FP_FAM_RESULT_A_TYPEB_01_FRONT",
+      "area": "character",
+      "fps": 15.0,
+      "fps_serialized": false,
+      "fps_default_used": true,
+      "num_frames": 20,
+      "duration_seconds": 1.333333,
+      "unique_sprite_count": 3,
+      "runs": [
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_FRONT_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_FRONT_0001",
+          "frames": 9
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_FRONT_0010_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_FRONT_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_FRONT_0013_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_FRONT_0013",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEB_01_FRONT_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEB_01_FRONT_0001",
+          "frames": 5
+        }
+      ]
+    },
+    {
+      "name": "FP_FAM_RESULT_A_TYPEC_01_BACK",
+      "area": "character",
+      "fps": 15.0,
+      "fps_serialized": false,
+      "fps_default_used": true,
+      "num_frames": 4,
+      "duration_seconds": 0.266667,
+      "unique_sprite_count": 4,
+      "runs": [
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_BACK_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_BACK_0001",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_BACK_0002_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_BACK_0002",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_BACK_0003_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_BACK_0003",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_BACK_0004_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_BACK_0004",
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "name": "FP_FAM_RESULT_A_TYPEC_01_FRONT",
+      "area": "character",
+      "fps": 15.0,
+      "fps_serialized": false,
+      "fps_default_used": true,
+      "num_frames": 4,
+      "duration_seconds": 0.266667,
+      "unique_sprite_count": 4,
+      "runs": [
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_FRONT_0001_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_FRONT_0001",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_FRONT_0002_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_FRONT_0002",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_FRONT_0003_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_FRONT_0003",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_RESULT_A_TYPEC_01_FRONT_0004_Sprite",
+          "texture": "T_FAM_RESULT_A_TYPEC_01_FRONT_0004",
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_CHEERS_A_TYPEA",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 24,
+      "duration_seconds": 1.0,
+      "unique_sprite_count": 7,
+      "runs": [
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0001_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0001",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0004_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0004",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0007_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0007",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0010_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0010",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0012_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0012",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0014_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0014",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_CHEERS_A_TYPEA_0017_Sprite",
+          "texture": "T_FAM_CHEERS_A_TYPEA_0017",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_01_BACK",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 33,
+      "duration_seconds": 1.375,
+      "unique_sprite_count": 9,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0001_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0001",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0004_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0004",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0007_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0007",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0010",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0014_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0014",
+          "frames": 5
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0019_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0019",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0022_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0022",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0025_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0025",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_BACK_0028_Sprite",
+          "texture": "T_FAM_PUKE_A_01_BACK_0028",
+          "frames": 6
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_01_FRONT",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 33,
+      "duration_seconds": 1.375,
+      "unique_sprite_count": 9,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0001_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0001",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0004_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0004",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0007_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0007",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0010",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0014_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0014",
+          "frames": 5
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0019_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0019",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0022_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0022",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0025_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0025",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_01_FRONT_0028_Sprite",
+          "texture": "T_FAM_PUKE_A_01_FRONT_0028",
+          "frames": 6
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_BACK",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 37,
+      "duration_seconds": 1.541667,
+      "unique_sprite_count": 10,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0001_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0001",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0007_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0007",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0013_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0013",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0017_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0017",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0021_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0021",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0025_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0025",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0029_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0029",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0031_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0031",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0035_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0035",
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_FRONT",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 37,
+      "duration_seconds": 1.541667,
+      "unique_sprite_count": 10,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0001_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0001",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0007_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0007",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0013_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0013",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0017_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0017",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0021_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0021",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0025_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0025",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0029_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0029",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0031_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0031",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0035_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0035",
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_STANDBY_A_TYPEC_02_BACK",
+      "area": "character",
+      "fps": 15.0,
+      "fps_serialized": false,
+      "fps_default_used": true,
+      "num_frames": 6,
+      "duration_seconds": 0.4,
+      "unique_sprite_count": 3,
+      "runs": [
+        {
+          "sprite": "T_FAM_STANDBY_A_TYPEC_02_BACK_0001_Sprite",
+          "texture": "T_FAM_STANDBY_A_TYPEC_02_BACK_0001",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_STANDBY_A_TYPEC_02_BACK_0003_Sprite",
+          "texture": "T_FAM_STANDBY_A_TYPEC_02_BACK_0003",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_STANDBY_A_TYPEC_02_BACK_0005_Sprite",
+          "texture": "T_FAM_STANDBY_A_TYPEC_02_BACK_0005",
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_STANDBY_A_TYPEC_02_FRONT",
+      "area": "character",
+      "fps": 15.0,
+      "fps_serialized": false,
+      "fps_default_used": true,
+      "num_frames": 6,
+      "duration_seconds": 0.4,
+      "unique_sprite_count": 3,
+      "runs": [
+        {
+          "sprite": "T_FAM_STANDBY_A_TYPEC_02_FRONT_0001_Sprite",
+          "texture": "T_FAM_STANDBY_A_TYPEC_02_FRONT_0001",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_STANDBY_A_TYPEC_02_FRONT_0003_Sprite",
+          "texture": "T_FAM_STANDBY_A_TYPEC_02_FRONT_0003",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_STANDBY_A_TYPEC_02_FRONT_0005_Sprite",
+          "texture": "T_FAM_STANDBY_A_TYPEC_02_FRONT_0005",
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_WIN_A_TYPEA_BACK",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 32,
+      "duration_seconds": 1.333333,
+      "unique_sprite_count": 9,
+      "runs": [
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0001_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0001",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0004_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0004",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0007_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0007",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0010_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0010",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0013_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0013",
+          "frames": 3
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0016_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0016",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0017_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0017",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0018_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0018",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_BACK_0020_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_BACK_0020",
+          "frames": 13
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_WIN_A_TYPEA_FRONT",
+      "area": "character",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 32,
+      "duration_seconds": 1.333333,
+      "unique_sprite_count": 4,
+      "runs": [
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_FRONT_0001_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_FRONT_0001",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_FRONT_0017_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_FRONT_0017",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_FRONT_0018_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_FRONT_0018",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_WIN_A_TYPEA_FRONT_0020_Sprite",
+          "texture": "T_FAM_WIN_A_TYPEA_FRONT_0020",
+          "frames": 13
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE08_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE08",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE09_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE09",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE11_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE11",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE27_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE27",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE29_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE29",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE31_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE31",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-BOTTLE-CARD",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-CARD08_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-CARD08",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-CARD09_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-CARD09",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-CARD11_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-CARD11",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-CARD27_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-CARD27",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-CARD29_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-CARD29",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-CARD31_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-CARD31",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-BOTTLE-RULE",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE06_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE06",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE07_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE07",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE08_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE08",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE09_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE09",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE11_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE11",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE27_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE27",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE29_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE29",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE31_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE31",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE32_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE32",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE33_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE33",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-CARD-CARD",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD-CARD08_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD-CARD08",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD-CARD09_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD-CARD09",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD-CARD11_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD-CARD11",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD-CARD27_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD-CARD27",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD-CARD29_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD-CARD29",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD-CARD31_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD-CARD31",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-RULE-CARD",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE07",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-CARD08_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-CARD08",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-CARD09_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-CARD09",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-CARD11_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-CARD11",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-CARD27_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-CARD27",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-CARD29_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-CARD29",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-CARD31_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-CARD31",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE32",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE33",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-RULE-RULE",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE06_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE06",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE07_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE07",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-RULE08_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-RULE08",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-RULE09_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-RULE09",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-RULE11_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-RULE11",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-RULE27_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-RULE27",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-RULE29_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-RULE29",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE-RULE31_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE-RULE31",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE32_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE32",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-RULE33_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-RULE33",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE-BOTTLE00",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-BOTTLE",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0001_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0001",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0007_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0007",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0008_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0008",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0009_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0009",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0010_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0010",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0012_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0012",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0028_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0028",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0030_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0030",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0032_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0032",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0033_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0033",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0034_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0034",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0001_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0001",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-CARD",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0001_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0001",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0007_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0007",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0008_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0008",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD_0009_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD_0009",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD_0010_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD_0010",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD_0012_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD_0012",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD_0028_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD_0028",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD_0030_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD_0030",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-CARD_0032_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-CARD_0032",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0033_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0033",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0034_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0034",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-BOTTLE_0001_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-BOTTLE_0001",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_TRICK_TYPE-RULE",
+      "area": "trick",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 42,
+      "duration_seconds": 1.75,
+      "unique_sprite_count": 11,
+      "runs": [
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0001_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0001",
+          "frames": 6
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0007_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0007",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0008_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0008",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0009_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0009",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0010_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0010",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0012_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0012",
+          "frames": 16
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0028_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0028",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0030_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0030",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0032_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0032",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0033_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0033",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0034_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0034",
+          "frames": 1
+        },
+        {
+          "sprite": "T_FAM_TRICK_TYPE-RULE_0001_Sprite",
+          "texture": "T_FAM_TRICK_TYPE-RULE_0001",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_BACK_Event_010_00",
+      "area": "event_010",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 1,
+      "duration_seconds": 0.041667,
+      "unique_sprite_count": 1,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0009_Sprite_2K",
+          "texture": "T_FAM_PUKE_A_02_BACK_0009_2K",
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_BACK_Event_010_01",
+      "area": "event_010",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 1,
+      "duration_seconds": 0.041667,
+      "unique_sprite_count": 1,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0010",
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_BACK_Event_010_02",
+      "area": "event_010",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 27,
+      "duration_seconds": 1.125,
+      "unique_sprite_count": 8,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0010",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0013_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0013",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0017_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0017",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0021_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0021",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0025_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0025",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0029_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0029",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0031_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0031",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_BACK_0035_Sprite",
+          "texture": "T_FAM_PUKE_A_02_BACK_0035",
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_FRONT_Event_010_00",
+      "area": "event_010",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 1,
+      "duration_seconds": 0.041667,
+      "unique_sprite_count": 1,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0007_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0007",
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_FRONT_Event_010_01",
+      "area": "event_010",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 1,
+      "duration_seconds": 0.041667,
+      "unique_sprite_count": 1,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0010",
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "name": "PF_FAM_PUKE_A_02_FRONT_Event_010_02",
+      "area": "event_010",
+      "fps": 24.0,
+      "fps_serialized": true,
+      "fps_default_used": false,
+      "num_frames": 27,
+      "duration_seconds": 1.125,
+      "unique_sprite_count": 8,
+      "runs": [
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0010_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0010",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0013_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0013",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0017_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0017",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0021_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0021",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0025_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0025",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0029_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0029",
+          "frames": 2
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0031_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0031",
+          "frames": 4
+        },
+        {
+          "sprite": "T_FAM_PUKE_A_02_FRONT_0035_Sprite",
+          "texture": "T_FAM_PUKE_A_02_FRONT_0035",
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "trick": {
+    "flow_script": "CS_Battle_FamRule_CutIn",
+    "cutin_da": "DA_FamTrickCutIn",
+    "entry_wait_seconds": 0.33,
+    "fullscreen_movie": "T_FAM_RULE_CUTIN",
+    "fullscreen_chroma_key": true,
+    "fullscreen_wait": false,
+    "single_sounds": {
+      "Bottle": "FemmeTrick_Bottle",
+      "Rule": "FemmeTrick_Rule",
+      "Card": "FemmeTrick_Card"
+    },
+    "combo_threshold": 4,
+    "combo_threshold_op": "ECBS_CompareOp::GreaterOrEqual",
+    "combo_then_sound": "FemmeTrick_Combo2",
+    "combo_else_sound": "FemmeTrick_Combo1",
+    "trailing_level_value": 4,
+    "trailing_op_present": false,
+    "trailing_animation": "DA_FamAnim_Idle_C_06_Loop",
+    "cutins": [
+      {
+        "enum_key": "Bottle",
+        "enum_key_raw": "EBCS_FamTrickCutIn::Bottle",
+        "flipbook": "PF_FAM_TRICK_TYPE-BOTTLE",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/PF_FAM_TRICK_TYPE-BOTTLE.PF_FAM_TRICK_TYPE-BOTTLE",
+        "is_double": false,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "Rule",
+        "enum_key_raw": "EBCS_FamTrickCutIn::Rule",
+        "flipbook": "PF_FAM_TRICK_TYPE-RULE",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/PF_FAM_TRICK_TYPE-RULE.PF_FAM_TRICK_TYPE-RULE",
+        "is_double": false,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "Card",
+        "enum_key_raw": "EBCS_FamTrickCutIn::Card",
+        "flipbook": "PF_FAM_TRICK_TYPE-CARD",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/PF_FAM_TRICK_TYPE-CARD.PF_FAM_TRICK_TYPE-CARD",
+        "is_double": false,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "BottleBottle",
+        "enum_key_raw": "EBCS_FamTrickCutIn::BottleBottle",
+        "flipbook": "PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE.PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE",
+        "is_double": true,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "BottleRule",
+        "enum_key_raw": "EBCS_FamTrickCutIn::BottleRule",
+        "flipbook": "PF_FAM_TRICK_TYPE-BOTTLE-RULE",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-BOTTLE-RULE.PF_FAM_TRICK_TYPE-BOTTLE-RULE",
+        "is_double": true,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "BottleCard",
+        "enum_key_raw": "EBCS_FamTrickCutIn::BottleCard",
+        "flipbook": "PF_FAM_TRICK_TYPE-BOTTLE-CARD",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-BOTTLE-CARD.PF_FAM_TRICK_TYPE-BOTTLE-CARD",
+        "is_double": true,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "RuleRule",
+        "enum_key_raw": "EBCS_FamTrickCutIn::RuleRule",
+        "flipbook": "PF_FAM_TRICK_TYPE-RULE-RULE",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-RULE-RULE.PF_FAM_TRICK_TYPE-RULE-RULE",
+        "is_double": true,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "RuleCard",
+        "enum_key_raw": "EBCS_FamTrickCutIn::RuleCard",
+        "flipbook": "PF_FAM_TRICK_TYPE-RULE-CARD",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-RULE-CARD.PF_FAM_TRICK_TYPE-RULE-CARD",
+        "is_double": true,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      },
+      {
+        "enum_key": "CardCard",
+        "enum_key_raw": "EBCS_FamTrickCutIn::CardCard",
+        "flipbook": "PF_FAM_TRICK_TYPE-CARD-CARD",
+        "flipbook_path": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-CARD-CARD.PF_FAM_TRICK_TYPE-CARD-CARD",
+        "is_double": true,
+        "num_frames": 42,
+        "fps": 24.0,
+        "duration_seconds": 1.75,
+        "unique_sprite_count": 11,
+        "resolves": true
+      }
+    ],
+    "skill_items": [
+      {
+        "id": 1,
+        "name": "DA_FamSkillItem_0001",
+        "cutin_category": "Rule",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Rule",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_MultiplyGlassAlcohol",
+            "magnitude": 2.0,
+            "resolves": true
+          },
+          {
+            "ability_class": "BCS_FamSkillAbility_MultiplyCostCoin",
+            "magnitude": 2.0,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "DA_FamSkillItem_0002",
+        "cutin_category": "Rule",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Rule",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_MultiplyGlassAlcohol",
+            "magnitude": 3.0,
+            "resolves": true
+          },
+          {
+            "ability_class": "BCS_FamSkillAbility_MultiplyCostCoin",
+            "magnitude": 3.0,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "DA_FamSkillItem_0003",
+        "cutin_category": "Bottle",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Bottle",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_Chaser",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "DA_FamSkillItem_0004",
+        "cutin_category": "Bottle",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Bottle",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_HellSpiritus",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "DA_FamSkillItem_0005",
+        "cutin_category": "None",
+        "cutin_category_raw": null,
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_InfernoSeven",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "DA_FamSkillItem_0006",
+        "cutin_category": "Bottle",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Bottle",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_Astakila",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "DA_FamSkillItem_0007",
+        "cutin_category": "Card",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Card",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_ChangeAllTricksRandom",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "name": "DA_FamSkillItem_0008",
+        "cutin_category": "Bottle",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Bottle",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_SuddenDeath",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name": "DA_FamSkillItem_0009",
+        "cutin_category": "Card",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Card",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_BrainFog",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "name": "DA_FamSkillItem_0010",
+        "cutin_category": "None",
+        "cutin_category_raw": null,
+        "effects": []
+      },
+      {
+        "id": 11,
+        "name": "DA_FamSkillItem_0011",
+        "cutin_category": "Bottle",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Bottle",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_Armageddon",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "name": "DA_FamSkillItem_0012",
+        "cutin_category": "Card",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Card",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_LockRandomTrickType",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "name": "DA_FamSkillItem_0013",
+        "cutin_category": "Rule",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Rule",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_FamDrinkReducesAlcohol",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "name": "DA_FamSkillItem_0014",
+        "cutin_category": "Rule",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Rule",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_OverkillOnlyFinish",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "name": "DA_FamSkillItem_0015",
+        "cutin_category": "Card",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Card",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_Hangover",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "name": "DA_FamSkillItem_0016",
+        "cutin_category": "Card",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Card",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_BlindShuffleTricks",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "name": "DA_FamSkillItem_0017",
+        "cutin_category": "Rule",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Rule",
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_PlayerMaxDownUnlessStronger",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "name": "DA_FamSkillItem_0018",
+        "cutin_category": "None",
+        "cutin_category_raw": null,
+        "effects": [
+          {
+            "ability_class": "BCS_FamSkillAbility_SealRandomTricks",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "name": "DA_FamSkillItem_0019",
+        "cutin_category": "Rule",
+        "cutin_category_raw": "EBCS_FamTrickCategory::Rule",
+        "effects": [
+          {
+            "ability_class": "GA_FamSkillEffect_TrickTax",
+            "magnitude": null,
+            "resolves": true
+          }
+        ]
+      }
+    ],
+    "deck": {
+      "name": "DA_FamSkillItem_Deck",
+      "slot_count": 20,
+      "populated_slot_count": 0
+    },
+    "branch_note": "Resolved (b17): the entry If on BCS_ChobiCondition_FamTrickCutIn serializes no Op/Value properties, so it uses the native constructor defaults Op=Equal (byte +0x38=0), Value=EBCS_FamTrickCutIn::None (byte +0x39=0), bNegate=false (verified in the shipping executable by tools/gameplay/fam_b17_probe.py). Evaluating computed EBCS_FamTrickCutIn == None gives true when there is no trick, so ThenCommands plays the fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch (Bottle/Rule/Card SE) then PlayFamTrickCutIn DA_FamTrickCutIn for a non-None trick (Bottle=1..CardCard=9).",
+    "trailing_condition_note": "Resolved (b17): trailing root If serializes BCS_ChobiCondition_FamTableLevel Value=4 with no Op; native ctor default Op=ECBS_CompareOp::Equal (byte +0x38=0) makes the predicate current table level == 4, then-playing DA_FamAnim_Idle_C_06_Loop (wait=false). Verified in the shipping executable by tools/gameplay/fam_b17_probe.py (ctor 0x144d916e0, evaluator 0x144d91720 -> comparator 0x14448d300)."
+  },
+  "chooser": {
+    "table": "CT_MovieSource_Fam_V3",
+    "fallback_animation": "DA_FamAnim_Idle_A_00",
+    "phase_mapping": {
+      "Cheers": {
+        "row_count": 9,
+        "results": [
+          "DA_FamAnim_Cheer_A_00",
+          "DA_FamAnim_Cheer_A_00",
+          "DA_FamAnim_Cheer_B_00",
+          "DA_FamAnim_Cheer_A_00",
+          "DA_FamAnim_Cheer_B_00",
+          "DA_FamAnim_Cheer_C_00",
+          "DA_FamAnim_Cheer_A_00",
+          "DA_FamAnim_Cheer_B_00",
+          "DA_FamAnim_Cheer_C_00"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "Drink.Strong": {
+        "row_count": 9,
+        "results": [
+          "DA_FamAnim_Drink_Strong_A_00",
+          "DA_FamAnim_Drink_Strong_A_00",
+          "DA_FamAnim_Drink_Strong_B_00",
+          "DA_FamAnim_Drink_Strong_A_00",
+          "DA_FamAnim_Drink_Strong_B_00",
+          "DA_FamAnim_Drink_Strong_C_00",
+          "DA_FamAnim_Drink_Strong_A_00",
+          "DA_FamAnim_Drink_Strong_B_00",
+          "DA_FamAnim_Drink_Strong_C_00"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "Drink.Weak": {
+        "row_count": 9,
+        "results": [
+          "DA_FamAnim_Drink_Weak_A_00",
+          "DA_FamAnim_Drink_Weak_A_00",
+          "DA_FamAnim_Drink_Weak_B_00",
+          "DA_FamAnim_Drink_Weak_A_00",
+          "DA_FamAnim_Drink_Weak_B_00",
+          "DA_FamAnim_Drink_Weak_C_00",
+          "DA_FamAnim_Drink_Weak_A_00",
+          "DA_FamAnim_Drink_Weak_B_00",
+          "DA_FamAnim_Drink_Weak_C_00"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "Idle": {
+        "row_count": 33,
+        "results": [
+          "DA_FamAnim_Idle_A_00",
+          "DA_FamAnim_Idle_A_02",
+          "DA_FamAnim_Idle_A_00",
+          "DA_FamAnim_Idle_A_02",
+          "DA_FamAnim_Idle_B_01",
+          "DA_FamAnim_Idle_A_00",
+          "DA_FamAnim_Idle_A_02",
+          "DA_FamAnim_Idle_B_01",
+          "DA_FamAnim_Idle_B_00",
+          "DA_FamAnim_Idle_C_03",
+          "DA_FamAnim_Idle_C_01",
+          "DA_FamAnim_Idle_A_00",
+          "DA_FamAnim_Idle_A_02",
+          "DA_FamAnim_Idle_B_01",
+          "DA_FamAnim_Idle_B_00",
+          "DA_FamAnim_Idle_C_03",
+          "DA_FamAnim_Idle_C_01",
+          "DA_FamAnim_STANDBY_A_TYPEA_01",
+          "DA_FamAnim_STANDBY_A_TYPEA_02",
+          "DA_FamAnim_STANDBY_A_TYPEA_03",
+          "DA_FamAnim_STANDBY_A_TYPEA_04",
+          "DA_FamAnim_STANDBY_A_TYPEA_05",
+          "DA_FamAnim_STANDBY_A_TYPEA_06",
+          "DA_FamAnim_STANDBY_A_TYPEA_07",
+          "DA_FamAnim_STANDBY_A_TYPEA_08",
+          "DA_FamAnim_STANDBY_A_TYPEA_09",
+          "DA_FamAnim_STANDBY_A_TYPEA_10",
+          "DA_FamAnim_STANDBY_A_TYPEA_11",
+          "DA_FamAnim_STANDBY_A_TYPEA_12",
+          "DA_FamAnim_STANDBY_A_TYPEA_13",
+          "DA_FamAnim_STANDBY_A_TYPEA_14",
+          "DA_FamAnim_STANDBY_A_TYPEA_15",
+          "DA_FamAnim_STANDBY_A_TYPEA_MABATAKI"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "B",
+          "C",
+          "C",
+          "A",
+          "A",
+          "B",
+          "B",
+          "C",
+          "C",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      "Puke": {
+        "row_count": 6,
+        "results": [
+          "DA_FamAnim_Puke_00",
+          "DA_FamAnim_Puke_01",
+          "DA_FamAnim_Puke_02",
+          "DA_FamAnim_Puke_04",
+          "DA_FamAnim_Puke_02",
+          "DA_FamAnim_Idle_C_04"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "C"
+        ]
+      },
+      "Result.Strong": {
+        "row_count": 11,
+        "results": [
+          "DA_FamAnim_Result_A_00",
+          "DA_FamAnim_Result_A_00",
+          "DA_FamAnim_Result_B_00",
+          "DA_FamAnim_Result_A_00",
+          "DA_FamAnim_Result_B_00",
+          "DA_FamAnim_Result_C_00",
+          "DA_FamAnim_Idle_C_07",
+          "DA_FamAnim_Result_A_00",
+          "DA_FamAnim_Result_B_00",
+          "DA_FamAnim_Result_C_00",
+          "DA_FamAnim_Idle_C_07"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "C",
+          "A",
+          "B",
+          "C",
+          "C"
+        ]
+      },
+      "Result.Weak": {
+        "row_count": 11,
+        "results": [
+          "DA_FamAnim_Result_B_01",
+          "DA_FamAnim_Result_A_01",
+          "DA_FamAnim_Result_B_01",
+          "DA_FamAnim_Result_A_01",
+          "DA_FamAnim_Result_B_01",
+          "DA_FamAnim_Result_C_01",
+          "DA_FamAnim_Idle_C_02",
+          "DA_FamAnim_Result_A_01",
+          "DA_FamAnim_Result_B_01",
+          "DA_FamAnim_Result_C_01",
+          "DA_FamAnim_Idle_C_02"
+        ],
+        "result_type_sequence": [
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "C",
+          "A",
+          "B",
+          "C",
+          "C"
+        ]
+      },
+      "Suggest": {
+        "row_count": 11,
+        "results": [
+          "DA_FamAnim_Suggest_A_00",
+          "DA_FamAnim_Suggest_A_00",
+          "DA_FamAnim_Suggest_B_00",
+          "DA_FamAnim_Suggest_A_00",
+          "DA_FamAnim_Suggest_B_00",
+          "DA_FamAnim_Suggest_C_00",
+          "DA_FamAnim_Idle_C_05",
+          "DA_FamAnim_Suggest_A_00",
+          "DA_FamAnim_Suggest_B_00",
+          "DA_FamAnim_Suggest_C_00",
+          "DA_FamAnim_Idle_C_05"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "C",
+          "A",
+          "B",
+          "C",
+          "C"
+        ]
+      },
+      "Suggest.Yes": {
+        "row_count": 11,
+        "results": [
+          "DA_FamAnim_Suggest_Yes_A_00",
+          "DA_FamAnim_Suggest_Yes_A_00",
+          "DA_FamAnim_Suggest_Yes_B_00",
+          "DA_FamAnim_Suggest_Yes_A_00",
+          "DA_FamAnim_Suggest_Yes_B_00",
+          "DA_FamAnim_Suggest_Yes_C_00",
+          "DA_FamAnim_Idle_C_06",
+          "DA_FamAnim_Suggest_Yes_A_00",
+          "DA_FamAnim_Suggest_Yes_B_00",
+          "DA_FamAnim_Suggest_Yes_C_00",
+          "DA_FamAnim_Idle_C_06"
+        ],
+        "result_type_sequence": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "C",
+          "C",
+          "A",
+          "B",
+          "C",
+          "C"
+        ]
+      }
+    }
+  },
+  "gaps": [
+    "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; condition defaults and predicates are confirmed from native C++ constructors/evaluators, but gameplay callers and Blueprint graph logic are inferred from serialized defaults, component graphs and SCS nodes.",
+    "MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior lives in engine/plugin code and is inferred from serialized properties and observed references, not executed on a PS4.",
+    "Chooser evaluation is implemented from serialized rows/column settings and GameplayTag containment semantics in tools/gameplay/fam_chooser_eval.py; it passes its 143 self-test vectors but is not executed by the Unreal runtime on PS4.",
+    "Raw audio payloads are not included; only SoundWave metadata durations and EventScript PlaySE name references are reported, and Voice clip selection inside the dialogue/voice system is not decoded.",
+    "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset and remains unresolved.",
+    "Runtime inputs to the cut-in conditions (the computed EBCS_FamTrickCutIn value from up to two item categories and the current FamTableLevel) are identified from native evaluator helpers but not traced through every gameplay caller/save-data path.",
+    "The CS_EVENT_060_00 RunScript target is absent from the full cooked Windows package set and is recorded as a dead reference; any editor-only or removed script content cannot be recovered from the shipping build.",
+    "Blueprint function bodies/bytecode are not decompiled; animation playback and cut-in flow are inferred from serialized properties and the CS_Battle_FamRule_CutIn command tree, not executed from cooked Blueprints.",
+    "BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If serializes no properties; b17 native ctor/evaluator analysis confirmed defaults Op=Equal, Value=None -> predicate computed_trick == None, so ThenCommands (fullscreen movie) is the no-trick branch and ElseCommands (in-scene DA_FamTrickCutIn flipbook) is the non-None-trick branch. The runtime still requires FamTrickCutInRequest::cutin_movie_branch (true = movie/no-trick branch, false = in-scene cut-in branch) because gameplay callers computing the trick enum are not decompiled.",
+    "The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel Value=4 with no Op; b17 native ctor analysis confirmed the default Op=Equal, so the predicate is current table level == 4. The runtime default matches and remains replaceable through FamTrickCutInRequest::trailing_level_predicate.",
+    "23 of 62 media-backed animation DAs use Loop=UseMediaPlayerSetting and MP_MainGame_Fam_00/01 serialize no Loop property; the runtime default for those assets is loop=false with loop_source=media_player_setting_unresolved, overridable per play.",
+    "Curve keyframes are decoded in fam_animations.json playback.curve_vectors (6 curve assets, 13 FRichCurveKey records) but are not yet evaluated by the runtime; BP_FamAnim_Timeline_C and DisplayTransform values are carried as data modifiers only.",
+    "PaperFlipbook sprite/texture pixel payloads are not embedded here; flipbook frame timing/run mapping is data-driven and pixels are resolved by texture name through FamFlipbookTimeline::texture_at() (decoded game textures are assembled later).",
+    "Fullscreen cut-in movie T_FAM_RULE_CUTIN is emitted as a FullscreenMovie request (chroma_key=true, wait=false); the sequence runtime does not own a separate fullscreen movie layer, though the movie is playable through d11 via FamCharacterRuntime::open_media_player().",
+    "Audio payloads are not extracted; trick cut-in sound selection emits SoundCue names only (FemmeTrick_Bottle/Rule/Card/Combo1/Combo2).",
+    "Chooser row evaluation is implemented and self-tested in tools/gameplay/fam_chooser_eval.py (143 vectors), but the PS4 sequence runtime carries ordered phase DA lists from CT_MovieSource_Fam_V3 and does not execute the evaluator itself.",
+    "DA_FamSkillItem_Deck has 20 empty slots in the cooked asset; runtime deck composition is absent.",
+    "Character rig BP_BT0000 component transforms, mouth-table clip names and DrinkerStatus thresholds (AlcoholMax=15, LevelUpThreshold=5, offset max=2) are carried as serialized defaults; Blueprint construction scripts, lip-sync sampling and DrinkerStatus transitions are not decoded.",
+    "PlayFamAnimNoVoice, PlayFamAnimKeepCamera and PreloadFamAnim command parameter semantics are not decoded; requests carry them as metadata flags (`no_voice`, `keep_camera`, `tag`) without inventing behaviour.",
+    "Blocking in-scene cut-in playback (42 frames at 24 fps = 1.75 s) before the trailing FamTableLevel check and idle loop is a deterministic reconstruction: the command tree does not serialize a wait flag on PlayFamTrickCutIn and Blueprint execution order is not decoded."
+  ]
+}
