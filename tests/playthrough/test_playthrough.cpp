@@ -134,6 +134,16 @@ TEST_CASE("playthrough.compose_full_flow") {
                         CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 5.0);
                         CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 9.0);
                         CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 5.0);
+                        // fix12 helper agent-50 (combined a22+a51+a33 tree):
+                        // playthrough injects StoryScriptRunner and must also
+                        // observe the W1 P03-C FamOverkill bridge: 57 decoded
+                        // scripts, 1096 executed commands (1089 before W1),
+                        // 0 faults, unchanged 568-entry session trace.
+                        CHECK_EQ(counters->get_number("script_executions", 0), 57.0);
+                        CHECK_EQ(counters->get_number("script_commands_executed", 0),
+                                 1096.0);
+                        CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 568.0);
                     }
                 }
             } else if (type == "save") {
