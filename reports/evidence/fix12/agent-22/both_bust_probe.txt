@@ -1,0 +1,24 @@
+=== Direct scoring calls on af2ddd78 build ===
+port evaluate_overkill(118,6): overkill=1 excess=112 margin=10 resolved=1
+port evaluate_victory_coin_reward(alcohol=133, excess=112, mult=2): base=826 coins=1652 resolved=1
+
+=== Recovered oracle (port's own rec:: implementation; matches original exe) ===
+rec::is_fam_overkill(133/21, status.byte_0x120=0): 1
+rec::is_fam_overkill(133/21, status.byte_0x120=1 busted): 0
+oracle calc_victory_coin_reward(status=0): pre=826 reward=1652
+oracle calc_victory_coin_reward(status=1 busted): pre=266 reward=532
+
+=== Session both-bust Cheer probe (player 15/14, Fam 118/6, rule 1, no miser) ===
+state=PlayDrinkToBoard last_bust=BustBoth last_player_busted=1 last_fam_busted=1 overkill_excess=112 battle_alcohol=133 coin=1657
+trace [Cheer] drink: actor=Player drink=10 delta=2 outcome=Busted intoxication=15/14
+trace [Cheer] drink: actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6
+trace [Cheer] overkill: player=15/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=133
+trace [Cheer] busted_select: isBustedPlayer=true isBustedBartender=true
+trace [Cheer] transition: to=BustBoth T22 (K2Node_Select Busted)
+trace [BustBoth] script_command: AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+trace [BustBoth] victory_coin: base=826 coins=1652 resolved=true unresolved=
+trace [BustBoth] add_coin: amount=1652 coin=5->1657
+trace [BustBoth] script_command: HideCoinUI
+trace [BustBoth] script_command: RestartMainGame
+trace [BustBoth] transition: to=Start T27 CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> GA_MainGameState_Start
+trace [Start] transition: to=PlayDrinkToBoard T01

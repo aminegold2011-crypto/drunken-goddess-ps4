@@ -1,0 +1,235 @@
+{
+  "schema": "fix12-agent22-independent-verification-v1",
+  "agent": "agent-22",
+  "task": "fix12",
+  "role": "helper",
+  "verified_head": {
+    "branch": "origin/agent-20/fix12",
+    "commit": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+    "tree": "ea4d2abfeed4e7d6c842b36bc09b8ebced4362a8",
+    "source_tree": "5cb71c2865af00360b3314452c4946ae9f127a7a",
+    "diff_vs_source_tree": "reports/tasks/fix12.md +218 lines only"
+  },
+  "environment": {
+    "host": "C:/dgps4-a22",
+    "worktree": "C:/dgps4-a22/work/verify-a20fix12",
+    "build_dir": "C:/dgps4-a22/work/build-a22-a20fix12",
+    "compiler": "C:/mingw64/bin/g++.exe (MinGW g++ 14.2.0)",
+    "generator": "Ninja",
+    "build_type": "Release",
+    "python": "3.12.10"
+  },
+  "build": {
+    "result": "exit 0",
+    "graph_edges": 673,
+    "log": "C:/dgps4-a22/work/a22_a20_build.log",
+    "log_bytes": 97428,
+    "last_progress": "[672/673] Linking CXX executable bin\\dg_runtime_app_tests.exe"
+  },
+  "ctest": {
+    "passed": 205,
+    "failed": 0,
+    "total": 205,
+    "seconds": 25.67,
+    "log": "C:/dgps4-a22/work/a22_a20_ctest.txt"
+  },
+  "direct_binaries": {
+    "gameplay_session": {"passed": 69, "failed": 0, "f6_witness": "fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11"},
+    "scoring": {"passed": 18, "failed": 0},
+    "playthrough_tests": {"passed": 2, "failed": 0},
+    "overkill_bridge": "PASS",
+    "p16_agent47_facade": {"passed": 8, "failed": 0},
+    "runtime_app": {"passed": 26, "failed": 0}
+  },
+  "parity_unittest": {
+    "command": "DG_P20_21_BUILD_DIR=C:/dgps4-a22/work/build-a22-a20fix12 python -X utf8 -m unittest discover -s tests/parity -p 'test_*.py'",
+    "ran": 423,
+    "result": "OK (skipped=3)",
+    "seconds": 207.214,
+    "note": "Owner reported 407/skipped=4 because ReferenceFlowIntegrationTests (16 tests) skipped as a class without DG_P20_21_BUILD_DIR; all 16 passed in this run."
+  },
+  "pins": {
+    "verdict": "PASS",
+    "pins_checked": 40,
+    "stale_or_missing": 0,
+    "artifacts_ok": 3,
+    "advisory_legacy_literals": 10,
+    "log": "C:/dgps4-a22/work/a22_a20_pin_audit.txt"
+  },
+  "par03": {
+    "boundary": {
+      "boundary": "171/171",
+      "checks": 178,
+      "defect_probes_fixed": "7/7",
+      "open": 0,
+      "verdict": "BOUNDARY_PASS",
+      "classes": {"M1": "1/1", "M2": "1/1", "M3": "1/1", "M5": "3/3", "M6": "1/1"}
+    },
+    "independent_exe_audit": {
+      "passed": 216,
+      "failed": 0,
+      "verdict": "PASS",
+      "canonical_json_identical_to_committed": true
+    }
+  },
+  "traces": {
+    "r15_full_round": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "84d8b725fc947348",
+      "bytes_lf": 37580,
+      "lines": 602,
+      "sha256_lf": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+      "byte_identical_to_committed": true,
+      "note": "Raw PowerShell capture 38182 B CRLF normalizes to exact 37580 B LF committed trace."
+    },
+    "r15_seed12345": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "e8295db5d337a882",
+      "bytes_lf": 37580,
+      "sha256_lf": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b"
+    },
+    "p20_playthrough": {
+      "records": 770,
+      "body_records": 768,
+      "bytes": 106429,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+      "final_tick": 2795,
+      "final_screen": "load",
+      "runs": 2,
+      "deterministic": true,
+      "byte_identical_to_committed_golden": true,
+      "counters": {
+        "session_entries": 598,
+        "session_ticks": 153,
+        "session_trace_hash": "84d8b725fc947348",
+        "script_executions": 56,
+        "script_commands_executed": 974,
+        "script_faults": 0,
+        "audio_cue_records": 13
+      },
+      "checks": {
+        "validate": "PASS",
+        "golden": "PASS",
+        "parity_validate": "PASS",
+        "determinism": "PASS",
+        "agent47_scoring_flow": "79/79 PASS",
+        "av_cue_table": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+      },
+      "note": "summary.json counters omit session_trace_hash; pin audit derives it."
+    },
+    "p20_acceptance": {
+      "agent31": "PASS (2 runs identical; only per-run output_sha256 differs due temp path in stdout)",
+      "agent9": "PASS checks=10 failed=[] skipped=[] gaps=[]",
+      "agent35": "PASS"
+    },
+    "reference_flow": {
+      "records": 818,
+      "bytes": 146463,
+      "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+      "runs": 2,
+      "deterministic": true,
+      "checks": "63/63",
+      "evidence_bytes": 7960,
+      "evidence_sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5",
+      "evidence_byte_identical": true
+    }
+  },
+  "other_audits": {
+    "a56_restart": "26/26",
+    "a6_coin_flow": "93/93",
+    "a57_overkill_branch": "17/17 PASS",
+    "a57_overkill_exe": "8/8 PASS",
+    "a57_event_ids": "kCoinFlipPressed=1023 kGameOverSkipGrowth=1022",
+    "a53_f2_polarity": "36/36 PASS",
+    "a52_polarity_bridge": "42/42 PASS",
+    "a9_save_load": "26/26",
+    "a49_fade_dedup_exe": "22/22 PASS",
+    "p07": "OVERALL PASS: 476/476 vectors, 111/111 constants, 88/88 exe, 14/14 data",
+    "a36_anchors": "pass",
+    "a19_default_result": "7 checks, 0 mismatches, trace hash 84d8b725fc947348, commands_before_script_completed=true",
+    "a54_cfg": "witnesses 27/27, invariants 20/20, digest 791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c, ALL PASS",
+    "f5_evidence_audit": "154/154 PASS",
+    "script_spec_offline": "81 script checks PASS (0 exe checks skipped)",
+    "condition_defaults_offline": "11/11 PASS canonical 01ab026c8ed91178dfc7090912eb217fc1d94645673e078b39bc9fb3aa84262e",
+    "duplicate_test_guard_copied_from_2d999c83": "files_scanned=143 total_tests=459 distinct_names=459 duplicates=0 PASS"
+  },
+  "open_finding": {
+    "id": "player_busted_overkill_reward",
+    "status": "OPEN",
+    "summary": "evaluate_overkill/evaluate_victory_coin_reward hardcode player_status.byte_0x120=0 and CheerState computes overkill before player_busted; both-bust CS_Battle_Draw wrongly awards overkill term.",
+    "original_exe": {
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "size": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000",
+      "addresses": {
+        "IsFamOverkill": "0x144df26b0 (reads player [status+0x120] at 0x144df273c)",
+        "CalcVictoryCoinReward": "0x144ded2b0 (calls IsFamOverkill at 0x144ded350; false path 0x144ded3a1; excess path 0x144ded367, rule+0xf0 default 5 at 0x144ded386)",
+        "GetExcessAlcohol": "0x144daa4d0",
+        "bust_status_write": "0x144daa3a2 mov byte ptr [rsi+0x120], 1"
+      }
+    },
+    "port_locations": [
+      "src/gameplay/scoring.cpp:1887",
+      "src/gameplay/scoring.cpp:2152",
+      "src/gameplay/scoring.h:356",
+      "src/gameplay/scoring.h:907",
+      "src/gameplay/main_game_session.cpp:2203",
+      "src/gameplay/main_game_session.cpp:2242",
+      "src/gameplay/main_game_session.cpp:2523"
+    ],
+    "probe": {
+      "files": [
+        "reports/evidence/fix12/agent-22/both_bust_probe.cpp",
+        "reports/evidence/fix12/agent-22/both_bust_probe.txt"
+      ],
+      "port_direct": "evaluate_overkill(118,6): overkill=1 excess=112 margin=10 resolved=1; evaluate_victory_coin_reward(alcohol=133,excess=112,mult=2): base=826 coins=1652 resolved=1",
+      "oracle": "rec::is_fam_overkill status=0 -> 1; status=1 busted -> 0; calc_victory_coin_reward status=0 pre=826 reward=1652; status=1 pre=266 reward=532",
+      "session_both_bust": "player 15/14 busted, Fam 118/6 busted, rule 1, no miser: overkill=true excess=112, victory_coin base=826 coins=1652, add_coin amount=1652 coin=5->1657"
+    },
+    "fix_candidates_off_head": [
+      "origin/agent-16/help-fix12a @ 1a51af47df960ae0681cc63f029b238587ffdda8 (on 91579662; report states audit 40/40, ctest 205/205)",
+      "origin/agent-21/help-fix12 @ 826205122f1eee9ca1e573521beb8d4f4a921ff6 (tree of 9480e9de66a362864a38d482985e098c8a453f2c, parent af2ddd78)"
+    ]
+  },
+  "stale_evidence_findings": [
+    {
+      "id": "a28_abort_audit",
+      "result": "44/45",
+      "detail": "gameover_callbacks_shared_completion expects old 5-arg call; final GameOverState uses 6-arg run_script with on_done for complete/aborted/failed (source line 3095)."
+    },
+    {
+      "id": "lifecycle_probe",
+      "detail": "Shipped tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp does not compile on final tree (uses removed initial_lp line 348 and enter_ending line 398; missing pop_coin_ui override for pure virtual PresentationService::pop_coin_ui at main_game_session.h:521). Adapted a60 probe v2 with 2 shims: 61 checks, 55 passed, 6 failed; all 6 are stale pre-a34 ordering expectations (commands after script_completed). Committed probe-a23-lifecycle-v2.json (61/61, 31759 B) was generated on pre-a34 slice."
+    },
+    {
+      "id": "a22c_ledger",
+      "detail": "Committed f6_witness_ledger.json PASS problems=[] but evidence_files[8,9,12,13,15,16] hashes/bytes and ctest_output (5556 B sha 2cad39ab... vs fresh 5451 B sha e02c0693...) are from an earlier slice; clean final-tree rerun PASS problems=[]."
+    },
+    {
+      "id": "agent_evidence_env_drift",
+      "detail": "agent9 JSON differs in binary paths/hashes and source_state (7e1e29a8 dirty 6 vs af2ddd78 clean); agent31 only per-run output_sha256 (stdout temp paths); agent35 binary sha/branch/head/status. Fresh runs PASS with same behavioral results/traces."
+    },
+    {
+      "id": "parity_count",
+      "detail": "Owner 407/skipped=4 vs fresh 423/skipped=3 with DG_P20_21_BUILD_DIR set; difference is 16 ReferenceFlowIntegrationTests skipped without build dir."
+    }
+  ],
+  "unmerged_work_observed": [
+    "origin/agent-13/fix12b @ 2d999c83975e515d1347e8ab9c3c07e83e239575 (adds duplicate-test guard and corrected fix12b report; not ancestor of af2ddd78)",
+    "origin/agent-49/help-fix12 @ 492fcb4cc38e15284acc945cadbf4a0da098f4dc (not ancestor of af2ddd78)",
+    "origin/agent-37/help-fix12 @ dd54ee00bc7efd7426b2cda9a4a346490a3f6293 (not ancestor of af2ddd78)"
+  ],
+  "blocked_residuals": [
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE",
+    "B_RETRY_OPTION_BYTES",
+    "B_SHOW_GROWTH_LEFT",
+    "PS4 hardware 0/12",
+    "growth_is_level_up_only / ShowGrowthScreen wiring",
+    "Ending_02 CS_EVENT_100_00 optional open item"
+  ],
+  "verdict": "Owner build/ctest/pins/par03/traces/ref-flow/audits reproduce on af2ddd78; OPEN runtime parity mismatch for player_busted overkill/victory-coin reward; multiple stale evidence artifacts and unmerged fix12b tail; do not close fix12 as final until fixed/refreshed; blocked residuals remain BLOCKED."
+}
