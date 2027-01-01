@@ -3,7 +3,11 @@ param(
   [string]$Repo = "aminegold2011-crypto/drunken-goddess-ps4",
   [string]$Ref = "main",
   [string]$RdpUser = "RDP",
-  [string]$WorkDir = "C:\dgps4-a1"
+  [string]$WorkDir = "C:\dgps4-a1",
+  [switch]$SkillsOnly,
+  [switch]$NoSkills,
+  [switch]$NoMcp,
+  [switch]$ReaSkillOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -33,6 +37,37 @@ function Copy-TreeMirror {
   New-Item -ItemType Directory -Force -Path $Destination | Out-Null
   & robocopy.exe $Source $Destination /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed (exit $LASTEXITCODE): $Source -> $Destination" }
+}
+
+function Install-ProfileSkills {
+  param([string]$SourceSkills, [string]$ProfileCfgDir)
+  if (-not (Test-Path -LiteralPath $SourceSkills)) { return }
+  $dest = Join-Path $ProfileCfgDir "skills"
+  Copy-TreeMirror -Source $SourceSkills -Destination $dest
+  try { & icacls.exe $dest /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
+  Write-Host "Installed OpenCode skills: $dest"
+}
+
+function Install-ProfileShareFiles {
+  param([string]$SourceShare, [string]$ProfileDir)
+  $shareDir = Join-Path $ProfileDir ".local\share\opencode"
+  New-Item -ItemType Directory -Force -Path $shareDir | Out-Null
+  $filesDir = Join-Path $shareDir "files"
+  $existing = Get-Item -LiteralPath $filesDir -Force -ErrorAction SilentlyContinue
+  if ($existing -and (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+    cmd.exe /c rmdir "$filesDir" | Out-Null
+    Write-Host "Removed legacy OpenCode profile files junction: $filesDir"
+    $existing = $null
+  }
+  if ($SourceShare -and (Test-Path -LiteralPath $SourceShare)) {
+    Copy-TreeMirror -Source $SourceShare -Destination $filesDir
+    try { & icacls.exe $filesDir /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
+    $shareCount = @(Get-ChildItem -LiteralPath $filesDir -Recurse -File -ErrorAction SilentlyContinue).Count
+    Write-Host "Provisioned OpenCode profile share folder from repo snapshot: $filesDir ($shareCount files)"
+  } else {
+    New-Item -ItemType Directory -Force -Path $filesDir | Out-Null
+    Write-Host "WARNING: repo share snapshot not found at '$SourceShare'; created empty profile share folder: $filesDir"
+  }
 }
 
 function Resolve-KitDir {
@@ -70,7 +105,7 @@ function Set-Prop {
 }
 
 function Update-OpenCodeConfig {
-  param([string]$ConfigPath, [string]$InstructionFile = "")
+  param([string]$ConfigPath, [string]$InstructionFile = "", [switch]$NoMcp)
   $dir = Split-Path -Parent $ConfigPath
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
   $doc = $null
@@ -81,17 +116,25 @@ function Update-OpenCodeConfig {
   if (-not $doc.PSObject.Properties['$schema']) {
     Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
   }
-  if ($InstructionFile) {
-    $target = $InstructionFile.Replace('\', '/')
-    $list = @()
-    if ($doc.PSObject.Properties['instructions']) {
-      foreach ($entry in @($doc.instructions)) {
-        $value = [string]$entry
-        if ($value -and ($value -ne $target) -and ($value -ne $InstructionFile)) { $list += $value }
-      }
+  # Skills + MCP provisioning only: keep the REA MCP config written by
+  # configure-rea.ps1. If a target config lacks it, carry mcp over from the
+  # ProgramData config. With -NoMcp remove/disallow mcp entirely.
+  if ($NoMcp) {
+    if ($doc.PSObject.Properties['mcp']) { $doc.PSObject.Properties.Remove('mcp') }
+  } else {
+    $hasMcp = ($doc.PSObject.Properties['mcp'] -and $doc.mcp)
+    $programDataConfig = Join-Path $programDataDir 'opencode.json'
+    if (-not $hasMcp -and $ConfigPath -ne $programDataConfig -and (Test-Path -LiteralPath $programDataConfig)) {
+      try {
+        $srcDoc = Get-Content -Raw -LiteralPath $programDataConfig | ConvertFrom-Json
+        if ($srcDoc -and $srcDoc.PSObject.Properties['mcp'] -and $srcDoc.mcp) {
+          Set-Prop $doc 'mcp' $srcDoc.mcp
+        }
+      } catch {}
     }
-    $list += $target
-    Set-Prop $doc 'instructions' $list
+  }
+  foreach ($extraName in @('instructions')) {
+    if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
   }
   Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
   Set-Prop $doc 'default_agent' 'build'
@@ -154,59 +197,114 @@ function Update-OpenCodeCliConfig {
 }
 
 $sourceKit = Resolve-KitDir -Requested $KitDir -Repository $Repo -Branch $Ref
-Write-Host "Installing agent kit from $sourceKit ..."
+Write-Host "Provisioning from $sourceKit (SkillsOnly=$([bool]$SkillsOnly)) ..."
 
-if (-not (Test-Path -LiteralPath $kitDest)) {
-  Copy-Item -LiteralPath $sourceKit -Destination $kitDest -Recurse -Force
+if ($SkillsOnly) {
+  # Skills + MCP only: leave the workspace empty (no agent kit, repo, board,
+  # task/progress files, AGENTS.md, helpers or checkpoint restore content).
+  New-Item -ItemType Directory -Force -Path $kitDest | Out-Null
+  Write-Host "Skills-only mode: workspace $kitDest left empty (minimal provisioning only; no restore)."
 } else {
-  # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
-  Copy-TreeMirror -Source $sourceKit -Destination $kitDest
-}
-Write-Host "Workspace directory: $kitDest"
-
-# Keep the historical C:\agent-kit path working for docs/tasks that mention it,
-# while OpenCode sessions run in the per-agent WorkDir (unique project ID).
-$kitAlias = "C:\agent-kit"
-if ($kitDest -ne $kitAlias) {
-  try {
-    $existingAlias = Get-Item -LiteralPath $kitAlias -Force -ErrorAction SilentlyContinue
-    if ($existingAlias -and (($existingAlias.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
-      cmd.exe /c rmdir "$kitAlias" | Out-Null
-    }
-  } catch {}
-  if (-not (Test-Path -LiteralPath $kitAlias)) {
-    New-Item -ItemType Junction -Path $kitAlias -Target $kitDest -ErrorAction Stop | Out-Null
-    Write-Host "Workspace alias: $kitAlias -> $kitDest"
+  if (-not (Test-Path -LiteralPath $kitDest)) {
+    Copy-Item -LiteralPath $sourceKit -Destination $kitDest -Recurse -Force
   } else {
-    Write-Host "WARNING: $kitAlias already exists and is not a junction; leaving it unchanged"
+    # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
+    Copy-TreeMirror -Source $sourceKit -Destination $kitDest
   }
-}
+  # The kit carries agent rules, helpers, skills, project context and the repo
+  # share snapshot (files\). Skills and the share snapshot are copied into the
+  # RDP profile below; do not keep a duplicate workspace files\ mirror. The
+  # canonical repo clone carries the same share snapshot at repo\agent-kit\files.
+  $workspaceFiles = Join-Path $kitDest "files"
+  if (Test-Path -LiteralPath $workspaceFiles) {
+    Remove-Item -LiteralPath $workspaceFiles -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  Write-Host "Workspace directory: $kitDest"
 
-# The canonical repo is cloned separately into $kitDest\repo by ps4-git.py; the kit
-# only carries agent rules, helpers, skill and project context.
-New-Item -ItemType Directory -Force -Path (Join-Path $kitDest "reports") | Out-Null
+  # Keep the historical C:\agent-kit path working for docs/tasks that mention it,
+  # while OpenCode sessions run in the per-agent WorkDir (unique project ID).
+  $kitAlias = "C:\agent-kit"
+  if ($kitDest -ne $kitAlias) {
+    try {
+      $existingAlias = Get-Item -LiteralPath $kitAlias -Force -ErrorAction SilentlyContinue
+      if ($existingAlias -and (($existingAlias.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+        cmd.exe /c rmdir "$kitAlias" | Out-Null
+      }
+    } catch {}
+    if (-not (Test-Path -LiteralPath $kitAlias)) {
+      New-Item -ItemType Junction -Path $kitAlias -Target $kitDest -ErrorAction Stop | Out-Null
+      Write-Host "Workspace alias: $kitAlias -> $kitDest"
+    } else {
+      Write-Host "WARNING: $kitAlias already exists and is not a junction; leaving it unchanged"
+    }
+  }
+
+  # The canonical repo is cloned separately into $kitDest\repo by ps4-git.py; the kit
+  # only carries agent rules, helpers, skill and project context.
+  New-Item -ItemType Directory -Force -Path (Join-Path $kitDest "reports") | Out-Null
+}
 try { & icacls.exe $kitDest /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
 
 New-Item -ItemType Directory -Force -Path $programDataDir, $toolsDir | Out-Null
 
-$skillsSrc = Join-Path $kitDest "skills"
-$skillsDst = Join-Path $programDataDir "skills"
-if (Test-Path -LiteralPath $skillsSrc) {
-  New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
-  Get-ChildItem -LiteralPath $skillsSrc -Directory | ForEach-Object {
-    Copy-TreeMirror -Source $_.FullName -Destination (Join-Path $skillsDst $_.Name)
+foreach ($stale in @((Join-Path $programDataDir "AGENTS.md"))) {
+  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# Single source of skills: keep REA's reverse-engineer-anything skill created by
+# configure-rea.ps1 in ProgramData\skills and merge the shared kit skills there.
+# With -NoSkills (MCP-only mode) remove all skills instead and deploy none.
+# With -ReaSkillOnly keep only the REA reverse-engineer-anything skill and never
+# deploy shared kit skills.
+$programDataSkills = Join-Path $programDataDir "skills"
+if ($NoSkills) {
+  if (Test-Path -LiteralPath $programDataSkills) {
+    Remove-Item -LiteralPath $programDataSkills -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  foreach ($runnerSkills in @(
+    (Join-Path $env:USERPROFILE ".config\opencode\skills"),
+    (Join-Path $env:USERPROFILE ".agents\skills")
+  )) {
+    if (Test-Path -LiteralPath $runnerSkills) {
+      Remove-Item -LiteralPath $runnerSkills -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+  Write-Host "NoSkills mode: removed all skills from ProgramData and runner profiles"
+} elseif ($ReaSkillOnly) {
+  if (-not (Test-Path -LiteralPath (Join-Path $programDataSkills "reverse-engineer-anything\SKILL.md"))) {
+    throw "REA skill reverse-engineer-anything not found in $programDataSkills"
+  }
+  Get-ChildItem -LiteralPath $programDataSkills -Force | Where-Object { $_.Name -ne "reverse-engineer-anything" } | ForEach-Object {
+    Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  foreach ($runnerSkills in @(
+    (Join-Path $env:USERPROFILE ".config\opencode\skills"),
+    (Join-Path $env:USERPROFILE ".agents\skills")
+  )) {
+    if (Test-Path -LiteralPath $runnerSkills) {
+      Get-ChildItem -LiteralPath $runnerSkills -Force | Where-Object { $_.Name -ne "reverse-engineer-anything" } | ForEach-Object {
+        Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+      }
+    }
+  }
+  Write-Host "ReaSkillOnly mode: ProgramData\skills contains only reverse-engineer-anything (shared skills disabled)"
+} else {
+  New-Item -ItemType Directory -Force -Path $programDataSkills | Out-Null
+  $sourceSkills = Join-Path $sourceKit "skills"
+  if (Test-Path -LiteralPath $sourceSkills) {
+    & robocopy.exe $sourceSkills $programDataSkills /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "robocopy shared skills failed (exit $LASTEXITCODE): $sourceSkills -> $programDataSkills" }
   }
 }
 
-$filesSrc = Join-Path $kitDest "files"
-$filesDst = Join-Path $programDataDir "files"
-if (Test-Path -LiteralPath $filesSrc) {
-  Copy-TreeMirror -Source $filesSrc -Destination $filesDst
-}
+# Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
+# fresh OpenCode install. Deploy MCP config + skills into the profile, and copy
+# the repo share snapshot (agent-kit\files, synced from the coordinator phone)
+# into %USERPROFILE%\.local\share\opencode\files as a real local directory
+# (not a junction to the phone; re-provisioned fresh on every RDP, never restored).
 
-Copy-Item -LiteralPath (Join-Path $kitDest "AGENTS.md") -Destination (Join-Path $programDataDir "AGENTS.md") -Force
-Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json") -InstructionFile (Join-Path $programDataDir "AGENTS.md")
-Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json") -InstructionFile (Join-Path $programDataDir "AGENTS.md")
+Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json") -NoMcp:$NoMcp
+Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json") -NoMcp:$NoMcp
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $programDataDir "cli.json")
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\cli.json")
 
@@ -215,11 +313,26 @@ $rdpCfgDir = Join-Path $rdpHome ".config\opencode"
 New-Item -ItemType Directory -Force -Path $rdpCfgDir | Out-Null
 $rdpCfgPath = Join-Path $rdpCfgDir "opencode.json"
 if (-not (Test-Path -LiteralPath $rdpCfgPath)) {
-  # Seed from ProgramData so the RDP user inherits the REA MCP config written by configure-rea.ps1.
+  # Seed from the ProgramData config (includes REA MCP + permissions).
   Copy-Item -LiteralPath (Join-Path $programDataDir "opencode.json") -Destination $rdpCfgPath -Force
 }
-Update-OpenCodeConfig -ConfigPath $rdpCfgPath -InstructionFile (Join-Path $programDataDir "AGENTS.md")
+$staleAgents = Join-Path $rdpCfgDir "AGENTS.md"
+if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force -ErrorAction SilentlyContinue }
+Update-OpenCodeConfig -ConfigPath $rdpCfgPath -NoMcp:$NoMcp
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
+$rdpSkillsDir = Join-Path $rdpCfgDir "skills"
+if ($NoSkills) {
+  if (Test-Path -LiteralPath $rdpSkillsDir) {
+    Remove-Item -LiteralPath $rdpSkillsDir -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  Write-Host "NoSkills mode: RDP profile has no skills directory ($rdpSkillsDir)"
+} else {
+  Install-ProfileSkills -SourceSkills $programDataSkills -ProfileCfgDir $rdpCfgDir
+  if ($ReaSkillOnly) {
+    Write-Host "ReaSkillOnly mode: RDP profile skills contains only reverse-engineer-anything ($rdpSkillsDir)"
+  }
+}
+Install-ProfileShareFiles -SourceShare (Join-Path $sourceKit "files") -ProfileDir $rdpHome
 
 $loginScript = @'
 $ErrorActionPreference = "SilentlyContinue"
@@ -227,28 +340,16 @@ $programDataDir = "C:\ProgramData\opencode"
 $homeDir = $env:USERPROFILE
 if (-not $homeDir) { exit 0 }
 $configDir = Join-Path $homeDir ".config\opencode"
-$skillsDir = Join-Path $configDir "skills"
-$userFilesDir = Join-Path $homeDir ".local\share\opencode\files"
-New-Item -ItemType Directory -Force -Path $configDir, $skillsDir, $userFilesDir | Out-Null
-if (Test-Path (Join-Path $programDataDir "AGENTS.md")) {
-  Copy-Item -Force (Join-Path $programDataDir "AGENTS.md") (Join-Path $configDir "AGENTS.md")
-}
+New-Item -ItemType Directory -Force -Path $configDir | Out-Null
+$staleAgents = Join-Path $configDir "AGENTS.md"
+if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force }
 if (Test-Path (Join-Path $programDataDir "opencode.json")) {
   Copy-Item -Force (Join-Path $programDataDir "opencode.json") (Join-Path $configDir "opencode.json")
 }
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
 }
-if (Test-Path (Join-Path $programDataDir "skills")) {
-  Get-ChildItem -LiteralPath (Join-Path $programDataDir "skills") -Directory | ForEach-Object {
-    $dest = Join-Path $skillsDir $_.Name
-    $null = New-Item -ItemType Directory -Force -Path $dest
-    & robocopy.exe $_.FullName $dest /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
-  }
-}
-if (Test-Path (Join-Path $programDataDir "files")) {
-  & robocopy.exe (Join-Path $programDataDir "files") $userFilesDir /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
-}
+# Keep installed skills and the provisioned profile share folder intact.
 '@
 Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
 
@@ -262,21 +363,32 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $loginScriptPath
 
-$installedSkills = @()
-if (Test-Path (Join-Path $programDataDir "skills")) {
-  $installedSkills = Get-ChildItem -LiteralPath (Join-Path $programDataDir "skills") -Directory | ForEach-Object { $_.Name }
-}
-Write-Host "Agent kit installed: $kitDest"
-Write-Host ("Global skills: " + ($installedSkills -join ", "))
-Write-Host "Global instructions: C:\ProgramData\opencode\AGENTS.md (+ instructions entry in opencode.json)"
-Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
-if (Test-Path (Join-Path $programDataDir "files\memory\ACTIVE_TASK.md")) {
-  Write-Host "Memory installed: C:\ProgramData\opencode\files\memory"
+if ($SkillsOnly) {
+  Write-Host "Agent kit result: minimal mode, no workspace/repo/board/task/checkpoint restore content in $kitDest"
 } else {
-  Write-Host "WARNING: memory files missing under C:\ProgramData\opencode\files"
+  Write-Host "Agent kit installed: $kitDest"
+  Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md"
 }
-$userAgents = Join-Path $rdpCfgDir "AGENTS.md"
-$userMemory = Join-Path $rdpHome ".local\share\opencode\files\memory\ACTIVE_TASK.md"
-Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome)"
-if (Test-Path $userAgents) { Write-Host "User global instructions: $userAgents" } else { Write-Host "NOTE: RDP AGENTS.md will be copied by setup-agent-automation.ps1" }
-if (Test-Path $userMemory) { Write-Host "User memory: $userMemory" } else { Write-Host "NOTE: RDP memory files will be copied by setup-agent-automation.ps1" }
+if ($NoMcp) {
+  Write-Host "MCP: disabled (-NoMcp); removed/omitted mcp.servers.rea from ProgramData and RDP profile opencode.json"
+} else {
+  Write-Host "MCP: REA config preserved from ProgramData opencode.json (mcp.servers.rea)"
+}
+if ($NoSkills) {
+  Write-Host "Skills: disabled (-NoSkills); no skills directory deployed to ProgramData or RDP profile; repo share snapshot copied to %USERPROFILE%\.local\share\opencode\files (real local copy; re-provisioned each RDP, never restored)."
+} elseif ($ReaSkillOnly) {
+  Write-Host "Skills: REA skill only (reverse-engineer-anything); shared kit skills disabled (-ReaSkillOnly); repo share snapshot copied to %USERPROFILE%\.local\share\opencode\files (real local copy; re-provisioned each RDP, never restored)."
+} else {
+  Write-Host "Skills: REA + shared skills installed into ProgramData and RDP profile .config\opencode\skills; repo share snapshot copied to %USERPROFILE%\.local\share\opencode\files (real local copy; re-provisioned each RDP, never restored)."
+}
+Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
+Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
+if ($NoSkills -and $NoMcp) {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (no skills; no MCP)."
+} elseif ($NoSkills) {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP only; no skills)."
+} elseif ($ReaSkillOnly) {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP + REA skill only; no shared skills)."
+} else {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP) + skills."
+}
