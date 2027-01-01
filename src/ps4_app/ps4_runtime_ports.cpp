@@ -24,6 +24,7 @@
 #include "platform/timer.h"
 #include "ps4_app/device_markers.h"
 #include "ps4_app/replay_runtime_input.hpp"
+#include "ps4_app/shared_assets.h"
 #include "render/ps4/ps4_video_presenter.h"
 #include "render/renderer.h"
 #include "runtime/ps4_video_presentation.h"
@@ -64,6 +65,7 @@ struct Ps4RuntimePorts::Impl {
   bool platform_initialized = false;
   bool persistence_prepared = false;
   bool assets_mounted = false;
+  std::uint32_t asset_mount_count = 0;
   bool renderer_initialized = false;
   bool gnm_backend_active = false;
   bool uses_presenter = false;
@@ -97,7 +99,7 @@ struct Ps4RuntimePorts::Impl {
   dg::platform::FrameTimer frame_timer{60.0, 0.25};
 
   std::unique_ptr<dg::persistence::PersistenceService> persistence;
-  std::unique_ptr<dg::assets::AssetRegistry> assets;
+  std::shared_ptr<dg::assets::AssetRegistry> assets;
   dg::render::Renderer renderer;
   std::unique_ptr<dg::audio::Mixer> mixer;
   std::unique_ptr<dg::audio::Ps4AudioRuntime> audio;
@@ -206,26 +208,37 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
   }
 
   if (impl_->config.enable_assets) {
-    impl_->assets = std::make_unique<dg::assets::AssetRegistry>();
-    dg::assets::AssetRegistry::MountOptions mount_options;
-    mount_options.asset_root =
-        impl_->config.asset_root.empty() ? std::string(kAssetRootDefault)
-                                         : impl_->config.asset_root;
-    const dg::assets::Status status =
-        dg::assets::AssetRegistry::mount(mount_options, *impl_->assets);
-    if (!status.ok()) {
-      const std::string message =
-          "asset manifest mount failed: " + status.message;
-      dg::core::log_error("assets", message);
-      if (error != nullptr) *error = message;
-      return false;
+    if (adoptSharedAssetRegistry(impl_->config.shared_assets, impl_->assets)) {
+      // fix02: adopt the registry already mounted by RuntimeEngine instead of
+      // opening a second resident copy of every dgpack bundle.
+      impl_->asset_mount_count = 0;
+    } else {
+      impl_->assets = std::make_shared<dg::assets::AssetRegistry>();
+      dg::assets::AssetRegistry::MountOptions mount_options;
+      mount_options.asset_root =
+          impl_->config.asset_root.empty() ? std::string(kAssetRootDefault)
+                                           : impl_->config.asset_root;
+      const dg::assets::Status status =
+          dg::assets::AssetRegistry::mount(mount_options, *impl_->assets);
+      if (!status.ok()) {
+        const std::string message =
+            "asset manifest mount failed: " + status.message;
+        dg::core::log_error("assets", message);
+        if (error != nullptr) *error = message;
+        return false;
+      }
+      impl_->asset_mount_count = 1;
     }
+    const std::uint64_t pack_bytes = assetPackBytes(impl_->assets.get());
     impl_->assets_mounted = true;
     dg::core::log_info(
         "assets",
-        "mounted root=" + impl_->assets->root() + " entries=" +
+        std::string(impl_->asset_mount_count == 0 ? "adopted shared" : "mounted") +
+            " root=" + impl_->assets->root() + " entries=" +
             std::to_string(impl_->assets->entries().size()) + " packs=" +
-            std::to_string(impl_->assets->packs().size()));
+            std::to_string(impl_->assets->packs().size()) + " pack_bytes=" +
+            std::to_string(pack_bytes) + " mounts=" +
+            std::to_string(impl_->asset_mount_count));
   }
   return true;
 }
@@ -793,6 +806,7 @@ void Ps4RuntimePorts::shutdownTitle() {
 void Ps4RuntimePorts::shutdownPackage() {
   impl_->assets.reset();
   impl_->assets_mounted = false;
+  impl_->asset_mount_count = 0;
   impl_->persistence.reset();
   impl_->persistence_prepared = false;
 }
@@ -806,6 +820,15 @@ void Ps4RuntimePorts::shutdownPlatform() {
 
 const Ps4RuntimeConfig& Ps4RuntimePorts::config() const noexcept {
   return impl_->config;
+}
+
+std::shared_ptr<dg::assets::AssetRegistry>
+Ps4RuntimePorts::assetRegistry() const noexcept {
+  return impl_->assets;
+}
+
+std::uint32_t Ps4RuntimePorts::assetMountCount() const noexcept {
+  return impl_->asset_mount_count;
 }
 
 std::uint64_t Ps4RuntimePorts::framesStepped() const noexcept {

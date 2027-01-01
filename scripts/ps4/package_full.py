@@ -113,9 +113,13 @@ REFERENCE_LOOSE_COUNT = 85
 # v2) truthfully; legacy directories without it still use the pinned v1 table.
 REFERENCE_SCHEMA = "dg.ps4-bundle-reference/1"
 
-# Wave-5 extra staged files (GNM shaders, prepared movie manifest, ...).
+# Wave-5 extra staged files (GNM shaders, prepared movie manifest, recovered
+# runtime data/fonts/scripts under analysis/ and data/, ...). The final p93 PKG
+# (c1d9a22a) ships 368 analysis/ and 86 data/ extra records because the entry
+# reads /app0/analysis/... and /app0/data/... at runtime, so those prefixes are
+# first-class staged paths alongside assets/ and movies/.
 EXTRA_STAGE_PATH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
-ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/")
+ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/", "analysis/", "data/")
 APP_STAGE_PATHS = {
     "eboot.bin",
     "sce_sys/param.sfo",
@@ -952,7 +956,8 @@ def _validate_extra_stage_path(stage_rel: str, *, what: str) -> str:
         raise PackageError(f"{what} staged path has unsafe segments: {stage_rel!r}")
     if not rel.startswith(ALLOWED_EXTRA_STAGE_PREFIXES):
         raise PackageError(
-            f"{what} staged path must be under assets/ or movies/ (got {rel!r})"
+            f"{what} staged path must be under assets/, movies/, analysis/ or "
+            f"data/ (got {rel!r})"
         )
     if rel in APP_STAGE_PATHS:
         raise PackageError(f"{what} staged path collides with a fixed app file: {rel!r}")

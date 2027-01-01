@@ -10,6 +10,9 @@ add_library(dg_ps4_app STATIC
   runtime_engine.cpp
   runtime_facade.cpp
   runtime_entry_flow.cpp
+  runtime_startup.cpp
+  shared_assets.cpp
+  crash_handler.cpp
   device_markers.cpp
   replay_runtime_input.cpp
   runtime_state_telemetry.cpp

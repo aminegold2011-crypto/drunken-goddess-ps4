@@ -57,7 +57,8 @@
 #   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
 #                                      staged at assets/prepared_movies_manifest.json
 #   PS4_EXTRA_FILES                    optional newline-separated HOST<TAB>STAGE_REL
-#                                      entries staged via --extra-file (assets/ or movies/)
+#                                      entries staged via --extra-file
+#                                      (assets/, movies/, analysis/ or data/)
 #   PS4_COMPAT_LIBDIR                  optional libssl.so.1.1/libcrypto.so.1.1 dir
 #                                      for PkgTool.Core (Linux CI default below)
 set -euo pipefail

@@ -13,6 +13,7 @@
 #include <memory>
 #include <string>
 
+#include "assets/asset_registry.h"
 #include "core/telemetry.h"
 #include "ps4_app/runtime_facade.h"
 #include "ps4_app/runtime_state_telemetry.h"
@@ -57,6 +58,10 @@ struct Ps4RuntimeConfig {
   bool pace_frames = true;
   // Empty uses the platform default (/app0/assets, manifest.json).
   std::string asset_root;
+  // Pre-mounted shared asset registry (fix02). When non-empty and mounted(),
+  // preparePackage() adopts it instead of mounting /app0/assets again, so the
+  // RuntimeEngine and the PS4 ports share one resident copy of the pack bytes.
+  std::shared_ptr<dg::assets::AssetRegistry> shared_assets;
   // Empty probes /app0/movies/prepared_movies_manifest.json,
   // /app0/assets/prepared_movies_manifest.json and
   // /app0/prepared_movies_manifest.json.
@@ -121,6 +126,13 @@ class Ps4RuntimePorts final : public RuntimePorts {
   void shutdownPlatform() override;
 
   const Ps4RuntimeConfig& config() const noexcept;
+  // Shared asset registry mounted or adopted by preparePackage(); null before
+  // preparePackage or after shutdownPackage.
+  std::shared_ptr<dg::assets::AssetRegistry> assetRegistry() const noexcept;
+  // Number of AssetRegistry::mount calls performed by preparePackage():
+  // 0 when a pre-mounted shared registry was adopted, 1 when this ports
+  // instance mounted the bundles itself.
+  std::uint32_t assetMountCount() const noexcept;
   std::uint64_t framesStepped() const noexcept;
   // Latest mapped logical-action state from the active RuntimeInput (physical
   // DualShock 4 or ReplayRuntimeInput). Returns an idle frame state when input

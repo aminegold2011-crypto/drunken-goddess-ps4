@@ -17,6 +17,7 @@
 
 #include "assets/asset_registry.h"
 #include "bootslice/boot_slice.h"
+#include "ps4_app/shared_assets.h"
 #include "dg/audio/cue_controller.hpp"
 #include "dg/audio/cue_manifest.hpp"
 #include "dg/event_runtime/condition_providers.hpp"
@@ -134,7 +135,7 @@ struct RuntimeEngine::Impl {
 
   // Remaining recovered subsystems.
   std::unique_ptr<dg::persistence::PersistenceService> persistence;
-  std::unique_ptr<dg::assets::AssetRegistry> assets;
+  std::shared_ptr<dg::assets::AssetRegistry> assets;
   dg::audio::CueManifest cue_manifest;
   dg::audio::MemoryCueAssetProvider cue_provider;
   dg::audio::CueController cue_controller;
@@ -299,24 +300,42 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
 
   search_catalog = &dg::gameplay::search::default_catalog();
 
-  // ---- Assets: mount converted dgpack bundles when present ----
+  // ---- Assets: adopt a shared pre-mounted registry or mount once ----
+  // fix02: the PS4 entry mounts the dgpack bundles once during
+  // engine.initialize(); Ps4RuntimePorts::preparePackage then adopts this same
+  // registry instead of opening a second resident copy. Hosts may also pass a
+  // pre-mounted shared_registry in config.
+  auto record_registry =
+      [this](std::shared_ptr<dg::assets::AssetRegistry> registry, bool shared) {
+        assets = std::move(registry);
+        status.assets_mounted = true;
+        status.asset_registry_shared = shared;
+        status.asset_mount_count = shared ? 0u : 1u;
+        status.asset_entries =
+            static_cast<std::uint64_t>(assets->entries().size());
+        status.asset_pack_count = assetPackCount(assets.get());
+        status.asset_pack_bytes = assetPackBytes(assets.get());
+      };
   if (config.enable_assets) {
-    dg::assets::AssetRegistry::MountOptions mount_options;
-    mount_options.asset_root = config.asset_root;
-    mount_options.manifest_name = dg::assets::kManifestFileName;
-    mount_options.verify_pack_sha256 = true;
-    auto registry = std::make_unique<dg::assets::AssetRegistry>();
-    const dg::assets::Status mount_status =
-        dg::assets::AssetRegistry::mount(mount_options, *registry);
-    if (mount_status.ok()) {
-      assets = std::move(registry);
-      status.assets_mounted = true;
-      status.asset_entries =
-          static_cast<std::uint64_t>(assets->entries().size());
-    } else if (config.allow_missing_assets) {
-      note("assets: " + mount_status.message);
+    std::shared_ptr<dg::assets::AssetRegistry> adopted;
+    if (adoptSharedAssetRegistry(config.shared_assets, adopted)) {
+      record_registry(std::move(adopted), true);
     } else {
-      return fail(error, "asset registry mount failed: " + mount_status.message);
+      dg::assets::AssetRegistry::MountOptions mount_options;
+      mount_options.asset_root = config.asset_root;
+      mount_options.manifest_name = dg::assets::kManifestFileName;
+      mount_options.verify_pack_sha256 = true;
+      auto registry = std::make_shared<dg::assets::AssetRegistry>();
+      const dg::assets::Status mount_status =
+          dg::assets::AssetRegistry::mount(mount_options, *registry);
+      if (mount_status.ok()) {
+        record_registry(std::move(registry), false);
+      } else if (config.allow_missing_assets) {
+        note("assets: " + mount_status.message);
+      } else {
+        return fail(error, "asset registry mount failed: " +
+                               mount_status.message);
+      }
     }
   }
 
@@ -393,6 +412,7 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
     ui_flow = std::move(flow);
     ui_flow->set_catalog(ui_catalog.get());
     ui_flow->set_language(config.language);
+    status.ui_language = ui_flow->language();
     ui_flow->set_viewport(static_cast<float>(config.viewport_width),
                           static_cast<float>(config.viewport_height));
     ui_flow->set_scale_mode(dg::ui::ScaleMode::Fit);
@@ -656,8 +676,12 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     options.replay_boot_flow = config.replay_boot_flow;
     options.skip_splash = config.skip_splash;
     options.use_persistence_save = false;
-    options.system_language =
-        config.system_language.empty() ? config.language : config.system_language;
+    // fix02: --language is no longer hard-pinned as the system language.
+    // Empty system_language keeps the original first-run LanguageSelect
+    // default highlight; an explicit --language navigates/confirms that boot
+    // language code instead.
+    options.system_language = config.system_language;
+    options.select_language = config.select_language;
     options.max_ticks = dg::bootslice::kBootSliceDefaultMaxTicks;
     boot_result = dg::bootslice::run_boot_slice(options);
 
@@ -676,6 +700,15 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
       return fail(error, "boot slice stopped before title at phase '" +
                              boot_result.final_phase + "'");
     }
+    // Propagate the language selected by the recovered boot flow into the UI
+    // flow so subsequent screens/title resolve in that language (boot_result
+    // .ui_language is the LocUiRuntime UI id, e.g. es-ES -> es).
+    if (ui_flow && !boot_result.ui_language.empty()) {
+      ui_flow->set_language(boot_result.ui_language);
+    }
+  }
+  if (ui_flow) {
+    status.ui_language = ui_flow->language();
   }
 
   if (ui_flow) {
@@ -1093,6 +1126,10 @@ bool RuntimeEngine::initialized() const {
 
 bool RuntimeEngine::running() const {
   return impl_->status.running;
+}
+
+std::shared_ptr<dg::assets::AssetRegistry> RuntimeEngine::assetRegistry() const {
+  return impl_->assets;
 }
 
 RuntimeEngineConfig& RuntimeEngine::config() {

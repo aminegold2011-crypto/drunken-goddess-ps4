@@ -50,6 +50,10 @@ namespace dg::core {
 class Telemetry;
 }
 
+namespace dg::assets {
+class AssetRegistry;
+}
+
 namespace dg::ui {
 class RenderSink;
 }
@@ -77,6 +81,7 @@ struct RuntimeEngineStatus {
   std::size_t ui_scenario_count = 0;
   std::size_t ui_rule_count = 0;
   std::string ui_scenario;
+  std::string ui_language;
   int ui_stack_depth = 0;
   std::string ui_top_asset;
   std::uint64_t ui_dispatches = 0;
@@ -119,6 +124,16 @@ struct RuntimeEngineStatus {
   // Assets / audio / video / input / render.
   bool assets_mounted = false;
   std::uint64_t asset_entries = 0;
+  // Shared asset registry telemetry (fix02). asset_mount_count counts the
+  // AssetRegistry::mount calls performed by this engine: 1 when it mounted the
+  // dgpack bundles itself, 0 when it adopted config.shared_assets.
+  // asset_registry_shared is true when a pre-mounted registry was adopted.
+  // asset_pack_count/asset_pack_bytes describe the packs held by that registry
+  // (sum of PackEntry.bytes, the resident pack byte allocation).
+  std::uint32_t asset_mount_count = 0;
+  bool asset_registry_shared = false;
+  std::size_t asset_pack_count = 0;
+  std::uint64_t asset_pack_bytes = 0;
   bool audio_manifest_loaded = false;
   std::size_t audio_cue_count = 0;
   bool video_manifest_loaded = false;
@@ -144,6 +159,11 @@ struct RuntimeEngineConfig {
   // Converted asset bundle root (ui.dgpack/textures.dgpack/manifest.json).
   // Empty uses the platform default (./assets on host, /app0/assets on PS4).
   std::string asset_root;
+  // Pre-mounted shared asset registry (fix02). When non-empty and mounted(),
+  // initialize() adopts it instead of calling AssetRegistry::mount again, so
+  // the PS4 entry's RuntimeEngine and Ps4RuntimePorts share one copy of the
+  // resident dgpack bytes instead of keeping two (~4.55 GiB -> ~2.28 GiB).
+  std::shared_ptr<dg::assets::AssetRegistry> shared_assets;
   // Empty -> <repo_root>/analysis/video/prepared_movies_manifest.json.
   std::string movies_manifest_path;
 
@@ -151,9 +171,18 @@ struct RuntimeEngineConfig {
   // this to the 1920x1080 design surface.
   std::uint32_t viewport_width = 1280;
   std::uint32_t viewport_height = 720;
+  // Fallback UI language used before the recovered boot slice selects a
+  // language (or when the boot slice is disabled).
   std::string language = "en";
-  // Empty -> same as `language`.
+  // Optional system/console language seed for BootOptions.system_language_code.
+  // Empty (the default) lets the recovered boot slice's LanguageSelect keep
+  // its default highlight (original first-run behavior with no saved
+  // language); the language selected by the boot slice is propagated to the
+  // UI flow/status after boot. Never hard-pinned from --language (fix02).
   std::string system_language;
+  // When non-empty, navigate to this boot language code at LanguageSelect and
+  // confirm it (--language CODE). Empty confirms the initial highlight.
+  std::string select_language;
 
   // Boot slice options.
   bool skip_splash = true;
@@ -252,6 +281,10 @@ class RuntimeEngine {
   RuntimeFlowState currentState() const;
   bool initialized() const;
   bool running() const;
+  // Shared asset registry held by this engine while initialized (null before
+  // initialize or after shutdown). The PS4 entry passes this to
+  // Ps4RuntimePorts so preparePackage adopts it without a second mount.
+  std::shared_ptr<dg::assets::AssetRegistry> assetRegistry() const;
   RuntimeEngineConfig& config();
   const RuntimeEngineConfig& config() const;
   const RuntimeEngineStatus& status() const;

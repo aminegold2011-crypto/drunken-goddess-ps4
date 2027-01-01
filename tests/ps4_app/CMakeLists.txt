@@ -161,3 +161,49 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_window_fallback_tests COMMAND dg_ps4_window_fallback_tests)
 endif()
+
+# fix02 host tests: shared asset registry mount accounting (single mount, no
+# double resident pack bytes), engine->facade startup order + INIT telemetry,
+# and the recovered boot language selection flow. Uses the synthetic multi-pack
+# asset registry fixture generated into the build tree.
+if(NOT DG_TARGET_PS4 AND TARGET asset_registry_fixture)
+  add_executable(dg_ps4_fix02_entry_wiring_tests test_fix02_entry_wiring.cpp)
+  target_link_libraries(dg_ps4_fix02_entry_wiring_tests PRIVATE
+    dg_ps4_app
+    dg_core
+    dg_warnings
+  )
+  add_dependencies(dg_ps4_fix02_entry_wiring_tests asset_registry_fixture)
+  target_compile_features(dg_ps4_fix02_entry_wiring_tests PRIVATE cxx_std_17)
+  set_target_properties(dg_ps4_fix02_entry_wiring_tests PROPERTIES CXX_EXTENSIONS OFF)
+  target_compile_definitions(dg_ps4_fix02_entry_wiring_tests PRIVATE
+    DG_FIX02_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+    DG_FIX02_ASSET_FIXTURE_DIR="${CMAKE_BINARY_DIR}/src/assets/asset_registry_fixture"
+  )
+  if(MSVC)
+    target_compile_options(dg_ps4_fix02_entry_wiring_tests PRIVATE /W4 /utf-8)
+  else()
+    target_compile_options(dg_ps4_fix02_entry_wiring_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+  add_test(NAME dg_ps4_fix02_entry_wiring_tests COMMAND dg_ps4_fix02_entry_wiring_tests)
+endif()
+
+# fix02 host tests: crash report writer and CrashHandler terminate/signal/
+# handleFatal paths (real subprocesses, exit code 3, report + crash.log +
+# telemetry fatal record).
+add_executable(dg_ps4_crash_handler_tests test_crash_handler.cpp)
+target_link_libraries(dg_ps4_crash_handler_tests PRIVATE
+  dg_ps4_app
+  dg_core
+  dg_warnings
+)
+target_compile_features(dg_ps4_crash_handler_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_crash_handler_tests PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+  target_compile_options(dg_ps4_crash_handler_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_crash_handler_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_crash_handler_tests COMMAND dg_ps4_crash_handler_tests)
+endif()

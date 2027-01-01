@@ -44,10 +44,12 @@
 #include "platform/fatal.h"
 #include "platform/paths.h"
 #include "platform/timer.h"
+#include "ps4_app/crash_handler.h"
 #include "ps4_app/device_markers.h"
 #include "ps4_app/ps4_runtime_ports.h"
 #include "ps4_app/runtime_engine.h"
 #include "ps4_app/runtime_entry_flow.h"
+#include "ps4_app/runtime_startup.h"
 #include "ps4_app/runtime_state_telemetry.h"
 #include "render/renderer.h"
 #include "ui/d04_render_sink.h"
@@ -56,7 +58,6 @@ namespace {
 
 constexpr const char* kDefaultRepoRoot = "/app0";
 constexpr const char* kDefaultAssetRoot = "/app0/assets";
-constexpr const char* kDefaultLanguage = "en";
 constexpr double kDefaultFrameSeconds = 1.0 / 60.0;
 constexpr double kMaxFrameSeconds = 0.25;
 
@@ -89,14 +90,21 @@ int run_self_test_mode() {
 
 // Runtime launch options owned by the PS4 entry (parsed before the shared core
 // CLI so --replay/--save-root/--asset-root/--repo-root/--movies-manifest/
-// --language work both before and after the core `--` separator).
+// --language/--crash-report-dir/--no-crash-handler work both before and after
+// the core `--` separator).
 struct LaunchOptions {
   std::string replay_path;
   std::string save_root;
   std::string asset_root;
   std::string repo_root = kDefaultRepoRoot;
   std::string movies_manifest_path;
-  std::string language = kDefaultLanguage;
+  // Empty (default): no language pin; the recovered boot LanguageSelect keeps
+  // its default highlight (original first-run behavior). Non-empty: navigate
+  // to this boot language code and confirm it.
+  std::string language;
+  // Empty: /data/DrunkenGoddessReflux/crash (with /temp0 fallback).
+  std::string crash_report_dir;
+  bool no_crash_handler = false;
   std::vector<std::string> remaining_args;
   std::string error;
 };
@@ -104,7 +112,7 @@ struct LaunchOptions {
 bool runtime_option_name(std::string_view name) {
   return name == "replay" || name == "save-root" || name == "asset-root" ||
          name == "repo-root" || name == "movies-manifest" ||
-         name == "language";
+         name == "language" || name == "crash-report-dir";
 }
 
 bool assign_runtime_option(LaunchOptions& out, std::string_view name,
@@ -125,6 +133,8 @@ bool assign_runtime_option(LaunchOptions& out, std::string_view name,
     out.movies_manifest_path = value;
   } else if (name == "language") {
     out.language = value;
+  } else if (name == "crash-report-dir") {
+    out.crash_report_dir = value;
   } else {
     return false;
   }
@@ -146,6 +156,14 @@ LaunchOptions parse_launch_options(const std::vector<std::string>& args) {
       const std::string name =
           arg.substr(2, equals == std::string::npos ? std::string::npos
                                                      : equals - 2);
+      if (name == "no-crash-handler") {
+        if (equals != std::string::npos) {
+          out.error = "--no-crash-handler takes no value";
+          return out;
+        }
+        out.no_crash_handler = true;
+        continue;
+      }
       if (runtime_option_name(name)) {
         std::string value;
         if (equals != std::string::npos) {
@@ -402,6 +420,37 @@ int main(int argc, char** argv) {
                                executable_bytes);
   }
 
+  // Crash/exception handler (fix02): the original shipping build installs SEH
+  // exception handlers and parses -crashreports/-noexceptionhandler; the PS4
+  // entry now installs a bounded crash report writer + terminate/fatal-signal
+  // handlers after telemetry init so a crash produces a console-readable report
+  // and a [FATAL] telemetry record instead of only Klog stderr.
+  dg::ps4app::CrashHandler crash_handler;
+  if (launch.no_crash_handler) {
+    dg::core::log_info("crash", "crash handler disabled (--no-crash-handler)");
+  } else {
+    dg::ps4app::CrashHandlerOptions crash_options;
+    crash_options.report_dir = launch.crash_report_dir;
+    crash_options.telemetry = telemetry.telemetry();
+    crash_options.version = dg::core::version_string();
+    crash_options.log_file = options.log_file;
+    crash_options.telemetry_file = options.telemetry_file;
+    std::string crash_error;
+    if (crash_handler.install(crash_options, &crash_error)) {
+      crash_handler.setCheckpoint("process.start");
+      const std::string crash_dir =
+          launch.crash_report_dir.empty()
+              ? std::string(dg::ps4app::kPs4CrashReportDirDefault)
+              : launch.crash_report_dir;
+      dg::core::log_info("crash", "crash handler installed report_dir=" +
+                                      crash_dir + " fallback=" +
+                                      dg::ps4app::kPs4CrashReportDirFallback +
+                                      " exception_api=signal+terminate");
+    } else {
+      dg::core::log_warn("crash", "crash handler unavailable: " + crash_error);
+    }
+  }
+
   dg::ps4app::Ps4RuntimeConfig runtime_config;
   runtime_config.replay_path = launch.replay_path;
   runtime_config.save_root_override = launch.save_root;
@@ -437,16 +486,19 @@ int main(int argc, char** argv) {
         return bridge.handlePortsOverlay(active_renderer, error);
       };
 
-  dg::ps4app::Ps4RuntimePorts ports(std::move(runtime_config));
-  bridge.input_state = &ports.inputState();
-
   dg::ps4app::RuntimeEngineConfig engine_config;
   engine_config.repo_root = launch.repo_root;
   engine_config.asset_root = engine_asset_root;
-  engine_config.save_root = launch.save_root;
+  engine_config.save_root = save_root_override;
   engine_config.movies_manifest_path = movies_manifest;
-  engine_config.language = launch.language;
-  engine_config.system_language = launch.language;
+  // fix02 language flow: --language is optional. The engine no longer pins
+  // system_language/language to --language; empty lets the recovered boot
+  // LanguageSelect keep its default highlight and propagates the selected
+  // language to the UI flow, while a passed --language selects that boot
+  // language through the same LanguageSelect path.
+  engine_config.language = "en";
+  engine_config.system_language.clear();
+  engine_config.select_language = launch.language;
   engine_config.viewport_width = render_width;
   engine_config.viewport_height = render_height;
   engine_config.write_boot_outputs = false;
@@ -455,11 +507,11 @@ int main(int argc, char** argv) {
   // data input: a missing input stops startup with an explicit error instead
   // of running a reduced flow.
   engine_config.allow_missing_assets = false;
-  engine_config.enable_persistence = ports.config().enable_persistence;
-  engine_config.enable_assets = ports.config().enable_assets;
-  engine_config.enable_audio = ports.config().enable_audio;
-  engine_config.enable_input = ports.config().enable_input;
-  engine_config.enable_video = ports.config().enable_video;
+  engine_config.enable_persistence = runtime_config.enable_persistence;
+  engine_config.enable_assets = runtime_config.enable_assets;
+  engine_config.enable_audio = runtime_config.enable_audio;
+  engine_config.enable_input = runtime_config.enable_input;
+  engine_config.enable_video = runtime_config.enable_video;
   engine_config.enable_boot_slice = true;
   engine_config.enable_ui = true;
   engine_config.enable_story = true;
@@ -482,19 +534,8 @@ int main(int argc, char** argv) {
     telemetry.milestone(milestone);
   });
 
-  std::string runtime_error;
-  if (!facade.start(ports, &runtime_error)) {
-    dg::core::log_error("ps4_app", "startup failed: " + runtime_error);
-    bridge.resetOverlay();
-    telemetry.flush();
-    telemetry.shutdown();
-    return 1;
-  }
-  // Gate 8 memory evidence: at least one MEMORY_TOTAL (+ non-zero MEMORY
-  // category lines) snapshot per run, after the six startup milestones.
-  telemetry.log_memory_snapshot();
-
-  bool engine_ready = false;
+  std::unique_ptr<dg::ps4app::Ps4RuntimePorts> ports;
+  bool engine_ready = true;
   auto shutdown_engine_and_facade = [&]() {
     if (engine_ready) {
       engine.finishStateTelemetry();
@@ -502,32 +543,67 @@ int main(int argc, char** argv) {
       engine.attachTelemetry(nullptr);
       engine_ready = false;
     }
+    bridge.input_state = nullptr;
     bridge.resetOverlay();
-    facade.shutdown(ports);
+    if (ports) {
+      facade.shutdown(*ports);
+      ports.reset();
+    }
   };
 
-  std::string engine_error;
-  // Bind/initialize the recovered runtime modules. Fail-fast: a missing
-  // bundle/font/data input leaves engine.initialized() false and stops here.
-  if (!engine.initialize(&engine_error)) {
-    dg::core::log_error("ps4_app",
-                        "runtime engine initialize failed: " + engine_error);
+  // fix02 startup order: engine.initialize (mounts the shared asset registry
+  // once) -> engine.start (recovered boot slice -> title) -> facade.start
+  // (ports adopt the shared registry; emits PlatformReady/PackageReady/
+  // TitleReady/InteractiveReady/StartupComplete). An INIT telemetry record
+  // carries the observed order and verdict.
+  dg::ps4app::StartupOrderRecorder startup_order;
+  std::string runtime_error;
+  const bool startup_ok = dg::ps4app::runStartupSequence(
+      startup_order,
+      [&](std::string* detail) {
+        crash_handler.setCheckpoint("engine.initialize");
+        return engine.initialize(detail);
+      },
+      [&](std::string* detail) {
+        crash_handler.setCheckpoint("engine.start");
+        return engine.start(detail);
+      },
+      [&](std::string* detail) {
+        crash_handler.setCheckpoint("facade.start");
+        // Adopt the engine's mounted registry so Ps4RuntimePorts does not
+        // mount /app0/assets a second time.
+        runtime_config.shared_assets = engine.assetRegistry();
+        ports = std::make_unique<dg::ps4app::Ps4RuntimePorts>(
+            std::move(runtime_config));
+        bridge.input_state = &ports->inputState();
+        return facade.start(*ports, detail);
+      },
+      telemetry.telemetry(), &runtime_error);
+  if (!startup_ok) {
+    const std::string init_prefix = "engine.initialize: ";
+    const std::string start_prefix = "engine.start: ";
+    if (runtime_error.rfind(init_prefix, 0) == 0) {
+      dg::core::log_error("ps4_app",
+                          "runtime engine initialize failed: " +
+                              runtime_error.substr(init_prefix.size()));
+    } else if (runtime_error.rfind(start_prefix, 0) == 0) {
+      dg::core::log_error("ps4_app", "runtime engine start failed: " +
+                                         runtime_error.substr(start_prefix.size()));
+    }
+    dg::core::log_error("ps4_app", "startup failed: " + runtime_error);
     shutdown_engine_and_facade();
     dg::core::log_info("app", "runtime shutdown complete");
+    crash_handler.restore();
     telemetry.flush();
     telemetry.shutdown();
     return 1;
   }
-  engine_ready = true;
-  if (!engine.start(&engine_error)) {
-    dg::core::log_error("ps4_app",
-                        "runtime engine start failed: " + engine_error);
-    shutdown_engine_and_facade();
-    dg::core::log_info("app", "runtime shutdown complete");
-    telemetry.flush();
-    telemetry.shutdown();
-    return 1;
-  }
+  dg::core::log_info("startup", "order " + startup_order.telemetryMessage());
+
+  // Gate 8 memory evidence: at least one MEMORY_TOTAL (+ non-zero MEMORY
+  // category lines) snapshot per run, after the six startup milestones.
+  telemetry.log_memory_snapshot();
+
   dg::core::log_info(
       "app", "runtime engine ready: ui_screens=" +
                  std::to_string(engine.status().ui_screen_count) +
@@ -536,20 +612,42 @@ int main(int argc, char** argv) {
                  " audio_cues=" +
                  std::to_string(engine.status().audio_cue_count) +
                  " movies=" +
-                 std::to_string(engine.status().video_movie_count));
+                 std::to_string(engine.status().video_movie_count) +
+                 " language=" + engine.status().boot_language +
+                 " ui_language=" + engine.status().ui_language +
+                 " asset_packs=" +
+                 std::to_string(engine.status().asset_pack_count) +
+                 " asset_pack_bytes=" +
+                 std::to_string(engine.status().asset_pack_bytes) +
+                 " asset_mounts=" +
+                 std::to_string(engine.status().asset_mount_count) +
+                 " asset_shared=" +
+                 (engine.status().asset_registry_shared ? "1" : "0"));
+  if (ports) {
+    const bool same_registry = ports->assetRegistry() != nullptr &&
+                               ports->assetRegistry().get() ==
+                                   engine.assetRegistry().get();
+    dg::core::log_info(
+        "assets",
+        "ps4 ports registry_shared=" + std::string(same_registry ? "1" : "0") +
+            " ports_mounts=" + std::to_string(ports->assetMountCount()) +
+            " engine_mounts=" +
+            std::to_string(engine.status().asset_mount_count));
+  }
 
-  const std::uint64_t frames_run = facade.pump(ports, options.max_frames);
+  crash_handler.setCheckpoint("frame-loop");
+  const std::uint64_t frames_run = facade.pump(*ports, options.max_frames);
 
   bool run_failed = false;
   std::string run_error;
-  if (!ports.fatalError().empty()) {
-    run_error = "frame failure: " + ports.fatalError();
-  } else if (!ports.lastFrameOk()) {
-    run_error = ports.lastError().empty() ? "last frame failed"
-                                          : "last frame failed: " +
-                                                ports.lastError();
-  } else if (!ports.inputError().empty()) {
-    run_error = "replay input error: " + ports.inputError();
+  if (!ports->fatalError().empty()) {
+    run_error = "frame failure: " + ports->fatalError();
+  } else if (!ports->lastFrameOk()) {
+    run_error = ports->lastError().empty() ? "last frame failed"
+                                           : "last frame failed: " +
+                                                 ports->lastError();
+  } else if (!ports->inputError().empty()) {
+    run_error = "replay input error: " + ports->inputError();
   } else if (!bridge.last_error.empty()) {
     run_error = "runtime bridge error: " + bridge.last_error;
   } else if (!engine.status().last_error.empty()) {
@@ -571,8 +669,11 @@ int main(int argc, char** argv) {
                    dg::ps4app::runtimeFlowStateName(engine.currentState()));
   }
 
+  crash_handler.setCheckpoint("shutdown");
   shutdown_engine_and_facade();
+  dg::core::log_info("app", "runtime shutdown complete");
 
+  crash_handler.restore();
   telemetry.flush();
   telemetry.shutdown();
   return run_failed ? 1 : 0;

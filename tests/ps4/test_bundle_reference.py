@@ -531,6 +531,58 @@ class PackageExtraStagingTests(unittest.TestCase):
                 )
             )
 
+    def test_plan_accepts_analysis_and_data_extras(self) -> None:
+        # The delivered p93 PKG (c1d9a22a) carries analysis/ and data/ extra
+        # files read by ps4_entry.cpp (/app0/analysis/..., /app0/data/...);
+        # package_full.py must reproduce them instead of rejecting them.
+        host_bp = self.tmp / "blueprint_probe.json"
+        host_bp.write_text('{"schema":"probe"}\n', encoding="utf-8")
+        host_fm = self.tmp / "font_manifest.json"
+        host_fm.write_text('{"fonts":[]}\n', encoding="utf-8")
+        records = pf.plan_extra_files(
+            self._args(
+                shader_dir=None,
+                extra_file=[
+                    [str(host_bp), "analysis/gameplay/blueprint_probe.json"],
+                    [str(host_fm), "data/ui/font_manifest.json"],
+                ],
+            )
+        )
+        self.assertEqual(
+            [rec["path"] for rec in records],
+            [
+                "analysis/gameplay/blueprint_probe.json",
+                "data/ui/font_manifest.json",
+            ],
+        )
+        staging = self.tmp / "stage-analysis-data"
+        staged, _ = pf.stage_extra_files(
+            staging, records, hardlink=False, dry_run=False
+        )
+        self.assertEqual(len(staged), 2)
+        self.assertTrue((staging / "analysis/gameplay/blueprint_probe.json").is_file())
+        self.assertTrue((staging / "data/ui/font_manifest.json").is_file())
+        # Unsafe analysis/ and data/ variants are still rejected.
+        for rel in [
+            "analysis/../escape.json",
+            "analysis/./x.json",
+            "analysis//x.json",
+            "/analysis/x.json",
+            "analysis/x.json/",
+            "analysis/a b.json",
+            "analysis",
+            "data/../assets/x.bin",
+            "data/bad<name>.json",
+        ]:
+            with self.subTest(rel=rel):
+                with self.assertRaises(pf.PackageError):
+                    pf.plan_extra_files(
+                        self._args(
+                            shader_dir=None,
+                            extra_file=[[str(host_fm), rel]],
+                        )
+                    )
+
     def test_stage_rejects_changed_source(self) -> None:
         records = pf.plan_extra_files(self._args(shader_dir=str(self.shader_dir), extra_file=None))
         (self.shader_dir / "a.frag.sb").write_bytes(b"changed-size-shader-bytes!!")
