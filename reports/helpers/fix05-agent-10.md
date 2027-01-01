@@ -217,7 +217,8 @@ in `C:\dgps4-a10\repo` (logs in `reports/evidence/fix05/agent10/`):
    correctly absent without `dg_audio`).
 4. Runs with `DG_MOVIE_AUDIO_PCM_DIR=C:\dgps4-a10\work\pcm_repo`:
    - `work\build_repo\bin\dg_movie_audio_tests.exe` → **PASS 2755 checks, 0
-     failures** (`dg_movie_audio_tests.log`, sha256 `07f06fef…`):
+     failures** (`dg_movie_audio_tests.log`, committed LF blob sha256
+     `0e891e77…`; `.gitignore` ignores `*.log`, logs were force-added):
      - `movie_audio_clock_legacy`, `movie_audio_clock_concurrent`,
        `movie_audio_feeder_grain_trim`, `movie_audio_feeder_repayment`,
        `movie_audio_feeder_pause_float`, `movie_audio_real_pcm`,
@@ -230,14 +231,17 @@ in `C:\dgps4-a10\repo` (logs in `reports/evidence/fix05/agent10/`):
        wall_driven=0 fallback=0 stall_fallbacks=0 frames_presented=973
        max_drift_s=0.006000 clock_s=40.544000 pcm_frames=1946000`.
    - `work\build_repo\bin\dg_movie_audio_runtime_tests.exe` → **PASS 35 checks,
-     0 failures** (`dg_movie_audio_runtime_tests.log`, sha256 `325acc9f…`):
+     0 failures** (`dg_movie_audio_runtime_tests.log`, committed LF blob sha256
+     `05d3b01c…`):
      `runtime pipeline: blocks=7602 frames=1946112 pcm_frames=1946000
      clock_s=40.544000 telemetry.callbacks=7607 pcm_mismatches=0`.
    - `work\build_repo\bin\dg_video_ps4_tests.exe` → **PASS 1765 checks, 0
-     failures** (`dg_video_ps4_tests.log`, sha256 `d561b269…`), all 25
+     failures** (`dg_video_ps4_tests.log`, committed LF blob sha256
+     `fc15ae10…`), all 25
      pre-existing p95 PS4 video tests still pass with the rewritten clock.
    - `work\build_repo_video\dg_movie_audio_tests.exe` → **PASS 2755 checks**
-     (`dg_movie_audio_tests_standalone.log`, sha256 `07f06fef…`).
+     (`dg_movie_audio_tests_standalone.log`, committed LF blob sha256
+     `0e891e77…`).
    - All stderr captures were empty (0 bytes).
 5. Limitations of this verification (not claimed as passed):
    - **No Orbis cross-compile or PS4 hardware run** on this RDP (no toolchain,
