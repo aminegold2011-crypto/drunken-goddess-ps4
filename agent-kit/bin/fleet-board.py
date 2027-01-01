@@ -52,9 +52,9 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-# DG tasks keep a small core helper pool (extra DG review/verify helpers are
-# assigned explicitly by the phone dispenser); Taming absorbs the rest of the fleet.
-MAX_AUTO_HELPERS = 6
+# 2026-12-31 user directive: all 60 agents work the remaining DG slices (p93/p95)
+# plus the Taming follow-ups once p95 unlocks them; allow every idle agent to auto-join.
+MAX_AUTO_HELPERS = 60
 TAMING_MAX_AUTO_HELPERS = 0  # Taming paused 2026-12-30 per user directive; all 60 agents on DG remaining slices
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
