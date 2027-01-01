@@ -1,0 +1,37 @@
+# fix12d agent-35 verification preview composition (worktree work/fix12d-a35-src, branch review/fix12d-a35)
+base: c73d1677c4c6c4899ca7c4a5e1b8a4956802057c (origin/agent-20/fix12 @ c73d1677; main snapshot origin/main 3db52d39)
+inputs:
+  - a11 helper fix12d: bb4b8fa6 = clean cherry-pick of 853bae1e onto c73d1677 (from origin/agent-11/help-fix12d b8ea82f7)
+  - a49 helper r4: 492fcb4c = clean cherry-pick onto c73d1677 (from origin/agent-49/help-fix12d 38df488e / 72ea8a2f)
+  - a50 helper r2: fd87de64 manually applied onto c73d1677 (cherry-pick conflict in src/gameplay/main_game_session.cpp; tests/gameplay/test_main_game_session_results.cpp auto-merged hunk without context -> a50 test appended at end of file)
+  - a49 tick-pin fix from 72ea8a2f applied manually to tests/gameplay/test_story_event_bridge.cpp (DG_CHECK(round.ticks > 0ULL), was == 32ULL)
+a50 fd87de64 conflict resolution: keep GameOverState F5 gating (script_flow_done, skip/choice_shown) then delegate retry/title to shared handle_wb_gameover_navigation(); Ending01State/Ending02State override handle_game_event and delegate directly to handle_wb_gameover_navigation(). Matches a49 preview f7736f95 semantics.
+
+source/test files changed vs c73d1677 (working tree):
+  M	src/event_runtime/include/dg/event_runtime/condition_providers.hpp
+  M	src/event_runtime/include/dg/event_runtime/event_router.hpp
+  M	src/event_runtime/src/event_router.cpp
+  M	src/gameplay/main_game_session.cpp
+  M	src/gameplay/main_game_session.h
+  M	src/playthrough/playthrough.cpp
+  M	src/ps4_app/runtime_engine.cpp
+  M	tests/event_runtime/test_event_router.cpp
+  M	tests/gameplay/test_main_game_session_results.cpp
+  M	tests/gameplay/test_story_event_bridge.cpp
+  M	tests/gameplay/test_story_script_runner.cpp
+  M	tests/ps4_app/test_runtime_engine.cpp
+
+diffstat vs c73d1677 (src/tests/docs only):
+.../dg/event_runtime/condition_providers.hpp       |   8 +-
+ .../include/dg/event_runtime/event_router.hpp      |  18 +-
+ src/event_runtime/src/event_router.cpp             |  18 +-
+ src/gameplay/main_game_session.cpp                 | 397 ++++++++++++++++-----
+ src/gameplay/main_game_session.h                   |  39 ++
+ src/playthrough/playthrough.cpp                    |   8 +-
+ src/ps4_app/runtime_engine.cpp                     |  11 +-
+ tests/event_runtime/test_event_router.cpp          | 107 ++++++
+ tests/gameplay/test_main_game_session_results.cpp  |  95 +++++
+ tests/gameplay/test_story_event_bridge.cpp         |  51 +++
+ tests/gameplay/test_story_script_runner.cpp        | 191 +++++++++-
+ tests/ps4_app/test_runtime_engine.cpp              |   6 +-
+ 12 files changed, 838 insertions(+), 111 deletions(-)

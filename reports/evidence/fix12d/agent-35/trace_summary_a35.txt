@@ -1,0 +1,37 @@
+# command: dg_gameplay_session_trace.exe full_round
+scenario=full_round
+1|1|map_enter|MapEntry|options=From=NewGame?
+2|1|begin_play|MapEntry|StartCameraFade+WB_SharedDialogue
+3|1|from_option|MapEntry|From=NewGame branch=NewGame
+...
+587|152|skip_button|GameOver|ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true
+588|152|finish_update|GameOver|OnFinishUpdate @4367 SkipButton.SetSkipAvailable(false) @4367
+589|152|delay|GameOver|OnFinishUpdate Delay(self,0.2) @4400 -> entry 1650 IsLevelUpOnly
+590|152|choice_ui|GameOver|K@1695 ShowChoiseUI @2771 Create WB_Choise_C Text_Left=SYS_05BTN_END_000 Text_Right=ResolveRetryButtonText("SYS_05BTN_TTL_000")=SYS_05BTN_TTL_000 UseMoney=false K@3095 AddToPlayerScreen(0) @3275
+591|152|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+592|152|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000 fade_out_choice=0.500000 init_delay=0.200000 b_play_fade_in=false bPlayFadeIn_source=K@603_EX_False growth_controls_hidden=false skip_button_available=true challenge_choice_only=false
+593|153|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+594|153|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+595|153|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+596|153|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+593|153|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+594|153|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+595|153|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+596|153|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=d4693f732f73531a
+# command: dg_gameplay_session_trace.exe full_round --seed 12345
+scenario=full_round
+1|1|map_enter|MapEntry|options=From=NewGame?
+593|153|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+594|153|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+595|153|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+596|153|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=d0bde3b8aeb579cc

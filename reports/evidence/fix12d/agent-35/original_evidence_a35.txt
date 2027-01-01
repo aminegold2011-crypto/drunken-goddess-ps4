@@ -1,0 +1,78 @@
+== original executable ==
+path: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+size: 151393064
+sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+== p15_agent34_ending_closure.json (analysis/gameplay) ==
+Ending_01.ending_id=1 ending_name=敗北 exports=4 functions=2
+Ending_01.ubergraph.message_source_string='アハハハハ！\u3000死は救い！\u3000死は救い！\\r\\nまったくもって、死は救いだねえ！'
+Ending_01.ubergraph.message_text_key=D7C4F3C04187C6B2839848BE2A35306E
+Ending_01.ubergraph.create_wb_ending_kari={"count": 1, "kismet_indices": [1], "target_object_const": "WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'"}
+Ending_02: exports=2 functions=0 ending_id=2 ending_name=通常勝利 (CDO-only; no ubergraph)
+WB_Ending_Kari: exports=17 function_count=3 run_script_asset=/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver.CS_Battle_GameOver delay_seconds=5.0 achieve_ending_call=True creates_wb_game_over=True
+WB_Ending_Kari format_text_key=A277EB524F4944BE08AEC28EB59328A1 format_text_source='Ending ID {ID}' set_text_targets_ordered=['TextBlock_EndingID', 'TextBlock_EndingMessage']
+classification.confidence=high_static_runtime_breakpoint_confirmation_pending
+
+== story_bundle.json CS_Battle_GameOver decoded non-comment commands (in execution order) ==
+--- CS_Battle_GameOver (root export 19, exports=20)
+  [0] BCS_ChobiCommand_AchieveEnding_0 BCS_ChobiCommand_AchieveEnding EndingID=1
+  [4] BCS_ChobiCommand_ShowEnding_0 BCS_ChobiCommand_ShowEnding Image={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000"; Heading={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_HEA; Voice={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_000; Name={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_000; FadeSeconds=0.30000001192092896
+  [1] BCS_ChobiCommand_FadeIn_0 BCS_ChobiCommand_FadeIn Duration=0.5
+  [3] BCS_ChobiCommand_SetBGMVolume_0 BCS_ChobiCommand_SetBGMVolume Volume=0.30000001192092896; Duration=0.30000001192092896
+  [18] CBS_Command_Wait_0 CBS_Command_Wait Seconds=2.0
+  [5] BCS_ChobiCommand_WaitNext_0 BCS_ChobiCommand_WaitNext 
+  [2] BCS_ChobiCommand_HideEnding_0 BCS_ChobiCommand_HideEnding FadeSeconds=0.30000001192092896; KeepBackSeconds=0.20000000298023224
+--- CS_EVENT_100_00 (root export 41, exports=42)
+  [12] BCS_ChobiCommand_SetBGMVolume_0 BCS_ChobiCommand_SetBGMVolume Volume=0.0; Duration=1.5
+  [37] CBS_Command_Wait_0 CBS_Command_Wait Seconds=1.5
+  [10] BCS_ChobiCommand_PlaySE_0 BCS_ChobiCommand_PlaySE Sound={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/Audio/SE/Kiss.Kiss"}}}
+  [38] CBS_Command_Wait_1 CBS_Command_Wait Seconds=1.5
+  [1] BCS_ChobiCommand_ChangeComicImage_0 BCS_ChobiCommand_ChangeComicImage Image={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/EventScript/Event/EVENT_090/T_EVENT_040_050.T_EVEN; FullMode=True
+  [8] BCS_ChobiCommand_MoveComicImage_0 BCS_ChobiCommand_MoveComicImage Offset={"x": 6.199999809265137, "y": 10.699999809265137}; Scale=1.2769999504089355
+  [9] BCS_ChobiCommand_PlayBGM_0 BCS_ChobiCommand_PlayBGM Sound={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/Audio/BGM/bgm200.bgm200"}}}; FadeInTime=0.0; FadeOutTime=0.0; bKeepAfterScriptEnd=True
+  [13] BCS_ChobiCommand_SetBGMVolume_1 BCS_ChobiCommand_SetBGMVolume Duration=0.0
+  [35] CBS_Command_RunScript_0 CBS_Command_RunScript Script={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageIn.CS_Comic_ImageI
+  [39] CBS_Command_Wait_2 CBS_Command_Wait Seconds=0.30000001192092896
+  [2] BCS_ChobiCommand_Dialogue_0 BCS_ChobiCommand_Dialogue Text={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_Event", "key": "EVE_100_000"
+  [3] BCS_ChobiCommand_Dialogue_1 BCS_ChobiCommand_Dialogue Text={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_Event", "key": "EVE_100_010"
+  [4] BCS_ChobiCommand_Dialogue_2 BCS_ChobiCommand_Dialogue Text={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_Event", "key": "EVE_100_020"
+  [5] BCS_ChobiCommand_Dialogue_3 BCS_ChobiCommand_Dialogue Text={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_Event", "key": "EVE_100_030"
+  [36] CBS_Command_RunScript_1 CBS_Command_RunScript Script={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/EventScript/Comic/CS_Comic_Exit.CS_Comic_Exit"}}}
+  [0] BCS_ChobiCommand_AchieveEnding_0 BCS_ChobiCommand_AchieveEnding EndingID=2
+  [15] BCS_ChobiCommand_ShowEnding_0 BCS_ChobiCommand_ShowEnding Image={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_010.T_ENDING_010"; Heading={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_HEA; Voice={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_010; Name={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_010; FadeSeconds=0.30000001192092896
+  [6] BCS_ChobiCommand_FadeIn_0 BCS_ChobiCommand_FadeIn Duration=0.5
+  [14] BCS_ChobiCommand_SetBGMVolume_2 BCS_ChobiCommand_SetBGMVolume Volume=0.30000001192092896; Duration=0.30000001192092896
+  [40] CBS_Command_Wait_3 CBS_Command_Wait Seconds=2.0
+  [17] BCS_ChobiCommand_WaitNext_0 BCS_ChobiCommand_WaitNext 
+  [7] BCS_ChobiCommand_HideEnding_0 BCS_ChobiCommand_HideEnding FadeSeconds=0.30000001192092896; KeepBackSeconds=0.699999988079071
+  [11] BCS_ChobiCommand_RetryFromSearchOnRetry_0 BCS_ChobiCommand_RetryFromSearchOnRetry 
+  [16] BCS_ChobiCommand_ShowGrowthScreen_0 BCS_ChobiCommand_ShowGrowthScreen RetryText={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_UI", "key": "SYS_05BTN_END_0
+
+== analysis/ui/umg_bytecode_lift.json WB_GameOver summary (original cooked asset lift) ==
+asset=WB_GameOver file=Bacchus/Art/UI/GameOver/WB_GameOver.uasset totals={"functions": 15, "expressions": 213, "statements": 198}
+  func 'Add Status Up Item' entries=[3323]
+  func 'BndEvt__WB_GameOver_SkipButton_K2Node_ComponentBoundEvent_0_BCS_OnSkipRequested__DelegateSignature' entries=[4460]
+  func 'Construct' entries=[2338]
+  func 'ExecuteUbergraph_WB_GameOver' entries=None
+  func 'Finished_3688DF84445D0B92C70D4382005C1FFA' entries=[1710]
+  func 'Finished_831C0AB5426E5F91AFD42098EAB7C41C' entries=[4276]
+  func 'Finished_EB44AD7C4675731EB8EEC4BF1E679843' entries=[2766]
+  func 'Get Display Growth Name' entries=None
+  func 'Init' entries=None
+  func 'On Finish Update' entries=[4367]
+  func 'On LevelUp' entries=[4455]
+  func 'On Retry' entries=[3956]
+  func 'On Title' entries=[4116]
+  func 'Show Choise UI' entries=[2771]
+  func 'SkipGrowth' entries=None
+calls={"BCS_GrowthScreenWidget.GetRetryOpenLevelOptions": 1, "BCS_GrowthScreenWidget.IsLevelUpOnly": 1, "BCS_GrowthScreenWidget.NotifyGrowthFinished": 1, "BCS_GrowthScreenWidget.ResolveRetryButtonText": 1, "BCS_PlayerProgressSubsystem.AddBattleXP": 1, "BCS_PlayerProgressSubsystem.AsyncSaveData": 2, "BCS_PlayerProgressSubsystem.GetLevelParams": 2, "BCS_PlayerProgressSubsystem.GetLevelUpParamDiff": 2, "BCS_PlayerProgressSubsystem.GetPlayerLevel": 3, "BCS_PlayerProgressSubsystem.GetRunAlcoholConsumed": 1, "BCS_PlayerProgressSubsystem.GetTotalXP": 1, "BCS_PlayerProgressSubsystem.ResetProgressForNewGame": 1, "BCS_SkipButton.ResetSkip": 1, "BCS_SkipButton.SetSkipAvailable": 4, "BlueprintMapLibrary.Map_Add": 1, "BlueprintMapLibrary.Map_Contains": 1, "BlueprintMapLibrary.Map_Find": 1, "GameplayStatics.OpenLevelBySoftObjectPtr": 2, "KismetArrayLibrary.Array_Get": 2, "KismetArrayLibrary.Array_Length": 2, "KismetMathLibrary.Add_IntInt": 2, "KismetMathLibrary.EqualEqual_ClassClass": 2, "KismetMathLibrary.Less_IntInt": 2, "KismetMathLibrary.Not_PreBool": 1, "KismetSystemLibrary.Delay": 5, "KismetSystemLibrary.GetClassDisplayName": 1, "KismetSystemLibrary.IsValid": 3, "KismetSystemLibrary.MakeLiteralText": 1, "KismetSystemLibrary.SetBoolPropertyByName": 1, "KismetSystemLibrary.SetIntPropertyByName": 2, "KismetSystemLibrary.SetStringPropertyByName": 1, "KismetSystemLibrary.SetTextPropertyByName": 2, "KismetTextLibrary.Conv_StringToText": 1, "KismetTextLibrary.Conv_TextToString": 4, "SubsystemBlueprintLibrary.GetGameInstanceSubsystem": 10, "UserWidget.AddToPlayerScreen": 1, "VerticalBox.AddChildToVerticalBox": 1, "WB_GameOver_C.ExecuteUbergraph_WB_GameOver": 11, "WidgetAnimationPlayCallbackProxy.NewPlayAnimationProxyObject": 3, "WidgetBlueprintLibrary.Create": 2}
+strings=["/Game/Bacchus/Maps/Boot.Boot", "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame", "From=Menu?", "SYS_05BTN_END_000", "SYS_05BTN_MNU_020", "SYS_05BTN_MNU_022", "SYS_05BTN_TTL_000"]
+
+== original exe tool outputs (commands run in work/fix12d-a35-src) ==
+script_command_spec.py --exe <original> --json-out work/fix12d-a35-probes/script_command_spec_a35.json:
+  exe.status=CHECKED sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 sha256_match=True anchors_ok=23/23
+  canonical spec_sha256=9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3
+  anchors: BCS_ChobiCommand_StartSearchMode.Execute@0x144d74b00, BCS_ChobiCommand_StartSearchMode..ctor@0x144d74ad0, BCS_ChobiCommand_RestartMainGame.Execute@0x144d735c0, BCS_ChobiCommand_AchieveEnding.Execute@0x144d72190, BCS_ChobiCommand_ShowEnding.Execute@0x144d86610, BCS_ChobiCommand_HideEnding.Execute@0x144d7f010, BCS_ChobiCommand_HideOverkillBonus.Execute@0x144d8a200, BCS_ChobiCommand_ShowOverkillBonus.Execute@0x144d8a290, BCS_ChobiCommand_ShowLevelUp.Execute@0x144d890b0, BCS_ChobiCommand_WaitNext.Execute@0x144d75640, CBS_Command_Wait.Execute@0x14448f1f0, CBS_Command_RunScript.Execute@0x14448eb60, CBS_Command_Switch.Execute@0x14448f070, CBS_Command_If.Execute@0x14448e340, BCS_ChobiCondition_RemainLife.Evaluate@0x144d92780, BCS_ChobiCondition_RemainLife..ctor@0x144d92740, BP_slot84_base_thunk@0x144486700, BP_execute_helper@0x1444807a0, UObject_ProcessEvent@0x1414cf160, BCS_MainGameSubsystem.CalcVictoryCoinReward@0x144ded2b0, BCS_MainGameSubsystem.GetRetryOpenLevelOptions@0x144e65a70, BCS_MainGameSubsystem.RestartMainGame@0x144df5ed0, BCS_SearchModeSubsystem.Start@0x144e200f0
+  script_checks=81/81 exe_checks=7/7 name_presence_ok=57/57 bp_classes_absent=['BP_ChobiCommand_AddCoinBattleWin_C', 'BP_ChobiCommand_HideCoinUI_C']
+p15_agent34_ending_closure.py --check --verify-exe:
+  [p15-a34] check OK self_digest=sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540 states=22 next_links=10 imports=54 ending_scripts=11 exe=verified

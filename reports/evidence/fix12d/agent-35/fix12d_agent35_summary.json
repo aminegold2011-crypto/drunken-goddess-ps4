@@ -1,0 +1,103 @@
+{
+ "schema": "dgps4.fix12d.agent35.summary/1",
+ "agent": 35,
+ "task": "fix12d",
+ "role": "helper",
+ "slice": "independent F7 cross-review on fix12d preview: Ending_01/WB_Ending_Kari flow, single sync CS_Battle_GameOver, no duplicate hooks/widgets, plus cross-check of a50 Retry/Title nav and a49 fades/dedup",
+ "owner_head": {
+  "branch": "agent-60/fix12d",
+  "present_on_origin": false,
+  "note": "git ls-remote origin refs/heads/agent-60/fix12d returned no ref at multiple checks up to 2027-01-01T10:10Z; exact-owner-head verification PENDING/BLOCKED. Verified explicit preview instead."
+ },
+ "preview": {
+  "base": "c73d1677 (origin/agent-20/fix12)",
+  "inputs": {
+   "a11": "bb4b8fa6 (clean cherry-pick of 853bae1e onto c73d1677; from origin/agent-11/help-fix12d b8ea82f7)",
+   "a49": "492fcb4c (clean cherry-pick onto c73d1677; = 38df488e) + tick-pin fix from 72ea8a2f (round.ticks > 0ULL)",
+   "a50": "fd87de64 applied manually; conflict in src/gameplay/main_game_session.cpp resolved keeping GameOverState F5 gating (script_flow_done/choice_shown/skip) and adding shared handle_wb_gameover_navigation() + Ending01/Ending02 overrides; Regression test appended to tests/gameplay/test_main_game_session_results.cpp"
+  },
+  "source_files_changed": 12,
+  "diffstat": "838 insertions(+), 111 deletions(-)"
+ },
+ "results": {
+  "build": "cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DDG_CXX_STANDARD=20 (MinGW g++ 14.2.0) -> 667/667 steps OK",
+  "dg_gameplay_session_tests": {
+   "summary": "51/53 tests passed, 12 failed checks",
+   "failing_tests": [
+    "fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (3 stale-pin checks)",
+    "r15_full_round_scenario_golden (9 stale-pin checks)"
+   ],
+   "note": "all F7/ending/nav tests pass including r15_ending_family_flows, fix12_f7_ending_flow_decoded_script_effects_applied_once, fix12_f7_ending_wb_gameover_retry_title_navigation"
+  },
+  "dg_event_runtime_tests": {
+   "summary": "97 test(s) run, 0 failed",
+   "includes": [
+    "event_router.ending_show_and_hide_fades_are_separate",
+    "event_router.endings_recorded_counts_deduplicated_new_entries"
+   ]
+  },
+  "dg_story_event_bridge_tests": {
+   "before_test_fix": "4/5 tests passed, 1 failed check: test_story_event_bridge.cpp:320 round.ticks == 32ULL (actual 153)",
+   "after_test_fix": "5/5 tests passed, 0 failed checks"
+  },
+  "ctest": {
+   "after_bridge_test_fix": "97% tests passed, 6 tests failed out of 201",
+   "failed_inherited_stale_pins": [
+    "137 gameplay.session_controller",
+    "185 dg_ps4_runtime_real_flow_tests",
+    "186 dg_ps4_runtime_engine_tests",
+    "190 dg_fix12_agent51_overkill_bridge_tests",
+    "199 dg_playthrough_tests",
+    "200 dg_playthrough_cli"
+   ],
+   "raw_a49_cherry_pick": "7 failed (adds test_story_event_bridge.cpp:320 32 vs 153)"
+  },
+  "trace": {
+   "full_round": "597 entries / 153 ticks / hash d4693f732f73531a",
+   "seed_12345": "597 entries / 153 ticks / hash d0bde3b8aeb579cc"
+  },
+  "playthrough": {
+   "line": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+   "counters": "script_endings_recorded=1 script_ending_shows=1 script_ending_hides=1 script_executions=56 script_faults=0 script_events_unrouted=0"
+  },
+  "a23_probe_v2": {
+   "summary": {
+    "checks": 61,
+    "passed": 61,
+    "failed": 0
+   },
+   "scenarios": {
+    "f5_gameover": "8/8",
+    "f7_ending_01": "6/6",
+    "f1_f7_bustboth_t27": "11/11",
+    "f2_bustbartender_t26": "18/18",
+    "f2_bustbartender_t26_fam_already_won": "18/18"
+   }
+  },
+  "ending_timing_probe": {
+   "Ending_01": "tick=1 WB_Ending_Kari show + EndingID=1 + localized message; WB_Ending show/END_HEADING_BAD/END_000/END_000_VOICE; camera_fade 0.50; bgm_volume 0.30; TextBlock_EndingID=Ending ID 1; WB_GameOver show; hide WB_Ending_Kari; achieved=[1]; hide WB_Ending at tick=127; final tick=132 top=Ending_01 depth=1; events=13 script_calls=1 executions=1",
+   "Ending_02": "tick=1 WB_Ending_Kari show + EndingID=2 + Message=Ending ID 2; TextBlock_EndingID=Ending ID 2; WB_GameOver show; hide WB_Ending_Kari; achieved=[2]; no WB_Ending/fade/audio; final top=Ending_02 depth=1; events=6 script_calls=1 executions=1",
+   "GameOver": "tick=1 WB_Ending show/END_HEADING_BAD/END_000/END_000_VOICE; camera_fade 0.50; bgm_volume 0.30; WB_GameOver show; choice_dialog; achieved=[1]; hide WB_Ending at tick=127; final top=GameOver depth=1"
+  },
+  "original_exe": {
+   "path_basename": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "size": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "p15_check": "check OK ... ending_scripts=11 exe=verified",
+   "script_command_spec": "exe CHECKED sha256_match=True anchors_ok=23/23 script_checks=81/81 exe_checks=7/7"
+  }
+ },
+ "findings": [
+  "F7 Ending_01/WB_Ending_Kari flow confirmed against original static evidence + timing probe + a23 probe 6/6: CS_Battle_GameOver once sync, WB_Ending_Kari shown, WB_GameOver once direct, no GameOver state transition, Decoded CS_Battle_GameOver effects scheduled on clock (ShowEnding tick 1, HideEnding tick 127, bgm_volume 0.30).",
+  "a50 Retry/Title nav: original WB_GameOver UMG lift has On Retry entry 3956 and On Title entry 4116, strings Boot.Boot, LV_Sandbox_MainGame, From=Menu?, calls ResetProgressForNewGame/OpenLevelBySoftObjectPtr; candidate regression test passes for Ending_01 retry/title and Ending_02 retry; GameOverState F5 gating preserved.",
+  "a49 fades/dedup: cherry-pick clean; separate ending_fade_seconds vs ending_hide_fade_seconds; new_endings_recorded dedup; required follow-up test fix 32->153 (a49 72ea8a2f, applied here) for base c73d1677.",
+  "Residual duplicate call path (faithful to original): AchieveEnding(1) appears both as decoded CS_Battle_GameOver command and WB_Ending_Kari Kismet call; port calls progress->achieve_ending twice (decoded script effect + direct run_ending_family), deduped by MemoryProgressService and RuntimeSaveService; counters show 1.",
+  "Timing residual (hypothesis/known simplification): static p15 WB_Ending_Kari flow has Delay(5.0) before AchieveEnding -> Create WB_GameOver -> RemoveFromParent, while port records delay at tick 1 and shows WB_GameOver / hides WB_Ending_Kari at tick 1 (decoded script AchieveEnding(1) is immediate so achievement state matches at tick 1). Needs live-original capture to decide if a follow-up should defer those widget events to 5.0s.",
+  "T29 residual NOT removed in preview: T29 transition evidence row (BlockedReclassified Count->Count), MainGameSession::enter_ending test hook (used by tests + a23 probe), T28 row/UI screen_manager legacy ending_kari_finished->game_over; owner/a32 scope for removal.",
+  "Ending_02 residual: still calls CS_Battle_GameOver synchronously with decoded effects suppressed (Q2); original scoring catalog selects CS_EVENT_100_00 (AchieveEnding(2), ShowEnding T_ENDING_010, ShowGrowthScreen, dialogue/BGM) and growth_screen=true not wired; documented hypothesis mismatch, out of F7 minimal scope."
+ ],
+ "blockers": [
+  "agent-60/fix12d owner branch not pushed to origin -> exact owner head verification PENDING",
+  "PS4 console rendering/execution and live original Windows runtime capture of WB_Ending_Kari/WB_Ending visuals+audio BLOCKED (no hardware/capture harness); no console PASS claimed"
+ ]
+}

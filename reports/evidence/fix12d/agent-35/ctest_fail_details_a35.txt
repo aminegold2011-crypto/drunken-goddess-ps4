@@ -1,0 +1,57 @@
+=== gameplay.story_event_bridge
+1/1 Test #138: gameplay.story_event_bridge ......***Failed    0.12 sec
+    FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/gameplay/test_story_event_bridge.cpp:320: round.ticks == 32ULL
+[ FAIL ] fix12_bridge_full_round_endings_recorded_is_deduplicated (1 failed checks)
+Summary: 4/5 tests passed, 1 failed checks
+0% tests passed, 1 tests failed out of 1
+The following tests FAILED:
+	138 - gameplay.story_event_bridge (Failed)
+=== dg_ps4_runtime_real_flow_tests
+1/1 Test #185: dg_ps4_runtime_real_flow_tests ...***Failed    0.78 sec
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576
+dg_ps4_runtime_real_flow_tests: 2 failure(s)
+0% tests passed, 1 tests failed out of 1
+The following tests FAILED:
+	185 - dg_ps4_runtime_real_flow_tests (Failed)
+=== dg_ps4_runtime_engine_tests
+1/1 Test #186: dg_ps4_runtime_engine_tests ......***Failed    0.71 sec
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_runtime_engine.cpp:203: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+dg_ps4_runtime_engine_tests: 1 failure(s)
+0% tests passed, 1 tests failed out of 1
+The following tests FAILED:
+	186 - dg_ps4_runtime_engine_tests (Failed)
+=== dg_fix12_agent51_overkill_bridge_tests
+1/1 Test #190: dg_fix12_agent51_overkill_bridge_tests ...***Failed    0.71 sec
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)
+  actual:   153
+  expected: 32
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)
+  actual:   597
+  expected: 576
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+FAIL C:/dgps4-a35/work/fix12d-a35-src/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+dg_fix12_agent51_overkill_bridge_tests: 4 failure(s)
+0% tests passed, 1 tests failed out of 1
+The following tests FAILED:
+	190 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+=== dg_playthrough_tests
+1/1 Test #199: dg_playthrough_tests .............***Failed    0.81 sec
+[  FAILED  ] playthrough.compose_full_flow
+C:/dgps4-a35/work/fix12d-a35-src/tests/playthrough/test_playthrough.cpp:151: CHECK_EQ(counters->get_number("session_entries", 0), 576.0) failed: 597 != 576
+[==========] 2 test(s) run, 1 failed
+0% tests passed, 1 tests failed out of 1
+The following tests FAILED:
+	199 - dg_playthrough_tests (Failed)
+=== dg_playthrough_cli
+1/1 Test #200: dg_playthrough_cli ...............***Failed  Required regular expression not found. Regex=[ok=1 records=748 body_records=746 .* final_screen=load
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 trace=C:/dgps4-a35/work/fix12d-a35-build/tests/playthrough/cli_out/trace.jsonl
+0% tests passed, 1 tests failed out of 1
+The following tests FAILED:
+	200 - dg_playthrough_cli (Failed)

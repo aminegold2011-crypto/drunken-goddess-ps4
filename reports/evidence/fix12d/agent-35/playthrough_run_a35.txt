@@ -1,0 +1,21 @@
+# command: bin/dg_playthrough.exe --repo-root work/fix12d-a35-src --out work/fix12d-a35-probes/playthrough_out --trace .../trace.jsonl --summary .../summary.json
+ok=True records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7
+trace_bytes=106311 trace_sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7
+counter script_bgm_plays=6
+counter script_bgm_stops=2
+counter script_commands_executed=974
+counter script_dialogue_events=78
+counter script_dispatches=56
+counter script_ending_hides=1
+counter script_ending_shows=1
+counter script_endings_recorded=1
+counter script_events_control=158
+counter script_events_dispatched=658
+counter script_events_lifecycle=167
+counter script_events_routed=333
+counter script_events_unrouted=0
+counter script_executions=56
+counter script_faults=0
+counter script_se_plays=17
+counter script_wait_events=13
+counter session_entries=597
