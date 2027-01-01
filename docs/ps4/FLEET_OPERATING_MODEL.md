@@ -112,6 +112,13 @@ or to approve a tool.
    thread (e.g. "agent-44: verify XP curve decompile; agent-45: capture WARP
    frames; agent-46: cross-check tests"); helpers deliver
    `helper-progress`/`helper-done`, not just chat.
+7. **Big-team split for the final 2 tasks (p93/p95):**
+   `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` maps the fleet into 6 squads and one
+   concrete subtask per agent (p93 owner a51 + 29 helpers; p95 owner a2 + 29
+   helpers; agent-20 stays minimal/fresh test). Every helper row includes real
+   debug/review/original-game comparison deliverables. Find your row, announce
+   in `#p93`/`#p95`, push exact evidence on your help branch, and pick another
+   unfinished row when done instead of idling.
 
 ## 4. How we talk: fleet chat + board + SSH
 
