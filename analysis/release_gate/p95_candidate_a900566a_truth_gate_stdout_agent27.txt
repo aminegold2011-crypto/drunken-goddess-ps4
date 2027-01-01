@@ -1,0 +1,463 @@
+{
+  "schema": "dg.release_truth_gate/1",
+  "generated_utc": "2026-12-31T23:50:16Z",
+  "tree": {
+    "root": "agent-27 p95 final gate rerun candidate a900566a",
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "dirty": false
+  },
+  "inputs": {
+    "signoff": "docs/ps4/release_signoff.md",
+    "device_testing": "docs/ps4/device_testing.md",
+    "run_dir": "",
+    "src_dir": "src",
+    "with_device_selftest": true,
+    "signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+    "device_testing_sha256": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0"
+  },
+  "truth_errors": [],
+  "warnings": [],
+  "verdict": {
+    "status": "pending",
+    "exit_code": 3,
+    "release_ready": false,
+    "release_signed_off": false,
+    "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+    "truth_error_count": 0,
+    "doc_counts": {
+      "pass": 0,
+      "pending": 12,
+      "fail": 0,
+      "unknown": 0
+    },
+    "verified_passes": 0,
+    "pending_rows": 12,
+    "doc_fail_rows": 0,
+    "static_marker_all_full": true,
+    "static_marker_all_covered": true,
+    "static_marker_missing": []
+  },
+  "signoff": {
+    "counts": {
+      "pass": 0,
+      "pending": 12,
+      "fail": 0,
+      "unknown": 0
+    },
+    "gate_table_line": 48,
+    "gate_keys": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "evaluation"
+    ],
+    "hardware_record_keys": [
+      "Run ID",
+      "Date (UTC)",
+      "Console model / firmware",
+      "GoldHEN build / exploit entry",
+      "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256",
+      "Artifact drunken_goddess.elf SHA-256 (if used)",
+      "Evidence manifest SHA-256",
+      "Startup profile",
+      "device_run.py evaluate overall",
+      "device_run.py signoff --strict",
+      "Open risks / follow-ups",
+      "Signed off by"
+    ]
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "key": "boot",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 2,
+      "key": "gnm_firstlight",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 3,
+      "key": "ui_2d",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 4,
+      "key": "audio",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 5,
+      "key": "video",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 6,
+      "key": "pad",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 7,
+      "key": "saves",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 8,
+      "key": "telemetry_fatal",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 9,
+      "key": "console_commands",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 10,
+      "key": "cleanup",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 11,
+      "key": "evidence_manifest",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 12,
+      "key": "evaluation",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    }
+  ],
+  "run_dirs": [],
+  "hardware_record": {
+    "checked": false,
+    "ok": null,
+    "reason": "not required until all 12 gates claim PASS"
+  },
+  "marker_scan": {
+    "skipped": false,
+    "summary": {
+      "files_scanned": 582,
+      "files_scanned_probe": 5,
+      "all_full": true,
+      "all_covered": true,
+      "missing_full": [],
+      "missing_prefix": [],
+      "probe_emits": {
+        "audio.open": "full",
+        "audio.running": "full",
+        "audio.sampleRate": "full",
+        "audio.channels": "full",
+        "audio.deviceErrors": "full",
+        "video.pass": "full",
+        "pad.pass": "full",
+        "cleanup.pass": "full"
+      },
+      "error": ""
+    }
+  },
+  "marker_requirements": [
+    {
+      "name": "milestone.process_start",
+      "description": "full-startup milestone process_start",
+      "coverage": "full",
+      "locations": [
+        "src/core/telemetry.cpp:100",
+        "src/core/telemetry.h:48",
+        "src/ps4_app/device_markers.cpp:398"
+      ]
+    },
+    {
+      "name": "milestone.platform_ready",
+      "description": "startup milestone platform_ready",
+      "coverage": "full",
+      "locations": [
+        "src/core/telemetry.cpp:102",
+        "src/core/telemetry.h:48"
+      ]
+    },
+    {
+      "name": "milestone.package_ready",
+      "description": "full-startup milestone package_ready",
+      "coverage": "full",
+      "locations": [
+        "src/core/headless_host.h:32",
+        "src/core/telemetry.cpp:104"
+      ]
+    },
+    {
+      "name": "milestone.title_ready",
+      "description": "full-startup milestone title_ready",
+      "coverage": "full",
+      "locations": [
+        "src/core/headless_host.h:32",
+        "src/core/telemetry.cpp:106",
+        "src/gameplay/boot_sequence.cpp:1199"
+      ]
+    },
+    {
+      "name": "milestone.interactive_ready",
+      "description": "full-startup milestone interactive_ready",
+      "coverage": "full",
+      "locations": [
+        "src/core/headless_host.h:33",
+        "src/core/telemetry.cpp:108"
+      ]
+    },
+    {
+      "name": "milestone.startup_complete",
+      "description": "startup milestone startup_complete",
+      "coverage": "full",
+      "locations": [
+        "src/core/telemetry.cpp:110",
+        "src/core/telemetry.h:48"
+      ]
+    },
+    {
+      "name": "firstlight.pass",
+      "description": "first-light: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/render/ps4/ps4_firstlight_main.cpp:142"
+      ]
+    },
+    {
+      "name": "firstlight.frame",
+      "description": "first-light: frame N presented",
+      "coverage": "full",
+      "locations": [
+        "src/render/ps4/ps4_firstlight_main.cpp:119"
+      ]
+    },
+    {
+      "name": "firstlight.rejected",
+      "description": "rejected=0 frame field",
+      "coverage": "full",
+      "locations": [
+        "src/render/ps4/ps4_firstlight_main.cpp:120",
+        "src/render/ps4/ps4_firstlight_main.cpp:135",
+        "src/render/ps4/ps4_video_smoke_main.cpp:673",
+        "src/render/ps4/ps4_video_smoke_main.cpp:1017",
+        "src/ui/ps4/ps4_ui2d_main.cpp:235"
+      ]
+    },
+    {
+      "name": "ui_2d.pass",
+      "description": "ui_2d: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/ui/ps4/ps4_ui2d_main.cpp:315"
+      ]
+    },
+    {
+      "name": "audio.open",
+      "description": "audio open=true",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.cpp:99",
+        "src/ps4_app/device_markers.h:41"
+      ]
+    },
+    {
+      "name": "audio.running",
+      "description": "audio running=true",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.cpp:99",
+        "src/ps4_app/device_markers.h:41"
+      ]
+    },
+    {
+      "name": "audio.sampleRate",
+      "description": "audio sampleRate=48000",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.h:41"
+      ]
+    },
+    {
+      "name": "audio.channels",
+      "description": "audio channels=2",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.h:42"
+      ]
+    },
+    {
+      "name": "audio.deviceErrors",
+      "description": "audio deviceErrors=0",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.h:42"
+      ]
+    },
+    {
+      "name": "video.pass",
+      "description": "video: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.h:76",
+        "src/render/ps4/ps4_video_smoke_main.cpp:1041"
+      ]
+    },
+    {
+      "name": "pad.pass",
+      "description": "pad: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.h:61"
+      ]
+    },
+    {
+      "name": "saves.pass",
+      "description": "saves: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.cpp:219",
+        "src/ps4_app/device_markers.h:94"
+      ]
+    },
+    {
+      "name": "console_commands.pass",
+      "description": "console_commands: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.cpp:247",
+        "src/ps4_app/device_markers.h:111"
+      ]
+    },
+    {
+      "name": "cleanup.pass",
+      "description": "cleanup: RESULT PASS",
+      "coverage": "full",
+      "locations": [
+        "src/ps4_app/device_markers.h:120"
+      ]
+    }
+  ],
+  "advisories": [],
+  "device_selftest": {
+    "returncode": 0,
+    "passed": 116,
+    "total": 116,
+    "ok": true,
+    "tail": "PASS static:ascii_and_syntax\nPASS static:no_secret_literals\nSELFTEST 116/116 checks passed"
+  }
+}
+TRUTH_GATE_EXIT=3

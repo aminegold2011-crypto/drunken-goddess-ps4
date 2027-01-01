@@ -1,0 +1,42 @@
+{
+  "schema": "dgps4.p95.agent27-ctest-flake/1",
+  "generated_utc": "2027-01-01T00:24:00Z",
+  "candidate": "a900566a502579624460917ada274978ec62195b",
+  "builds": [
+    {
+      "label": "independent clean build (wt-a900566a)",
+      "build_dir": "C:\\dgps4-build-a27\\p95-a900566a",
+      "command": "pwsh -NoProfile -File scripts\\build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-build-a27\\p95-a900566a",
+      "ctest_first_run": {"exit_code": 0, "passed": 197, "failed": 0, "seconds": 64.49, "log": "work/p95-a27/build_a900566a.log"},
+      "note": "100% tests passed, 0 tests failed out of 197"
+    },
+    {
+      "label": "refresh-tool build (wt-a900566a-refresh, p95_refresh_final_evidence_agent4.py)",
+      "build_dir": "C:\\dgps4-build-a27\\p95-a900566a-refresh",
+      "ctest_first_run": {
+        "exit_code": 1,
+        "tests_total": 197,
+        "passed": 196,
+        "failed": 1,
+        "failed_test": "4 - dg_test_thread",
+        "failure_line": "FAIL ./tests/platform/test_thread.cpp:77: elapsed >= 15000000ULL",
+        "ctest_time": "0.08 sec",
+        "log": "analysis/release_gate/p95_candidate_a900566a_refresh_ctest_flake_agent27.txt",
+        "note": "ran around 2026-12-31T00:09-00:15Z while other builds/closures and a 197-test ctest rerun were contending for 4 CPUs"
+      },
+      "retry_evidence": {
+        "dg_test_thread_standalone_30x": {"runs": 30, "failures": 0, "command": "& C:\\dgps4-build-a27\\p95-a900566a-refresh\\bin\\dg_test_thread.exe (30 iterations)"},
+        "full_ctest_rerun_1": {"exit_code": 0, "passed": 197, "failed": 0},
+        "full_ctest_rerun_2": {"exit_code": 0, "passed": 197, "failed": 0},
+        "rerun_log": "analysis/release_gate/p95_candidate_a900566a_ctest_rerun_agent27.txt"
+      }
+    }
+  ],
+  "test_source": {
+    "path": "tests/platform/test_thread.cpp",
+    "lines": "66-77",
+    "code_summary": "ConditionVariable::waitFor(mutex, std::chrono::milliseconds(25)); then DG_EXPECT(elapsed >= 15000000ULL) and DG_EXPECT(!notified)",
+    "assessment": "Timing-sensitive assertion (expects a 25 ms timed wait to last at least 15 ms; a spurious wakeup or an early scheduler return under load violates it). It failed once under CPU contention and passed 30/30 standalone plus 2/2 full 197-test reruns, so it is an intermittent flaky test, not a deterministic failure of the candidate. Still: a release-blocking gate should not rely on a wall-clock condition-variable assertion; recommend using a generous lower bound or a waitable timer/manual-reset event + removing the spurious-wake assumption (loop until deadline)."
+  },
+  "refresh_tool_status": "The refresh-tool run (p95_refresh_final_evidence_agent4.py) stopped after its host build/ctest stage failed on the dg_test_thread flake; its later validate_repo.py --quick -> audit_repo.py --json step ran >9 minutes under load and was terminated manually to finish the audit. No refreshed bundle verdict from that run is claimed or used; the independent release_gate rerun, hardened verifier, strict scan, truth gate, closure audit and clean build/ctest above are the evidence of record."
+}

@@ -1,0 +1,80 @@
+== CASE A: 318-extra shape (3 boot files absent) ==
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,error
+ticks=1
+trace_lines=9
+trace_hash=8aa089cfd8f274bd
+assets_loaded=0/12
+active_language=en
+ui_language=en
+logo_uri=
+logo_played=false
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=AssetMissing
+error=AssetMissing: missing asset: Boot.umap
+
+CASE_A_EXIT=1
+== CASE B: + blueprint_probe.json ==
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,error
+ticks=1
+trace_lines=9
+trace_hash=7a16c07247bdba74
+assets_loaded=0/12
+active_language=en
+ui_language=en
+logo_uri=
+logo_played=false
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=AssetMissing
+error=AssetMissing: missing asset: CS_Title_NewGame
+
+CASE_B_EXIT=1
+== CASE C: + title.json ==
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,boot_notice,boot_logo,error
+ticks=48
+trace_lines=26
+trace_hash=bbc267f5bb8aa4f5
+assets_loaded=12/12
+active_language=en
+ui_language=en
+logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4
+logo_played=true
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=MediaPlaybackFailed
+error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a27/work/p95-a27/bootstage/C/analysis/video/video_inventory.json
+
+CASE_C_EXIT=1
+== CASE D: all 3 boot files + uniform720 manifest present ==
+ok=true
+reached_title=true
+final_phase=title
+entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title
+ticks=2482
+trace_lines=35
+trace_hash=f476557f2ade1144
+assets_loaded=12/12
+active_language=en
+ui_language=en
+logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4
+logo_played=true
+save_mode=memory
+save_recovered=false
+save_writes=2
+error_code=
+error=
+
+CASE_D_EXIT=0

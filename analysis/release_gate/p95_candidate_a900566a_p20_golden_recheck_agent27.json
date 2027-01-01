@@ -1,0 +1,67 @@
+{
+  "schema": "dgps4.p95.agent27-p20-golden-recheck/1",
+  "generated_utc": "2027-01-01T00:22:00Z",
+  "candidate": {
+    "branch": "origin/agent-2/p95",
+    "commit": "a900566a502579624460917ada274978ec62195b",
+    "worktree": "C:\\dgps4-a27\\work\\p95-a27\\wt-a900566a",
+    "clean": true
+  },
+  "build": {
+    "binary": "C:\\dgps4-build-a27\\p95-a900566a\\bin\\dg_playthrough.exe",
+    "build_command": "pwsh -NoProfile -File scripts\\build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-build-a27\\p95-a900566a",
+    "build_log": "C:\\dgps4-a27\\work\\p95-a27\\build_a900566a.log",
+    "build_result": "exit 0; CTest 197/197 PASS (64.49 s)"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "command": "dg_playthrough.exe --repo-root <wt> --out <p20>\\run1.sav --trace <p20>\\run1.trace.jsonl --summary <p20>\\run1.summary.json",
+      "exit_code": 0,
+      "stdout_summary": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "trace_bytes": 99102,
+      "trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708"
+    },
+    {
+      "run": 2,
+      "command": "dg_playthrough.exe --repo-root <wt> --out <p20>\\run2.sav --trace <p20>\\run2.trace.jsonl --summary <p20>\\run2.summary.json",
+      "exit_code": 0,
+      "trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "deterministic_across_runs": true
+    }
+  ],
+  "committed_golden": {
+    "trace": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "trace_bytes": 99102,
+    "golden_json": "analysis/parity/p20_trace_golden.json",
+    "golden_json_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "committed_trace_validates_structurally": true
+  },
+  "check_golden": {
+    "command": "python tools\\parity\\p20_trace_tool.py check-golden --trace <p20>\\run1.trace.jsonl --golden analysis\\parity\\p20_trace_golden.json",
+    "exit_code": 1,
+    "stdout": [
+      "FAIL golden=p20.full_playthrough trace_sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 bytes=99102 records=732",
+      "  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708'",
+      "  ERROR save_load: digest/matches differ from golden"
+    ]
+  },
+  "trace_diff": {
+    "only_differing_lines": [724, 728, 732],
+    "line_724_save_GameData": {
+      "committed": {"size": 5752, "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7", "tick": 2651},
+      "fresh": {"size": 4623, "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851", "tick": 2651}
+    },
+    "line_728_load_GameData": {
+      "committed": {"size": 5752, "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7", "tick": 2671},
+      "fresh": {"size": 4623, "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851", "tick": 2671}
+    },
+    "line_732_summary": {
+      "committed": {"save_profile_bytes": 5752, "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"},
+      "fresh": {"save_profile_bytes": 4623, "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"}
+    },
+    "unchanged": "SystemData.sav (1869 B d007c2b8...) and settings (464 B e57b3c0a...) entries identical; 729 of 732 lines identical"
+  },
+  "interpretation": "Fresh deterministic dg_playthrough on candidate a900566a does NOT reproduce the committed p20 golden: GameData.sav profile shrinks from 5752 B (golden, sha 7a3a1ba2) to 4623 B (fresh, sha 7d65aa32) at save/load ticks 2651/2671. Unit/CTest targets dg_playthrough_tests and dg_playthrough_cli still pass, so the committed golden is stale relative to the candidate save profile or the save format regressed without golden refresh. Either way p20 parity evidence on a900566a is not self-consistent and must be regenerated from the final tree (or fixed) before release signoff."
+}

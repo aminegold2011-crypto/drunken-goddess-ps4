@@ -1,0 +1,109 @@
+{
+  "schema": "dgps4.p95.agent27-crash-boot-staging-repro/1",
+  "generated_utc": "2027-01-01T00:20:00Z",
+  "subject": "User-reported PS4 crash error on gofile interim TEST package 6c411665 (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B)",
+  "candidate": {
+    "commit": "a900566a502579624460917ada274978ec62195b",
+    "binary": "C:\\dgps4-build-a27\\p95-a900566a\\bin\\dg_boot_slice_cli.exe"
+  },
+  "interim_package_facts_from_agent58_evidence": {
+    "source": "origin/agent-58/help-p93:analysis/release_gate/p93_agent58_interim_gofile_delivery.json + reports/helpers/p93-agent-58.md",
+    "size": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "embedded_elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "embedded_elf_bytes": 7950664,
+    "extra_files": 318,
+    "known_gaps": [
+      "3 boot-required /app0 inputs absent: analysis/gameplay/blueprint_probe.json f65d1295..., analysis/gameplay/extracted/event_scripts/title.json f393fbe3..., analysis/video/video_inventory.json a706f8b9...",
+      "staged prepared_movies_manifest.json 1df0c144... (policy=action, output_bytes=376766973) while staged movies/*.mp4 are bundle-uniform720-v2 payloads (118386369 B, 1280x720); 19/85 manifest entries mismatch"
+    ]
+  },
+  "required_boot_inputs_in_candidate_tree": [
+    {"path": "analysis/gameplay/blueprint_probe.json", "bytes": 119926, "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"},
+    {"path": "analysis/gameplay/extracted/event_scripts/title.json", "bytes": 8457, "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"},
+    {"path": "analysis/video/video_inventory.json", "bytes": 491557, "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"}
+  ],
+  "source_chain": {
+    "src/ps4_app/ps4_entry.cpp": [
+      "line 57: kDefaultRepoRoot = \"/app0\"",
+      "line 463: engine_config.enable_boot_slice = true",
+      "line 456: engine_config.allow_missing_assets = false"
+    ],
+    "src/ps4_app/runtime_engine.cpp": [
+      "line 648-677: RuntimeEngine::Impl::run_boot_to_title runs dg::bootslice::run_boot_slice(options); if !boot_result.ok returns fail(\"boot slice failed: \" + status.boot_error); if !reached_title returns fail(\"boot slice stopped before title at phase '...'\")"
+    ],
+    "src/bootslice/boot_slice.cpp": [
+      "line 59: kBlueprintProbeRel = \"analysis/gameplay/blueprint_probe.json\"",
+      "line 60: kTitleScriptsRel = \"analysis/gameplay/extracted/event_scripts/title.json\"",
+      "line 61: kVideoInventoryRel = \"analysis/video/video_inventory.json\"",
+      "line 264: Boot.umap maps to kBlueprintProbeRel; line 272 CS_Title_NewGame maps to kTitleScriptsRel"
+    ]
+  },
+  "local_reproducer": {
+    "description": "Headless boot slice run against a copy of the candidate data/ and analysis/ tree shaped like the 318-extra interim staging (3 boot files deleted), then adding each file back one by one. Outputs captured in C:\\dgps4-a27\\work\\p95-a27\\boot_cases_agent27.txt.",
+    "command": "dg_boot_slice_cli.exe --repo-root <staged-root> --no-write-outputs --replay-boot-flow",
+    "cases": [
+      {
+        "case": "A: 3 boot files absent (interim 318-extra shape)",
+        "exit_code": 1,
+        "ok": false,
+        "reached_title": false,
+        "final_phase": "error",
+        "entered_states": ["boot_checks", "loading", "error"],
+        "ticks": 1,
+        "trace_hash": "8aa089cfd8f274bd",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap"
+      },
+      {
+        "case": "B: A + analysis/gameplay/blueprint_probe.json",
+        "exit_code": 1,
+        "ok": false,
+        "reached_title": false,
+        "final_phase": "error",
+        "entered_states": ["boot_checks", "loading", "error"],
+        "ticks": 1,
+        "trace_hash": "7a16c07247bdba74",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: CS_Title_NewGame"
+      },
+      {
+        "case": "C: B + analysis/gameplay/extracted/event_scripts/title.json",
+        "exit_code": 1,
+        "ok": false,
+        "reached_title": false,
+        "final_phase": "error",
+        "entered_states": ["boot_checks", "loading", "boot_notice", "boot_logo", "error"],
+        "ticks": 48,
+        "trace_hash": "bbc267f5bb8aa4f5",
+        "assets_loaded": "12/12",
+        "error_code": "MediaPlaybackFailed",
+        "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: .../analysis/video/video_inventory.json"
+      },
+      {
+        "case": "D: C + analysis/video/video_inventory.json (+ candidate manifest files)",
+        "exit_code": 0,
+        "ok": true,
+        "reached_title": true,
+        "final_phase": "title",
+        "entered_states": ["boot_checks", "loading", "boot_notice", "boot_logo", "language_select", "title"],
+        "ticks": 2482,
+        "trace_lines": 35,
+        "trace_hash": "f476557f2ade1144",
+        "assets_loaded": "12/12",
+        "logo_played": true,
+        "save_writes": 2
+      }
+    ]
+  },
+  "additional_runtime_staging_defect": {
+    "candidate_manifest": "analysis/video/prepared_movies_manifest.json",
+    "candidate_manifest_bytes": 165744,
+    "candidate_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "candidate_manifest_policy": "action",
+    "candidate_manifest_summary": {"inputs": 85, "outputs": 85, "input_bytes": 484012981, "output_bytes": 376766973, "actions": {"copy": 18, "remux_faststart": 1, "transcode": 66}},
+    "ps4_entry_manifest_resolution": "resolve_movies_manifest candidates: /app0/movies/prepared_movies_manifest.json, <asset_root>/prepared_movies_manifest.json, /app0/prepared_movies_manifest.json, <repo_root>/analysis/video/prepared_movies_manifest.json (ps4_entry.cpp:173-190); RuntimeEngine also defaults to <repo_root>/analysis/video/prepared_movies_manifest.json (runtime_engine.cpp:513-517)",
+    "problem": "The candidate tree itself still commits the action-policy manifest (output_bytes 376,766,973) while the canonical shipped movie payloads are bundle-uniform720-v2 (118,386,369 B, 1280x720). Staging that manifest with uniform720 movies yields 19/85 entry mismatches (agent-58 audit). Final v2.1 staging must replace it with a uniform720 manifest generated from the shipped payloads (agent-58's runtime-complete 321-extra staging mode)."
+  },
+  "verdict": "The gofile interim package 6c411665 is not a viable release candidate: its /app0 staging omits 3 files that the final RuntimeEngine boot path (ps4_entry.cpp enable_boot_slice=true, allow_missing_assets=false -> RuntimeEngine::run_boot_to_title -> run_boot_slice) hard-requires, reproducing fail-closed boot errors AssetMissing(Boot.umap)/AssetMissing(CS_Title_NewGame)/MediaPlaybackFailed(logo video_inventory); adding all 3 reaches title (exit 0). The staged manifest is also stale (action policy vs uniform720 payloads). A corrected final single-file v2.1 PKG with runtime-complete 321-extra staging (3 pinned boot files + uniform720 manifest) does not exist yet (no ps4-fake-pkg-v2.1 release/tag as of 2027-01-01T00:22Z), so the crash fix is NOT verified in any final package."
+}

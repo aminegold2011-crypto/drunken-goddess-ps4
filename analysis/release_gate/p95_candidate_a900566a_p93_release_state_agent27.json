@@ -1,0 +1,49 @@
+{
+  "schema": "dgps4.p95.agent27-p93-release-state/1",
+  "checked_utc": "2027-01-01T00:22:00Z",
+  "method": "GitHub REST API GET /repos/aminegold2011-crypto/drunken-goddess-ps4/releases?per_page=10 and /tags?per_page=10; git ls-remote origin on refs/heads/agent-2/p95, agent-51/*, agent-30/* and refs/tags/ps4-fake-pkg-v2.1",
+  "github": {
+    "tags": ["ps4-fake-pkg-v2.0", "ps4-fake-pkg-v1.0", "originals", "bundle-uniform720-v2", "bundle-uniform720-v1", "agent-state"],
+    "v2_1_tag_exists": false,
+    "v2_1_release_exists": false,
+    "latest_pkg_release": {
+      "tag": "ps4-fake-pkg-v2.0",
+      "published_at": "2026-12-30T14:24:03Z",
+      "assets": [
+        "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa (1992294400 B sha256 56a2f7d0...)",
+        "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab (582549504 B sha256 350c8e50...)",
+        "package-report.json", "release-manifest.json", "build-info.txt", "SHA256SUMS.txt", "reproduce.sh"
+      ],
+      "note": "split into 2 parts; embeds old p21 ELF 796913c1... (4,212,768 B); not the final single-file v2.1 package"
+    }
+  },
+  "refs": {
+    "agent-2/p95": "a900566a502579624460917ada274978ec62195b",
+    "agent-51/p93": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "agent-51/help-p92": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+    "agent-30/help-p93": "b9c0eec55c1263ce9856ae18ab9aa2d689e25a27 (2026-12-30T18:52:46Z, interim TEST-ONLY FPKG 318 runtime extras)",
+    "agent-13/p28": "5b7ab1b07b5f04fcf86195ee2310b7a5bc1a377f",
+    "agent-48/p92": "078516f5b2bb18b582b5f602115b110b82889f88"
+  },
+  "p93_owner_branch_state": {
+    "head": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "is_ancestor_of_p95_candidate_a900566a": true,
+    "note": "The p93 owner branch head is already an ancestor of p95 candidate a900566a (old p93 commits merged historically); it does not carry a final v2.1 package/release. Per agent-13 helper evidence (reports/helpers/p93-agent-13.md), the final GNM-ON ELF be81fbd2... (8,424,520 B) is reproducible from origin/agent-51/help-p92 @ ef7b95f4 + the 5 p28 GNM files @ 5b7ab1b0, but the pushed p93 owner branch does not contain that 5-file GNM set, so the tag/release target a8fc9f2a cannot rebuild the final ELF."
+  },
+  "final_elf_evidence_from_agent13": {
+    "source": "origin/agent-13/help-p93:reports/helpers/p93-agent-13.md",
+    "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "bytes": 8424520,
+    "build_inputs": "origin/agent-51/help-p92 @ ef7b95f43dca79f0469ef2de3903aa1245cfa03c + 5 p28 GNM files @ 5b7ab1b07b5f04fcf86195ee2310b7a5bc1a377f; OpenOrbis v0.5.4 + OpenGNM libopengnm.a; clang/lld 20.1.8; 236/236 steps",
+    "interim_pkg_elf": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 (7,950,664 B) - older than final be81fbd2"
+  },
+  "interim_package_6c411665": {
+    "delivery": "gofile.io/d/izfkEH6A one file TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "embedded_elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "agent58_verifier": "origin/agent-58/help-p93: FAIL exit 1, 230/248 checks, 18 expected pre-fix defects incl. 3 boot-required /app0 files absent and action-policy movie manifest 19/85 mismatches",
+    "staging_fix_available": "agent-58 verify_v21_release_agent58.py supports runtime-complete 321-extra staging (3 pinned boot files f65d1295/f393fbe3/a706f8b9, non-stale uniform720 manifest, 85/85 movies tkhd 1280x720); corrected package not yet built/published"
+  },
+  "verdict": "BLOCKED: no final single-file v2.1 PKG exists or is published; the only user-facing package is the pre-fix interim TEST package with proven missing /app0 boot files and stale movie manifest. Crash fix verification in a final package is impossible until a corrected v2.1 package is built and published."
+}
