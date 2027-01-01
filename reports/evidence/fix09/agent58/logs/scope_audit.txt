@@ -1,0 +1,65 @@
+owner_commit: 28aa3efddec47b59c20b23cf1b5eea4e3e058ede
+parent: 46cf8cffe04dbccd5544a96d176d4814a83b0082
+--- diff --stat 46cf8cff..28aa3efd ---
+ .gitattributes                                |     6 +
+ analysis/release_gaps.json                    |     4 +-
+ analysis/video/prepared_movies_manifest.json  | 10924 +++++++++++++++++++++++-
+ analysis/video/video_fragment.json            |   196 +-
+ analysis/video/video_fragment_uniform720.json |     4 +-
+ tests/assets/test_build_movie_pack.py         |   233 +-
+ tools/ps4/build_movie_pack.py                 |    91 +-
+ tools/ps4/prepare_movies.py                   |    49 +-
+ 8 files changed, 11346 insertions(+), 161 deletions(-)
+--- files changed ---
+.gitattributes
+analysis/release_gaps.json
+analysis/video/prepared_movies_manifest.json
+analysis/video/video_fragment.json
+analysis/video/video_fragment_uniform720.json
+tests/assets/test_build_movie_pack.py
+tools/ps4/build_movie_pack.py
+tools/ps4/prepare_movies.py
+--- src/scripts/ps4/docs changed? ---
+--- .gitattributes video rules ---
+  20: analysis/video/prepared_movies_manifest.json -text -eol
+--- prepare_movies.py key lines ---
+  81: DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared"
+  1092: "wall_seconds": round(wall_seconds, 3),
+  1108: "python": platform.python_version(),
+  1131: "out_dir": out_dir.as_posix(),
+  1300: ap.add_argument("--policy", choices=POLICIES, default="action",
+--- build_movie_pack.py key lines ---
+  70: DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared_720"
+  506: f"output.out_dir {out_dir_label!r} must be a non-empty POSIX-style path label"
+  585: # rejects any prepared manifest with summary.escalated != 0.
+  587: errs.append(f"summary.escalated {summary.get('escalated')!r} != 0")
+  647: errs.append(f"unexpected files in {movies_dir}: {extra[:10]}")
+  1226: ap.add_argument("--policy", choices=POLICIES, default="uniform720",
+--- package_full.py loose staging / asset_root / mount ---
+  17: assets/video/*.mp4              # every manifest loose entry
+  279: f"manifest asset_root must be '/app0/assets' for the PS4 package, got {manifest.get('asset_root')!r}"
+  732: for loose in bundle_info["loose"]:
+  741: "rel": loose["path"],
+  867: dst = staging / "assets" / Path(*rec["rel"].split("/"))
+--- runtime mount/probe lines ---
+  ports.cpp:38: "/app0/movies/prepared_movies_manifest.json";
+  ports.cpp:156: dg::assets::AssetRegistry::MountOptions mount_options;
+  ports.cpp:161: dg::assets::AssetRegistry::mount(mount_options, *impl_->assets);
+  ports.cpp:266: candidates.push_back(impl_->config.movies_manifest_path);
+  ports.cpp:268: candidates.push_back(kDefaultMoviesManifest);
+  ports.cpp:269: candidates.push_back(
+  ports.cpp:270: "/app0/assets/prepared_movies_manifest.json");
+  ports.cpp:271: candidates.push_back("/app0/prepared_movies_manifest.json");
+  ports.cpp:296: "(pack /app0/movies/prepared_movies_manifest.json to enable movies)");
+  asset_registry.h:322: bool validate_loose_on_mount = true;
+  asset_registry.cpp:786: if (options.validate_loose_on_mount) {
+  app_assets.cpp:126: options.validate_loose_on_mount = true;
+--- boot logo rule ---
+  boot_sequence.cpp:132: LogoVariant logo_variant_for_language(std::string_view language_code) {
+  boot_sequence.cpp:136: if (iequals(language_code, "ja")) {
+  boot_sequence.cpp:137: return LogoVariant::JP;
+  boot_sequence.cpp:139: if (iequals(language_code, "zh-Hans")) {
+  boot_sequence.cpp:140: return LogoVariant::SC;
+  boot_sequence.cpp:142: return LogoVariant::EN;
+  test_boot_sequence.cpp:268: DG_CHECK(logo_variant_for_language("zh-hans-CN") == LogoVariant::EN);
+  test_boot_sequence.cpp:269: DG_CHECK(logo_variant_for_language("ja-JP") == LogoVariant::EN);

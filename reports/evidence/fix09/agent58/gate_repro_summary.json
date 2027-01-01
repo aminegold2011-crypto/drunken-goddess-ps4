@@ -1,0 +1,132 @@
+{
+  "review_target": {
+    "branch": "origin/agent-1/fix09",
+    "commit": "28aa3efddec47b59c20b23cf1b5eea4e3e058ede",
+    "parent": "46cf8cffe04dbccd5544a96d176d4814a83b0082",
+    "changed_files": 8,
+    "changed_paths": [
+      ".gitattributes",
+      "analysis/release_gaps.json",
+      "analysis/video/prepared_movies_manifest.json",
+      "analysis/video/video_fragment.json",
+      "analysis/video/video_fragment_uniform720.json",
+      "tests/assets/test_build_movie_pack.py",
+      "tools/ps4/build_movie_pack.py",
+      "tools/ps4/prepare_movies.py"
+    ],
+    "src_or_scripts_ps4_or_docs_changed": false
+  },
+  "environment": {
+    "host": "agent-58 RDP, AMD EPYC 9V74, Windows",
+    "python": "3.12.10",
+    "ffmpeg": "9.1-essentials_build-www.gyan.dev (C:/dgps4-cache/tools/ffmpeg/ffmpeg-9.1-essentials_build/bin)",
+    "ffmpeg_sha256_matches_manifest_recipe": true,
+    "originals": "C:/dgps4-cache/analysis/video (85 extracted original MP4s, 484,012,981 B)",
+    "prepared_cache": "C:/dgps4-cache/analysis/video_prepared_720/movies (85 canonical payloads copied from agent-25, 118,386,369 B)"
+  },
+  "manifest_truthfulness": {
+    "committed_manifest_bytes": 292017,
+    "committed_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "independent_verifier": "verify_manifest_payloads.py (own ISO-BMFF box parser + SHA-256; not importing repo tooling)",
+    "independent_verifier_result": {
+      "ok": true,
+      "videos_ok": 85,
+      "problems": 0,
+      "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "input_bytes": 484012981,
+      "output_bytes": 118386369
+    },
+    "prepare_movies_verify_only": {
+      "command": "tools/ps4/prepare_movies.py --verify-only --policy uniform720 --out-dir C:/dgps4-cache/analysis/video_prepared_720 --output-manifest analysis/video/prepared_movies_manifest.json --source-dir C:/dgps4-cache/analysis/video --ffmpeg <pinned> --ffprobe <pinned>",
+      "exit_code": 0,
+      "summary": "verify: 85/85 outputs OK, 0 errors (ffprobe=True, decode=True, sha256=True, faststart=True, frames=True, fps=True, audio=True); manifest: 292017 bytes sha256=370f53cf... policy=uniform720 pack_digest=a670e088..."
+    },
+    "build_movie_pack_verify_only": {
+      "command": "tools/ps4/build_movie_pack.py --policy uniform720 --verify-only --out-dir C:/dgps4-cache/analysis/video_prepared_720 --ffmpeg <pinned> --ffprobe <pinned>",
+      "exit_code": 0,
+      "summary": "outputs=85 input=85 size=85 sha256=85 probe=85 faststart=85 ctts=85 frames=85 fps=85 duration=85 audio=85 meta=85 decode=85 errors=0; pack_digest=a670e088...; manifest 292017 370f53cf; fragment 58168 b6801f6b entries=85 wrote=False"
+    },
+    "unittest_test_build_movie_pack": {"exit_code": 0, "tests": 15, "skipped": 0, "result": "OK"},
+    "unittest_test_build_game_bundle": {"exit_code": 0, "tests": 8, "result": "OK"},
+    "check_release_gaps": {"exit_code": 0, "result": "6 passed, 0 failed; RESULT: PASS"}
+  },
+  "cxx_host_tests_on_owner_28aa3efd": {
+    "dg_runtime_app_tests": {"exit_code": 0},
+    "dg_boot_sequence_tests": {"exit_code": 0},
+    "dg_runtime_tests": {
+      "exit_code": 1,
+      "checks": 6694,
+      "failures": 73,
+      "foundation_failures": 73,
+      "breakdown": "64 FAIL lines (23 stale direct asserts 1df0c144/165744/0ad3fad8/376766973/18 copy/1 remux/66 transcode/1320x600 etc. + 5 FAIL per bad compact-format fixture) + 9 FATAL compact-format mutation fixtures (pattern not found in pretty CRLF manifest) + 1 repurposed copy-sha-mismatch target now reports wrong error"
+    },
+    "dg_fam_integration_tests": {
+      "exit_code": 1,
+      "tests_run": 16,
+      "tests_failed": 1,
+      "checks_failed": 4,
+      "lines": "tests/test_fam_integration.cpp:384 prepared_action transcode != remux_faststart; :390 output_width 1280 != 1920; :391 output_height 720 != 1080; :406 action transcode != remux_faststart"
+    },
+    "with_a58_canonical_pins_patch": {
+      "patch": "cxx_tests_canonical_pins.patch (runtime_tests.cpp + test_fam_integration.cpp, evidence only, not committed to owner files)",
+      "dg_runtime_tests": {"exit_code": 0, "checks": 6696, "failures": 0, "result": "ALL TESTS PASSED; prepared_manifest_sha256=370f53cf...; pack_digest=a670e088..."},
+      "dg_fam_integration_tests": {"exit_code": 0, "tests_run": 16, "tests_failed": 0}
+    },
+    "conclusion": "All 73 runtime_tests failures and 4 fam_integration checks on 28aa3efd are stale test expectations/compact-JSON mutation patterns, not runtime manifest-validation bugs. Runtime code validates canonical 370f53cf with 0 errors once the test fixtures match pretty CRLF JSON and uniform720 semantics."
+  },
+  "regen_determinism_on_a58_epyc_9v74": {
+    "command": "tools/ps4/prepare_movies.py --policy uniform720 --out-dir C:/dgps4-cache/analysis/video_prepared_720 --output-manifest <work>/regen_manifest.json --source-dir C:/dgps4-cache/analysis/video --x264-threads 1 --jobs 4 --generated-utc 2026-12-31T23:57:58Z",
+    "exit_code": 0,
+    "videos_transcoded": 85,
+    "outputs_byte_identical_to_canonical": 82,
+    "outputs_different": 3,
+    "different_indices": [68, 69, 70],
+    "different_files": ["T_PRERENDER_OP_EN.mp4", "T_PRERENDER_OP_JP.mp4", "T_PRERENDER_OP_SC.mp4"],
+    "different_detail": [
+      {"index": 68, "canonical_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05", "canonical_bytes": 20567661, "regen_sha256": "683c4f667e4ddaf51b5837884ea49ae832dfdbdf5f0c0dd8b945fefb19a72c6d", "regen_bytes": 20567662},
+      {"index": 69, "canonical_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974", "canonical_bytes": 20693764, "regen_sha256": "99496d2eae1c2016b0b15cf8c704fc3b7ccb1002c13df4c9e8ca1d90bb2e9e76", "regen_bytes": 20693765},
+      {"index": 70, "canonical_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a", "canonical_bytes": 20171956, "regen_sha256": "fcf47ecda296149dc8d203a0ff24c5a903be99a37ce94849d0e3f1d05205681b", "regen_bytes": 20171957}
+    ],
+    "regen_logo68_rerun_twice_same_hash": "683c4f66... (deterministic on this host)",
+    "regen_pack_digest": "d4e3936963cb1e1dba35223b641103b656b65832edce2dc0eaadb67c9fc26ab3",
+    "regen_manifest_bytes": 292018,
+    "regen_manifest_sha256": "ca586ced7cd9097a1af0cd7a477ae863a6248cf8a479037c518684a0179987fc",
+    "regen_wall_seconds": 151.315,
+    "canonical_wall_seconds": 14.341,
+    "non_output_fields_equal_for_82": "all video fields including input/output metadata, action, e04_action, verify, ffmpeg_args equal; top-level difference is summary.wall_seconds only (manifest length +1 char)",
+    "other_hosts": "agent-25 Intel Xeon 8573C: 85/85 byte-identical, manifest differs only wall_seconds 204.624 vs 14.341; agent-48 AMD EPYC 7763: 72/85 identical (13 differ). Indicates x264 encoded-bitstream CPU/SIMD dependence plus run-dependent wall_seconds."
+  },
+  "escalated_gate_repro": {
+    "manifest_verify_only_mutated_escalated_19": {
+      "exit_code": 0,
+      "observation": "prepare_movies.py --verify-only prints 85/85 outputs OK and accepts summary.escalated=19 (no escalated/recipe contract check in prepare_movies.py)"
+    },
+    "build_movie_pack_validate_prepared_manifest_mutated_escalated_19": {
+      "errors": 1,
+      "error": "summary.escalated 19 != 0"
+    },
+    "build_movie_pack_validate_prepared_manifest_missing_recipe_keys": {
+      "errors": 2,
+      "errors_list": ["recipe.uniform720_escalated_contract missing/empty for uniform720 policy", "recipe.regenerated_from missing/empty for uniform720 policy"]
+    }
+  },
+  "stale_downstream_pins_on_owner": {
+    "actual_video_fragment_uniform720": {"bytes": 58168, "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"},
+    "bundle_lock_json": {"path": "analysis/bundle/bundle_lock.json:105,113", "bytes": 60170, "sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32"},
+    "budget_report_json": {"path": "analysis/bundle/budget_report.json:141-142", "bytes": 60170, "sha256": "7feb5f94..."},
+    "budget_report_md": {"path": "analysis/bundle/budget_report.md:134", "bytes": 60170, "sha256": "7feb5f94..."},
+    "bundle_report_json": {"path": "analysis/bundle/bundle_report.json:644-645", "bytes": 60170, "sha256": "7feb5f94..."},
+    "release_gaps_json": {"path": "analysis/release_gaps.json:1068", "text": "still describes bundle_lock drift as 60,170 B 7feb5f94 vs 58,122 B 326d39c7 (both superseded)"},
+    "release_gaps_md": {"path": "docs/RELEASE_GAPS.md:526,549,562", "text": "same stale 60,170/7feb5f94 and 58,122/326d39c7"},
+    "docs": ["docs/architecture/video_runtime.md:50-52 (165744/1df0c144/0ad3fad8)", "docs/ps4/movie_preparation.md:17,84-88,120-124,283-286,306,347-356,363,375,382,405-416", "docs/ps4/bundle_build.md:85-92", "docs/ps4/asset_pipeline.md:525,617"],
+    "secondary_bundle_lock_drift": "analysis/config/config_fragment.json actual sha b00a5094... vs bundle_lock recorded b1655f48... (pre-existing, not video scope)"
+  },
+  "owner_scope_gaps_unchanged_at_28aa3efd": {
+    "scripts_ps4_package_full": "still stages every manifest loose entry under <staging>/assets/video/*.mp4 (plan_assets 732-747, stage_assets 867, doc line 17); no /app0/movies staging, no --prepared-movies-manifest or --extra-file-list; manifest asset_root must be /app0/assets (279)",
+    "runtime_mount": "src/ps4_app/ps4_runtime_ports.cpp:156-161 uses AssetRegistry default options (validate_loose_on_mount=true in asset_registry.h:322, enforced asset_registry.cpp:786; app_assets.cpp:126 also true) while bundle manifest declares 85 loose video/movie_XX.mp4 under /app0/assets. agent-22 H3: single /app0/movies staging requires validate_loose_on_mount=false at packaged mount sites.",
+    "manifest_probe": "ps4_runtime_ports.cpp:38,264-271 probes /app0/movies/prepared_movies_manifest.json then /app0/assets/... then /app0/...; committed manifest is in analysis/video/ and not staged by package_full.",
+    "boot_logo_rule": "src/gameplay/boot_sequence.cpp:132-143 exact ci switch ja->JP, zh-Hans->SC else EN; original exe BCS_BootNoticeWidget::GetLocalizedLogoMovie @0x144e488c0 (own capstone disasm refs ja/zh-Hans/zh-CN/zh-SG, fields +0x348/+0x350/+0x358) implements StartsWith ci ja->JP, StartsWith ci zh-Hans->SC, wcsicmp zh-CN/zh-SG->SC else EN; tests/test_boot_sequence.cpp:268-269 assert ja-JP/zh-hans-CN->EN.",
+    "default_cli_consistency": "prepare_movies.py DEFAULT_OUT_DIR line 81 = analysis/video_prepared and --policy default line 1300 = action, while build_movie_pack.py defaults are video_prepared_720/uniform720 (lines 70,1226); a direct prepare_movies CLI run with defaults writes a different out_dir label and legacy action mix, not the canonical uniform720 manifest/contract.",
+    "determinism_fields": "prepare_movies.py manifest still embeds wall_seconds (1092), python version (1108), ffmpeg/ffprobe versions+sha (recipe), and resolved out_dir.as_posix() (1131); --generated-utc alone cannot reproduce 370f53cf bytes across hosts/runs."
+  }
+}

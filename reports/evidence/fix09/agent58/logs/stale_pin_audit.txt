@@ -1,0 +1,23 @@
+release_gaps stale entries: 0
+analysis/video/prepared_movies_manifest.json 292017 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+analysis/video/video_fragment.json 58168 b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e
+analysis/video/video_fragment_uniform720.json 58168 b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e
+analysis/bundle/bundle_lock.json 21241 21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5
+analysis/bundle/budget_report.json 22408 b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701
+analysis/bundle/bundle_report.json 60932 079315377c7abcca139fb5e1a7700f047e9185d3baa7badc65d25bba9be1ca71
+--- bundle_lock fragment records ---
+analysis/textures/texture_fragment.json bytes 843707 sha 13ce8727008d | actual bytes 843707 sha 13ce8727008d | CRLF-form 866894 634faf30dd3f
+analysis/audio/audio_fragment.json bytes 509104 sha aa328659d8e1 | actual bytes 509104 sha aa328659d8e1 | CRLF-form 526095 c7085fc5defe
+analysis/fonts/font_fragment.json bytes 10723 sha c17f6ef249d5 | actual bytes 10723 sha c17f6ef249d5 | CRLF-form 11020 ad040404ab51
+analysis/localization/localization_fragment.json bytes 824 sha d3033aea9229 | actual bytes 824 sha d3033aea9229 | CRLF-form 848 eb48345697e9
+analysis/gameplay/gameplay_fragment.json bytes 9607 sha d1ce65b07b69 | actual bytes 9607 sha d1ce65b07b69 | CRLF-form 9608 9070c722bac3
+analysis/gameplay/story_fragment.json bytes 629 sha fff14f14cae0 | actual bytes 629 sha fff14f14cae0 | CRLF-form 630 824cacef2708
+analysis/ui/ui_fragment.json bytes 713 sha 6dd535c4634e | actual bytes 713 sha 6dd535c4634e | CRLF-form 737 6083039f7dcb
+analysis/models/model_fragment.json bytes 128186 sha 223a50e048e9 | actual bytes 128186 sha 223a50e048e9 | CRLF-form 128187 a7e9584f0ffe
+analysis/flipbooks/flipbook_fragment.json bytes 98510 sha 0ccae13a6c0c | actual bytes 98510 sha 0ccae13a6c0c | CRLF-form 101711 d7098112b582
+analysis/video/video_fragment_uniform720.json bytes 60170 sha 7feb5f9410ec | actual bytes 58168 sha b6801f6b473d | CRLF-form 60216 80d6d3fa1b3b
+analysis/config/config_fragment.json bytes 2993 sha b1655f489a84 | actual bytes 2993 sha b00a5094386e | CRLF-form 3082 d38e0ffff31a
+--- analysis/bundle/budget_report.json mentions of fragment shas ---
+ ctx shas: ['7feb5f9410ec']
+--- analysis/bundle/bundle_report.json mentions of fragment shas ---
+ ctx shas: ['7feb5f9410ec']

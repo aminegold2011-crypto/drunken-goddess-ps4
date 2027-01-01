@@ -1,0 +1,46 @@
+analysis/bundle/budget_report.json:141:      "fragment_bytes": 60170,
+analysis/bundle/budget_report.json:142:      "fragment_sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32",
+analysis/bundle/budget_report.md:134:| x10 | video | `analysis/video/video_fragment_uniform720.json` | registry | yes | 85/85 | 0 | 60170 | `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` |
+analysis/bundle/bundle_lock.json:105:      "bytes": 60170,
+analysis/bundle/bundle_lock.json:113:      "sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32"
+analysis/bundle/bundle_report.json:644:      "fragment_bytes": 60170,
+analysis/bundle/bundle_report.json:645:      "fragment_sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32",
+analysis/release_gaps.json:79:      "raw_video_bytes": 376766973,
+analysis/release_gaps.json:474:        "x10 prepared 85 movies: uniform720 variant 118,386,369 B fits the budget; action variant 376,766,973 B is over budget."
+analysis/release_gaps.json:1068:          "item": "bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x05.",
+docs/RELEASE_GAPS.md:58:| Action video variant | raw video 376,766,973 B; projected total 2,801,656,427 B, over budget by 117,301,867 B |
+docs/RELEASE_GAPS.md:208:- x10 prepared 85 movies: uniform720 variant 118,386,369 B fits the budget; action variant 376,766,973 B is over budget.
+docs/RELEASE_GAPS.md:526:| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x05. | [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) |
+docs/RELEASE_GAPS.md:549:| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |
+docs/RELEASE_GAPS.md:562:- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` is 58,122 B / `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972`. Same entries, line-ending mismatch.
+docs/architecture/video_runtime.md:50:- 85 movies, schema `dgps4.prepared-movies.v1`, 165744 bytes,
+docs/architecture/video_runtime.md:51:  SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`.
+docs/architecture/video_runtime.md:52:- Pack digest `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d`.
+docs/ps4/bundle_build.md:86:  (85 MP4s, 376,766,973 raw bytes). With all other converted payloads the
+docs/ps4/movie_preparation.md:84:| Output bytes (MiB) | 376,766,973 (359.31) | 118,386,369 (112.90) |
+docs/ps4/movie_preparation.md:87:| `pack_digest_sha256` | `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d` | `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa` |
+docs/ps4/movie_preparation.md:88:| Manifest bytes / SHA-256 | 165,744 / `1df0c144...a7fab` | 180,483 / `5ffc4d59...db92b` (temp run) |
+docs/ps4/movie_preparation.md:123:`dgps4.prepared-movies.v1` (compact single-line JSON, 165,744 bytes, SHA-256
+docs/ps4/movie_preparation.md:124:`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`):
+docs/ps4/movie_preparation.md:283:bytes: input=484012981 (461.59 MiB) output=376766973 (359.31 MiB) ratio=0.7784
+docs/ps4/movie_preparation.md:285:pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d wall_seconds=38.762
+docs/ps4/movie_preparation.md:286:manifest=analysis\video\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+docs/ps4/movie_preparation.md:306:same `pack_digest_sha256` (`0ad3fad8...`) and an identical manifest after
+docs/ps4/movie_preparation.md:347:`pack_digest_sha256=0ad3fad8...` in 58.024 s wall; the regenerated manifest is
+docs/ps4/movie_preparation.md:354:bytes: input=484012981 (461.59 MiB) output=376766973 (359.31 MiB) ratio=0.7784
+docs/ps4/movie_preparation.md:355:pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66}
+docs/ps4/movie_preparation.md:356:manifest=analysis\video\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+docs/ps4/movie_preparation.md:363:SHA-256 `5ffc4d594c910d855f9014a678ecad405349762e5778ad4d2dedfa93facdb92b`).
+docs/ps4/movie_preparation.md:375:loose staged: 85 files under <scratch>/video/, 376,766,973 bytes
+docs/ps4/movie_preparation.md:382:individual payload (total 376,766,973 bytes) and no pack/offset/block fields;
+tests/runtime/runtime_tests.cpp:77:  CHECK(json.size() == 165744);
+tests/runtime/runtime_tests.cpp:79:        "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab");
+tests/runtime/runtime_tests.cpp:100:  CHECK(report.manifestBytes == 165744);
+tests/runtime/runtime_tests.cpp:102:        "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab");
+tests/runtime/runtime_tests.cpp:114:  CHECK(report.totalOutputBytes == 376766973);
+tests/runtime/runtime_tests.cpp:120:        "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d");
+tests/runtime/runtime_tests.cpp:219:        "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d");
+tests/runtime/runtime_tests.cpp:312:      replaceFirstOrDie(base, "\"pack_digest_sha256\":\"0ad3fad8",
+tests/runtime/runtime_tests.cpp:356:        base, "\"pack_digest_sha256\":\"0ad3fad8",
+tests/runtime/runtime_tests.cpp:1049:         << "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+tests/runtime/runtime_tests.cpp:1052:         << "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"

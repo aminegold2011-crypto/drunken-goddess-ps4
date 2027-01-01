@@ -1,0 +1,21 @@
+# Audit of committed video artifacts on owner agent-1/fix09 @ 28aa3efddec47b59c20b23cf1b5eea4e3e058ede
+# Tools: git 2.x (owner worktree), Python 3.12.10 hashlib
+git check-attr -a analysis/video/prepared_movies_manifest.json
+  analysis/video/prepared_movies_manifest.json: text: unset
+  analysis/video/prepared_movies_manifest.json: eol: unset
+git ls-files --eol analysis/video/prepared_movies_manifest.json analysis/video/video_fragment.json analysis/video/video_fragment_uniform720.json
+  i/crlf  w/crlf  attr/-text            	analysis/video/prepared_movies_manifest.json
+  i/lf    w/lf    attr/text eol=lf      	analysis/video/video_fragment.json
+  i/lf    w/lf    attr/text eol=lf      	analysis/video/video_fragment_uniform720.json
+
+analysis/video/prepared_movies_manifest.json bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f crlf=10923 lf=10923
+analysis/video/video_fragment.json              bytes=58168  sha256=b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e crlf=0 lf=2048
+analysis/video/video_fragment_uniform720.json   bytes=58168  sha256=b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e crlf=0 lf=2048
+
+.gitattributes:20
+  analysis/video/prepared_movies_manifest.json -text -eol
+
+Note: video_fragment.json and video_fragment_uniform720.json are byte-identical
+(58,168 B, b6801f6b...). build_game_bundle.py --video-variant default remains
+"action" (line ~1686), so selecting the default variant now produces the
+uniform720 fragment; docs/release_gaps still describe the old action split.
