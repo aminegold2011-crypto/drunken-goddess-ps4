@@ -1682,10 +1682,13 @@ CASES += [
 ]
 
 # ---- fix03 M1/M4: effective XP non-finite/uint8 difficulty regressions ----------
-# exe citations: 0x144e07f17 movzx ebx,dl (uint8 difficulty); 0x144e07f61
-# xorps/comiss/jae keeps +inf and -0.0 (only NaN/negative/-inf -> 1.0f);
-# 0x144e07f91 roundpd floor; minsd(_,2147483647.0) maps NaN/+inf/>INT_MAX to
-# INT_MAX; maxsd(_,0.0); cvttsd2si.  0*+inf = NaN -> INT_MAX.
+# exe citations: 0x144e07f17 movzx ebx,dl (uint8 difficulty); 0x144e07f57
+# call qword ptr [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite(double m);
+# 0x144e07f5d test eax,eax; je 0x144e07f69 loads 1.0f (0x146926338) for
+# non-finite +inf/-inf/NaN; else 0x144e07f61 xorps/comiss/jae keeps finite
+# values >= 0.0 (-0.0 included) and negative finite values fall back to 1.0f.
+# 0x144e07f91 roundpd floor; minsd(_,2147483647.0) maps NaN/>INT_MAX to
+# INT_MAX; maxsd(_,0.0); cvttsd2si.  So +inf XPMultiplier behaves as 1.0f.
 CASES += [
     _v("H3_U03_029_effective_xp_hard_posinf_total37", ["H3", "U03"], "effective_total_xp",
        {"total_xp": 37, "difficulty": 1, "rule": {"modifiers": {"XPMultiplier": "inf"}}}),
@@ -1903,6 +1906,15 @@ CASES += [
                   "cached_alcohol_flag": 1}}),
     _v("H5_U05_027_apply_row1_defaults_cached_init", ["H5", "U05"],
        "apply_level_row", {"row_index": 1, "state": {}}),
+]
+
+# ---- fix03 M6: CalcDrinkDeckBonus is_special low-byte gate -------------------
+# exe 0x144deceb6 cmp byte ptr [rsi+0x48], 0: only is_special & 0xFF counts.
+CASES += [
+    _v("H8_U09_014_deck_special_raw_256_lowbyte0", ["H8", "U09"], "calc_drink_deck_bonus",
+       {"components": [{"alcohol": 10}, {"alcohol": 20, "is_special": 256}]}),
+    _v("H8_U09_015_deck_special_raw_257_lowbyte1", ["H8", "U09"], "calc_drink_deck_bonus",
+       {"components": [{"alcohol": 10}, {"alcohol": 20, "is_special": 257}]}),
 ]
 
 

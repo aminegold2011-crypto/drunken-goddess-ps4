@@ -276,7 +276,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -290,11 +290,11 @@
      }
     }
    },
-   "exe_emulated": 2147483647,
-   "port_model": 2147483647,
+   "exe_emulated": 37,
+   "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); port f32_finite_nonneg_or_one replaces +inf with 1.0"
+   "note": "exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -308,11 +308,11 @@
      }
     }
    },
-   "exe_emulated": 2147483647,
-   "port_model": 2147483647,
+   "exe_emulated": 0,
+   "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); port f32_finite_nonneg_or_one replaces +inf with 1.0"
+   "note": "exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -326,11 +326,11 @@
      }
     }
    },
-   "exe_emulated": 2147483647,
-   "port_model": 2147483647,
+   "exe_emulated": 0,
+   "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); port f32_finite_nonneg_or_one replaces +inf with 1.0"
+   "note": "exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -348,7 +348,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -366,7 +366,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(-0.0)=1 then comiss/jae keeps -0.0; product floors to 0; port isfinite && >=0 keeps -0.0"
   },
   {
    "group": "effective_total_xp",
@@ -438,7 +438,7 @@
    "port_model": 55,
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -456,7 +456,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -474,7 +474,7 @@
    "port_model": 55,
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -492,7 +492,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -510,7 +510,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -528,7 +528,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -546,7 +546,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -564,7 +564,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(-0.0)=1 then comiss/jae keeps -0.0; product floors to 0; port isfinite && >=0 keeps -0.0"
   },
   {
    "group": "effective_total_xp",
@@ -596,7 +596,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "calc_level_for_xp",
@@ -2416,36 +2416,36 @@
     }
    },
    "exe_emulated": [
+    2,
     20,
-    20,
-    2147483647,
+    37,
     50,
-    34,
+    16,
+    0,
+    0,
     3,
-    2,
-    7,
-    19,
-    3,
-    2,
-    5
+    1,
+    0,
+    0,
+    1
    ],
    "port_model": [
+    2,
     20,
-    20,
-    2147483647,
+    37,
     50,
-    34,
+    16,
+    0,
+    0,
     3,
-    2,
-    7,
-    19,
-    3,
-    2,
-    5
+    1,
+    0,
+    0,
+    1
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+   "note": "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
   },
   {
    "group": "get_difficulty_preview",
@@ -2464,36 +2464,36 @@
     }
    },
    "exe_emulated": [
+    1,
     20,
-    20,
-    2147483647,
+    0,
     50,
-    34,
-    3,
+    15,
+    0,
+    0,
     2,
-    7,
-    19,
-    3,
-    2,
-    5
+    0,
+    0,
+    0,
+    0
    ],
    "port_model": [
+    1,
     20,
-    20,
-    2147483647,
+    0,
     50,
-    34,
-    3,
+    15,
+    0,
+    0,
     2,
-    7,
-    19,
-    3,
-    2,
-    5
+    0,
+    0,
+    0,
+    0
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+   "note": "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
   },
   {
    "group": "get_difficulty_preview",
@@ -2541,7 +2541,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+   "note": "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
   },
   {
    "group": "get_difficulty_preview",
@@ -5414,15 +5414,15 @@
    },
    "exe_emulated": {
     "total_xp": 47,
-    "level": 20,
+    "level": 2,
     "coin": 300,
-    "lp": 3,
-    "max_lp": 3,
-    "alcohol_max": 34,
-    "trick_count": 2,
-    "hand_limit": 7,
-    "soul_capacity": 7,
-    "soul_variety": 13,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
     "difficulty": 1,
     "current_game_level": 1,
     "run_alcohol_consumed": 0,
@@ -5433,15 +5433,15 @@
    },
    "port_model": {
     "total_xp": 47,
-    "level": 20,
+    "level": 2,
     "coin": 300,
-    "lp": 3,
-    "max_lp": 3,
-    "alcohol_max": 34,
-    "trick_count": 2,
-    "hand_limit": 7,
-    "soul_capacity": 7,
-    "soul_variety": 13,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
     "difficulty": 1,
     "current_game_level": 1,
     "run_alcohol_consumed": 0,
@@ -5467,7 +5467,7 @@
     [
      "0x158",
      [
-      2147483647
+      47
      ]
     ],
     [
@@ -5475,17 +5475,10 @@
      1
     ],
     [
-     "0xc0",
-     [
-      0,
-      3
-     ]
-    ],
-    [
      "0x148",
      [
       1,
-      20
+      2
      ]
     ]
    ],
@@ -5493,7 +5486,7 @@
     [
      "0x158",
      [
-      2147483647
+      47
      ]
     ],
     [
@@ -5501,17 +5494,10 @@
      1
     ],
     [
-     "0xc0",
-     [
-      0,
-      3
-     ]
-    ],
-    [
      "0x148",
      [
       1,
-      20
+      2
      ]
     ]
    ],
@@ -6228,40 +6214,40 @@
    },
    "exe_emulated": {
     "total_xp": 47,
-    "level": 20,
+    "level": 2,
     "coin": 300,
-    "lp": 3,
-    "max_lp": 3,
-    "alcohol_max": 34,
-    "trick_count": 2,
-    "hand_limit": 7,
-    "soul_capacity": 7,
-    "soul_variety": 13,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
     "difficulty": 1,
     "current_game_level": 1,
     "run_alcohol_consumed": 0,
     "broadcast_flag": 1,
     "cached_alcohol_flag": 0,
-    "cached_alcohol": 34,
+    "cached_alcohol": 16,
     "alcohol_max_base": 0
    },
    "port_model": {
     "total_xp": 47,
-    "level": 20,
+    "level": 2,
     "coin": 300,
-    "lp": 3,
-    "max_lp": 3,
-    "alcohol_max": 34,
-    "trick_count": 2,
-    "hand_limit": 7,
-    "soul_capacity": 7,
-    "soul_variety": 13,
+    "lp": 0,
+    "max_lp": 0,
+    "alcohol_max": 16,
+    "trick_count": 0,
+    "hand_limit": 3,
+    "soul_capacity": 3,
+    "soul_variety": 7,
     "difficulty": 1,
     "current_game_level": 1,
     "run_alcohol_consumed": 0,
     "broadcast_flag": 1,
     "cached_alcohol_flag": 0,
-    "cached_alcohol": 34,
+    "cached_alcohol": 16,
     "alcohol_max_base": 0
    },
    "equal": true,
@@ -6281,7 +6267,7 @@
     [
      "0x158",
      [
-      2147483647
+      47
      ]
     ],
     [
@@ -6292,21 +6278,14 @@
      "0xa0",
      [
       0,
-      34
-     ]
-    ],
-    [
-     "0xc0",
-     [
-      0,
-      3
+      16
      ]
     ],
     [
      "0x148",
      [
       1,
-      20
+      2
      ]
     ]
    ],
@@ -6314,7 +6293,7 @@
     [
      "0x158",
      [
-      2147483647
+      47
      ]
     ],
     [
@@ -6325,21 +6304,14 @@
      "0xa0",
      [
       0,
-      34
-     ]
-    ],
-    [
-     "0xc0",
-     [
-      0,
-      3
+      16
      ]
     ],
     [
      "0x148",
      [
       1,
-      20
+      2
      ]
     ]
    ],
