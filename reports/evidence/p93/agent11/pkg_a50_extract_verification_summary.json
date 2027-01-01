@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "checks_total": 2423,
+  "checks_failed": 0,
+  "check_groups": {
+    "manifest": {
+      "checks": 12,
+      "failed": 0
+    },
+    "summary": {
+      "checks": 15,
+      "failed": 0
+    },
+    "bundle": {
+      "checks": 171,
+      "failed": 0
+    },
+    "video": {
+      "checks": 1359,
+      "failed": 0
+    },
+    "payload": {
+      "checks": 855,
+      "failed": 0
+    },
+    "copies": {
+      "checks": 7,
+      "failed": 0
+    },
+    "diff": {
+      "checks": 4,
+      "failed": 0
+    }
+  },
+  "manifest_sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+  "manifest_bytes": 292017,
+  "manifest_copies": {
+    "movies/prepared_movies_manifest.json": {
+      "exists": true,
+      "sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+      "bytes": 292017
+    },
+    "assets/prepared_movies_manifest.json": {
+      "exists": true,
+      "sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+      "bytes": 292017
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+      "exists": true,
+      "sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+      "bytes": 292017
+    }
+  },
+  "payloads_checked": 85,
+  "payload_bytes": 118386369,
+  "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+  "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "summary": {
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "escalated": 0,
+    "actions": {
+      "transcode": 85
+    },
+    "input_bytes": 484012981,
+    "output_bytes": 118386369,
+    "output_resolutions": {
+      "1280x720": 85
+    },
+    "output_video_profiles": {
+      "High@L4.0": 85
+    },
+    "checks": {
+      "probe_ok": 85,
+      "faststart_ok": 85,
+      "decode_ok": 85,
+      "frames_ok": 85,
+      "fps_ok": 85,
+      "duration_ok": 85,
+      "audio_ok": 85,
+      "no_ctts_ok": 85
+    },
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "diff_vs_action_policy": {
+    "changed_count": 19,
+    "changed_indices": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      51,
+      68,
+      69,
+      70,
+      83,
+      84
+    ],
+    "summary_before": {
+      "policy": "action",
+      "actions": {
+        "copy": 18,
+        "remux_faststart": 1,
+        "transcode": 66
+      },
+      "output_bytes": 376766973,
+      "output_resolutions": {
+        "1280x720": 66,
+        "1320x600": 1,
+        "1920x1080": 18
+      },
+      "output_video_profiles": {
+        "High@L4.0": 66,
+        "High@L4.2": 17,
+        "Main@L3.1": 1,
+        "Main@L4.2": 1
+      },
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "escalated": 0
+    },
+    "summary_after": {
+      "actions": {
+        "transcode": 85
+      },
+      "output_bytes": 118386369,
+      "output_resolutions": {
+        "1280x720": 85
+      },
+      "output_video_profiles": {
+        "High@L4.0": 85
+      },
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "escalated": 0
+    }
+  },
+  "pkg": {
+    "path_on_agent30": "C:/dgps4-a30/work/p93_a48/final_a50_build/package-work/pkg-out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "79f913b468873d4cd5a5cf17406a156cf561467390b50e641f5aea3fad93aed3",
+    "bytes": 2784821248,
+    "pkg_validate_exit_code": 0,
+    "pkg_extract_exit_code": 0,
+    "extracted_root": "C:/dgps4-a30/work/p11verify/extract/uroot",
+    "extracted_files": 422,
+    "extracted_movie_files": 85,
+    "extracted_movie_bytes": 118386369,
+    "read_only_extract_utc_approx": "2027-01-01T00:10Z",
+    "note": "Extracted the actual built final_a50 single-file PKG on agent-30 with PkgTool.Core pkg_extract (DOTNET_ROLL_FORWARD=Major) into scratch p11verify/extract and ran verify_uniform720_manifest.py --root .../uroot. Header/ISO-BMFF checks only (no ffprobe on a30); the same 85 payloads were ffprobe-verified locally from bundle_v2. As of this run the embedded manifest is 1251bc9d... (3 identical copies); a rebuild with 370f53cf was under discussion among peer agents (semantically identical)."
+  }
+}

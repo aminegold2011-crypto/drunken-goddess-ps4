@@ -1,0 +1,47 @@
+{
+  "finding": "The literal agent-48 pin 4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da (292,017 B) is NOT byte-reproducible because the generator embeds generated_utc and summary.wall_seconds inside the hashed JSON. Agent-48 work dir was lost on RDP replacement and the file was never committed/uploaded.",
+  "semantic_equivalence": "All regenerated uniform720 manifests are semantically identical: 85/85 transcode, 1280x720, High@L4.0, output_bytes 118,386,369, input_bytes 484,012,981, source_manifest sha256 5a3c8e2b..., pack_digest a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa; all pass the runtime C++ validator (ok=true, 0 errors).",
+  "variants": [
+    {
+      "label": "agent12",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "generated_utc": "2026-12-31T23:57:58Z",
+      "wall_seconds": 14.341,
+      "policy": "uniform720",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "per_video_output_sha_bytes_identical_to_agent12": true
+    },
+    {
+      "label": "agent30",
+      "bytes": 292017,
+      "sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+      "generated_utc": "2026-12-31T23:57:16Z",
+      "wall_seconds": 11.519,
+      "policy": "uniform720",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "per_video_output_sha_bytes_identical_to_agent12": true
+    },
+    {
+      "label": "agent59",
+      "bytes": 292016,
+      "sha256": "4d279b5ee50e6ae0e746a6a4cd10e9772ae255d2c7aafff1ee84e835a2cc344c",
+      "generated_utc": "2026-12-31T23:59:02Z",
+      "wall_seconds": 8.278,
+      "policy": "uniform720",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "per_video_output_sha_bytes_identical_to_agent12": true
+    },
+    {
+      "label": "agent11_compact",
+      "bytes": 180459,
+      "sha256": "beaff219d22afe6f6ece27a8440d546be446d7a57f0cf1946c76967db05fef26",
+      "generated_utc": "2026-12-31T00:00:00Z",
+      "wall_seconds": 0.0,
+      "policy": "uniform720",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "per_video_output_sha_bytes_identical_to_agent12": true
+    }
+  ],
+  "recommended_release_check": "Verify semantic fields + pack_digest a670e088 + 85/85 payload sha256/bytes + 3 identical copies + not stale action-policy sha 1df0c144; record the actual staged manifest sha256 (stage on agent-30 uses 1251bc9d...)."
+}
