@@ -1,0 +1,81 @@
+{
+  "source": "analysis/gameplay/scoring_vectors.json @ a520f1f1",
+  "sha256": "2bbea42d1118c1cf201acd3f193462deb74004820a304cc5fba2b7cec9c9b7e7",
+  "model_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+  "vector_count": 414,
+  "p07_validate_on_a520f1f1": "OVERALL PASS (vectors 414/414, constants 111/111, fingerprints 88/88, data_checks 14/14)",
+  "note": "p07 vectors were generated from p07_scoring_model.py; passing them proves model/vector self-consistency, not original parity. The following stored expectations encode the mismatches found by direct emulation of the original exe.",
+  "baked_expectations_matching_port_bugs": {
+    "coin_zero_value_0": {
+      "count": 3,
+      "ids": [
+        "H10_U14_003_add_coin_clamp_zero",
+        "H10_U14_004_add_coin_zero_event",
+        "H10_U14_011_set_coin_negative_clamp0_event"
+      ],
+      "observed_values": [
+        0,
+        0,
+        0
+      ],
+      "original_exe": "AddCoinHelper 0x144e12820 emits save-stat COIN_ZERO with r8d=1 (mov r8d,1 at 0x144e128c6)"
+    },
+    "add_battle_xp_one_shot_after_level_changed": {
+      "count": 11,
+      "ids": [
+        "H3_U03_014_add_xp_30_level2",
+        "H3_U03_015_add_xp_63_level3_lp_diff",
+        "H3_U03_016_add_xp_100_level4_jump_diff",
+        "H3_U03_019_add_xp_hard_custom_mult_1_5",
+        "H3_U03_020_add_xp_final_level_forces_hard",
+        "H3_U03_021_add_xp_synthetic_lp_carry_level2",
+        "H3_U03_022_add_xp_synthetic_lp_carry_jump_level3",
+        "H3_U03_023_add_xp_synthetic_clamps_alcohol_trick",
+        "H3_U03_024_add_xp_intmax_cap",
+        "H3_U03_027_add_xp_difficulty_arg_ignored",
+        "H3_U03_028_add_xp_synthetic_hard_custom"
+      ],
+      "original_exe": "ApplyLevelRow broadcasts +0xb0 (+0x41a one-shot) inside the level-up before +0xc0 LP and +0x148 level; final +0xb0 check is a no-op after that"
+    },
+    "add_battle_xp_synthetic_alcohol_max_changed_event": {
+      "count": 12,
+      "ids": [
+        "H3_U03_014_add_xp_30_level2",
+        "H3_U03_015_add_xp_63_level3_lp_diff",
+        "H3_U03_016_add_xp_100_level4_jump_diff",
+        "H3_U03_019_add_xp_hard_custom_mult_1_5",
+        "H3_U03_020_add_xp_final_level_forces_hard",
+        "H3_U03_021_add_xp_synthetic_lp_carry_level2",
+        "H3_U03_022_add_xp_synthetic_lp_carry_jump_level3",
+        "H3_U03_023_add_xp_synthetic_clamps_alcohol_trick",
+        "H3_U03_024_add_xp_intmax_cap",
+        "H3_U03_026_add_xp_one_shot_flag_already_set",
+        "H3_U03_027_add_xp_difficulty_arg_ignored",
+        "H3_U03_028_add_xp_synthetic_hard_custom"
+      ],
+      "original_exe": "ApplyLevelRow emits +0xb0 flag broadcast and (f1ec==0) +0xa0 cached-alcohol {old,new}; no {old,new} event with alcohol-max semantics"
+    },
+    "apply_level_row_flag_0_no_41a_broadcast": {
+      "count": 5,
+      "ids": [
+        "H5_U05_001_apply_row1_lp0",
+        "H5_U05_002_apply_row3_lp1",
+        "H5_U05_003_apply_row6_lp2_trick1",
+        "H5_U05_004_apply_synthetic_caps",
+        "H5_U05_005_apply_synthetic_alcohol_unchanged"
+      ],
+      "original_exe": "ApplyLevelRow 0x144e05e50 sets +0x41a=1 and broadcasts +0xb0 byte 1 when flag was 0; +0x1ec==0 computes cached +0x1e8 and broadcasts +0xa0 if changed"
+    }
+  },
+  "coverage_gaps": {
+    "no_infinity_or_nan_literals": true,
+    "difficulty_input_values_in_corpus": [
+      "0",
+      "1",
+      "7",
+      "9"
+    ],
+    "difficulty_uint8_truncation_0x101_covered": false,
+    "deck_is_special_values_max": 2
+  }
+}

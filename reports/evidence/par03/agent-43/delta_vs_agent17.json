@@ -1,0 +1,284 @@
+{
+  "generated_by": "agent-43 (par03 helper / P93-48 / P95-19)",
+  "candidate": "origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171",
+  "a17_committed_results": {
+    "path": "reports/evidence/par02/agent17/p02c_results.json (agent-17 par02 evidence, local copy used for delta)",
+    "summary": {
+      "total": 129,
+      "match": 105,
+      "mismatch": 23,
+      "other": 1
+    },
+    "sha256": "9a9a6603be6718a6d4c377db2ccbbb845574f3b8273e541481d81b62e9cf01b8"
+  },
+  "a17_probe_rerun_on_a520f1f1_unmodified": {
+    "summary": {
+      "total": 129,
+      "match": 105,
+      "mismatch": 23,
+      "other": 1
+    },
+    "identical_group_name_status_signature_to_committed": true,
+    "sha256": "9a7316aca667696e2f4f19cd9992d3e856e05e243923d4e4972e395807f7ebce"
+  },
+  "root_cause": "a17 emu_lib.py patched call site 0x144e07f57 to `mov eax,2; nop`, treating the call as an SSE-level probe. The bytes are `ff 15 b3 a9 ae 01` = call qword ptr [rip+0x1aea9b3] -> IAT 0x1468f2910 = api-ms-win-crt-math-l1-1-0.dll!_finite (xmm0 double from cvtps2pd at 0x144e07f51). The real CRT _finite(+inf)=0 selects the fallback 1.0f at 0x146926338; the patched harness returned 2 (truthy) keeping the +inf multiplier and producing INT_MAX.",
+  "a17_harness_patch": "patch_a17_fixed.py (included in this evidence dir) replaces the mov-eax,2 patch with a real _finite stub on IAT 0x1468f2910 (isfinite on double in xmm0).",
+  "real_finite_run": {
+    "summary": {
+      "total": 128,
+      "match": 110,
+      "mismatch": 17,
+      "other": 1
+    },
+    "sha256": "ef8df3434ad32f778b40d7985f324e56f083280cdeeca1f69a0942113cbcf29b",
+    "status_changes": [
+      {
+        "group": "add_battle_xp",
+        "name": "posinf_mult_hard_state",
+        "a17_harness": "MISMATCH",
+        "real_finite": "MATCH",
+        "a17_exe": {
+          "total_xp": 47,
+          "level": 20,
+          "lp": 3,
+          "max_lp": 3,
+          "alcohol_max": 34,
+          "trick_count": 2,
+          "hand_limit": 7,
+          "soul_capacity": 7,
+          "soul_variety": 13,
+          "run_alcohol_consumed": 0,
+          "broadcast_flag": 1
+        },
+        "fixed_exe": {
+          "total_xp": 47,
+          "level": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "alcohol_max": 16,
+          "trick_count": 0,
+          "hand_limit": 3,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "run_alcohol_consumed": 0,
+          "broadcast_flag": 1
+        },
+        "port": {
+          "total_xp": 47,
+          "level": 2,
+          "lp": 0,
+          "max_lp": 0,
+          "alcohol_max": 16,
+          "trick_count": 0,
+          "hand_limit": 3,
+          "soul_capacity": 3,
+          "soul_variety": 7,
+          "run_alcohol_consumed": 0,
+          "broadcast_flag": 1
+        }
+      },
+      {
+        "group": "effective_total_xp",
+        "name": "hard_posinf_0",
+        "a17_harness": "MISMATCH",
+        "real_finite": "MATCH",
+        "a17_exe": 2147483647,
+        "fixed_exe": 0,
+        "port": 0
+      },
+      {
+        "group": "effective_total_xp",
+        "name": "hard_posinf_37",
+        "a17_harness": "MISMATCH",
+        "real_finite": "MATCH",
+        "a17_exe": 2147483647,
+        "fixed_exe": 37,
+        "port": 37
+      },
+      {
+        "group": "effective_total_xp",
+        "name": "hard_posinf_neg5",
+        "a17_harness": "MISMATCH",
+        "real_finite": "MATCH",
+        "a17_exe": 2147483647,
+        "fixed_exe": 0,
+        "port": 0
+      },
+      {
+        "group": "get_difficulty_preview",
+        "name": "posinf_mult",
+        "a17_harness": "MISMATCH",
+        "real_finite": "MATCH",
+        "a17_exe": [
+          20,
+          20,
+          2147483647,
+          50,
+          34,
+          3,
+          2,
+          7,
+          19,
+          3,
+          2,
+          5
+        ],
+        "fixed_exe": [
+          2,
+          20,
+          37,
+          50,
+          16,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "port": [
+          2,
+          20,
+          37,
+          50,
+          16,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "dropped_rows": [
+      {
+        "group": "add_battle_xp",
+        "name": "posinf_mult_hard_result",
+        "a17_harness_status": "MISMATCH",
+        "a17_exe": {
+          "effective_xp": 2147483647,
+          "leveled_up": true
+        },
+        "a17_port": {
+          "effective_xp": 47,
+          "leveled_up": true
+        },
+        "reason": "a17 p02c_probe.py emits *_result rows only when exe effective_xp/leveled_up differ from port; under the real _finite(+inf)=0 fallback the exe effective_xp becomes 47, equal to port, so the row is not emitted"
+      }
+    ],
+    "remaining_non_match": [
+      {
+        "group": "add_battle_xp",
+        "name": "final_level_forces_hard_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "hard_mult1.5_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "huge_xp_saturate_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "levelup_with_1ec0_a0_extra_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "max_level_override5_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "posinf_mult_hard_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "xp150_level5_lp_gain_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "add_battle_xp",
+        "name": "xp50_level2_broadcast_sequence",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "apply_level_row",
+        "name": "alcohol_unchanged_still_sets_flag_broadcast",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "apply_level_row",
+        "name": "exe_broadcast_flag_set",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "apply_level_row",
+        "name": "exe_cached_1e8_update",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "apply_level_row",
+        "name": "flag1_calc_cached_unchanged",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "apply_level_row",
+        "name": "row6_fields_core",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "calc_level_for_xp",
+        "name": "difficulty_0x101_xp30",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "effective_total_xp",
+        "name": "difficulty_0x101_lowbyte",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "get_cumulative_xp_table",
+        "name": "difficulty_0x101_hard_lowbyte",
+        "status": "MISMATCH"
+      },
+      {
+        "group": "get_difficulty",
+        "name": "demo_build_model_only",
+        "status": "MODEL_ONLY_PARAM"
+      },
+      {
+        "group": "get_difficulty_preview",
+        "name": "difficulty_0x101",
+        "status": "MISMATCH"
+      }
+    ],
+    "remaining_counts": {
+      "mismatch": 17,
+      "model_only": 1
+    }
+  },
+  "my_independent_probe": {
+    "summary": {
+      "MATCH": 166,
+      "MISMATCH": 30
+    },
+    "results_sha256": "f9aa93e23b73e96e6ed40f5e2725d29a234a84b31f270bbc7cd5c079b65e8acb",
+    "return_value_mismatches_informational": [
+      "old0_neg5_noop",
+      "old0_to_neg10_noop_return",
+      "old0_to_intmin_noop_return",
+      "old0_cap100_to_neg5_noop_return",
+      "old0_neg_cap100_to_5_noop_return"
+    ]
+  },
+  "conclusion": "5 MISMATCH rows in a17_harness are false positives caused by the harness patch (M1 +inf XPMultiplier cases) and become MATCH with real _finite; 1 derived row (add_battle_xp/posinf_mult_hard_result) disappears; a17 original probe reproduces identically on a520f1f1. The remaining 17 a17 MISMATCH rows are genuine and all reproduced independently: M1 uint8 difficulty truncation (4), M2 ApplyLevelRow state/broadcasts (5), M3 AddBattleXP broadcast order (8). My probe adds M5 COIN_ZERO value (5 rows), M6 deck is_special byte (1 row), and expanded ApplyLevelRow split rows (10 rows total for M2)."
+}

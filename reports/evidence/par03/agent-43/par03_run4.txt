@@ -1,0 +1,137 @@
+SUMMARY {'MATCH': 166, 'MISMATCH': 30} total 196
+  static {'MATCH': 4}
+  effective_total_xp {'MATCH': 17, 'MISMATCH': 2}
+  effective_total_xp_thunk_0x144e0ad70 {'MATCH': 5}
+  get_difficulty {'MATCH': 8}
+  calc_level_for_xp {'MATCH': 25, 'MISMATCH': 1}
+  get_cumulative_xp_table {'MATCH': 5, 'MISMATCH': 1}
+  get_difficulty_preview {'MATCH': 5, 'MISMATCH': 1}
+  apply_level_row {'MISMATCH': 10, 'MATCH': 2}
+  add_battle_xp {'MISMATCH': 9, 'MATCH': 8}
+  apply_coin_gained_multiplier {'MATCH': 16}
+  get_excess_alcohol {'MATCH': 6}
+  is_fam_overkill {'MATCH': 9}
+  calc_victory_coin_reward {'MATCH': 18}
+  add_coin_helper {'MATCH': 16, 'MISMATCH': 3}
+  set_coin_wrapper {'MATCH': 2, 'MISMATCH': 2}
+  calc_drink_deck_bonus {'MATCH': 20, 'MISMATCH': 1}
+--- non-MATCH ---
+MISMATCH | effective_total_xp | difficulty_0x101_hard_lowbyte
+   exe : 55
+   port: 37
+   note: exe reads dl byte (Hard); port compares full integer
+MISMATCH | effective_total_xp | difficulty_0xFFFFFF01_lowbyte
+   exe : 55
+   port: 37
+MISMATCH | calc_level_for_xp | difficulty_0x101_xp30
+   exe : 1
+   port: 2
+   note: exe reads r8b byte; port compares full integer == 1
+MISMATCH | get_cumulative_xp_table | difficulty_0x101_hard_lowbyte
+   exe : [0, 33, 71, 115, 165, 222, 286, 357, 436, 523, 619, 724, 838, 962, 1096, 1241, 1397, 1564, 1743, 1934]
+   port: [0, 30, 63, 100, 141, 186, 236, 290, 349, 413, 482, 557, 637, 723, 815, 913, 1018, 1129, 1247, 1372]
+   note: exe movzx esi,r8b; port compares full integer == 1
+MISMATCH | get_difficulty_preview | difficulty_0x101
+   exe : [1, 20, 30, 50, 15, 0, 0, 2, 0, 0, 0, 0]
+   port: [2, 20, 30, 50, 16, 0, 0, 3, 1, 0, 0, 1]
+   note: exe truncates r8b; port full integer
+MISMATCH | apply_level_row | row6_full_f1ec0_flag0
+   exe : {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 55, 'broadcasts': [{'off': '0xb0', 'dwords': [1, 0], 'byte0': 1}, {'o
+   port: {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 0, 'cached_1e8': 'field_absent', 'events': [('alcohol_max_changed', (10, 20))]}
+   note: core_fields_equal=True; exe flag/cached/broadcasts not modelled by port
+MISMATCH | apply_level_row | exe_broadcast_flag_set
+   exe : {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 0, 'broadcasts': [{'off': '0xb0', 'dwords': [1, 55], 'byte0': 1}]}
+   port: {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 0, 'cached_1e8': 'field_absent', 'events': [('alcohol_max_changed', (10, 20))]}
+   note: core_fields_equal=True; exe flag/cached/broadcasts not modelled by port
+MISMATCH | apply_level_row | exe_broadcast_flag_set_split
+   exe : 1
+   port: 0
+   note: exe sets +0x41a=1 and broadcasts +0xb0; port flag remains 0
+MISMATCH | apply_level_row | exe_cached_1e8_update
+   exe : {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 55, 'broadcasts': [{'off': '0xa0', 'dwords': [7, 55], 'byte0': 7}]}
+   port: {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 'field_absent', 'events': [('alcohol_max_changed', (10, 20))]}
+   note: core_fields_equal=True; exe flag/cached/broadcasts not modelled by port
+MISMATCH | apply_level_row | exe_cached_1e8_update_split
+   exe : 55
+   port: field_absent
+   note: exe +0x1ec==0 -> CalcCachedAlcohol 0x144e07e80 = clamp(0x240+0x23c,0,cap)=55 -> stored +0x1e8 & +0xa0 broadcast
+MISMATCH | apply_level_row | alcohol_unchanged_still_sets_flag_broadcast
+   exe : {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 0, 'broadcasts': [{'off': '0xb0', 'dwords': [1, 55], 'byte0': 1}]}
+   port: {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 0, 'cached_1e8': 'field_absent', 'events': []}
+   note: core_fields_equal=True; exe flag/cached/broadcasts not modelled by port
+MISMATCH | apply_level_row | alcohol_unchanged_still_sets_flag_broadcast_split
+   exe : {'flag': 1, 'broadcasts': [{'off': '0xb0', 'dwords': [1, 55], 'byte0': 1}]}
+   port: {'flag': 0, 'broadcasts': []}
+   note: second +0x41a check after trick_count store always fires when flag was 0
+MISMATCH | apply_level_row | flag1_calc_cached_unchanged
+   exe : {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 55, 'broadcasts': []}
+   port: {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 'field_absent', 'events': [('alcohol_max_changed', (10, 20))]}
+   note: core_fields_equal=True; exe flag/cached/broadcasts not modelled by port
+MISMATCH | apply_level_row | flag1_calc_cached_unchanged_split
+   exe : {'flag': 1, 'broadcasts': [], 'cached': 55}
+   port: {'flag': 1, 'broadcasts': [('alcohol_max_changed', (10, 20))], 'cached': 'field_absent'}
+   note: CalcCachedAlcohol called once; result==cached so no +0xa0 broadcast
+MISMATCH | apply_level_row | flag1_cached_changes_only_a0
+   exe : {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 55, 'broadcasts': [{'off': '0xa0', 'dwords': [7, 55], 'byte0': 7}]}
+   port: {'alcohol_max': 20, 'lp': 2, 'max_lp': 2, 'trick_count': 1, 'hand_limit': 4, 'soul_capacity': 4, 'soul_variety': 7, 'broadcast_flag': 1, 'cached_1e8': 'field_absent', 'events': [('alcohol_max_changed', (10, 20))]}
+   note: core_fields_equal=True; exe flag/cached/broadcasts not modelled by port
+MISMATCH | add_battle_xp | xp50_level2_broadcast_sequence
+   exe : {'total_xp': 50, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 50, 'cached_
+   port: {'total_xp': 50, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 50, 'leveled
+   note: broadcast order exe=['0x158', '0xb0', '0x148'] port=['0x158', '0x148', '0xb0']
+MISMATCH | add_battle_xp | xp150_level5_lp_gain_broadcast_sequence
+   exe : {'total_xp': 150, 'level': 5, 'lp': 1, 'max_lp': 1, 'alcohol_max': 19, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 4, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 150, 'cache
+   port: {'total_xp': 150, 'level': 5, 'lp': 1, 'max_lp': 1, 'alcohol_max': 19, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 4, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 150, 'level
+   note: broadcast order exe=['0x158', '0xb0', '0xc0', '0x148'] port=['0x158', '0xc0', '0x148', '0xb0']
+MISMATCH | add_battle_xp | huge_xp_saturate_broadcast_sequence
+   exe : {'total_xp': 2000000000, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 20
+   port: {'total_xp': 2000000000, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 20
+   note: broadcast order exe=['0x158', '0xb0', '0xc0', '0x148'] port=['0x158', '0xc0', '0x148', '0xb0']
+MISMATCH | add_battle_xp | hard_mult1.5_broadcast_sequence
+   exe : {'total_xp': 35, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 52, 'cached_
+   port: {'total_xp': 35, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 52, 'leveled
+   note: broadcast order exe=['0x158', '0xb0', '0x148'] port=['0x158', '0x148', '0xb0']
+MISMATCH | add_battle_xp | final_level_forces_hard_broadcast_sequence
+   exe : {'total_xp': 34, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 34, 'cached_
+   port: {'total_xp': 34, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 34, 'leveled
+   note: broadcast order exe=['0x158', '0xb0', '0x148'] port=['0x158', '0x148', '0xb0']
+MISMATCH | add_battle_xp | posinf_mult_hard_broadcast_sequence
+   exe : {'total_xp': 47, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 47, 'cached_
+   port: {'total_xp': 47, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 47, 'leveled
+   note: broadcast order exe=['0x158', '0xb0', '0x148'] port=['0x158', '0x148', '0xb0']
+MISMATCH | add_battle_xp | levelup_with_1ec0_a0_extra_broadcast_sequence
+   exe : {'total_xp': 50, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 50, 'cached_
+   port: {'total_xp': 50, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 50, 'leveled
+   note: broadcast order exe=['0x158', '0xb0', '0xa0', '0x148'] port=['0x158', '0x148', '0xb0']; exe cached_1e8=16
+MISMATCH | add_battle_xp | rows_nonnull_control
+   exe : {'total_xp': 50, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 50, 'cached_
+   port: {'total_xp': 50, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 50, 'leveled
+   note: broadcast order exe=['0x158', '0xb0', '0x148'] port=['0x158', '0x148', '0xb0']
+MISMATCH | add_battle_xp | saturate_exact_intmax
+   exe : {'total_xp': 2147483647, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 21
+   port: {'total_xp': 2147483647, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 21
+   note: broadcast order exe=['0x158', '0xb0', '0xc0', '0x148'] port=['0x158', '0xc0', '0x148', '0xb0']
+MISMATCH | add_coin_helper | old100_to_0_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe sequence=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]; port=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)] | COIN_ZERO payload: exe r8d=1 (mov r8d,1 at 0x144e128c6) vs port value=0
+MISMATCH | add_coin_helper | old100_neg10_to_0_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe sequence=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]; port=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)] | COIN_ZERO payload: exe r8d=1 (mov r8d,1 at 0x144e128c6) vs port value=0
+MISMATCH | add_coin_helper | old50_neg_cap_to_0_store
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe sequence=[('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]; port=[('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)] | COIN_ZERO payload: exe r8d=1 (mov r8d,1 at 0x144e128c6) vs port value=0
+MISMATCH | set_coin_wrapper | set_0_from_300_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [300, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [300, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: wrapper 0x144e12810 sets r8b=1 then jumps to helper
+MISMATCH | set_coin_wrapper | set_neg5_clamp0
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: wrapper 0x144e12810 sets r8b=1 then jumps to helper
+MISMATCH | calc_drink_deck_bonus | special_raw_256_byte0
+   exe : [30, 0, 1, 30]
+   port: [30, 1, 1, 35]
+   note: exe checks byte [comp+0x48] != 0 (256&0xff=0 -> not special); model checks int != 0 (counts special)
