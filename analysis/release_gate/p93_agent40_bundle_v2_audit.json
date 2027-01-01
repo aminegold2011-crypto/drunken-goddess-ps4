@@ -1,0 +1,1282 @@
+{
+ "schema": "dgps4.p93.agent40.bundle-v2-audit/1",
+ "generated_utc": "2026-12-30T18:26:53Z",
+ "label": "p91 integrated tree 6d4211a6 (a40 independent re-download of bundle-uniform720-v2)",
+ "inputs": {
+  "work_dir": "C:\\dgps4-a40\\work_p93\\bundle_v2",
+  "reference_dir": "C:\\dgps4-a40\\work_p93\\wt_owner\\analysis\\bundle_v2",
+  "source_root": "C:\\dgps4-a40\\work_p93\\wt_p91",
+  "validator": "C:\\dgps4-a40\\work_p93\\wt_p91\\tools\\ps4\\validate_asset_manifest.py",
+  "schema": "C:\\dgps4-a40\\work_p93\\wt_p91\\docs\\ps4\\asset_manifest.schema.json"
+ },
+ "anchors": {
+  "manifest.json": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "bundle_lock.json": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+  "SHA256SUMS": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+  "sha256_index.json": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+  "total_release_bytes": 2564321471,
+  "release_assets_hashed": 96,
+  "pack_shas": {
+   "core.dgpack": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+   "data.dgpack": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+   "fonts.dgpack": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+   "ui.dgpack": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+   "audio.dgpack": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+   "audio_bgm.dgpack": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+   "audio_se.dgpack": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+   "audio_voice.dgpack": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+   "textures.dgpack": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+   "misc.dgpack": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a"
+  }
+ },
+ "summary": {
+  "total": 34,
+  "passed": 33,
+  "failed": 1,
+  "failed_blocking": [],
+  "failed_nonblocking": [
+   "lock.fragment_file_hashes"
+  ],
+  "blocking_failures": 0,
+  "verdict": "PASS"
+ },
+ "checks": [
+  {
+   "id": "reference.schema",
+   "ok": true,
+   "blocking": true,
+   "detail": "schema=dg.ps4-bundle-reference/1 build_id=game-bundle-v2 label=bundle-uniform720-v2"
+  },
+  {
+   "id": "reference.file_set",
+   "ok": true,
+   "blocking": true,
+   "detail": "files=['SHA256SUMS', 'bundle_lock.json', 'manifest.json', 'sha256_index.json']"
+  },
+  {
+   "id": "reference.file_anchors",
+   "ok": true,
+   "blocking": true,
+   "detail": "4/4 metadata files match reference.json in both dirs",
+   "files": {
+    "SHA256SUMS": {
+     "expected_sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+     "expected_bytes": 8165,
+     "reference_sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+     "reference_bytes": 8165,
+     "work_sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+     "work_bytes": 8165,
+     "ok": true
+    },
+    "bundle_lock.json": {
+     "expected_sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+     "expected_bytes": 21630,
+     "reference_sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+     "reference_bytes": 21630,
+     "work_sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+     "work_bytes": 21630,
+     "ok": true
+    },
+    "manifest.json": {
+     "expected_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+     "expected_bytes": 1131680,
+     "reference_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+     "reference_bytes": 1131680,
+     "work_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+     "work_bytes": 1131680,
+     "ok": true
+    },
+    "sha256_index.json": {
+     "expected_sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+     "expected_bytes": 15061,
+     "reference_sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+     "reference_bytes": 15061,
+     "work_sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+     "work_bytes": 15061,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "reference.pinned_metadata_hashes",
+   "ok": true,
+   "blocking": true,
+   "detail": "manifest/lock/SHA256SUMS/sha256_index equal pinned anchors"
+  },
+  {
+   "id": "reference.counts",
+   "ok": true,
+   "blocking": true,
+   "detail": "counts={'entries': 2681, 'loose_entries': 85, 'packs': 10}"
+  },
+  {
+   "id": "reference.totals",
+   "ok": true,
+   "blocking": true,
+   "detail": "totals={'loose_bytes': 118386369, 'pack_bytes': 2444803422, 'total_bytes': 2563189791} budget=2684354560"
+  },
+  {
+   "id": "manifest.equals_reference_copy",
+   "ok": true,
+   "blocking": true,
+   "detail": "downloaded manifest.json (e74af7a2dbd5a71e) equals reference analysis/bundle_v2/manifest.json"
+  },
+  {
+   "id": "manifest.build",
+   "ok": true,
+   "blocking": true,
+   "detail": "build_id=game-bundle-v2 packs=10 entries=2681"
+  },
+  {
+   "id": "manifest.pack_anchors",
+   "ok": true,
+   "blocking": true,
+   "detail": "10 pack sha256/bytes match pinned anchors; pack_bytes=2444803422 sum_ok=True"
+  },
+  {
+   "id": "manifest.storage_split",
+   "ok": true,
+   "blocking": true,
+   "detail": "loose=85 packed=2596"
+  },
+  {
+   "id": "sha256sums.parse",
+   "ok": true,
+   "blocking": true,
+   "detail": "parsed=96 problems=[]"
+  },
+  {
+   "id": "sha256sums.coverage",
+   "ok": true,
+   "blocking": true,
+   "detail": "sums=96 expected=96 missing=[] extra=[]"
+  },
+  {
+   "id": "sha256sums.live_files",
+   "ok": true,
+   "blocking": true,
+   "detail": "verified=96/96 bytes=2564321471 bad=[]"
+  },
+  {
+   "id": "sha256sums.total_bytes",
+   "ok": true,
+   "blocking": true,
+   "detail": "bytes=2564321471 expected=2564321471 (lock total 2563189791 + manifest 1131680)"
+  },
+  {
+   "id": "sha256_index.consistency",
+   "ok": true,
+   "blocking": true,
+   "detail": "index_files=96 sums_files=96 equal=True"
+  },
+  {
+   "id": "sha256_index.totals",
+   "ok": true,
+   "blocking": true,
+   "detail": "totals={'bytes': 2564321471, 'files': 96}"
+  },
+  {
+   "id": "lock.build",
+   "ok": true,
+   "blocking": true,
+   "detail": "build_id=game-bundle-v2 complete=True"
+  },
+  {
+   "id": "lock.gaps_empty",
+   "ok": true,
+   "blocking": true,
+   "detail": "gaps={'budget_overage_bytes': 0, 'missing_fragments': [], 'missing_payloads': {}, 'omitted_empty_fragments': []}"
+  },
+  {
+   "id": "lock.totals",
+   "ok": true,
+   "blocking": true,
+   "detail": "totals={'budget_bytes': 2684354560, 'budget_compliant': True, 'entries_loose': 85, 'entries_packed': 2596, 'entries_total': 2681, 'headroom_bytes': 121164769, 'loose_bytes': 118386369, 'pack_bytes': 2444803422, 'packs': 10, 'total_bytes': 2563189791}"
+  },
+  {
+   "id": "lock.metadata_anchors",
+   "ok": true,
+   "blocking": true,
+   "detail": "manifest=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 sums=294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8 index=aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+  },
+  {
+   "id": "lock.loose_equals_manifest",
+   "ok": true,
+   "blocking": true,
+   "detail": "lock_loose=85 manifest_loose=85 equal=True"
+  },
+  {
+   "id": "lock.fragment_count",
+   "ok": true,
+   "blocking": true,
+   "detail": "fragments=12"
+  },
+  {
+   "id": "lock.fragment_files_present",
+   "ok": true,
+   "blocking": true,
+   "detail": "present=12/12"
+  },
+  {
+   "id": "lock.fragment_entry_counts",
+   "ok": true,
+   "blocking": true,
+   "detail": "counts_match=12/12"
+  },
+  {
+   "id": "lock.fragment_file_hashes",
+   "ok": false,
+   "blocking": false,
+   "detail": "11/12 fragment files re-hash to bundle_lock sha256; drifted=['x02']"
+  },
+  {
+   "id": "fragment.entries_equal_manifest",
+   "ok": true,
+   "blocking": true,
+   "detail": "entries matched manifest=2681/2681 bad=0 (fragment-level sha256 deferred to orchestrator for 2 entries)",
+   "mismatches": [],
+   "deferred_anchor": [
+    {
+     "fragment": "analysis/gameplay/story_fragment.json",
+     "path": "data/story/scripts",
+     "source": "story_bundle.json"
+    },
+    {
+     "fragment": "analysis/gameplay/story_fragment.json",
+     "path": "data/story/index",
+     "source": "story_index.json"
+    }
+   ]
+  },
+  {
+   "id": "fragment.covers_manifest",
+   "ok": true,
+   "blocking": true,
+   "detail": "fragment_paths=2681 manifest_paths=2681 missing=[] extra=[]"
+  },
+  {
+   "id": "source_files.match_bundle",
+   "ok": true,
+   "blocking": true,
+   "detail": "repo source files hashed=31 match=31 mismatches=0",
+   "mismatches": [],
+   "by_fragment": {
+    "x04": 1,
+    "x05": 25,
+    "x11": 5
+   }
+  },
+  {
+   "id": "p86_inputs.extracted_from_packs",
+   "ok": true,
+   "blocking": true,
+   "detail": "extracted=21/21 sha+bytes match manifest and source tree; bad=0",
+   "bad": []
+  },
+  {
+   "id": "p86_inputs.scoring_anchor",
+   "ok": true,
+   "blocking": true,
+   "detail": "gameplay/scoring sha256=5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea bytes=4235 pack=data offset=2836320"
+  },
+  {
+   "id": "p86_inputs.scoring_semantics",
+   "ok": true,
+   "blocking": true,
+   "detail": "schema=dgps4.gameplay.scoring/1 counts={'characters': 2, 'maxLevel': 20, 'minLevel': 1, 'playerLevelRows': 20, 'totalXpToLevelHard': 1934, 'totalXpToLevelNormal': 1372} rows=20"
+  },
+  {
+   "id": "p86_inputs.config_semantics",
+   "ok": true,
+   "blocking": true,
+   "detail": "save_schema keys=['caps', 'cross_references', 'dataset', 'dgrs_envelope', 'enums', 'evidence_unknowns', 'format_compatibility', 'generator', 'generator_version', 'migrations', 'original_storage_plan_status', 'paths'] replay_version keys=['cross_references', 'dataset', 'event_kinds', 'formats', 'generator', 'generator_version', 'header_defaults', 'input_config_defaults', 'input_config_defaults_note', 'limits', 'project', 'provenance']"
+  },
+  {
+   "id": "validator.verify_payloads",
+   "ok": true,
+   "blocking": true,
+   "detail": "OK C:\\dgps4-a40\\work_p93\\audit_layout\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a40\\work_p93\\audit_layout payloads=verified",
+   "cmd": [
+    "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+    "C:\\dgps4-a40\\work_p93\\wt_p91\\tools\\ps4\\validate_asset_manifest.py",
+    "C:\\dgps4-a40\\work_p93\\audit_layout\\manifest.json",
+    "--root",
+    "C:\\dgps4-a40\\work_p93\\audit_layout",
+    "--verify-payloads",
+    "--schema",
+    "C:\\dgps4-a40\\work_p93\\wt_p91\\docs\\ps4\\asset_manifest.schema.json"
+   ],
+   "rc": 0,
+   "linked": 96,
+   "copied": 0
+  },
+  {
+   "id": "inventory.tree_data_files_in_manifest",
+   "ok": true,
+   "blocking": true,
+   "detail": "data/ tree files=43 mapped_to_bundle_entries=31 not_in_bundle=12",
+   "in_bundle": [
+    "data/config/audio_cues.json",
+    "data/config/boot_config.json",
+    "data/config/input_map.json",
+    "data/config/replay_version.json",
+    "data/config/save_schema.json",
+    "data/gameplay/asset_census.json",
+    "data/gameplay/audio_metadata.json",
+    "data/gameplay/bar_rules.json",
+    "data/gameplay/chobi_assets.json",
+    "data/gameplay/config.json",
+    "data/gameplay/curves.json",
+    "data/gameplay/decks.json",
+    "data/gameplay/diagnostics.json",
+    "data/gameplay/drinks.json",
+    "data/gameplay/fam_animations.json",
+    "data/gameplay/fam_mouth_table.json",
+    "data/gameplay/fam_rules.json",
+    "data/gameplay/level_looks.json",
+    "data/gameplay/levels.json",
+    "data/gameplay/localization_keys.json",
+    "data/gameplay/nega_pulse.json",
+    "data/gameplay/r03_bundle.json",
+    "data/gameplay/scoring.json",
+    "data/gameplay/script_metadata.json",
+    "data/gameplay/search_mode.json",
+    "data/gameplay/skill_items.json",
+    "data/gameplay/souls.json",
+    "data/gameplay/text.json",
+    "data/gameplay/tips.json",
+    "data/gameplay/ui_metadata.json",
+    "data/localization/localization.json"
+   ],
+   "not_in_bundle": [
+    "data/audio/audio_catalog.json",
+    "data/audio/audio_cue_manifest.json",
+    "data/config/boot_harness_scenarios.json",
+    "data/config/index.json",
+    "data/gameplay/index.json",
+    "data/input/steaminput_manifest.json",
+    "data/localization/index.json",
+    "data/text/localization_extract_subset.compact.json",
+    "data/text/localization_extract_subset.coverage.json",
+    "data/text/localization_extract_subset.manifest.json",
+    "data/ui/font_cmap_ranges.json",
+    "data/ui/font_manifest.json"
+   ]
+  }
+ ],
+ "observations": [
+  "fragment file analysis/audio/audio_fragment.json in source tree (509104 B sha256 aa328659d8e1ac15) differs from bundle_lock anchor (509100 B sha256 002a1f52d32f5721); all 890/890 fragment entries still equal the bundle manifest entries (drift is non-entry metadata only unless entries_ok < entries_checked).",
+  "fragment entries without fragment-level sha256/raw_size (payload resolved by the bundle orchestrator): analysis/gameplay/story_fragment.json:data/story/scripts, analysis/gameplay/story_fragment.json:data/story/index; manifest payload sha256 for these paths verified by payload validation/extraction."
+ ],
+ "fragment_provenance": [
+  {
+   "id": "x01",
+   "name": "textures",
+   "fragment": "analysis/textures/texture_fragment.json",
+   "lock_sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80",
+   "lock_bytes": 843707,
+   "entries_in_fragment": 1101,
+   "entries_included": 1101,
+   "producer": "x01-convert-textures/1.0",
+   "present": true,
+   "tree_sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80",
+   "tree_bytes": 843707,
+   "sha_match": true,
+   "entries_checked": 1101,
+   "entries_ok": 1101,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x02",
+   "name": "audio",
+   "fragment": "analysis/audio/audio_fragment.json",
+   "lock_sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e",
+   "lock_bytes": 509100,
+   "entries_in_fragment": 890,
+   "entries_included": 890,
+   "producer": "x02-convert-audio/1.0",
+   "present": true,
+   "tree_sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+   "tree_bytes": 509104,
+   "sha_match": false,
+   "entries_checked": 890,
+   "entries_ok": 890,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x03",
+   "name": "fonts",
+   "fragment": "analysis/fonts/font_fragment.json",
+   "lock_sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b",
+   "lock_bytes": 10723,
+   "entries_in_fragment": 17,
+   "entries_included": 17,
+   "producer": "x03-convert-fonts/1.0",
+   "present": true,
+   "tree_sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b",
+   "tree_bytes": 10723,
+   "sha_match": true,
+   "entries_checked": 17,
+   "entries_ok": 17,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x04",
+   "name": "localization",
+   "fragment": "analysis/localization/localization_fragment.json",
+   "lock_sha256": "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63",
+   "lock_bytes": 824,
+   "entries_in_fragment": 1,
+   "entries_included": 1,
+   "producer": "x04-localization/1.0",
+   "present": true,
+   "tree_sha256": "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63",
+   "tree_bytes": 824,
+   "sha_match": true,
+   "entries_checked": 1,
+   "source_files": [
+    {
+     "source": "data/localization/localization.json",
+     "bytes": 1489004,
+     "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+     "entry_path": "data/localization/strings",
+     "entry_sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+     "match": true
+    }
+   ],
+   "entries_ok": 1,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x05",
+   "name": "gameplay",
+   "fragment": "analysis/gameplay/gameplay_fragment.json",
+   "lock_sha256": "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c",
+   "lock_bytes": 9607,
+   "entries_in_fragment": 25,
+   "entries_included": 25,
+   "producer": "x05-gameplay-data/1.0",
+   "present": true,
+   "tree_sha256": "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c",
+   "tree_bytes": 9607,
+   "sha_match": true,
+   "entries_checked": 25,
+   "source_files": [
+    {
+     "source": "data/gameplay/asset_census.json",
+     "bytes": 450339,
+     "sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+     "entry_path": "gameplay/asset_census",
+     "entry_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/audio_metadata.json",
+     "bytes": 578734,
+     "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+     "entry_path": "gameplay/audio_metadata",
+     "entry_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/bar_rules.json",
+     "bytes": 5404,
+     "sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+     "entry_path": "gameplay/bar_rules",
+     "entry_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/chobi_assets.json",
+     "bytes": 1506,
+     "sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db",
+     "entry_path": "gameplay/chobi_assets",
+     "entry_sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/config.json",
+     "bytes": 8675,
+     "sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+     "entry_path": "gameplay/config",
+     "entry_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/curves.json",
+     "bytes": 4320,
+     "sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+     "entry_path": "gameplay/curves",
+     "entry_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/decks.json",
+     "bytes": 1624,
+     "sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+     "entry_path": "gameplay/decks",
+     "entry_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/diagnostics.json",
+     "bytes": 142805,
+     "sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b",
+     "entry_path": "gameplay/diagnostics",
+     "entry_sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/drinks.json",
+     "bytes": 9456,
+     "sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+     "entry_path": "gameplay/drinks",
+     "entry_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/fam_animations.json",
+     "bytes": 67610,
+     "sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2",
+     "entry_path": "gameplay/fam_animations",
+     "entry_sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/fam_mouth_table.json",
+     "bytes": 13822,
+     "sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c",
+     "entry_path": "gameplay/fam_mouth_table",
+     "entry_sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/fam_rules.json",
+     "bytes": 30122,
+     "sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+     "entry_path": "gameplay/fam_rules",
+     "entry_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/level_looks.json",
+     "bytes": 2491,
+     "sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215",
+     "entry_path": "gameplay/level_looks",
+     "entry_sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/levels.json",
+     "bytes": 31352,
+     "sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+     "entry_path": "gameplay/levels",
+     "entry_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/localization_keys.json",
+     "bytes": 101397,
+     "sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+     "entry_path": "gameplay/localization_keys",
+     "entry_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/nega_pulse.json",
+     "bytes": 1004,
+     "sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe",
+     "entry_path": "gameplay/nega_pulse",
+     "entry_sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/r03_bundle.json",
+     "bytes": 364372,
+     "sha256": "ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8",
+     "entry_path": "gameplay/r03_bundle",
+     "entry_sha256": "ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/scoring.json",
+     "bytes": 4235,
+     "sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+     "entry_path": "gameplay/scoring",
+     "entry_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/script_metadata.json",
+     "bytes": 379214,
+     "sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b",
+     "entry_path": "gameplay/script_metadata",
+     "entry_sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/search_mode.json",
+     "bytes": 13958,
+     "sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+     "entry_path": "gameplay/search_mode",
+     "entry_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/skill_items.json",
+     "bytes": 55156,
+     "sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+     "entry_path": "gameplay/skill_items",
+     "entry_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/souls.json",
+     "bytes": 72380,
+     "sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+     "entry_path": "gameplay/souls",
+     "entry_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/text.json",
+     "bytes": 1500726,
+     "sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+     "entry_path": "gameplay/text",
+     "entry_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/tips.json",
+     "bytes": 4329,
+     "sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+     "entry_path": "gameplay/tips",
+     "entry_sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+     "match": true
+    },
+    {
+     "source": "data/gameplay/ui_metadata.json",
+     "bytes": 151490,
+     "sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+     "entry_path": "gameplay/ui_metadata",
+     "entry_sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+     "match": true
+    }
+   ],
+   "entries_ok": 25,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x06",
+   "name": "story",
+   "fragment": "analysis/gameplay/story_fragment.json",
+   "lock_sha256": "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce",
+   "lock_bytes": 629,
+   "entries_in_fragment": 2,
+   "entries_included": 2,
+   "producer": "x06-story/1.0",
+   "present": true,
+   "tree_sha256": "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce",
+   "tree_bytes": 629,
+   "sha_match": true,
+   "entries_checked": 2,
+   "entries_ok": 2,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x07",
+   "name": "ui",
+   "fragment": "analysis/ui/ui_fragment.json",
+   "lock_sha256": "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2",
+   "lock_bytes": 713,
+   "entries_in_fragment": 1,
+   "entries_included": 1,
+   "producer": "x07-ui-layouts/1.0",
+   "present": true,
+   "tree_sha256": "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2",
+   "tree_bytes": 713,
+   "sha_match": true,
+   "entries_checked": 1,
+   "entries_ok": 1,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x08",
+   "name": "models",
+   "fragment": "analysis/models/model_fragment.json",
+   "lock_sha256": "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23",
+   "lock_bytes": 128186,
+   "entries_in_fragment": 354,
+   "entries_included": 354,
+   "producer": "x08-convert-models/1.0",
+   "present": true,
+   "tree_sha256": "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23",
+   "tree_bytes": 128186,
+   "sha_match": true,
+   "entries_checked": 354,
+   "entries_ok": 354,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x09",
+   "name": "flipbooks",
+   "fragment": "analysis/flipbooks/flipbook_fragment.json",
+   "lock_sha256": "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6",
+   "lock_bytes": 98510,
+   "entries_in_fragment": 152,
+   "entries_included": 152,
+   "producer": "x09-flipbooks/1.0",
+   "present": true,
+   "tree_sha256": "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6",
+   "tree_bytes": 98510,
+   "sha_match": true,
+   "entries_checked": 152,
+   "entries_ok": 152,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x10",
+   "name": "video",
+   "fragment": "analysis/video/video_fragment_uniform720.json",
+   "lock_sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+   "lock_bytes": 58122,
+   "entries_in_fragment": 85,
+   "entries_included": 85,
+   "producer": "x10-video/1.0",
+   "present": true,
+   "tree_sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+   "tree_bytes": 58122,
+   "sha_match": true,
+   "entries_checked": 85,
+   "entries_ok": 85,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "x11",
+   "name": "config",
+   "fragment": "analysis/config/config_fragment.json",
+   "lock_sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+   "lock_bytes": 2993,
+   "entries_in_fragment": 5,
+   "entries_included": 5,
+   "producer": "x11-config/1.0",
+   "present": true,
+   "tree_sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+   "tree_bytes": 2993,
+   "sha_match": true,
+   "entries_checked": 5,
+   "source_files": [
+    {
+     "source": "data/config/input_map.json",
+     "bytes": 255568,
+     "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+     "entry_path": "data/config/input_map",
+     "entry_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+     "match": true
+    },
+    {
+     "source": "data/config/audio_cues.json",
+     "bytes": 416091,
+     "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+     "entry_path": "data/config/audio_cues",
+     "entry_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+     "match": true
+    },
+    {
+     "source": "data/config/boot_config.json",
+     "bytes": 43321,
+     "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+     "entry_path": "data/config/boot_config",
+     "entry_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+     "match": true
+    },
+    {
+     "source": "data/config/save_schema.json",
+     "bytes": 49914,
+     "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+     "entry_path": "data/config/save_schema",
+     "entry_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+     "match": true
+    },
+    {
+     "source": "data/config/replay_version.json",
+     "bytes": 13496,
+     "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+     "entry_path": "data/config/replay_version",
+     "entry_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+     "match": true
+    }
+   ],
+   "entries_ok": 5,
+   "entry_counts_match_lock": true
+  },
+  {
+   "id": "extra0:font_atlas_fragment",
+   "name": "font_atlas_fragment",
+   "fragment": "analysis/fonts/font_atlas_fragment.json",
+   "lock_sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8",
+   "lock_bytes": 32509,
+   "entries_in_fragment": 48,
+   "entries_included": 48,
+   "producer": "x13-bake-font-atlas/1.0",
+   "present": true,
+   "tree_sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8",
+   "tree_bytes": 32509,
+   "sha_match": true,
+   "entries_checked": 48,
+   "entries_ok": 48,
+   "entry_counts_match_lock": true
+  }
+ ],
+ "p86_scoring_result_inputs": [
+  {
+   "path": "gameplay/scoring",
+   "pack": "data",
+   "offset": 2836320,
+   "size": 951,
+   "raw_size": 4235,
+   "codec": "zlib",
+   "manifest_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+   "extracted_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+   "extracted_bytes": 4235,
+   "manifest_match": true,
+   "source": "data/gameplay/scoring.json",
+   "source_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+   "source_bytes": 4235,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/config",
+   "pack": "core",
+   "offset": 943488,
+   "size": 8675,
+   "raw_size": 8675,
+   "codec": "none",
+   "manifest_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+   "extracted_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+   "extracted_bytes": 8675,
+   "manifest_match": true,
+   "source": "data/gameplay/config.json",
+   "source_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+   "source_bytes": 8675,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/levels",
+   "pack": "data",
+   "offset": 2758272,
+   "size": 2087,
+   "raw_size": 31352,
+   "codec": "zlib",
+   "manifest_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+   "extracted_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+   "extracted_bytes": 31352,
+   "manifest_match": true,
+   "source": "data/gameplay/levels.json",
+   "source_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+   "source_bytes": 31352,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/drinks",
+   "pack": "data",
+   "offset": 2749728,
+   "size": 987,
+   "raw_size": 9456,
+   "codec": "zlib",
+   "manifest_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+   "extracted_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+   "extracted_bytes": 9456,
+   "manifest_match": true,
+   "source": "data/gameplay/drinks.json",
+   "source_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+   "source_bytes": 9456,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/fam_rules",
+   "pack": "data",
+   "offset": 2755408,
+   "size": 2220,
+   "raw_size": 30122,
+   "codec": "zlib",
+   "manifest_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+   "extracted_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+   "extracted_bytes": 30122,
+   "manifest_match": true,
+   "source": "data/gameplay/fam_rules.json",
+   "source_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+   "source_bytes": 30122,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/skill_items",
+   "pack": "data",
+   "offset": 2875056,
+   "size": 3662,
+   "raw_size": 55156,
+   "codec": "zlib",
+   "manifest_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+   "extracted_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+   "extracted_bytes": 55156,
+   "manifest_match": true,
+   "source": "data/gameplay/skill_items.json",
+   "source_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+   "source_bytes": 55156,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/souls",
+   "pack": "data",
+   "offset": 2878720,
+   "size": 3933,
+   "raw_size": 72380,
+   "codec": "zlib",
+   "manifest_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+   "extracted_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+   "extracted_bytes": 72380,
+   "manifest_match": true,
+   "source": "data/gameplay/souls.json",
+   "source_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+   "source_bytes": 72380,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/bar_rules",
+   "pack": "data",
+   "offset": 2732272,
+   "size": 1342,
+   "raw_size": 5404,
+   "codec": "zlib",
+   "manifest_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+   "extracted_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+   "extracted_bytes": 5404,
+   "manifest_match": true,
+   "source": "data/gameplay/bar_rules.json",
+   "source_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+   "source_bytes": 5404,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/search_mode",
+   "pack": "data",
+   "offset": 2873200,
+   "size": 1850,
+   "raw_size": 13958,
+   "codec": "zlib",
+   "manifest_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+   "extracted_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+   "extracted_bytes": 13958,
+   "manifest_match": true,
+   "source": "data/gameplay/search_mode.json",
+   "source_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+   "source_bytes": 13958,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/decks",
+   "pack": "data",
+   "offset": 2735008,
+   "size": 512,
+   "raw_size": 1624,
+   "codec": "zlib",
+   "manifest_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+   "extracted_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+   "extracted_bytes": 1624,
+   "manifest_match": true,
+   "source": "data/gameplay/decks.json",
+   "source_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+   "source_bytes": 1624,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/text",
+   "pack": "data",
+   "offset": 2882656,
+   "size": 478177,
+   "raw_size": 1500726,
+   "codec": "zlib",
+   "manifest_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+   "extracted_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+   "extracted_bytes": 1500726,
+   "manifest_match": true,
+   "source": "data/gameplay/text.json",
+   "source_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+   "source_bytes": 1500726,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/curves",
+   "pack": "data",
+   "offset": 2734224,
+   "size": 776,
+   "raw_size": 4320,
+   "codec": "zlib",
+   "manifest_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+   "extracted_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+   "extracted_bytes": 4320,
+   "manifest_match": true,
+   "source": "data/gameplay/curves.json",
+   "source_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+   "source_bytes": 4320,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/localization_keys",
+   "pack": "data",
+   "offset": 2760368,
+   "size": 6509,
+   "raw_size": 101397,
+   "codec": "zlib",
+   "manifest_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+   "extracted_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+   "extracted_bytes": 101397,
+   "manifest_match": true,
+   "source": "data/gameplay/localization_keys.json",
+   "source_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+   "source_bytes": 101397,
+   "source_byte_equal": true
+  },
+  {
+   "path": "gameplay/asset_census",
+   "pack": "data",
+   "offset": 2660960,
+   "size": 27535,
+   "raw_size": 450339,
+   "codec": "zlib",
+   "manifest_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+   "extracted_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+   "extracted_bytes": 450339,
+   "manifest_match": true,
+   "source": "data/gameplay/asset_census.json",
+   "source_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+   "source_bytes": 450339,
+   "source_byte_equal": true
+  },
+  {
+   "path": "data/config/boot_config",
+   "pack": "core",
+   "offset": 496,
+   "size": 43321,
+   "raw_size": 43321,
+   "codec": "none",
+   "manifest_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+   "extracted_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+   "extracted_bytes": 43321,
+   "manifest_match": true,
+   "source": "data/config/boot_config.json",
+   "source_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+   "source_bytes": 43321,
+   "source_byte_equal": true
+  },
+  {
+   "path": "data/config/save_schema",
+   "pack": "core",
+   "offset": 299392,
+   "size": 49914,
+   "raw_size": 49914,
+   "codec": "none",
+   "manifest_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+   "extracted_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+   "extracted_bytes": 49914,
+   "manifest_match": true,
+   "source": "data/config/save_schema.json",
+   "source_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+   "source_bytes": 49914,
+   "source_byte_equal": true
+  },
+  {
+   "path": "data/config/input_map",
+   "pack": "core",
+   "offset": 43824,
+   "size": 255568,
+   "raw_size": 255568,
+   "codec": "none",
+   "manifest_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+   "extracted_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+   "extracted_bytes": 255568,
+   "manifest_match": true,
+   "source": "data/config/input_map.json",
+   "source_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+   "source_bytes": 255568,
+   "source_byte_equal": true
+  },
+  {
+   "path": "data/config/audio_cues",
+   "pack": "data",
+   "offset": 156528,
+   "size": 29159,
+   "raw_size": 416091,
+   "codec": "zlib",
+   "manifest_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+   "extracted_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+   "extracted_bytes": 416091,
+   "manifest_match": true,
+   "source": "data/config/audio_cues.json",
+   "source_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+   "source_bytes": 416091,
+   "source_byte_equal": true
+  },
+  {
+   "path": "data/config/replay_version",
+   "pack": "data",
+   "offset": 185696,
+   "size": 3480,
+   "raw_size": 13496,
+   "codec": "zlib",
+   "manifest_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+   "extracted_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+   "extracted_bytes": 13496,
+   "manifest_match": true,
+   "source": "data/config/replay_version.json",
+   "source_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+   "source_bytes": 13496,
+   "source_byte_equal": true
+  },
+  {
+   "path": "data/ui/font_atlas",
+   "pack": "data",
+   "offset": 1357664,
+   "size": 1071421,
+   "raw_size": 4096679,
+   "codec": "zlib",
+   "manifest_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+   "extracted_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+   "extracted_bytes": 4096679,
+   "manifest_match": true,
+   "source": "atlas/font_atlas_manifest.json",
+   "source_sha256": null,
+   "source_bytes": null,
+   "source_byte_equal": null
+  },
+  {
+   "path": "data/ui/layouts",
+   "pack": "data",
+   "offset": 2429088,
+   "size": 231860,
+   "raw_size": 3329236,
+   "codec": "zlib",
+   "manifest_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+   "extracted_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+   "extracted_bytes": 3329236,
+   "manifest_match": true,
+   "source": "runtime/ui_layouts_bundle.json",
+   "source_sha256": null,
+   "source_bytes": null,
+   "source_byte_equal": null
+  }
+ ],
+ "p86_scoring_semantics": {
+  "schema": "dgps4.gameplay.scoring/1",
+  "schemaVersion": 1,
+  "counts": {
+   "characters": 2,
+   "maxLevel": 20,
+   "minLevel": 1,
+   "playerLevelRows": 20,
+   "totalXpToLevelHard": 1934,
+   "totalXpToLevelNormal": 1372
+  },
+  "playerLevelTable": {
+   "asset": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+   "rowCount": 20,
+   "rows_len": 20
+  },
+  "difficulty": {
+   "levelCount": 20,
+   "maxLevel": 20,
+   "maxXpToLevelHard": 191,
+   "maxXpToLevelNormal": 125,
+   "minLevel": 1,
+   "totalXpToLevelHard": 1934,
+   "totalXpToLevelNormal": 1372
+  },
+  "generator": "x05-gameplay-data/1.0"
+ },
+ "config_semantics": {
+  "save_schema": {
+   "schema": "dg.config.save_schema/1",
+   "top_keys": [
+    "caps",
+    "cross_references",
+    "dataset",
+    "dgrs_envelope",
+    "enums",
+    "evidence_unknowns",
+    "format_compatibility",
+    "generator",
+    "generator_version",
+    "migrations",
+    "original_storage_plan_status",
+    "paths"
+   ]
+  },
+  "replay_version": {
+   "schema": "dg.config.replay_version/1",
+   "top_keys": [
+    "cross_references",
+    "dataset",
+    "event_kinds",
+    "formats",
+    "generator",
+    "generator_version",
+    "header_defaults",
+    "input_config_defaults",
+    "input_config_defaults_note",
+    "limits",
+    "project",
+    "provenance"
+   ]
+  }
+ },
+ "inventory": {
+  "tree_data_files": 43,
+  "tree_data_in_bundle_manifest": [
+   "data/config/audio_cues.json",
+   "data/config/boot_config.json",
+   "data/config/input_map.json",
+   "data/config/replay_version.json",
+   "data/config/save_schema.json",
+   "data/gameplay/asset_census.json",
+   "data/gameplay/audio_metadata.json",
+   "data/gameplay/bar_rules.json",
+   "data/gameplay/chobi_assets.json",
+   "data/gameplay/config.json",
+   "data/gameplay/curves.json",
+   "data/gameplay/decks.json",
+   "data/gameplay/diagnostics.json",
+   "data/gameplay/drinks.json",
+   "data/gameplay/fam_animations.json",
+   "data/gameplay/fam_mouth_table.json",
+   "data/gameplay/fam_rules.json",
+   "data/gameplay/level_looks.json",
+   "data/gameplay/levels.json",
+   "data/gameplay/localization_keys.json",
+   "data/gameplay/nega_pulse.json",
+   "data/gameplay/r03_bundle.json",
+   "data/gameplay/scoring.json",
+   "data/gameplay/script_metadata.json",
+   "data/gameplay/search_mode.json",
+   "data/gameplay/skill_items.json",
+   "data/gameplay/souls.json",
+   "data/gameplay/text.json",
+   "data/gameplay/tips.json",
+   "data/gameplay/ui_metadata.json",
+   "data/localization/localization.json"
+  ],
+  "tree_data_not_in_bundle_manifest": [
+   "data/audio/audio_catalog.json",
+   "data/audio/audio_cue_manifest.json",
+   "data/config/boot_harness_scenarios.json",
+   "data/config/index.json",
+   "data/gameplay/index.json",
+   "data/input/steaminput_manifest.json",
+   "data/localization/index.json",
+   "data/text/localization_extract_subset.compact.json",
+   "data/text/localization_extract_subset.coverage.json",
+   "data/text/localization_extract_subset.manifest.json",
+   "data/ui/font_cmap_ranges.json",
+   "data/ui/font_manifest.json"
+  ]
+ }
+}

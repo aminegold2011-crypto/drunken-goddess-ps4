@@ -342,3 +342,26 @@ stale manifest; OPENH264=OFF; p16 delta missing; PS4 console run PENDING.
   title at ticks 2482 (`f476557f2ade1144`).
 - Console run of final `c1d9a22a` remains PENDING and must be recorded as such by the release gate until
   hardware evidence exists.
+
+## Earlier season deliverables preserved (commit 83dc861b)
+
+The earlier agent-40 p93 helper delivery remains on this branch and in the tree; this report supersedes
+its candidate pins with the canonical single-file c1d9a22a / ELF a1b86d9f verification above.
+
+- `tools/ps4/p93/agent40/audit_bundle_v2.py` — independent audit of the 102 `bundle-uniform720-v2`
+  GitHub release assets → PASS 33/34 checks, 0 blocking failures, 1 non-blocking drift; evidence
+  `analysis/release_gate/p93_agent40_bundle_v2_audit.json` (manifest `e74af7a2…`, 10 packs +
+  85 loose movies + `manifest.json` anchors, 96/96 `SHA256SUMS`, 2681/2681 fragment entries, 31/31
+  repo `data/**` sources byte-identical, validator OK `packs=10 entries=2681 payloads=verified`).
+- `tools/ps4/p93/agent40/verify_release_pkg.py` — independent split-release verifier (metadata + parts +
+  join + embedded ELF/eboot/shaders + PkgTool validate/listentries/extract + staging hashes + p86
+  inputs + create-fself reproduction); on a51's earlier `v21/final_out` split candidate it returned PASS
+  38/38 (evidence `analysis/release_gate/p93_agent40_a51_final_candidate_audit.json`). Those split-release
+  pins (50899a05 / be81fbd2 / d6942f9a) are superseded by c1d9a22a / a1b86d9f and must not be shipped.
+- `tools/ps4/p93/agent40/fetch_github_release.py` — live GitHub release downloader (API size/sha256
+  digest per asset, token only from environment, never printed/persisted). At the time of that run the
+  `ps4-fake-pkg-v2.1` release was draft (id 504364633, target a8fc9f2a) and tag lookup returned 404;
+  live GitHub release audit remains PENDING publication of the final c1d9a22a release.
+- Earlier open blocker "`/app0` runtime staging gap in the 8-extra PKG" is resolved in canonical
+  c1d9a22a (321 extras = 313 TSV rows + 7 shaders + manifest; 3 boot pins present; 96 assets; boot slice
+  reaches title at ticks 2482 trace `f476557f2ade1144`, confirmed by agent-40 on its own extract above).
