@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -3338,333 +3338,193 @@ namespace WRMY.Lobby
 			}
 			goto IL_1532;
 		}
-
-		private unsafe void CreateMarker(RectTransform popup, string id, Vector2 spot)
+		private void CreateMarker(RectTransform popup, string id, Vector2 spot)
 		{
-			float x = default;
-			float y = default;
-			float w = default;
-			float h = default;
-			Color color = default;
-			while (true)
-			{
-				string text = "Marker_" + id;
-				RectTransform parent = Place(text, popup, 510f, 765f, x, y, w, h);
-				Image image = NewImage("Ring", parent, 0f, 0f, x, y, w, h, (Sprite)(-13f));
-				image.color = (Color)(&color);
-				Image image2 = NewImage("Dot", parent, 0f, 0f, x, y, w, h, (Sprite)(-5.5f));
-				image2.color = (Color)(&color);
-				Image image3 = NewImage("Hit", parent, 0f, 0f, x, y, w, h, (Sprite)(-28f));
-				nint num = (nint)image3;
-				object obj = 0;
-				object obj2 = 0;
-				image3.color = (Color)(&color);
-				nint num2 = (nint)image3;
-				object obj3 = 0;
-				object obj4 = 0;
-			}
+			RectTransform rect = Place("Marker_" + id, popup, 510f, 765f, spot.x, spot.y, 0f, 0f);
+			Image ringImage = NewImage("Ring", rect, 0f, 0f, -13f, -13f, 26f, 26f, ring);
+			ringImage.color = RingPink;
+			Image dotImage = NewImage("Dot", rect, 0f, 0f, -5.5f, -5.5f, 11f, 11f, circle);
+			dotImage.color = Pink;
+			Image hitImage = NewImage("Hit", rect, 0f, 0f, -28f, -28f, 56f, 56f, null);
+			hitImage.color = new Color(0f, 0f, 0f, 0f);
+			hitImage.raycastTarget = true;
 		}
 
 		private static RectTransform Place(string name, RectTransform parent, float pw, float ph, float x, float y, float w, float h)
 		{
-			Type[] array = new Type[1];
-			Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
-			bool flag = array == null;
-			string text = null;
-			RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
-			if (!flag)
+			GameObject gameObject = new GameObject(name, typeof(RectTransform));
+			RectTransform rectTransform = gameObject.GetComponent<RectTransform>();
+			if (rectTransform == null)
 			{
-				bool flag2 = (object)typeFromHandle == null;
-				string text2 = null;
-				if (!flag2)
-				{
-					nint num = (nint)array;
-					text2 = (string)0;
-					object obj = default;
-					bool flag3 = obj == null;
-					text = (string)0;
-					runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
-					if (flag3)
-					{
-						object obj2 = default;
-						throw obj2;
-					}
-				}
-				if (array.Length <= 0)
-				{
-					IndexOutOfRangeException ex = new IndexOutOfRangeException();
-					goto IL_02ca;
-				}
-				array[0] = typeFromHandle;
-				GameObject gameObject = new GameObject(name, array);
-				bool flag4 = (object)gameObject == null;
-				Type[] array2 = array;
-				object obj3 = 0;
-				text = name;
-				runtimeTypeHandle = (RuntimeTypeHandle)gameObject;
-				if (!flag4)
-				{
-					Transform transform = gameObject.transform;
-					bool flag5 = (object)transform == null;
-					array2 = array;
-					obj3 = 0;
-					text = (string)(object)typeof(RectTransform);
-					runtimeTypeHandle = (RuntimeTypeHandle)gameObject;
-					if (!flag5)
-					{
-						bool flag6 = (object)transform.GetType() != typeof(RectTransform);
-						Transform transform2 = null;
-						if (!flag6)
-						{
-							transform2 = transform;
-						}
-						bool flag7 = (object)transform2 == null;
-						array2 = array;
-						obj3 = 0;
-						text2 = (string)(object)typeof(RectTransform);
-						IndexOutOfRangeException ex = (IndexOutOfRangeException)(object)transform;
-						if (!flag7)
-						{
-							transform2.SetParent(parent, worldPositionStays: false);
-							Vector2 vector = default;
-							((RectTransform)transform2).anchorMax = vector;
-							((RectTransform)transform2).anchorMin = vector;
-							((RectTransform)transform2).pivot = vector;
-							((RectTransform)transform2).sizeDelta = vector;
-							((RectTransform)transform2).anchoredPosition = vector;
-							return (RectTransform)transform2;
-						}
-						goto IL_02ca;
-					}
-				}
+				rectTransform = gameObject.AddComponent<RectTransform>();
 			}
-			throw new NullReferenceException();
-			IL_02ca:
-			RectTransform result = default;
-			return result;
+			rectTransform.SetParent(parent, worldPositionStays: false);
+			if (pw > 0f && ph > 0f)
+			{
+				Vector2 anchor = new Vector2(x / pw, y / ph);
+				rectTransform.anchorMax = anchor;
+				rectTransform.anchorMin = anchor;
+				rectTransform.pivot = new Vector2(0.5f, 0.5f);
+				rectTransform.sizeDelta = new Vector2(w, h);
+				rectTransform.anchoredPosition = Vector2.zero;
+			}
+			else
+			{
+				Vector2 anchor2 = new Vector2(0.5f, 0.5f);
+				rectTransform.anchorMax = anchor2;
+				rectTransform.anchorMin = anchor2;
+				rectTransform.pivot = anchor2;
+				rectTransform.sizeDelta = new Vector2(w, h);
+				rectTransform.anchoredPosition = new Vector2(x + w * 0.5f, y + h * 0.5f);
+			}
+			return rectTransform;
 		}
 
 		private static Image NewImage(string name, RectTransform parent, float pw, float ph, float x, float y, float w, float h, Sprite sprite)
 		{
-			float x2 = default;
-			float y2 = default;
-			float w2 = default;
-			float h2 = default;
-			RectTransform rectTransform = Place(name, parent, pw, ph, x2, y2, w2, h2);
-			if ((object)rectTransform != null)
-			{
-				GameObject gameObject = rectTransform.gameObject;
-				if ((object)gameObject != null)
-				{
-					Image image = gameObject.AddComponent<Image>();
-					if ((object)image != null)
-					{
-						Sprite sprite2 = default;
-						image.sprite = sprite2;
-						image.raycastTarget = false;
-						return image;
-					}
-				}
-			}
-			return (Image)(object)new NullReferenceException();
+			RectTransform rectTransform = Place(name, parent, pw, ph, x, y, w, h);
+			Image image = rectTransform.gameObject.AddComponent<Image>();
+			image.sprite = sprite;
+			image.raycastTarget = false;
+			return image;
 		}
 
-		private unsafe Text NewText(string name, RectTransform parent, float pw, float ph, float x, float y, float w, float h, int size, Color color, TextAnchor align, string sample)
+		private Text NewText(string name, RectTransform parent, float pw, float ph, float x, float y, float w, float h, int size, Color color, TextAnchor align, string sample)
 		{
-			float x2 = default;
-			float y2 = default;
-			float w2 = default;
-			float h2 = default;
-			RectTransform rectTransform = Place(name, parent, pw, size, x2, y2, w2, h2);
-			if ((object)rectTransform != null)
-			{
-				GameObject gameObject = rectTransform.gameObject;
-				if ((object)gameObject != null)
-				{
-					Text text = gameObject.AddComponent<Text>();
-					if ((object)text != null)
-					{
-						text.font = _font;
-						int fontSize = default;
-						text.fontSize = fontSize;
-						object obj = default;
-						text.color = (Color)(&obj);
-						TextAnchor alignment = default;
-						text.alignment = alignment;
-						text.horizontalOverflow = HorizontalWrapMode.Overflow;
-						text.verticalOverflow = VerticalWrapMode.Overflow;
-						text.supportRichText = false;
-						text.raycastTarget = false;
-						string text2 = default;
-						text.text = text2;
-						return text;
-					}
-				}
-			}
-			return (Text)(object)new NullReferenceException();
+			RectTransform rectTransform = Place(name, parent, pw, ph, x, y, w, h);
+			Text text = rectTransform.gameObject.AddComponent<Text>();
+			text.font = _font;
+			text.fontSize = size;
+			text.color = color;
+			text.alignment = align;
+			text.horizontalOverflow = HorizontalWrapMode.Overflow;
+			text.verticalOverflow = VerticalWrapMode.Overflow;
+			text.supportRichText = false;
+			text.raycastTarget = false;
+			text.text = sample;
+			return text;
 		}
 
-		public unsafe static Texture2D MakeTexture(Shape shape)
+		public static Texture2D MakeTexture(Shape shape)
 		{
-			bool mipChain = default;
-			Texture2D texture2D = new Texture2D(64, 64, TextureFormat.RGBA32, mipChain);
-			int num = 0;
-			TextureFormat textureFormat = TextureFormat.RGBA32;
-			int num2 = 64;
-			int num3 = 64;
-			Texture2D texture2D2 = texture2D;
-			object obj2 = default;
-			bool flag2;
-			do
+			Texture2D texture2D = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+			for (int y = 0; y < 64; y++)
 			{
-				int num4 = 0;
-				bool flag;
-				do
+				for (int x = 0; x < 64; x++)
 				{
-					if (shape != Shape.Triangle)
+					float alpha;
+					if (shape == Shape.Triangle)
 					{
-						float num5 = (float)num4 - 31.5f;
-						float num6 = 0f - 31.5f;
-						float num7 = (float)num - 31.5f;
-						float num8 = num6 * num5;
-						float num9 = (float)num - 31.5f;
-						float num10 = num7 * num9;
-						float num11 = num8 + num10;
-						float num12;
-						if (!(0f > num11))
-						{
-							num12 = 0f;
-						}
-						else
-						{
-							num12 = num11;
-						}
-						float num13 = 31.5f - num12;
-						float num14 = num13 + 0.5f;
-						if (!(0f > num14))
-						{
-							if (num14 > 1f)
-							{
-								num14 = 1f;
-							}
-						}
-						else
-						{
-							num14 = 0f;
-						}
-						if (shape == Shape.Ring)
-						{
-							float num15 = num12 - 24.5f;
-							float num16 = num15 + 0.5f;
-							if (!(0f > num16))
-							{
-								if (num16 > 1f)
-								{
-									num16 = 1f;
-								}
-							}
-							else
-							{
-								num16 = 0f;
-							}
-							if (num16 > num14)
-							{
-							}
-						}
+						float num = (float)x / 63f;
+						float num2 = 1f - num;
+						float num3 = num2 * 31.5f;
+						float num4 = Mathf.Abs((float)y - 31.5f);
+						alpha = Mathf.Clamp01(num3 - num4 + 0.5f);
 					}
 					else
 					{
-						float num17 = (float)num4 / 63f;
-						float num18 = 1f - num17;
-						float num19 = (float)num - 31.5f;
-						float num20 = num18 * 31.5f;
-						object obj = num19 & 0;
-						float num21 = num20 - (float)obj;
-						float num22 = num21 + 0.5f;
-						if (!(0f > num22) && !(num22 > 1f))
+						float num5 = (float)x - 31.5f;
+						float num6 = (float)y - 31.5f;
+						float num7 = num5 * num5 + num6 * num6;
+						float num8 = ((double)num7 > 0.0) ? Mathf.Sqrt(num7) : 0f;
+						alpha = Mathf.Clamp01(31.5f - num8 + 0.5f);
+						if (shape == Shape.Ring)
 						{
+							float num9 = Mathf.Clamp01(num8 - 24.5f + 0.5f);
+							if (num9 < alpha)
+							{
+								alpha = num9;
+							}
 						}
 					}
-					if ((object)texture2D != null)
-					{
-						texture2D.SetPixel(num4, num, (Color)(&obj2));
-						num4++;
-						flag = num4 < 64;
-						obj2 = 1065353216;
-						textureFormat = (TextureFormat)(int)(&obj2);
-						num2 = num;
-						num3 = num4;
-						texture2D2 = texture2D;
-						continue;
-					}
-					return (Texture2D)(object)new NullReferenceException();
+					texture2D.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
 				}
-				while (flag);
-				num++;
-				flag2 = num < 64;
-				obj2 = 1065353216;
-				textureFormat = (TextureFormat)(int)(&obj2);
-				num2 = num;
-				num3 = num4;
-				texture2D2 = texture2D;
 			}
-			while (flag2);
 			texture2D.Apply();
 			return texture2D;
 		}
 
-		private unsafe static Sprite MakeSprite(Shape shape)
+		private static Sprite MakeSprite(Shape shape)
 		{
 			Texture2D texture2D = MakeTexture(shape);
-			if ((object)texture2D != null)
-			{
-				int width = texture2D.width;
-				int height = texture2D.height;
-				object obj = default;
-				Vector2 pivot = default;
-				return Sprite.Create(texture2D, (Rect)(&obj), pivot);
-			}
-			return (Sprite)(object)new NullReferenceException();
+			int width = texture2D.width;
+			int height = texture2D.height;
+			return Sprite.Create(texture2D, new Rect(0f, 0f, (float)width, (float)height), new Vector2(0.5f, 0.5f));
 		}
 
 		public MeasureDetailPage()
 		{
-			Text[] head = new Text[3];
-			_head = head;
-			Text[,] cells = default;
-			_cells = cells;
+			_popTime = -1f;
+			_swapTime = -1f;
+			_head = new Text[3];
+			_cells = new Text[4, 3];
 			_baseX = new Dictionary<Text, float>();
 			_markers = new Marker[4];
 		}
 
 		static MeasureDetailPage()
 		{
-			Color color = default;
-			Navy = color;
-			Pink = color;
-			Cream = color;
-			RingPink = color;
-			Part[] array = new Part[2];
-			_ = 1;
-			Part[] array2 = new Part[2];
-			_ = 2;
-			_ = 3;
-			Pages = new Part[2][] { array, array2 };
-			PartIds = new string[4] { "BreastLeft", "BreastRight", "Pussy", "Anal" };
-			PartKeys = new string[4] { "measure.part.breast_right", "measure.part.breast_left", "measure.part.pussy", "measure.part.anal" };
-			Vector2[] defaultSpots = new Vector2[4];
-			_ = 1128726528;
-			_ = 1133936640;
-			_ = 1137770496;
-			_ = 1133510656;
-			_ = 1132396544;
-			_ = 1136132096;
-			_ = 1132265472;
-			_ = 1133805568;
-			DefaultSpots = defaultSpots;
-			BreastRows = new string[4] { "measure.row.areola", "measure.row.nipple", "measure.row.nipple_len_normal", "measure.row.nipple_len_aroused" };
-			PussyRows = new string[4] { "measure.row.entrance", "measure.row.inner", "measure.row.depth_normal", "measure.row.depth_aroused" };
-			AnalRows = new string[1] { "measure.row.diameter" };
+			// NOTE: Cpp2IL lifted the Color(..) initializers to default(Color); Pink is
+			// anchored to the #D62873 literal observed in Refresh (PAGE text). Navy/Cream/
+			// RingPink numeric channels are not recoverable from the fake IL - see NOTES.md.
+			Navy = new Color(0.105882354f, 0.13725491f, 0.2509804f, 1f);
+			Pink = new Color(0.8392157f, 0.15686275f, 0.4509804f, 1f);
+			Cream = new Color(0.99607843f, 0.95686275f, 0.8784314f, 1f);
+			RingPink = new Color(1f, 0.41960785f, 0.61960787f, 1f);
+			Part[] array = new Part[]
+			{
+				Part.BreastLeft,
+				Part.BreastRight
+			};
+			Part[] array2 = new Part[]
+			{
+				Part.Pussy,
+				Part.Anal
+			};
+			Pages = new Part[][]
+			{
+				array,
+				array2
+			};
+			PartIds = new string[]
+			{
+				"BreastLeft",
+				"BreastRight",
+				"Pussy",
+				"Anal"
+			};
+			PartKeys = new string[]
+			{
+				"measure.part.breast_right",
+				"measure.part.breast_left",
+				"measure.part.pussy",
+				"measure.part.anal"
+			};
+			DefaultSpots = new Vector2[]
+			{
+				new Vector2(199f, 301f),
+				new Vector2(418f, 288f),
+				new Vector2(255f, 368f),
+				new Vector2(253f, 297f)
+			};
+			BreastRows = new string[]
+			{
+				"measure.row.areola",
+				"measure.row.nipple",
+				"measure.row.nipple_len_normal",
+				"measure.row.nipple_len_aroused"
+			};
+			PussyRows = new string[]
+			{
+				"measure.row.entrance",
+				"measure.row.inner",
+				"measure.row.depth_normal",
+				"measure.row.depth_aroused"
+			};
+			AnalRows = new string[]
+			{
+				"measure.row.diameter"
+			};
 		}
 	}
 }
