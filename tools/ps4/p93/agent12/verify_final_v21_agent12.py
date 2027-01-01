@@ -38,14 +38,17 @@ Scope: independently verify the corrected *final* single-file v2.1 deliverable
       - all 85 movie files carry real MP4 ``tkhd`` dimensions 1280x720;
       - 47 font atlas pages ``analysis/fonts/atlas/font_atlas_000..046.r8``.
   * Final ELF identity: report/build-info ELF SHA-256 is the declared final
-    (allowed set ``f5f288ed...`` 8,424,520 B -- the GNM-ON ELF with the clean
-    console shader dir ``/app0/assets/shaders`` -- or an explicit
-    ``--declared-elf-sha256``) and is NOT any forbidden identity (old p21
-    ``796913c1`` v2.0, interim ``d6942f9a``, auto-flow ``931aa31a``, the
-    pre-fix ``be81fbd2`` whose compile-time shader dir is the host path
-    ``C:/Program Files/Git/app0/assets/shaders`` that fails GNM init on PS4,
-    and the unreviewed ``277b75e1``).  With ``--elf PATH`` the ELF bytes must
-    also contain zero Windows host-path tokens (``C:/``, ``C:\\``, ``D:/``,
+    (allowed default ``a1b86d9f...`` 8,561,560 B -- the canonical p95+p87
+    (5ad3c14a) GNM-ON ELF with the clean console shader dir
+    ``/app0/assets/shaders`` -- or an explicit ``--declared-elf-sha256``) and
+    is NOT any forbidden identity (old p21 ``796913c1`` v2.0, interim
+    ``d6942f9a``, auto-flow ``931aa31a``, the pre-fix ``be81fbd2`` whose
+    compile-time shader dir is the host path ``C:/Program Files/Git/app0/assets/shaders``
+    that fails GNM init on PS4, and the unreviewed ``277b75e1``).  The
+    crash-fixed-but-stale ``f5f288ed`` (ef7b95f4 tree) and ``950c7ed0`` (p95
+    tip without p87) are accepted only when explicitly declared via
+    ``--declared-elf-sha256``.  With ``--elf PATH`` the ELF bytes must also
+    contain zero Windows host-path tokens (``C:/``, ``C:\\``, ``D:/``,
     ``Program Files``, ``\\Users\\``) and the single console token
     ``/app0/assets/shaders``.
   * Extracted ``eboot.bin``: fSELF magic, hash == report/build-info, NOT v2.0
@@ -104,12 +107,16 @@ EXTRAS_PREFIX_COUNTS = {"analysis": 184, "movies": 86, "data": 43, "assets": 8}
 # agent-12 on the bytes): the old be81fbd2 ELF was compiled with the MSYS host
 # path "C:/Program Files/Git/app0/assets/shaders" baked in as the default GNM
 # shader dir, so Ps4GnmBackend::initialize fails before title on a real PS4.
-# f5f288ed is the same source rebuilt with DG_PS4_SHADER_DIR=/app0/assets/shaders
-# (0 host-path tokens, exactly one /app0/assets/shaders token).
+# f5f288ed (ef7b95f4 tree) fixed the shader path but still ships the stale ef7
+# source (synthetic victory_coin_reward=100 hook, lacks p86/p20/p90/p87).
+# Canonical final = a1b86d9f: p95 merged tip + p87 (5ad3c14a), clean shader dir
+# (0 host-path tokens, exactly one /app0/assets/shaders), 8,561,560 B, built
+# byte-identically by a44/a14/a29/a46 and audit-PASS by a6. 950c7ed0 (p95 tip
+# a900566a, no p87) and f5f288ed are only accepted when explicitly declared.
 ALLOWED_FINAL_ELFS: dict[str, tuple[int, str]] = {
-    "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208": (
-        8424520,
-        "f5f288ed (p92 final GNM-ON ELF with clean /app0/assets/shaders default)",
+    "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7": (
+        8561560,
+        "a1b86d9f (canonical p95+p87 5ad3c14a GNM-ON ELF, clean /app0/assets/shaders)",
     ),
 }
 FORBIDDEN_ELF_PREFIXES = {

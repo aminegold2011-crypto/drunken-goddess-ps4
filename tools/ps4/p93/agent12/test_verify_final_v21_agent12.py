@@ -155,10 +155,13 @@ class TestPins(unittest.TestCase):
         self.assertEqual(len({p for p, _, _ in v.SHADERS}), 7)
 
     def test_allowed_elfs(self) -> None:
-        clean = "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208"
-        self.assertIn(clean, v.ALLOWED_FINAL_ELFS)
-        self.assertEqual(v.ALLOWED_FINAL_ELFS[clean][0], 8424520)
-        # pre-fix ELFs must be rejected, not allowed
+        canonical = "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+        self.assertIn(canonical, v.ALLOWED_FINAL_ELFS)
+        self.assertEqual(v.ALLOWED_FINAL_ELFS[canonical][0], 8561560)
+        # pre-fix / stale / unreviewed ELFs must not be default-allowed
+        stale_clean = "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208"
+        self.assertNotIn(stale_clean, v.ALLOWED_FINAL_ELFS)
+        self.assertNotIn("950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8", v.ALLOWED_FINAL_ELFS)
         self.assertNotIn("be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8", v.ALLOWED_FINAL_ELFS)
         self.assertNotIn("277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478", v.ALLOWED_FINAL_ELFS)
         self.assertEqual(v.FORBIDDEN_ELF_PREFIXES.get("be81fbd2") is not None, True)
