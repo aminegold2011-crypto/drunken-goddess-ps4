@@ -1,0 +1,147 @@
+{
+  "baseline": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+  },
+  "owner": {
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476,
+    "sources": 388,
+    "refs": 271
+  },
+  "a50fix": {
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476,
+    "sources": 388,
+    "refs": 271
+  },
+  "baseline_to_owner": {
+    "targets": {
+      "WRMY/Lobby/OpeningStageScript.cs": {
+        "errors_before": 302,
+        "errors_after": 0,
+        "markers_before": 627,
+        "markers_after": 0
+      },
+      "WRMY/Opening/PlayerNameEntry.cs": {
+        "errors_before": 272,
+        "errors_after": 0,
+        "markers_before": 393,
+        "markers_after": 0
+      }
+    },
+    "sum_err_delta": -574,
+    "sum_mk_delta": -1020,
+    "tree_err_delta": -574,
+    "tree_mk_delta": -1020,
+    "other_err_changes": [],
+    "other_mk_changes": [],
+    "conservation": true,
+    "zero_regressions": true
+  },
+  "baseline_to_a50fix": {
+    "targets": {
+      "WRMY/Lobby/OpeningStageScript.cs": {
+        "errors_before": 302,
+        "errors_after": 0,
+        "markers_before": 627,
+        "markers_after": 0
+      },
+      "WRMY/Opening/PlayerNameEntry.cs": {
+        "errors_before": 272,
+        "errors_after": 0,
+        "markers_before": 393,
+        "markers_after": 0
+      }
+    },
+    "sum_err_delta": -574,
+    "sum_mk_delta": -1020,
+    "tree_err_delta": -574,
+    "tree_mk_delta": -1020,
+    "other_err_changes": [],
+    "other_mk_changes": [],
+    "conservation": true,
+    "zero_regressions": true
+  },
+  "owner_to_a50fix": {
+    "targets": {
+      "WRMY/Lobby/OpeningStageScript.cs": {
+        "errors_before": 0,
+        "errors_after": 0,
+        "markers_before": 0,
+        "markers_after": 0
+      },
+      "WRMY/Opening/PlayerNameEntry.cs": {
+        "errors_before": 0,
+        "errors_after": 0,
+        "markers_before": 0,
+        "markers_after": 0
+      }
+    },
+    "sum_err_delta": 0,
+    "sum_mk_delta": 0,
+    "tree_err_delta": 0,
+    "tree_mk_delta": 0,
+    "other_err_changes": [],
+    "other_mk_changes": [],
+    "conservation": true,
+    "zero_regressions": true
+  },
+  "scans": {
+    "owner_pne": {
+      "path": "C:\\dgps4-a55\\work\\tam17\\owner\\taming\\tam17\\overrides\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Opening\\PlayerNameEntry.cs",
+      "bytes": 21112,
+      "lines": 524,
+      "markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "hypothesis_lines": 15,
+      "equals_default_lines": []
+    },
+    "owner_oss": {
+      "path": "C:\\dgps4-a55\\work\\tam17\\owner\\taming\\tam17\\overrides\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Lobby\\OpeningStageScript.cs",
+      "bytes": 76762,
+      "lines": 3096,
+      "markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "hypothesis_lines": 35,
+      "equals_default_lines": [
+        1338,
+        1749,
+        1750,
+        2585
+      ]
+    },
+    "a50fix_oss": {
+      "path": "C:\\dgps4-a55\\work\\tam17\\a50\\taming\\tam17\\helpers\\agent-50\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Lobby\\OpeningStageScript.cs",
+      "bytes": 78859,
+      "lines": 3120,
+      "markers": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0
+      },
+      "hypothesis_lines": 42,
+      "equals_default_lines": [
+        1756,
+        1757
+      ]
+    }
+  }
+}

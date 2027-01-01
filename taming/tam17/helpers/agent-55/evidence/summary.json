@@ -1,0 +1,134 @@
+{
+  "task": "tam17",
+  "helper": "agent-55",
+  "reviewed_owner_commit": "34908707",
+  "owner_done_ts": "2027-01-01T15:44:51Z",
+  "fresh_il": {
+    "dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+    "OpeningStageScript_il_bytes": 534789,
+    "OpeningStageScript_il_sha256": "0810f6e7d80ab82501381dd124c0abc9d6c7c7827cee504c4d3b8ed5bd125471",
+    "PlayerNameEntry_il_sha256": "e7297e4ade1c96b1543aa689368d8dfdd60b4529fe8fccc9cc06032beb8752da"
+  },
+  "hashes": {
+    "owner_pne_sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+    "owner_oss_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+    "a50_oss_fix_sha256": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa"
+  },
+  "baseline_metrics": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+  },
+  "owner_tree_metrics": {
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476,
+    "sources": 388,
+    "refs": 271
+  },
+  "a50fix_tree_metrics": {
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476,
+    "sources": 388,
+    "refs": 271
+  },
+  "baseline_to_owner": {
+    "per_file": {
+      "WRMY/Lobby/OpeningStageScript.cs": {
+        "errors_before": 302,
+        "errors_after": 0,
+        "errors_delta": -302,
+        "markers_before": 627,
+        "markers_after": 0,
+        "markers_delta": -627
+      },
+      "WRMY/Opening/PlayerNameEntry.cs": {
+        "errors_before": 272,
+        "errors_after": 0,
+        "errors_delta": -272,
+        "markers_before": 393,
+        "markers_after": 0,
+        "markers_delta": -393
+      }
+    },
+    "sum_err_delta": -574,
+    "sum_mk_delta": -1020,
+    "other_err_changes": [],
+    "other_mk_changes": [],
+    "tree_err_delta": -574,
+    "tree_mk_delta": -1020,
+    "conservation": true,
+    "zero_regressions": true
+  },
+  "baseline_to_a50fix": {
+    "per_file": {
+      "WRMY/Lobby/OpeningStageScript.cs": {
+        "errors_before": 302,
+        "errors_after": 0,
+        "errors_delta": -302,
+        "markers_before": 627,
+        "markers_after": 0,
+        "markers_delta": -627
+      },
+      "WRMY/Opening/PlayerNameEntry.cs": {
+        "errors_before": 272,
+        "errors_after": 0,
+        "errors_delta": -272,
+        "markers_before": 393,
+        "markers_after": 0,
+        "markers_delta": -393
+      }
+    },
+    "sum_err_delta": -574,
+    "sum_mk_delta": -1020,
+    "other_err_changes": [],
+    "other_mk_changes": [],
+    "tree_err_delta": -574,
+    "tree_mk_delta": -1020,
+    "conservation": true,
+    "zero_regressions": true
+  },
+  "owner_to_a50fix": {
+    "per_file": {
+      "WRMY/Lobby/OpeningStageScript.cs": {
+        "errors_before": 0,
+        "errors_after": 0,
+        "errors_delta": 0,
+        "markers_before": 0,
+        "markers_after": 0,
+        "markers_delta": 0
+      },
+      "WRMY/Opening/PlayerNameEntry.cs": {
+        "errors_before": 0,
+        "errors_after": 0,
+        "errors_delta": 0,
+        "markers_before": 0,
+        "markers_after": 0,
+        "markers_delta": 0
+      }
+    },
+    "sum_err_delta": 0,
+    "sum_mk_delta": 0,
+    "other_err_changes": [],
+    "other_mk_changes": [],
+    "tree_err_delta": 0,
+    "tree_mk_delta": 0,
+    "conservation": true,
+    "zero_regressions": true
+  },
+  "remarks": [
+    "a50fix tree = baseline_wave3 + owner PNE (b500a63d) + a50 OSS fix candidate (c671ba3a).",
+    "owner tree = baseline_wave3 + owner PNE (b500a63d) + owner OSS (930a4bfd).",
+    "Both trees compiled fresh with C:/taming/tools/compile_real.py (cwd C:/taming), 388 sources, 271 refs.",
+    "Five a50 OSS defects re-verified independently against fresh IL dump sha 0810f6e7...; counts in evidence/independent_review.md and il_spotcheck.txt."
+  ]
+}
