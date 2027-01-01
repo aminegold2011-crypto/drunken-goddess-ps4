@@ -1,0 +1,177 @@
+{
+  "schema": "fix12-agent23-round6-verification-v1",
+  "date": "2027-01-01",
+  "agent": "agent-23",
+  "task": "fix12 (helper)",
+  "owner_tree": {
+    "branch": "origin/agent-20/fix12",
+    "head": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+    "source_tree_reported": "5cb71c28",
+    "origin_main_at_check": "19ab3e97a494c159bfa47ee8dd924d2e2c6860a3",
+    "af2_is_ancestor_of_main": false
+  },
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "baseline_af2ddd78_fresh_release_build": {
+    "build_dir": "C:\\dgps4-a23\\work\\build-a23-r6-final",
+    "edges": "673/673",
+    "rc": 0,
+    "ctest": "205/205 PASS",
+    "session_tests": "69/69 PASS",
+    "pin_audit": "PASS 40 checked, 0 stale/missing, 3 artifacts OK, 10 advisory legacy literals",
+    "pin_refresh_on_clean_baseline": "no file changes (git status clean)",
+    "r15_full_round_seed20261229": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "84d8b725fc947348",
+      "bytes_lf": 37580,
+      "sha256_lf": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+    },
+    "r15_full_round_seed12345": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "e8295db5d337a882",
+      "bytes_lf": 37580,
+      "sha256_lf": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b"
+    },
+    "p20_playthrough": {
+      "records": 770,
+      "body_records": 768,
+      "bytes": 106429,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+      "final_tick": 2795,
+      "final_screen": "load",
+      "validate": "PASS",
+      "golden": "PASS sha256 7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107 bytes 2624",
+      "determinism": "2/2 runs identical sha256 a079ce1b... (a31 acceptance)"
+    },
+    "reference_flow": {
+      "records": 818,
+      "bytes": 146463,
+      "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+      "checks": "63/63",
+      "runs": 2,
+      "deterministic": true
+    },
+    "parity_unittest": "407 tests OK (skipped=4)",
+    "par03_boundary": "vectors=171 checks=178 boundary=171/171 (0 fail) defect_probes_fixed=7/7 open=0 BOUNDARY_PASS",
+    "par03_independent_exe_audit": "216/216 PASS",
+    "p07_validate": "OVERALL PASS (476/476 vectors, dossier 30/30, constants 111/111, exe 88/88 + 14/14)",
+    "a43_cpp_vs_exe_scoring_conformance": "193/193 MATCH (5 documented register residuals: exe rax return values for no-op add_coin negative inputs)",
+    "audits_reproduced_on_af2": {
+      "a28_abort_audit_stale_tool": "44/45 (failure is stale 5-arg GameOver expectation, fixed tool = 45/45)",
+      "a28_abort_audit_fixed_tool": "45/45 PASS",
+      "a52_polarity": "42/42 PASS",
+      "a53_polarity": "36/36 PASS",
+      "a6_order": "93/93 PASS",
+      "a19_result": "7 checks PASS",
+      "a47_scoring_flow": "79/79 PASS",
+      "a9_host_integration": "10/10 PASS",
+      "a9_save_load": "26/26 PASS",
+      "a31_acceptance": "2 runs PASS deterministic",
+      "a35_acceptance": "verdict PASS",
+      "a56_restart": "26/26 PASS (tool JSON passed=26 failed=0)",
+      "a57_overkill_exe": "8/8 PASS",
+      "a57_overkill_branch": "17/17 PASS",
+      "a57_event_id": "7/7 PASS",
+      "a49_ending_fade_dedup_exe": "22/22 PASS",
+      "f5_evidence": "154/154 PASS",
+      "f6_retry_options": "VERDICT PASS",
+      "f6_retry_writers": "named_entries 7/7, byte_anchors 115/115, call_checks 19/19, pdata_chunks 9/9, xrefs 10/10, writer_scan CHECKED 10/10"
+    },
+    "original_exe_independent_check": "7/7 PASS (original_exe_independent_check.json)",
+    "expanded_pin_registry_test": "53 checked, 0 stale/missing, 3/3 artifacts OK (agent-28 tool copied onto af2)",
+    "duplicate_dg_test_guard_2d999c83": "PASS files=143 total_tests=459 distinct_names=459 duplicates=0"
+  },
+  "open_defects_confirmed_on_af2": [
+    {
+      "id": "F-R6-1",
+      "title": "IsFamOverkill player-busted (+0x120) gate missing",
+      "evidence": "a16 audit on af2 = 26/40 (14 FAIL); scoring.cpp:2152 hardcodes status_obj byte_0x120=0.0; scoring.h has no player_busted input; original exe checks cmp byte ptr [rdx+0x120],0 @0x144df273c and CalcVictoryCoinReward gates +5*excess @0x144ded350/357.",
+      "fix_commit": "origin/agent-16 1dda000e / agent-2 d7139bf0 / agent-5 8ae514fa (ported to af2 as d7139bf0)"
+    },
+    {
+      "id": "F-R6-2",
+      "title": "Retry ResetProgressForNewGame gating missing",
+      "evidence": "a49 audit on af2 = 66/69 FAIL (source.apply_helper_present, source.rebuild_gate_found, source.header_comment_corrected); main_game_session.cpp:2968 calls reset_progress_for_new_game() unconditionally before projecting retry state; original ResetProgressForNewGame 0x144e106f0 early-return branches confirmed in disasm.",
+      "fix_commit": "origin/agent-49 33532a05 ported onto af2 as agent-2 dad6dbbf"
+    },
+    {
+      "id": "F-R6-3",
+      "title": "Persist-failure truthfulness + int32 ending token parsing missing",
+      "evidence": "runtime_engine.cpp:929 discards persist() result and :933 unconditionally sets gameplay_progress_written_back=true; search_runtime.cpp:29-35 parse_uint_token digits-only with <=kMaxCounter rejects negative/int32-wide ending tokens.",
+      "fix_commit": "origin/agent-14 5c0b84ec (needs cherry-pick; not included in agent-2 combined branch)"
+    },
+    {
+      "id": "F-R6-4",
+      "title": "Per-launch endings counter reports lifetime save-service count",
+      "evidence": "runtime_engine.cpp:853-856 assigns runtime_save->new_endings_recorded(); original AchieveEnding 0x144e051a0 dedups ids; fix makes gameplay_endings_recorded a per-launch delta.",
+      "fix_commit": "origin/agent-2 bf01ef18 (f512a599)"
+    },
+    {
+      "id": "F-R6-5",
+      "title": "fix12b tail 2d999c83 not merged; docs/parity_playthrough.md stale composition",
+      "evidence": "af2 lacks tools/gameplay/check_duplicate_dg_tests.py; docs/parity_playthrough.md:32 says 769=header+767 body vs actual 770/768/106429/a079ce1b; 2d999c83 adds guard + report corrections; guard passes on af2 and combined preview.",
+      "fix_commit": "2d999c83 (fix12b tail)"
+    },
+    {
+      "id": "F-R6-6",
+      "title": "Pin registry coverage gap (advisory, not behavior)",
+      "evidence": "af2 pin audit checks 40 pins; expanded registry from agent-28 225a358f/agent-36 cfd882e7 adds 9 entries -> 53 checked, 0 stale (verified on af2 build).",
+      "fix_commit": "agent-28 225a358f / agent-36 cfd882e7 registry entries"
+    }
+  ],
+  "fixed_preview": {
+    "tree": "af2ddd78 + agent-16 1dda000e (IsFamOverkill player-busted gate) in work/wt-a23-r6-final",
+    "build_dir": "C:\\dgps4-a23\\work\\build-a23-r6-final",
+    "patch": "fix_overkill_1dda000e_src.patch (src-only; full commit patch applied too)",
+    "ctest": "205/205 PASS",
+    "session_tests": "70/70 PASS",
+    "scoring_tests": "19/19 PASS",
+    "event_tests": "98/98 PASS",
+    "scoring_ui_tests": "11/11 PASS",
+    "r15_hashes_unchanged": "84d8b725fc947348 / e8295db5d337a882",
+    "pin_audit": "PASS 40/0",
+    "a16_audit": "40/40 PASS",
+    "behavior_probe": "player_busted=0 overkill=1 excess=112 coins=826; player_busted=1 overkill=0 excess=112 coins=266 (delta 560 = 5*112 excess dropped when busted)",
+    "probe_v2": "61/61 PASS after a34 expectation correction"
+  },
+  "combined_preview": {
+    "branch": "origin/agent-2/help-fix12",
+    "head": "0acbc01a",
+    "contains": [
+      "F-R6-4 bf01ef18",
+      "F-R6-1 d7139bf0",
+      "F-R6-2 dad6dbbf",
+      "tests + report/evidence 0acbc01a"
+    ],
+    "build_dir": "C:\\dgps4-a23\\work\\build-a23-r6-a2head",
+    "build_rc": 0,
+    "edges": "673/673",
+    "ctest": "205/205 PASS",
+    "session_tests": "71/71 PASS",
+    "pin_audit": "PASS 40 checked, 0 stale/missing (r15/p20 hashes unchanged)",
+    "a16_audit": "40/40 PASS",
+    "a49_audit": "72/72 PASS",
+    "probe_v2_repo_tool": "61/61 PASS",
+    "duplicate_dg_test_guard": "PASS files=143 total_tests=462 distinct_names=462 duplicates=0",
+    "still_missing": [
+      "F-R6-3 5c0b84ec",
+      "F-R6-5 2d999c83",
+      "F-R6-6 53-pin registry",
+      "a28 audit 6-arg tool fix",
+      "docs/parity_playthrough.md 770/768"
+    ]
+  },
+  "blocked_residuals": [
+    "PS4 console hardware execution (console 0/12 PENDING)",
+    "Live original Windows runtime capture (B_RUNTIME_CAPTURE)",
+    "B_BP_BYTECODE",
+    "B_RETRY_OPTION_BYTES",
+    "B_SHOW_GROWTH_LEFT"
+  ],
+  "verdict": "af2ddd78 host gates pass as claimed, but NOT safe to close as final without merging open fixes F-R6-1..F-R6-5 and re-running single pin regeneration/verification; combined branch 0acbc01a independently verified green for F1/F2-busted/F7/retry gating and still needs 5c0b84ec, a28 tool fix, registry expansion, fix12b tail, docs refresh."
+}

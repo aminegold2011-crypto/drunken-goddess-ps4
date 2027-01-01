@@ -1,0 +1,20 @@
+Probe v2 results (agent-23 lifecycle probe, 61 checks)
+- Repo tool updated on agent-23/help-fix12:
+  * RecordingPresentation overrides pop_coin_ui() (decoded AddCoinBattleWin sink, fix12a/a30).
+  * Rig::enter_ending() maps ending ids 1/2/other to StateIndex::Ending_01/Ending_02/Ending
+    and calls session.enter_state() (legacy MainGameSession::enter_ending removed by fix12d).
+  * f1/f2 expectations now require decoded script-body commands BEFORE script_completed
+    (integrated fix12a/a34/a46 behavior; confirmed by decoded a19 result trace and
+    original Kismet command bodies).
+- First raw run against fixed preview with pre-a34 expectations: 55/61 pass, 6 fail.
+  All 6 failures were the stale "after script_completed" inequalities/descriptions
+  (see probe_v2_stale_expectations_before_a34_fix.txt):
+    f1_f7_bustboth_t27: restart_after_script, draw_award_once_after_completion;
+    f2_bustbartender_t26 / _fam_already_won: draw_award_once_after_completion,
+    result_commands_after_script_completion (2 each).
+  In every case commands/awards executed once in the script body before
+  script_completed (restart_idx=9, victory_idx=5, completed_idx=11).
+- After correcting expectations to a34 order:
+  * fixed preview (af2 + 1dda000e overkill fix, build-a23-r6-final): 61/61 PASS.
+  * combined preview (origin/agent-2/help-fix12 0acbc01a, build-a23-r6-a2head):
+    61/61 PASS with the repo tool via tools/gameplay/fix12_lifecycle_probe/run_probe.ps1.

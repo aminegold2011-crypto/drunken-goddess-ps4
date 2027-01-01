@@ -1,0 +1,140 @@
+af2ddd78 (source 5cb71c28) defect source excerpts
+Original shipping exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+F-R6-1 IsFamOverkill player-busted gate missing
+Original: IsFamOverkill 0x144df26b0 returns false when playerStatus.byte[+0x120] != 0 (cmp byte ptr [rdx+0x120],0 @0x144df273c); bust sets [rsi+0x120]=1 @0x144daa3a2; CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill @0x144ded350 and skips +5*excess when false (je 0x144ded3a1).
+src/gameplay/scoring.cpp:2140:   // Recovered p07 U10: GetExcessAlcohol(Fam) clamps negative excess to 0;
+src/gameplay/scoring.cpp:2141:   // IsFamOverkill requires excess >= Rule.OverkillAlcoholMargin (+0xec, CDO 10)
+src/gameplay/scoring.cpp:2142:   // and playerStatus.byte_0x120 == 0 (world state, not a graphic option).
+src/gameplay/scoring.cpp:2143:   const rec::Rule rule;
+src/gameplay/scoring.cpp:2144:   JsonValue::Object fam_obj;
+src/gameplay/scoring.cpp:2145:   fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(intoxication));
+src/gameplay/scoring.cpp:2146:   fam_obj["alcohol_max"] = JsonValue::make_number(static_cast<double>(alcohol_max));
+src/gameplay/scoring.cpp:2147:   const JsonValue fam = JsonValue::make_object(std::move(fam_obj));
+src/gameplay/scoring.cpp:2148:   out.excess = static_cast<int>(rec::get_excess_alcohol(&fam));
+src/gameplay/scoring.cpp:2149:   out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
+src/gameplay/scoring.cpp:2150:   out.widget_text_key = "SYS_05BTN_ING_070";
+src/gameplay/scoring.cpp:2151:   JsonValue::Object status_obj;
+src/gameplay/scoring.cpp:2152:   status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+src/gameplay/scoring.cpp:2153:   const JsonValue status = JsonValue::make_object(std::move(status_obj));
+src/gameplay/scoring.cpp:2154:   const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
+src/gameplay/scoring.cpp:2155:   if (hooks.overkill_predicate) {
+src/gameplay/scoring.cpp:2156:     out.overkill = hooks.overkill_predicate(intoxication, alcohol_max, reference);
+src/gameplay/scoring.cpp:1882:     JsonValue::Object player_obj;
+src/gameplay/scoring.cpp:1883:     player_obj["alcohol"] = JsonValue::make_number(0.0);
+src/gameplay/scoring.cpp:1884:     const JsonValue player = JsonValue::make_object(std::move(player_obj));
+src/gameplay/scoring.cpp:1885:     const JsonValue level_multiplier;  // Null -> recovered default 2
+src/gameplay/scoring.cpp:1886:     JsonValue::Object status_obj;
+src/gameplay/scoring.cpp:1887:     status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+src/gameplay/scoring.cpp:1888:     const JsonValue status = JsonValue::make_object(std::move(status_obj));
+src/gameplay/scoring.cpp:1889:     const double fam_multiplier =
+src/gameplay/scoring.cpp:1890:         input.fam_rule_coin_multiplier > 0
+(scoring.h has no player_busted argument and scoring.cpp hardcodes status_obj["byte_0x120"] = 0.0; a16 audit on af2 = 26/40 checks, 14 FAIL)
+
+F-R6-2 Retry ResetProgressForNewGame gating missing
+Original ResetProgressForNewGame 0x144e106f0 early-returns when Blocked (+0x418/+0x419, 0x144e1072c), PendingToken (+0x1b0, 0x144e10773), ConsumedContinue (+0x1b6, 0x144e1082f), RestoredLastBattle (+0x1b4), or Challenge (+0x3f0 -> 0x144e10727 jmp 0x144e0e970). af2 calls reset unconditionally on Retry before projecting retry state:
+src/gameplay/main_game_session.cpp:2956:     if (retry) {
+src/gameplay/main_game_session.cpp:2957:         // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
+src/gameplay/main_game_session.cpp:2958:         // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
+src/gameplay/main_game_session.cpp:2959:         // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
+src/gameplay/main_game_session.cpp:2960:         // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
+src/gameplay/main_game_session.cpp:2961:         // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
+src/gameplay/main_game_session.cpp:2962:         ctx.record("gameover_retry", trace_state, sm.tick_index(),
+src/gameplay/main_game_session.cpp:2963:                    "On Retry WB_Choise right button fade_out_delay=" +
+src/gameplay/main_game_session.cpp:2964:                        std::to_string(layout.fade_out_delay_seconds) +
+src/gameplay/main_game_session.cpp:2965:                        " fade_out_choice=" +
+src/gameplay/main_game_session.cpp:2966:                        std::to_string(layout.fade_out_choice_seconds) +
+src/gameplay/main_game_session.cpp:2967:                        " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
+src/gameplay/main_game_session.cpp:2968:         ctx.progress->reset_progress_for_new_game();
+src/gameplay/main_game_session.cpp:2969:         ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
+src/gameplay/main_game_session.cpp:2970:                    "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+src/gameplay/main_game_session.cpp:2971:             if (ctx.retry_state && ctx.retry_state->engaged) {
+src/gameplay/main_game_session.cpp:2972:                 // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
+src/gameplay/main_game_session.cpp:2973:                 // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
+src/gameplay/main_game_session.cpp:2974:                 // then project the subsystem bytes read by
+src/gameplay/main_game_session.cpp:2975:                 // GetRetryOpenLevelOptions into the SessionContext mirrors.
+src/gameplay/main_game_session.cpp:2976:                 RetrySaveState& rs = *ctx.retry_state;
+src/gameplay/main_game_session.cpp:2977:                 rs.challenge_flag_3f0 =
+src/gameplay/main_game_session.cpp:2978:                     ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+src/gameplay/main_game_session.cpp:2979:                 rs.demo_build = ctx.retry_demo_build;
+src/gameplay/main_game_session.cpp:2980:                 const RetryResetResult retry_reset =
+src/gameplay/main_game_session.cpp:2981:                     rs.reset_progress_for_new_game();
+src/gameplay/main_game_session.cpp:2982:                 ctx.retry_continue_flag_1b7 = rs.byte_1b7;
+src/gameplay/main_game_session.cpp:2983:                 ctx.retry_block_flag_1d4 = rs.byte_1d4;
+src/gameplay/main_game_session.cpp:2984:                 ctx.retry_block_flag_1b5 = rs.byte_1b5;
+src/gameplay/main_game_session.cpp:2985:                 ctx.record("retry_reset_state", trace_state, sm.tick_index(),
+(a49 audit on af2 = 66/69 FAIL: source.apply_helper_present, source.rebuild_gate_found, source.header_comment_corrected)
+
+F-R6-3 Persist-failure truthfulness + int32 ending tokens
+a52 audit / original exe (agent-14 5c0b84ec) require persist() result to gate gameplay_progress_written_back and int32 parsing for ending IDs in saved tokens.
+src/ps4_app/runtime_engine.cpp:922:         dg::event_runtime::import_profile_save(
+src/ps4_app/runtime_engine.cpp:923:             *story_state, merged,
+src/ps4_app/runtime_engine.cpp:924:             dg::event_runtime::export_challenge_save(*story_state));
+src/ps4_app/runtime_engine.cpp:925:       }
+src/ps4_app/runtime_engine.cpp:926:       // RuntimeHooks::persist_profile -> PersistenceService::save_profile
+src/ps4_app/runtime_engine.cpp:927:       // -> profile.sav; returns true (no-op) when persistence is disabled,
+src/ps4_app/runtime_engine.cpp:928:       // sets status.last_error and returns false on a save failure.
+src/ps4_app/runtime_engine.cpp:929:       (void)search_runtime->persist();
+src/ps4_app/runtime_engine.cpp:930:       if (persistence) {
+src/ps4_app/runtime_engine.cpp:931:         status.has_game_save = persistence->has_game_save();
+src/ps4_app/runtime_engine.cpp:932:       }
+src/ps4_app/runtime_engine.cpp:933:       status.gameplay_progress_written_back = true;
+src/ps4_app/runtime_engine.cpp:934:       status.gameplay_persisted_has_won_against_fam =
+src/ps4_app/runtime_engine.cpp:935:           merged.has_won_against_fam;
+src/ps4_app/runtime_engine.cpp:936:       status.gameplay_persisted_achieved_ending_count =
+src/ps4_app/runtime_engine.cpp:937:           static_cast<int>(merged.achieved_ending_ids.size());
+src/ps4_app/runtime_engine.cpp:938:     }
+src/gameplay/search_runtime.cpp:12: 
+src/gameplay/search_runtime.cpp:13: constexpr int kMaxCounter = dg::save::kMaxGameplayCounter;
+src/gameplay/search_runtime.cpp:14: 
+src/gameplay/search_runtime.cpp:15: int clamp_int(int value, int lo, int hi) {
+src/gameplay/search_runtime.cpp:16:   if (value < lo) return lo;
+src/gameplay/search_runtime.cpp:17:   if (value > hi) return hi;
+src/gameplay/search_runtime.cpp:18:   return value;
+src/gameplay/search_runtime.cpp:19: }
+src/gameplay/search_runtime.cpp:20: 
+src/gameplay/search_runtime.cpp:21: double clamp_double(double value, double lo, double hi) {
+src/gameplay/search_runtime.cpp:22:   if (!std::isfinite(value)) return lo;
+src/gameplay/search_runtime.cpp:23:   if (value < lo) return lo;
+src/gameplay/search_runtime.cpp:24:   if (value > hi) return hi;
+src/gameplay/search_runtime.cpp:25:   return value;
+src/gameplay/search_runtime.cpp:26: }
+src/gameplay/search_runtime.cpp:27: 
+src/gameplay/search_runtime.cpp:28: // Canonical decimal token parser: digits only, value <= kMaxGameplayCounter.
+src/gameplay/search_runtime.cpp:29: bool parse_uint_token(const std::string& token, int& out) {
+src/gameplay/search_runtime.cpp:30:   if (token.empty()) return false;
+src/gameplay/search_runtime.cpp:31:   long long value = 0;
+src/gameplay/search_runtime.cpp:32:   for (const char c : token) {
+src/gameplay/search_runtime.cpp:33:     if (c < '0' || c > '9') return false;
+src/gameplay/search_runtime.cpp:34:     value = value * 10 + (c - '0');
+src/gameplay/search_runtime.cpp:35:     if (value > static_cast<long long>(kMaxCounter)) return false;
+src/gameplay/search_runtime.cpp:36:   }
+src/gameplay/search_runtime.cpp:37:   out = static_cast<int>(value);
+src/gameplay/search_runtime.cpp:38:   return true;
+src/gameplay/search_runtime.cpp:39: }
+src/gameplay/search_runtime.cpp:40: 
+
+F-R6-4 Per-launch endings counter (lifetime counter reported)
+src/ps4_app/runtime_engine.cpp:847:         // Record deduplicated newly achieved endings from RuntimeSaveService
+src/ps4_app/runtime_engine.cpp:848:         // (repeated achieve_ending ids / ids already in the loaded save are
+src/ps4_app/runtime_engine.cpp:849:         // not counted again; routed.count_kind("achieve_ending") is the raw
+src/ps4_app/runtime_engine.cpp:850:         // dispatched event count).
+src/ps4_app/runtime_engine.cpp:851:         const dg::event_runtime::RuntimeSaveService* runtime_save =
+src/ps4_app/runtime_engine.cpp:852:             event_router->runtime_save();
+src/ps4_app/runtime_engine.cpp:853:         status.gameplay_endings_recorded =
+src/ps4_app/runtime_engine.cpp:854:             runtime_save != nullptr
+src/ps4_app/runtime_engine.cpp:855:                 ? runtime_save->new_endings_recorded()
+src/ps4_app/runtime_engine.cpp:856:                 : routed.count_kind("achieve_ending");
+src/ps4_app/runtime_engine.cpp:857:         status.gameplay_ending_shows = routed.count_kind("show_ending");
+src/ps4_app/runtime_engine.cpp:858:         status.gameplay_ending_hides = routed.count_kind("hide_ending");
+src/ps4_app/runtime_engine.cpp:859:         status.gameplay_bgm_plays = routed.count_kind("play_bgm");
+(original AchieveEnding 0x144e051a0 dedups ids already in profile; RuntimeEngineStatus.gameplay_endings_recorded must be per-launch delta, not RuntimeSaveService::new_endings_recorded() lifetime counter; fix bf01ef18/f512a599 on origin/agent-2/help-fix12)
+
+F-R6-5 fix12b tail 2d999c83 not merged + stale docs parity_playthrough values
+docs/parity_playthrough.md:32: Record composition of the full trace (`769` records = header + `767` body +
+actual committed trace: 770 records = header 1 + body 768 (+ summary 1), 106429 bytes, sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+af2 tools/gameplay/check_duplicate_dg_tests.py exists: False
+
+F-R6-6 Pin registry coverage gap (tool/evidence only, not a behavior defect)
+af2 registry checks 40 pins; agent-28 225a358f / agent-36 cfd882e7 registry adds 9 entries -> 53 checked, 0 stale/missing on af2 build (verified using agent-28's tool copy). a9 bridge test/tool, p20 sha/records/body, a19 test pins become enforced.
+

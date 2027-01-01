@@ -1,0 +1,32 @@
+keys: ['probe', 'probe_version', 'generated_by', 'evidence', 'summary', 'scenarios']
+summary: {'checks': 61, 'passed': 55, 'failed': 6}
+scenarios type: dict
+SCENARIO f5_gameover dict ['question', 'before_state', 'after_state', 'checks', 'script_calls', 'event_log', 'trace']
+SCENARIO f7_ending_01 dict ['question', 'before_state', 'after_state', 'checks', 'script_calls', 'event_log', 'trace']
+SCENARIO f1_f7_bustboth_t27 dict ['question', 'before_state', 'after_state', 'checks', 'script_calls', 'event_log', 'trace']
+  FAIL restart_after_script 
+    expected: RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) (OnCompleted @275 -> K2_EndAbility @10; RestartMainGame is a decoded CS_Battle_Draw command) 
+    actual:   top=PlayDrinkToBoard script_completed_idx=11 restart_idx=9 
+    note:     
+  FAIL draw_award_once_after_completion 
+    expected: victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) 
+    actual:   victory_coin_count=1 victory_idx=5 completed_idx=11 add_coin_log=0 
+    note:     Original BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin; single award per command.
+SCENARIO f2_bustbartender_t26 dict ['question', 'before_state', 'after_state', 'checks', 'script_calls', 'event_log', 'trace']
+  FAIL result_award_once_after_completion 
+    expected: victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) 
+    actual:   victory_coin_count=1 victory_idx=8 completed_idx=16 add_coin_log=0 
+    note:     Original AddCoinBattleWin runs CalcVictoryCoinReward @56 -> AddCoin @136 once after Delay(0.5) @346; no timeline/curve is played.
+  FAIL result_commands_after_script_completion 
+    expected: script_command AddCoinBattleWin executes after script_completed 
+    actual:   completed_idx=16 addcoin_idx=7 
+    note:     
+SCENARIO f2_bustbartender_t26_fam_already_won dict ['question', 'before_state', 'after_state', 'checks', 'script_calls', 'event_log', 'trace']
+  FAIL result_award_once_after_completion 
+    expected: victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) 
+    actual:   victory_coin_count=1 victory_idx=8 completed_idx=15 add_coin_log=0 
+    note:     Original AddCoinBattleWin runs CalcVictoryCoinReward @56 -> AddCoin @136 once after Delay(0.5) @346; no timeline/curve is played.
+  FAIL result_commands_after_script_completion 
+    expected: script_command AddCoinBattleWin executes after script_completed 
+    actual:   completed_idx=15 addcoin_idx=7 
+    note:     

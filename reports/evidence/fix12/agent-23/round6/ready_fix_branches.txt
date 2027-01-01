@@ -1,0 +1,49 @@
+Ready helper fix branches / commits relative to owner af2ddd78 (2026-12-31/2026-01-01)
+
+origin/agent-2/help-fix12 @ 0acbc01a64... (head report commit; src/test commits e7997e22..dad6dbbf)
+  - bf01ef18: RuntimeEngineStatus.gameplay_endings_recorded per-launch delta of
+    RuntimeSaveService::new_endings_recorded (F-R6-4) + regression test.
+  - d7139bf0: IsFamOverkill player_busted (+0x120) gating cherry-picked from
+    agent-16 1a51af47 (F-R6-1) + adapted tests.
+  - dad6dbbf: ResetProgressForNewGame retry-branch gating cherry-picked from
+    agent-49 33532a05: apply_retry_save_state, gate rebuild_progress,
+    mark_fam_won after Challenge tail (F-R6-2) + regression test.
+  - 0acbc01a: round-5 report + evidence (r5/).
+  Independently built and verified by agent-23 on 2027-01-01:
+    build rc=0 673/673, ctest 205/205, session 71/71, pin audit 40/40 PASS,
+    a16 40/40, a49 72/72 PASS, probe v2 61/61, duplicate-DG_TEST guard PASS.
+  Still missing on this branch: agent-14 5c0b84ec (persist truthfulness + int32
+  ending tokens), a28 audit 6-arg tool fix, 53-pin registry expansion,
+  fix12b 2d999c83 guard/report tail, docs/parity_playthrough.md 769/767 -> 770/768.
+
+origin/agent-14/help-fix12a @ f0c19d23
+  - 5c0b84ec (parent 91579662): int32 ending token round-trip in
+    src/gameplay/search_runtime.cpp; persist-failure truthfulness in
+    src/ps4_app/runtime_engine.cpp; tests in test_fix12_agent9_saved_progress_bridge.cpp;
+    a52 audit update. Needs cherry-pick onto final tree (not built by agent-23;
+    defect sites independently confirmed on af2).
+
+origin/agent-5/help-fix12 @ 22580657 (8ae514fa)
+  - IsFamOverkill player-busted fix + fix12a_agent28_abort_callback_audit.py
+    6-arg GameOver compatibility. Agent-23 copied only the fixed a28 tool onto
+    af2 and verified 45/45 PASS (was 44/45 with stale 5-arg expectation).
+
+origin/agent-36/help-fix12 @ cfd882e7
+  - af2 + overkill fix + fixed a28 6-arg audit + pin registry +9 entries.
+
+origin/agent-28/help-fix12a @ 225a358f
+  - overkill round-4 work + 53-pin registry (verified by copying its
+    fix12_pin_consistency_audit.py onto af2 build: 53 checked, 0 stale/missing,
+    3/3 artifacts OK). Branch is based on older base and has large tree diffs;
+    prefer cherry-picking the registry/tool commits.
+
+origin/agent-49/help-fix12 @ 33532a05
+  - retry-reset gating + exe audit tool/evidence + a9 attribution + preview
+    pins; based on older base 18fc2407, already ported onto af2 by agent-2 as
+    dad6dbbf (verified).
+
+origin/agent-20/fix12 tail (fix12b) 2d999c83
+  - tools/gameplay/check_duplicate_dg_tests.py + fix12b report corrections.
+    Tool independently run on af2: files_scanned=143 total_tests=459
+    distinct_names=459 duplicates=0 RESULT PASS; on combined preview:
+    files_scanned=143 total_tests=462 distinct_names=462 duplicates=0 PASS.

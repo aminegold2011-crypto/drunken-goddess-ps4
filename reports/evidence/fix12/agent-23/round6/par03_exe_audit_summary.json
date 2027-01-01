@@ -1,0 +1,120 @@
+{
+  "schema": "dgps4.par03.independent-exe-audit.v1",
+  "task": "par03",
+  "row": "P03-E",
+  "owner": "agent-60",
+  "pinned_candidate": "origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_bytes": 151393064,
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "vaddr": 4096,
+        "vsize": 110033836,
+        "rawptr": 1536,
+        "rawsize": 110033920
+      },
+      {
+        "name": ".rdata",
+        "vaddr": 110039040,
+        "vsize": 30649836,
+        "rawptr": 110035456,
+        "rawsize": 30649856
+      },
+      {
+        "name": ".data",
+        "vaddr": 140689408,
+        "vsize": 5535976,
+        "rawptr": 140685312,
+        "rawsize": 1881600
+      },
+      {
+        "name": ".pdata",
+        "vaddr": 146227200,
+        "vsize": 5503500,
+        "rawptr": 142566912,
+        "rawsize": 5504000
+      },
+      {
+        "name": ".msvcjmc",
+        "vaddr": 151732224,
+        "vsize": 8,
+        "rawptr": 148070912,
+        "rawsize": 512
+      },
+      {
+        "name": "_RDATA",
+        "vaddr": 151736320,
+        "vsize": 381968,
+        "rawptr": 148071424,
+        "rawsize": 382464
+      },
+      {
+        "name": ".rsrc",
+        "vaddr": 152121344,
+        "vsize": 575212,
+        "rawptr": 148453888,
+        "rawsize": 575488
+      },
+      {
+        "name": ".reloc",
+        "vaddr": 152698880,
+        "vsize": 2347544,
+        "rawptr": 149029376,
+        "rawsize": 2348032
+      }
+    ]
+  },
+  "summary": {
+    "checks_total": 216,
+    "checks_passed": 216,
+    "checks_failed": 0,
+    "by_group": {
+      "exe_identity": {
+        "total": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "rodata": {
+        "total": 31,
+        "pass": 31,
+        "fail": 0
+      },
+      "fresh_data_hash": {
+        "total": 24,
+        "pass": 24,
+        "fail": 0
+      },
+      "source_of_truth": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "cooked_data": {
+        "total": 93,
+        "pass": 93,
+        "fail": 0
+      },
+      "candidate_metadata": {
+        "total": 17,
+        "pass": 17,
+        "fail": 0
+      },
+      "instruction_anchor": {
+        "total": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "defect_anchor": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    "verdict": "PASS"
+  },
+  "failures": []
+}

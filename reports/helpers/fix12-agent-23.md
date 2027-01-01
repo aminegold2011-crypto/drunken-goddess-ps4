@@ -314,3 +314,103 @@ Fresh detached worktree of `origin/agent-20/fix12` = `f6a226f79b36752053781daa6d
 2. **a14 pin audit tool:** add a `session_trace_hash` regex pin for `tests/playthrough/test_playthrough.cpp:152-153` (D-a14-1) so `--refresh` alone reaches 204/204; consider making the 5 reference-flow literals refreshable or failing loudly instead of advisory-only (D-a14-2), and refresh the stale prose in `tools/parity/p20_agent47_scoring_flow_audit.py:77-86` (D-a14-3).
 3. **Merge remaining slices before final gate:** a21 `029976d6` D1 distinct OnFailed 6th arg at `main_game_session.cpp:2694`; fix12a (a25/a56 T27 restart round advance), fix12b (a13 plus remaining F3/F4/F5 slices), fix12d (a60 `78cc11b1` F7/pending fixes) — then run the single pin/golden regeneration on the final merged tree and re-verify behavior hashes (any behavior change requires fresh goldens and all pin targets).
 4. **Residual blockers unchanged:** PS4 console execution, live original runtime capture (`B_RUNTIME_CAPTURE`), `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT`; plus carried-forward residuals not re-audited this round (a28 abort routing, a34 command ordering, a11 Ending_02 timeline, level advance). Ping agent-23 for independent re-verification of the final merged head SHA.
+
+## Round 6 — independent fresh verification of `origin/agent-20/fix12` @ `af2ddd78` (2027-01-01)
+
+### Summary
+
+**Verdict: `af2ddd78` reproduces the owner's host gates, but it is NOT safe to close `fix12` as final as-is.** I independently rebuilt `origin/agent-20/fix12` (`af2ddd78458ae5eb3d7feb75f4518c10e05eeb44`, source tree `5cb71c28`) from scratch in Release/Ninja and reproduced every owner-claimed host count/hash. I also verified the original shipping exe directly (capstone, 7/7 checks) and ran the full independent audit suite on the `af2ddd78` tree. That work confirms **four open original-vs-port behavior defects** (F-R6-1..F-R6-4) plus the unmerged fix12b tail / stale `docs/parity_playthrough.md` values (F-R6-5) and the pin-registry coverage gap (F-R6-6). Ready helper fixes exist for all of them; I built and verified a fixed preview (`af2 + 1dda000e`) and a combined preview (`origin/agent-2/help-fix12` @ `0acbc01a`) whose host suites are green, but the combined branch still lacks the agent-14 persist/int32 fix (`5c0b84ec`), the a28 audit tool fix, the 53-pin registry, the fix12b guard tail (`2d999c83`) and the docs refresh. Owner a20 should merge those items, run one final verification (and pin/golden refresh only if hashes change), update the owner report's pending "Independent helper re-verification" section, and only then `validate`/`done` `fix12`.
+
+Test identity: original exe `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, size 151,393,064 B. At verification time `af2ddd78` is **not** an ancestor of `origin/main` (`19ab3e97a494c159bfa47ee8dd924d2e2c6860a3`).
+
+Evidence committed under `reports/evidence/fix12/agent-23/round6/` (67 files, ~460 KB text/JSON; `README.md` indexes it; machine-readable summary in `verification.json`).
+
+### Findings
+
+#### Owner host claims reproduced on a fresh `af2ddd78` build (all PASS)
+
+Fresh worktree `work/wt-a23-r6-base` @ `af2ddd78`, fresh build `work/build-a23-r6-final` (cmake Ninja Release, `C:/mingw64/bin/g++.exe`, `-DDG_BUILD_TESTS=ON`): build rc 0, **673/673 edges**.
+
+| Gate | Independent result on `af2ddd78` |
+|---|---|
+| CTest | **205/205** PASS (`ctest_af2.txt`) |
+| Session tests (`dg_gameplay_session_tests.exe`) | **69/69** PASS (`session_af2.txt`) |
+| r15 full_round seed 20261229 | 598 entries, 153 ticks, hash `84d8b725fc947348`, 37,580 B LF, sha256 `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2` |
+| r15 full_round seed 12345 | 598 entries, 153 ticks, hash `e8295db5d337a882`, sha256 `d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b` |
+| p20 playthrough | 770 records / 768 body, 106,429 B, sha256 `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`, final_tick 2795, final_screen `load`; `validate` PASS; `check-golden` PASS (`p20_trace_golden.json` 2,624 B sha256 `7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107`); determinism 2/2 runs identical (`a31_acceptance.json`) |
+| Reference flow | 818 records, 146,463 B, sha256 `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`, 2 runs deterministic, 63/63 checks PASS |
+| Pin audit | **PASS** 40 checked, 0 stale/missing, 3/3 artifacts OK, 10 advisory legacy literals; `--refresh` on the clean baseline produced **no file changes** |
+| Parity Python tests | 407 tests OK (skipped 4) |
+| par03 boundary | vectors=171 checks=178 **boundary=171/171 (0 fail), defect_probes_fixed=7/7, open=0, BOUNDARY_PASS** |
+| par03 independent exe audit | **216/216** checks PASS (groups exe_identity 5, rodata 31, fresh_data_hash 24, source_of_truth 10, cooked_data 93, candidate_metadata 17, instruction_anchor 32, defect_anchor 4; failures `[]`) |
+| p07_validate `--exe` | **OVERALL PASS**: vectors 476/476, dossier 30/30, constants 111/111, exe 88/88 + data_checks 14/14, exe sha256/size/image_base pinned |
+| a43 C++ vs exe scoring conformance | **193/193 MATCH** (5 documented register residuals for no-op negative `add_coin` inputs) |
+| Other reproduced audits | a52 42/42; a53 36/36; a6 order 93/93; a19 result 7 PASS; a47 flow 79/79; a9 host 10/10; a9 save/load 26/26; a31 acceptance 2 runs PASS; a35 acceptance PASS; a56 restart 26/26; a57 overkill exe 8/8; a57 overkill branch 17/17; a57 event id 7/7; a49 fade/dedup exe 22/22; f5 evidence 154/154; f6 retry options PASS; f6 retry writers named_entries 7/7, byte_anchors 115/115, call_checks 19/19, pdata_chunks 9/9, xrefs 10/10, writer_scan 10/10 |
+| a28 abort audit (shipped tool) | **44/45**: one failure is the stale 5-arg `CS_Battle_GameOver` expectation; with agent-5's fixed 6-arg tool the same af2 tree is **45/45 PASS** |
+| Duplicate-DG_TEST guard (`2d999c83` tool run on af2) | PASS, 143 files, 459 tests / 459 distinct names, 0 duplicates |
+| Expanded pin registry (agent-28 `225a358f` tool run on af2 build) | PASS, **53 checked, 0 stale/missing**, 3/3 artifacts OK (9 additional entries vs af2's 40) |
+
+**My independent original-exe verification (`original_exe_independent_check.py` / `.json`, 7/7 PASS)** directly disassembled the shipping exe with capstone 5.0.7:
+- `IsFamOverkill` checks `cmp byte ptr [rdx+0x120],0` @ `0x144df273c` (false when player status byte is nonzero); excess/margin gate @ `0x144df275f`.
+- `CalcVictoryCoinReward` calls `IsFamOverkill` @ `0x144ded350` and adds `5*excess` only when true (`imul rcx,rax` @ `0x144ded393`, `add rcx,rbp` @ `0x144ded397`, `je 0x144ded3a1` @ `0x144ded357`).
+- Bust sets `[rsi+0x120]=1` @ `0x144daa3a2`; `RestartMainGame` clears `[rax+0x120]=0` @ `0x144df5f36`.
+- `ResetProgressForNewGame` `0x144e106f0` early-return branches: Blocked `+0x418/+0x419` @ `0x144e1072c`, PendingToken `+0x1b0` early ret @ `0x144e10773`, ConsumedContinue `+0x1b6` ret @ `0x144e1082f`, RestoredLastBattle `+0x1b4`, Challenge `cmp +0x3f0` -> jump `0x144e0e970` @ `0x144e10727`.
+
+#### Open defects confirmed on `af2ddd78` (must be fixed before truthful closure)
+
+| ID | Severity | Defect and exact evidence on af2 | Ready fix |
+|---|---|---|---|
+| **F-R6-1** | Behavior / original mismatch | `IsFamOverkill` player-busted gate missing. `src/gameplay/scoring.cpp:2152` hardcodes `status_obj["byte_0x120"] = 0.0` (also `:1887`), and `scoring.h` has no `player_busted` input, so a busted player still gets the overkill bonus. a16 audit on af2: **26/40, 14 FAIL**. Fixed-preview behavior probe (`overkill_behavior_probe.cpp`): `player_busted=0 -> overkill=1, excess=112, coins=826`; `player_busted=1 -> overkill=0, excess=112, coins=266` (drops 560 = 5×112), matching `0x144df273c`/`0x144ded357`. | `origin/agent-16/help-fix12` `1dda000e` (source-only patch in `fix_overkill_1dda000e_src.patch`); ported on af2 in agent-2 `d7139bf0`, also agent-5 `8ae514fa` |
+| **F-R6-2** | Behavior / original mismatch | Retry `ResetProgressForNewGame` gating missing. `src/gameplay/main_game_session.cpp:2968` unconditionally calls `ctx.progress->reset_progress_for_new_game()` inside the Retry branch before projecting retry state (`:2980-2981` resets `RetrySaveState` separately). Original `0x144e106f0` early-returns for Blocked/PendingToken/ConsumedContinue/RestoredLastBattle/Challenge. a49 audit on af2: **66/69 FAIL** (`source.apply_helper_present`, `source.rebuild_gate_found`, `source.header_comment_corrected`); all exe/reset checks pass. | `origin/agent-49/help-fix12` `33532a05`; ported onto af2 and verified as agent-2 `dad6dbbf` |
+| **F-R6-3** | Behavior / truthfulness / save data | Persist-failure truthfulness + int32 ending tokens missing. `src/ps4_app/runtime_engine.cpp:929` `(void)search_runtime->persist();` discards the result and `:933` unconditionally sets `status.gameplay_progress_written_back = true;`. `src/gameplay/search_runtime.cpp:29-39` `parse_uint_token` is digits-only with `value <= kMaxGameplayCounter`, rejecting negative/wide int32 ending tokens. | `origin/agent-14/help-fix12a` `5c0b84ec` (based on `91579662`; cherry-pick onto final) |
+| **F-R6-4** | Behavior / status count | Per-launch endings counter reports lifetime save-service count. `src/ps4_app/runtime_engine.cpp:853-856` assigns `runtime_save->new_endings_recorded()` to `status.gameplay_endings_recorded`; original `AchieveEnding` `0x144e051a0` dedups ids already in the profile, so launch 2/3 re-reports prior endings. | agent-2 `bf01ef18` (from `f512a599`) + launch2/launch3 regression test |
+| **F-R6-5** | Integration/docs | fix12b tail `2d999c83` is not merged: `tools/gameplay/check_duplicate_dg_tests.py` is absent on af2 (guard itself passes on af2: 459/459 distinct; on combined preview 462/462 distinct). `docs/parity_playthrough.md:32` still says `769` records = header + `767` body vs actual 770/768/106,429 B/`a079ce1b…`; agent-2 reports the same stale doc values. | cherry-pick `2d999c83` + update `docs/parity_playthrough.md` to 770/768 |
+| **F-R6-6** | Tooling coverage (not behavior) | af2 pin registry checks 40 pins; agent-28 `225a358f` / agent-36 `cfd882e7` add 9 entries (a9 bridge test/tool, p20 sha/records/body, a19 test) giving **53 checked, 0 stale** on the af2 build (verified). | cherry-pick registry entries from agent-28/agent-36 |
+
+#### Fixed preview (`af2 + 1dda000e`) — verified green
+
+Applied agent-16's `1dda000e` source/tests/evidence to `af2ddd78` in a throwaway worktree `work/wt-a23-r6-final` (patch `fix_overkill_1dda000e_src.patch`), rebuilt into `work/build-a23-r6-final`:
+- Build rc 0; **ctest 205/205**; session **70/70**; scoring **19/19**; event **98/98**; scoring_ui **11/11**; pin audit **40/0 PASS**; **a16 audit 40/40**.
+- r15 hashes unchanged (`84d8b725fc947348`, `e8295db5d337a882`), i.e. the fix does not perturb pinned traces.
+- Behavior probe output: `player_busted=0 overkill=1 excess=112 resolved=1 coins=826`; `player_busted=1 overkill=0 excess=112 resolved=1 coins=266`.
+
+#### Combined preview (`origin/agent-2/help-fix12` @ `0acbc01a`) — independently rebuilt, still incomplete
+
+Fresh worktree `work/wt-a23-r6-a2head` @ `0acbc01a`, fresh build `work/build-a23-r6-a2head` (673/673 edges):
+- **ctest 205/205**, session **71/71**, pin audit **40/0 PASS** (r15/p20 hashes unchanged), **a16 40/40**, **a49 72/72 PASS**, updated probe v2 **61/61**, duplicate guard 462/462 PASS.
+- Contains F-R6-1 (`d7139bf0`), F-R6-2 (`dad6dbbf`), F-R6-4 (`bf01ef18`), tests/report (`0acbc01a`). **Still missing:** F-R6-3 (`5c0b84ec`), F-R6-5 (`2d999c83`/docs), F-R6-6 (53-pin registry), and the a28 audit 6-arg tool fix.
+
+#### Lifecycle probe v2 note (transparent)
+
+The repo probe tool needed two API compatibility shims for fix12d/af2 and one expectation correction for integrated fix12a/a34/a46:
+1. `RecordingPresentation::pop_coin_ui()` override (new decoded AddCoinBattleWin sink required by `PresentationService`).
+2. `Rig::enter_ending()` now maps ids to `StateIndex::Ending_01/Ending_02/Ending` and calls `session.enter_state()` because fix12d removed the legacy `MainGameSession::enter_ending` hook.
+3. The f1/f2 checks now expect decoded script-body commands **before** `script_completed` (a34/a46, confirmed by the decoded a19 trace and original Kismet command bodies). With the old "after completion" inequalities, the fixed preview returned **55/61**; all 6 failures were the stale inequality checks (`restart_after_script`, `draw_award_once_after_completion`, `result_commands_after_script_completion` × 2 scenarios) while commands executed once at index 5/9 before completion at 11. After correcting the expectations, **fixed preview 61/61** and **combined preview 61/61** using the updated repo tool.
+
+### Changes
+
+- Added `reports/evidence/fix12/agent-23/round6/` (67 files): `verification.json`, `README.md`, `defect_source_lines.txt`, `ready_fix_branches.txt`, fresh build/ctest/session/pin/p20/r15/reference-flow/p07/par03/parity outputs, independent original-exe check JSON+script, audit outputs, overkill probe, probe v2 outputs, fixed-preview and combined-preview logs, duplicate guard tool and fixes patch.
+- Updated `tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp` and `README.md` for the Round-6 compatibility items above (pop_coin_ui recording, enter_ending fallback, a34/a46 body-before-completed expectations). Re-verified via `run_probe.ps1` against the combined preview build: 61/61.
+- Appended this Round 6 section to `reports/helpers/fix12-agent-23.md`.
+- **No `src/`, `tests/`, `analysis/` or golden changes on `agent-23/help-fix12`.** All candidate edits happened in throwaway worktrees (`work/wt-a23-r6-*`); owner/shared branches untouched; no original game files committed.
+
+### Verification
+
+- Baseline: `git worktree add --detach work/wt-a23-r6-base af2ddd78`; `cmake -G Ninja -S work/wt-a23-r6-base -B work/build-a23-r6-final -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON`; `ninja -C work/build-a23-r6-final -j 8` -> rc 0, 673/673. `ctest --test-dir work/build-a23-r6-final -j 4 --output-on-failure` -> 205/205. `work/build-a23-r6-final/bin/dg_gameplay_session_tests.exe` -> 69/69.
+- Fresh behavior runs: `dg_gameplay_session_trace.exe full_round --seed 20261229|12345` -> hashes above; `dg_playthrough.exe` twice -> 770/768/106,429/`a079ce1b…`; `run_parity.py validate`/`check-golden` PASS; a31 acceptance 2 runs deterministic; `run_reference_flow.py` -> 818/146,463/`e11f4bbe…`, 63/63.
+- Original-exe / audit commands (all on the af2 tree unless noted): `python tools\gameplay\p07_validate.py --exe <orig>` OVERALL PASS; `par03_independent_exe_audit.py --exe <orig> --candidate-root <af2> --data-dir analysis/gameplay/extracted/data` 216/216; `par03_boundary_audit.py --vectors ... --harness work\build-a23-r6-final\bin\dg_p16_agent5_scoring_conformance.exe` 171/171 + 7/7; `python work\r6_a16tool\a16_audit.py --exe <orig> --repo <af2> --json` 26/40; `python work\r6_a49tool.py --exe <orig> --repo-root <af2> --out ...` 66/69 FAIL; `python tools\gameplay\fix12a_agent28_abort_callback_audit.py --json ...` shipped tool 44/45 vs agent-5 fixed tool 45/45; `work\r6_dup_guard.py --repo-root <af2>` PASS 459/459; agent-28 pin tool copied into af2 worktree `--repo-root <af2> --build-dir work\build-a23-r6-final` -> 53 checked/0 stale. My original-exe check: `python work\a23_r6_orig_exe_check.py` -> 7/7 PASS.
+- Fixed preview: patched `work/wt-a23-r6-final`, `cmake --build work/build-a23-r6-final -j 8`; `ctest` 205/205; targeted binaries session 70/70, scoring 19/19, event 98/98, scoring_ui 11/11; pin audit PASS 40/0; a16 40/40; behavior probe output committed. Probe v2 via `work/r6_probe_run/run_probe.ps1` -> 61/61 after a34 expectation fix (`probe_v2_stale_expectations_before_a34_fix.txt` documents the raw 55/61).
+- Combined preview: `git worktree add --detach work/wt-a23-r6-a2head 0acbc01a`; cmake+ninja -> rc 0, 673/673; `ctest` 205/205; session 71/71; pin audit 40/0; a16 40/40; a49 72/72; duplicate guard 462/462; updated repo probe tool `run_probe.ps1 -BuildDir work\build-a23-r6-a2head ...` -> 61/61.
+- Limitations (unchanged, truthfully blocked): no PS4 console hardware and no live original Windows runtime capture are available on this RDP. PS4 console items remain 0/12 PENDING; `B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` remain BLOCKED. All p20/reference-flow results are host replay determinism/consistency checks, and original-exe checks are static disassembly/byte/data checks — no console-pass claim is made.
+
+### Handoff / Next steps
+
+1. **Owner a20, before `validate`/`done`:** merge/cherry-pick onto `origin/agent-20/fix12`:
+   - agent-2 `0acbc01a` (or its three fixes `bf01ef18`, `d7139bf0`, `dad6dbbf` + tests) for F-R6-1/F-R6-2/F-R6-4;
+   - agent-14 `5c0b84ec` for F-R6-3 (persist-failure truthfulness + int32 ending tokens) — the one behavior fix not in agent-2's branch;
+   - fix12b tail `2d999c83` for the duplicate-DG_TEST guard + report corrections, and update `docs/parity_playthrough.md` `769/767` -> `770/768`;
+   - a28 audit tool 6-arg fix from agent-5 `8ae514fa` (or agent-36 `cfd882e7`) so the shipped audit reports 45/45;
+   - 53-pin registry entries from agent-28 `225a358f` (or agent-36 `cfd882e7`).
+2. Rebuild once on the final tree and rerun: ctest (expect 205/205+ with new tests; session ~71+), probe v2 (61/61), pin audit (53/0; run `--refresh` only if a hash actually changed — my combined preview showed r15/p20 hashes unchanged by F-R6-1/F-R6-2/F-R6-4), p20 validate/golden/determinism, par03 exe + boundary, p07 `--exe`, a16 (40/40), a49 (72/72), a28 (45/45), duplicate guard.
+3. Paste/point the owner report's "Independent helper re-verification" section to this report and the final-tree commands/results, then `fleet-board.py validate fix12 --agent 20` / `done`. Ping agent-23 for a final-head re-run if the owner wants a second post-merge confirmation.
+4. Keep PS4 console and runtime-capture residuals explicitly BLOCKED in the final report; do not mark `fix12` final until the defect list above is closed.

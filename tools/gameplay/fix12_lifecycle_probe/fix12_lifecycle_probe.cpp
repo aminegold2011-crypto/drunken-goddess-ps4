@@ -280,6 +280,10 @@ public:
         inner_->out_coin_ui(widget);
     }
 #endif
+    void pop_coin_ui(std::string_view widget) override {
+        log_->add("presentation.pop_coin_ui:" + std::string(widget));
+        inner_->pop_coin_ui(widget);
+    }
     void set_text(std::string_view target, std::string_view value) override {
         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
         inner_->set_text(target, value);
@@ -400,7 +404,11 @@ struct Rig {
     }
 
     void enter_ending(int id) {
-        session.enter_ending(machine, id);
+        // fix12d: legacy enter_ending hook removed; push the matching state.
+        const StateIndex index = id == 1 ? StateIndex::Ending_01
+                               : id == 2 ? StateIndex::Ending_02
+                                         : StateIndex::Ending;
+        session.enter_state(machine, index);
         step();
     }
 
@@ -700,7 +708,9 @@ Scenario probe_bustboth() {
     if (transition_start_idx >= 0 && (restart_idx < 0 || transition_start_idx < restart_idx)) {
         restart_idx = transition_start_idx;
     }
-    const bool restart_after = restart_idx >= 0 && completed_idx >= 0 && restart_idx > completed_idx;
+    // a34/a46 fix (original evidence): decoded body commands execute BEFORE
+    // script_completed; RestartMainGame is a CS_Battle_Draw body command.
+    const bool restart_after = restart_idx >= 0 && completed_idx >= 0 && restart_idx < completed_idx;
     const int coin_after = rig.progress->coin();
     sc.after_state = rig.top_state();
     const int victory_count = trace_count(ctx, "victory_coin");
@@ -744,8 +754,8 @@ Scenario probe_bustboth() {
               hide_coin_after,
               "Same runner limitation as draw_coin_award_after_script (see note there).");
     add_check(sc, "restart_after_script",
-              "RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) "
-              "(OnCompleted @275 -> K2_EndAbility @10; RestartMainGame is a decoded CS_Battle_Draw command)",
+              "RestartMainGame -> Start reached during script body before script_completed(CS_Battle_Draw) "
+              "(a34/a46: decoded commands execute before script_completed; RestartMainGame is a CS_Battle_Draw command)",
               "top=" + sc.after_state + " script_completed_idx=" + std::to_string(completed_idx) +
                   " restart_idx=" + std::to_string(restart_idx),
               restart_after);
@@ -756,7 +766,8 @@ Scenario probe_bustboth() {
                   std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
                   " add_coin_log=" + std::to_string(add_coin_log_count),
               victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
-                  victory_idx > completed_idx,
+                  victory_idx < completed_idx,
+              "a34/a46: decoded body commands run before script_completed. "
               "Original BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI -> Delay(0.5) -> "
               "CalcVictoryCoinReward -> AddCoin; single award per command.");
     add_check(sc, "draw_no_win_itemdrop_sequence",
@@ -946,14 +957,15 @@ Scenario probe_bustbartender(bool initial_fam_won) {
                   std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
                   " add_coin_log=" + std::to_string(add_coin_log_count),
               victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
-                  victory_idx > completed_idx,
+                  victory_idx < completed_idx,
+              "a34/a46: decoded body commands run before script_completed. "
               "Original AddCoinBattleWin runs CalcVictoryCoinReward @56 -> AddCoin @136 once "
               "after Delay(0.5) @346; no timeline/curve is played.");
     add_check(sc, "result_commands_after_script_completion",
-              "script_command AddCoinBattleWin executes after script_completed",
+              "script_command AddCoinBattleWin executes in script body before script_completed (a34/a46)",
               "completed_idx=" + std::to_string(completed_idx) + " addcoin_idx=" +
                   std::to_string(add_cmd_idx),
-              completed_idx >= 0 && add_cmd_idx > completed_idx);
+              completed_idx >= 0 && add_cmd_idx >= 0 && add_cmd_idx < completed_idx);
     add_check(sc, "result_no_win_itemdrop_sequence",
               "play_sequence containing WinItemDrop count==0 "
               "(CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758)",

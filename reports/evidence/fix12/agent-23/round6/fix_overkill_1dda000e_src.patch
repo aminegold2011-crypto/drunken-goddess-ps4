@@ -1,0 +1,242 @@
+diff --git a/src/event_runtime/include/dg/event_runtime/condition_providers.hpp b/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
+index 74068360..1426db45 100644
+--- a/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
++++ b/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
+@@ -330,7 +330,8 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
+ // Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
+ bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
+                         int fam_alcohol_max,
+-                        const gameplay::scoring::ScoringHooks& hooks = {});
++                        const gameplay::scoring::ScoringHooks& hooks = {},
++                        bool player_busted = false);
+ 
+ // Computes integer fam alcohol percent and optional required threshold.
+ void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,
+diff --git a/src/event_runtime/include/dg/event_runtime/event_router.hpp b/src/event_runtime/include/dg/event_runtime/event_router.hpp
+index ce4ac606..061f315a 100644
+--- a/src/event_runtime/include/dg/event_runtime/event_router.hpp
++++ b/src/event_runtime/include/dg/event_runtime/event_router.hpp
+@@ -256,7 +256,8 @@ class RuntimeGameplayService final : public GameplayService {
+   // BCS_ChobiCondition_FamOverkill reflects the current battle round.
+   // Returns the evaluated predicate.
+   bool apply_battle_overkill(int fam_intoxication, int fam_alcohol_max,
+-                             const gameplay::scoring::ScoringHooks& hooks = {});
++                             const gameplay::scoring::ScoringHooks& hooks = {},
++                             bool player_busted = false);
+   const std::vector<std::string>& applied() const { return applied_; }
+   const std::vector<story::OutputEvent>& events() const { return events_; }
+   int count_kind(std::string_view kind) const;
+diff --git a/src/event_runtime/src/condition_providers.cpp b/src/event_runtime/src/condition_providers.cpp
+index 3e8bcee6..ff9ef0ab 100644
+--- a/src/event_runtime/src/condition_providers.cpp
++++ b/src/event_runtime/src/condition_providers.cpp
+@@ -571,10 +571,11 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
+ 
+ bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
+                         int fam_alcohol_max,
+-                        const gameplay::scoring::ScoringHooks& hooks) {
++                        const gameplay::scoring::ScoringHooks& hooks,
++                        bool player_busted) {
+   const gameplay::scoring::OverkillEvaluation evaluation =
+       gameplay::scoring::evaluate_overkill(fam_intoxication, fam_alcohol_max,
+-                                           hooks);
++                                           hooks, player_busted);
+   state.battle.fam_overkill = evaluation.overkill;
+   return evaluation.overkill;
+ }
+diff --git a/src/event_runtime/src/event_router.cpp b/src/event_runtime/src/event_router.cpp
+index f1dd2f05..e9a69c16 100644
+--- a/src/event_runtime/src/event_router.cpp
++++ b/src/event_runtime/src/event_router.cpp
+@@ -602,8 +602,9 @@ void RuntimeGameplayService::on_gameplay_event(
+ 
+ bool RuntimeGameplayService::apply_battle_overkill(
+     int fam_intoxication, int fam_alcohol_max,
+-    const gameplay::scoring::ScoringHooks& hooks) {
+-  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks);
++    const gameplay::scoring::ScoringHooks& hooks, bool player_busted) {
++  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks,
++                            player_busted);
+ }
+ 
+ int RuntimeGameplayService::count_kind(std::string_view kind) const {
+diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
+index 41ae992a..d0889239 100644
+--- a/src/gameplay/main_game_session.cpp
++++ b/src/gameplay/main_game_session.cpp
+@@ -2182,6 +2182,13 @@ public:
+         ctx.player_alcohol_max = fam_app.state.player_alcohol_max;
+         ctx.fam_intoxication = fam_app.state.fam_intoxication;
+         ctx.fam_alcohol_max = fam_app.state.fam_alcohol_max;
++        // Original IsFamOverkill 0x144df26b0 reads the live player status byte
++        // (+0x120, set to 1 by drink_apply on bust), so resolve the bust flags
++        // before evaluating overkill and publish them for observer callbacks.
++        const bool player_busted = is_bust_outcome(player_app.outcome);
++        const bool fam_busted = is_bust_outcome(fam_app.outcome);
++        ctx.last_player_busted = player_busted;
++        ctx.last_fam_busted = fam_busted;
+         ctx.record("drink", name(), sm.tick_index(),
+                    "actor=Player drink=" + std::to_string(player_drink) +
+                        " delta=" + std::to_string(player_res.delta) +
+@@ -2199,9 +2206,11 @@ public:
+         // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
+         // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
+         // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
+-        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
++        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)), and only
++        // while the Player status byte +0x120 is 0 (not busted).
+         const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
+-            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
++            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
++            player_busted);
+         ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
+         ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
+         ctx.record("overkill", name(), sm.tick_index(),
+@@ -2239,10 +2248,6 @@ public:
+             ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
+         }
+         ctx.cheer_count += 1;
+-        const bool player_busted = is_bust_outcome(player_app.outcome);
+-        const bool fam_busted = is_bust_outcome(fam_app.outcome);
+-        ctx.last_player_busted = player_busted;
+-        ctx.last_fam_busted = fam_busted;
+         ctx.record("busted_select", name(), sm.tick_index(),
+                    "isBustedPlayer=" + bool_text(player_busted) +
+                        " isBustedBartender=" + bool_text(fam_busted));
+@@ -2526,6 +2531,9 @@ scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& c
+     input.game_level_index = ctx.game_level_index;
+     input.player_level = ctx.progress->player_level();
+     input.overkill_excess = ctx.overkill_excess;
++    // Live playerStatus.byte[+0x120]: a busted Player suppresses IsFamOverkill
++    // in CalcVictoryCoinReward 0x144ded2b0 (0x144ded350 call site).
++    input.player_busted = ctx.last_player_busted;
+     input.difficulty = ctx.progress->difficulty();
+     // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
+     // replaces bar::describe_fam_rule on the default session path.
+@@ -3915,7 +3923,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                 const SessionContext& ctx) {
+                 dg::event_runtime::apply_fam_overkill(
+                     story_runner->condition_state(), ctx.fam_intoxication,
+-                    ctx.fam_alcohol_max, ctx.scoring_hooks);
++                    ctx.fam_alcohol_max, ctx.scoring_hooks,
++                    ctx.last_player_busted);
+                 if (previous) {
+                     previous(ctx);
+                 }
+diff --git a/src/gameplay/scoring.cpp b/src/gameplay/scoring.cpp
+index aa333132..f1bd135f 100644
+--- a/src/gameplay/scoring.cpp
++++ b/src/gameplay/scoring.cpp
+@@ -1872,7 +1872,10 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
+     // VictoryCoinInput::alcohol_score is the combined player+Fam alcohol total
+     // and overkill_excess is FamAlcohol - FamAlcoholMax; feed them as fam.alcohol
+     // and fam.alcohol_max so GetExcessAlcohol/IsFamOverkill reproduce the
+-    // recovered +5*excess overkill bonus (margin rule+0xec == 10).
++    // recovered +5*excess overkill bonus (margin rule+0xec == 10). Original
++    // IsFamOverkill 0x144df26b0 also requires playerStatus.byte[+0x120] == 0
++    // (0x144df273c cmp byte ptr [rdx+0x120], 0), so a busted player suppresses
++    // the overkill term even when the passed excess reaches the margin.
+     const rec::Rule rule;
+     JsonValue::Object fam_obj;
+     fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(input.alcohol_score));
+@@ -1884,7 +1887,8 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
+     const JsonValue player = JsonValue::make_object(std::move(player_obj));
+     const JsonValue level_multiplier;  // Null -> recovered default 2
+     JsonValue::Object status_obj;
+-    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
++    status_obj["byte_0x120"] =
++        JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
+     const JsonValue status = JsonValue::make_object(std::move(status_obj));
+     const double fam_multiplier =
+         input.fam_rule_coin_multiplier > 0
+@@ -2133,7 +2137,8 @@ DeckBonusDisplay build_deck_bonus_display(const DeckBonusInputs& inputs,
+ }
+ 
+ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+-                                     const ScoringHooks& hooks) {
++                                     const ScoringHooks& hooks,
++                                     bool player_busted) {
+   OverkillEvaluation out;
+   out.intoxication = intoxication;
+   out.alcohol_max = alcohol_max;
+@@ -2149,7 +2154,8 @@ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+   out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
+   out.widget_text_key = "SYS_05BTN_ING_070";
+   JsonValue::Object status_obj;
+-  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
++  status_obj["byte_0x120"] =
++      JsonValue::make_number(player_busted ? 1.0 : 0.0);
+   const JsonValue status = JsonValue::make_object(std::move(status_obj));
+   const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
+   if (hooks.overkill_predicate) {
+diff --git a/src/gameplay/scoring.h b/src/gameplay/scoring.h
+index 31247c78..d0a501fe 100644
+--- a/src/gameplay/scoring.h
++++ b/src/gameplay/scoring.h
+@@ -358,6 +358,7 @@ struct VictoryCoinInput {
+   int game_level_index = 1;
+   int player_level = 1;
+   int overkill_excess = 0;
++  bool player_busted = false; // live playerStatus.byte[+0x120] (1 when busted)
+   Difficulty difficulty = Difficulty::Normal;
+   int fam_rule_coin_multiplier = 1;
+   bool has_miser_soul = false;
+@@ -905,7 +906,8 @@ struct OverkillEvaluation {
+ };
+ 
+ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+-                                     const ScoringHooks& hooks = ScoringHooks{});
++                                     const ScoringHooks& hooks = ScoringHooks{},
++                                     bool player_busted = false);
+ 
+ // ---------------------------------------------------------------------------
+ // WB_MainGame_Board_Score
+diff --git a/src/ps4_app/runtime_engine.cpp b/src/ps4_app/runtime_engine.cpp
+index 29343a44..6276c2cd 100644
+--- a/src/ps4_app/runtime_engine.cpp
++++ b/src/ps4_app/runtime_engine.cpp
+@@ -776,7 +776,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
+       session_policies.on_overkill_evaluated =
+           [this](const dg::gameplay::session::SessionContext& ctx) {
+             const bool overkill = runtime_gameplay->apply_battle_overkill(
+-                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
++                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
++                ctx.last_player_busted);
+             ++status.gameplay_overkill_evaluations;
+             if (overkill) {
+               ++status.gameplay_overkill_true_count;
+diff --git a/src/scoring_ui/scoring_ui.cpp b/src/scoring_ui/scoring_ui.cpp
+index 6b796b1a..f911cc23 100644
+--- a/src/scoring_ui/scoring_ui.cpp
++++ b/src/scoring_ui/scoring_ui.cpp
+@@ -625,7 +625,7 @@ bool set_board_score_value(ui::ScreenRuntime& rt, int value, BindingReport* repo
+ }
+ 
+ OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, int alcohol_max,
+-                               const scoring::ScoringHooks& hooks)
++                               const scoring::ScoringHooks& hooks, bool player_busted)
+ {
+     OverkillUiResult result;
+     result.evaluation.intoxication = intoxication;
+@@ -640,7 +640,7 @@ OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, i
+     predicate.fam_alcohol = intoxication;
+     predicate.fam_alcohol_max = alcohol_max;
+     predicate.player_status_present = true;
+-    predicate.player_status_byte_0x120 = 0;
++    predicate.player_status_byte_0x120 = player_busted ? 1 : 0;
+     predicate.rule_present = true;
+     predicate.overkill_margin = 10;
+     const bool reference_overkill = recovered::is_fam_overkill(predicate);
+diff --git a/src/scoring_ui/scoring_ui.h b/src/scoring_ui/scoring_ui.h
+index ca527404..bad2d6f0 100644
+--- a/src/scoring_ui/scoring_ui.h
++++ b/src/scoring_ui/scoring_ui.h
+@@ -275,6 +275,7 @@ struct OverkillUiResult {
+ // analysis/ui/layouts), so no ScreenRuntime binding is attempted; the recovered
+ // ctor/CDO layout, brush and 4 native children are exposed in the result.
+ OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, int alcohol_max,
+-                               const scoring::ScoringHooks& hooks = {});
++                               const scoring::ScoringHooks& hooks = {},
++                               bool player_busted = false);
+ 
+ }  // namespace dg::scoring_ui

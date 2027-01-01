@@ -49,14 +49,16 @@ helper candidates:
   `initial_lp_member=present|absent`). The header still mentions `initial_lp`
   in explanatory comments, so the check matches the declaration.
 
+Round 6 compatibility (2026-12-31): `RecordingPresentation` overrides `pop_coin_ui()` (the decoded AddCoinBattleWin sink added by fix12a/a30), `Rig::enter_ending()` falls back to `session.enter_state()` because fix12d removed the legacy `MainGameSession::enter_ending` hook, and the f1/f2 checks expect decoded script-body commands **before** `script_completed` (fix12a/a34/a46: original `BP_ChobiCommand_AddCoinBattleWin_C` executes `AddCoin` in the script body; the check IDs are unchanged, only descriptions/inequalities were corrected). Verified 61/61 on af2ddd78 + fixes and on origin/agent-2/help-fix12@0acbc01a.
+
 ## Scenarios (61 checks)
 
 | Scenario | Checks | Original behaviour asserted |
 |---|---:|---|
 | `f5_gameover` | 8 | `RunScriptAsync(CS_Battle_GameOver)`; OnStarted is a no-op; WB_GameOver created / growth / save only after completion |
 | `f7_ending_01` | 6 | one sync `CS_Battle_GameOver`, `AchieveEnding(1)`, direct WB_GameOver, no GameOver state transition |
-| `f1_f7_bustboth_t27` | 11 | async `CS_Battle_Draw`, completion before RestartMainGame, AddCoinBattleWin → HideCoinUI → RestartMainGame, single victory_coin award after completion, no WinItemDrop sequence, HideCoinUI is `Out Coin UI` (not `hide_widget WB_MainGame`), `Out Coin UI` sink called |
-| `f2_bustbartender_t26` | 18 | single async script selected by MarkFamWon polarity (first fam win → `CS_EVENT_010_00`, already won → `CS_Battle_Win`), MarkFamWon before script/add-coin, no WB_CoinFlip on default `bIsRecoverCoinFlip=false` entry, single award after completion, no WinItemDrop, HideCoinUI is Out Coin UI sink, command order AddCoinBattleWin → HideCoinUI → HideOverkillBonus → ShowLevelUp → StartSearchMode, HideOverkillBonus without ShowOverkillBonus when overkill=0 |
+| `f1_f7_bustboth_t27` | 11 | async `CS_Battle_Draw`, decoded body commands before completion (RestartMainGame is a body command), AddCoinBattleWin → HideCoinUI → RestartMainGame, single victory_coin award in script body before completion, no WinItemDrop sequence, HideCoinUI is `Out Coin UI` (not `hide_widget WB_MainGame`), `Out Coin UI` sink called |
+| `f2_bustbartender_t26` | 18 | single async script selected by MarkFamWon polarity (first fam win → `CS_EVENT_010_00`, already won → `CS_Battle_Win`), MarkFamWon before script/add-coin, no WB_CoinFlip on default `bIsRecoverCoinFlip=false` entry, single award in script body before completion, no WinItemDrop, HideCoinUI is Out Coin UI sink, command order AddCoinBattleWin → HideCoinUI → HideOverkillBonus → ShowLevelUp → StartSearchMode, HideOverkillBonus without ShowOverkillBonus when overkill=0 |
 | `f2_bustbartender_t26_fam_already_won` | 18 | same as above with `ProgressSnapshot::fam_won=true` (expects `CS_Battle_Win`) |
 
 Out-of-slice F5/F7 failures (6 checks) are reported for transparency; F1/F2
