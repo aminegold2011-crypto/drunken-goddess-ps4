@@ -1,0 +1,926 @@
+{
+  "schema": "tam24-blockers/1",
+  "summary": {
+    "wave3_overrides_audited": 71,
+    "wave3_candidate_files": 73,
+    "residual_files_total": 44,
+    "residual_error_files": 38,
+    "residual_errors_total": 6349,
+    "residual_marker_files": 44,
+    "residual_markers_total": 12092,
+    "residual_marker_only_files": 6,
+    "residual_marker_only_markers": 36,
+    "hard_markers_total": 0,
+    "not_delivered_or_blocked": {
+      "tam16": {
+        "files": 2,
+        "errors_baseline": 842,
+        "markers_baseline": 2115,
+        "kind": "IL loss"
+      },
+      "tam17": {
+        "files": 2,
+        "errors_baseline": 675,
+        "markers_baseline": 1416,
+        "kind": "IL loss"
+      },
+      "tam18": {
+        "files": 5,
+        "errors_baseline": 1212,
+        "markers_baseline": 2072,
+        "kind": "IL loss"
+      },
+      "tam19": {
+        "files": 6,
+        "errors_baseline": 1178,
+        "markers_baseline": null,
+        "kind": "incomplete owner delivery"
+      },
+      "tam21": {
+        "files": 13,
+        "kind": "IL loss (13 blocked; 2 clean delivered)"
+      },
+      "tam22": {
+        "files": 5,
+        "errors_baseline": 448,
+        "markers_baseline": 873,
+        "kind": "not delivered / reconstruction incomplete"
+      },
+      "tam23": {
+        "files": 3,
+        "errors_baseline": 13,
+        "markers_baseline": 151,
+        "kind": "rejected fake-clean (corrupt lifted IL)"
+      }
+    },
+    "helper_items_integrated_in_candidate": {
+      "M1Massage.cs": "ctor-restored replacement for quarantined tam22 owner override",
+      "WRMY/Lobby/OpeningStageScript.cs": "agent-50/help-tam17 OSS fix candidate",
+      "LockerMiniGame/LockerLobbyReturn.cs": "agent-46/help-tam23 round3 + a54 annotation",
+      "LockerMiniGame/ArinStandingLook.cs": "agent-46/help-tam23 round3",
+      "BraPeekSlider.cs": "agent-46/help-tam23 round3 annotations",
+      "RageReaction.cs": "agent-42/help-tam20 clean helper override",
+      "WRMY/Opening/OpeningIntro.cs": "agent-55/help-tam22 clean helper override"
+    }
+  },
+  "residual_files": [
+    {
+      "path": "Reception/Controllers/CommandExecutor.cs",
+      "before_errors": 422,
+      "after_errors": 422,
+      "delta_errors": 0,
+      "before_markers": 1476,
+      "after_markers": 1476,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam16",
+          "kind": "il_loss_blocker",
+          "note": "tam16 blockers.json: real native IL loss; 0 overrides delivered (CommandExecutor baseline tam12 + lambdas still 422e; MassageTutorial raw388 420e; tam23 visibility improves -18)"
+        }
+      ]
+    },
+    {
+      "path": "MassageTutorial.cs",
+      "before_errors": 420,
+      "after_errors": 402,
+      "delta_errors": -18,
+      "before_markers": 639,
+      "after_markers": 639,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam16",
+          "kind": "il_loss_blocker",
+          "note": "tam16 blockers.json: real native IL loss; 0 overrides delivered (CommandExecutor baseline tam12 + lambdas still 422e; MassageTutorial raw388 420e; tam23 visibility improves -18)"
+        }
+      ]
+    },
+    {
+      "path": "ArinRequest.cs",
+      "before_errors": 387,
+      "after_errors": 385,
+      "delta_errors": -2,
+      "before_markers": 873,
+      "after_markers": 873,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam17",
+          "kind": "il_loss_blocker",
+          "note": "tam17 blocker audit (agent-43): real native IL loss; 38+29 blocked methods; not recoverable from current IL"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Controllers/ExpressionResolver.cs",
+      "before_errors": 288,
+      "after_errors": 288,
+      "delta_errors": 0,
+      "before_markers": 543,
+      "after_markers": 543,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam17",
+          "kind": "il_loss_blocker",
+          "note": "tam17 blocker audit (agent-43): real native IL loss; 38+29 blocked methods; not recoverable from current IL"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+      "before_errors": 269,
+      "after_errors": 269,
+      "delta_errors": 0,
+      "before_markers": 395,
+      "after_markers": 395,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam18",
+          "kind": "il_loss_blocker",
+          "note": "tam18 blockers.json: 5 cluster-D files, 0 overrides delivered; 544 NoteDecompilerIssue sites / 216 hard-loss sites"
+        }
+      ]
+    },
+    {
+      "path": "TooltipPanel.cs",
+      "before_errors": 248,
+      "after_errors": 248,
+      "delta_errors": 0,
+      "before_markers": 440,
+      "after_markers": 440,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam18",
+          "kind": "il_loss_blocker",
+          "note": "tam18 blockers.json: 5 cluster-D files, 0 overrides delivered; 544 NoteDecompilerIssue sites / 216 hard-loss sites"
+        }
+      ]
+    },
+    {
+      "path": "SleepCutController.cs",
+      "before_errors": 248,
+      "after_errors": 246,
+      "delta_errors": -2,
+      "before_markers": 391,
+      "after_markers": 391,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam18",
+          "kind": "il_loss_blocker",
+          "note": "tam18 blockers.json: 5 cluster-D files, 0 overrides delivered; 544 NoteDecompilerIssue sites / 216 hard-loss sites"
+        }
+      ]
+    },
+    {
+      "path": "VoiceReferenceReel.cs",
+      "before_errors": 230,
+      "after_errors": 230,
+      "delta_errors": 0,
+      "before_markers": 310,
+      "after_markers": 310,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam18",
+          "kind": "il_loss_blocker",
+          "note": "tam18 blockers.json: 5 cluster-D files, 0 overrides delivered; 544 NoteDecompilerIssue sites / 216 hard-loss sites"
+        }
+      ]
+    },
+    {
+      "path": "LockerMiniGame/LockerGameManager.cs",
+      "before_errors": 217,
+      "after_errors": 217,
+      "delta_errors": 0,
+      "before_markers": 536,
+      "after_markers": 536,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam18",
+          "kind": "il_loss_blocker",
+          "note": "tam18 blockers.json: 5 cluster-D files, 0 overrides delivered; 544 NoteDecompilerIssue sites / 216 hard-loss sites"
+        }
+      ]
+    },
+    {
+      "path": "ResultPanel.cs",
+      "before_errors": 216,
+      "after_errors": 216,
+      "delta_errors": 0,
+      "before_markers": 338,
+      "after_markers": 338,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam19",
+          "kind": "incomplete_delivery",
+          "note": "tam19 board done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after and 904-byte pending-stub report; 6 cluster-E files untouched (1,178e baseline); reopen/dispatch owner"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/HStatusPage.cs",
+      "before_errors": 212,
+      "after_errors": 212,
+      "delta_errors": 0,
+      "before_markers": 412,
+      "after_markers": 412,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam19",
+          "kind": "incomplete_delivery",
+          "note": "tam19 board done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after and 904-byte pending-stub report; 6 cluster-E files untouched (1,178e baseline); reopen/dispatch owner"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/TimeSlotCard.cs",
+      "before_errors": 203,
+      "after_errors": 203,
+      "delta_errors": 0,
+      "before_markers": 311,
+      "after_markers": 311,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam19",
+          "kind": "incomplete_delivery",
+          "note": "tam19 board done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after and 904-byte pending-stub report; 6 cluster-E files untouched (1,178e baseline); reopen/dispatch owner"
+        }
+      ]
+    },
+    {
+      "path": "ArinMood.cs",
+      "before_errors": 184,
+      "after_errors": 184,
+      "delta_errors": 0,
+      "before_markers": 361,
+      "after_markers": 361,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam19",
+          "kind": "incomplete_delivery",
+          "note": "tam19 board done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after and 904-byte pending-stub report; 6 cluster-E files untouched (1,178e baseline); reopen/dispatch owner"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/ProfileArinLook.cs",
+      "before_errors": 182,
+      "after_errors": 182,
+      "delta_errors": 0,
+      "before_markers": 302,
+      "after_markers": 302,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam19",
+          "kind": "incomplete_delivery",
+          "note": "tam19 board done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after and 904-byte pending-stub report; 6 cluster-E files untouched (1,178e baseline); reopen/dispatch owner"
+        }
+      ]
+    },
+    {
+      "path": "S1Massage.cs",
+      "before_errors": 181,
+      "after_errors": 181,
+      "delta_errors": 0,
+      "before_markers": 202,
+      "after_markers": 202,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam19",
+          "kind": "incomplete_delivery",
+          "note": "tam19 board done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after and 904-byte pending-stub report; 6 cluster-E files untouched (1,178e baseline); reopen/dispatch owner"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/FertilityPage.cs",
+      "before_errors": 158,
+      "after_errors": 158,
+      "delta_errors": 0,
+      "before_markers": 282,
+      "after_markers": 282,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam20",
+          "kind": "il_loss_blocker",
+          "note": "tam20 owner blocker FertilityPage (158e/282mk); no override"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Controllers/GuestController.cs",
+      "before_errors": 150,
+      "after_errors": 150,
+      "delta_errors": 0,
+      "before_markers": 271,
+      "after_markers": 271,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "BodyPoseController.cs",
+      "before_errors": 150,
+      "after_errors": 150,
+      "delta_errors": 0,
+      "before_markers": 177,
+      "after_markers": 177,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam20",
+          "kind": "il_loss_blocker",
+          "note": "tam20 owner blocker BodyPoseController (150e/177mk); needs FaceController visibility exposure + logic recovery"
+        }
+      ]
+    },
+    {
+      "path": "SelfActions.cs",
+      "before_errors": 149,
+      "after_errors": 149,
+      "delta_errors": 0,
+      "before_markers": 363,
+      "after_markers": 363,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "FaceController.cs",
+      "before_errors": 147,
+      "after_errors": 145,
+      "delta_errors": -2,
+      "before_markers": 185,
+      "after_markers": 185,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "SRouteMassage.cs",
+      "before_errors": 140,
+      "after_errors": 140,
+      "delta_errors": 0,
+      "before_markers": 253,
+      "after_markers": 253,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/LobbyToast.cs",
+      "before_errors": 137,
+      "after_errors": 137,
+      "delta_errors": 0,
+      "before_markers": 267,
+      "after_markers": 267,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "MassageEnding.cs",
+      "before_errors": 131,
+      "after_errors": 131,
+      "delta_errors": 0,
+      "before_markers": 255,
+      "after_markers": 255,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/XwitterFeed.cs",
+      "before_errors": 131,
+      "after_errors": 131,
+      "delta_errors": 0,
+      "before_markers": 162,
+      "after_markers": 162,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        },
+        {
+          "task": "wave2/other",
+          "kind": "residual",
+          "note": "pre-wave-3 marker-fix/partial or raw388 residual; not part of wave-3 owner override set"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/FertilityCycle.cs",
+      "before_errors": 130,
+      "after_errors": 130,
+      "delta_errors": 0,
+      "before_markers": 252,
+      "after_markers": 252,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/EEPRoomTooltip.cs",
+      "before_errors": 129,
+      "after_errors": 129,
+      "delta_errors": 0,
+      "before_markers": 255,
+      "after_markers": 255,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "ActionEntryButton.cs",
+      "before_errors": 124,
+      "after_errors": 124,
+      "delta_errors": 0,
+      "before_markers": 187,
+      "after_markers": 187,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        },
+        {
+          "task": "wave2/other",
+          "kind": "residual",
+          "note": "pre-wave-3 marker-fix/partial or raw388 residual; not part of wave-3 owner override set"
+        }
+      ]
+    },
+    {
+      "path": "DialogueTrigger.cs",
+      "before_errors": 118,
+      "after_errors": 118,
+      "delta_errors": 0,
+      "before_markers": 173,
+      "after_markers": 173,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/LobbyCuts.cs",
+      "before_errors": 116,
+      "after_errors": 116,
+      "delta_errors": 0,
+      "before_markers": 227,
+      "after_markers": 227,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "SMMassage.cs",
+      "before_errors": 109,
+      "after_errors": 109,
+      "delta_errors": 0,
+      "before_markers": 174,
+      "after_markers": 174,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam22",
+          "kind": "incomplete_delivery",
+          "note": "tam22 delivered 24/30 clean; these 5 (~448e/873mk) were not delivered (no helper candidate); ArinLobbyFlow improved -10 by tam23 visibility"
+        }
+      ]
+    },
+    {
+      "path": "PartCondition.cs",
+      "before_errors": 118,
+      "after_errors": 105,
+      "delta_errors": -13,
+      "before_markers": 194,
+      "after_markers": 194,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam21",
+          "kind": "il_loss_blocker",
+          "note": "tam21 blockers.json: 13 blocked files (transparent IL-loss ledger); 2 clean overrides delivered"
+        }
+      ]
+    },
+    {
+      "path": "UIManager.cs",
+      "before_errors": 103,
+      "after_errors": 103,
+      "delta_errors": 0,
+      "before_markers": 169,
+      "after_markers": 169,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam22",
+          "kind": "incomplete_delivery",
+          "note": "tam22 delivered 24/30 clean; these 5 (~448e/873mk) were not delivered (no helper candidate); ArinLobbyFlow improved -10 by tam23 visibility"
+        }
+      ]
+    },
+    {
+      "path": "OptionButtons.cs",
+      "before_errors": 93,
+      "after_errors": 93,
+      "delta_errors": 0,
+      "before_markers": 175,
+      "after_markers": 175,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam22",
+          "kind": "incomplete_delivery",
+          "note": "tam22 delivered 24/30 clean; these 5 (~448e/873mk) were not delivered (no helper candidate); ArinLobbyFlow improved -10 by tam23 visibility"
+        }
+      ]
+    },
+    {
+      "path": "LockerMiniGame/ArinLobbyFlow.cs",
+      "before_errors": 84,
+      "after_errors": 74,
+      "delta_errors": -10,
+      "before_markers": 146,
+      "after_markers": 146,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam22",
+          "kind": "incomplete_delivery",
+          "note": "tam22 delivered 24/30 clean; these 5 (~448e/873mk) were not delivered (no helper candidate); ArinLobbyFlow improved -10 by tam23 visibility"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Controllers/PlayerActionSequencer.cs",
+      "before_errors": 59,
+      "after_errors": 59,
+      "delta_errors": 0,
+      "before_markers": 209,
+      "after_markers": 209,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam22",
+          "kind": "incomplete_delivery",
+          "note": "tam22 delivered 24/30 clean; these 5 (~448e/873mk) were not delivered (no helper candidate); ArinLobbyFlow improved -10 by tam23 visibility"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Utils/GuestDebugUI.cs",
+      "before_errors": 5,
+      "after_errors": 5,
+      "delta_errors": 0,
+      "before_markers": 20,
+      "after_markers": 20,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam23",
+          "kind": "rejected_fake_clean_blocker",
+          "note": "tam23 blockers.json: 3 candidates compile 0e/0mk only from corrupt lifted IL; rejected fake-clean (agent-53 round2 + owner + a54), archived under evidence/quarantine/files/rejected"
+        }
+      ]
+    },
+    {
+      "path": "WRMY/Lobby/MeasureBody.cs",
+      "before_errors": 4,
+      "after_errors": 4,
+      "delta_errors": 0,
+      "before_markers": 72,
+      "after_markers": 72,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam23",
+          "kind": "rejected_fake_clean_blocker",
+          "note": "tam23 blockers.json: 3 candidates compile 0e/0mk only from corrupt lifted IL; rejected fake-clean (agent-53 round2 + owner + a54), archived under evidence/quarantine/files/rejected"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Controllers/DanaArmSelector.cs",
+      "before_errors": 4,
+      "after_errors": 4,
+      "delta_errors": 0,
+      "before_markers": 59,
+      "after_markers": 59,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "tam23",
+          "kind": "rejected_fake_clean_blocker",
+          "note": "tam23 blockers.json: 3 candidates compile 0e/0mk only from corrupt lifted IL; rejected fake-clean (agent-53 round2 + owner + a54), archived under evidence/quarantine/files/rejected"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Data/TouchPoseTable.cs",
+      "before_errors": 0,
+      "after_errors": 0,
+      "delta_errors": 0,
+      "before_markers": 17,
+      "after_markers": 17,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "wave2/raw",
+          "kind": "marker_only",
+          "note": "zero-error file with residual active markers only (not a wave-3 target)"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Data/TouchEffectTable.cs",
+      "before_errors": 0,
+      "after_errors": 0,
+      "delta_errors": 0,
+      "before_markers": 8,
+      "after_markers": 8,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "wave2/raw",
+          "kind": "marker_only",
+          "note": "zero-error file with residual active markers only (not a wave-3 target)"
+        }
+      ]
+    },
+    {
+      "path": "Reception/Data/TouchPermissionTable.cs",
+      "before_errors": 0,
+      "after_errors": 0,
+      "delta_errors": 0,
+      "before_markers": 5,
+      "after_markers": 5,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "wave2/raw",
+          "kind": "marker_only",
+          "note": "zero-error file with residual active markers only (not a wave-3 target)"
+        }
+      ]
+    },
+    {
+      "path": "TMPro/TMP_PhoneNumberValidator.cs",
+      "before_errors": 0,
+      "after_errors": 0,
+      "delta_errors": 0,
+      "before_markers": 3,
+      "after_markers": 3,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "wave2/raw",
+          "kind": "marker_only",
+          "note": "zero-error file with residual active markers only (not a wave-3 target)"
+        }
+      ]
+    },
+    {
+      "path": "PCManager.cs",
+      "before_errors": 0,
+      "after_errors": 0,
+      "delta_errors": 0,
+      "before_markers": 2,
+      "after_markers": 2,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "wave2/raw",
+          "kind": "marker_only",
+          "note": "zero-error file with residual active markers only (not a wave-3 target)"
+        }
+      ]
+    },
+    {
+      "path": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+      "before_errors": 0,
+      "after_errors": 0,
+      "delta_errors": 0,
+      "before_markers": 1,
+      "after_markers": 1,
+      "delta_markers": 0,
+      "after_hard": 0,
+      "is_wave3_target": false,
+      "clusters": [
+        {
+          "task": "wave2/raw",
+          "kind": "marker_only",
+          "note": "zero-error file with residual active markers only (not a wave-3 target)"
+        }
+      ]
+    }
+  ],
+  "tam19_incomplete_delivery": {
+    "finding": "tam19 board marked done at 14:18Z with 0 overrides, no blockers.json/manifest/verification-after, report reports/taming/tam19.md is a 904-byte pending stub; 6 cluster-E files untouched",
+    "files": [
+      "ResultPanel.cs",
+      "WRMY/Lobby/HStatusPage.cs",
+      "WRMY/Lobby/TimeSlotCard.cs",
+      "ArinMood.cs",
+      "WRMY/Lobby/ProfileArinLook.cs",
+      "S1Massage.cs"
+    ],
+    "action": "reopen/dispatch tam19 owner; assign cluster-E recovery"
+  },
+  "tam23_rejected_fake_clean": [
+    {
+      "path": "WRMY/Lobby/MeasureBody.cs",
+      "sha256": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+      "baseline": "4e/72mk",
+      "disposition": "REJECTED_FAKE_CLEAN (not included)",
+      "evidence": "agent-53 round2 audit (agent-53/help-tam23 @ b066f062 evidence/round2/audit_summary.json), tam23 blockers.json, agent-54 rejected/README.md; archived in evidence/quarantine/files/rejected/"
+    },
+    {
+      "path": "Reception/Controllers/DanaArmSelector.cs",
+      "sha256": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+      "baseline": "4e/59mk",
+      "disposition": "REJECTED_FAKE_CLEAN (not included)",
+      "evidence": "agent-53 round2 audit (agent-53/help-tam23 @ b066f062 evidence/round2/audit_summary.json), tam23 blockers.json, agent-54 rejected/README.md; archived in evidence/quarantine/files/rejected/"
+    },
+    {
+      "path": "Reception/Utils/GuestDebugUI.cs",
+      "sha256": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+      "baseline": "5e/20mk",
+      "disposition": "REJECTED_FAKE_CLEAN (not included)",
+      "evidence": "agent-53 round2 audit (agent-53/help-tam23 @ b066f062 evidence/round2/audit_summary.json), tam23 blockers.json, agent-54 rejected/README.md; archived in evidence/quarantine/files/rejected/"
+    }
+  ],
+  "quarantined_owner_override": [
+    {
+      "path": "M1Massage.cs",
+      "task": "tam22",
+      "owner_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+      "owner_bytes": 17396,
+      "disposition": "QUARANTINED from wave-3 candidate; replaced by ctor-restored variant",
+      "candidate_sha256": "8e0c1c6db83e33c5bb01e0d53a0103419d0a0f54aef32835d9ebdb8cb9bea312",
+      "finding": "owner tam22 override dropped raw388 baseline .ctor 0x66758 (baseline lines 1947-1953: actions=new List<M1Action>(); undressPushed=new bool[2](); base..ctor()). Override declares readonly actions/undressPushed without initializer/ctor; LoadTable() calls actions.Add and Begin() writes undressPushed[0/1] -> NullReferenceException at runtime despite 0e/0mk compile (fake-clean). Independently reported by agent-49 (19:38Z) and agent-42 suggested fix.",
+      "fix": "inserted parameterless ctor public M1Massage() { actions = new List<M1Action>(); undressPushed = new bool[2]; } before LoadTable(); compiles 0e/0mk in merged tree",
+      "equivalent_fix_ref": "agent-49/help-tam24 @ 3e88496d taming/tam24/helpers/agent-49/fixes/M1Massage.cs sha256 1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259 (field initializers; semantically identical)",
+      "archive_file": "quarantine/files/owner_M1Massage.cs"
+    }
+  ],
+  "unintegrated_helper_work_notes": [
+    "agent-50/help-tam17 OSS fix candidate c671ba3a (now included in candidate, not in tam17 owner branch)",
+    "agent-46/help-tam23 round3 refinements + agent-54 annotated LockerLobbyReturn (now included in candidate, not in tam23 owner branch)",
+    "agent-42/help-tam20 RageReaction and agent-55/help-tam22 OpeningIntro clean overrides (now included in candidate, not in owner branches)",
+    "agent-49/help-tam24 M1Massage field-initializer fix 1d0a855d (equivalent to candidate ctor fix 8e0c1c6d)",
+    "agent-54/a55 annotation-only variants for 7 stale-hash tam23 files not substituted; delivered owner branch blobs are used and compile 0e/0mk"
+  ]
+}

@@ -1,0 +1,794 @@
+{
+  "schema": "tam24-wave3-independent-verify/1",
+  "label": "wave3_merged_73_candidate",
+  "applied_overrides": 73,
+  "applied_list": [
+    "ActionOrderManager.cs",
+    "ArinNextPanel.cs",
+    "BraPeekSlider.cs",
+    "BubbleLine.cs",
+    "ButtonHoverScale.cs",
+    "CharacterInteractionMenu.cs",
+    "CustomerManager.cs",
+    "DemoShowcase.cs",
+    "DialogueManager.cs",
+    "FacePartTransitions.cs",
+    "FaceZoom.cs",
+    "FadeInOut.cs",
+    "Hstatus1Manager.cs",
+    "LanguageManager.cs",
+    "Lobby/DateSkip/DateSkipController.cs",
+    "Lobby/DateSkip/DateSkipSidePanel.cs",
+    "LockerMiniGame/ArinFaceScript.cs",
+    "LockerMiniGame/ArinStandingLook.cs",
+    "LockerMiniGame/ChangingRoomManager.cs",
+    "LockerMiniGame/LobbyLockerDoors.cs",
+    "LockerMiniGame/LockerEntryDoor.cs",
+    "LockerMiniGame/LockerLobbyReturn.cs",
+    "LockerMiniGame/TimerGauge.cs",
+    "M1Massage.cs",
+    "MRouteMassage.cs",
+    "MapManager.cs",
+    "MassageGaugeUI.cs",
+    "MassageModeUI.cs",
+    "MassageRejection.cs",
+    "ModeRuleHint.cs",
+    "OrderSlotDrag.cs",
+    "PainFlash.cs",
+    "PlaybackSpeedButton.cs",
+    "PoseChangeTalk.cs",
+    "RageReaction.cs",
+    "Reception/Controllers/DanaAssShakeVisual.cs",
+    "Reception/Controllers/DanaExpressionRotator.cs",
+    "Reception/Controllers/GameStateManager.cs",
+    "Reception/Controllers/GuestRoutineController.cs",
+    "Reception/Controllers/PlayerController.cs",
+    "Reception/Controllers/TouchRefuseCoverRules.cs",
+    "Reception/Data/GameState.cs",
+    "Reception/UI/ObedienceLevelHint.cs",
+    "SaveLoadPanel.cs",
+    "SaveSlot.cs",
+    "StatusPageBuilder.cs",
+    "SubPoseTogglePill.cs",
+    "TMPro/Examples/Benchmark01_UGUI.cs",
+    "TMPro/Examples/TMP_TextSelector_A.cs",
+    "TipToast.cs",
+    "WRMY/Legal/CreditsMenu.cs",
+    "WRMY/Legal/LicenseMenu.cs",
+    "WRMY/Lobby/AnalPulse.cs",
+    "WRMY/Lobby/ChatTable.cs",
+    "WRMY/Lobby/ChoiceOverlay.cs",
+    "WRMY/Lobby/DanaLaundryDay.cs",
+    "WRMY/Lobby/EroUnlocks.cs",
+    "WRMY/Lobby/FertilityIcon.cs",
+    "WRMY/Lobby/FertilityPulse.cs",
+    "WRMY/Lobby/HStatus.cs",
+    "WRMY/Lobby/LobbyEasterEggs.cs",
+    "WRMY/Lobby/MapClickGuard.cs",
+    "WRMY/Lobby/MeasureDatabasePage.cs",
+    "WRMY/Lobby/MeasureDetailPage.cs",
+    "WRMY/Lobby/OpeningStageScript.cs",
+    "WRMY/Lobby/SecretCodeWindow.cs",
+    "WRMY/Lobby/SensitivityPage.cs",
+    "WRMY/Lobby/SpeakerFocus.cs",
+    "WRMY/Lobby/StandingFace.cs",
+    "WRMY/Lobby/StartButtonGlow.cs",
+    "WRMY/Opening/OpeningCuts.cs",
+    "WRMY/Opening/OpeningIntro.cs",
+    "WRMY/Opening/PlayerNameEntry.cs"
+  ],
+  "before": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "hard_markers_total": 0,
+    "files_hard_markers": 0,
+    "per_code_top": {
+      "CS0030": 6795,
+      "CS1061": 1463,
+      "CS0019": 1235,
+      "CS0266": 769,
+      "CS0037": 685,
+      "CS0122": 680,
+      "CS0029": 294,
+      "CS0023": 211,
+      "CS0104": 169,
+      "CS0117": 147
+    }
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 6349,
+    "files_with_errors": 38,
+    "files_zero_error": 350,
+    "files_zero_error_zero_markers": 344,
+    "markers_total": 12092,
+    "hard_markers_total": 0,
+    "files_hard_markers": 0,
+    "per_code_top": {
+      "CS0030": 3319,
+      "CS0019": 662,
+      "CS1061": 661,
+      "CS0266": 394,
+      "CS0122": 372,
+      "CS0037": 267,
+      "CS0029": 140,
+      "CS0104": 126,
+      "CS0023": 99,
+      "CS1503": 77
+    }
+  },
+  "delta": {
+    "errors": -6500,
+    "files_with_errors": -73,
+    "files_zero_error": 73,
+    "files_zero_error_zero_markers": 73,
+    "markers": -11404,
+    "hard_markers": 0
+  },
+  "targets_clean_count": 73,
+  "targets_clean_list": [
+    "ActionOrderManager.cs",
+    "ArinNextPanel.cs",
+    "BraPeekSlider.cs",
+    "BubbleLine.cs",
+    "ButtonHoverScale.cs",
+    "CharacterInteractionMenu.cs",
+    "CustomerManager.cs",
+    "DemoShowcase.cs",
+    "DialogueManager.cs",
+    "FacePartTransitions.cs",
+    "FaceZoom.cs",
+    "FadeInOut.cs",
+    "Hstatus1Manager.cs",
+    "LanguageManager.cs",
+    "Lobby/DateSkip/DateSkipController.cs",
+    "Lobby/DateSkip/DateSkipSidePanel.cs",
+    "LockerMiniGame/ArinFaceScript.cs",
+    "LockerMiniGame/ArinStandingLook.cs",
+    "LockerMiniGame/ChangingRoomManager.cs",
+    "LockerMiniGame/LobbyLockerDoors.cs",
+    "LockerMiniGame/LockerEntryDoor.cs",
+    "LockerMiniGame/LockerLobbyReturn.cs",
+    "LockerMiniGame/TimerGauge.cs",
+    "M1Massage.cs",
+    "MRouteMassage.cs",
+    "MapManager.cs",
+    "MassageGaugeUI.cs",
+    "MassageModeUI.cs",
+    "MassageRejection.cs",
+    "ModeRuleHint.cs",
+    "OrderSlotDrag.cs",
+    "PainFlash.cs",
+    "PlaybackSpeedButton.cs",
+    "PoseChangeTalk.cs",
+    "RageReaction.cs",
+    "Reception/Controllers/DanaAssShakeVisual.cs",
+    "Reception/Controllers/DanaExpressionRotator.cs",
+    "Reception/Controllers/GameStateManager.cs",
+    "Reception/Controllers/GuestRoutineController.cs",
+    "Reception/Controllers/PlayerController.cs",
+    "Reception/Controllers/TouchRefuseCoverRules.cs",
+    "Reception/Data/GameState.cs",
+    "Reception/UI/ObedienceLevelHint.cs",
+    "SaveLoadPanel.cs",
+    "SaveSlot.cs",
+    "StatusPageBuilder.cs",
+    "SubPoseTogglePill.cs",
+    "TMPro/Examples/Benchmark01_UGUI.cs",
+    "TMPro/Examples/TMP_TextSelector_A.cs",
+    "TipToast.cs",
+    "WRMY/Legal/CreditsMenu.cs",
+    "WRMY/Legal/LicenseMenu.cs",
+    "WRMY/Lobby/AnalPulse.cs",
+    "WRMY/Lobby/ChatTable.cs",
+    "WRMY/Lobby/ChoiceOverlay.cs",
+    "WRMY/Lobby/DanaLaundryDay.cs",
+    "WRMY/Lobby/EroUnlocks.cs",
+    "WRMY/Lobby/FertilityIcon.cs",
+    "WRMY/Lobby/FertilityPulse.cs",
+    "WRMY/Lobby/HStatus.cs",
+    "WRMY/Lobby/LobbyEasterEggs.cs",
+    "WRMY/Lobby/MapClickGuard.cs",
+    "WRMY/Lobby/MeasureDatabasePage.cs",
+    "WRMY/Lobby/MeasureDetailPage.cs",
+    "WRMY/Lobby/OpeningStageScript.cs",
+    "WRMY/Lobby/SecretCodeWindow.cs",
+    "WRMY/Lobby/SensitivityPage.cs",
+    "WRMY/Lobby/SpeakerFocus.cs",
+    "WRMY/Lobby/StandingFace.cs",
+    "WRMY/Lobby/StartButtonGlow.cs",
+    "WRMY/Opening/OpeningCuts.cs",
+    "WRMY/Opening/OpeningIntro.cs",
+    "WRMY/Opening/PlayerNameEntry.cs"
+  ],
+  "targets_with_remaining": {},
+  "error_regressions": [],
+  "marker_regressions": [],
+  "hard_marker_regressions": [],
+  "non_target_error_improvements": [
+    {
+      "path": "ArinRequest.cs",
+      "before_errors": 387,
+      "after_errors": 385,
+      "delta": -2
+    },
+    {
+      "path": "FaceController.cs",
+      "before_errors": 147,
+      "after_errors": 145,
+      "delta": -2
+    },
+    {
+      "path": "LockerMiniGame/ArinLobbyFlow.cs",
+      "before_errors": 84,
+      "after_errors": 74,
+      "delta": -10
+    },
+    {
+      "path": "MassageTutorial.cs",
+      "before_errors": 420,
+      "after_errors": 402,
+      "delta": -18
+    },
+    {
+      "path": "PartCondition.cs",
+      "before_errors": 118,
+      "after_errors": 105,
+      "delta": -13
+    },
+    {
+      "path": "SleepCutController.cs",
+      "before_errors": 248,
+      "after_errors": 246,
+      "delta": -2
+    }
+  ],
+  "non_target_marker_improvements": [],
+  "conservation": {
+    "total_error_delta": -6500,
+    "sum_target_error_delta": -6453,
+    "sum_non_target_error_delta": -47,
+    "error_delta_conserved": true,
+    "total_marker_delta": -11404,
+    "sum_target_marker_delta": -11404,
+    "sum_non_target_marker_delta": 0,
+    "marker_delta_conserved": true,
+    "total_hard_delta": 0,
+    "sum_target_hard_delta": 0,
+    "hard_marker_delta_conserved": true,
+    "zero_regressions": true,
+    "zero_marker_regressions": true,
+    "zero_hard_marker_regressions": true,
+    "all_deltas_conserved_with_0_regressions": true
+  },
+  "top_remaining_errors": [
+    {
+      "path": "Reception/Controllers/CommandExecutor.cs",
+      "errors": 422,
+      "markers": 1476,
+      "hard": 0
+    },
+    {
+      "path": "MassageTutorial.cs",
+      "errors": 402,
+      "markers": 639,
+      "hard": 0
+    },
+    {
+      "path": "ArinRequest.cs",
+      "errors": 385,
+      "markers": 873,
+      "hard": 0
+    },
+    {
+      "path": "Reception/Controllers/ExpressionResolver.cs",
+      "errors": 288,
+      "markers": 543,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+      "errors": 269,
+      "markers": 395,
+      "hard": 0
+    },
+    {
+      "path": "TooltipPanel.cs",
+      "errors": 248,
+      "markers": 440,
+      "hard": 0
+    },
+    {
+      "path": "SleepCutController.cs",
+      "errors": 246,
+      "markers": 391,
+      "hard": 0
+    },
+    {
+      "path": "VoiceReferenceReel.cs",
+      "errors": 230,
+      "markers": 310,
+      "hard": 0
+    },
+    {
+      "path": "LockerMiniGame/LockerGameManager.cs",
+      "errors": 217,
+      "markers": 536,
+      "hard": 0
+    },
+    {
+      "path": "ResultPanel.cs",
+      "errors": 216,
+      "markers": 338,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/HStatusPage.cs",
+      "errors": 212,
+      "markers": 412,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/TimeSlotCard.cs",
+      "errors": 203,
+      "markers": 311,
+      "hard": 0
+    },
+    {
+      "path": "ArinMood.cs",
+      "errors": 184,
+      "markers": 361,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/ProfileArinLook.cs",
+      "errors": 182,
+      "markers": 302,
+      "hard": 0
+    },
+    {
+      "path": "S1Massage.cs",
+      "errors": 181,
+      "markers": 202,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/FertilityPage.cs",
+      "errors": 158,
+      "markers": 282,
+      "hard": 0
+    },
+    {
+      "path": "Reception/Controllers/GuestController.cs",
+      "errors": 150,
+      "markers": 271,
+      "hard": 0
+    },
+    {
+      "path": "BodyPoseController.cs",
+      "errors": 150,
+      "markers": 177,
+      "hard": 0
+    },
+    {
+      "path": "SelfActions.cs",
+      "errors": 149,
+      "markers": 363,
+      "hard": 0
+    },
+    {
+      "path": "FaceController.cs",
+      "errors": 145,
+      "markers": 185,
+      "hard": 0
+    },
+    {
+      "path": "SRouteMassage.cs",
+      "errors": 140,
+      "markers": 253,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/LobbyToast.cs",
+      "errors": 137,
+      "markers": 267,
+      "hard": 0
+    },
+    {
+      "path": "MassageEnding.cs",
+      "errors": 131,
+      "markers": 255,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/XwitterFeed.cs",
+      "errors": 131,
+      "markers": 162,
+      "hard": 0
+    },
+    {
+      "path": "WRMY/Lobby/FertilityCycle.cs",
+      "errors": 130,
+      "markers": 252,
+      "hard": 0
+    }
+  ],
+  "candidate_overlay": "taming/wave3/candidate/taming-overrides",
+  "candidate_overrides_mirror": "taming/wave3/overrides/Assets/Scripts/Assembly-CSharp",
+  "reference_runs": {
+    "owner71": {
+      "before": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 12849,
+        "files_with_errors": 111,
+        "files_zero_error": 277,
+        "files_zero_error_zero_markers": 271,
+        "markers_total": 23496,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 6795,
+          "CS1061": 1463,
+          "CS0019": 1235,
+          "CS0266": 769,
+          "CS0037": 685,
+          "CS0122": 680,
+          "CS0029": 294,
+          "CS0023": 211,
+          "CS0104": 169,
+          "CS0117": 147
+        }
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 6612,
+        "files_with_errors": 40,
+        "files_zero_error": 348,
+        "files_zero_error_zero_markers": 342,
+        "markers_total": 12607,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 3463,
+          "CS0019": 687,
+          "CS1061": 684,
+          "CS0266": 409,
+          "CS0122": 390,
+          "CS0037": 285,
+          "CS0029": 142,
+          "CS0104": 127,
+          "CS0023": 102,
+          "CS1503": 77
+        }
+      },
+      "delta": {
+        "errors": -6237,
+        "files_with_errors": -71,
+        "files_zero_error": 71,
+        "files_zero_error_zero_markers": 71,
+        "markers": -10889,
+        "hard_markers": 0
+      },
+      "applied_overrides": 71,
+      "targets_clean_count": 71,
+      "conservation_ok": true
+    },
+    "all73": {
+      "before": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 12849,
+        "files_with_errors": 111,
+        "files_zero_error": 277,
+        "files_zero_error_zero_markers": 271,
+        "markers_total": 23496,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 6795,
+          "CS1061": 1463,
+          "CS0019": 1235,
+          "CS0266": 769,
+          "CS0037": 685,
+          "CS0122": 680,
+          "CS0029": 294,
+          "CS0023": 211,
+          "CS0104": 169,
+          "CS0117": 147
+        }
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 6349,
+        "files_with_errors": 38,
+        "files_zero_error": 350,
+        "files_zero_error_zero_markers": 344,
+        "markers_total": 12092,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 3319,
+          "CS0019": 662,
+          "CS1061": 661,
+          "CS0266": 394,
+          "CS0122": 372,
+          "CS0037": 267,
+          "CS0029": 140,
+          "CS0104": 126,
+          "CS0023": 99,
+          "CS1503": 77
+        }
+      },
+      "delta": {
+        "errors": -6500,
+        "files_with_errors": -73,
+        "files_zero_error": 73,
+        "files_zero_error_zero_markers": 73,
+        "markers": -11404,
+        "hard_markers": 0
+      },
+      "applied_overrides": 73,
+      "targets_clean_count": 73,
+      "conservation_ok": true
+    },
+    "fixed73": {
+      "before": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 12849,
+        "files_with_errors": 111,
+        "files_zero_error": 277,
+        "files_zero_error_zero_markers": 271,
+        "markers_total": 23496,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 6795,
+          "CS1061": 1463,
+          "CS0019": 1235,
+          "CS0266": 769,
+          "CS0037": 685,
+          "CS0122": 680,
+          "CS0029": 294,
+          "CS0023": 211,
+          "CS0104": 169,
+          "CS0117": 147
+        }
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 6349,
+        "files_with_errors": 38,
+        "files_zero_error": 350,
+        "files_zero_error_zero_markers": 344,
+        "markers_total": 12092,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 3319,
+          "CS0019": 662,
+          "CS1061": 661,
+          "CS0266": 394,
+          "CS0122": 372,
+          "CS0037": 267,
+          "CS0029": 140,
+          "CS0104": 126,
+          "CS0023": 99,
+          "CS1503": 77
+        }
+      },
+      "delta": {
+        "errors": -6500,
+        "files_with_errors": -73,
+        "files_zero_error": 73,
+        "files_zero_error_zero_markers": 73,
+        "markers": -11404,
+        "hard_markers": 0
+      },
+      "applied_overrides": 73,
+      "targets_clean_count": 73,
+      "conservation_ok": true
+    },
+    "q72": {
+      "before": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 12849,
+        "files_with_errors": 111,
+        "files_zero_error": 277,
+        "files_zero_error_zero_markers": 271,
+        "markers_total": 23496,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 6795,
+          "CS1061": 1463,
+          "CS0019": 1235,
+          "CS0266": 769,
+          "CS0037": 685,
+          "CS0122": 680,
+          "CS0029": 294,
+          "CS0023": 211,
+          "CS0104": 169,
+          "CS0117": 147
+        }
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 6450,
+        "files_with_errors": 39,
+        "files_zero_error": 349,
+        "files_zero_error_zero_markers": 343,
+        "markers_total": 12333,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 3361,
+          "CS1061": 675,
+          "CS0019": 665,
+          "CS0266": 402,
+          "CS0122": 382,
+          "CS0037": 276,
+          "CS0029": 141,
+          "CS0104": 136,
+          "CS0023": 99,
+          "CS1503": 77
+        }
+      },
+      "delta": {
+        "errors": -6399,
+        "files_with_errors": -72,
+        "files_zero_error": 72,
+        "files_zero_error_zero_markers": 72,
+        "markers": -11163,
+        "hard_markers": 0
+      },
+      "applied_overrides": 72,
+      "targets_clean_count": 72,
+      "conservation_ok": true
+    },
+    "merged_final": {
+      "before": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 12849,
+        "files_with_errors": 111,
+        "files_zero_error": 277,
+        "files_zero_error_zero_markers": 271,
+        "markers_total": 23496,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 6795,
+          "CS1061": 1463,
+          "CS0019": 1235,
+          "CS0266": 769,
+          "CS0037": 685,
+          "CS0122": 680,
+          "CS0029": 294,
+          "CS0023": 211,
+          "CS0104": 169,
+          "CS0117": 147
+        }
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 6349,
+        "files_with_errors": 38,
+        "files_zero_error": 350,
+        "files_zero_error_zero_markers": 344,
+        "markers_total": 12092,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 3319,
+          "CS0019": 662,
+          "CS1061": 661,
+          "CS0266": 394,
+          "CS0122": 372,
+          "CS0037": 267,
+          "CS0029": 140,
+          "CS0104": 126,
+          "CS0023": 99,
+          "CS1503": 77
+        }
+      },
+      "delta": {
+        "errors": -6500,
+        "files_with_errors": -73,
+        "files_zero_error": 73,
+        "files_zero_error_zero_markers": 73,
+        "markers": -11404,
+        "hard_markers": 0
+      },
+      "applied_overrides": 73,
+      "targets_clean_count": 73,
+      "conservation_ok": true
+    },
+    "merged_oss": {
+      "before": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 12849,
+        "files_with_errors": 111,
+        "files_zero_error": 277,
+        "files_zero_error_zero_markers": 271,
+        "markers_total": 23496,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 6795,
+          "CS1061": 1463,
+          "CS0019": 1235,
+          "CS0266": 769,
+          "CS0037": 685,
+          "CS0122": 680,
+          "CS0029": 294,
+          "CS0023": 211,
+          "CS0104": 169,
+          "CS0117": 147
+        }
+      },
+      "after": {
+        "rc": 1,
+        "sources": 388,
+        "refs": 271,
+        "errors": 6349,
+        "files_with_errors": 38,
+        "files_zero_error": 350,
+        "files_zero_error_zero_markers": 344,
+        "markers_total": 12092,
+        "hard_markers_total": 0,
+        "files_hard_markers": 0,
+        "per_code_top": {
+          "CS0030": 3319,
+          "CS0019": 662,
+          "CS1061": 661,
+          "CS0266": 394,
+          "CS0122": 372,
+          "CS0037": 267,
+          "CS0029": 140,
+          "CS0104": 126,
+          "CS0023": 99,
+          "CS1503": 77
+        }
+      },
+      "delta": {
+        "errors": -6500,
+        "files_with_errors": -73,
+        "files_zero_error": 73,
+        "files_zero_error_zero_markers": 73,
+        "markers": -11404,
+        "hard_markers": 0
+      },
+      "applied_overrides": 73,
+      "targets_clean_count": 73,
+      "conservation_ok": true
+    }
+  }
+}

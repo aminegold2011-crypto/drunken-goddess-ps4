@@ -1,0 +1,69 @@
+--- owner/LockerMiniGame/ArinStandingLook.cs
++++ candidate/LockerMiniGame/ArinStandingLook.cs
+@@ -152,7 +152,11 @@
+ 			{
+ 				sunglasses.gameObject.SetActive(false);
+ 			}
+-			// HYPOTHESIS: the recovered IL ends ApplyGown at a decoder-lost call target (native 0x1804A5D80); ApplyDaily resets the face after its layer switches, so the gown path calls the same ResetFace.
++			// HYPOTHESIS: the recovered IL (RVA 0x13471c) ends at IL_048b with a
++			// decompiler-issue note for "Invalid instruction: 828 ... Jump target not
++			// found in method: 0x1804A5D80" followed by a synthetic `newobj NRE; throw`
++			// (IL_049f-04a4); the real tail call is lost. ApplyDaily resets the face
++			// after its layer switches, so the gown path calls the same ResetFace.
+ 			ResetFace();
+ 		}
+ 
+@@ -168,7 +172,11 @@
+ 
+ 		public void SetSunglasses(bool on)
+ 		{
+-			// HYPOTHESIS: the recovered IL body is a single decoder-lost call target (native 0x1804A6260); by symmetry with SetHat/SetMask and OpeningStageScript's Action<bool> binding it toggles the sunglasses layer with Show.
++			// HYPOTHESIS / IL-LOSS: raw IL (RVA 0x2667, 11 bytes) is only a
++			// decompiler-issue note ("Invalid instruction: 2 Invalid \"Jump target
++			// not found in method: 0x1804A6260\"") + ret; the body is fully lost. By
++			// symmetry with SetHat/SetMask and OpeningStageScript's Action<bool>
++			// binding it toggles the sunglasses layer with Show.
+ 			Show(sunglasses, on);
+ 		}
+ 
+@@ -176,6 +184,10 @@
+ 		{
+ 			if (expressions != null)
+ 			{
++				// HYPOTHESIS: raw IL (RVA 0x134c34, IL_0046-004a) loads two bool locals
++				// (loc 4, loc 5) that are never assigned anywhere in the method; the
++				// only source for those SetExpression arguments is the default false
++				// state (ILSpy lifts them as `default`), so both are passed as false.
+ 				expressions.SetExpression(defaultEyebrow, defaultEye, defaultMouth, false, false);
+ 			}
+ 			Image image = Child(ref contempt2, "Contempt2");
+@@ -218,15 +230,21 @@
+ 		{
+ 			if (field == null)
+ 			{
+-				Transform transform = base.transform;
+-				if (transform != null)
++				// Raw IL RVA 0x135064: IL_002d-0033 reads base.transform and
++				// IL_0037-004a branches to the synthetic NullReferenceException
++				// exit (IL_00ce newobj NRE; ret) when it is null, so the original
++				// dereferenced base.transform directly; IL_0054-0061 calls
++				// Transform.Find(name) and IL_006a-0087 returns field (null) when
++				// the child is missing.
++				Transform child = base.transform.Find(name);
++				if (child != null)
+ 				{
+-					Transform child = transform.Find(name);
+-					if (child != null)
+-					{
+-						// HYPOTHESIS: the lifted IL loads the found Image into a local instead of storing through the Image& parameter; the ref parameter exists to cache the lookup in the field.
+-						field = child.GetComponent<Image>();
+-					}
++					// HYPOTHESIS: IL_00ae-00c3 calls GetComponent<Image>() but stores
++					// the result into a local ref (stloc 12 = Image&) instead of
++					// through the field argument. Caching the found component in the
++					// ref field is the only reason Child takes `ref Image`, so the
++					// lost stind.ref is restored here.
++					field = child.GetComponent<Image>();
+ 				}
+ 			}
+ 			return field;

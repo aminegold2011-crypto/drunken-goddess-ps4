@@ -1,0 +1,87 @@
+{
+  "schema": "tam24-quarantine/1",
+  "rejected_owner_overrides": [
+    {
+      "path": "M1Massage.cs",
+      "task": "tam22",
+      "owner_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+      "owner_bytes": 17396,
+      "disposition": "QUARANTINED from wave-3 candidate; replaced by ctor-restored variant",
+      "candidate_sha256": "8e0c1c6db83e33c5bb01e0d53a0103419d0a0f54aef32835d9ebdb8cb9bea312",
+      "finding": "owner tam22 override dropped raw388 baseline .ctor 0x66758 (baseline lines 1947-1953: actions=new List<M1Action>(); undressPushed=new bool[2](); base..ctor()). Override declares readonly actions/undressPushed without initializer/ctor; LoadTable() calls actions.Add and Begin() writes undressPushed[0/1] -> NullReferenceException at runtime despite 0e/0mk compile (fake-clean). Independently reported by agent-49 (19:38Z) and agent-42 suggested fix.",
+      "fix": "inserted parameterless ctor public M1Massage() { actions = new List<M1Action>(); undressPushed = new bool[2]; } before LoadTable(); compiles 0e/0mk in merged tree",
+      "equivalent_fix_ref": "agent-49/help-tam24 @ 3e88496d taming/tam24/helpers/agent-49/fixes/M1Massage.cs sha256 1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259 (field initializers; semantically identical)",
+      "archive_file": "quarantine/files/owner_M1Massage.cs"
+    }
+  ],
+  "rejected_fake_clean_candidates": [
+    {
+      "path": "WRMY/Lobby/MeasureBody.cs",
+      "sha256": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+      "baseline": "4e/72mk",
+      "disposition": "REJECTED_FAKE_CLEAN (not included)",
+      "evidence": "agent-53 round2 audit (agent-53/help-tam23 @ b066f062 evidence/round2/audit_summary.json), tam23 blockers.json, agent-54 rejected/README.md; archived in evidence/quarantine/files/rejected/"
+    },
+    {
+      "path": "Reception/Controllers/DanaArmSelector.cs",
+      "sha256": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+      "baseline": "4e/59mk",
+      "disposition": "REJECTED_FAKE_CLEAN (not included)",
+      "evidence": "agent-53 round2 audit (agent-53/help-tam23 @ b066f062 evidence/round2/audit_summary.json), tam23 blockers.json, agent-54 rejected/README.md; archived in evidence/quarantine/files/rejected/"
+    },
+    {
+      "path": "Reception/Utils/GuestDebugUI.cs",
+      "sha256": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+      "baseline": "5e/20mk",
+      "disposition": "REJECTED_FAKE_CLEAN (not included)",
+      "evidence": "agent-53 round2 audit (agent-53/help-tam23 @ b066f062 evidence/round2/audit_summary.json), tam23 blockers.json, agent-54 rejected/README.md; archived in evidence/quarantine/files/rejected/"
+    }
+  ],
+  "superseded_owner_files_verified_replacements": [
+    {
+      "path": "BraPeekSlider.cs",
+      "task": "tam23",
+      "provenance": "agent-46/help-tam23 round3 @ 8a9ca5df (verified clean here)",
+      "reason": "adds raw-IL HYPOTHESIS annotations; owner tam23 version had no semantic change, verified clean both ways",
+      "owner_or_prior_sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+      "owner_or_prior_bytes": 14569,
+      "candidate_sha256": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+      "candidate_bytes": 15522,
+      "archive_file": "quarantine/files/owner_BraPeekSlider.cs"
+    },
+    {
+      "path": "LockerMiniGame/ArinStandingLook.cs",
+      "task": "tam23",
+      "provenance": "agent-46/help-tam23 round3 @ 8a9ca5df (verified clean here)",
+      "reason": "refines Child()/ApplyGown/SetSunglasses/expression HYPOTHESIS annotations and restores direct base.transform.Find dereference per raw IL",
+      "owner_or_prior_sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+      "owner_or_prior_bytes": 6398,
+      "candidate_sha256": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+      "candidate_bytes": 7444,
+      "archive_file": "quarantine/files/owner_LockerMiniGame__ArinStandingLook.cs"
+    },
+    {
+      "path": "LockerMiniGame/LockerLobbyReturn.cs",
+      "task": "tam23",
+      "provenance": "agent-46/help-tam23 round3 @ 8a9ca5df (6bb49e99147a3b17) + agent-54/help-tam23 @ dc48bbcb annotation (a0ca899a49579b93); verified clean here",
+      "reason": "fixes 4 saved-local defects in owner tam23 override (Pending captured before clear; fadeDuration saved before zeroing; HYPOTHESIS annotations)",
+      "owner_or_prior_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+      "owner_or_prior_bytes": 16020,
+      "candidate_sha256": "a0ca899a49579b933105b69b1947fc7aaa81a2870dd7f920408e47440629a235",
+      "candidate_bytes": 18279,
+      "archive_file": "quarantine/files/owner_LockerMiniGame__LockerLobbyReturn.cs"
+    },
+    {
+      "path": "WRMY/Lobby/OpeningStageScript.cs",
+      "task": "tam17",
+      "provenance": "agent-50/help-tam17 @ a8ded440 OSS fix candidate sha256 c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa (verified clean here; unintegrated by tam17 owner)",
+      "reason": "fixes 5 IL-mismatch defects in owner tam17 override (Switch sway bool test, Jolt jitter offset/teleport, etc. per agent-50 review_findings.md)",
+      "owner_or_prior_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+      "owner_or_prior_bytes": 76762,
+      "candidate_sha256": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa",
+      "candidate_bytes": 78859,
+      "archive_file": "quarantine/files/owner_WRMY__Lobby__OpeningStageScript.cs"
+    }
+  ],
+  "archive_note": "Owner-delivered originals (5) and the 3 rejected tam23 fake-clean candidates are archived only in evidence/quarantine/files/ for audit; they are NOT installed by the candidate overlay."
+}

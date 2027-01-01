@@ -1,0 +1,81 @@
+{
+  "schema": "tam24-claims-check/1",
+  "owner_delivered_files": 71,
+  "claims_extracted": 71,
+  "count_fields_checked": [
+    "before_errors",
+    "before_markers",
+    "after_errors",
+    "after_markers"
+  ],
+  "count_mismatches": [],
+  "sha_mismatches_stale_claims": [
+    {
+      "path": "BubbleLine.cs",
+      "task": "tam23",
+      "claimed_sha256": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+      "actual_sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+      "claimed_bytes": 5557,
+      "actual_bytes": 5310
+    },
+    {
+      "path": "CharacterInteractionMenu.cs",
+      "task": "tam23",
+      "claimed_sha256": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+      "actual_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+      "claimed_bytes": 14014,
+      "actual_bytes": 13511
+    },
+    {
+      "path": "CustomerManager.cs",
+      "task": "tam23",
+      "claimed_sha256": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+      "actual_sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+      "claimed_bytes": 5893,
+      "actual_bytes": 5694
+    },
+    {
+      "path": "FaceZoom.cs",
+      "task": "tam23",
+      "claimed_sha256": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+      "actual_sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+      "claimed_bytes": 7818,
+      "actual_bytes": 7513
+    },
+    {
+      "path": "MassageRejection.cs",
+      "task": "tam23",
+      "claimed_sha256": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+      "actual_sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+      "claimed_bytes": 6001,
+      "actual_bytes": 5793
+    },
+    {
+      "path": "Reception/Controllers/DanaAssShakeVisual.cs",
+      "task": "tam23",
+      "claimed_sha256": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+      "actual_sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+      "claimed_bytes": 5358,
+      "actual_bytes": 5174
+    },
+    {
+      "path": "SaveSlot.cs",
+      "task": "tam23",
+      "claimed_sha256": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+      "actual_sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+      "claimed_bytes": 15110,
+      "actual_bytes": 14682
+    }
+  ],
+  "sha_matched": 64,
+  "claim_sources": {
+    "tam15": "taming/tam15/evidence/roslyn/verification.json",
+    "tam16": "taming/tam16/evidence/final/verification.json",
+    "tam17": "taming/tam17/evidence/manifest.json",
+    "tam20": "taming/tam20/evidence/manifest.json",
+    "tam21": "taming/tam21/evidence/roslyn/verification.json",
+    "tam22": "taming/tam22/evidence/verifications/owner_final24.json",
+    "tam23": "taming/tam23/evidence/manifest.json"
+  },
+  "note": "All 71 owner per-file before/after error+marker counts match independent compile. 7 tam23 owner-annotated files have stale manifest sha256/bytes (delivered branch blobs compile 0e/0mk; verified hashes here are authoritative). tam23 reports agent-54 independent verification 26/33 sha match + 7 stale."
+}

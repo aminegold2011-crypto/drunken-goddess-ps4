@@ -1,0 +1,37 @@
+--- owner/BraPeekSlider.cs
++++ candidate/BraPeekSlider.cs
+@@ -239,6 +239,10 @@
+ 			{
+ 				return 0f;
+ 			}
++			// HYPOTHESIS: raw IL (RVA 0x51810) calls Slider::get_value into loc 4
++			// (IL_0047-004c) but then adds loc 3 (IL_0050), a float local never
++			// assigned in the lifted method; +1f is the only constant matching the
++			// Activity range (0..1 slider -> 1..2).
+ 			return slider.value + 1f;
+ 		}
+ 	}
+@@ -400,6 +404,11 @@
+ 			return;
+ 		}
+ 		held = false;
++		// Raw IL (RVA 0x5194c) stores Slider::get_value() into loc 3 at IL_0020.
++		// HYPOTHESIS: the early-return test (IL_002a) and penalty multiply
++		// (IL_0067) both read loc 1, a float local never assigned in the lifted
++		// method; it aliases the slider value kept in loc 3, so both derive from
++		// the same `slider.value` read.
+ 		float from = slider.value;
+ 		if (!(0f < from))
+ 		{
+@@ -486,6 +495,11 @@
+ 
+ 	private void ApplyStep(int step)
+ 	{
++		// HYPOTHESIS: all three string templates below use String::Format with
++		// `il2cpp_value_box` arguments that Cpp2IL lost (IL_00ab/0210/0280 note
++		// `Unknown call target operand: "il2cpp_value_box"`); the boxed ints are
++		// step ("panty{0}", "{0}_{1}") and wetLevel ("{0}_wet_{1}"), recovered
++		// from the Format templates and the surviving locals.
+ 		if (!(cutSkeleton != null))
+ 		{
+ 			return;

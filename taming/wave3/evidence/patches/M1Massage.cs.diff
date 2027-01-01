@@ -1,0 +1,15 @@
+--- owner/M1Massage.cs
++++ candidate/M1Massage.cs
+@@ -591,6 +591,12 @@
+ 		return DataManager.instance.nowPlayer.arinTolerance.Find((ArinTolerance t) => t.pose == pose);
+ 	}
+ 
++	public M1Massage()
++	{
++		actions = new List<M1Action>();
++		undressPushed = new bool[2];
++	}
++
+ 	private void LoadTable()
+ 	{
+ 		TextAsset table = Resources.Load<TextAsset>("M1Table");
