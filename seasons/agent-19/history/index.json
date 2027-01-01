@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-19",
   "branch": "agent-19/session-log",
-  "latest": "20270101T054003Z-sesd3082",
-  "updated_at": "2027-01-01T05:40:05Z",
+  "latest": "20270101T062623Z-sesd3031",
+  "updated_at": "2027-01-01T06:26:25Z",
   "seasons": [
     {
       "id": "20261231T134247Z-sesd33a9",
@@ -116,6 +116,20 @@
       "json": "history/20270101T054003Z-sesd3082.json",
       "md_bytes": 1274709,
       "json_bytes": 1358018
+    },
+    {
+      "id": "20270101T062623Z-sesd3031",
+      "archived_at": "2027-01-01T06:26:23Z",
+      "session_id": "ses_d30312a5bffeYSrLlGRG2FtayI",
+      "title": "DGRS vs BCS codec parity",
+      "reason": "task_complete:fix10",
+      "run_id": "53095812694",
+      "session_updated": "2027-01-01T06:25:09Z",
+      "message_count": 116,
+      "md": "history/20270101T062623Z-sesd3031.md",
+      "json": "history/20270101T062623Z-sesd3031.json",
+      "md_bytes": 659293,
+      "json_bytes": 704056
     }
   ]
 }
