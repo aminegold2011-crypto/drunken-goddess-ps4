@@ -1,0 +1,338 @@
+{
+  "candidate_change_commits": [
+    "168298e0 p87 owner: wire recovered level/round/cost runtime state into main_game_session (level_runtime event, per-round FamAlcoholMax replacing hardcoded 14, GetRerollCost)",
+    "0e191f1c p87 owner: rule-0002 x3 gauge multiplier (native MultiplyGlassAlcohol), integrate helpers",
+    "ed674676 p95: assemble merged candidate (p16 search, p90 ui/video, etc.)"
+  ],
+  "candidate_trace": {
+    "bytes": 99258,
+    "path": "work/par06d_a39/runs/run1/trace.jsonl",
+    "records": 733,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  },
+  "check_golden_mismatches": [
+    "trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'",
+    "trace_bytes: golden=99102 actual=99258",
+    "records: golden=732 actual=733",
+    "record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+    "cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+    "save_load: digest/matches differ from golden"
+  ],
+  "golden_commit": "4838870172f38f0925c02722a5799bccef1c88cc (p20: full host playthrough trace, p86 scoring merge, p73 GVAS/INI save stage, docs + audits; 2026-12-30 18:50:28 +0000)",
+  "golden_meta_file": {
+    "golden_bytes": null,
+    "path": "analysis/parity/p20_trace_golden.json",
+    "records": 732,
+    "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76",
+    "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+  },
+  "golden_trace": {
+    "bytes": 99102,
+    "records": 732,
+    "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+  },
+  "schema": "par06-agent39.stale-golden-analysis/1",
+  "semantic_diff_summary": {
+    "fam_drink_intoxication_max_detail_changes": 6,
+    "header_changed": true,
+    "inserted_event": {
+      "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+      "line_new": 140,
+      "name": "level_runtime",
+      "tick": 2571
+    },
+    "new_gamedata": {
+      "bytes": 4623,
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "note": "After the inserted level_runtime event at new line 140 every following event record carries data.seq one higher than in the 2026-12-30 golden trace; comparing records with data.seq stripped leaves 10 semantic diffs (header provenance, 6 Fam alcohol-max detail lines 14->6, 2 GameData save digest lines 5752/7a3a1ba2->4623/7d65aa32, summary counters).",
+    "old_gamedata": {
+      "bytes": 5752,
+      "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+    },
+    "records_with_shifted_event_data_seq": 494,
+    "save_digest_changes": [
+      {
+        "changed": {
+          "sha256": {
+            "new": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+          },
+          "size": {
+            "new": 4623,
+            "old": 5752
+          }
+        },
+        "kind": "save_load_slot_digest",
+        "line_new": 725,
+        "line_old": 724
+      },
+      {
+        "changed": {
+          "sha256": {
+            "new": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+          },
+          "size": {
+            "new": 4623,
+            "old": 5752
+          }
+        },
+        "kind": "save_load_slot_digest",
+        "line_new": 729,
+        "line_old": 728
+      }
+    ],
+    "summary_changes": [
+      {
+        "changed": {
+          "counters": {
+            "new": {
+              "audio_cue_bgm": 5,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 14,
+              "audio_cue_scripts": 5,
+              "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+              "body_records": 731,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2674,
+              "menu_bound": 27,
+              "records": 733,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 4623,
+              "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+              "save_settings_bytes": 464,
+              "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "save_system_bytes": 1869,
+              "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "script_dispatches": 57,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash": "6851bd110e522968",
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 560,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 32,
+              "session_trace_hash": "be9a6e1aeb039f74"
+            },
+            "old": {
+              "audio_cue_bgm": 5,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 14,
+              "audio_cue_scripts": 5,
+              "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+              "body_records": 730,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2674,
+              "menu_bound": 27,
+              "records": 732,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 5752,
+              "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+              "save_settings_bytes": 464,
+              "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "save_system_bytes": 1869,
+              "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "script_dispatches": 57,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash": "6851bd110e522968",
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 559,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 32,
+              "session_trace_hash": "f142f4eacaa64e57"
+            }
+          }
+        },
+        "kind": "summary_counters",
+        "line_new": 733,
+        "line_old": 732
+      }
+    ]
+  },
+  "semantic_diffs": [
+    {
+      "kind": "pre_insert",
+      "line_new": 1,
+      "line_old": 1
+    },
+    {
+      "changed": {
+        "detail": {
+          "new": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+          "old": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14"
+        }
+      },
+      "kind": "fam_alcohol_max_in_drink_detail",
+      "line_new": 211,
+      "line_old": 210
+    },
+    {
+      "changed": {
+        "detail": {
+          "new": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+          "old": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14"
+        }
+      },
+      "kind": "fam_alcohol_max_in_drink_detail",
+      "line_new": 297,
+      "line_old": 296
+    },
+    {
+      "changed": {
+        "detail": {
+          "new": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+          "old": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14"
+        }
+      },
+      "kind": "fam_alcohol_max_in_drink_detail",
+      "line_new": 382,
+      "line_old": 381
+    },
+    {
+      "changed": {
+        "detail": {
+          "new": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+          "old": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14"
+        }
+      },
+      "kind": "fam_alcohol_max_in_drink_detail",
+      "line_new": 476,
+      "line_old": 475
+    },
+    {
+      "changed": {
+        "detail": {
+          "new": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+          "old": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14"
+        }
+      },
+      "kind": "fam_alcohol_max_in_drink_detail",
+      "line_new": 576,
+      "line_old": 575
+    },
+    {
+      "changed": {
+        "detail": {
+          "new": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+          "old": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14"
+        }
+      },
+      "kind": "fam_alcohol_max_in_drink_detail",
+      "line_new": 670,
+      "line_old": 669
+    },
+    {
+      "changed": {
+        "sha256": {
+          "new": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+        },
+        "size": {
+          "new": 4623,
+          "old": 5752
+        }
+      },
+      "kind": "save_load_slot_digest",
+      "line_new": 725,
+      "line_old": 724
+    },
+    {
+      "changed": {
+        "sha256": {
+          "new": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+        },
+        "size": {
+          "new": 4623,
+          "old": 5752
+        }
+      },
+      "kind": "save_load_slot_digest",
+      "line_new": 729,
+      "line_old": 728
+    },
+    {
+      "changed": {
+        "counters": {
+          "new": {
+            "audio_cue_bgm": 5,
+            "audio_cue_one_shot": 9,
+            "audio_cue_records": 14,
+            "audio_cue_scripts": 5,
+            "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+            "body_records": 731,
+            "boot_harness_records": 108,
+            "boot_harness_ticks": 2550,
+            "final_tick": 2674,
+            "menu_bound": 27,
+            "records": 733,
+            "result_bound": 37,
+            "result_status_rows": 4,
+            "save_profile_bytes": 4623,
+            "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "save_settings_bytes": 464,
+            "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+            "save_system_bytes": 1869,
+            "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+            "script_dispatches": 57,
+            "search_coins": 50,
+            "search_events": 8,
+            "search_log_hash": "6851bd110e522968",
+            "search_log_hash_low32": 240265576,
+            "search_rabbit_coin": 50,
+            "session_entries": 560,
+            "session_score_records": 1,
+            "session_states": 15,
+            "session_ticks": 32,
+            "session_trace_hash": "be9a6e1aeb039f74"
+          },
+          "old": {
+            "audio_cue_bgm": 5,
+            "audio_cue_one_shot": 9,
+            "audio_cue_records": 14,
+            "audio_cue_scripts": 5,
+            "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+            "body_records": 730,
+            "boot_harness_records": 108,
+            "boot_harness_ticks": 2550,
+            "final_tick": 2674,
+            "menu_bound": 27,
+            "records": 732,
+            "result_bound": 37,
+            "result_status_rows": 4,
+            "save_profile_bytes": 5752,
+            "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+            "save_settings_bytes": 464,
+            "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+            "save_system_bytes": 1869,
+            "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+            "script_dispatches": 57,
+            "search_coins": 50,
+            "search_events": 8,
+            "search_log_hash": "6851bd110e522968",
+            "search_log_hash_low32": 240265576,
+            "search_rabbit_coin": 50,
+            "session_entries": 559,
+            "session_score_records": 1,
+            "session_states": 15,
+            "session_ticks": 32,
+            "session_trace_hash": "f142f4eacaa64e57"
+          }
+        }
+      },
+      "kind": "summary_counters",
+      "line_new": 733,
+      "line_old": 732
+    }
+  ]
+}

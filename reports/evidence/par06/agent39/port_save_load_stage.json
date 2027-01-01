@@ -1,0 +1,203 @@
+{
+  "excerpt": [
+    {
+      "line": 724,
+      "record": {
+        "from": "result",
+        "phase": "replace",
+        "raw": "save_profile",
+        "screen": "save",
+        "stack_depth": 1,
+        "tick": 2650,
+        "type": "state"
+      }
+    },
+    {
+      "line": 725,
+      "record": {
+        "action": "save",
+        "result": "ok",
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "size": 4623,
+        "slot": "GameData",
+        "tick": 2651,
+        "type": "save"
+      }
+    },
+    {
+      "line": 726,
+      "record": {
+        "action": "save",
+        "result": "ok",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData",
+        "tick": 2652,
+        "type": "save"
+      }
+    },
+    {
+      "line": 727,
+      "record": {
+        "action": "save",
+        "result": "ok",
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings",
+        "tick": 2653,
+        "type": "save"
+      }
+    },
+    {
+      "line": 728,
+      "record": {
+        "from": "save",
+        "phase": "replace",
+        "raw": "load_profile",
+        "screen": "load",
+        "stack_depth": 1,
+        "tick": 2670,
+        "type": "state"
+      }
+    },
+    {
+      "line": 729,
+      "record": {
+        "action": "load",
+        "result": "ok",
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "size": 4623,
+        "slot": "GameData",
+        "tick": 2671,
+        "type": "save"
+      }
+    },
+    {
+      "line": 730,
+      "record": {
+        "action": "load",
+        "result": "ok",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData",
+        "tick": 2672,
+        "type": "save"
+      }
+    },
+    {
+      "line": 731,
+      "record": {
+        "action": "load",
+        "result": "ok",
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings",
+        "tick": 2673,
+        "type": "save"
+      }
+    },
+    {
+      "line": 732,
+      "record": {
+        "data": {
+          "acquired_souls": 1,
+          "coins": 50,
+          "culture_name": "en-US",
+          "format": "GVAS+INI",
+          "game_level": 1,
+          "has_acquired_rabbit_memo": false,
+          "player_level": 1,
+          "profile_equal": true,
+          "save_data_version": 3,
+          "settings_equal": true,
+          "sound_volume_master": 100,
+          "system_equal": true,
+          "unlocked_drinks": 2
+        },
+        "detail": "p73 recovered GVAS BCS_SaveGame (GameData.sav), BCS_SystemSaveGame (SystemData.sav) and GameUserSettings.ini save then re-read/parsed load; decoded values and file digests match",
+        "name": "save_load_verified",
+        "tick": 2674,
+        "type": "event"
+      }
+    },
+    {
+      "line": 733,
+      "record": {
+        "counters": {
+          "audio_cue_bgm": 5,
+          "audio_cue_one_shot": 9,
+          "audio_cue_records": 14,
+          "audio_cue_scripts": 5,
+          "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+          "body_records": 731,
+          "boot_harness_records": 108,
+          "boot_harness_ticks": 2550,
+          "final_tick": 2674,
+          "menu_bound": 27,
+          "records": 733,
+          "result_bound": 37,
+          "result_status_rows": 4,
+          "save_profile_bytes": 4623,
+          "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "save_settings_bytes": 464,
+          "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+          "save_system_bytes": 1869,
+          "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "script_dispatches": 57,
+          "search_coins": 50,
+          "search_events": 8,
+          "search_log_hash": "6851bd110e522968",
+          "search_log_hash_low32": 240265576,
+          "search_rabbit_coin": 50,
+          "session_entries": 560,
+          "session_score_records": 1,
+          "session_states": 15,
+          "session_ticks": 32,
+          "session_trace_hash": "be9a6e1aeb039f74"
+        },
+        "final_screen": "load",
+        "result": "ok",
+        "tick": 2674,
+        "type": "summary"
+      }
+    }
+  ],
+  "notes": [
+    "Lines 1..723 are header/boot/title/menu/bar_round/search/result events; the save/load stage starts at trace line 724 (tick 2650).",
+    "The save/load stage writes and reads back the playthrough's own files through p73 serializers only; profile_equal/system_equal/settings_equal compare the in-memory snapshot against the round-tripped host files.",
+    "There is no comparison against original game saves or original runtime behavior in this stage; data.save_data_version=3 and culture_name=en-US are the host values."
+  ],
+  "records": 733,
+  "schema": "par06-agent39.port-p20-save-load-excerpt/1",
+  "summary_counters": {
+    "audio_cue_bgm": 5,
+    "audio_cue_one_shot": 9,
+    "audio_cue_records": 14,
+    "audio_cue_scripts": 5,
+    "body_records": 731,
+    "boot_harness_records": 108,
+    "boot_harness_ticks": 2550,
+    "final_tick": 2674,
+    "menu_bound": 27,
+    "records": 733,
+    "result_bound": 37,
+    "result_status_rows": 4,
+    "save_profile_bytes": 4623,
+    "save_settings_bytes": 464,
+    "save_system_bytes": 1869,
+    "script_dispatches": 57,
+    "search_coins": 50,
+    "search_events": 8,
+    "search_log_hash_low32": 240265576,
+    "search_rabbit_coin": 50,
+    "session_entries": 560,
+    "session_score_records": 1,
+    "session_states": 15,
+    "session_ticks": 32
+  },
+  "summary_json_sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608",
+  "trace_bytes": 99258,
+  "trace_path": "work/par06d_a39/runs/run1/trace.jsonl",
+  "trace_schema": "dg-parity-trace-v1",
+  "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+}

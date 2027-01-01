@@ -1,0 +1,2803 @@
+{
+  "culture_behavior": {
+    "live_original_SystemData": {
+      "CultureName": "en",
+      "SaveDataVersion": 1
+    },
+    "original_behavior": "Live original wrote CultureName=en (version 1) at the 15-language select screen and skipped the language picker on the next launch with that SystemData.sav (continue probe).",
+    "port_behavior": "boot_sequence.cpp:706-718 requires exact language_index_in(config.languages, culture); a saved culture outside the 15 codes is normalized to not-saved and the language picker is shown. p19 report line 56: 'en-US loads version 3 but lands on language_select.'",
+    "port_p20_SystemData": {
+      "CultureName": "en-US",
+      "SaveDataVersion": 3
+    },
+    "port_supported_languages_line": "src/gameplay/boot_sequence.cpp:79-98 supported_languages() = en, ja, zh-Hans, zh-Hant, ko, ru, fr, de, es-ES, es-419, it, pt-BR, pl, tr, th"
+  },
+  "exe": {
+    "bytes": 151393064,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "game_user_settings_ini": {
+    "bcs_default_diffs": {
+      "BorderlessRenderResolution": {
+        "original": "(X=960,Y=720)",
+        "port": "(X=0,Y=0)"
+      }
+    },
+    "captures": {
+      "original_boot1_first_launch": {
+        "bytes": 2232,
+        "crlf": true,
+        "lines": 81,
+        "pairs": [
+          {
+            "key": "sg.ResolutionQuality",
+            "section": "ScalabilityGroups",
+            "value": "93.75"
+          },
+          {
+            "key": "sg.ViewDistanceQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.AntiAliasingQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ShadowQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.GlobalIlluminationQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ReflectionQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.PostProcessQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.TextureQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.EffectsQuality",
+            "section": "ScalabilityGroups",
+            "value": "3"
+          },
+          {
+            "key": "sg.FoliageQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ShadingQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.LandscapeQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "TextSpeedType",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "EBCS_TextSpeedType_Normal"
+          },
+          {
+            "key": "SoundVolumeMaster",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeBGM",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeSE",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeVoice",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "LookSensitivityMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "LookSensitivityGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "bSpecialScreenEffect",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "SearchFieldOfView",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "80"
+          },
+          {
+            "key": "SearchMoveSpeedPercent",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "bInvertLookYMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bInvertLookYGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "MoveKeyPreset",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "WASD"
+          },
+          {
+            "key": "BorderlessRenderResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "(X=960,Y=720)"
+          },
+          {
+            "key": "bBacchusDefaultsApplied",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bMoveKeyPresetInitialized",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bUseVSync",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseDynamicResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "ResolutionSizeX",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "960"
+          },
+          {
+            "key": "ResolutionSizeY",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "540"
+          },
+          {
+            "key": "LastUserConfirmedResolutionSizeX",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "960"
+          },
+          {
+            "key": "LastUserConfirmedResolutionSizeY",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "540"
+          },
+          {
+            "key": "FullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "LastConfirmedFullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "PreferredFullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "DisplayID",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": ""
+          },
+          {
+            "key": "DisplayIndex",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1"
+          },
+          {
+            "key": "LastUserConfirmedDisplayID",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": ""
+          },
+          {
+            "key": "LastUserConfirmedDisplayIndex",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1"
+          },
+          {
+            "key": "Version",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "5"
+          },
+          {
+            "key": "AudioQualityLevel",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0"
+          },
+          {
+            "key": "LastConfirmedAudioQualityLevel",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0"
+          },
+          {
+            "key": "FrameRateLimit",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "30.000000"
+          },
+          {
+            "key": "DynamicResolutionFrameTarget",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0.000000"
+          },
+          {
+            "key": "DesiredScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1280"
+          },
+          {
+            "key": "DesiredScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "720"
+          },
+          {
+            "key": "LastUserConfirmedDesiredScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1280"
+          },
+          {
+            "key": "LastUserConfirmedDesiredScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "720"
+          },
+          {
+            "key": "LastRecommendedScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1.000000"
+          },
+          {
+            "key": "LastRecommendedScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1.000000"
+          },
+          {
+            "key": "LastCPUBenchmarkResult",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "163.497223"
+          },
+          {
+            "key": "LastGPUBenchmarkResult",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3.637414"
+          },
+          {
+            "key": "LastCPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "166.659622"
+          },
+          {
+            "key": "LastCPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "161.388962"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.632271"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.485639"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.126598"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "2.019072"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "10.963841"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "6.744454"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "10.038966"
+          },
+          {
+            "key": "LastGPUBenchmarkMultiplier",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.000000"
+          },
+          {
+            "key": "bUseHDRDisplayOutput",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseHDRDisplayCalibration",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "HDRDisplayOutputNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1000"
+          },
+          {
+            "key": "HDRPaperWhiteNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "203.000000"
+          },
+          {
+            "key": "HDRUILuminanceNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "203.000000"
+          },
+          {
+            "key": "bIsHDRUILuminanceSeparate",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseDesiredScreenHeight",
+            "section": "/Script/Engine.GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "LastWindowTitle",
+            "section": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+            "value": "Drunken Goddess Reflux"
+          }
+        ],
+        "section_key_counts": {
+          "/Script/Bacchus.BCS_GameUserSettings": 58,
+          "/Script/Bacchus.BCS_UserSettingsSubsystem": 1,
+          "/Script/Engine.GameUserSettings": 1,
+          "ScalabilityGroups": 12
+        },
+        "sections": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+        "starts_with_metadata_comment": true,
+        "total_key_lines": 72
+      },
+      "original_boot2_after_lang_select": {
+        "bytes": 2232,
+        "crlf": true,
+        "lines": 81,
+        "pairs": [
+          {
+            "key": "sg.ResolutionQuality",
+            "section": "ScalabilityGroups",
+            "value": "93.75"
+          },
+          {
+            "key": "sg.ViewDistanceQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.AntiAliasingQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ShadowQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.GlobalIlluminationQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ReflectionQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.PostProcessQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.TextureQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.EffectsQuality",
+            "section": "ScalabilityGroups",
+            "value": "3"
+          },
+          {
+            "key": "sg.FoliageQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ShadingQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.LandscapeQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "TextSpeedType",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "EBCS_TextSpeedType_Normal"
+          },
+          {
+            "key": "SoundVolumeMaster",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeBGM",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeSE",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeVoice",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "LookSensitivityMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "LookSensitivityGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "bSpecialScreenEffect",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "SearchFieldOfView",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "80"
+          },
+          {
+            "key": "SearchMoveSpeedPercent",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "bInvertLookYMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bInvertLookYGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "MoveKeyPreset",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "WASD"
+          },
+          {
+            "key": "BorderlessRenderResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "(X=960,Y=720)"
+          },
+          {
+            "key": "bBacchusDefaultsApplied",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bMoveKeyPresetInitialized",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bUseVSync",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseDynamicResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "ResolutionSizeX",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "960"
+          },
+          {
+            "key": "ResolutionSizeY",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "540"
+          },
+          {
+            "key": "LastUserConfirmedResolutionSizeX",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "960"
+          },
+          {
+            "key": "LastUserConfirmedResolutionSizeY",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "540"
+          },
+          {
+            "key": "FullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "LastConfirmedFullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "PreferredFullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "DisplayID",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": ""
+          },
+          {
+            "key": "DisplayIndex",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1"
+          },
+          {
+            "key": "LastUserConfirmedDisplayID",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": ""
+          },
+          {
+            "key": "LastUserConfirmedDisplayIndex",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1"
+          },
+          {
+            "key": "Version",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "5"
+          },
+          {
+            "key": "AudioQualityLevel",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0"
+          },
+          {
+            "key": "LastConfirmedAudioQualityLevel",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0"
+          },
+          {
+            "key": "FrameRateLimit",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "30.000000"
+          },
+          {
+            "key": "DynamicResolutionFrameTarget",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0.000000"
+          },
+          {
+            "key": "DesiredScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1280"
+          },
+          {
+            "key": "DesiredScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "720"
+          },
+          {
+            "key": "LastUserConfirmedDesiredScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1280"
+          },
+          {
+            "key": "LastUserConfirmedDesiredScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "720"
+          },
+          {
+            "key": "LastRecommendedScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1.000000"
+          },
+          {
+            "key": "LastRecommendedScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1.000000"
+          },
+          {
+            "key": "LastCPUBenchmarkResult",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "159.260788"
+          },
+          {
+            "key": "LastGPUBenchmarkResult",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3.614159"
+          },
+          {
+            "key": "LastCPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "159.419937"
+          },
+          {
+            "key": "LastCPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "159.154678"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.606061"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.484330"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.111508"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "2.000011"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "10.927946"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "6.702205"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "10.025738"
+          },
+          {
+            "key": "LastGPUBenchmarkMultiplier",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.000000"
+          },
+          {
+            "key": "bUseHDRDisplayOutput",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseHDRDisplayCalibration",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "HDRDisplayOutputNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1000"
+          },
+          {
+            "key": "HDRPaperWhiteNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "203.000000"
+          },
+          {
+            "key": "HDRUILuminanceNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "203.000000"
+          },
+          {
+            "key": "bIsHDRUILuminanceSeparate",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseDesiredScreenHeight",
+            "section": "/Script/Engine.GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "LastWindowTitle",
+            "section": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+            "value": "Drunken Goddess Reflux"
+          }
+        ],
+        "section_key_counts": {
+          "/Script/Bacchus.BCS_GameUserSettings": 58,
+          "/Script/Bacchus.BCS_UserSettingsSubsystem": 1,
+          "/Script/Engine.GameUserSettings": 1,
+          "ScalabilityGroups": 12
+        },
+        "sections": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "sha256": "5065f73111b54faec7013aed752316384ece6a7df82901fdc1427ee2b1ddd880",
+        "starts_with_metadata_comment": true,
+        "total_key_lines": 72
+      },
+      "original_boot3_after_new_game_flow": {
+        "bytes": 2231,
+        "crlf": true,
+        "lines": 81,
+        "pairs": [
+          {
+            "key": "sg.ResolutionQuality",
+            "section": "ScalabilityGroups",
+            "value": "93.75"
+          },
+          {
+            "key": "sg.ViewDistanceQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.AntiAliasingQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ShadowQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.GlobalIlluminationQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ReflectionQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.PostProcessQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.TextureQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.EffectsQuality",
+            "section": "ScalabilityGroups",
+            "value": "3"
+          },
+          {
+            "key": "sg.FoliageQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.ShadingQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "sg.LandscapeQuality",
+            "section": "ScalabilityGroups",
+            "value": "0"
+          },
+          {
+            "key": "TextSpeedType",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "EBCS_TextSpeedType_Normal"
+          },
+          {
+            "key": "SoundVolumeMaster",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeBGM",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeSE",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeVoice",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "LookSensitivityMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "LookSensitivityGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "bSpecialScreenEffect",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "SearchFieldOfView",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "80"
+          },
+          {
+            "key": "SearchMoveSpeedPercent",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "bInvertLookYMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bInvertLookYGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "MoveKeyPreset",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "WASD"
+          },
+          {
+            "key": "BorderlessRenderResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "(X=960,Y=720)"
+          },
+          {
+            "key": "bBacchusDefaultsApplied",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bMoveKeyPresetInitialized",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bUseVSync",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseDynamicResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "ResolutionSizeX",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "960"
+          },
+          {
+            "key": "ResolutionSizeY",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "540"
+          },
+          {
+            "key": "LastUserConfirmedResolutionSizeX",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "960"
+          },
+          {
+            "key": "LastUserConfirmedResolutionSizeY",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "540"
+          },
+          {
+            "key": "FullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "LastConfirmedFullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "PreferredFullscreenMode",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1"
+          },
+          {
+            "key": "DisplayID",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": ""
+          },
+          {
+            "key": "DisplayIndex",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1"
+          },
+          {
+            "key": "LastUserConfirmedDisplayID",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": ""
+          },
+          {
+            "key": "LastUserConfirmedDisplayIndex",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1"
+          },
+          {
+            "key": "Version",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "5"
+          },
+          {
+            "key": "AudioQualityLevel",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0"
+          },
+          {
+            "key": "LastConfirmedAudioQualityLevel",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0"
+          },
+          {
+            "key": "FrameRateLimit",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "30.000000"
+          },
+          {
+            "key": "DynamicResolutionFrameTarget",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "0.000000"
+          },
+          {
+            "key": "DesiredScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1280"
+          },
+          {
+            "key": "DesiredScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "720"
+          },
+          {
+            "key": "LastUserConfirmedDesiredScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1280"
+          },
+          {
+            "key": "LastUserConfirmedDesiredScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "720"
+          },
+          {
+            "key": "LastRecommendedScreenWidth",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1.000000"
+          },
+          {
+            "key": "LastRecommendedScreenHeight",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "-1.000000"
+          },
+          {
+            "key": "LastCPUBenchmarkResult",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "162.091415"
+          },
+          {
+            "key": "LastGPUBenchmarkResult",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3.591397"
+          },
+          {
+            "key": "LastCPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "165.323944"
+          },
+          {
+            "key": "LastCPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "159.936386"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.581805"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.472386"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.104262"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.976104"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "10.907482"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "6.633897"
+          },
+          {
+            "key": "LastGPUBenchmarkSteps",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "9.947315"
+          },
+          {
+            "key": "LastGPUBenchmarkMultiplier",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1.000000"
+          },
+          {
+            "key": "bUseHDRDisplayOutput",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseHDRDisplayCalibration",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "HDRDisplayOutputNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "1000"
+          },
+          {
+            "key": "HDRPaperWhiteNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "203.000000"
+          },
+          {
+            "key": "HDRUILuminanceNits",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "203.000000"
+          },
+          {
+            "key": "bIsHDRUILuminanceSeparate",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bUseDesiredScreenHeight",
+            "section": "/Script/Engine.GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "LastWindowTitle",
+            "section": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+            "value": "Drunken Goddess Reflux"
+          }
+        ],
+        "section_key_counts": {
+          "/Script/Bacchus.BCS_GameUserSettings": 58,
+          "/Script/Bacchus.BCS_UserSettingsSubsystem": 1,
+          "/Script/Engine.GameUserSettings": 1,
+          "ScalabilityGroups": 12
+        },
+        "sections": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "sha256": "b81a52d14c50e6522c9b6306cb38aae427f4ed06bbe24c5a00b3982704bddfbe",
+        "starts_with_metadata_comment": true,
+        "total_key_lines": 72
+      },
+      "port_p20": {
+        "bytes": 464,
+        "crlf": true,
+        "lines": 17,
+        "pairs": [
+          {
+            "key": "TextSpeedType",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "EBCS_TextSpeedType_Normal"
+          },
+          {
+            "key": "SoundVolumeMaster",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeBGM",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeSE",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "SoundVolumeVoice",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "LookSensitivityMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "LookSensitivityGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "3"
+          },
+          {
+            "key": "bSpecialScreenEffect",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "SearchFieldOfView",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "80"
+          },
+          {
+            "key": "SearchMoveSpeedPercent",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "100"
+          },
+          {
+            "key": "bInvertLookYMouse",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "bInvertLookYGamepad",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "False"
+          },
+          {
+            "key": "MoveKeyPreset",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "WASD"
+          },
+          {
+            "key": "BorderlessRenderResolution",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "(X=0,Y=0)"
+          },
+          {
+            "key": "bBacchusDefaultsApplied",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          },
+          {
+            "key": "bMoveKeyPresetInitialized",
+            "section": "/Script/Bacchus.BCS_GameUserSettings",
+            "value": "True"
+          }
+        ],
+        "section_key_counts": {
+          "/Script/Bacchus.BCS_GameUserSettings": 16
+        },
+        "sections": [
+          "/Script/Bacchus.BCS_GameUserSettings"
+        ],
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "starts_with_metadata_comment": false,
+        "total_key_lines": 16
+      }
+    },
+    "note": "Original INI written at process start contains machine/WARP-specific benchmark values (boot1/boot2/boot3 differ in LastCPUBenchmark*/LastGPUBenchmark* values only; files are 2232/2232/2231 B). The 16 BCS keys, sections, key order, ;METADATA header and CRLF layout are the structural evidence; original BorderlessRenderResolution=(X=960,Y=720) and FrameRateLimit=30.0 reflect the live machine/run, not asserted as golden bytes.",
+    "observed_16_bcs_keys_in_order": [
+      "TextSpeedType",
+      "SoundVolumeMaster",
+      "SoundVolumeBGM",
+      "SoundVolumeSE",
+      "SoundVolumeVoice",
+      "LookSensitivityMouse",
+      "LookSensitivityGamepad",
+      "bSpecialScreenEffect",
+      "SearchFieldOfView",
+      "SearchMoveSpeedPercent",
+      "bInvertLookYMouse",
+      "bInvertLookYGamepad",
+      "MoveKeyPreset",
+      "BorderlessRenderResolution",
+      "bBacchusDefaultsApplied",
+      "bMoveKeyPresetInitialized"
+    ],
+    "original_bcs_defaults_match_port_bcs_defaults": true,
+    "original_dynamic_benchmark_keys": [
+      "LastCPUBenchmarkResult",
+      "LastGPUBenchmarkResult",
+      "LastCPUBenchmarkSteps",
+      "LastGPUBenchmarkSteps"
+    ],
+    "original_extra_keys_in_bcs_section": [
+      "bUseVSync",
+      "bUseDynamicResolution",
+      "ResolutionSizeX",
+      "ResolutionSizeY",
+      "LastUserConfirmedResolutionSizeX",
+      "LastUserConfirmedResolutionSizeY",
+      "FullscreenMode",
+      "LastConfirmedFullscreenMode",
+      "PreferredFullscreenMode",
+      "DisplayID",
+      "DisplayIndex",
+      "LastUserConfirmedDisplayID",
+      "LastUserConfirmedDisplayIndex",
+      "Version",
+      "AudioQualityLevel",
+      "LastConfirmedAudioQualityLevel",
+      "FrameRateLimit",
+      "DynamicResolutionFrameTarget",
+      "DesiredScreenWidth",
+      "DesiredScreenHeight",
+      "LastUserConfirmedDesiredScreenWidth",
+      "LastUserConfirmedDesiredScreenHeight",
+      "LastRecommendedScreenWidth",
+      "LastRecommendedScreenHeight",
+      "LastCPUBenchmarkResult",
+      "LastGPUBenchmarkResult",
+      "LastCPUBenchmarkSteps",
+      "LastGPUBenchmarkSteps",
+      "LastGPUBenchmarkMultiplier",
+      "bUseHDRDisplayOutput",
+      "bUseHDRDisplayCalibration",
+      "HDRDisplayOutputNits",
+      "HDRPaperWhiteNits",
+      "HDRUILuminanceNits",
+      "bIsHDRUILuminanceSeparate"
+    ],
+    "original_extra_sections": [
+      "ScalabilityGroups (12 keys)",
+      "/Script/Engine.GameUserSettings (1 key)",
+      "/Script/Bacchus.BCS_UserSettingsSubsystem (1 key)"
+    ]
+  },
+  "load_policy_probe_cpp": {
+    "live_original_GameData_run1": "FAIL code=UnsupportedVersion msg=BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3 (rc=1)",
+    "live_original_GameData_run2": "FAIL code=UnsupportedVersion msg=BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3 (rc=1)",
+    "live_original_SystemData": "OK version=1 culture=en unknown_fields=0 (rc=0)",
+    "port_p20_GameData": "OK version=3 coins=50 alcohol_max=0 unlocked=2 seen_skill=0 last_saved_time=0 unknown_fields=0 (rc=0)",
+    "port_p20_SystemData": "OK version=3 culture=en-US unknown_fields=0 (rc=0)",
+    "probe": "work/par06d_a39\\probe_save_load.cpp linked against build_fresh\\lib\\libdg_save.a (g++ 14.2.0 -std=c++17 -O2)"
+  },
+  "load_policy_probe_python": {
+    "live_GameData_validate": {
+      "error": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3",
+      "generic_roundtrip_rc": 0,
+      "rc": 1
+    },
+    "live_SystemData_validate": {
+      "rc": 0,
+      "roundtrip_rc": 0,
+      "values": {
+        "CultureName": "en",
+        "SaveDataVersion": 1
+      }
+    },
+    "port_GameData_validate": {
+      "rc": 0,
+      "typed_value_keys": 46,
+      "unknown_fields": []
+    }
+  },
+  "repo_fixtures": {
+    "bcs_savegame_default.sav": {
+      "bytes": 1763,
+      "equals_live_original_GameData": false,
+      "equals_port_p20_GameData": false,
+      "note": "Header-only GVAS (class default, zero serialized properties), 1,763 B; it is not a live new-game capture and is not byte-identical to either the live original GameData (2,190 B) or the port p20 GameData (4,623 B).",
+      "serialized_property_count": 0,
+      "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"
+    },
+    "bcs_system_culture.sav": {
+      "bytes": 1869,
+      "decoded": {
+        "CultureName": "en-US",
+        "SaveDataVersion": 3
+      },
+      "equals_live_original_SystemData": false,
+      "equals_port_p20_SystemData": true,
+      "note": "Port p20 SystemData.sav is byte-identical to this committed fixture (v3, en-US); the live original writes a different 1,866-byte file (v1, en) with sha256 7f28e230...",
+      "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+    }
+  },
+  "runner": {
+    "capture_method": "screen (desktop capture; PrintWindow produced only the title-bar on first attempts under WARP)",
+    "fresh_userdata_flag": true,
+    "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+    "mode": "Plan",
+    "plan": "work/par06d_a39/orig_diag/boot_title_long.json (par06d_boot_title_long_timeouts; copy of tools/rev/capture/scenarios/boot_title.json with wait_change step17 timeout=120s and post-step-20 wait_* timeouts=60s)",
+    "runtime_userdata": [
+      "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\SystemData.sav",
+      "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\GameData.sav",
+      "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows\\GameUserSettings.ini"
+    ],
+    "script": "work/par06d_a39/clone_fresh/tools/rev/capture/run_in_session.ps1",
+    "tasks": [
+      "DG_PAR06D_A39E (run1)",
+      "DG_PAR06D_A39F (run2)",
+      "DG_PAR06D_A39D (boot_title_screen)",
+      "DG_PAR06D_A39G (continue_probe no-fresh)"
+    ]
+  },
+  "runs": {
+    "run1_boot_title_long": {
+      "done": {
+        "note": "public out_dir was not restored on the replacement RDP; the stdout log copied to original_live records 'p49 plan done status=ok shots=13 records=222 err=None' (last line)",
+        "stdout_last_line": "[2027-01-01T03:17:56.214Z] p49 plan done status=ok shots=13 records=222 err=None"
+      },
+      "out_dir": "C:\\Users\\Public\\dgps4_par06d_orig\\boot_title_long",
+      "session": {
+        "first_types": [
+          "focus",
+          "input",
+          "poll",
+          "process_launch",
+          "process_terminated",
+          "screenshot",
+          "session_end",
+          "session_start",
+          "step_begin",
+          "step_end",
+          "step_result",
+          "userdata_reset",
+          "wait_done",
+          "window_found",
+          "window_positioned"
+        ],
+        "lines": 222,
+        "session_end": {
+          "elapsed_ms": 165346,
+          "error": null,
+          "records": 220,
+          "schema": "dgps4.capture_trace/1",
+          "seq": 221,
+          "shots": 13,
+          "status": "ok",
+          "t_ms": 165639,
+          "ts_utc": "2027-01-01T03:17:55.946Z",
+          "type": "session_end"
+        },
+        "shots": [
+          {
+            "file": "shots/001_01_lang_select.png",
+            "frame_sha256": "615c82a41048865948377f77164805f7c80c5b5efedfdc6936a3656375eb408a",
+            "height": 540,
+            "png_bytes": 56235,
+            "png_sha256": "e76625f0354e2c5bac1d5dc7fa48371322aad6718a397d04ef0c28ddde7fc85b",
+            "tag": "01_lang_select",
+            "width": 960
+          },
+          {
+            "file": "shots/002_02_lang_select_confirm_hover.png",
+            "frame_sha256": "e5ed3756d1c373a98b29eeb8abf2726325df636680dd19219b8bd53b7e3bbf37",
+            "height": 540,
+            "png_bytes": 52953,
+            "png_sha256": "7b4b011e8e0fc20e2a0c83151b2cade6424c2df5c58d842eb5f8454aa900f96e",
+            "tag": "02_lang_select_confirm_hover",
+            "width": 960
+          },
+          {
+            "file": "shots/003_03_legal_notice.png",
+            "frame_sha256": "54be834a7488b3bb2d4c9bb28599d84bd9b22fa42cec75fc43fcd4d48ee14a42",
+            "height": 540,
+            "png_bytes": 32705,
+            "png_sha256": "ffc0b0854ce9cd68939c5ca9304e89e88683dc5fd27b99c0e0871545ae64958c",
+            "tag": "03_legal_notice",
+            "width": 960
+          },
+          {
+            "file": "shots/004_04_splash_alliance.png",
+            "frame_sha256": "ea88be92dfdbbc885109d913c805ffe2f30a3443e8fff628065962b9fd8aab04",
+            "height": 540,
+            "png_bytes": 65187,
+            "png_sha256": "31635cc269fa002a45d16d4e69b4c1e2907c6240fdd91ab99b91d3af920220a4",
+            "tag": "04_splash_alliance",
+            "width": 960
+          },
+          {
+            "file": "shots/005_04b_boot_video_card.png",
+            "frame_sha256": "eef37077e1480ada15b0ffbff72dab9adbc11f60062067c0218bd92422e4e4b0",
+            "height": 540,
+            "png_bytes": 436660,
+            "png_sha256": "a2c0c18843f1b6f5fc540c62a1ed6ee510cb04dbbcb0779dc91e82d521e519e8",
+            "tag": "04b_boot_video_card",
+            "width": 960
+          },
+          {
+            "file": "shots/006_05_title.png",
+            "frame_sha256": "c815ac68ea775464c7871b0e405f3b0c8bcd1b3c2c3b30c81302c5555f3d2217",
+            "height": 540,
+            "png_bytes": 556960,
+            "png_sha256": "cef07ee7b8974d225ccd599b03a15ce6476728e905fd27340c255378e72158d3",
+            "tag": "05_title",
+            "width": 960
+          },
+          {
+            "file": "shots/007_06_settings_general.png",
+            "frame_sha256": "83dfedfa57370ec25535137d127349ad317b575c669ef4efe0c69810c7d6d2ef",
+            "height": 540,
+            "png_bytes": 349927,
+            "png_sha256": "9852bb75f018f69f3c496b4a5dfb1aaf8a2ab620a043ae14dc0fb3e0d86616c1",
+            "tag": "06_settings_general",
+            "width": 960
+          },
+          {
+            "file": "shots/008_07_settings_sound.png",
+            "frame_sha256": "33f8df4c5219636aaa2d762797b3941863cc4900530591185d7da4bb82048abe",
+            "height": 540,
+            "png_bytes": 363352,
+            "png_sha256": "296dc6165a2c7d73c5f46aba5f6122551073a17ebe1279b6273e48fe2bff591a",
+            "tag": "07_settings_sound",
+            "width": 960
+          },
+          {
+            "file": "shots/009_08_settings_language.png",
+            "frame_sha256": "8984316f093a6bf15033b43926b6f5466a627423b5a91ad989b585d6d744b468",
+            "height": 540,
+            "png_bytes": 408370,
+            "png_sha256": "4448c705814bd5bc4a140431bb4c6803532b40dd484dc662b8485e62238f4cae",
+            "tag": "08_settings_language",
+            "width": 960
+          },
+          {
+            "file": "shots/010_09_title_after_settings.png",
+            "frame_sha256": "e284e87273135e7a37ba47d5c3681a500011781f3c697ef73cad4050f24007f5",
+            "height": 540,
+            "png_bytes": 591790,
+            "png_sha256": "332fcc4f1d536cf8592993a8327b550376823fd2f368b1a13f4e64f4862cd40d",
+            "tag": "09_title_after_settings",
+            "width": 960
+          },
+          {
+            "file": "shots/011_10_difficulty.png",
+            "frame_sha256": "681184aec979810f8212b4d5cba059fcca1f07e0c24b9d670af1023e85e88377",
+            "height": 540,
+            "png_bytes": 415106,
+            "png_sha256": "34d3698bdbeab361823a2351d17bf9246a1d32d0f0b491164ab6acb067c8fe96",
+            "tag": "10_difficulty",
+            "width": 960
+          },
+          {
+            "file": "shots/012_11_opening_quote.png",
+            "frame_sha256": "a61b56810d820dd9d07e4c548d586775709c90541810256c8bd1a151952bacd8",
+            "height": 540,
+            "png_bytes": 315313,
+            "png_sha256": "21da16bcc7a4c7cd820ef9e179fe7d0c2aea664f34ba298b56c28ac127c2931a",
+            "tag": "11_opening_quote",
+            "width": 960
+          },
+          {
+            "file": "shots/013_12_opening_cutscene.png",
+            "frame_sha256": "6be3d59ffde5150ee87494dcc2b096df19974673e0ef4fe6953d5d3d9aec8607",
+            "height": 540,
+            "png_bytes": 321840,
+            "png_sha256": "60a81953b638308671dd51ca79ee0e541f772dfe4876adf34a5662ff1c8fc732",
+            "tag": "12_opening_cutscene",
+            "width": 960
+          }
+        ],
+        "trace": {
+          "bytes": 66835,
+          "sha256": "52e9671dd8add3f3bf2b5be6e40a66847935b9d54480a0b32156d45e5b507b96"
+        }
+      },
+      "stdout_log": {
+        "bytes": 6954,
+        "sha256": "c68cacf073782c6bb53a0d3fe602fcde2f34964b7ff7542ba89f86cf1dc15fc7"
+      },
+      "task": "DG_PAR06D_A39E"
+    },
+    "run2_boot_title_long2": {
+      "done": {
+        "elapsed_ms": 172719,
+        "error": null,
+        "finished_utc": "2027-01-01T03:22:09.964Z",
+        "out": "C:\\Users\\Public\\dgps4_par06d_orig\\boot_title_long2",
+        "records": 221,
+        "shots": 13,
+        "status": "ok",
+        "trace": "C:\\Users\\Public\\dgps4_par06d_orig\\boot_title_long2\\trace.jsonl"
+      },
+      "out_dir": "C:\\Users\\Public\\dgps4_par06d_orig\\boot_title_long2",
+      "session": {
+        "first_types": [
+          "focus",
+          "input",
+          "poll",
+          "process_launch",
+          "process_terminated",
+          "screenshot",
+          "session_end",
+          "session_start",
+          "step_begin",
+          "step_end",
+          "step_result",
+          "userdata_reset",
+          "wait_done",
+          "window_found",
+          "window_positioned"
+        ],
+        "lines": 220,
+        "session_end": {
+          "elapsed_ms": 172375,
+          "error": null,
+          "records": 218,
+          "schema": "dgps4.capture_trace/1",
+          "seq": 219,
+          "shots": 13,
+          "status": "ok",
+          "t_ms": 172692,
+          "ts_utc": "2027-01-01T03:22:09.620Z",
+          "type": "session_end"
+        },
+        "shots": [
+          {
+            "file": "shots/001_01_lang_select.png",
+            "frame_sha256": "b902ed983ca4ef63cdc878d3c670cef75b6fda9565e0f9bdb5fa25b14c5c619b",
+            "height": 540,
+            "png_bytes": 53507,
+            "png_sha256": "de3e51b9c9fca7d0e072382b7fe16c5192f29c40dcc42a99649a2c9e9c8379df",
+            "tag": "01_lang_select",
+            "width": 960
+          },
+          {
+            "file": "shots/002_02_lang_select_confirm_hover.png",
+            "frame_sha256": "506e930f2fbe61033c387073d434fbadd6f85ab0a9f35cbc877ce412ebf2ff9a",
+            "height": 540,
+            "png_bytes": 52651,
+            "png_sha256": "87ba017579c1e6c6fe272958ce7644f23f0ea9f7782a83573dd1ad0f8858f6dd",
+            "tag": "02_lang_select_confirm_hover",
+            "width": 960
+          },
+          {
+            "file": "shots/003_03_legal_notice.png",
+            "frame_sha256": "3d0f8b74f6afb92e3f40e5543b8da41bf266e53b4736573aa8911d0d9d5d2fdb",
+            "height": 540,
+            "png_bytes": 31359,
+            "png_sha256": "557117421c965c67a627bd9a9d66c5c21a9627c5d807dc3d877580ec4a025679",
+            "tag": "03_legal_notice",
+            "width": 960
+          },
+          {
+            "file": "shots/004_04_splash_alliance.png",
+            "frame_sha256": "89fc4691475a6bf93f486fa38386f0f5390be013e86db0e4f59a7ebd33029250",
+            "height": 540,
+            "png_bytes": 61849,
+            "png_sha256": "6948a528d4942554c93107594c425cd60b036815717f2b4227b00e309dca5c61",
+            "tag": "04_splash_alliance",
+            "width": 960
+          },
+          {
+            "file": "shots/005_04b_boot_video_card.png",
+            "frame_sha256": "84c1d7bb75c55cbbb86b4c90d28c9aada4de90203f98b706659aefad3c42a10b",
+            "height": 540,
+            "png_bytes": 428226,
+            "png_sha256": "97ffa05ec96275cf9e5f8f400f04ae6f4888cb8cacfd40add88c7e4a6117f33c",
+            "tag": "04b_boot_video_card",
+            "width": 960
+          },
+          {
+            "file": "shots/006_05_title.png",
+            "frame_sha256": "afdabddff07d337b70c64b16370563581aced9142f8b5b879f9d0e356ad2caf5",
+            "height": 540,
+            "png_bytes": 535141,
+            "png_sha256": "f9db261082b7a6988faa50092aec1a803692e29c30e314c0fd4c51bc3a08418d",
+            "tag": "05_title",
+            "width": 960
+          },
+          {
+            "file": "shots/007_06_settings_general.png",
+            "frame_sha256": "11b7c28dfa5d091e2b6be1ad9ccba5de04a4896b6815f7c83dc91ff381db958c",
+            "height": 540,
+            "png_bytes": 351272,
+            "png_sha256": "27bf0b2502257759cce62cbebf4280271b59c67adc0c5b1920b28808b16fec37",
+            "tag": "06_settings_general",
+            "width": 960
+          },
+          {
+            "file": "shots/008_07_settings_sound.png",
+            "frame_sha256": "f9e8254bcd64a087ffb204fb57bfba14088565223be0916956b56ac00fb10372",
+            "height": 540,
+            "png_bytes": 363279,
+            "png_sha256": "d97c7cb3bf08693802957f2a2928ae0665e1d8dd9c595e981b9e6c3a31f7c924",
+            "tag": "07_settings_sound",
+            "width": 960
+          },
+          {
+            "file": "shots/009_08_settings_language.png",
+            "frame_sha256": "24c02771c1e00bd1f224e7ebae9139753e5dd0e9e62d2ef3ff4bd1978d4819ec",
+            "height": 540,
+            "png_bytes": 407424,
+            "png_sha256": "16da72aee3062215a4d459ec394acb5892962bb0e5a420edb490237e86bde65c",
+            "tag": "08_settings_language",
+            "width": 960
+          },
+          {
+            "file": "shots/010_09_title_after_settings.png",
+            "frame_sha256": "8994276d2c165cc7f2fc9dfd7759fbe24f9a6fd3ba4ae9c1923faf6b35d2a846",
+            "height": 540,
+            "png_bytes": 568637,
+            "png_sha256": "7d531221eec2204c0c03d9b8b2263db6faafeacbdf579f04e983d7ccf8929653",
+            "tag": "09_title_after_settings",
+            "width": 960
+          },
+          {
+            "file": "shots/011_10_difficulty.png",
+            "frame_sha256": "aeacae71c12cb9b2585d5259311e15d21e683ba80ce1a3c0f03adf53148c6b69",
+            "height": 540,
+            "png_bytes": 417174,
+            "png_sha256": "47fce300a91d0df51dd104d14d202b010a068e123e3e376067b17400061d0bbc",
+            "tag": "10_difficulty",
+            "width": 960
+          },
+          {
+            "file": "shots/012_11_opening_quote.png",
+            "frame_sha256": "7d20344fbc8ed5246f51394a8f63366e0e4a0260cf3c42c70df0ff44deac1175",
+            "height": 540,
+            "png_bytes": 315096,
+            "png_sha256": "d11ef4e5d5cdc5841f59f4200ed9220f1abcc8a036432d03d873f15d98b77088",
+            "tag": "11_opening_quote",
+            "width": 960
+          },
+          {
+            "file": "shots/013_12_opening_cutscene.png",
+            "frame_sha256": "2bce500678ddeb70238645c05810de8e41ab23c17a853227518b049faee79436",
+            "height": 540,
+            "png_bytes": 321870,
+            "png_sha256": "8833a194f61b1b47a14aafef0f87fcdf88257eccf77e924ea9119356997f3c2c",
+            "tag": "12_opening_cutscene",
+            "width": 960
+          }
+        ],
+        "trace": {
+          "bytes": 66531,
+          "sha256": "2272c158235dcf9c5206f1320b99c4981079f292d1b8a12fbcaa72673934fffc"
+        }
+      },
+      "task": "DG_PAR06D_A39F"
+    },
+    "run3_continue_probe_no_fresh": {
+      "note": "Launched WITHOUT -FreshUserdata against run2's SystemData.sav/GameData.sav. 20 s after non-black the game was at the legal notice (language select skipped, proving the original accepts its own SystemData.sav CultureName=en without showing the language picker); click at title-Continue coordinates landed on the notice, advanced to splash -> boot video card. Did not reach the title screen in this short probe.",
+      "session": {
+        "first_types": [
+          "focus",
+          "input",
+          "poll",
+          "process_launch",
+          "process_terminated",
+          "screenshot",
+          "session_end",
+          "session_start",
+          "step_begin",
+          "step_end",
+          "step_result",
+          "wait_done",
+          "window_found",
+          "window_positioned"
+        ],
+        "lines": 49,
+        "session_end": {
+          "elapsed_ms": 65155,
+          "error": null,
+          "records": 47,
+          "schema": "dgps4.capture_trace/1",
+          "seq": 48,
+          "shots": 4,
+          "status": "ok",
+          "t_ms": 65411,
+          "ts_utc": "2027-01-01T03:25:03.542Z",
+          "type": "session_end"
+        },
+        "shots": [
+          {
+            "file": "shots/001_keep_10s.png",
+            "frame_sha256": "a143b4e94f1147fb9da58640d2c8db01fd62a2245a695c4638103c827230ee7d",
+            "height": 540,
+            "png_bytes": 33998,
+            "png_sha256": "94ee29d9baa272e45cab2e4386ad0e11dfa028dade46bb5a9b77d4c6f122f8af",
+            "tag": "keep_10s",
+            "width": 960
+          },
+          {
+            "file": "shots/002_keep_20s.png",
+            "frame_sha256": "c9d721922a02deecc0fe656fdb81a5790db337407d16cc3d3900028438cbea47",
+            "height": 540,
+            "png_bytes": 31109,
+            "png_sha256": "69624dd2e0aa44015f30414b017bd22148c465fcf5b5b05ef3cce7fddffe12c1",
+            "tag": "keep_20s",
+            "width": 960
+          },
+          {
+            "file": "shots/003_after_continue.png",
+            "frame_sha256": "7ec1948a6f8746b15ffbb4b3af56ba152ce281b7c7ce5951ad64e8d8a1642bd2",
+            "height": 540,
+            "png_bytes": 58413,
+            "png_sha256": "20d64a5f0c41e244dcb78c783db7365d755cef6e69d9d7a2f69bcc855e5a72c4",
+            "tag": "after_continue",
+            "width": 960
+          },
+          {
+            "file": "shots/004_after_continue_24s.png",
+            "frame_sha256": "5a3710ee11af4e70f8752b8ad221d81c6f775ae49bd05658299e090ce818d6d0",
+            "height": 540,
+            "png_bytes": 389671,
+            "png_sha256": "d8303c4edabb7c75f3800eb67b83ef4b927e636037742ba951ddfb3061b16765",
+            "tag": "after_continue_24s",
+            "width": 960
+          }
+        ],
+        "trace": {
+          "bytes": 15457,
+          "sha256": "99e413883cec14a85ad07ee6560432ced84ebd7e4d878b3a95cd169ae130faef"
+        }
+      },
+      "task": "DG_PAR06D_A39G"
+    }
+  },
+  "save_files": {
+    "GameData": {
+      "differing_byte_count": 5,
+      "differing_byte_offsets": [
+        2169,
+        2170,
+        2171,
+        2172,
+        2173
+      ],
+      "header_equal": true,
+      "only_difference": "LastSavedTime FDateTime ticks (real save timestamp): run1 0x08df67b5c7acec80 (2027-01-01 03:17:34.664 UTC), run2 0x08df67b0...; all other header/property bytes identical. GameData.sav is therefore deterministic apart from the save timestamp.",
+      "property_names_equal": true,
+      "run1": {
+        "bytes": 2190,
+        "gvas": {
+          "bytes": 2190,
+          "class_leading_byte": 0,
+          "decoded": {
+            "AlcoholMax": 15,
+            "Coins": 100,
+            "LastSavedTime": "2027-01-01 03:17:34.664000 UTC",
+            "SaveDataVersion": 19,
+            "SeenSkillRanks": {
+              "entries": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "removed": 0
+            },
+            "UnlockedDrinkIDs": [
+              10,
+              20
+            ]
+          },
+          "header": {
+            "class_name": "/Script/Bacchus.BCS_SaveGame",
+            "custom_version_count": 83,
+            "custom_version_format": 3,
+            "engine": "5.8.4 CL 58902052",
+            "engine_branch": "++UE5+Release-5.8",
+            "file_version": 3,
+            "magic": "GVAS",
+            "ue4_version": 522,
+            "ue5_version": 1018
+          },
+          "properties": [
+            {
+              "decoded": 19,
+              "name": "SaveDataVersion",
+              "payload_hex": "13000000",
+              "size": 4,
+              "tag": 0,
+              "type": "IntProperty"
+            },
+            {
+              "decoded": [
+                10,
+                20
+              ],
+              "name": "UnlockedDrinkIDs",
+              "payload_hex": "020000000a00000014000000",
+              "size": 12,
+              "tag": 0,
+              "type": "ArrayProperty"
+            },
+            {
+              "decoded": {
+                "entries": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "removed": 0
+              },
+              "name": "SeenSkillRanks",
+              "payload_hex": "0000000003000000010000000000000002000000000000000300000000000000",
+              "size": 32,
+              "tag": 0,
+              "type": "MapProperty"
+            },
+            {
+              "decoded": 15,
+              "name": "AlcoholMax",
+              "payload_hex": "0f000000",
+              "size": 4,
+              "tag": 0,
+              "type": "IntProperty"
+            },
+            {
+              "decoded": 100,
+              "name": "Coins",
+              "payload_hex": "64000000",
+              "size": 4,
+              "tag": 0,
+              "type": "IntProperty"
+            },
+            {
+              "decoded": "2027-01-01 03:17:34.664000 UTC",
+              "decoded_utc": "2027-01-01 03:17:34.664000 UTC",
+              "name": "LastSavedTime",
+              "payload_hex": "80ecacc7b567df08",
+              "size": 8,
+              "tag": 8,
+              "ticks": 639343702546640000,
+              "type": "StructProperty"
+            }
+          ],
+          "property_count": 6,
+          "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+          "trailer_hex": "00000000"
+        },
+        "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+      },
+      "run2": {
+        "bytes": 2190,
+        "gvas": {
+          "bytes": 2190,
+          "class_leading_byte": 0,
+          "decoded": {
+            "AlcoholMax": 15,
+            "Coins": 100,
+            "LastSavedTime": "2027-01-01 03:21:48.425000 UTC",
+            "SaveDataVersion": 19,
+            "SeenSkillRanks": {
+              "entries": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "removed": 0
+            },
+            "UnlockedDrinkIDs": [
+              10,
+              20
+            ]
+          },
+          "header": {
+            "class_name": "/Script/Bacchus.BCS_SaveGame",
+            "custom_version_count": 83,
+            "custom_version_format": 3,
+            "engine": "5.8.4 CL 58902052",
+            "engine_branch": "++UE5+Release-5.8",
+            "file_version": 3,
+            "magic": "GVAS",
+            "ue4_version": 522,
+            "ue5_version": 1018
+          },
+          "properties": [
+            {
+              "decoded": 19,
+              "name": "SaveDataVersion",
+              "payload_hex": "13000000",
+              "size": 4,
+              "tag": 0,
+              "type": "IntProperty"
+            },
+            {
+              "decoded": [
+                10,
+                20
+              ],
+              "name": "UnlockedDrinkIDs",
+              "payload_hex": "020000000a00000014000000",
+              "size": 12,
+              "tag": 0,
+              "type": "ArrayProperty"
+            },
+            {
+              "decoded": {
+                "entries": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "removed": 0
+              },
+              "name": "SeenSkillRanks",
+              "payload_hex": "0000000003000000010000000000000002000000000000000300000000000000",
+              "size": 32,
+              "tag": 0,
+              "type": "MapProperty"
+            },
+            {
+              "decoded": 15,
+              "name": "AlcoholMax",
+              "payload_hex": "0f000000",
+              "size": 4,
+              "tag": 0,
+              "type": "IntProperty"
+            },
+            {
+              "decoded": 100,
+              "name": "Coins",
+              "payload_hex": "64000000",
+              "size": 4,
+              "tag": 0,
+              "type": "IntProperty"
+            },
+            {
+              "decoded": "2027-01-01 03:21:48.425000 UTC",
+              "decoded_utc": "2027-01-01 03:21:48.425000 UTC",
+              "name": "LastSavedTime",
+              "payload_hex": "90c7ed5eb667df08",
+              "size": 8,
+              "tag": 8,
+              "ticks": 639343705084250000,
+              "type": "StructProperty"
+            }
+          ],
+          "property_count": 6,
+          "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+          "trailer_hex": "00000000"
+        },
+        "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+      },
+      "seen_skill_ranks_entries": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "trailer_equal": true
+    },
+    "SystemData": {
+      "all_three_byte_identical": true,
+      "decoded": {
+        "CultureName": "en",
+        "SaveDataVersion": 1
+      },
+      "gvas": {
+        "bytes": 1866,
+        "class_leading_byte": 0,
+        "decoded": {
+          "CultureName": "en",
+          "SaveDataVersion": 1
+        },
+        "header": {
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+          "custom_version_count": 83,
+          "custom_version_format": 3,
+          "engine": "5.8.4 CL 58902052",
+          "engine_branch": "++UE5+Release-5.8",
+          "file_version": 3,
+          "magic": "GVAS",
+          "ue4_version": 522,
+          "ue5_version": 1018
+        },
+        "properties": [
+          {
+            "decoded": 1,
+            "name": "SaveDataVersion",
+            "payload_hex": "01000000",
+            "size": 4,
+            "tag": 0,
+            "type": "IntProperty"
+          },
+          {
+            "decoded": "en",
+            "name": "CultureName",
+            "payload_hex": "03000000656e00",
+            "size": 7,
+            "tag": 0,
+            "type": "StrProperty"
+          }
+        ],
+        "property_count": 2,
+        "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+        "trailer_hex": "00000000"
+      },
+      "three_writes": {
+        "boot_title_screen_0314": {
+          "bytes": 1866,
+          "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+        },
+        "run1": {
+          "bytes": 1866,
+          "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+        },
+        "run2": {
+          "bytes": 1866,
+          "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+        }
+      }
+    }
+  },
+  "schema": "par06-agent39.original-live-captures/1",
+  "state_sequences": {
+    "comparison": "Original p02 flow at the save/load point: pause -> settings (ingame_settings2) -> pause (to_title_dlg_b) -> title (title_after_save_b, save-on-ToTitle) -> load (continue_load2, Continue) -> bar_round (continue_load3, gameplay resumed) -> menu -> search. Port p20: result -> save (2650) -> load (2670) and final_screen='load'; no title/Continue path and no bar_round resume after load. Port p20 save stage is a host-side write/read-back demonstration using the port serializer, not an original-compatible save round-trip.",
+    "original_p02_golden": {
+      "header": {
+        "capture_session": "p02_full_flow",
+        "capture_tool": "dg_capture_interactive.py (p02)",
+        "description": "p02 interactive WARP capture of the shipping UE 5.8 build: 32 curated 960x540 frames from boot through bar rounds, result, pause/settings, save/load and search mode (capture ended via ctl exit; summary result quit). Transcribed from committed capture evidence (.); tick_rate=1000 (tick==raw t_ms), 32 curated screenshots, 122 raw inputs. Reference-only (gate=false): no port replay emitter for this scenario yet.",
+        "evidence": "trace=analysis/rev/captures/trace.jsonl lf_sha256=333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620 lf_bytes=304001 raw_crlf_sha256=7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9 raw_crlf_bytes=305293 (committed LF trace reconstructed to CRLF to match manifest pin); manifest=analysis/rev/captures/golden_manifest.json sha256=83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f; raw_records=1292; curated_shots=32; exe_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082; screen map=tools/parity/import_original_capture.py",
+        "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "provenance": "original-p02-capture-transcription-p20-agent1",
+        "scenario": "p02_full_flow",
+        "schema": "dg-parity-trace-v1",
+        "screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "session": "p02_full_flow",
+        "source": "original",
+        "tick_rate": 1000,
+        "type": "header"
+      },
+      "meta": null,
+      "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+      "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "states": [
+        {
+          "index": 2,
+          "raw": "probe_01",
+          "screen": "boot",
+          "t_ms": null
+        },
+        {
+          "index": 10,
+          "raw": "video_05",
+          "screen": "title",
+          "t_ms": null
+        },
+        {
+          "index": 13,
+          "raw": "settings_from_title",
+          "screen": "settings",
+          "t_ms": null
+        },
+        {
+          "index": 20,
+          "raw": "after_newgame_click",
+          "screen": "menu",
+          "t_ms": null
+        },
+        {
+          "index": 24,
+          "raw": "story_a1",
+          "screen": "cutscene",
+          "t_ms": null
+        },
+        {
+          "index": 52,
+          "raw": "event_drink_a",
+          "screen": "bar_round",
+          "t_ms": null
+        },
+        {
+          "index": 124,
+          "raw": "after_fade",
+          "screen": "result",
+          "t_ms": null
+        },
+        {
+          "index": 130,
+          "raw": "ingame_pause4",
+          "screen": "pause",
+          "t_ms": null
+        },
+        {
+          "index": 133,
+          "raw": "ingame_settings2",
+          "screen": "settings",
+          "t_ms": null
+        },
+        {
+          "index": 141,
+          "raw": "to_title_dlg_b",
+          "screen": "pause",
+          "t_ms": null
+        },
+        {
+          "index": 144,
+          "raw": "title_after_save_b",
+          "screen": "title",
+          "t_ms": null
+        },
+        {
+          "index": 147,
+          "raw": "continue_load2",
+          "screen": "load",
+          "t_ms": null
+        },
+        {
+          "index": 149,
+          "raw": "continue_load3",
+          "screen": "bar_round",
+          "t_ms": null
+        },
+        {
+          "index": 153,
+          "raw": "deception_click_b",
+          "screen": "menu",
+          "t_ms": null
+        },
+        {
+          "index": 163,
+          "raw": "explore_w3",
+          "screen": "search",
+          "t_ms": null
+        }
+      ]
+    },
+    "port_p20_run1": {
+      "states": [
+        {
+          "index": 2,
+          "phase": "enter",
+          "raw": "boot_checks",
+          "screen": "boot",
+          "tick": 0
+        },
+        {
+          "index": 6,
+          "phase": "replace",
+          "raw": "boot_notice",
+          "screen": "boot",
+          "tick": 11
+        },
+        {
+          "index": 10,
+          "phase": "replace",
+          "raw": "boot_logo",
+          "screen": "video",
+          "tick": 56
+        },
+        {
+          "index": 16,
+          "phase": "replace",
+          "raw": "title",
+          "screen": "title",
+          "tick": 2489
+        },
+        {
+          "index": 28,
+          "phase": "replace",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 2494
+        },
+        {
+          "index": 33,
+          "phase": "push",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 2497
+        },
+        {
+          "index": 47,
+          "phase": "push",
+          "raw": "settings",
+          "screen": "settings",
+          "tick": 2506
+        },
+        {
+          "index": 65,
+          "phase": "pop",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 2518
+        },
+        {
+          "index": 84,
+          "phase": "pop",
+          "raw": "gameplay",
+          "screen": "gameplay",
+          "tick": 2531
+        },
+        {
+          "index": 89,
+          "phase": "push",
+          "raw": "pause",
+          "screen": "pause",
+          "tick": 2534
+        },
+        {
+          "index": 108,
+          "phase": "replace",
+          "raw": "title",
+          "screen": "title",
+          "tick": 2549
+        },
+        {
+          "index": 110,
+          "phase": "replace",
+          "raw": "difficulty_select",
+          "screen": "menu",
+          "tick": 2550
+        },
+        {
+          "index": 122,
+          "phase": "replace",
+          "raw": "MapEntry",
+          "screen": "bar_round",
+          "tick": 2570
+        },
+        {
+          "index": 138,
+          "phase": "enter",
+          "raw": "Start",
+          "screen": "bar_round",
+          "tick": 2571
+        },
+        {
+          "index": 146,
+          "phase": "enter",
+          "raw": "PlayDrinkToBoard",
+          "screen": "bar_round",
+          "tick": 2571
+        },
+        {
+          "index": 156,
+          "phase": "enter",
+          "raw": "ShuffleDrinksOnBoard",
+          "screen": "bar_round",
+          "tick": 2572
+        },
+        {
+          "index": 163,
+          "phase": "enter",
+          "raw": "SelectTrickCard",
+          "screen": "bar_round",
+          "tick": 2572
+        },
+        {
+          "index": 173,
+          "phase": "enter",
+          "raw": "SelectGlassPlayer",
+          "screen": "bar_round",
+          "tick": 2573
+        },
+        {
+          "index": 187,
+          "phase": "enter",
+          "raw": "SelectGlassBartender",
+          "screen": "bar_round",
+          "tick": 2574
+        },
+        {
+          "index": 196,
+          "phase": "enter",
+          "raw": "SelectedGlassBoth",
+          "screen": "bar_round",
+          "tick": 2575
+        },
+        {
+          "index": 204,
+          "phase": "enter",
+          "raw": "Cheer",
+          "screen": "bar_round",
+          "tick": 2575
+        },
+        {
+          "index": 222,
+          "phase": "enter",
+          "raw": "DrawCard",
+          "screen": "bar_round",
+          "tick": 2576
+        },
+        {
+          "index": 228,
+          "phase": "enter",
+          "raw": "SuggestChangeRules",
+          "screen": "bar_round",
+          "tick": 2576
+        },
+        {
+          "index": 232,
+          "phase": "enter",
+          "raw": "PlayDrinkToBoard",
+          "screen": "bar_round",
+          "tick": 2576
+        },
+        {
+          "index": 242,
+          "phase": "enter",
+          "raw": "ShuffleDrinksOnBoard",
+          "screen": "bar_round",
+          "tick": 2577
+        },
+        {
+          "index": 249,
+          "phase": "enter",
+          "raw": "SelectTrickCard",
+          "screen": "bar_round",
+          "tick": 2577
+        },
+        {
+          "index": 259,
+          "phase": "enter",
+          "raw": "SelectGlassPlayer",
+          "screen": "bar_round",
+          "tick": 2578
+        },
+        {
+          "index": 273,
+          "phase": "enter",
+          "raw": "SelectGlassBartender",
+          "screen": "bar_round",
+          "tick": 2579
+        },
+        {
+          "index": 282,
+          "phase": "enter",
+          "raw": "SelectedGlassBoth",
+          "screen": "bar_round",
+          "tick": 2580
+        },
+        {
+          "index": 290,
+          "phase": "enter",
+          "raw": "Cheer",
+          "screen": "bar_round",
+          "tick": 2580
+        },
+        {
+          "index": 307,
+          "phase": "enter",
+          "raw": "DrawCard",
+          "screen": "bar_round",
+          "tick": 2581
+        },
+        {
+          "index": 313,
+          "phase": "enter",
+          "raw": "SuggestChangeRules",
+          "screen": "bar_round",
+          "tick": 2581
+        },
+        {
+          "index": 317,
+          "phase": "enter",
+          "raw": "PlayDrinkToBoard",
+          "screen": "bar_round",
+          "tick": 2581
+        },
+        {
+          "index": 327,
+          "phase": "enter",
+          "raw": "ShuffleDrinksOnBoard",
+          "screen": "bar_round",
+          "tick": 2582
+        },
+        {
+          "index": 334,
+          "phase": "enter",
+          "raw": "SelectTrickCard",
+          "screen": "bar_round",
+          "tick": 2582
+        },
+        {
+          "index": 344,
+          "phase": "enter",
+          "raw": "SelectGlassPlayer",
+          "screen": "bar_round",
+          "tick": 2583
+        },
+        {
+          "index": 358,
+          "phase": "enter",
+          "raw": "SelectGlassBartender",
+          "screen": "bar_round",
+          "tick": 2584
+        },
+        {
+          "index": 367,
+          "phase": "enter",
+          "raw": "SelectedGlassBoth",
+          "screen": "bar_round",
+          "tick": 2585
+        },
+        {
+          "index": 375,
+          "phase": "enter",
+          "raw": "Cheer",
+          "screen": "bar_round",
+          "tick": 2585
+        },
+        {
+          "index": 392,
+          "phase": "enter",
+          "raw": "DrawCard",
+          "screen": "bar_round",
+          "tick": 2586
+        },
+        {
+          "index": 398,
+          "phase": "enter",
+          "raw": "SuggestChangeRules",
+          "screen": "bar_round",
+          "tick": 2586
+        },
+        {
+          "index": 411,
+          "phase": "enter",
+          "raw": "PlayDrinkToBoard",
+          "screen": "bar_round",
+          "tick": 2586
+        },
+        {
+          "index": 421,
+          "phase": "enter",
+          "raw": "ShuffleDrinksOnBoard",
+          "screen": "bar_round",
+          "tick": 2587
+        },
+        {
+          "index": 428,
+          "phase": "enter",
+          "raw": "SelectTrickCard",
+          "screen": "bar_round",
+          "tick": 2587
+        },
+        {
+          "index": 438,
+          "phase": "enter",
+          "raw": "SelectGlassPlayer",
+          "screen": "bar_round",
+          "tick": 2588
+        },
+        {
+          "index": 452,
+          "phase": "enter",
+          "raw": "SelectGlassBartender",
+          "screen": "bar_round",
+          "tick": 2589
+        },
+        {
+          "index": 461,
+          "phase": "enter",
+          "raw": "SelectedGlassBoth",
+          "screen": "bar_round",
+          "tick": 2590
+        },
+        {
+          "index": 469,
+          "phase": "enter",
+          "raw": "Cheer",
+          "screen": "bar_round",
+          "tick": 2590
+        },
+        {
+          "index": 482,
+          "phase": "enter",
+          "raw": "BustBartender",
+          "screen": "bar_round",
+          "tick": 2590
+        },
+        {
+          "index": 499,
+          "phase": "enter",
+          "raw": "ChoiseSkillItem",
+          "screen": "bar_round",
+          "tick": 2590
+        },
+        {
+          "index": 507,
+          "phase": "enter",
+          "raw": "SuggestChangeRules",
+          "screen": "bar_round",
+          "tick": 2592
+        },
+        {
+          "index": 511,
+          "phase": "enter",
+          "raw": "PlayDrinkToBoard",
+          "screen": "bar_round",
+          "tick": 2592
+        },
+        {
+          "index": 521,
+          "phase": "enter",
+          "raw": "ShuffleDrinksOnBoard",
+          "screen": "bar_round",
+          "tick": 2593
+        },
+        {
+          "index": 528,
+          "phase": "enter",
+          "raw": "SelectTrickCard",
+          "screen": "bar_round",
+          "tick": 2593
+        },
+        {
+          "index": 538,
+          "phase": "enter",
+          "raw": "SelectGlassPlayer",
+          "screen": "bar_round",
+          "tick": 2594
+        },
+        {
+          "index": 552,
+          "phase": "enter",
+          "raw": "SelectGlassBartender",
+          "screen": "bar_round",
+          "tick": 2595
+        },
+        {
+          "index": 561,
+          "phase": "enter",
+          "raw": "SelectedGlassBoth",
+          "screen": "bar_round",
+          "tick": 2596
+        },
+        {
+          "index": 569,
+          "phase": "enter",
+          "raw": "Cheer",
+          "screen": "bar_round",
+          "tick": 2596
+        },
+        {
+          "index": 582,
+          "phase": "enter",
+          "raw": "BustPlayer",
+          "screen": "bar_round",
+          "tick": 2596
+        },
+        {
+          "index": 596,
+          "phase": "enter",
+          "raw": "ChoiseSkillItem",
+          "screen": "bar_round",
+          "tick": 2596
+        },
+        {
+          "index": 601,
+          "phase": "enter",
+          "raw": "SuggestChangeRules",
+          "screen": "bar_round",
+          "tick": 2597
+        },
+        {
+          "index": 605,
+          "phase": "enter",
+          "raw": "PlayDrinkToBoard",
+          "screen": "bar_round",
+          "tick": 2597
+        },
+        {
+          "index": 615,
+          "phase": "enter",
+          "raw": "ShuffleDrinksOnBoard",
+          "screen": "bar_round",
+          "tick": 2598
+        },
+        {
+          "index": 622,
+          "phase": "enter",
+          "raw": "SelectTrickCard",
+          "screen": "bar_round",
+          "tick": 2598
+        },
+        {
+          "index": 632,
+          "phase": "enter",
+          "raw": "SelectGlassPlayer",
+          "screen": "bar_round",
+          "tick": 2599
+        },
+        {
+          "index": 646,
+          "phase": "enter",
+          "raw": "SelectGlassBartender",
+          "screen": "bar_round",
+          "tick": 2600
+        },
+        {
+          "index": 655,
+          "phase": "enter",
+          "raw": "SelectedGlassBoth",
+          "screen": "bar_round",
+          "tick": 2601
+        },
+        {
+          "index": 663,
+          "phase": "enter",
+          "raw": "Cheer",
+          "screen": "bar_round",
+          "tick": 2601
+        },
+        {
+          "index": 676,
+          "phase": "enter",
+          "raw": "BustPlayer",
+          "screen": "bar_round",
+          "tick": 2601
+        },
+        {
+          "index": 687,
+          "phase": "enter",
+          "raw": "GameOver",
+          "screen": "bar_round",
+          "tick": 2601
+        },
+        {
+          "index": 700,
+          "phase": "replace",
+          "raw": "search_mode",
+          "screen": "search",
+          "tick": 2610
+        },
+        {
+          "index": 713,
+          "phase": "replace",
+          "raw": "game_over",
+          "screen": "result",
+          "tick": 2630
+        },
+        {
+          "index": 724,
+          "phase": "replace",
+          "raw": "save_profile",
+          "screen": "save",
+          "tick": 2650
+        },
+        {
+          "index": 728,
+          "phase": "replace",
+          "raw": "load_profile",
+          "screen": "load",
+          "tick": 2670
+        }
+      ]
+    }
+  }
+}
