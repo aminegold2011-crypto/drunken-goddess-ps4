@@ -12,8 +12,8 @@
     "load"
   ],
   "cues": {
-    "audio": 14,
-    "event": 564,
+    "audio": 13,
+    "event": 575,
     "input": 39,
     "save": 8,
     "ui": 32,
@@ -35,8 +35,8 @@
   ],
   "label": "p20.full_playthrough",
   "record_counts": {
-    "audio": 14,
-    "event": 564,
+    "audio": 13,
+    "event": 575,
     "header": 1,
     "input": 39,
     "save": 8,
@@ -46,7 +46,7 @@
     "ui": 32,
     "video": 2
   },
-  "records": 739,
+  "records": 749,
   "required_screens": [
     "boot",
     "title",
@@ -117,6 +117,6 @@
   "source": "port",
   "tick_rate": 60,
   "tool_version": "p20-trace-tool-v1",
-  "trace_bytes": 100266,
-  "trace_sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+  "trace_bytes": 102339,
+  "trace_sha256": "a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676"
 }

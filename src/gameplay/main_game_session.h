@@ -332,7 +332,10 @@ public:
     virtual int get_lp() const = 0;
     virtual void add_coin(int amount) = 0;
     virtual int coin() const = 0;
-    virtual void mark_fam_won() = 0;
+    // Original BCS_PlayerProgressSubsystem::MarkFamWon 0x144e0d530: returns
+    // true only when the saved bFamWon byte (+0x1b8) was 0 and is now set to
+    // 1; returns false when the FAM was already marked won this run.
+    virtual bool mark_fam_won() = 0;
     virtual bool fam_won() const = 0;
     virtual int get_run_alcohol_consumed() const = 0;
     virtual int add_battle_xp(int amount) = 0; // returns new total XP
@@ -385,7 +388,15 @@ public:
     int get_lp() const override { return snapshot_.lp; }
     void add_coin(int amount) override { snapshot_.coin += amount; }
     int coin() const override { return snapshot_.coin; }
-    void mark_fam_won() override { snapshot_.fam_won = true; }
+    bool mark_fam_won() override {
+        // Mirrors 0x144e0d530: already-set bFamWon (+0x1b8) -> false; first win
+        // sets the flag and returns true.
+        if (snapshot_.fam_won) {
+            return false;
+        }
+        snapshot_.fam_won = true;
+        return true;
+    }
     bool fam_won() const override { return snapshot_.fam_won; }
     int get_run_alcohol_consumed() const override { return snapshot_.run_alcohol_consumed; }
     int add_battle_xp(int amount) override;
