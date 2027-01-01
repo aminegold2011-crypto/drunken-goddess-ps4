@@ -48,22 +48,18 @@ Json string_list_to_json(const std::vector<std::string>& values) {
 }
 
 // Per-runtime-scope state matching the r14 integration stack: RuntimeState
-// condition provider + recording dialogue/presentation mocks + concrete
-// RuntimeAudio/Gameplay/Save services bound by EventRouter.
+// condition provider + concrete RuntimeDialogue/Audio/Presentation/Gameplay/
+// Save services bound by EventRouter.
 struct ScriptRuntime {
   RuntimeState state;
   ConditionEvaluator evaluator;
   EventRouter router;
-  RecordingDialogueService dialogue;
-  RecordingPresentationService presentation;
 
   ScriptRuntime()
       : state(make_runtime_state(&gameplay::search::default_catalog())) {
     const gameplay::search::Catalog* catalog =
         &gameplay::search::default_catalog();
     evaluator.set_state(state);
-    router.set_dialogue_service(&dialogue);
-    router.set_presentation_service(&presentation);
     router.bind_runtime_services(state, catalog);
   }
 };

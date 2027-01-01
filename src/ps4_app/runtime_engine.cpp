@@ -28,6 +28,7 @@
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
 #include "gameplay/search_runtime.h"
+#include "gameplay/story_event_bridge.h"
 #include "gameplay/story_script_runner.h"
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
@@ -762,14 +763,12 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (story_library) {
       std::shared_ptr<const dg::story::ScriptLibrary> library(
           story_library.get(), [](const dg::story::ScriptLibrary*) {});
-      // P03-C / W1 wiring (agent-51, cross-reviewed by agent-57): the runner
-      // must evaluate decoded BCS_ChobiCondition_* predicates over the same
-      // RuntimeState the on_overkill_evaluated handler updates
-      // (runtime_gameplay->apply_battle_overkill writes battle.fam_overkill
-      // into story_state). Without this option the runner allocates a private
-      // default state and the BCS_ChobiCondition_FamOverkill Then branches
-      // (CS_Battle_Win If_0 export 235 / If_9 export 237, CS_EVENT_010_00 If_1
-      // export 55) always see FamOverkill=false on launch_gameplay.
+      // P03-C wiring: the runner must evaluate decoded BCS_ChobiCondition_*
+      // predicates over the same RuntimeState the on_overkill_evaluated
+      // handler updates (runtime_gameplay->apply_battle_overkill writes
+      // battle.fam_overkill into story_state). Without this option the runner
+      // allocates a private default state and CS_Battle_Win If@25 /
+      // CS_EVENT_010_00 If@7 always see FamOverkill=false.
       dg::gameplay::session::StoryScriptRunner::Options runner_options;
       runner_options.condition_state = story_state;
       auto script_runner =
@@ -799,8 +798,26 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       }
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
-      status.gameplay_script_show_overkill_bonus_commands =
-          show_overkill_commands;
+      // fix12 R2-3: route the decoded OutputEvents recorded by every
+      // execution through the EventRouter so the bound RuntimeDialogue/
+      // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
+      // (instead of the events being stored only as per-execution data).
+      if (event_router && story_state) {
+        const dg::gameplay::session::StoryEventRouteSummary routed =
+            dg::gameplay::session::route_script_events(
+                script_runner->executions(), *event_router);
+        status.gameplay_script_events = routed.events_dispatched;
+        status.gameplay_script_events_routed = routed.routed_events;
+        status.gameplay_script_events_unrouted = routed.unrouted_events;
+        status.gameplay_endings_recorded = routed.count_kind("achieve_ending");
+        status.gameplay_ending_shows = routed.count_kind("show_ending");
+        status.gameplay_ending_hides = routed.count_kind("hide_ending");
+        status.gameplay_bgm_plays = routed.count_kind("play_bgm");
+        status.gameplay_bgm_stops = routed.count_kind("stop_bgm");
+        status.gameplay_se_plays = routed.count_kind("play_se");
+        status.gameplay_dialogue_events = routed.count_category("dialogue");
+        status.gameplay_wait_events = routed.count_category("wait");
+      }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, std::move(session_policies));
