@@ -1,0 +1,2442 @@
+{
+ "schema": "dgps4.par09.p09b.agent54.stream_extras.v1",
+ "summary": {
+  "movies": 85,
+  "expected_recipe_diff_video_movies": 85,
+  "expected_recipe_diff_audio_movies": 84,
+  "video_diff_fields_histogram": {
+   "video:profile,level": 68,
+   "video:level": 17
+  },
+  "audio_diff_fields_histogram": {
+   "audio:bit_rate": 84
+  },
+  "unexpected_stream_diff_count": 0,
+  "unexpected_stream_diffs": [],
+  "preserved_video_descriptor_distributions": {
+   "orig": {
+    "{\"codec_name\": \"h264\", \"codec_tag_string\": \"avc1\", \"color_primaries\": \"bt709\", \"color_range\": \"tv\", \"color_space\": \"bt709\", \"color_transfer\": \"bt709\", \"display_aspect_ratio\": null, \"field_order\": \"progressive\", \"pix_fmt\": \"yuv420p\", \"sample_aspect_ratio\": null}": 1,
+    "{\"codec_name\": \"h264\", \"codec_tag_string\": \"avc1\", \"color_primaries\": null, \"color_range\": null, \"color_space\": null, \"color_transfer\": null, \"display_aspect_ratio\": \"16:9\", \"field_order\": \"progressive\", \"pix_fmt\": \"yuv420p\", \"sample_aspect_ratio\": \"1:1\"}": 83,
+    "{\"codec_name\": \"h264\", \"codec_tag_string\": \"avc1\", \"color_primaries\": null, \"color_range\": \"tv\", \"color_space\": \"bt709\", \"color_transfer\": null, \"display_aspect_ratio\": \"16:9\", \"field_order\": \"progressive\", \"pix_fmt\": \"yuv420p\", \"sample_aspect_ratio\": \"1:1\"}": 1
+   },
+   "port": {
+    "{\"codec_name\": \"h264\", \"codec_tag_string\": \"avc1\", \"color_primaries\": \"bt709\", \"color_range\": \"tv\", \"color_space\": \"bt709\", \"color_transfer\": \"bt709\", \"display_aspect_ratio\": null, \"field_order\": \"progressive\", \"pix_fmt\": \"yuv420p\", \"sample_aspect_ratio\": null}": 1,
+    "{\"codec_name\": \"h264\", \"codec_tag_string\": \"avc1\", \"color_primaries\": null, \"color_range\": null, \"color_space\": null, \"color_transfer\": null, \"display_aspect_ratio\": \"16:9\", \"field_order\": \"progressive\", \"pix_fmt\": \"yuv420p\", \"sample_aspect_ratio\": \"1:1\"}": 83,
+    "{\"codec_name\": \"h264\", \"codec_tag_string\": \"avc1\", \"color_primaries\": null, \"color_range\": \"tv\", \"color_space\": \"bt709\", \"color_transfer\": null, \"display_aspect_ratio\": \"16:9\", \"field_order\": \"progressive\", \"pix_fmt\": \"yuv420p\", \"sample_aspect_ratio\": \"1:1\"}": 1
+   }
+  },
+  "preserved_audio_descriptor_distributions": {
+   "orig": {
+    "{\"channel_layout\": \"stereo\", \"channels\": 2, \"codec_name\": \"aac\", \"codec_tag_string\": \"mp4a\", \"profile\": \"LC\", \"sample_rate\": \"48000\"}": 84,
+    "none": 1
+   },
+   "port": {
+    "{\"channel_layout\": \"stereo\", \"channels\": 2, \"codec_name\": \"aac\", \"codec_tag_string\": \"mp4a\", \"profile\": \"LC\", \"sample_rate\": \"48000\"}": 84,
+    "none": 1
+   }
+  }
+ },
+ "diffs": [
+  {
+   "index": 0,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 31
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 0,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312468"
+   },
+   "port": {
+    "bit_rate": "2372"
+   }
+  },
+  {
+   "index": 1,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 1,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315077"
+   },
+   "port": {
+    "bit_rate": "2307"
+   }
+  },
+  {
+   "index": 2,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 2,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316010"
+   },
+   "port": {
+    "bit_rate": "2284"
+   }
+  },
+  {
+   "index": 3,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 3,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315580"
+   },
+   "port": {
+    "bit_rate": "2294"
+   }
+  },
+  {
+   "index": 4,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 4,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316835"
+   },
+   "port": {
+    "bit_rate": "2277"
+   }
+  },
+  {
+   "index": 5,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 5,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315077"
+   },
+   "port": {
+    "bit_rate": "2307"
+   }
+  },
+  {
+   "index": 6,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 6,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315077"
+   },
+   "port": {
+    "bit_rate": "2307"
+   }
+  },
+  {
+   "index": 7,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 7,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315941"
+   },
+   "port": {
+    "bit_rate": "2285"
+   }
+  },
+  {
+   "index": 8,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 8,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316212"
+   },
+   "port": {
+    "bit_rate": "2279"
+   }
+  },
+  {
+   "index": 9,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 9,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316772"
+   },
+   "port": {
+    "bit_rate": "2280"
+   }
+  },
+  {
+   "index": 10,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 10,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316473"
+   },
+   "port": {
+    "bit_rate": "2295"
+   }
+  },
+  {
+   "index": 11,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 11,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316835"
+   },
+   "port": {
+    "bit_rate": "2277"
+   }
+  },
+  {
+   "index": 12,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 12,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316835"
+   },
+   "port": {
+    "bit_rate": "2277"
+   }
+  },
+  {
+   "index": 13,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 13,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316473"
+   },
+   "port": {
+    "bit_rate": "2295"
+   }
+  },
+  {
+   "index": 14,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 14,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 15,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 15,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 16,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 16,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 17,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 17,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 18,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 18,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 19,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 19,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 20,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 20,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 21,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 21,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 22,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 22,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 23,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 23,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 24,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 24,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 25,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 25,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 26,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 26,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 27,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 27,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 28,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 28,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 29,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 29,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "266400"
+   },
+   "port": {
+    "bit_rate": "3525"
+   }
+  },
+  {
+   "index": 30,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 30,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314692"
+   },
+   "port": {
+    "bit_rate": "2317"
+   }
+  },
+  {
+   "index": 31,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 31,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "313626"
+   },
+   "port": {
+    "bit_rate": "2343"
+   }
+  },
+  {
+   "index": 32,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 32,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312062"
+   },
+   "port": {
+    "bit_rate": "2382"
+   }
+  },
+  {
+   "index": 33,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 33,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "297778"
+   },
+   "port": {
+    "bit_rate": "2740"
+   }
+  },
+  {
+   "index": 34,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 34,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "313264"
+   },
+   "port": {
+    "bit_rate": "2352"
+   }
+  },
+  {
+   "index": 35,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 35,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "313264"
+   },
+   "port": {
+    "bit_rate": "2352"
+   }
+  },
+  {
+   "index": 36,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 36,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315803"
+   },
+   "port": {
+    "bit_rate": "2289"
+   }
+  },
+  {
+   "index": 37,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 37,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315501"
+   },
+   "port": {
+    "bit_rate": "2296"
+   }
+  },
+  {
+   "index": 38,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 38,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315740"
+   },
+   "port": {
+    "bit_rate": "2290"
+   }
+  },
+  {
+   "index": 39,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 39,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315865"
+   },
+   "port": {
+    "bit_rate": "2287"
+   }
+  },
+  {
+   "index": 40,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 40,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315840"
+   },
+   "port": {
+    "bit_rate": "2288"
+   }
+  },
+  {
+   "index": 41,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 41,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316132"
+   },
+   "port": {
+    "bit_rate": "2281"
+   }
+  },
+  {
+   "index": 42,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 42,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315336"
+   },
+   "port": {
+    "bit_rate": "2301"
+   }
+  },
+  {
+   "index": 43,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 43,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315529"
+   },
+   "port": {
+    "bit_rate": "2296"
+   }
+  },
+  {
+   "index": 44,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 44,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312062"
+   },
+   "port": {
+    "bit_rate": "2382"
+   }
+  },
+  {
+   "index": 45,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 45,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316286"
+   },
+   "port": {
+    "bit_rate": "2277"
+   }
+  },
+  {
+   "index": 46,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 46,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312062"
+   },
+   "port": {
+    "bit_rate": "2382"
+   }
+  },
+  {
+   "index": 47,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 47,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316389"
+   },
+   "port": {
+    "bit_rate": "2299"
+   }
+  },
+  {
+   "index": 48,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 48,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "307944"
+   },
+   "port": {
+    "bit_rate": "2486"
+   }
+  },
+  {
+   "index": 49,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 49,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "307944"
+   },
+   "port": {
+    "bit_rate": "2486"
+   }
+  },
+  {
+   "index": 50,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 50,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "311836"
+   },
+   "port": {
+    "bit_rate": "2388"
+   }
+  },
+  {
+   "index": 51,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 42
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 52,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 52,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "311836"
+   },
+   "port": {
+    "bit_rate": "2388"
+   }
+  },
+  {
+   "index": 53,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 53,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312062"
+   },
+   "port": {
+    "bit_rate": "2382"
+   }
+  },
+  {
+   "index": 54,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 54,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "307170"
+   },
+   "port": {
+    "bit_rate": "2505"
+   }
+  },
+  {
+   "index": 55,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 55,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "297778"
+   },
+   "port": {
+    "bit_rate": "2740"
+   }
+  },
+  {
+   "index": 56,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 56,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "297778"
+   },
+   "port": {
+    "bit_rate": "2740"
+   }
+  },
+  {
+   "index": 57,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 57,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "314633"
+   },
+   "port": {
+    "bit_rate": "2318"
+   }
+  },
+  {
+   "index": 58,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 58,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312062"
+   },
+   "port": {
+    "bit_rate": "2382"
+   }
+  },
+  {
+   "index": 59,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 59,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "310836"
+   },
+   "port": {
+    "bit_rate": "2413"
+   }
+  },
+  {
+   "index": 60,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 60,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "312062"
+   },
+   "port": {
+    "bit_rate": "2382"
+   }
+  },
+  {
+   "index": 61,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 61,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "308586"
+   },
+   "port": {
+    "bit_rate": "2469"
+   }
+  },
+  {
+   "index": 62,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 62,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "308586"
+   },
+   "port": {
+    "bit_rate": "2469"
+   }
+  },
+  {
+   "index": 63,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 63,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "308586"
+   },
+   "port": {
+    "bit_rate": "2469"
+   }
+  },
+  {
+   "index": 64,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 64,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "307170"
+   },
+   "port": {
+    "bit_rate": "2505"
+   }
+  },
+  {
+   "index": 65,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 65,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "302360"
+   },
+   "port": {
+    "bit_rate": "2625"
+   }
+  },
+  {
+   "index": 66,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 66,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "302360"
+   },
+   "port": {
+    "bit_rate": "2625"
+   }
+  },
+  {
+   "index": 67,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 67,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "302360"
+   },
+   "port": {
+    "bit_rate": "2625"
+   }
+  },
+  {
+   "index": 68,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 68,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "317240"
+   },
+   "port": {
+    "bit_rate": "126537"
+   }
+  },
+  {
+   "index": 69,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 69,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "317240"
+   },
+   "port": {
+    "bit_rate": "126537"
+   }
+  },
+  {
+   "index": 70,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 70,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "317240"
+   },
+   "port": {
+    "bit_rate": "126537"
+   }
+  },
+  {
+   "index": 71,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 71,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315782"
+   },
+   "port": {
+    "bit_rate": "2289"
+   }
+  },
+  {
+   "index": 72,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 72,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315501"
+   },
+   "port": {
+    "bit_rate": "2296"
+   }
+  },
+  {
+   "index": 73,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 73,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "313125"
+   },
+   "port": {
+    "bit_rate": "2356"
+   }
+  },
+  {
+   "index": 74,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 74,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316081"
+   },
+   "port": {
+    "bit_rate": "2282"
+   }
+  },
+  {
+   "index": 75,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 75,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315782"
+   },
+   "port": {
+    "bit_rate": "2289"
+   }
+  },
+  {
+   "index": 76,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 76,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315782"
+   },
+   "port": {
+    "bit_rate": "2289"
+   }
+  },
+  {
+   "index": 77,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 77,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "315782"
+   },
+   "port": {
+    "bit_rate": "2289"
+   }
+  },
+  {
+   "index": 78,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 78,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316069"
+   },
+   "port": {
+    "bit_rate": "2282"
+   }
+  },
+  {
+   "index": 79,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 79,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316069"
+   },
+   "port": {
+    "bit_rate": "2282"
+   }
+  },
+  {
+   "index": 80,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 80,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316932"
+   },
+   "port": {
+    "bit_rate": "2283"
+   }
+  },
+  {
+   "index": 81,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 81,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316466"
+   },
+   "port": {
+    "bit_rate": "2295"
+   }
+  },
+  {
+   "index": 82,
+   "kind": "video",
+   "fields": [
+    "profile",
+    "level"
+   ],
+   "orig": {
+    "profile": "Main",
+    "level": 50
+   },
+   "port": {
+    "profile": "High",
+    "level": 40
+   }
+  },
+  {
+   "index": 82,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316466"
+   },
+   "port": {
+    "bit_rate": "2295"
+   }
+  },
+  {
+   "index": 83,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 83,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316507"
+   },
+   "port": {
+    "bit_rate": "2293"
+   }
+  },
+  {
+   "index": 84,
+   "kind": "video",
+   "fields": [
+    "level"
+   ],
+   "orig": {
+    "level": 42
+   },
+   "port": {
+    "level": 40
+   }
+  },
+  {
+   "index": 84,
+   "kind": "audio",
+   "fields": [
+    "bit_rate"
+   ],
+   "orig": {
+    "bit_rate": "316538"
+   },
+   "port": {
+    "bit_rate": "2291"
+   }
+  }
+ ]
+}

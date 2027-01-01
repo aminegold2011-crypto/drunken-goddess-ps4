@@ -1,0 +1,175 @@
+{
+ "schema": "dgps4.par09.p09b.agent54.regen_determinism.v1",
+ "question": "Does tools/ps4/prepare_movies.py --policy uniform720 reproduce the shipped 370f53cf payloads byte-for-byte from fresh originals on any pinned-FFmpeg host?",
+ "answer": "No across Windows OS builds. 82/85 payloads reproduce byte-exact everywhere tested; the 3 audible OP movies (68/69/70) reproduce canonical bytes on Windows Server 2022 (10.0.20348) hosts and differ by +1 byte each (AAC audio samples only; video samples byte-identical) on Windows Server 2025 (10.0.26100) hosts, with identical FFmpeg 9.1 sha256 and identical input bytes.",
+ "pinned_tools": {
+  "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev",
+  "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+  "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+  "zip_sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+  "python": "3.12.10"
+ },
+ "shipped_manifest": {
+  "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "bytes": 292017,
+  "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "output_bytes": 118386369
+ },
+ "local_regen_server2025": {
+  "host_os": "Microsoft Windows NT 10.0.26100.0 (Windows Server 2025 Datacenter)",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "manifest_sha256": "f52b72ec930877c2a42aaaf7ef4f856ab156f57049a82ea09ba4876c9dac3b46",
+  "pack_digest_sha256": "d4e3936963cb1e1dba35223b641103b656b65832edce2dc0eaadb67c9fc26ab3",
+  "output_bytes": 118386372,
+  "outputs_matching_shipped": 82,
+  "output_mismatches": [
+   {
+    "index": 68,
+    "filename": "T_PRERENDER_OP_EN.mp4",
+    "regen_sha256": "683c4f667e4ddaf51b5837884ea49ae832dfdbdf5f0c0dd8b945fefb19a72c6d",
+    "regen_bytes": 20567662,
+    "shipped_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+    "shipped_bytes": 20567661
+   },
+   {
+    "index": 69,
+    "filename": "T_PRERENDER_OP_JP.mp4",
+    "regen_sha256": "99496d2eae1c2016b0b15cf8c704fc3b7ccb1002c13df4c9e8ca1d90bb2e9e76",
+    "regen_bytes": 20693765,
+    "shipped_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+    "shipped_bytes": 20693764
+   },
+   {
+    "index": 70,
+    "filename": "T_PRERENDER_OP_SC.mp4",
+    "regen_sha256": "fcf47ecda296149dc8d203a0ff24c5a903be99a37ce94849d0e3f1d05205681b",
+    "regen_bytes": 20171957,
+    "shipped_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+    "shipped_bytes": 20171956
+   }
+  ]
+ },
+ "differing_movies": [
+  {
+   "index": 68,
+   "filename": "T_PRERENDER_OP_EN.mp4",
+   "input_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+   "input_bytes": 83715183,
+   "regen_sha256": "683c4f667e4ddaf51b5837884ea49ae832dfdbdf5f0c0dd8b945fefb19a72c6d",
+   "regen_bytes": 20567662,
+   "shipped_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+   "shipped_bytes": 20567661,
+   "bytes_delta": 1,
+   "video_samples": "973/973 identical sample sizes, 0 diffs, video payload identical",
+   "audio_samples": "1902 samples; 992 of 1902 sample sizes differ; total audio bytes -1 vs canonical"
+  },
+  {
+   "index": 69,
+   "filename": "T_PRERENDER_OP_JP.mp4",
+   "input_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+   "input_bytes": 83685215,
+   "regen_sha256": "99496d2eae1c2016b0b15cf8c704fc3b7ccb1002c13df4c9e8ca1d90bb2e9e76",
+   "regen_bytes": 20693765,
+   "shipped_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+   "shipped_bytes": 20693764,
+   "bytes_delta": 1,
+   "video_samples": "973/973 identical sample sizes, 0 diffs, video payload identical",
+   "audio_samples": "1902 samples; 992 of 1902 sample sizes differ; total audio bytes -1 vs canonical"
+  },
+  {
+   "index": 70,
+   "filename": "T_PRERENDER_OP_SC.mp4",
+   "input_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+   "input_bytes": 53918832,
+   "regen_sha256": "fcf47ecda296149dc8d203a0ff24c5a903be99a37ce94849d0e3f1d05205681b",
+   "regen_bytes": 20171957,
+   "shipped_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+   "shipped_bytes": 20171956,
+   "bytes_delta": 1,
+   "video_samples": "973/973 identical sample sizes, 0 diffs, video payload identical",
+   "audio_samples": "1902 samples; 992 of 1902 sample sizes differ; total audio bytes -1 vs canonical"
+  }
+ ],
+ "aac_audio_only_matrix": {
+  "probe_input": {
+   "name": "op_audio_only.m4a",
+   "bytes": 1616640,
+   "sha256": "093d399d4ee64e4aa591987ceb475954926ad2bd1fd1e38620f8c3c5b2413a7e",
+   "note": "audio stream copied from original T_PRERENDER_OP_EN.mp4 (-map 0:a:0 -c:a copy)"
+  },
+  "command": "ffmpeg -v error -y -i op_audio_only.m4a -map 0:a:0 -c:a aac -b:a 128k -ar 48000 -ac 2 -f adts out.adts",
+  "results": [
+   {
+    "host": "agent-30",
+    "os": "Windows Server 2022 (10.0.20348)",
+    "cpu_vendor": "Intel Xeon Platinum 8370C",
+    "ffmpeg_sha256_ok": true,
+    "bytes": 655112,
+    "sha256": "cf2a715cb268bc8db25f672255325a1c177baccac1d7a7f4cbea4dcd31f72d4d",
+    "matches_canonical_op_audio": true
+   },
+   {
+    "host": "agent-28",
+    "os": "Windows Server 2022 (10.0.20348)",
+    "cpu_vendor": "AMD EPYC 7763",
+    "ffmpeg_sha256_ok": true,
+    "bytes": 655112,
+    "sha256": "cf2a715cb268bc8db25f672255325a1c177baccac1d7a7f4cbea4dcd31f72d4d",
+    "matches_canonical_op_audio": true
+   },
+   {
+    "host": "agent-54",
+    "os": "Windows Server 2025 (10.0.26100)",
+    "cpu_vendor": "Intel Xeon Platinum 8573C",
+    "ffmpeg_sha256_ok": true,
+    "bytes": 655113,
+    "sha256": "c29ca574856a8e47b3e5c0f0c93330b5b4b41bc4a25621de58010b38ce2fad70",
+    "matches_canonical_op_audio": false
+   },
+   {
+    "host": "agent-58",
+    "os": "Windows Server 2025 (10.0.26100)",
+    "cpu_vendor": "AMD EPYC 9V74",
+    "ffmpeg_sha256_ok": true,
+    "bytes": 655113,
+    "sha256": "c29ca574856a8e47b3e5c0f0c93330b5b4b41bc4a25621de58010b38ce2fad70",
+    "matches_canonical_op_audio": false
+   }
+  ],
+  "cpuflags_controls": [
+   {
+    "flags": "-cpuflags -avx2",
+    "agent-54_server2025": {
+     "bytes": 655116,
+     "sha256": "8811bbd1276c1167b73f38c1d284213748bbae105e842cbba2cb940edc2940b7"
+    },
+    "agent-28_server2022": {
+     "bytes": 655116,
+     "sha256": "8811bbd1276c1167b73f38c1d284213748bbae105e842cbba2cb940edc2940b7"
+    },
+    "cross_os_equal": true
+   },
+   {
+    "flags": "-cpuflags 0",
+    "agent-54_server2025": {
+     "bytes": 655120,
+     "sha256": "3f1f523d5907656c4e511a8608f6c6cdc6eb37349f1c8f9c214fbde9411b9383"
+    },
+    "agent-28_server2022": {
+     "bytes": 655125,
+     "sha256": "29fcabfd0757bc9b3ad3b86af52ba8a0cc1cd3ba6ee04c839f82edca020189f1"
+    },
+    "cross_os_equal": false
+   }
+  ],
+  "decoded_pcm_control": {
+   "format": "f32le 48000 Hz stereo (-map 0:a:0 -f f32le -acodec pcm_f32le -ar 48000 -ac 2)",
+   "bytes": 15568000,
+   "agent-54_sha256": "6a1450488f5c11d12da4f44ae9f8623ec7c5c2b014a13841a9fe2df00e0261a9",
+   "agent-28_sha256": "6a1450488f5c11d12da4f44ae9f8623ec7c5c2b014a13841a9fe2df00e0261a9",
+   "equal": true
+  },
+  "conclusion": "Decoded original PCM is identical on both OS builds; the divergence is inside the FFmpeg AAC encoder. It is not CPU SIMD selection only: default and -cpuflags 0 differ across OS builds, while -cpuflags -avx2 agrees. The 2x2 matrix (Intel/AMD x Server2022/Server2025) shows OS build, not CPU vendor, separates the outputs."
+ },
+ "reproduction_note": "Canonical payloads compared here are the 3 OP movies copied from agent-28 canonical PKG c1d9a22a extract (movies/movie_68.mp4 sha 6badd1ba..., movie_69.mp4 sha a72717ad..., movie_70.mp4 sha bf404489..., all equal to shipped manifest outputs); the other 82 regenerated payloads match shipped 370f53cf outputs byte-exact on this Server 2025 host."
+}

@@ -1,0 +1,159 @@
+{
+ "a": {
+  "path": "movie_70.mp4",
+  "bytes": 20171957,
+  "sha256": "fcf47ecda296149dc8d203a0ff24c5a903be99a37ce94849d0e3f1d05205681b",
+  "top_level_boxes": [
+   [
+    "ftyp",
+    0,
+    32
+   ],
+   [
+    "moov",
+    32,
+    22019
+   ],
+   [
+    "free",
+    22051,
+    8
+   ],
+   [
+    "mdat",
+    22059,
+    20149898
+   ]
+  ],
+  "tracks": [
+   {
+    "handler": "vide",
+    "samples": 973,
+    "total_bytes": 19508091
+   },
+   {
+    "handler": "soun",
+    "samples": 1902,
+    "total_bytes": 641799
+   }
+  ],
+  "mdat_payload_offset": 22067,
+  "mdat_payload_bytes": 20149890
+ },
+ "b": {
+  "path": "movie_70.mp4",
+  "bytes": 20171956,
+  "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+  "top_level_boxes": [
+   [
+    "ftyp",
+    0,
+    32
+   ],
+   [
+    "moov",
+    32,
+    22019
+   ],
+   [
+    "free",
+    22051,
+    8
+   ],
+   [
+    "mdat",
+    22059,
+    20149897
+   ]
+  ],
+  "tracks": [
+   {
+    "handler": "vide",
+    "samples": 973,
+    "total_bytes": 19508091
+   },
+   {
+    "handler": "soun",
+    "samples": 1902,
+    "total_bytes": 641798
+   }
+  ],
+  "mdat_payload_offset": 22067,
+  "mdat_payload_bytes": 20149889
+ },
+ "tracks": [
+  {
+   "handler": "vide",
+   "samples_a": 973,
+   "samples_b": 973,
+   "sample_size_diffs": 0,
+   "sample_size_total_delta": 0,
+   "first_size_diffs": []
+  },
+  {
+   "handler": "soun",
+   "samples_a": 1902,
+   "samples_b": 1902,
+   "sample_size_diffs": 992,
+   "sample_size_total_delta": -1,
+   "first_size_diffs": [
+    [
+     392,
+     331,
+     332
+    ],
+    [
+     393,
+     308,
+     306
+    ],
+    [
+     395,
+     381,
+     389
+    ],
+    [
+     398,
+     296,
+     293
+    ],
+    [
+     399,
+     316,
+     309
+    ],
+    [
+     402,
+     343,
+     330
+    ],
+    [
+     403,
+     342,
+     344
+    ],
+    [
+     404,
+     339,
+     346
+    ],
+    [
+     405,
+     407,
+     410
+    ],
+    [
+     406,
+     308,
+     335
+    ]
+   ]
+  }
+ ],
+ "mdat": {
+  "payload_bytes_a": 20149890,
+  "payload_bytes_b": 20149889,
+  "first_diff_offset_rel": 2953475,
+  "prefix_identical": false
+ }
+}
