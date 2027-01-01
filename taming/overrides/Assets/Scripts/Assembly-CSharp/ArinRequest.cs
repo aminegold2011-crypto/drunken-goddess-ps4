@@ -1302,203 +1302,101 @@ public class ArinRequest : MonoBehaviour
 		{
 		}
 
-		private unsafe bool MoveNext()
+		private bool MoveNext()
 		{
-			MonoBehaviour monoBehaviour = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			float num;
-			float num2;
-			if (!flag)
-			{
-				object obj = _003C_003E1__state - 1;
-				if (!flag)
-				{
-					object obj2 = obj - 1;
-					if (flag)
-					{
-						_003C_003E1__state = -1;
-						goto IL_0217;
-					}
-					if ((nint)obj2 != 1)
-					{
-						goto IL_049f;
-					}
-					_003C_003E1__state = -1;
-					float deltaTime = Time.deltaTime;
-					num = (_003Ct_003E5__3 = deltaTime + _003Ct_003E5__3);
-					if ((object)_003C_003E4__this != null)
-					{
-						goto IL_0581;
-					}
-				}
-				else
-				{
-					_003C_003E1__state = -1;
-					float deltaTime2 = Time.deltaTime;
-					num2 = (_003Ct_003E5__3 = deltaTime2 + _003Ct_003E5__3);
-					if ((object)_003C_003E4__this != null)
-					{
-						goto IL_05a1;
-					}
-				}
-			}
-			else
+			Vector3 vector = default(Vector3);
+			if (_003C_003E1__state == 0)
 			{
 				_003C_003E1__state = -1;
-				if ((object)_003C_003E4__this != null)
+				if (_003C_003E4__this == null)
 				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-					if (!((UnityEngine.Object)0 != null))
-					{
-						goto IL_049f;
-					}
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-					if ((nint)0 != 0)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-						GameObject gameObject = ((Component)0).gameObject;
-						if ((object)gameObject != null)
-						{
-							if (!gameObject.activeSelf)
-							{
-								goto IL_049f;
-							}
-							if (!obeyed)
-							{
-								goto IL_0217;
-							}
-							_003Ct_003E5__3 = 0f;
-							num2 = _003Ct_003E5__3;
-							goto IL_05a1;
-						}
-					}
+					return false;
 				}
+				if (_003C_003E4__this.memo == null)
+				{
+					return false;
+				}
+				GameObject gameObject = _003C_003E4__this.memo.gameObject;
+				if (gameObject == null || !gameObject.activeSelf)
+				{
+					return false;
+				}
+				if (obeyed)
+				{
+					_003Ct_003E5__3 = 0f;
+					goto PopCheck;
+				}
+				goto FadeStart;
 			}
-			goto IL_054a;
-			IL_054a:
-			return false;
-			IL_049f:
-			return false;
-			IL_05a1:
-			Vector3 vector = default;
-			if (!(0.2f > num2))
+			if (_003C_003E1__state == 1)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-				if ((nint)0 == 0)
-				{
-					goto IL_054a;
-				}
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-				((Transform)0).localScale = (Vector3)(&vector);
-				WaitForSeconds waitForSeconds = new WaitForSeconds(0.5f);
-				_003C_003E2__current = waitForSeconds;
-				_003C_003E1__state = 2;
+				_003C_003E1__state = -1;
+				_003Ct_003E5__3 += Time.deltaTime;
+				goto PopCheck;
 			}
-			else
+			if (_003C_003E1__state == 2)
 			{
-				nint num3 = (nint)typeof(Vector3);
-				float num4 = _003Ct_003E5__3 / 0.2f;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v598 @ rax_v16 (Il2CppClass<UnityEngine.Vector3>)+B8]");
-				nint num5 = 0;
-				float num6 = num4 * (float)Math.PI;
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803B1560");
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-				if ((nint)0 == 0)
-				{
-					goto IL_054a;
-				}
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-				((Transform)0).localScale = (Vector3)(&vector);
+				_003C_003E1__state = -1;
+				goto FadeStart;
+			}
+			if (_003C_003E1__state == 3)
+			{
+				_003C_003E1__state = -1;
+				_003Ct_003E5__3 += Time.deltaTime;
+				goto FadeCheck;
+			}
+			return false;
+			PopCheck:
+			if (_003Ct_003E5__3 < 0.2f)
+			{
+				float num = _003Ct_003E5__3 / 0.2f;
+				vector = Vector3.one * Mathf.Sin(num * (float)Math.PI);
+				_003C_003E4__this.memo.localScale = vector;
 				_003C_003E2__current = null;
 				_003C_003E1__state = 1;
+				return true;
 			}
-			goto IL_065b;
-			IL_065b:
+			_003C_003E4__this.memo.localScale = vector;
+			_003C_003E2__current = new WaitForSeconds(0.5f);
+			_003C_003E1__state = 2;
 			return true;
-			IL_0217:
-			if ((object)_003C_003E4__this != null)
+			FadeStart:
+			if (_003C_003E4__this.dimRoutine != null)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+E8]");
-				if ((nint)0 != 0)
-				{
-					ArinRequest arinRequest = _003C_003E4__this;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+E8]");
-					arinRequest.StopCoroutine((Coroutine)0);
-					_ = 0;
-				}
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]");
-				if ((nint)0 != 0)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]");
-					float alpha = ((CanvasGroup)0).alpha;
-					_003Cstart_003E5__2 = alpha;
-					_003Ct_003E5__3 = 0f;
-					num = _003Ct_003E5__3;
-					goto IL_0581;
-				}
+				_003C_003E4__this.StopCoroutine(_003C_003E4__this.dimRoutine);
 			}
-			goto IL_054a;
-			IL_0581:
-			if (0.35f > num)
+			_003Cstart_003E5__2 = _003C_003E4__this.memoGroup.alpha;
+			_003Ct_003E5__3 = 0f;
+			FadeCheck:
+			if (_003Ct_003E5__3 < 0.35f)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+D8]");
-				if ((nint)0 != 0)
+				if (_003C_003E4__this.active)
 				{
-					goto IL_049f;
+					return false;
 				}
-				float num7 = _003Ct_003E5__3 / 0.35f;
-				if (!(0f > num7))
+				float num2 = _003Ct_003E5__3 / 0.35f;
+				if (0f > num2)
 				{
-					if (num7 > 1f)
-					{
-						num7 = 1f;
-					}
+					num2 = 0f;
 				}
-				else
+				else if (num2 > 1f)
 				{
-					num7 = 0f;
+					num2 = 1f;
 				}
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]");
-				if ((nint)0 != 0)
-				{
-					float num8 = 0f - _003Cstart_003E5__2;
-					float num9 = num8 * num7;
-					float alpha2 = num9 + _003Cstart_003E5__2;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]");
-					((CanvasGroup)0).alpha = alpha2;
-					_003C_003E2__current = null;
-					_003C_003E1__state = 3;
-					goto IL_065b;
-				}
+				float alpha = (0f - _003Cstart_003E5__2) * num2 + _003Cstart_003E5__2;
+				_003C_003E4__this.memoGroup.alpha = alpha;
+				_003C_003E2__current = null;
+				_003C_003E1__state = 3;
+				return true;
 			}
-			else
+			if (_003C_003E4__this.active)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+D8]");
-				if ((nint)0 != 0)
-				{
-					goto IL_049f;
-				}
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]");
-				if ((nint)0 != 0)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]");
-					((CanvasGroup)0).alpha = 0f;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-					if ((nint)0 != 0)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]");
-						GameObject gameObject2 = ((Component)0).gameObject;
-						if ((object)gameObject2 != null)
-						{
-							gameObject2.SetActive(value: false);
-							goto IL_049f;
-						}
-					}
-				}
+				return false;
 			}
-			goto IL_054a;
+			_003C_003E4__this.memoGroup.alpha = 0f;
+			_003C_003E4__this.memo.gameObject.SetActive(false);
+			return false;
 		}
-
 		bool IEnumerator.MoveNext()
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
@@ -2737,145 +2635,71 @@ public class ArinRequest : MonoBehaviour
 
 		private bool MoveNext()
 		{
-			List<string> list = (List<string>)_003C_003E1__state;
-			ArinRequest arinRequest = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			if (!flag)
-			{
-				list = (List<string>)(list - 1);
-				if (!flag)
-				{
-					if ((nint)list != 1)
-					{
-						goto IL_0064;
-					}
-					_003C_003E1__state = -1;
-					goto IL_047b;
-				}
-				_003C_003E1__state = -1;
-				RageReaction rageReaction = _003Crage_003E5__3;
-				if ((object)_003Crage_003E5__3 != null)
-				{
-					if (rageReaction.LastChoiceIndex < 0)
-					{
-						goto IL_047b;
-					}
-					List<(string, Func<IEnumerator>)> list2 = _003Coptions_003E5__2;
-					if (_003Coptions_003E5__2 != null)
-					{
-						int num = rageReaction.LastChoiceIndex;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v130 @ rax_v47 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						if ((nint)num >= (nint)0)
-						{
-							goto IL_047b;
-						}
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181007A10");
-						List<string> list3 = default;
-						if (list3 != null)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: v89._size (System.Int32) (should have been resolved before IL gen)");
-							object obj = default;
-							_003C_003E2__current = obj;
-							_003C_003E1__state = 2;
-							goto IL_050f;
-						}
-					}
-				}
-			}
-			else
+			if (_003C_003E1__state == 0)
 			{
 				_003C_003E1__state = -1;
-				if ((object)_003C_003E4__this != null)
+				if (_003C_003E4__this == null)
 				{
-					List<(string, Func<IEnumerator>)> list4 = _003C_003E4__this.BuildTalkOptions();
-					_003Coptions_003E5__2 = list4;
-					_003Crage_003E5__3 = RageReaction.Instance;
-					list = (List<string>)(this + 48);
-					List<(string, Func<IEnumerator>)> list5 = _003Coptions_003E5__2;
-					if (_003Coptions_003E5__2 != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v132 @ rax_v18 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						if ((nint)0 <= (nint)0 || !(_003Crage_003E5__3 != null))
-						{
-							goto IL_0055;
-						}
-						List<string> list6 = new List<string>();
-						bool flag2 = _003Coptions_003E5__2 == null;
-						list = list6;
-						if (!flag2)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181004BF0");
-							nint num2 = 0;
-							List<(string, Func<IEnumerator>)>.Enumerator enumerator = default;
-							string text2 = default;
-							while (enumerator.MoveNext())
-							{
-								string text = LanguageManager.GetText(text2);
-								bool flag3 = list6 == null;
-								list = (List<string>)(object)text2;
-								if (!flag3)
-								{
-									int version = list6._version + 1;
-									list6._version = version;
-									list = (List<string>)(object)list6._items;
-									num2 = list6._size;
-									if (list6._items != null)
-									{
-										if (list6._size >= list._size)
-										{
-											((List<object>)(object)list6).AddWithResize((object)text);
-											num2 = 0;
-											continue;
-										}
-										int size = list6._size + 1;
-										list6._size = size;
-										if (list6._size < list._size)
-										{
-											continue;
-										}
-										throw new IndexOutOfRangeException();
-									}
-									throw new NullReferenceException();
-								}
-								throw new NullReferenceException();
-							}
-							enumerator.Dispose();
-							string text3 = LanguageManager.GetText("talk_choice_close");
-							bool flag4 = list6 == null;
-							list = (List<string>)(object)"talk_choice_close";
-							if (!flag4)
-							{
-								list6.Add(text3);
-								if ((object)_003Crage_003E5__3 != null)
-								{
-									IEnumerator enumerator2 = _003Crage_003E5__3.AskChoicesText(list6);
-									_003C_003E2__current = enumerator2;
-									_003C_003E1__state = 1;
-									goto IL_050f;
-								}
-							}
-						}
-					}
+					throw new NullReferenceException();
 				}
+				_003Coptions_003E5__2 = _003C_003E4__this.BuildTalkOptions();
+				_003Crage_003E5__3 = RageReaction.Instance;
+				if (_003Coptions_003E5__2.Count > 0 && _003Crage_003E5__3 != null)
+				{
+					List<string> list = new List<string>();
+					foreach ((string key, Func<IEnumerator> run) option in _003Coptions_003E5__2)
+					{
+						list.Add(LanguageManager.GetText(option.key));
+					}
+					list.Add(LanguageManager.GetText("talk_choice_close"));
+					if (_003Crage_003E5__3 == null)
+					{
+						throw new NullReferenceException();
+					}
+					_003C_003E2__current = _003Crage_003E5__3.AskChoicesText(list, null);
+					_003C_003E1__state = 1;
+					return true;
+				}
+				goto Finish;
 			}
-			goto IL_041d;
-			IL_0064:
+			if (_003C_003E1__state == 1)
+			{
+				_003C_003E1__state = -1;
+				if (_003Crage_003E5__3 == null)
+				{
+					throw new NullReferenceException();
+				}
+				if (_003Crage_003E5__3.LastChoiceIndex < 0)
+				{
+					goto Finish;
+				}
+				if (_003Coptions_003E5__2 == null)
+				{
+					throw new NullReferenceException();
+				}
+				if (_003Crage_003E5__3.LastChoiceIndex >= _003Coptions_003E5__2.Count)
+				{
+					goto Finish;
+				}
+				Func<IEnumerator> run = _003Coptions_003E5__2[_003Crage_003E5__3.LastChoiceIndex].run;
+				_003C_003E2__current = run();
+				_003C_003E1__state = 2;
+				return true;
+			}
+			if (_003C_003E1__state == 2)
+			{
+				_003C_003E1__state = -1;
+				goto Finish;
+			}
 			return false;
-			IL_050f:
-			return true;
-			IL_041d:
-			throw new NullReferenceException();
-			IL_047b:
-			if ((object)_003C_003E4__this != null)
+			Finish:
+			if (_003C_003E4__this == null)
 			{
-				goto IL_0055;
+				throw new NullReferenceException();
 			}
-			goto IL_041d;
-			IL_0055:
-			arinRequest.flowRoutine = null;
-			goto IL_0064;
+			_003C_003E4__this.flowRoutine = null;
+			return false;
 		}
-
 		bool IEnumerator.MoveNext()
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in MoveNext

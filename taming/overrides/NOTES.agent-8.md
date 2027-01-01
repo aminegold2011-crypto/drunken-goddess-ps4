@@ -13,7 +13,44 @@ counts only; full tree measured after each batch.
 | WIP @69d3c1dc | 310 | 290 | CreateText/ClearEntries/BuildEntries + BuildMemo/RefreshMemo |
 | WIP @188c6591 | 227 | 174 | 15 clean methods |
 | WIP @35effa65 | 212 | 162 | CutRoutine/OnActionPlayed/RequestList/MemoResultRoutine/BuildTalkOptions/TrackPose |
-| this snapshot | 206 | 152 | + UpdateIdleTalkButton, FadeTalkButton |
+| WIP @ba69210a | 206 | 152 | + UpdateIdleTalkButton, FadeTalkButton |
+| this snapshot | 177 | 123 | + MemoOutRoutine.MoveNext (13e/22mk -> 0/0), TalkRoutine.MoveNext (16e/7mk -> 0/0) |
+
+## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
+
+- `_003CMemoOutRoutine_003Ed__176.MoveNext` (IL lines 4554..5159; class fields
+  `memo` RectTransform, `memoGroup` CanvasGroup, `dimRoutine` Coroutine,
+  `active` bool, `<obeyed>5__4` bool, `<start>5__2` float, `<t>5__3` float):
+  rewritten state machine states 0..3. Initial guard: `_003C_003E4__this == null`,
+  `memo == null`, `memo.gameObject == null || !memo.gameObject.activeSelf` -> return
+  false. `obeyed` -> pop phase with `<t>` = 0; else fade phase. Pop: while
+  `<t> < 0.2f` `vector = Vector3.one * Mathf.Sin(t / 0.2f * PI);
+  memo.localScale = vector; yield null`, then `memo.localScale = vector;
+  yield WaitForSeconds(0.5f)` (`ldc.r4 0.5` in IL), then fade. Fade: stop
+  `dimRoutine` if non-null, `<start> = memoGroup.alpha`, `<t> = 0`;
+  while `<t> < 0.35f` (IL `ldc.r4 0.35`): if `active` return false; `num = t/0.35f`
+  clamped to [0,1] (IL `0f > num`, `num > 1f` branches); `memoGroup.alpha =
+  (0f - start) * num + start` (lerp, IL `sub`/`mul`/`add`); yield null; then if
+  `active` return false; `memoGroup.alpha = 0f`;
+  `memo.gameObject.SetActive(false)`; return false. The `Vector3.one *
+  Mathf.Sin(x * PI)` pop curve is the minimal evidence-consistent reading of the
+  IL (lost call `@1803B1560` + `Il2CppClass<Vector3>+B8`; same pattern as clean
+  `TimeGaugeUI.ShakeRoutine` reconstruction `Mathf.Sin(t * 70f) * amp * decay`),
+  and `localScale` assignment `(Vector3)(&vector)` IL matches the local struct;
+  documented as inference for the lost callee.
+- `_003CTalkRoutine_003Ed__142.MoveNext` (IL lines 9130..9660; fields
+  `<options>5__2` List<(string key, Func<IEnumerator> run)>,
+  `<rage>5__3` RageReaction): states 0..2. State 0: `options =
+  BuildTalkOptions(); rage = RageReaction.Instance;` if `options.Count > 0 &&
+  rage != null`: build `List<string>` of `LanguageManager.GetText(option.key)`
+  for each option, append `LanguageManager.GetText("talk_choice_close")`,
+  `_current = rage.AskChoicesText(list, null)` (IL `ldnull` second arg),
+  state=1. State 1: if `rage.LastChoiceIndex < 0` goto Finish; if
+  `LastChoiceIndex >= options.Count` goto Finish; `run = options[idx].run`;
+  `_current = run(); state=2`. State 2 -> Finish; Finish: `flowRoutine = null`;
+  return false. Removed 16 errors + 7 markers (`List` internals
+  `_size/_items/_version/AddWithResize` + tuple cast placeholders replaced with
+  normal List ops from IL `get_Count`/`get_Item`/`Add`/`ldfld Count`).
 
 ## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
 
