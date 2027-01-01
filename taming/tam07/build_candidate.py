@@ -147,13 +147,9 @@ def main(argv=None):
         if sha256_file(dst) != rec["sha256"]:
             raise SystemExit("copy hash mismatch: " + rec["path"])
 
+    # Keep the minimal root-deletions/1 shape used by the candidate branch and
+    # the CI invariant tests (no extra schema/note keys).
     deletions_doc = {
-        "schema": "taming-overlay-deletions/1",
-        "note": (
-            "tam05 replaces 3 AssetRipper stub .shader files with .shadergraph assets that reuse "
-            "the same GUIDs; the superseded stub .shader + .shader.meta files must be removed by "
-            "the patched scripts/taming/apply_taming_overlay.py (root deletions.json support)."
-        ),
         "delete": deletions,
     }
     with open(os.path.join(out, "deletions.json"), "w", encoding="utf-8", newline="\n") as handle:

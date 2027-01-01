@@ -1,0 +1,24 @@
+Independent rebuild check for repo/taming/tam07/build_candidate.py (after patching its deletions.json writer to the minimal 404-byte shape used on the candidate branch).
+
+Command:
+python C:\dgps4-a2\repo\taming\tam07\build_candidate.py --tam02 C:\taming\src\tam02over\taming\overrides --tam04 C:\taming\src\tam04proj\taming\project --pristine C:\taming\pristine707 --post-tam05 C:\taming\post707 --tam05-manifest C:\taming\src\tam05\taming\assets\tam05_manifest.json --out C:\taming\rebuild_tam07
+
+Output:
+{
+  "out": "C:\\taming\\rebuild_tam07",
+  "files": 420,
+  "bytes": 2810463,
+  "add": 95,
+  "replace": 325,
+  "deletions": 6,
+  "by_source": {"tam02": 234, "tam04": 94, "tam05": 92}
+}
+
+Comparison against repo/taming/tam07/candidate/taming-overrides:
+candidate files=423 rebuild files=423
+only_candidate=[]
+only_rebuild=[]
+byte-differing=0
+deletions.json sha256=8fa5b9a5b0262f307e13b6edd22d98500062ad61ba15382dd0738425e06e33cd (404 bytes)
+
+Result: PASS - all 423 taming-overrides files (420 payload + deletions.json + manifest.json + README.md) reproduced byte-for-byte.
