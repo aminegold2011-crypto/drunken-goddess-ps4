@@ -1,0 +1,629 @@
+{
+ "schema": "dg.ps4-fix11-agent50.rebuild-eboot/1",
+ "toolchain": {
+  "toolchain_root": "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain",
+  "create_fself_sha256": "fb3cfbe5883e5a0827600d9cee24bfe019894c8897cd0a33fe71bbbc50f65718",
+  "libopengnm": "C:\\dgps4-a50\\work\\fix11-a50\\build-opengnm\\libopengnm.a",
+  "libopengnm_bytes": 440932,
+  "libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+  "opengnm_include": "C:\\dgps4-a50\\work\\fix11-a50\\opengnm-src\\include"
+ },
+ "canonical": {
+  "elf": {
+   "path": "C:\\dgps4-a50\\work\\official_meta\\drunken_goddess.elf",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "host_path_hits": 0,
+   "host_path_matches": []
+  },
+  "eboot": {
+   "path": "C:\\dgps4-a50\\work\\official_meta\\drunken_goddess.eboot.bin",
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "host_path_hits": 1,
+   "host_path_matches": [
+    {
+     "offset": 6668713,
+     "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+    }
+   ]
+  },
+  "oelf": {
+   "path": "C:\\dgps4-a50\\work\\official_meta\\drunken_goddess.oelf",
+   "bytes": 8797320,
+   "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+   "host_path_hits": 1,
+   "host_path_matches": [
+    {
+     "offset": 8561793,
+     "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+    }
+   ]
+  }
+ },
+ "rebuilds": {
+  "elfsrc_5ad": {
+   "label": "elfsrc_5ad",
+   "ref": "5ad3c14a",
+   "resolved": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+   "src_files": 2821,
+   "archive_bytes": 238940160,
+   "configure": {
+    "cmd": [
+     "cmake",
+     "-G",
+     "Ninja",
+     "-S",
+     "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\src_elfsrc_5ad",
+     "-B",
+     "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\build_elfsrc_5ad",
+     "-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/ps4.cmake",
+     "-DPS4_TOOLCHAIN=C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain",
+     "-DCMAKE_BUILD_TYPE=Release",
+     "-DDG_TARGET_PS4=ON",
+     "-DDG_RENDER_PS4_GNM=ON",
+     "-DDG_OPENGNM_LIBRARY=C:/dgps4-a50/work/fix11-a50/build-opengnm/libopengnm.a",
+     "-DDG_OPENGNM_INCLUDE_DIR=C:/dgps4-a50/work/fix11-a50/opengnm-src/include",
+     "-DDG_OPENORBIS_INCLUDE_DIR=C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain/include",
+     "-DDG_PS4_SHADER_DIR=/app0/assets/shaders",
+     "-DDG_BUILD_TESTS=OFF"
+    ],
+    "rc": 0,
+    "seconds": 1.3,
+    "stdout_tail": "LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe\n-- The CXX compiler identification is Clang 20.1.8\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain/include\n-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain)\n-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.\n-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a50/work/fix11-a50/tool_full/src_elfsrc_5ad/src/ui/../render)\n-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)\n-- dg_runtime_app: skipped (host app shell requires the full root module set)\n-- dg_host_av: skipped on PS4 target (host FFmpeg CLI path)\n-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF\n-- Configuring done (0.9s)\n-- Generating done (0.3s)\n-- Build files have been written to: C:/dgps4-a50/work/fix11-a50/tool_full/build_elfsrc_5ad\n",
+    "stderr_tail": ""
+   },
+   "build": {
+    "rc": 0,
+    "seconds": 140.3,
+    "last_step": "243/243",
+    "stdout_tail": [
+     "[232/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj",
+     "[233/243] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj",
+     "[234/243] Linking CXX static library lib\\libdg_boot_slice.a",
+     "[235/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj",
+     "[236/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj",
+     "[237/243] Linking CXX static library lib\\libdg_video_runtime.a",
+     "[238/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj",
+     "[239/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj",
+     "[240/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj",
+     "[241/243] Linking CXX static library lib\\libdg_ps4_app.a",
+     "[242/243] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj",
+     "[243/243] Linking CXX executable bin\\drunken_goddess"
+    ]
+   },
+   "elf": {
+    "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\elf_elfsrc_5ad\\drunken_goddess.elf",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "host_path_hits": 0,
+    "host_path_matches": [],
+    "expected_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "matches_expected": true
+   }
+  },
+  "tag_35e15dee": {
+   "label": "tag_35e15dee",
+   "ref": "35e15dee",
+   "resolved": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+   "src_files": 1588,
+   "archive_bytes": 130723840,
+   "configure": {
+    "cmd": [
+     "cmake",
+     "-G",
+     "Ninja",
+     "-S",
+     "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\src_tag_35e15dee",
+     "-B",
+     "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\build_tag_35e15dee",
+     "-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/ps4.cmake",
+     "-DPS4_TOOLCHAIN=C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain",
+     "-DCMAKE_BUILD_TYPE=Release",
+     "-DDG_TARGET_PS4=ON",
+     "-DDG_RENDER_PS4_GNM=ON",
+     "-DDG_OPENGNM_LIBRARY=C:/dgps4-a50/work/fix11-a50/build-opengnm/libopengnm.a",
+     "-DDG_OPENGNM_INCLUDE_DIR=C:/dgps4-a50/work/fix11-a50/opengnm-src/include",
+     "-DDG_OPENORBIS_INCLUDE_DIR=C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain/include",
+     "-DDG_PS4_SHADER_DIR=/app0/assets/shaders",
+     "-DDG_BUILD_TESTS=OFF"
+    ],
+    "rc": 0,
+    "seconds": 1.5,
+    "stdout_tail": "-- PS4 toolchain root: C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain\n-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe\n-- PS4 toolchain root: C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain\n-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe\n-- The CXX compiler identification is Clang 20.1.8\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain/include\n-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a50/work/fix11-a50/openorbis/tc/OpenOrbis/PS4Toolchain)\n-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a50/work/fix11-a50/tool_full/src_tag_35e15dee/src/ui/../render)\n-- dg_runtime_app: skipped (host app shell requires the full root module set)\n-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF\n-- Configuring done (1.1s)\n-- Generating done (0.3s)\n-- Build files have been written to: C:/dgps4-a50/work/fix11-a50/tool_full/build_tag_35e15dee\n",
+    "stderr_tail": ""
+   },
+   "build": {
+    "rc": 0,
+    "seconds": 49.0,
+    "last_step": "137/137",
+    "stdout_tail": [
+     "[126/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj",
+     "[127/137] Linking CXX static library lib\\libdg_input.a",
+     "[128/137] Linking CXX static library lib\\libdg_core.a",
+     "[129/137] Linking CXX static library lib\\libdg_persistence.a",
+     "[130/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj",
+     "[131/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj",
+     "[132/137] Linking CXX static library lib\\libdg_video_runtime.a",
+     "[133/137] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj",
+     "[134/137] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj",
+     "[135/137] Linking CXX static library lib\\libdg_ps4_app.a",
+     "[136/137] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj",
+     "[137/137] Linking CXX executable bin\\drunken_goddess"
+    ]
+   },
+   "elf": {
+    "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\elf_tag_35e15dee\\drunken_goddess.elf",
+    "bytes": 4212768,
+    "sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca",
+    "host_path_hits": 0,
+    "host_path_matches": [],
+    "expected_sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca",
+    "matches_expected": true
+   }
+  }
+ },
+ "eboot_experiment": {
+  "elfsrc_5ad": {
+   "relative_in": {
+    "runs": [
+     {
+      "run": {
+       "cmd": [
+        "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+        "-in=drunken_goddess.elf",
+        "-out=drunken_goddess.oelf",
+        "-eboot=drunken_goddess.eboot.bin",
+        "--paid",
+        "0x3800000000000011"
+       ],
+       "rc": 0,
+       "seconds": 0.3,
+       "stdout_tail": "",
+       "stderr_tail": ""
+      },
+      "out_exists": true,
+      "eboot_exists": true,
+      "oelf": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_elfsrc_5ad_rel0\\drunken_goddess.oelf",
+       "bytes": 8797288,
+       "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      },
+      "eboot": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_elfsrc_5ad_rel0\\drunken_goddess.eboot.bin",
+       "bytes": 6904208,
+       "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      }
+     },
+     {
+      "run": {
+       "cmd": [
+        "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+        "-in=drunken_goddess.elf",
+        "-out=drunken_goddess.oelf",
+        "-eboot=drunken_goddess.eboot.bin",
+        "--paid",
+        "0x3800000000000011"
+       ],
+       "rc": 0,
+       "seconds": 0.4,
+       "stdout_tail": "",
+       "stderr_tail": ""
+      },
+      "out_exists": true,
+      "eboot_exists": true,
+      "oelf": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_elfsrc_5ad_rel1\\drunken_goddess.oelf",
+       "bytes": 8797288,
+       "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      },
+      "eboot": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_elfsrc_5ad_rel1\\drunken_goddess.eboot.bin",
+       "bytes": 6904208,
+       "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      }
+     }
+    ],
+    "deterministic": true,
+    "eboot": {
+     "bytes": 6904208,
+     "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+     "host_path_hits": 0,
+     "host_path_matches": []
+    },
+    "oelf": {
+     "bytes": 8797288,
+     "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+     "host_path_hits": 0,
+     "host_path_matches": []
+    },
+    "run_cmd": [
+     "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+     "-in=drunken_goddess.elf",
+     "-out=drunken_goddess.oelf",
+     "-eboot=drunken_goddess.eboot.bin",
+     "--paid",
+     "0x3800000000000011"
+    ]
+   },
+   "absolute_in": {
+    "run": {
+     "cmd": [
+      "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+      "-in=C:/dgps4-a50/work/fix11-a50/tool_full/elf_elfsrc_5ad/drunken_goddess.elf",
+      "-out=drunken_goddess.oelf",
+      "-eboot=drunken_goddess.eboot.bin",
+      "--paid",
+      "0x3800000000000011"
+     ],
+     "rc": 0,
+     "seconds": 0.2,
+     "stdout_tail": "",
+     "stderr_tail": ""
+    },
+    "out_exists": true,
+    "eboot_exists": true,
+    "oelf": {
+     "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_elfsrc_5ad_abs\\drunken_goddess.oelf",
+     "bytes": 8797336,
+     "sha256": "4daa40acb098f275dc0649d28ba791e0d4cda680e709152ec3b6b5f0cc640cdf",
+     "host_path_hits": 1,
+     "host_path_matches": [
+      {
+       "offset": 8561793,
+       "text": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_elfsrc_5ad/drunken_goddess.elf"
+      }
+     ]
+    },
+    "eboot": {
+     "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_elfsrc_5ad_abs\\drunken_goddess.eboot.bin",
+     "bytes": 6904256,
+     "sha256": "91dca0a8d7ff46c459bd84ca25b8286935718388887a94038a1ed6bd0a9c4ff7",
+     "host_path_hits": 1,
+     "host_path_matches": [
+      {
+       "offset": 6668713,
+       "text": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_elfsrc_5ad/drunken_goddess.elf"
+      }
+     ]
+    },
+    "in_arg": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_elfsrc_5ad/drunken_goddess.elf"
+   },
+   "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "tag_35e15dee": {
+   "relative_in": {
+    "runs": [
+     {
+      "run": {
+       "cmd": [
+        "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+        "-in=drunken_goddess.elf",
+        "-out=drunken_goddess.oelf",
+        "-eboot=drunken_goddess.eboot.bin",
+        "--paid",
+        "0x3800000000000011"
+       ],
+       "rc": 0,
+       "seconds": 0.1,
+       "stdout_tail": "",
+       "stderr_tail": ""
+      },
+      "out_exists": true,
+      "eboot_exists": true,
+      "oelf": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_tag_35e15dee_rel0\\drunken_goddess.oelf",
+       "bytes": 4330912,
+       "sha256": "ea0f0a5b4060eb5f78077f50233f92679d968e563e91683a94794b3855de9327",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      },
+      "eboot": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_tag_35e15dee_rel0\\drunken_goddess.eboot.bin",
+       "bytes": 3141984,
+       "sha256": "96c72fd5493b00aa3c57bcb31f72681f6dd56633031e14e8ce792e5e2d773948",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      }
+     },
+     {
+      "run": {
+       "cmd": [
+        "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+        "-in=drunken_goddess.elf",
+        "-out=drunken_goddess.oelf",
+        "-eboot=drunken_goddess.eboot.bin",
+        "--paid",
+        "0x3800000000000011"
+       ],
+       "rc": 0,
+       "seconds": 0.1,
+       "stdout_tail": "",
+       "stderr_tail": ""
+      },
+      "out_exists": true,
+      "eboot_exists": true,
+      "oelf": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_tag_35e15dee_rel1\\drunken_goddess.oelf",
+       "bytes": 4330912,
+       "sha256": "ea0f0a5b4060eb5f78077f50233f92679d968e563e91683a94794b3855de9327",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      },
+      "eboot": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_tag_35e15dee_rel1\\drunken_goddess.eboot.bin",
+       "bytes": 3141984,
+       "sha256": "96c72fd5493b00aa3c57bcb31f72681f6dd56633031e14e8ce792e5e2d773948",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      }
+     }
+    ],
+    "deterministic": true,
+    "eboot": {
+     "bytes": 3141984,
+     "sha256": "96c72fd5493b00aa3c57bcb31f72681f6dd56633031e14e8ce792e5e2d773948",
+     "host_path_hits": 0,
+     "host_path_matches": []
+    },
+    "oelf": {
+     "bytes": 4330912,
+     "sha256": "ea0f0a5b4060eb5f78077f50233f92679d968e563e91683a94794b3855de9327",
+     "host_path_hits": 0,
+     "host_path_matches": []
+    },
+    "run_cmd": [
+     "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+     "-in=drunken_goddess.elf",
+     "-out=drunken_goddess.oelf",
+     "-eboot=drunken_goddess.eboot.bin",
+     "--paid",
+     "0x3800000000000011"
+    ]
+   },
+   "absolute_in": {
+    "run": {
+     "cmd": [
+      "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+      "-in=C:/dgps4-a50/work/fix11-a50/tool_full/elf_tag_35e15dee/drunken_goddess.elf",
+      "-out=drunken_goddess.oelf",
+      "-eboot=drunken_goddess.eboot.bin",
+      "--paid",
+      "0x3800000000000011"
+     ],
+     "rc": 0,
+     "seconds": 0.2,
+     "stdout_tail": "",
+     "stderr_tail": ""
+    },
+    "out_exists": true,
+    "eboot_exists": true,
+    "oelf": {
+     "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_tag_35e15dee_abs\\drunken_goddess.oelf",
+     "bytes": 4330960,
+     "sha256": "b427a3e4ed1a4cce23edbdd47403fcd852fc24954c287ae94985352174c5d596",
+     "host_path_hits": 1,
+     "host_path_matches": [
+      {
+       "offset": 4213001,
+       "text": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_tag_35e15dee/drunken_goddess.elf"
+      }
+     ]
+    },
+    "eboot": {
+     "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_rebuilt_tag_35e15dee_abs\\drunken_goddess.eboot.bin",
+     "bytes": 3142032,
+     "sha256": "fcbbfe44e7184a2af1613784c632998a8c1a22d7ab58481d43e24a968b033294",
+     "host_path_hits": 1,
+     "host_path_matches": [
+      {
+       "offset": 3024073,
+       "text": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_tag_35e15dee/drunken_goddess.elf"
+      }
+     ]
+    },
+    "in_arg": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_tag_35e15dee/drunken_goddess.elf"
+   },
+   "elf_sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca"
+  },
+  "canonical_elf": {
+   "relative_in": {
+    "runs": [
+     {
+      "run": {
+       "cmd": [
+        "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+        "-in=drunken_goddess.elf",
+        "-out=drunken_goddess.oelf",
+        "-eboot=drunken_goddess.eboot.bin",
+        "--paid",
+        "0x3800000000000011"
+       ],
+       "rc": 0,
+       "seconds": 0.2,
+       "stdout_tail": "",
+       "stderr_tail": ""
+      },
+      "out_exists": true,
+      "eboot_exists": true,
+      "oelf": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canonical_rel0\\drunken_goddess.oelf",
+       "bytes": 8797288,
+       "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      },
+      "eboot": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canonical_rel0\\drunken_goddess.eboot.bin",
+       "bytes": 6904208,
+       "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      }
+     },
+     {
+      "run": {
+       "cmd": [
+        "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+        "-in=drunken_goddess.elf",
+        "-out=drunken_goddess.oelf",
+        "-eboot=drunken_goddess.eboot.bin",
+        "--paid",
+        "0x3800000000000011"
+       ],
+       "rc": 0,
+       "seconds": 0.2,
+       "stdout_tail": "",
+       "stderr_tail": ""
+      },
+      "out_exists": true,
+      "eboot_exists": true,
+      "oelf": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canonical_rel1\\drunken_goddess.oelf",
+       "bytes": 8797288,
+       "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      },
+      "eboot": {
+       "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canonical_rel1\\drunken_goddess.eboot.bin",
+       "bytes": 6904208,
+       "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+       "host_path_hits": 0,
+       "host_path_matches": []
+      }
+     }
+    ],
+    "deterministic": true,
+    "eboot": {
+     "bytes": 6904208,
+     "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+     "host_path_hits": 0,
+     "host_path_matches": []
+    },
+    "oelf": {
+     "bytes": 8797288,
+     "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+     "host_path_hits": 0,
+     "host_path_matches": []
+    },
+    "run_cmd": [
+     "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+     "-in=drunken_goddess.elf",
+     "-out=drunken_goddess.oelf",
+     "-eboot=drunken_goddess.eboot.bin",
+     "--paid",
+     "0x3800000000000011"
+    ]
+   },
+   "absolute_in": {
+    "run": {
+     "cmd": [
+      "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+      "-in=C:/dgps4-a50/work/fix11-a50/tool_full/elf_canonical/drunken_goddess.elf",
+      "-out=drunken_goddess.oelf",
+      "-eboot=drunken_goddess.eboot.bin",
+      "--paid",
+      "0x3800000000000011"
+     ],
+     "rc": 0,
+     "seconds": 0.2,
+     "stdout_tail": "",
+     "stderr_tail": ""
+    },
+    "out_exists": true,
+    "eboot_exists": true,
+    "oelf": {
+     "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canonical_abs\\drunken_goddess.oelf",
+     "bytes": 8797336,
+     "sha256": "fe3f3d13542c632ec7976d84065e7eb939f112d91a859c16fe32b936e3a432b0",
+     "host_path_hits": 1,
+     "host_path_matches": [
+      {
+       "offset": 8561793,
+       "text": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_canonical/drunken_goddess.elf"
+      }
+     ]
+    },
+    "eboot": {
+     "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canonical_abs\\drunken_goddess.eboot.bin",
+     "bytes": 6904256,
+     "sha256": "82eb5cc5f3b3103416140c503977251a2eb4cb88eb2c0b7d8dc9788bfd611c83",
+     "host_path_hits": 1,
+     "host_path_matches": [
+      {
+       "offset": 6668713,
+       "text": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_canonical/drunken_goddess.elf"
+      }
+     ]
+    },
+    "in_arg": "C:/dgps4-a50/work/fix11-a50/tool_full/elf_canonical/drunken_goddess.elf"
+   }
+  },
+  "canonical_host_path_repro": {
+   "run": {
+    "cmd": [
+     "C:\\dgps4-a50\\work\\fix11-a50\\openorbis\\tc\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+     "-in=C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+     "-out=C:/dgps4-a50/work/fix11-a50/tool_full/eboot_canon_hostpath/canon_from_hostpath.oelf",
+     "-eboot=C:/dgps4-a50/work/fix11-a50/tool_full/eboot_canon_hostpath/canon_from_hostpath.eboot.bin",
+     "--paid",
+     "0x3800000000000011"
+    ],
+    "rc": 0,
+    "seconds": 0.2,
+    "stdout_tail": "",
+    "stderr_tail": ""
+   },
+   "out_exists": true,
+   "eboot_exists": true,
+   "oelf": {
+    "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canon_hostpath\\canon_from_hostpath.oelf",
+    "bytes": 8797320,
+    "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "host_path_hits": 1,
+    "host_path_matches": [
+     {
+      "offset": 8561793,
+      "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+     }
+    ]
+   },
+   "eboot": {
+    "path": "C:\\dgps4-a50\\work\\fix11-a50\\tool_full\\eboot_canon_hostpath\\canon_from_hostpath.eboot.bin",
+    "bytes": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "host_path_hits": 1,
+    "host_path_matches": [
+     {
+      "offset": 6668713,
+      "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+     }
+    ]
+   },
+   "matches_canonical_eboot": true,
+   "matches_canonical_oelf": true
+  },
+  "canonical_eboot_diff": {
+   "canonical_bytes": 6904240,
+   "path_free_bytes": 6904208,
+   "delta_bytes": 32,
+   "first_diff_offset": 16,
+   "canonical_host_path_hits": [
+    {
+     "offset": 6668713,
+     "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+    }
+   ],
+   "path_free_host_path_hits": []
+  }
+ }
+}

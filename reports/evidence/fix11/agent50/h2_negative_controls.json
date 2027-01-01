@@ -1,0 +1,95 @@
+{
+ "schema": "dg.ps4-fix11-agent50.h2-negative-controls/1",
+ "owner_commit": "34698075cef9cf7118be2a74c28396b28ebffd84",
+ "main_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+ "build_script_guards": {
+  "dirty_tree_rejected": {
+   "rc": 1,
+   "worktree": "C:/dgps4-a50/work/fix11-a50/owner-dirty (untracked dirty_probe.txt)",
+   "env": "PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<empty> PS4_INPUTS_ROOT=work/rt318 OO_PS4_TOOLCHAIN=<v0.5.4>",
+   "log_tail": "[ps4-full-package] ERROR: PS4_PACKAGE_MODE=full requires a clean checkout at the declared commit (verified lock inputs are from HEAD; set PS4_ALLOW_DIRTY_TREE=1 only for non-release debugging). Dirty paths:\n?? dirty_probe.txt"
+  },
+  "stale_declared_source_pin_rejected": {
+   "rc": 1,
+   "env": "PS4_PACKAGE_MODE=full PS4_REPO_COMMIT=5ad3c14af19980e608cbaf7f840f82773c52d967 (checkout HEAD=34698075)",
+   "log_tail": "[ps4-full-package] ERROR: PS4_REPO_COMMIT=5ad3c14af19980e608cbaf7f840f82773c52d967 does not match checkout HEAD=34698075cef9cf7118be2a74c28396b28ebffd84"
+  },
+  "bash_syntax": {
+   "cmd": "bash -n scripts/ps4/ci/build-ps4-full-package.sh",
+   "rc": 0
+  }
+ },
+ "packaging_lock_cli": {
+  "missing_bundle_dir_argument": {
+   "rc": 2,
+   "log": "error: packaging lock requires --bundle-dir (locked extras reference bundle payloads)"
+  },
+  "empty_bundle_dir": {
+   "rc": 2,
+   "log_head": "ie_16.mp4] (bundle:video/movie_16.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_16.mp4; extra[movies/movie_17.mp4] (bundle:video/movie_17.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_17.mp4; extra[movies/movie_18.mp4] (bundle:video/movie_18.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_18.mp4; extra[movies/movie_19.mp4] (bundle:video/movie_19.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_19.mp4",
+   "all_reported_problems_are_missing_bundle_payloads": true,
+   "reported_problem_count": 20
+  },
+  "tampered_repo_entry": {
+   "rc": 2,
+   "log_head": "_15.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_15.mp4; extra[movies/movie_16.mp4] (bundle:video/movie_16.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_16.mp4; extra[movies/movie_17.mp4] (bundle:video/movie_17.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_17.mp4; extra[movies/movie_18.mp4] (bundle:video/movie_18.mp4): missing file work\\fix11-a50\\empty_bundle\\video\\movie_18.mp4",
+   "tampered_entry": "analysis/fonts/font_atlas_corpus.json sha256 first nibble b434fd4b->0434fd4b",
+   "repo_mismatch_reported": true
+  }
+ },
+ "unit_tests_owner_worktree": {
+  "tests/ps4/test_bundle_reference.py": {
+   "ran": 20,
+   "result": "OK"
+  },
+  "tests/ps4/test_p30_release_verifier.py": {
+   "ran": 57,
+   "result": "OK"
+  },
+  "tests/ps4/test_p34_resolution_budget.py": {
+   "ran": 23,
+   "result": "OK"
+  },
+  "tests/assets/test_build_movie_pack.py": {
+   "ran": 10,
+   "result": "OK (skipped=2)",
+   "skips": [
+    "FfmpegSyntheticTest skipped: host ffmpeg/ffprobe not available",
+    "RealPayloadsTest skipped: prepared payload cache not present: C:\\dgps4-cache\\analysis\\video_prepared_720"
+   ]
+  },
+  "owner_claimed_77_unit_tests": "20 (test_bundle_reference, incl. 4 PackagingLockTests) + 57 (test_p30_release_verifier) = 77, both OK"
+ },
+ "gameplay_json_delta_vs_canonical_c363": {
+  "gameplay_repo_entries": 26,
+  "entries_with_non_source_content_diff": [
+   "data/gameplay/diagnostics.json",
+   "data/gameplay/index.json"
+  ],
+  "entries_diff_only_in_source_pins": 23,
+  "sample": [
+   {
+    "path": "data/gameplay/asset_census.json",
+    "diff_keys": [
+     "censusSha256",
+     "extractedIndexSha256"
+    ]
+   },
+   {
+    "path": "data/gameplay/audio_metadata.json",
+    "diff_keys": [
+     "censusSha256",
+     "extractedIndexSha256"
+    ]
+   },
+   {
+    "path": "data/gameplay/bar_rules.json",
+    "diff_keys": [
+     "censusSha256",
+     "extractedIndexSha256"
+    ]
+   }
+  ],
+  "note": "lock repo entries were verified 182/182 against owner HEAD and main+owner merge tree; canonical v2.1 PKG staged hashes retain c363 source pins on these gameplay JSONs."
+ }
+}

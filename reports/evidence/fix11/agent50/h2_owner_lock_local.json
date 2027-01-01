@@ -1,0 +1,647 @@
+{
+ "schema": "dg.ps4-fix11-agent50.owner-lock/1",
+ "owner_ref": "origin/agent-5/fix11",
+ "owner_commit": "34698075cef9cf7118be2a74c28396b28ebffd84",
+ "main_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+ "lock": {
+  "path": "analysis/packaging/release_inputs.lock.json",
+  "bytes": 90327,
+  "sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+  "schema": "dg.ps4-packaging-lock/1",
+  "label": "dg-release-inputs-v2",
+  "generated_utc": "2027-01-01T04:02:17Z",
+  "counts": {
+   "extras": 314,
+   "origin_bundle": 85,
+   "origin_inputs": 47,
+   "origin_repo": 182,
+   "shaders": 7,
+   "total_staged": 321
+  },
+  "totals": {
+   "extras_bytes": 191386894,
+   "shaders_bytes": 2052,
+   "total_bytes": 191388946
+  }
+ },
+ "inputs_root_supplied": "work\\rt318",
+ "bundle_dir_supplied": null,
+ "structure": {
+  "checks": [
+   {
+    "check": "no duplicate stage_path",
+    "ok": true
+   },
+   {
+    "check": "counts.extras == len(extras)",
+    "ok": true
+   },
+   {
+    "check": "counts.total_staged == extras+shaders",
+    "ok": true
+   },
+   {
+    "check": "counts.origin_repo == 182",
+    "ok": true
+   },
+   {
+    "check": "counts.origin_bundle == 85",
+    "ok": true
+   },
+   {
+    "check": "counts.origin_inputs == 47",
+    "ok": true
+   },
+   {
+    "check": "totals.extras_bytes",
+    "ok": true
+   },
+   {
+    "check": "totals.shaders_bytes",
+    "ok": true
+   },
+   {
+    "check": "totals.total_bytes",
+    "ok": true
+   }
+  ],
+  "failed": []
+ },
+ "owner_head": {
+  "counts": {
+   "repo": 182,
+   "bundle": 85,
+   "inputs": 47,
+   "shaders": 7
+  },
+  "checks_total": 383,
+  "checks_failed": 85,
+  "by_category": {
+   "extra_inputs": {
+    "passed": 47,
+    "failed": 0
+   },
+   "extra_repo": {
+    "passed": 182,
+    "failed": 0
+   },
+   "extra_bundle": {
+    "passed": 0,
+    "failed": 85
+   },
+   "shader_manifest_file": {
+    "passed": 1,
+    "failed": 0
+   },
+   "shader_payloads": {
+    "passed": 7,
+    "failed": 0
+   },
+   "shader_manifest_entries": {
+    "passed": 8,
+    "failed": 0
+   },
+   "prepared_manifest_repo": {
+    "passed": 1,
+    "failed": 0
+   },
+   "prepared_manifest_aliases": {
+    "passed": 3,
+    "failed": 0
+   },
+   "bundle_lock_vs_prepared_manifest": {
+    "passed": 1,
+    "failed": 0
+   },
+   "atlas_fragment_digest": {
+    "passed": 47,
+    "failed": 0
+   },
+   "atlas_fragment_coverage": {
+    "passed": 1,
+    "failed": 0
+   }
+  },
+  "bundle_manifest_crosscheck": {
+   "videos_in_manifest": 85,
+   "bundle_entries": 85,
+   "matched": 85,
+   "mismatched": 0,
+   "examples": [],
+   "note": "metadata-level cross-check only; payload bytes need --bundle-dir"
+  },
+  "failures": [
+   {
+    "check": "extra bundle movies/movie_00.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_01.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_02.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_03.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_04.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_05.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_06.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_07.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_08.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_09.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_10.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_11.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_12.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_13.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_14.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_15.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_16.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_17.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_18.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_19.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_20.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_21.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_22.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_23.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_24.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_25.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_26.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_27.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_28.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_29.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   }
+  ],
+  "first_failures": [
+   {
+    "check": "extra bundle movies/movie_00.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_01.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_02.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_03.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_04.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   }
+  ]
+ },
+ "merge_tree": {
+  "rc": 0,
+  "tree": "6f762be0826341a544b244822bcc63abad2ced60",
+  "stderr": ""
+ },
+ "merged_head": {
+  "counts": {
+   "repo": 182,
+   "bundle": 85,
+   "inputs": 47,
+   "shaders": 7
+  },
+  "checks_total": 383,
+  "checks_failed": 85,
+  "by_category": {
+   "extra_inputs": {
+    "passed": 47,
+    "failed": 0
+   },
+   "extra_repo": {
+    "passed": 182,
+    "failed": 0
+   },
+   "extra_bundle": {
+    "passed": 0,
+    "failed": 85
+   },
+   "shader_manifest_file": {
+    "passed": 1,
+    "failed": 0
+   },
+   "shader_payloads": {
+    "passed": 7,
+    "failed": 0
+   },
+   "shader_manifest_entries": {
+    "passed": 8,
+    "failed": 0
+   },
+   "prepared_manifest_repo": {
+    "passed": 1,
+    "failed": 0
+   },
+   "prepared_manifest_aliases": {
+    "passed": 3,
+    "failed": 0
+   },
+   "bundle_lock_vs_prepared_manifest": {
+    "passed": 1,
+    "failed": 0
+   },
+   "atlas_fragment_digest": {
+    "passed": 47,
+    "failed": 0
+   },
+   "atlas_fragment_coverage": {
+    "passed": 1,
+    "failed": 0
+   }
+  },
+  "bundle_manifest_crosscheck": {
+   "videos_in_manifest": 85,
+   "bundle_entries": 85,
+   "matched": 85,
+   "mismatched": 0,
+   "examples": [],
+   "note": "metadata-level cross-check only; payload bytes need --bundle-dir"
+  },
+  "failures": [
+   {
+    "check": "extra bundle movies/movie_00.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_01.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_02.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_03.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_04.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_05.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_06.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_07.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_08.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_09.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_10.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_11.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_12.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_13.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_14.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_15.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_16.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_17.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_18.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_19.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_20.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_21.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_22.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_23.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_24.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_25.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_26.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_27.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_28.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_29.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   }
+  ],
+  "first_failures": [
+   {
+    "check": "extra bundle movies/movie_00.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_01.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_02.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_03.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   },
+   {
+    "check": "extra bundle movies/movie_04.mp4",
+    "ok": false,
+    "error": "bundle_dir_payload_not_on_disk",
+    "category": "extra_bundle"
+   }
+  ]
+ },
+ "owner_cli": {
+  "cmd": [
+   "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+   "work\\fix11-a50\\owner\\scripts\\ps4\\packaging_lock.py",
+   "verify",
+   "--lock",
+   "work\\fix11-a50\\owner\\analysis\\packaging\\release_inputs.lock.json",
+   "--repo-root",
+   "work\\fix11-a50\\owner",
+   "--inputs-root",
+   "work\\rt318"
+  ],
+  "rc": 2,
+  "stdout_tail": "",
+  "stderr_tail": "error: packaging lock requires --bundle-dir (locked extras reference bundle payloads)\n"
+ }
+}
