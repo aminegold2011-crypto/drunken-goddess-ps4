@@ -1,0 +1,1309 @@
+{
+ "schema": "taming-wave3-blockers/1",
+ "generated_by": "taming/wave3/tools/build_evidence.py",
+ "summary": {
+  "remaining_error_files": 40,
+  "remaining_errors": 6612,
+  "remaining_markers": 12571,
+  "remaining_baseline_errors": 6667,
+  "remaining_baseline_markers": 12571,
+  "delta_errors_from_cascades": -55,
+  "marker_only_zero_error_files": 6,
+  "marker_only_zero_error_markers": 36,
+  "status_counts": {
+   "blocked_documented": 5,
+   "blocked_il_loss": 23,
+   "not_delivered_incomplete_owner": 6,
+   "not_il_loss_pending_reconstruction": 6
+  },
+  "hard_markers_total": 0,
+  "all_remaining_files_excluded_from_candidate": true,
+  "note": "All 40 remaining files carry baseline errors and are intentionally excluded from the 71-override candidate. merged markers 12607 = 12571 on the 40 error files + 36 on the 6 zero-error marker-only files."
+ },
+ "by_tam": {
+  "tam16": {
+   "files": 2,
+   "statuses": [
+    "blocked_il_loss"
+   ],
+   "errors_before": 842,
+   "markers_before": 2115,
+   "errors_after": 824,
+   "markers_after": 2115,
+   "delta_errors": -18
+  },
+  "tam17": {
+   "files": 2,
+   "statuses": [
+    "blocked_il_loss"
+   ],
+   "errors_before": 675,
+   "markers_before": 1416,
+   "errors_after": 673,
+   "markers_after": 1416,
+   "delta_errors": -2
+  },
+  "tam18": {
+   "files": 5,
+   "statuses": [
+    "blocked_documented"
+   ],
+   "errors_before": 1212,
+   "markers_before": 2072,
+   "errors_after": 1210,
+   "markers_after": 2072,
+   "delta_errors": -2
+  },
+  "tam19": {
+   "files": 6,
+   "statuses": [
+    "not_delivered_incomplete_owner"
+   ],
+   "errors_before": 1178,
+   "markers_before": 1926,
+   "errors_after": 1178,
+   "markers_after": 1926,
+   "delta_errors": 0
+  },
+  "tam20": {
+   "files": 3,
+   "statuses": [
+    "blocked_il_loss"
+   ],
+   "errors_before": 467,
+   "markers_before": 737,
+   "errors_after": 458,
+   "markers_after": 737,
+   "delta_errors": -9
+  },
+  "tam21": {
+   "files": 13,
+   "statuses": [
+    "blocked_il_loss"
+   ],
+   "errors_before": 1720,
+   "markers_before": 3044,
+   "errors_after": 1706,
+   "markers_after": 3044,
+   "delta_errors": -14
+  },
+  "tam22": {
+   "files": 6,
+   "statuses": [
+    "not_il_loss_pending_reconstruction"
+   ],
+   "errors_before": 560,
+   "markers_before": 1110,
+   "errors_after": 550,
+   "markers_after": 1110,
+   "delta_errors": -10
+  },
+  "tam23": {
+   "files": 3,
+   "statuses": [
+    "blocked_il_loss"
+   ],
+   "errors_before": 13,
+   "markers_before": 151,
+   "errors_after": 13,
+   "markers_after": 151,
+   "delta_errors": 0
+  }
+ },
+ "remaining_error_files": [
+  {
+   "rel": "Reception/Controllers/CommandExecutor.cs",
+   "tam": "tam16",
+   "status": "blocked_il_loss",
+   "owner_reason": "blocked_il_loss: recovered Cpp2IL IL loses 193/569 methods with 583 note calls (92 game-code methods / 279 note calls); 59 unresolved distinct addresses; no clean 0-error override produced (no partial/stub override delivered).",
+   "detail_ref": "taming/tam16/evidence/blockers.json",
+   "errors_before": 422,
+   "markers_before": 1476,
+   "errors_after": 422,
+   "markers_after": 1476,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam16",
+    "status": "blocked_il_loss",
+    "reason": "blocked_il_loss: recovered Cpp2IL IL loses 193/569 methods with 583 note calls (92 game-code methods / 279 note calls); 59 unresolved distinct addresses; no clean 0-error override produced (no partial/stub override delivered)."
+   }
+  },
+  {
+   "rel": "MassageTutorial.cs",
+   "tam": "tam16",
+   "status": "blocked_il_loss",
+   "owner_reason": "blocked_il_loss: recovered Cpp2IL IL loses 55/158 methods with 233 note calls (33 game-code methods / 156 note calls); 19 unresolved distinct addresses; no clean 0-error override produced (no partial/stub override delivered).",
+   "detail_ref": "taming/tam16/evidence/blockers.json",
+   "errors_before": 420,
+   "markers_before": 639,
+   "errors_after": 402,
+   "markers_after": 639,
+   "delta_errors": -18,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam16",
+    "status": "blocked_il_loss",
+    "reason": "blocked_il_loss: recovered Cpp2IL IL loses 55/158 methods with 233 note calls (33 game-code methods / 156 note calls); 19 unresolved distinct addresses; no clean 0-error override produced (no partial/stub override delivered)."
+   }
+  },
+  {
+   "rel": "ArinRequest.cs",
+   "tam": "tam17",
+   "status": "blocked_il_loss",
+   "owner_reason": "Cpp2IL-lifted IL loses methods/operands; no clean full-file override delivered.",
+   "detail_ref": "taming/tam17/evidence/blockers/agent-43/SUMMARY.json",
+   "errors_before": 387,
+   "markers_before": 873,
+   "errors_after": 385,
+   "markers_after": 873,
+   "delta_errors": -2,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam17",
+    "status": "blocked_il_loss",
+    "reason": "Cpp2IL-lifted IL loses methods/operands; no clean full-file override delivered.",
+    "ilspy_verdict": {
+     "il_loss_blocked_methods": 62,
+     "warnings_only_methods": 2,
+     "no_notes_methods": 165,
+     "by_detail": {
+      "no_notes": 165,
+      "il_loss_blocked": 38,
+      "trivial_reset_boilerplate_recoverable_with_HYPOTHESIS": 19,
+      "warnings_only_untrusted_stack": 2,
+      "mnf_only_recoverable_with_HYPOTHESIS": 5
+     }
+    },
+    "note_categories": {
+     "unmanaged_memory_load": 135,
+     "method_not_found_address": 116,
+     "indirect_call": 9,
+     "unknown_call_target_operand": 8,
+     "not_implemented_instruction": 2,
+     "indirect_jump": 1
+    },
+    "distinct_mnf_addresses_count": 16,
+    "il_methods_total": 229,
+    "il_methods_with_notes": 64
+   }
+  },
+  {
+   "rel": "Reception/Controllers/ExpressionResolver.cs",
+   "tam": "tam17",
+   "status": "blocked_il_loss",
+   "owner_reason": "Cpp2IL-lifted IL loses methods/operands; no clean full-file override delivered.",
+   "detail_ref": "taming/tam17/evidence/blockers/agent-43/SUMMARY.json",
+   "errors_before": 288,
+   "markers_before": 543,
+   "errors_after": 288,
+   "markers_after": 543,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam17",
+    "status": "blocked_il_loss",
+    "reason": "Cpp2IL-lifted IL loses methods/operands; no clean full-file override delivered.",
+    "ilspy_verdict": {
+     "il_loss_blocked_methods": 31,
+     "warnings_only_methods": 0,
+     "no_notes_methods": 12,
+     "by_detail": {
+      "il_loss_blocked": 29,
+      "no_notes": 12,
+      "mnf_only_recoverable_with_HYPOTHESIS": 2
+     }
+    },
+    "note_categories": {
+     "unmanaged_memory_load": 149,
+     "not_implemented_instruction": 5,
+     "indirect_jump": 3,
+     "method_not_found_address": 2
+    },
+    "distinct_mnf_addresses_count": 1,
+    "il_methods_total": 43,
+    "il_methods_with_notes": 31
+   }
+  },
+  {
+   "rel": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "tam": "tam18",
+   "status": "blocked_documented",
+   "owner_reason": "269 baseline Roslyn errors / 395 markers. Cpp2IL-lifted IL loses 81 decompiler-note sites: 32 unresolved calls (6 distinct @180... stubs, including @181BBCFA0 in OnSceneLoaded, @1803EDEC0 in BuildButton/Refresh, @18101C140 in FillBody and repeated type-init stubs @18032B9C0/@18032B9E0/@18032C370), 5",
+   "detail_ref": "taming/tam18/evidence/blockers.json",
+   "errors_before": 269,
+   "markers_before": 395,
+   "errors_after": 269,
+   "markers_after": 395,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam18",
+    "status": "blocked_documented",
+    "reason_head": "269 baseline Roslyn errors / 395 markers. Cpp2IL-lifted IL loses 81 decompiler-note sites: 32 unresolved calls (6 distinct @180... stubs, including @181BBCFA0 in OnSceneLoaded, @1803EDEC0 in BuildButton/Refresh, @18101C140 in FillBody and repeated type-init stubs @18032B9C0/@18032B9E0/@18032C370), 5",
+    "unresolved_addresses": [
+     "18032B9C0",
+     "18032B9E0",
+     "18032C370",
+     "1803EDEC0",
+     "18101C140",
+     "181BBCFA0"
+    ],
+    "unresolved_address_count": 6,
+    "before_errors": 269,
+    "before_markers": 395,
+    "after_errors": 269,
+    "after_markers": 395
+   }
+  },
+  {
+   "rel": "TooltipPanel.cs",
+   "tam": "tam18",
+   "status": "blocked_documented",
+   "owner_reason": "248 baseline Roslyn errors / 440 markers. Cpp2IL-lifted IL loses 126 decompiler-note sites: 48 unresolved calls (type-init/exception stubs @18032B9C0/@18032B9E0/@18032C370 repeated across Build/AddTitle/AddDot/AddDivider/AddBullet/NewBullet/NewText, plus @180003030), 2 indirect jumps (AddDot/AddDivi",
+   "detail_ref": "taming/tam18/evidence/blockers.json",
+   "errors_before": 248,
+   "markers_before": 440,
+   "errors_after": 248,
+   "markers_after": 440,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam18",
+    "status": "blocked_documented",
+    "reason_head": "248 baseline Roslyn errors / 440 markers. Cpp2IL-lifted IL loses 126 decompiler-note sites: 48 unresolved calls (type-init/exception stubs @18032B9C0/@18032B9E0/@18032C370 repeated across Build/AddTitle/AddDot/AddDivider/AddBullet/NewBullet/NewText, plus @180003030), 2 indirect jumps (AddDot/AddDivi",
+    "unresolved_addresses": [
+     "180003030",
+     "18032B9C0",
+     "18032B9E0",
+     "18032C370"
+    ],
+    "unresolved_address_count": 4,
+    "before_errors": 248,
+    "before_markers": 440,
+    "after_errors": 248,
+    "after_markers": 440
+   }
+  },
+  {
+   "rel": "SleepCutController.cs",
+   "tam": "tam18",
+   "status": "blocked_documented",
+   "owner_reason": "248 baseline Roslyn errors / 391 markers. Cpp2IL-lifted IL loses 85 decompiler-note sites: 24 unresolved calls (10 distinct @180... stubs incl. @1803B3430 in UpdateHeartbeat, @1803EDE40 in PrepareHeartbeat, @1804E8E70 in RefreshList/ZoomBody/UpdateHeartbeat, @180502710, @181B31120, plus type-init/Re",
+   "detail_ref": "taming/tam18/evidence/blockers.json",
+   "errors_before": 248,
+   "markers_before": 391,
+   "errors_after": 246,
+   "markers_after": 391,
+   "delta_errors": -2,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam18",
+    "status": "blocked_documented",
+    "reason_head": "248 baseline Roslyn errors / 391 markers. Cpp2IL-lifted IL loses 85 decompiler-note sites: 24 unresolved calls (10 distinct @180... stubs incl. @1803B3430 in UpdateHeartbeat, @1803EDE40 in PrepareHeartbeat, @1804E8E70 in RefreshList/ZoomBody/UpdateHeartbeat, @180502710, @181B31120, plus type-init/Re",
+    "unresolved_addresses": [
+     "18032B9C0",
+     "18032B9E0",
+     "18032C370",
+     "18032C750",
+     "1803B3430",
+     "1803EDE40",
+     "1804E8E70",
+     "180502710",
+     "18101C140",
+     "181B31120"
+    ],
+    "unresolved_address_count": 10,
+    "before_errors": 248,
+    "before_markers": 391,
+    "after_errors": 248,
+    "after_markers": 391
+   }
+  },
+  {
+   "rel": "VoiceReferenceReel.cs",
+   "tam": "tam18",
+   "status": "blocked_documented",
+   "owner_reason": "230 baseline Roslyn errors / 310 markers. Cpp2IL-lifted IL loses 110 decompiler-note sites: 20 unresolved calls (real lost calls @180ED5740 in SetUpFace, @18149E770 x3 and @180C6BDF0 in FaceFor, @181007A10 x3 in Run-coroutine path, @18032C750 Reset stubs x12), 2 indirect calls, 1 indirect jump (Stop",
+   "detail_ref": "taming/tam18/evidence/blockers.json",
+   "errors_before": 230,
+   "markers_before": 310,
+   "errors_after": 230,
+   "markers_after": 310,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam18",
+    "status": "blocked_documented",
+    "reason_head": "230 baseline Roslyn errors / 310 markers. Cpp2IL-lifted IL loses 110 decompiler-note sites: 20 unresolved calls (real lost calls @180ED5740 in SetUpFace, @18149E770 x3 and @180C6BDF0 in FaceFor, @181007A10 x3 in Run-coroutine path, @18032C750 Reset stubs x12), 2 indirect calls, 1 indirect jump (Stop",
+    "unresolved_addresses": [
+     "18032C750",
+     "180C6BDF0",
+     "180ED5740",
+     "181007A10",
+     "18149E770"
+    ],
+    "unresolved_address_count": 5,
+    "before_errors": 230,
+    "before_markers": 310,
+    "after_errors": 230,
+    "after_markers": 310
+   }
+  },
+  {
+   "rel": "LockerMiniGame/LockerGameManager.cs",
+   "tam": "tam18",
+   "status": "blocked_documented",
+   "owner_reason": "217 baseline Roslyn errors / 536 markers. Cpp2IL-lifted IL loses 142 decompiler-note sites: 72 unresolved calls (9 distinct @180... stubs incl. @1803B1560 in Update/UpdateScrewVisuals/UpdateDanger, @1804910F0, @18049CD00, @1804A2640 in UpdateCarry, @181B31120 in UpdateTick, repeated type-init/Reset ",
+   "detail_ref": "taming/tam18/evidence/blockers.json",
+   "errors_before": 217,
+   "markers_before": 536,
+   "errors_after": 217,
+   "markers_after": 536,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam18",
+    "status": "blocked_documented",
+    "reason_head": "217 baseline Roslyn errors / 536 markers. Cpp2IL-lifted IL loses 142 decompiler-note sites: 72 unresolved calls (9 distinct @180... stubs incl. @1803B1560 in Update/UpdateScrewVisuals/UpdateDanger, @1804910F0, @18049CD00, @1804A2640 in UpdateCarry, @181B31120 in UpdateTick, repeated type-init/Reset ",
+    "unresolved_addresses": [
+     "18032B9C0",
+     "18032B9E0",
+     "18032C370",
+     "18032C750",
+     "1803B1560",
+     "1804910F0",
+     "18049CD00",
+     "1804A2640",
+     "181B31120"
+    ],
+    "unresolved_address_count": 9,
+    "before_errors": 217,
+    "before_markers": 536,
+    "after_errors": 217,
+    "after_markers": 536
+   }
+  },
+  {
+   "rel": "ResultPanel.cs",
+   "tam": "tam19",
+   "status": "not_delivered_incomplete_owner",
+   "owner_reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence.",
+   "detail_ref": "reports/taming/tam19.md",
+   "errors_before": 216,
+   "markers_before": 338,
+   "errors_after": 216,
+   "markers_after": 338,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam19",
+    "status": "not_delivered_incomplete_owner",
+    "reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence."
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/HStatusPage.cs",
+   "tam": "tam19",
+   "status": "not_delivered_incomplete_owner",
+   "owner_reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence.",
+   "detail_ref": "reports/taming/tam19.md",
+   "errors_before": 212,
+   "markers_before": 412,
+   "errors_after": 212,
+   "markers_after": 412,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam19",
+    "status": "not_delivered_incomplete_owner",
+    "reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence."
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/TimeSlotCard.cs",
+   "tam": "tam19",
+   "status": "not_delivered_incomplete_owner",
+   "owner_reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence.",
+   "detail_ref": "reports/taming/tam19.md",
+   "errors_before": 203,
+   "markers_before": 311,
+   "errors_after": 203,
+   "markers_after": 311,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam19",
+    "status": "not_delivered_incomplete_owner",
+    "reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence."
+   }
+  },
+  {
+   "rel": "ArinMood.cs",
+   "tam": "tam19",
+   "status": "not_delivered_incomplete_owner",
+   "owner_reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence.",
+   "detail_ref": "reports/taming/tam19.md",
+   "errors_before": 184,
+   "markers_before": 361,
+   "errors_after": 184,
+   "markers_after": 361,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam19",
+    "status": "not_delivered_incomplete_owner",
+    "reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence."
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/ProfileArinLook.cs",
+   "tam": "tam19",
+   "status": "not_delivered_incomplete_owner",
+   "owner_reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence.",
+   "detail_ref": "reports/taming/tam19.md",
+   "errors_before": 182,
+   "markers_before": 302,
+   "errors_after": 182,
+   "markers_after": 302,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam19",
+    "status": "not_delivered_incomplete_owner",
+    "reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence."
+   }
+  },
+  {
+   "rel": "S1Massage.cs",
+   "tam": "tam19",
+   "status": "not_delivered_incomplete_owner",
+   "owner_reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence.",
+   "detail_ref": "reports/taming/tam19.md",
+   "errors_before": 181,
+   "markers_before": 202,
+   "errors_after": 181,
+   "markers_after": 202,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam19",
+    "status": "not_delivered_incomplete_owner",
+    "reason": "Owner agent-47 report taming/tam19 is a 904 B / 25-line pending stub; no overrides/, manifest or blocker ledger delivered in the owner evidence."
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/FertilityPage.cs",
+   "tam": "tam20",
+   "status": "blocked_il_loss",
+   "owner_reason": null,
+   "detail_ref": "taming/tam20/evidence/agent-59/blockers.json",
+   "errors_before": 158,
+   "markers_before": 282,
+   "errors_after": 158,
+   "markers_after": 282,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam20",
+    "status": "blocked_il_loss",
+    "assigned_helper": "a44",
+    "note_categories": null,
+    "baseline_errors": 158,
+    "baseline_markers": 282,
+    "fresh_ilspy": {
+     "bytes": 64081,
+     "lines": 1949,
+     "throw_new": 4,
+     "not_supported_exception": 2
+    },
+    "fresh_ilspy_probe": {
+     "errors": 5,
+     "per_file_errors": {
+      "WRMY/Lobby/FertilityPage.cs": 5
+     },
+     "note": "syntax-level probe with pure fresh ILSpy replacement; still non-zero"
+    }
+   }
+  },
+  {
+   "rel": "BodyPoseController.cs",
+   "tam": "tam20",
+   "status": "blocked_il_loss",
+   "owner_reason": null,
+   "detail_ref": "taming/tam20/evidence/agent-59/blockers.json",
+   "errors_before": 150,
+   "markers_before": 177,
+   "errors_after": 150,
+   "markers_after": 177,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam20",
+    "status": "blocked_il_loss",
+    "assigned_helper": "a49",
+    "note_categories": null,
+    "baseline_errors": 150,
+    "baseline_markers": 177,
+    "fresh_ilspy": {
+     "bytes": 107223,
+     "lines": 3729,
+     "throw_new": 17,
+     "not_supported_exception": 0
+    },
+    "fresh_ilspy_probe": {
+     "errors": 2,
+     "per_file_errors": {
+      "BodyPoseController.cs": 2
+     },
+     "note": "syntax-level probe with pure fresh ILSpy replacement; still non-zero"
+    },
+    "dependency": "Requires 9 FaceController members to be public (tam21 partition). Companion visibility-only repair by agent-47 cleared 68 CS0122 (150->82 errors) but FaceController itself remains blocked at 147 errors; a49 WIP BodyPoseController is still 23e/99mk with that companion repair (and 91e/99mk alone), 31 throw new, so it is not deliverable."
+   }
+  },
+  {
+   "rel": "RageReaction.cs",
+   "tam": "tam20",
+   "status": "blocked_il_loss",
+   "owner_reason": null,
+   "detail_ref": "taming/tam20/evidence/agent-59/blockers.json",
+   "errors_before": 159,
+   "markers_before": 278,
+   "errors_after": 150,
+   "markers_after": 278,
+   "delta_errors": -9,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam20",
+    "status": "blocked_il_loss",
+    "assigned_helper": "a42",
+    "note_categories": null,
+    "baseline_errors": 159,
+    "baseline_markers": 278,
+    "fresh_ilspy": {
+     "bytes": 98229,
+     "lines": 3386,
+     "throw_new": 9,
+     "not_supported_exception": 16
+    },
+    "fresh_ilspy_probe": {
+     "errors": 9,
+     "per_file_errors": {
+      "RageReaction.cs": 9
+     },
+     "note": "syntax-level probe with pure fresh ILSpy replacement; still non-zero"
+    }
+   }
+  },
+  {
+   "rel": "Reception/Controllers/GuestController.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 85 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 72 unmanaged loads, 1 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 150,
+   "markers_before": 271,
+   "errors_after": 150,
+   "markers_after": 271,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 85 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 72 unmanaged loads, 1 indirect call/",
+    "note_sites": 85,
+    "real_method_not_found_addresses": [
+     "18041E2F0",
+     "180433310"
+    ],
+    "real_mnf_count": 2,
+    "by_category": {
+     "indirect_call_or_jump": 1,
+     "method_not_found_boilerplate_type_or_ctor": 10,
+     "method_not_found_real": 2,
+     "unmanaged_memory_load": 72
+    }
+   }
+  },
+  {
+   "rel": "SelfActions.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 109 NoteDecompilerIssue loss sites (6 real unresolved method addresses, 60 unmanaged loads, 1 indirect call",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 149,
+   "markers_before": 363,
+   "errors_after": 149,
+   "markers_after": 363,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 109 NoteDecompilerIssue loss sites (6 real unresolved method addresses, 60 unmanaged loads, 1 indirect call",
+    "note_sites": 109,
+    "real_method_not_found_addresses": [
+     "180002430",
+     "180003CD0",
+     "1803EDE40",
+     "180502750",
+     "180502790",
+     "180512670"
+    ],
+    "real_mnf_count": 6,
+    "by_category": {
+     "indirect_call_or_jump": 1,
+     "method_not_found_boilerplate_type_or_ctor": 23,
+     "method_not_found_real": 25,
+     "unmanaged_memory_load": 60
+    }
+   }
+  },
+  {
+   "rel": "FaceController.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 58 NoteDecompilerIssue loss sites (3 real unresolved method addresses, 42 unmanaged loads, 0 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 147,
+   "markers_before": 185,
+   "errors_after": 145,
+   "markers_after": 185,
+   "delta_errors": -2,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 58 NoteDecompilerIssue loss sites (3 real unresolved method addresses, 42 unmanaged loads, 0 indirect call/",
+    "note_sites": 58,
+    "real_method_not_found_addresses": [
+     "1804E8E70",
+     "180502650",
+     "180ED5740"
+    ],
+    "real_mnf_count": 3,
+    "by_category": {
+     "method_not_found_boilerplate_type_or_ctor": 12,
+     "method_not_found_real": 4,
+     "unmanaged_memory_load": 42
+    }
+   }
+  },
+  {
+   "rel": "SRouteMassage.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 68 NoteDecompilerIssue loss sites (7 real unresolved method addresses, 29 unmanaged loads, 4 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 140,
+   "markers_before": 253,
+   "errors_after": 140,
+   "markers_after": 253,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 68 NoteDecompilerIssue loss sites (7 real unresolved method addresses, 29 unmanaged loads, 4 indirect call/",
+    "note_sites": 68,
+    "real_method_not_found_addresses": [
+     "1803B1560",
+     "1803EDEC0",
+     "1803F2F90",
+     "180502790",
+     "1805027D0",
+     "180512670",
+     "18101C140"
+    ],
+    "real_mnf_count": 7,
+    "by_category": {
+     "indirect_call_or_jump": 4,
+     "method_not_found_boilerplate_type_or_ctor": 22,
+     "method_not_found_real": 13,
+     "unmanaged_memory_load": 29
+    }
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/LobbyToast.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 75 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 41 unmanaged loads, 0 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 137,
+   "markers_before": 267,
+   "errors_after": 137,
+   "markers_after": 267,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 75 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 41 unmanaged loads, 0 indirect call/",
+    "note_sites": 75,
+    "real_method_not_found_addresses": [
+     "1803B36D8",
+     "1803EDE40"
+    ],
+    "real_mnf_count": 2,
+    "by_category": {
+     "method_not_found_boilerplate_type_or_ctor": 27,
+     "method_not_found_real": 7,
+     "unmanaged_memory_load": 41
+    }
+   }
+  },
+  {
+   "rel": "MassageEnding.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 61 NoteDecompilerIssue loss sites (5 real unresolved method addresses, 27 unmanaged loads, 5 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 131,
+   "markers_before": 255,
+   "errors_after": 131,
+   "markers_after": 255,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 61 NoteDecompilerIssue loss sites (5 real unresolved method addresses, 27 unmanaged loads, 5 indirect call/",
+    "note_sites": 61,
+    "real_method_not_found_addresses": [
+     "180335080",
+     "1803F2F90",
+     "180566280",
+     "180ED5740",
+     "18101C140"
+    ],
+    "real_mnf_count": 5,
+    "by_category": {
+     "indirect_call_or_jump": 5,
+     "method_not_found_boilerplate_type_or_ctor": 19,
+     "method_not_found_real": 10,
+     "unmanaged_memory_load": 27
+    }
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/XwitterFeed.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 38 NoteDecompilerIssue loss sites (4 real unresolved method addresses, 27 unmanaged loads, 2 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 131,
+   "markers_before": 162,
+   "errors_after": 131,
+   "markers_after": 162,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 38 NoteDecompilerIssue loss sites (4 real unresolved method addresses, 27 unmanaged loads, 2 indirect call/",
+    "note_sites": 38,
+    "real_method_not_found_addresses": [
+     "1803320F0",
+     "1803B1F0C",
+     "1803EDE40",
+     "18101C140"
+    ],
+    "real_mnf_count": 4,
+    "by_category": {
+     "indirect_call_or_jump": 2,
+     "method_not_found_boilerplate_type_or_ctor": 2,
+     "method_not_found_real": 7,
+     "unmanaged_memory_load": 27
+    }
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/FertilityCycle.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 44 NoteDecompilerIssue loss sites (4 real unresolved method addresses, 26 unmanaged loads, 6 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 130,
+   "markers_before": 252,
+   "errors_after": 130,
+   "markers_after": 252,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 44 NoteDecompilerIssue loss sites (4 real unresolved method addresses, 26 unmanaged loads, 6 indirect call/",
+    "note_sites": 44,
+    "real_method_not_found_addresses": [
+     "180003030",
+     "18032B990",
+     "1803320F0",
+     "1804EC260"
+    ],
+    "real_mnf_count": 4,
+    "by_category": {
+     "indirect_call_or_jump": 6,
+     "method_not_found_boilerplate_type_or_ctor": 2,
+     "method_not_found_real": 10,
+     "unmanaged_memory_load": 26
+    }
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/EEPRoomTooltip.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 78 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 55 unmanaged loads, 2 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 129,
+   "markers_before": 255,
+   "errors_after": 129,
+   "markers_after": 255,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 78 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 55 unmanaged loads, 2 indirect call/",
+    "note_sites": 78,
+    "real_method_not_found_addresses": [
+     "1804A2640",
+     "181BBCFA0"
+    ],
+    "real_mnf_count": 2,
+    "by_category": {
+     "indirect_call_or_jump": 2,
+     "method_not_found_boilerplate_type_or_ctor": 19,
+     "method_not_found_real": 2,
+     "unmanaged_memory_load": 55
+    }
+   }
+  },
+  {
+   "rel": "ActionEntryButton.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 56 NoteDecompilerIssue loss sites (0 real unresolved method addresses, 31 unmanaged loads, 7 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 124,
+   "markers_before": 187,
+   "errors_after": 124,
+   "markers_after": 187,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 56 NoteDecompilerIssue loss sites (0 real unresolved method addresses, 31 unmanaged loads, 7 indirect call/",
+    "note_sites": 56,
+    "real_method_not_found_addresses": [],
+    "real_mnf_count": 0,
+    "by_category": {
+     "indirect_call_or_jump": 7,
+     "method_not_found_boilerplate_type_or_ctor": 18,
+     "unmanaged_memory_load": 31
+    }
+   }
+  },
+  {
+   "rel": "DialogueTrigger.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 49 NoteDecompilerIssue loss sites (3 real unresolved method addresses, 21 unmanaged loads, 8 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 118,
+   "markers_before": 173,
+   "errors_after": 118,
+   "markers_after": 173,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 49 NoteDecompilerIssue loss sites (3 real unresolved method addresses, 21 unmanaged loads, 8 indirect call/",
+    "note_sites": 49,
+    "real_method_not_found_addresses": [
+     "180002430",
+     "180335080",
+     "1803F2F90"
+    ],
+    "real_mnf_count": 3,
+    "by_category": {
+     "indirect_call_or_jump": 8,
+     "method_not_found_boilerplate_type_or_ctor": 16,
+     "method_not_found_real": 4,
+     "unmanaged_memory_load": 21
+    }
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/LobbyCuts.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 70 NoteDecompilerIssue loss sites (5 real unresolved method addresses, 35 unmanaged loads, 4 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 116,
+   "markers_before": 227,
+   "errors_after": 116,
+   "markers_after": 227,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 70 NoteDecompilerIssue loss sites (5 real unresolved method addresses, 35 unmanaged loads, 4 indirect call/",
+    "note_sites": 70,
+    "real_method_not_found_addresses": [
+     "18049CD00",
+     "180B69100",
+     "180BBF3C0",
+     "181004BF0",
+     "18101C140"
+    ],
+    "real_mnf_count": 5,
+    "by_category": {
+     "indirect_call_or_jump": 4,
+     "method_not_found_boilerplate_type_or_ctor": 16,
+     "method_not_found_real": 15,
+     "unmanaged_memory_load": 35
+    }
+   }
+  },
+  {
+   "rel": "WRMY/Opening/OpeningIntro.cs",
+   "tam": "tam22",
+   "status": "not_il_loss_pending_reconstruction",
+   "owner_reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+   "detail_ref": "reports/taming/tam22.md",
+   "errors_before": 112,
+   "markers_before": 237,
+   "errors_after": 112,
+   "markers_after": 237,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam22",
+    "status": "not_il_loss_pending_reconstruction",
+    "reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+    "helper_status": "helper agent-55 active; no pushed override yet"
+   }
+  },
+  {
+   "rel": "SMMassage.cs",
+   "tam": "tam22",
+   "status": "not_il_loss_pending_reconstruction",
+   "owner_reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+   "detail_ref": "reports/taming/tam22.md",
+   "errors_before": 109,
+   "markers_before": 174,
+   "errors_after": 109,
+   "markers_after": 174,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam22",
+    "status": "not_il_loss_pending_reconstruction",
+    "reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+    "helper_status": "helper agent-56 active; WIP 215e/203mk worse than baseline, not integrated"
+   }
+  },
+  {
+   "rel": "PartCondition.cs",
+   "tam": "tam21",
+   "status": "blocked_il_loss",
+   "owner_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 60 NoteDecompilerIssue loss sites (7 real unresolved method addresses, 29 unmanaged loads, 7 indirect call/",
+   "detail_ref": "taming/tam21/evidence/blockers.json",
+   "errors_before": 118,
+   "markers_before": 194,
+   "errors_after": 106,
+   "markers_after": 194,
+   "delta_errors": -12,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam21",
+    "status": "blocked_il_loss",
+    "reason_head": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 60 NoteDecompilerIssue loss sites (7 real unresolved method addresses, 29 unmanaged loads, 7 indirect call/",
+    "note_sites": 60,
+    "real_method_not_found_addresses": [
+     "1803320F0",
+     "180335080",
+     "1803F2F90",
+     "180512670",
+     "180566280",
+     "180C6BDF0",
+     "18101C140"
+    ],
+    "real_mnf_count": 7,
+    "by_category": {
+     "indirect_call_or_jump": 7,
+     "method_not_found_boilerplate_type_or_ctor": 6,
+     "method_not_found_real": 18,
+     "unmanaged_memory_load": 29
+    }
+   }
+  },
+  {
+   "rel": "UIManager.cs",
+   "tam": "tam22",
+   "status": "not_il_loss_pending_reconstruction",
+   "owner_reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+   "detail_ref": "reports/taming/tam22.md",
+   "errors_before": 103,
+   "markers_before": 169,
+   "errors_after": 103,
+   "markers_after": 169,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam22",
+    "status": "not_il_loss_pending_reconstruction",
+    "reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+    "helper_status": "helper agent-58 active; no pushed override yet"
+   }
+  },
+  {
+   "rel": "OptionButtons.cs",
+   "tam": "tam22",
+   "status": "not_il_loss_pending_reconstruction",
+   "owner_reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+   "detail_ref": "reports/taming/tam22.md",
+   "errors_before": 93,
+   "markers_before": 175,
+   "errors_after": 93,
+   "markers_after": 175,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam22",
+    "status": "not_il_loss_pending_reconstruction",
+    "reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+    "helper_status": "helper agent-53 active; only tam02 baseline copy, no clean override"
+   }
+  },
+  {
+   "rel": "LockerMiniGame/ArinLobbyFlow.cs",
+   "tam": "tam22",
+   "status": "not_il_loss_pending_reconstruction",
+   "owner_reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+   "detail_ref": "reports/taming/tam22.md",
+   "errors_before": 84,
+   "markers_before": 146,
+   "errors_after": 74,
+   "markers_after": 146,
+   "delta_errors": -10,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam22",
+    "status": "not_il_loss_pending_reconstruction",
+    "reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+    "helper_status": "helper agent-45 SSH unreachable; no pushed override; merged errors 84->74 due tam23 cascade"
+   }
+  },
+  {
+   "rel": "Reception/Controllers/PlayerActionSequencer.cs",
+   "tam": "tam22",
+   "status": "not_il_loss_pending_reconstruction",
+   "owner_reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+   "detail_ref": "reports/taming/tam22.md",
+   "errors_before": 59,
+   "markers_before": 209,
+   "errors_after": 59,
+   "markers_after": 209,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam22",
+    "status": "not_il_loss_pending_reconstruction",
+    "reason": "Owner report explicitly states these 6 are NOT IL-loss blockers; raw IL is available but reconstruction was not completed/verified and no partial override is delivered.",
+    "helper_status": "helper agent-52 SSH unreachable; fresh ILSpy + raw IL dump available, no clean override"
+   }
+  },
+  {
+   "rel": "Reception/Utils/GuestDebugUI.cs",
+   "tam": "tam23",
+   "status": "blocked_il_loss",
+   "owner_reason": "Helper candidate compiled clean only by corrupting lifted IL (fake-clean); rejected and documented pending native GameAssembly.dll / jump-table recovery.",
+   "detail_ref": "taming/tam23/evidence/blockers.json",
+   "errors_before": 5,
+   "markers_before": 20,
+   "errors_after": 5,
+   "markers_after": 20,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam23",
+    "status": "blocked_il_loss",
+    "owner_status": "BLOCKED_IL_LOSS",
+    "reason": "Helper candidate compiled clean only by corrupting lifted IL (fake-clean); rejected and documented pending native GameAssembly.dll / jump-table recovery.",
+    "blocker_defects": [
+     "12 uninit-read lifted locals defaulted: OnGUI local 8 Vector2 / local 10 object / local 12 object; DrawUI local 8 GUILayoutOption[]; DrawSlotSection locals 44/82/85/88/93/134/135",
+     "BeginArea(default Rect) zero-size, scrollPosition/options default, slot label arg default",
+     "GuestGender/GuestStep default instead of reading slot fields",
+     "2 inline throw new NullReferenceException paths and default destination labels",
+     "0 HYPOTHESIS tags"
+    ],
+    "rejected_candidate_sha256_lf": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+    "rejected_candidate_lines": 334,
+    "rejected_candidate_hypothesis_tags": 0
+   }
+  },
+  {
+   "rel": "Reception/Controllers/DanaArmSelector.cs",
+   "tam": "tam23",
+   "status": "blocked_il_loss",
+   "owner_reason": "Helper candidate compiled clean only by corrupting lifted IL (fake-clean); rejected and documented pending native GameAssembly.dll / jump-table recovery.",
+   "detail_ref": "taming/tam23/evidence/blockers.json",
+   "errors_before": 4,
+   "markers_before": 59,
+   "errors_after": 4,
+   "markers_after": 59,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam23",
+    "status": "blocked_il_loss",
+    "owner_status": "BLOCKED_IL_LOSS",
+    "reason": "Helper candidate compiled clean only by corrupting lifted IL (fake-clean); rejected and documented pending native GameAssembly.dll / jump-table recovery.",
+    "blocker_defects": [
+     "6x 6442450944L lost jump-table placeholders (ChooseArmName RVA 0xf9844, GetIdleArmForPose RVA 0xf99a0)",
+     "20x (nint)0 == 0 tautology guards",
+     "11x return (string)(object)new NullReferenceException()",
+     "13 eq-null sites / boxed-bool compare at L87-90 makes ChooseArmForA always return BoobCover_AssCover",
+     "0 HYPOTHESIS tags"
+    ],
+    "rejected_candidate_sha256_lf": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+    "rejected_candidate_lines": 702,
+    "rejected_candidate_hypothesis_tags": 0
+   }
+  },
+  {
+   "rel": "WRMY/Lobby/MeasureBody.cs",
+   "tam": "tam23",
+   "status": "blocked_il_loss",
+   "owner_reason": "Helper candidate compiled clean only by corrupting lifted IL (fake-clean); rejected and documented pending native GameAssembly.dll / jump-table recovery.",
+   "detail_ref": "taming/tam23/evidence/blockers.json",
+   "errors_before": 4,
+   "markers_before": 72,
+   "errors_after": 4,
+   "markers_after": 72,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "blocker_evidence": {
+    "tam": "tam23",
+    "status": "blocked_il_loss",
+    "owner_status": "BLOCKED_IL_LOSS",
+    "reason": "Helper candidate compiled clean only by corrupting lifted IL (fake-clean); rejected and documented pending native GameAssembly.dll / jump-table recovery.",
+    "blocker_defects": [
+     "L69 Player getter returns (PlayerData)(object)new NullReferenceException()",
+     "L73-80 Cap reads uninitialised float local 2 (raw IL L111 IL_0000 ldloc 2, no store) and always returns max",
+     "boxed int unbox casts (nint)obj / (float)obj2 at L102-105/L174-181/L215-222 throw InvalidCastException",
+     "L112-141 inverted !(nipples > 0f) zeroes positive amounts",
+     "L291-479 corrupt Depth*/AddSex zero-clamping",
+     "L538 passes boobsS for both boobs and nipples arguments",
+     "dead throw new NullReferenceException() at L576",
+     "0 HYPOTHESIS tags; 7 dropped lost-call marker strings"
+    ],
+    "rejected_candidate_sha256_lf": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+    "rejected_candidate_lines": 583,
+    "rejected_candidate_hypothesis_tags": 0
+   }
+  }
+ ],
+ "marker_only_zero_error_files": [
+  {
+   "rel": "Reception/Data/TouchPoseTable.cs",
+   "markers": 17,
+   "errors": 0
+  },
+  {
+   "rel": "Reception/Data/TouchEffectTable.cs",
+   "markers": 8,
+   "errors": 0
+  },
+  {
+   "rel": "Reception/Data/TouchPermissionTable.cs",
+   "markers": 5,
+   "errors": 0
+  },
+  {
+   "rel": "TMPro/TMP_PhoneNumberValidator.cs",
+   "markers": 3,
+   "errors": 0
+  },
+  {
+   "rel": "PCManager.cs",
+   "markers": 2,
+   "errors": 0
+  },
+  {
+   "rel": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+   "markers": 1,
+   "errors": 0
+  }
+ ],
+ "cascade_from_tam23_slice": [
+  {
+   "rel": "MassageTutorial.cs",
+   "errors_before": 420,
+   "errors_after": 402,
+   "delta": -18,
+   "markers_before": 639,
+   "markers_after": 639
+  },
+  {
+   "rel": "PartCondition.cs",
+   "errors_before": 118,
+   "errors_after": 106,
+   "delta": -12,
+   "markers_before": 194,
+   "markers_after": 194
+  },
+  {
+   "rel": "LockerMiniGame/ArinLobbyFlow.cs",
+   "errors_before": 84,
+   "errors_after": 74,
+   "delta": -10,
+   "markers_before": 146,
+   "markers_after": 146
+  },
+  {
+   "rel": "RageReaction.cs",
+   "errors_before": 159,
+   "errors_after": 150,
+   "delta": -9,
+   "markers_before": 278,
+   "markers_after": 278
+  },
+  {
+   "rel": "ArinRequest.cs",
+   "errors_before": 387,
+   "errors_after": 385,
+   "delta": -2,
+   "markers_before": 873,
+   "markers_after": 873
+  },
+  {
+   "rel": "FaceController.cs",
+   "errors_before": 147,
+   "errors_after": 145,
+   "delta": -2,
+   "markers_before": 185,
+   "markers_after": 185
+  },
+  {
+   "rel": "SleepCutController.cs",
+   "errors_before": 248,
+   "errors_after": 246,
+   "delta": -2,
+   "markers_before": 391,
+   "markers_after": 391
+  }
+ ],
+ "tam22_note": "Owner report sums remaining 6 files as 560e/1110mk; independent merged count is 550e/1110mk because tam23's delivered slice eliminates 10 errors in LockerMiniGame/ArinLobbyFlow.cs (84->74). They are reconstruction-pending, not IL-loss.",
+ "tam20_note": "BodyPoseController additionally depends on 9 public FaceController members (tam21); visibility-only companion repair is not shipped and WIP still fails.",
+ "tam18_note": "5 cluster-D files: blocked_documented, no overrides delivered. Unresolved @180... call targets cannot be recovered from lifted Assembly-CSharp.dll alone.",
+ "tam19_note": "6 cluster-E files: owner evidence is an unfinished pending stub; no overrides, manifest or blocker ledger were delivered. Counts unchanged from baseline.",
+ "tam23_note": "3 helper candidates were rejected as fake-clean (corrupted IL/behaviour despite 0 compile errors); documented in tam23 blockers.json.",
+ "marker_only_note": "Six baseline files have 0 errors but active markers (36 total); they are not in the 71 override set and are not 0/0 clean."
+}

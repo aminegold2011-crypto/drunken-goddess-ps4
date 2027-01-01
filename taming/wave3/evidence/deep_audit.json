@@ -1,0 +1,610 @@
+{
+ "schema": "taming-wave3-deep-audit/1",
+ "generated_by": "taming/wave3/tools/deep_audit.py",
+ "summary": {
+  "files": 9,
+  "tam15": 3,
+  "tam20": 6,
+  "hypothesis_lines_total": 122,
+  "active_markers_total": 0,
+  "hard_markers_total": 0,
+  "forbidden_token_hits_total": 0,
+  "methods_missing_vs_ilspy_total": 0,
+  "non_compiler_types_missing_total": 0,
+  "throw_new_override_total": 27,
+  "throw_new_ilspy_total": 274,
+  "empty_body_total": 8,
+  "empty_body_classes": [
+   "Dispose",
+   "FacePartTransitions",
+   "PlaybackSpeedButton"
+  ],
+  "empty_bodies_all_benign": true,
+  "empty_body_note": "8 empty bodies: 6 explicit IDisposable.Dispose() iterator stubs in DemoShowcase.cs (ILSpy state-machine shape), FacePartTransitions.cs instance .ctor (field initializers), PlaybackSpeedButton.cs static .ctor (static field initializers)",
+  "verdict": "NO_FAKE_CLEAN_FOUND_WITH_CAVEATS",
+  "scope": "Method-name set and type-name comparison against ILSpy 11.3 decompile, plus token/marker/empty-body/throw audit; not a proof of runtime behavioral equivalence."
+ },
+ "files": [
+  {
+   "tam": "tam15",
+   "rel": "DemoShowcase.cs",
+   "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+   "bytes": 54429,
+   "override": {
+    "lines": 1923,
+    "throw_new": 27,
+    "new_NullReferenceException": 20,
+    "new_NotSupportedException": 7,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 17
+   },
+   "raw": {
+    "lines": 4452,
+    "throw_new": 14,
+    "new_NullReferenceException": 19,
+    "new_NotSupportedException": 7,
+    "new_IndexOutOfRangeException": 4,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 4570,
+    "throw_new": 14,
+    "new_NullReferenceException": 19,
+    "new_NotSupportedException": 7,
+    "new_IndexOutOfRangeException": 4,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "DemoShowcase.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 36,
+   "method_names_ilspy_count": 36,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [
+    {
+     "line": 221,
+     "signature": "[DebuggerHidden]\n\t\tvoid IDisposable.Dispose()",
+     "name": "Dispose"
+    },
+    {
+     "line": 345,
+     "signature": "[DebuggerHidden]\n\t\tvoid IDisposable.Dispose()",
+     "name": "Dispose"
+    },
+    {
+     "line": 662,
+     "signature": "[DebuggerHidden]\n\t\tvoid IDisposable.Dispose()",
+     "name": "Dispose"
+    },
+    {
+     "line": 764,
+     "signature": "[DebuggerHidden]\n\t\tvoid IDisposable.Dispose()",
+     "name": "Dispose"
+    },
+    {
+     "line": 912,
+     "signature": "[DebuggerHidden]\n\t\tvoid IDisposable.Dispose()",
+     "name": "Dispose"
+    },
+    {
+     "line": 1099,
+     "signature": "[DebuggerHidden]\n\t\tvoid IDisposable.Dispose()",
+     "name": "Dispose"
+    }
+   ],
+   "empty_body_count": 6,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [
+    293,
+    467,
+    696,
+    705,
+    784,
+    925,
+    938,
+    962,
+    970,
+    997,
+    1003,
+    1018,
+    1029,
+    1035,
+    1112,
+    1150,
+    1460,
+    1465,
+    1520,
+    1535
+   ],
+   "reset_throw_lines": [
+    305,
+    397,
+    616,
+    720,
+    862,
+    1051,
+    1167
+   ]
+  },
+  {
+   "tam": "tam15",
+   "rel": "FacePartTransitions.cs",
+   "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+   "bytes": 28396,
+   "override": {
+    "lines": 1051,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 15
+   },
+   "raw": {
+    "lines": 3457,
+    "throw_new": 136,
+    "new_NullReferenceException": 130,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 16,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 3560,
+    "throw_new": 136,
+    "new_NullReferenceException": 130,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 16,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "FacePartTransitions.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 33,
+   "method_names_ilspy_count": 33,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003C_003Ec__DisplayClass27_0"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [
+    {
+     "line": 1048,
+     "signature": "public FacePartTransitions()",
+     "name": "FacePartTransitions"
+    }
+   ],
+   "empty_body_count": 1,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam15",
+   "rel": "LockerMiniGame/ChangingRoomManager.cs",
+   "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+   "bytes": 45617,
+   "override": {
+    "lines": 1884,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 39,
+    "hypothesis_lines": 10
+   },
+   "raw": {
+    "lines": 6486,
+    "throw_new": 15,
+    "new_NullReferenceException": 26,
+    "new_NotSupportedException": 16,
+    "new_IndexOutOfRangeException": 8,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 6747,
+    "throw_new": 15,
+    "new_NullReferenceException": 26,
+    "new_NotSupportedException": 16,
+    "new_IndexOutOfRangeException": 8,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "LockerMiniGame\\ChangingRoomManager.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 60,
+   "method_names_ilspy_count": 60,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003CClosedTurn_003Ed__143",
+    "_003CEndGame_003Ed__172",
+    "_003CExtraNakedAction_003Ed__150",
+    "_003CFadeInText_003Ed__190",
+    "_003CFadeTo_003Ed__196",
+    "_003CFirstTurn_003Ed__133",
+    "_003CHoldPeek_003Ed__155",
+    "_003CNormalPeek_003Ed__145",
+    "_003COpenTurn_003Ed__144",
+    "_003CPeekLogs_003Ed__148",
+    "_003CPeekRoutine_003Ed__137",
+    "_003CPunch_003Ed__198",
+    "_003CRestInTurn_003Ed__142",
+    "_003CSitHintLog_003Ed__154",
+    "_003CSitOnChair_003Ed__153",
+    "_003CWarningRoutine_003Ed__141"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [],
+   "empty_body_count": 0,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam20",
+   "rel": "DialogueManager.cs",
+   "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "bytes": 14259,
+   "override": {
+    "lines": 543,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 5,
+    "hypothesis_lines": 12
+   },
+   "raw": {
+    "lines": 1825,
+    "throw_new": 47,
+    "new_NullReferenceException": 41,
+    "new_NotSupportedException": 2,
+    "new_IndexOutOfRangeException": 9,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 1845,
+    "throw_new": 47,
+    "new_NullReferenceException": 41,
+    "new_NotSupportedException": 2,
+    "new_IndexOutOfRangeException": 9,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "DialogueManager.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 14,
+   "method_names_ilspy_count": 14,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003CAutoNextAfterSkip_003Ed__47",
+    "_003CTypeDialogue_003Ed__46"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [],
+   "empty_body_count": 0,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam20",
+   "rel": "PlaybackSpeedButton.cs",
+   "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "bytes": 14364,
+   "override": {
+    "lines": 424,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 15
+   },
+   "raw": {
+    "lines": 1233,
+    "throw_new": 2,
+    "new_NullReferenceException": 2,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 4,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 1361,
+    "throw_new": 2,
+    "new_NullReferenceException": 2,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 4,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "PlaybackSpeedButton.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 14,
+   "method_names_ilspy_count": 14,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [
+    {
+     "line": 420,
+     "signature": "static PlaybackSpeedButton()",
+     "name": "PlaybackSpeedButton"
+    }
+   ],
+   "empty_body_count": 1,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Legal/CreditsMenu.cs",
+   "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "bytes": 21898,
+   "override": {
+    "lines": 790,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 2,
+    "hypothesis_lines": 18
+   },
+   "raw": {
+    "lines": 2239,
+    "throw_new": 35,
+    "new_NullReferenceException": 36,
+    "new_NotSupportedException": 1,
+    "new_IndexOutOfRangeException": 6,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 2309,
+    "throw_new": 35,
+    "new_NullReferenceException": 36,
+    "new_NotSupportedException": 1,
+    "new_IndexOutOfRangeException": 6,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "WRMY.Legal\\CreditsMenu.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 21,
+   "method_names_ilspy_count": 21,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003CParseCsv_003Ed__43"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [],
+   "empty_body_count": 0,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Lobby/ChoiceOverlay.cs",
+   "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "bytes": 10972,
+   "override": {
+    "lines": 311,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 1,
+    "hypothesis_lines": 14
+   },
+   "raw": {
+    "lines": 1529,
+    "throw_new": 1,
+    "new_NullReferenceException": 2,
+    "new_NotSupportedException": 1,
+    "new_IndexOutOfRangeException": 1,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 1540,
+    "throw_new": 1,
+    "new_NullReferenceException": 2,
+    "new_NotSupportedException": 1,
+    "new_IndexOutOfRangeException": 1,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "WRMY.Lobby\\ChoiceOverlay.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 4,
+   "method_names_ilspy_count": 4,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003CFade_003Ed__14",
+    "_003C_003Ec__DisplayClass12_0",
+    "_003C_003Ec__DisplayClass12_1"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [],
+   "empty_body_count": 0,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Lobby/SecretCodeWindow.cs",
+   "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "bytes": 13175,
+   "override": {
+    "lines": 387,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 3,
+    "hypothesis_lines": 11
+   },
+   "raw": {
+    "lines": 1705,
+    "throw_new": 4,
+    "new_NullReferenceException": 7,
+    "new_NotSupportedException": 3,
+    "new_IndexOutOfRangeException": 5,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 1777,
+    "throw_new": 4,
+    "new_NullReferenceException": 7,
+    "new_NotSupportedException": 3,
+    "new_IndexOutOfRangeException": 5,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "WRMY.Lobby\\SecretCodeWindow.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 16,
+   "method_names_ilspy_count": 16,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003CFade_003Ed__34",
+    "_003CShakeThenClose_003Ed__32",
+    "_003CShowMessageThenClose_003Ed__31"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [],
+   "empty_body_count": 0,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Opening/OpeningCuts.cs",
+   "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "bytes": 19507,
+   "override": {
+    "lines": 767,
+    "throw_new": 0,
+    "new_NullReferenceException": 0,
+    "new_NotSupportedException": 0,
+    "new_IndexOutOfRangeException": 0,
+    "new_InvalidOperationException": 0,
+    "yield_return": 11,
+    "hypothesis_lines": 10
+   },
+   "raw": {
+    "lines": 2766,
+    "throw_new": 20,
+    "new_NullReferenceException": 30,
+    "new_NotSupportedException": 8,
+    "new_IndexOutOfRangeException": 3,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy": {
+    "lines": 2841,
+    "throw_new": 20,
+    "new_NullReferenceException": 30,
+    "new_NotSupportedException": 8,
+    "new_IndexOutOfRangeException": 3,
+    "new_InvalidOperationException": 0,
+    "yield_return": 0,
+    "hypothesis_lines": 0
+   },
+   "ilspy_file": "WRMY.Opening\\OpeningCuts.cs",
+   "active_markers": {},
+   "active_markers_total": 0,
+   "hard_markers_total": 0,
+   "forbidden_token_hits_code_only": {},
+   "method_names_override_count": 25,
+   "method_names_ilspy_count": 25,
+   "methods_missing_vs_ilspy": [],
+   "methods_extra_vs_ilspy": [],
+   "compiler_generated_types_removed": [
+    "_003CArinIn_003Ed__42",
+    "_003CCanHit_003Ed__39",
+    "_003CFadeBgm_003Ed__50",
+    "_003CFadeGroup_003Ed__48",
+    "_003CFadeImage_003Ed__49",
+    "_003COffInOrder_003Ed__41",
+    "_003CPopIn_003Ed__47",
+    "_003CShake_003Ed__40"
+   ],
+   "non_compiler_types_missing_vs_ilspy": [],
+   "empty_body_methods": [],
+   "empty_body_count": 0,
+   "empty_bodies_all_benign": true,
+   "null_guard_throw_lines": [],
+   "reset_throw_lines": []
+  }
+ ]
+}

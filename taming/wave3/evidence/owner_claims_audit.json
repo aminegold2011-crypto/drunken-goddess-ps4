@@ -1,0 +1,4829 @@
+{
+ "schema": "taming-wave3-owner-claims-audit/1",
+ "generated_by": "taming/wave3/tools/audit_owner_claims.py",
+ "independent_baseline": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "sources": 388,
+  "refs": 271
+ },
+ "independent_merged": {
+  "errors": 6612,
+  "files_with_errors": 40,
+  "files_zero_error": 348,
+  "files_zero_error_zero_markers": 342,
+  "markers_total": 12607,
+  "sources": 388,
+  "refs": 271
+ },
+ "independent_per_tam": {
+  "tam15": {
+   "errors": 11377,
+   "files_with_errors": 108,
+   "files_zero_error": 280,
+   "files_zero_error_zero_markers": 274,
+   "markers_total": 21546,
+   "sources": 388,
+   "refs": 271
+  },
+  "tam16": {
+   "errors": 12446,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "markers_total": 22779,
+   "sources": 388,
+   "refs": 271
+  },
+  "tam17": {
+   "errors": 12275,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 273,
+   "markers_total": 22476,
+   "sources": 388,
+   "refs": 271
+  },
+  "tam20": {
+   "errors": 11876,
+   "files_with_errors": 105,
+   "files_zero_error": 283,
+   "files_zero_error_zero_markers": 277,
+   "markers_total": 21794,
+   "sources": 388,
+   "refs": 271
+  },
+  "tam21": {
+   "errors": 12584,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 273,
+   "markers_total": 23003,
+   "sources": 388,
+   "refs": 271
+  },
+  "tam22": {
+   "errors": 11010,
+   "files_with_errors": 87,
+   "files_zero_error": 301,
+   "files_zero_error_zero_markers": 295,
+   "markers_total": 20084,
+   "sources": 388,
+   "refs": 271
+  },
+  "tam23": {
+   "errors": 12138,
+   "files_with_errors": 78,
+   "files_zero_error": 310,
+   "files_zero_error_zero_markers": 304,
+   "markers_total": 21901,
+   "sources": 388,
+   "refs": 271
+  }
+ },
+ "per_tam_summary": {
+  "tam15": {
+   "baseline_source": "taming/tam15/evidence/roslyn/verification.json:baseline",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "sources": 388,
+    "refs": 271
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 21546
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "final_source": "taming/tam15/evidence/roslyn/verification.json:after_all_three",
+   "final_claim": {
+    "errors": 11377,
+    "files_with_errors": 108,
+    "files_zero_error": 280,
+    "files_zero_error_zero_markers": 278,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_independent": {
+    "errors": 11377,
+    "files_with_errors": 108,
+    "files_zero_error": 280,
+    "files_zero_error_zero_markers": 274,
+    "markers_total": 21546,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 278,
+     "independent": 274
+    }
+   },
+   "overrides_claimed": 3,
+   "overrides_independent": 3,
+   "blockers_claimed": [],
+   "report_present": true
+  },
+  "tam16": {
+   "baseline_source": "taming/tam16/evidence/final/verification.json:before_summary",
+   "baseline_claim": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496,
+    "hard_markers_total": 0,
+    "hard_marker_files": []
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 22779
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "final_source": "taming/tam16/evidence/final/verification.json:after_summary",
+   "final_claim": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12446,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 276,
+    "markers_total": 22779,
+    "hard_markers_total": 0,
+    "hard_marker_files": []
+   },
+   "final_independent": {
+    "errors": 12446,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 272,
+    "markers_total": 22779,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 276,
+     "independent": 272
+    }
+   },
+   "overrides_claimed": 1,
+   "overrides_independent": 1,
+   "blockers_claimed": [
+    "Reception/Controllers/CommandExecutor.cs",
+    "MassageTutorial.cs",
+    "WRMY/Lobby/MeasureDetailPage.cs"
+   ],
+   "report_present": true
+  },
+  "tam17": {
+   "baseline_source": "taming/tam17/evidence/manifest.json:baseline",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 22476
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {},
+   "final_source": "taming/tam17/evidence/manifest.json:final",
+   "final_claim": {
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_independent": {
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {},
+   "overrides_claimed": 2,
+   "overrides_independent": 2,
+   "blockers_claimed": [
+    "ArinRequest.cs",
+    "Reception/Controllers/ExpressionResolver.cs"
+   ],
+   "report_present": true
+  },
+  "tam18": {
+   "baseline_source": "taming/tam18/evidence/manifest.json:baseline",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 23496
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "final_source": "taming/tam18/evidence/manifest.json:after",
+   "final_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496
+   },
+   "final_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "overrides_claimed": 0,
+   "overrides_independent": 0,
+   "blockers_claimed": [
+    "LockerMiniGame/LockerGameManager.cs",
+    "SleepCutController.cs",
+    "TooltipPanel.cs",
+    "VoiceReferenceReel.cs",
+    "WRMY/Legal/BuyFullVersionMenu.cs"
+   ],
+   "report_present": true
+  },
+  "tam19": {
+   "baseline_source": "taming/tam19/evidence/compile_baseline.json",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": null
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "final_source": null,
+   "final_claim": null,
+   "final_independent": null,
+   "final_diffs": null,
+   "overrides_claimed": 0,
+   "overrides_independent": 0,
+   "blockers_claimed": [],
+   "report_present": true
+  },
+  "tam20": {
+   "baseline_source": "taming/tam20/evidence/manifest.json:baseline",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 21794
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {},
+   "final_source": "taming/tam20/evidence/manifest.json:final",
+   "final_claim": {
+    "errors": 11876,
+    "files_with_errors": 105,
+    "files_zero_error": 283,
+    "files_zero_error_zero_markers": 277,
+    "markers_total": 21794
+   },
+   "final_independent": {
+    "errors": 11876,
+    "files_with_errors": 105,
+    "files_zero_error": 283,
+    "files_zero_error_zero_markers": 277,
+    "markers_total": 21794,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {},
+   "overrides_claimed": 6,
+   "overrides_independent": 6,
+   "blockers_claimed": [
+    "BodyPoseController.cs",
+    "RageReaction.cs",
+    "WRMY/Lobby/FertilityPage.cs"
+   ],
+   "report_present": true
+  },
+  "tam21": {
+   "baseline_source": "taming/tam21/evidence/roslyn/verification.json:before",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 23003
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {},
+   "final_source": "taming/tam21/evidence/roslyn/verification.json:after",
+   "final_claim": {
+    "errors": 12584,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 23003,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_independent": {
+    "errors": 12584,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 23003,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {},
+   "overrides_claimed": 2,
+   "overrides_independent": 2,
+   "blockers_claimed": [
+    "ActionEntryButton.cs",
+    "DialogueTrigger.cs",
+    "FaceController.cs",
+    "MassageEnding.cs",
+    "PartCondition.cs",
+    "Reception/Controllers/GuestController.cs",
+    "SRouteMassage.cs",
+    "SelfActions.cs",
+    "WRMY/Lobby/EEPRoomTooltip.cs",
+    "WRMY/Lobby/FertilityCycle.cs",
+    "WRMY/Lobby/LobbyCuts.cs",
+    "WRMY/Lobby/LobbyToast.cs",
+    "WRMY/Lobby/XwitterFeed.cs"
+   ],
+   "report_present": true
+  },
+  "tam22": {
+   "baseline_source": "taming/tam22/evidence/verifications/owner_final24.json:totals.baseline",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 20084
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "final_source": "taming/tam22/evidence/verifications/owner_final24.json:totals.after",
+   "final_claim": {
+    "errors": 11010,
+    "files_with_errors": 87,
+    "files_zero_error": 301,
+    "files_zero_error_zero_markers": 299
+   },
+   "final_independent": {
+    "errors": 11010,
+    "files_with_errors": 87,
+    "files_zero_error": 301,
+    "files_zero_error_zero_markers": 295,
+    "markers_total": 20084,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 299,
+     "independent": 295
+    }
+   },
+   "overrides_claimed": 24,
+   "overrides_independent": 24,
+   "blockers_claimed": [],
+   "report_present": true
+  },
+  "tam23": {
+   "baseline_source": "taming/tam23/evidence/manifest.json:result.verify.before",
+   "baseline_claim": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496,
+    "hard_markers_total": 0
+   },
+   "markers_claim": {
+    "before": 23496,
+    "after": 21901
+   },
+   "baseline_independent": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496,
+    "sources": 388,
+    "refs": 271
+   },
+   "baseline_diffs": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "final_source": "taming/tam23/evidence/manifest.json:result.verify.after",
+   "final_claim": {
+    "errors": 12138,
+    "files_with_errors": 78,
+    "files_zero_error": 310,
+    "files_zero_error_zero_markers": 304,
+    "markers_total": 21901,
+    "hard_markers_total": 0
+   },
+   "final_independent": {
+    "errors": 12138,
+    "files_with_errors": 78,
+    "files_zero_error": 310,
+    "files_zero_error_zero_markers": 304,
+    "markers_total": 21901,
+    "sources": 388,
+    "refs": 271
+   },
+   "final_diffs": {},
+   "overrides_claimed": 33,
+   "overrides_independent": 33,
+   "blockers_claimed": [
+    "Reception/Controllers/DanaArmSelector.cs",
+    "Reception/Utils/GuestDebugUI.cs",
+    "WRMY/Lobby/MeasureBody.cs"
+   ],
+   "report_present": true
+  }
+ },
+ "per_tam_file_checks": {
+  "tam15": {
+   "records": 3,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 3,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam16": {
+   "records": 1,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 1,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam17": {
+   "records": 2,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam18": {
+   "records": 0,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam19": {
+   "records": 0,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam20": {
+   "records": 6,
+   "all_fields_match": false,
+   "checks": {
+    "sha256": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 6,
+     "mismatches": 6,
+     "files": [
+      "DialogueManager.cs",
+      "PlaybackSpeedButton.cs",
+      "WRMY/Legal/CreditsMenu.cs",
+      "WRMY/Lobby/ChoiceOverlay.cs",
+      "WRMY/Lobby/SecretCodeWindow.cs",
+      "WRMY/Opening/OpeningCuts.cs"
+     ]
+    },
+    "before_errors": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 6,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam21": {
+   "records": 2,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 2,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam22": {
+   "records": 24,
+   "all_fields_match": true,
+   "checks": {
+    "sha256": {
+     "checked": 24,
+     "mismatches": 0,
+     "files": []
+    },
+    "bytes": {
+     "checked": 24,
+     "mismatches": 0,
+     "files": []
+    },
+    "lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_errors": {
+     "checked": 24,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 24,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 24,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 24,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 0,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  },
+  "tam23": {
+   "records": 33,
+   "all_fields_match": false,
+   "checks": {
+    "sha256": {
+     "checked": 33,
+     "mismatches": 7,
+     "files": [
+      "BubbleLine.cs",
+      "CharacterInteractionMenu.cs",
+      "CustomerManager.cs",
+      "FaceZoom.cs",
+      "MassageRejection.cs",
+      "Reception/Controllers/DanaAssShakeVisual.cs",
+      "SaveSlot.cs"
+     ]
+    },
+    "bytes": {
+     "checked": 33,
+     "mismatches": 7,
+     "files": [
+      "BubbleLine.cs",
+      "CharacterInteractionMenu.cs",
+      "CustomerManager.cs",
+      "FaceZoom.cs",
+      "MassageRejection.cs",
+      "Reception/Controllers/DanaAssShakeVisual.cs",
+      "SaveSlot.cs"
+     ]
+    },
+    "lines": {
+     "checked": 33,
+     "mismatches": 33,
+     "files": [
+      "ActionOrderManager.cs",
+      "BraPeekSlider.cs",
+      "BubbleLine.cs",
+      "ButtonHoverScale.cs",
+      "CharacterInteractionMenu.cs",
+      "CustomerManager.cs",
+      "FaceZoom.cs",
+      "FadeInOut.cs",
+      "Hstatus1Manager.cs",
+      "LockerMiniGame/ArinFaceScript.cs",
+      "LockerMiniGame/ArinStandingLook.cs",
+      "LockerMiniGame/LobbyLockerDoors.cs",
+      "LockerMiniGame/LockerEntryDoor.cs",
+      "LockerMiniGame/LockerLobbyReturn.cs",
+      "MassageGaugeUI.cs",
+      "MassageRejection.cs",
+      "PainFlash.cs",
+      "PoseChangeTalk.cs",
+      "Reception/Controllers/DanaAssShakeVisual.cs",
+      "Reception/Controllers/DanaExpressionRotator.cs",
+      "Reception/Controllers/GameStateManager.cs",
+      "Reception/Controllers/GuestRoutineController.cs",
+      "Reception/Controllers/TouchRefuseCoverRules.cs",
+      "Reception/Data/GameState.cs",
+      "SaveLoadPanel.cs",
+      "SaveSlot.cs",
+      "TMPro/Examples/Benchmark01_UGUI.cs",
+      "TMPro/Examples/TMP_TextSelector_A.cs",
+      "TipToast.cs",
+      "WRMY/Legal/LicenseMenu.cs",
+      "WRMY/Lobby/FertilityPulse.cs",
+      "WRMY/Lobby/LobbyEasterEggs.cs",
+      "WRMY/Lobby/MapClickGuard.cs"
+     ]
+    },
+    "before_errors": {
+     "checked": 33,
+     "mismatches": 0,
+     "files": []
+    },
+    "before_markers": {
+     "checked": 33,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_errors": {
+     "checked": 33,
+     "mismatches": 0,
+     "files": []
+    },
+    "after_markers": {
+     "checked": 33,
+     "mismatches": 0,
+     "files": []
+    },
+    "hypothesis_lines": {
+     "checked": 33,
+     "mismatches": 0,
+     "files": []
+    }
+   }
+  }
+ },
+ "file_claims": [
+  {
+   "tam": "tam15",
+   "rel": "DemoShowcase.cs",
+   "source": "taming/tam15/evidence/roslyn/verification.json:targets",
+   "claimed": {
+    "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+    "bytes": 54429,
+    "lines": 1923,
+    "before_errors": 593,
+    "before_markers": 679,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 17
+   },
+   "independent": {
+    "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+    "bytes": 54429,
+    "lines": 1923,
+    "before_errors": 593,
+    "before_markers": 679,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 17
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam15",
+   "rel": "FacePartTransitions.cs",
+   "source": "taming/tam15/evidence/roslyn/verification.json:targets",
+   "claimed": {
+    "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+    "bytes": 28396,
+    "lines": 1051,
+    "before_errors": 423,
+    "before_markers": 446,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 15
+   },
+   "independent": {
+    "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+    "bytes": 28396,
+    "lines": 1051,
+    "before_errors": 423,
+    "before_markers": 446,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 15
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam15",
+   "rel": "LockerMiniGame/ChangingRoomManager.cs",
+   "source": "taming/tam15/evidence/roslyn/verification.json:targets",
+   "claimed": {
+    "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+    "bytes": 45617,
+    "lines": 1884,
+    "before_errors": 456,
+    "before_markers": 825,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "independent": {
+    "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+    "bytes": 45617,
+    "lines": 1884,
+    "before_errors": 456,
+    "before_markers": 825,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam16",
+   "rel": "WRMY/Lobby/MeasureDetailPage.cs",
+   "source": "taming/tam16/evidence/final/verification.json:targets + evidence/hypothesis_ledger.json",
+   "claimed": {
+    "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+    "bytes": 45738,
+    "lines": 1455,
+    "before_errors": 403,
+    "before_markers": 717,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 33
+   },
+   "independent": {
+    "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+    "bytes": 45738,
+    "lines": 1455,
+    "before_errors": 403,
+    "before_markers": 717,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 33
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam17",
+   "rel": "WRMY/Lobby/OpeningStageScript.cs",
+   "source": "taming/tam17/evidence/manifest.json:changed_files + evidence_files",
+   "claimed": {
+    "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+    "bytes": 76762,
+    "lines": null,
+    "before_errors": 302,
+    "before_markers": 627,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+    "bytes": 76762,
+    "lines": 3096,
+    "before_errors": 302,
+    "before_markers": 627,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 35
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam17",
+   "rel": "WRMY/Opening/PlayerNameEntry.cs",
+   "source": "taming/tam17/evidence/manifest.json:changed_files + evidence_files",
+   "claimed": {
+    "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+    "bytes": 21112,
+    "lines": null,
+    "before_errors": 272,
+    "before_markers": 393,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+    "bytes": 21112,
+    "lines": 524,
+    "before_errors": 272,
+    "before_markers": 393,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 15
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam20",
+   "rel": "DialogueManager.cs",
+   "source": "taming/tam20/evidence/manifest.json:overrides",
+   "claimed": {
+    "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+    "bytes": 14259,
+    "lines": 544,
+    "before_errors": 165,
+    "before_markers": 247,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 12
+   },
+   "independent": {
+    "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+    "bytes": 14259,
+    "lines": 543,
+    "before_errors": 165,
+    "before_markers": 247,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 12
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 544,
+     "independent": 543
+    }
+   }
+  },
+  {
+   "tam": "tam20",
+   "rel": "PlaybackSpeedButton.cs",
+   "source": "taming/tam20/evidence/manifest.json:overrides",
+   "claimed": {
+    "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+    "bytes": 14364,
+    "lines": 425,
+    "before_errors": 154,
+    "before_markers": 241,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 15
+   },
+   "independent": {
+    "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+    "bytes": 14364,
+    "lines": 424,
+    "before_errors": 154,
+    "before_markers": 241,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 15
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 425,
+     "independent": 424
+    }
+   }
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Legal/CreditsMenu.cs",
+   "source": "taming/tam20/evidence/manifest.json:overrides",
+   "claimed": {
+    "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+    "bytes": 21898,
+    "lines": 791,
+    "before_errors": 160,
+    "before_markers": 270,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 18
+   },
+   "independent": {
+    "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+    "bytes": 21898,
+    "lines": 790,
+    "before_errors": 160,
+    "before_markers": 270,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 18
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 791,
+     "independent": 790
+    }
+   }
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Lobby/ChoiceOverlay.cs",
+   "source": "taming/tam20/evidence/manifest.json:overrides",
+   "claimed": {
+    "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+    "bytes": 10972,
+    "lines": 312,
+    "before_errors": 178,
+    "before_markers": 345,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "independent": {
+    "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+    "bytes": 10972,
+    "lines": 311,
+    "before_errors": 178,
+    "before_markers": 345,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 312,
+     "independent": 311
+    }
+   }
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Lobby/SecretCodeWindow.cs",
+   "source": "taming/tam20/evidence/manifest.json:overrides",
+   "claimed": {
+    "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+    "bytes": 13175,
+    "lines": 388,
+    "before_errors": 152,
+    "before_markers": 220,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 11
+   },
+   "independent": {
+    "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+    "bytes": 13175,
+    "lines": 387,
+    "before_errors": 152,
+    "before_markers": 220,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 11
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 388,
+     "independent": 387
+    }
+   }
+  },
+  {
+   "tam": "tam20",
+   "rel": "WRMY/Opening/OpeningCuts.cs",
+   "source": "taming/tam20/evidence/manifest.json:overrides",
+   "claimed": {
+    "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+    "bytes": 19507,
+    "lines": 768,
+    "before_errors": 164,
+    "before_markers": 379,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "independent": {
+    "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+    "bytes": 19507,
+    "lines": 767,
+    "before_errors": 164,
+    "before_markers": 379,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 768,
+     "independent": 767
+    }
+   }
+  },
+  {
+   "tam": "tam21",
+   "rel": "WRMY/Lobby/MeasureDatabasePage.cs",
+   "source": "taming/tam21/evidence/roslyn/verification.json:override_quality_scan + targets",
+   "claimed": {
+    "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+    "bytes": 25015,
+    "lines": 759,
+    "before_errors": 131,
+    "before_markers": 243,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 20
+   },
+   "independent": {
+    "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+    "bytes": 25015,
+    "lines": 759,
+    "before_errors": 131,
+    "before_markers": 243,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 20
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam21",
+   "rel": "WRMY/Lobby/SensitivityPage.cs",
+   "source": "taming/tam21/evidence/roslyn/verification.json:override_quality_scan + targets",
+   "claimed": {
+    "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+    "bytes": 18730,
+    "lines": 574,
+    "before_errors": 134,
+    "before_markers": 250,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "independent": {
+    "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+    "bytes": 18730,
+    "lines": 574,
+    "before_errors": 134,
+    "before_markers": 250,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "ArinNextPanel.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+    "bytes": 16007,
+    "lines": null,
+    "before_errors": 89,
+    "before_markers": 121,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+    "bytes": 16007,
+    "lines": 355,
+    "before_errors": 89,
+    "before_markers": 121,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 35
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "LanguageManager.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+    "bytes": 8197,
+    "lines": null,
+    "before_errors": 42,
+    "before_markers": 54,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+    "bytes": 8197,
+    "lines": 334,
+    "before_errors": 42,
+    "before_markers": 54,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "M1Massage.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "bytes": 17396,
+    "lines": null,
+    "before_errors": 101,
+    "before_markers": 241,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "bytes": 17396,
+    "lines": 643,
+    "before_errors": 101,
+    "before_markers": 241,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 9
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "MapManager.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+    "bytes": 23393,
+    "lines": null,
+    "before_errors": 92,
+    "before_markers": 147,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+    "bytes": 23393,
+    "lines": 821,
+    "before_errors": 92,
+    "before_markers": 147,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 22
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "MassageModeUI.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+    "bytes": 8349,
+    "lines": null,
+    "before_errors": 55,
+    "before_markers": 73,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+    "bytes": 8349,
+    "lines": 321,
+    "before_errors": 55,
+    "before_markers": 73,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "ModeRuleHint.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+    "bytes": 10306,
+    "lines": null,
+    "before_errors": 105,
+    "before_markers": 180,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+    "bytes": 10306,
+    "lines": 314,
+    "before_errors": 105,
+    "before_markers": 180,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "MRouteMassage.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+    "bytes": 18128,
+    "lines": null,
+    "before_errors": 84,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+    "bytes": 18128,
+    "lines": 466,
+    "before_errors": 84,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 6
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "OrderSlotDrag.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+    "bytes": 5730,
+    "lines": null,
+    "before_errors": 60,
+    "before_markers": 125,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+    "bytes": 5730,
+    "lines": 165,
+    "before_errors": 60,
+    "before_markers": 125,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "StatusPageBuilder.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+    "bytes": 21278,
+    "lines": null,
+    "before_errors": 89,
+    "before_markers": 168,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+    "bytes": 21278,
+    "lines": 613,
+    "before_errors": 89,
+    "before_markers": 168,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 11
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "SubPoseTogglePill.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+    "bytes": 14410,
+    "lines": null,
+    "before_errors": 105,
+    "before_markers": 112,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+    "bytes": 14410,
+    "lines": 396,
+    "before_errors": 105,
+    "before_markers": 112,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 18
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "Lobby/DateSkip/DateSkipController.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+    "bytes": 27528,
+    "lines": null,
+    "before_errors": 105,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+    "bytes": 27528,
+    "lines": 888,
+    "before_errors": 105,
+    "before_markers": 195,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 8
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "Lobby/DateSkip/DateSkipSidePanel.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+    "bytes": 19707,
+    "lines": null,
+    "before_errors": 102,
+    "before_markers": 174,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+    "bytes": 19707,
+    "lines": 521,
+    "before_errors": 102,
+    "before_markers": 174,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 38
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "LockerMiniGame/TimerGauge.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+    "bytes": 5849,
+    "lines": null,
+    "before_errors": 53,
+    "before_markers": 108,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+    "bytes": 5849,
+    "lines": 189,
+    "before_errors": 53,
+    "before_markers": 108,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "Reception/Controllers/PlayerController.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+    "bytes": 13654,
+    "lines": null,
+    "before_errors": 84,
+    "before_markers": 135,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+    "bytes": 13654,
+    "lines": 505,
+    "before_errors": 84,
+    "before_markers": 135,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "Reception/UI/ObedienceLevelHint.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+    "bytes": 9197,
+    "lines": null,
+    "before_errors": 83,
+    "before_markers": 200,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+    "bytes": 9197,
+    "lines": 346,
+    "before_errors": 83,
+    "before_markers": 200,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/AnalPulse.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+    "bytes": 9245,
+    "lines": null,
+    "before_errors": 45,
+    "before_markers": 126,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+    "bytes": 9245,
+    "lines": 347,
+    "before_errors": 45,
+    "before_markers": 126,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/ChatTable.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+    "bytes": 6266,
+    "lines": null,
+    "before_errors": 76,
+    "before_markers": 95,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+    "bytes": 6266,
+    "lines": 276,
+    "before_errors": 76,
+    "before_markers": 95,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/DanaLaundryDay.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+    "bytes": 12208,
+    "lines": null,
+    "before_errors": 38,
+    "before_markers": 71,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+    "bytes": 12208,
+    "lines": 485,
+    "before_errors": 38,
+    "before_markers": 71,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/EroUnlocks.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+    "bytes": 10720,
+    "lines": null,
+    "before_errors": 44,
+    "before_markers": 62,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+    "bytes": 10720,
+    "lines": 437,
+    "before_errors": 44,
+    "before_markers": 62,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/FertilityIcon.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+    "bytes": 6094,
+    "lines": null,
+    "before_errors": 48,
+    "before_markers": 105,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+    "bytes": 6094,
+    "lines": 227,
+    "before_errors": 48,
+    "before_markers": 105,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/HStatus.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+    "bytes": 17213,
+    "lines": null,
+    "before_errors": 67,
+    "before_markers": 196,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+    "bytes": 17213,
+    "lines": 620,
+    "before_errors": 67,
+    "before_markers": 196,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/SpeakerFocus.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+    "bytes": 12506,
+    "lines": null,
+    "before_errors": 107,
+    "before_markers": 221,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+    "bytes": 12506,
+    "lines": 425,
+    "before_errors": 107,
+    "before_markers": 221,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/StandingFace.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+    "bytes": 9012,
+    "lines": null,
+    "before_errors": 100,
+    "before_markers": 163,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+    "bytes": 9012,
+    "lines": 309,
+    "before_errors": 100,
+    "before_markers": 163,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam22",
+   "rel": "WRMY/Lobby/StartButtonGlow.cs",
+   "source": "taming/tam22/evidence/verifications/owner_final24.json:targets",
+   "claimed": {
+    "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+    "bytes": 8964,
+    "lines": null,
+    "before_errors": 65,
+    "before_markers": 145,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": null
+   },
+   "independent": {
+    "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+    "bytes": 8964,
+    "lines": 271,
+    "before_errors": 65,
+    "before_markers": 145,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 11
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true
+   },
+   "mismatches": {}
+  },
+  {
+   "tam": "tam23",
+   "rel": "ActionOrderManager.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+    "bytes": 52651,
+    "lines": 2059,
+    "before_errors": 15,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "independent": {
+    "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+    "bytes": 52651,
+    "lines": 2058,
+    "before_errors": 15,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 2059,
+     "independent": 2058
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "BraPeekSlider.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+    "bytes": 14569,
+    "lines": 557,
+    "before_errors": 16,
+    "before_markers": 57,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "independent": {
+    "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+    "bytes": 14569,
+    "lines": 556,
+    "before_errors": 16,
+    "before_markers": 57,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 557,
+     "independent": 556
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "BubbleLine.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+    "bytes": 5557,
+    "lines": 248,
+    "before_errors": 20,
+    "before_markers": 49,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "independent": {
+    "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+    "bytes": 5310,
+    "lines": 247,
+    "before_errors": 20,
+    "before_markers": 49,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+     "independent": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800"
+    },
+    "bytes": {
+     "claimed": 5557,
+     "independent": 5310
+    },
+    "lines": {
+     "claimed": 248,
+     "independent": 247
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "ButtonHoverScale.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+    "bytes": 3656,
+    "lines": 124,
+    "before_errors": 18,
+    "before_markers": 23,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "independent": {
+    "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+    "bytes": 3656,
+    "lines": 123,
+    "before_errors": 18,
+    "before_markers": 23,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 124,
+     "independent": 123
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "CharacterInteractionMenu.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+    "bytes": 14014,
+    "lines": 504,
+    "before_errors": 11,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "independent": {
+    "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+    "bytes": 13511,
+    "lines": 503,
+    "before_errors": 11,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 10
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+     "independent": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c"
+    },
+    "bytes": {
+     "claimed": 14014,
+     "independent": 13511
+    },
+    "lines": {
+     "claimed": 504,
+     "independent": 503
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "CustomerManager.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+    "bytes": 5893,
+    "lines": 200,
+    "before_errors": 29,
+    "before_markers": 69,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "independent": {
+    "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+    "bytes": 5694,
+    "lines": 199,
+    "before_errors": 29,
+    "before_markers": 69,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+     "independent": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397"
+    },
+    "bytes": {
+     "claimed": 5893,
+     "independent": 5694
+    },
+    "lines": {
+     "claimed": 200,
+     "independent": 199
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "FaceZoom.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+    "bytes": 7818,
+    "lines": 306,
+    "before_errors": 22,
+    "before_markers": 46,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 6
+   },
+   "independent": {
+    "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+    "bytes": 7513,
+    "lines": 305,
+    "before_errors": 22,
+    "before_markers": 46,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 6
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+     "independent": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade"
+    },
+    "bytes": {
+     "claimed": 7818,
+     "independent": 7513
+    },
+    "lines": {
+     "claimed": 306,
+     "independent": 305
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "FadeInOut.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+    "bytes": 6949,
+    "lines": 238,
+    "before_errors": 29,
+    "before_markers": 82,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "independent": {
+    "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+    "bytes": 6949,
+    "lines": 237,
+    "before_errors": 29,
+    "before_markers": 82,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 238,
+     "independent": 237
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Hstatus1Manager.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+    "bytes": 12377,
+    "lines": 389,
+    "before_errors": 4,
+    "before_markers": 29,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "independent": {
+    "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+    "bytes": 12377,
+    "lines": 388,
+    "before_errors": 4,
+    "before_markers": 29,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 389,
+     "independent": 388
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "LockerMiniGame/ArinFaceScript.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+    "bytes": 7150,
+    "lines": 286,
+    "before_errors": 33,
+    "before_markers": 30,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "independent": {
+    "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+    "bytes": 7150,
+    "lines": 285,
+    "before_errors": 33,
+    "before_markers": 30,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 286,
+     "independent": 285
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "LockerMiniGame/ArinStandingLook.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+    "bytes": 6398,
+    "lines": 244,
+    "before_errors": 12,
+    "before_markers": 32,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 6
+   },
+   "independent": {
+    "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+    "bytes": 6398,
+    "lines": 243,
+    "before_errors": 12,
+    "before_markers": 32,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 6
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 244,
+     "independent": 243
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+    "bytes": 8455,
+    "lines": 325,
+    "before_errors": 35,
+    "before_markers": 49,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "independent": {
+    "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+    "bytes": 8455,
+    "lines": 324,
+    "before_errors": 35,
+    "before_markers": 49,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 325,
+     "independent": 324
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "LockerMiniGame/LockerEntryDoor.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+    "bytes": 5573,
+    "lines": 248,
+    "before_errors": 11,
+    "before_markers": 32,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 0
+   },
+   "independent": {
+    "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+    "bytes": 5573,
+    "lines": 247,
+    "before_errors": 11,
+    "before_markers": 32,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 0
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 248,
+     "independent": 247
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "LockerMiniGame/LockerLobbyReturn.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "bytes": 16020,
+    "lines": 587,
+    "before_errors": 10,
+    "before_markers": 37,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 3
+   },
+   "independent": {
+    "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "bytes": 16020,
+    "lines": 586,
+    "before_errors": 10,
+    "before_markers": 37,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 3
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 587,
+     "independent": 586
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "MassageGaugeUI.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+    "bytes": 19726,
+    "lines": 692,
+    "before_errors": 34,
+    "before_markers": 102,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "independent": {
+    "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+    "bytes": 19726,
+    "lines": 691,
+    "before_errors": 34,
+    "before_markers": 102,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 692,
+     "independent": 691
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "MassageRejection.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+    "bytes": 6001,
+    "lines": 209,
+    "before_errors": 22,
+    "before_markers": 85,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 8
+   },
+   "independent": {
+    "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+    "bytes": 5793,
+    "lines": 208,
+    "before_errors": 22,
+    "before_markers": 85,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 8
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+     "independent": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07"
+    },
+    "bytes": {
+     "claimed": 6001,
+     "independent": 5793
+    },
+    "lines": {
+     "claimed": 209,
+     "independent": 208
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "PainFlash.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+    "bytes": 11410,
+    "lines": 347,
+    "before_errors": 37,
+    "before_markers": 48,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 9
+   },
+   "independent": {
+    "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+    "bytes": 11410,
+    "lines": 346,
+    "before_errors": 37,
+    "before_markers": 48,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 9
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 347,
+     "independent": 346
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "PoseChangeTalk.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+    "bytes": 10474,
+    "lines": 328,
+    "before_errors": 15,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "independent": {
+    "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+    "bytes": 10474,
+    "lines": 327,
+    "before_errors": 15,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 328,
+     "independent": 327
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+    "bytes": 5358,
+    "lines": 185,
+    "before_errors": 12,
+    "before_markers": 25,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "independent": {
+    "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+    "bytes": 5174,
+    "lines": 184,
+    "before_errors": 12,
+    "before_markers": 25,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+     "independent": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e"
+    },
+    "bytes": {
+     "claimed": 5358,
+     "independent": 5174
+    },
+    "lines": {
+     "claimed": 185,
+     "independent": 184
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Reception/Controllers/DanaExpressionRotator.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+    "bytes": 4885,
+    "lines": 128,
+    "before_errors": 28,
+    "before_markers": 55,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "independent": {
+    "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+    "bytes": 4885,
+    "lines": 127,
+    "before_errors": 28,
+    "before_markers": 55,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 128,
+     "independent": 127
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Reception/Controllers/GameStateManager.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+    "bytes": 21239,
+    "lines": 635,
+    "before_errors": 24,
+    "before_markers": 56,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "independent": {
+    "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+    "bytes": 21239,
+    "lines": 634,
+    "before_errors": 24,
+    "before_markers": 56,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 14
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 635,
+     "independent": 634
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Reception/Controllers/GuestRoutineController.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+    "bytes": 25092,
+    "lines": 867,
+    "before_errors": 19,
+    "before_markers": 87,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 27
+   },
+   "independent": {
+    "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+    "bytes": 25092,
+    "lines": 866,
+    "before_errors": 19,
+    "before_markers": 87,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 27
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 867,
+     "independent": 866
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+    "bytes": 5566,
+    "lines": 195,
+    "before_errors": 2,
+    "before_markers": 48,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "independent": {
+    "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+    "bytes": 5566,
+    "lines": 194,
+    "before_errors": 2,
+    "before_markers": 48,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 195,
+     "independent": 194
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "Reception/Data/GameState.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+    "bytes": 11917,
+    "lines": 616,
+    "before_errors": 17,
+    "before_markers": 55,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "independent": {
+    "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+    "bytes": 11917,
+    "lines": 615,
+    "before_errors": 17,
+    "before_markers": 55,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 4
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 616,
+     "independent": 615
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "SaveLoadPanel.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+    "bytes": 5011,
+    "lines": 259,
+    "before_errors": 30,
+    "before_markers": 36,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 0
+   },
+   "independent": {
+    "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+    "bytes": 5011,
+    "lines": 258,
+    "before_errors": 30,
+    "before_markers": 36,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 0
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 259,
+     "independent": 258
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "SaveSlot.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+    "bytes": 15110,
+    "lines": 429,
+    "before_errors": 24,
+    "before_markers": 47,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 18
+   },
+   "independent": {
+    "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+    "bytes": 14682,
+    "lines": 428,
+    "before_errors": 24,
+    "before_markers": 47,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 18
+   },
+   "checks": {
+    "sha256": false,
+    "bytes": false,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "sha256": {
+     "claimed": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+     "independent": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f"
+    },
+    "bytes": {
+     "claimed": 15110,
+     "independent": 14682
+    },
+    "lines": {
+     "claimed": 429,
+     "independent": 428
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+    "bytes": 4440,
+    "lines": 170,
+    "before_errors": 19,
+    "before_markers": 79,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "independent": {
+    "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+    "bytes": 4440,
+    "lines": 169,
+    "before_errors": 19,
+    "before_markers": 79,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 170,
+     "independent": 169
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+    "bytes": 4067,
+    "lines": 114,
+    "before_errors": 25,
+    "before_markers": 84,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "independent": {
+    "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+    "bytes": 4067,
+    "lines": 113,
+    "before_errors": 25,
+    "before_markers": 84,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 1
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 114,
+     "independent": 113
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "TipToast.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+    "bytes": 3588,
+    "lines": 156,
+    "before_errors": 19,
+    "before_markers": 57,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 3
+   },
+   "independent": {
+    "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+    "bytes": 3588,
+    "lines": 155,
+    "before_errors": 19,
+    "before_markers": 57,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 3
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 156,
+     "independent": 155
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "WRMY/Legal/LicenseMenu.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+    "bytes": 7077,
+    "lines": 303,
+    "before_errors": 19,
+    "before_markers": 33,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "independent": {
+    "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+    "bytes": 7077,
+    "lines": 302,
+    "before_errors": 19,
+    "before_markers": 33,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 303,
+     "independent": 302
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "WRMY/Lobby/FertilityPulse.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+    "bytes": 6549,
+    "lines": 220,
+    "before_errors": 31,
+    "before_markers": 128,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "independent": {
+    "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+    "bytes": 6549,
+    "lines": 219,
+    "before_errors": 31,
+    "before_markers": 128,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 5
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 220,
+     "independent": 219
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+    "bytes": 17888,
+    "lines": 641,
+    "before_errors": 1,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "independent": {
+    "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+    "bytes": 17888,
+    "lines": 640,
+    "before_errors": 1,
+    "before_markers": 0,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 2
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 641,
+     "independent": 640
+    }
+   }
+  },
+  {
+   "tam": "tam23",
+   "rel": "WRMY/Lobby/MapClickGuard.cs",
+   "source": "taming/tam23/evidence/manifest.json:targets",
+   "claimed": {
+    "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+    "bytes": 4093,
+    "lines": 124,
+    "before_errors": 13,
+    "before_markers": 35,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "independent": {
+    "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+    "bytes": 4093,
+    "lines": 123,
+    "before_errors": 13,
+    "before_markers": 35,
+    "after_errors": 0,
+    "after_markers": 0,
+    "hypothesis_lines": 7
+   },
+   "checks": {
+    "sha256": true,
+    "bytes": true,
+    "lines": false,
+    "before_errors": true,
+    "before_markers": true,
+    "after_errors": true,
+    "after_markers": true,
+    "hypothesis_lines": true
+   },
+   "mismatches": {
+    "lines": {
+     "claimed": 124,
+     "independent": 123
+    }
+   }
+  }
+ ],
+ "aggregate_file_checks": {
+  "sha256": {
+   "checked": 71,
+   "mismatches": 7,
+   "files": [
+    "tam23:BubbleLine.cs",
+    "tam23:CharacterInteractionMenu.cs",
+    "tam23:CustomerManager.cs",
+    "tam23:FaceZoom.cs",
+    "tam23:MassageRejection.cs",
+    "tam23:Reception/Controllers/DanaAssShakeVisual.cs",
+    "tam23:SaveSlot.cs"
+   ]
+  },
+  "bytes": {
+   "checked": 71,
+   "mismatches": 7,
+   "files": [
+    "tam23:BubbleLine.cs",
+    "tam23:CharacterInteractionMenu.cs",
+    "tam23:CustomerManager.cs",
+    "tam23:FaceZoom.cs",
+    "tam23:MassageRejection.cs",
+    "tam23:Reception/Controllers/DanaAssShakeVisual.cs",
+    "tam23:SaveSlot.cs"
+   ]
+  },
+  "lines": {
+   "checked": 45,
+   "mismatches": 39,
+   "files": [
+    "tam20:DialogueManager.cs",
+    "tam20:PlaybackSpeedButton.cs",
+    "tam20:WRMY/Legal/CreditsMenu.cs",
+    "tam20:WRMY/Lobby/ChoiceOverlay.cs",
+    "tam20:WRMY/Lobby/SecretCodeWindow.cs",
+    "tam20:WRMY/Opening/OpeningCuts.cs",
+    "tam23:ActionOrderManager.cs",
+    "tam23:BraPeekSlider.cs",
+    "tam23:BubbleLine.cs",
+    "tam23:ButtonHoverScale.cs",
+    "tam23:CharacterInteractionMenu.cs",
+    "tam23:CustomerManager.cs",
+    "tam23:FaceZoom.cs",
+    "tam23:FadeInOut.cs",
+    "tam23:Hstatus1Manager.cs",
+    "tam23:LockerMiniGame/ArinFaceScript.cs",
+    "tam23:LockerMiniGame/ArinStandingLook.cs",
+    "tam23:LockerMiniGame/LobbyLockerDoors.cs",
+    "tam23:LockerMiniGame/LockerEntryDoor.cs",
+    "tam23:LockerMiniGame/LockerLobbyReturn.cs",
+    "tam23:MassageGaugeUI.cs",
+    "tam23:MassageRejection.cs",
+    "tam23:PainFlash.cs",
+    "tam23:PoseChangeTalk.cs",
+    "tam23:Reception/Controllers/DanaAssShakeVisual.cs",
+    "tam23:Reception/Controllers/DanaExpressionRotator.cs",
+    "tam23:Reception/Controllers/GameStateManager.cs",
+    "tam23:Reception/Controllers/GuestRoutineController.cs",
+    "tam23:Reception/Controllers/TouchRefuseCoverRules.cs",
+    "tam23:Reception/Data/GameState.cs",
+    "tam23:SaveLoadPanel.cs",
+    "tam23:SaveSlot.cs",
+    "tam23:TMPro/Examples/Benchmark01_UGUI.cs",
+    "tam23:TMPro/Examples/TMP_TextSelector_A.cs",
+    "tam23:TipToast.cs",
+    "tam23:WRMY/Legal/LicenseMenu.cs",
+    "tam23:WRMY/Lobby/FertilityPulse.cs",
+    "tam23:WRMY/Lobby/LobbyEasterEggs.cs",
+    "tam23:WRMY/Lobby/MapClickGuard.cs"
+   ]
+  },
+  "before_errors": {
+   "checked": 71,
+   "mismatches": 0,
+   "files": []
+  },
+  "before_markers": {
+   "checked": 71,
+   "mismatches": 0,
+   "files": []
+  },
+  "after_errors": {
+   "checked": 71,
+   "mismatches": 0,
+   "files": []
+  },
+  "after_markers": {
+   "checked": 71,
+   "mismatches": 0,
+   "files": []
+  },
+  "hypothesis_lines": {
+   "checked": 45,
+   "mismatches": 0,
+   "files": []
+  }
+ },
+ "tam23_manifest_mismatch_detail": {
+  "manifest": [
+   {
+    "rel": "ActionOrderManager.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 2059,
+      "actual": 2058
+     }
+    }
+   },
+   {
+    "rel": "BraPeekSlider.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 557,
+      "actual": 556
+     }
+    }
+   },
+   {
+    "rel": "BubbleLine.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+      "actual": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800"
+     },
+     "bytes": {
+      "claimed": 5557,
+      "actual": 5310
+     },
+     "lines": {
+      "claimed": 248,
+      "actual": 247
+     }
+    }
+   },
+   {
+    "rel": "ButtonHoverScale.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 124,
+      "actual": 123
+     }
+    }
+   },
+   {
+    "rel": "CharacterInteractionMenu.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+      "actual": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c"
+     },
+     "bytes": {
+      "claimed": 14014,
+      "actual": 13511
+     },
+     "lines": {
+      "claimed": 504,
+      "actual": 503
+     }
+    }
+   },
+   {
+    "rel": "CustomerManager.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+      "actual": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397"
+     },
+     "bytes": {
+      "claimed": 5893,
+      "actual": 5694
+     },
+     "lines": {
+      "claimed": 200,
+      "actual": 199
+     }
+    }
+   },
+   {
+    "rel": "FaceZoom.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+      "actual": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade"
+     },
+     "bytes": {
+      "claimed": 7818,
+      "actual": 7513
+     },
+     "lines": {
+      "claimed": 306,
+      "actual": 305
+     }
+    }
+   },
+   {
+    "rel": "FadeInOut.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 238,
+      "actual": 237
+     }
+    }
+   },
+   {
+    "rel": "Hstatus1Manager.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 389,
+      "actual": 388
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/ArinFaceScript.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 286,
+      "actual": 285
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/ArinStandingLook.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 244,
+      "actual": 243
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 325,
+      "actual": 324
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/LockerEntryDoor.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 248,
+      "actual": 247
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/LockerLobbyReturn.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 587,
+      "actual": 586
+     }
+    }
+   },
+   {
+    "rel": "MassageGaugeUI.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 692,
+      "actual": 691
+     }
+    }
+   },
+   {
+    "rel": "MassageRejection.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+      "actual": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07"
+     },
+     "bytes": {
+      "claimed": 6001,
+      "actual": 5793
+     },
+     "lines": {
+      "claimed": 209,
+      "actual": 208
+     }
+    }
+   },
+   {
+    "rel": "PainFlash.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 347,
+      "actual": 346
+     }
+    }
+   },
+   {
+    "rel": "PoseChangeTalk.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 328,
+      "actual": 327
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+      "actual": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e"
+     },
+     "bytes": {
+      "claimed": 5358,
+      "actual": 5174
+     },
+     "lines": {
+      "claimed": 185,
+      "actual": 184
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/DanaExpressionRotator.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 128,
+      "actual": 127
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/GameStateManager.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 635,
+      "actual": 634
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/GuestRoutineController.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 867,
+      "actual": 866
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 195,
+      "actual": 194
+     }
+    }
+   },
+   {
+    "rel": "Reception/Data/GameState.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 616,
+      "actual": 615
+     }
+    }
+   },
+   {
+    "rel": "SaveLoadPanel.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 259,
+      "actual": 258
+     }
+    }
+   },
+   {
+    "rel": "SaveSlot.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+      "actual": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f"
+     },
+     "bytes": {
+      "claimed": 15110,
+      "actual": 14682
+     },
+     "lines": {
+      "claimed": 429,
+      "actual": 428
+     }
+    }
+   },
+   {
+    "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 170,
+      "actual": 169
+     }
+    }
+   },
+   {
+    "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 114,
+      "actual": 113
+     }
+    }
+   },
+   {
+    "rel": "TipToast.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 156,
+      "actual": 155
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Legal/LicenseMenu.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 303,
+      "actual": 302
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Lobby/FertilityPulse.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 220,
+      "actual": 219
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 641,
+      "actual": 640
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Lobby/MapClickGuard.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 124,
+      "actual": 123
+     }
+    }
+   }
+  ],
+  "verify": [
+   {
+    "rel": "ActionOrderManager.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 2059,
+      "actual": 2058
+     }
+    }
+   },
+   {
+    "rel": "BraPeekSlider.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 557,
+      "actual": 556
+     }
+    }
+   },
+   {
+    "rel": "BubbleLine.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+      "actual": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800"
+     },
+     "bytes": {
+      "claimed": 5557,
+      "actual": 5310
+     },
+     "lines": {
+      "claimed": 248,
+      "actual": 247
+     }
+    }
+   },
+   {
+    "rel": "ButtonHoverScale.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 124,
+      "actual": 123
+     }
+    }
+   },
+   {
+    "rel": "CharacterInteractionMenu.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+      "actual": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c"
+     },
+     "bytes": {
+      "claimed": 14014,
+      "actual": 13511
+     },
+     "lines": {
+      "claimed": 504,
+      "actual": 503
+     }
+    }
+   },
+   {
+    "rel": "CustomerManager.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+      "actual": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397"
+     },
+     "bytes": {
+      "claimed": 5893,
+      "actual": 5694
+     },
+     "lines": {
+      "claimed": 200,
+      "actual": 199
+     }
+    }
+   },
+   {
+    "rel": "FaceZoom.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+      "actual": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade"
+     },
+     "bytes": {
+      "claimed": 7818,
+      "actual": 7513
+     },
+     "lines": {
+      "claimed": 306,
+      "actual": 305
+     }
+    }
+   },
+   {
+    "rel": "FadeInOut.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 238,
+      "actual": 237
+     }
+    }
+   },
+   {
+    "rel": "Hstatus1Manager.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 389,
+      "actual": 388
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/ArinFaceScript.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 286,
+      "actual": 285
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/ArinStandingLook.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 244,
+      "actual": 243
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 325,
+      "actual": 324
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/LockerEntryDoor.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 248,
+      "actual": 247
+     }
+    }
+   },
+   {
+    "rel": "LockerMiniGame/LockerLobbyReturn.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 587,
+      "actual": 586
+     }
+    }
+   },
+   {
+    "rel": "MassageGaugeUI.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 692,
+      "actual": 691
+     }
+    }
+   },
+   {
+    "rel": "MassageRejection.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+      "actual": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07"
+     },
+     "bytes": {
+      "claimed": 6001,
+      "actual": 5793
+     },
+     "lines": {
+      "claimed": 209,
+      "actual": 208
+     }
+    }
+   },
+   {
+    "rel": "PainFlash.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 347,
+      "actual": 346
+     }
+    }
+   },
+   {
+    "rel": "PoseChangeTalk.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 328,
+      "actual": 327
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+      "actual": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e"
+     },
+     "bytes": {
+      "claimed": 5358,
+      "actual": 5174
+     },
+     "lines": {
+      "claimed": 185,
+      "actual": 184
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/DanaExpressionRotator.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 128,
+      "actual": 127
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/GameStateManager.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 635,
+      "actual": 634
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/GuestRoutineController.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 867,
+      "actual": 866
+     }
+    }
+   },
+   {
+    "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 195,
+      "actual": 194
+     }
+    }
+   },
+   {
+    "rel": "Reception/Data/GameState.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 616,
+      "actual": 615
+     }
+    }
+   },
+   {
+    "rel": "SaveLoadPanel.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 259,
+      "actual": 258
+     }
+    }
+   },
+   {
+    "rel": "SaveSlot.cs",
+    "diffs": {
+     "sha256": {
+      "claimed": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+      "actual": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f"
+     },
+     "bytes": {
+      "claimed": 15110,
+      "actual": 14682
+     },
+     "lines": {
+      "claimed": 429,
+      "actual": 428
+     }
+    }
+   },
+   {
+    "rel": "TipToast.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 156,
+      "actual": 155
+     }
+    }
+   },
+   {
+    "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 170,
+      "actual": 169
+     }
+    }
+   },
+   {
+    "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 114,
+      "actual": 113
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Legal/LicenseMenu.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 303,
+      "actual": 302
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Lobby/FertilityPulse.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 220,
+      "actual": 219
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 641,
+      "actual": 640
+     }
+    }
+   },
+   {
+    "rel": "WRMY/Lobby/MapClickGuard.cs",
+    "diffs": {
+     "lines": {
+      "claimed": 124,
+      "actual": 123
+     }
+    }
+   }
+  ],
+  "sha256_or_bytes_mismatch_files": [
+   "BubbleLine.cs",
+   "CharacterInteractionMenu.cs",
+   "CustomerManager.cs",
+   "FaceZoom.cs",
+   "MassageRejection.cs",
+   "Reception/Controllers/DanaAssShakeVisual.cs",
+   "SaveSlot.cs"
+  ]
+ },
+ "discrepancies": [
+  {
+   "tam": "tam15",
+   "severity": "owner-baseline-claim-artifact",
+   "where": "taming/tam15/evidence/roslyn/verification.json:baseline",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "assessment": "relative-path --src key-prefix artifact in owner compile; absolute-path independent baseline intersection is 271"
+  },
+  {
+   "tam": "tam15",
+   "severity": "owner-final-claim-artifact",
+   "where": "taming/tam15/evidence/roslyn/verification.json:after_all_three",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 278,
+     "independent": 274
+    }
+   },
+   "assessment": "owner zero+0-marker summary inherits the +4 relative-key offset; errors, files_with_errors, files_zero_error and markers_total match"
+  },
+  {
+   "tam": "tam16",
+   "severity": "owner-baseline-claim-artifact",
+   "where": "taming/tam16/evidence/final/verification.json:before_summary",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "assessment": "relative-path --src key-prefix artifact in owner compile; absolute-path independent baseline intersection is 271"
+  },
+  {
+   "tam": "tam16",
+   "severity": "owner-final-claim-artifact",
+   "where": "taming/tam16/evidence/final/verification.json:after_summary",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 276,
+     "independent": 272
+    }
+   },
+   "assessment": "owner zero+0-marker summary inherits the +4 relative-key offset; errors, files_with_errors, files_zero_error and markers_total match"
+  },
+  {
+   "tam": "tam18",
+   "severity": "owner-baseline-claim-artifact",
+   "where": "taming/tam18/evidence/manifest.json:baseline",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "assessment": "relative-path --src key-prefix artifact in owner compile; absolute-path independent baseline intersection is 271"
+  },
+  {
+   "tam": "tam18",
+   "severity": "owner-final-claim-artifact",
+   "where": "taming/tam18/evidence/manifest.json:after",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "assessment": "owner zero+0-marker summary inherits the +4 relative-key offset; errors, files_with_errors, files_zero_error and markers_total match"
+  },
+  {
+   "tam": "tam19",
+   "severity": "owner-baseline-claim-artifact",
+   "where": "taming/tam19/evidence/compile_baseline.json",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "assessment": "relative-path --src key-prefix artifact in owner compile; absolute-path independent baseline intersection is 271"
+  },
+  {
+   "tam": "tam22",
+   "severity": "owner-baseline-claim-artifact",
+   "where": "taming/tam22/evidence/verifications/owner_final24.json:totals.baseline",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 275,
+     "independent": 271
+    }
+   },
+   "assessment": "relative-path --src key-prefix artifact in owner compile; absolute-path independent baseline intersection is 271"
+  },
+  {
+   "tam": "tam22",
+   "severity": "owner-final-claim-artifact",
+   "where": "taming/tam22/evidence/verifications/owner_final24.json:totals.after",
+   "detail": {
+    "files_zero_error_zero_markers": {
+     "claimed": 299,
+     "independent": 295
+    }
+   },
+   "assessment": "owner zero+0-marker summary inherits the +4 relative-key offset; errors, files_with_errors, files_zero_error and markers_total match"
+  },
+  {
+   "tam": "tam19",
+   "severity": "incomplete-deliverable",
+   "where": "reports/taming/tam19.md + taming/tam19/",
+   "detail": {
+    "report_bytes": 904,
+    "report_lines": 25,
+    "manifest_present": false,
+    "blockers_json_present": false,
+    "overrides_count": 0,
+    "note": "report is a 904 B / 25-line pending stub; no final override, manifest or blockers ledger delivered"
+   },
+   "assessment": "no overrides, manifest or blocker ledger delivered; pending stub only"
+  },
+  {
+   "tam": "tam20",
+   "severity": "evidence-file-field-artifact",
+   "where": "taming/tam20/evidence/final_compile.json",
+   "detail": {
+    "file": "taming/tam20/evidence/final_compile.json",
+    "field": "files_zero_error_zero_markers",
+    "value": 281,
+    "corrected_manifest_value": 277,
+    "note": "raw final_compile.json carries the relative-path key artifact (281); owner manifest final and independent per-file maps give 277"
+   },
+   "assessment": "manifest final and independent per-file maps agree on 277; raw JSON field is 281"
+  },
+  {
+   "tam": "tam22",
+   "severity": "report-totals-inconsistency",
+   "where": "taming/tam22/evidence/verifications/owner_final24.json + reports/taming/tam22.md",
+   "detail": {
+    "totals_json_after_zero0mk": 299,
+    "independent_after_zero0mk": 295,
+    "baseline_true": 271,
+    "owner_acknowledges_baseline_quirk_but_after_still_uses_offset": true
+   },
+   "assessment": "per-file maps yield 295; errors/files/markers match"
+  },
+  {
+   "tam": "tam23",
+   "severity": "owner-baseline-claim-artifact",
+   "where": "taming/tam23/evidence/manifest.json:result.verify",
+   "detail": {
+    "claimed_baseline_zero0mk": 275,
+    "independent_baseline_zero0mk": 271,
+    "claimed_final_zero0mk": 304,
+    "independent_final_zero0mk": 304,
+    "claimed_delta": 29,
+    "true_delta": 33,
+    "note": "final value matches absolute per-file maps, baseline value copied from relative-key calibration"
+   },
+   "assessment": "baseline claim inconsistent with own final value; errors/markers still exact"
+  },
+  {
+   "tam": "tam20+tam23",
+   "severity": "line-count-convention+crlf-metadata",
+   "where": "tam20 manifest overrides.lines; tam23 manifest/final_overrides_verify lines",
+   "detail": {
+    "checked_line_claims": 45,
+    "line_mismatch_files": 39,
+    "tam20_line_plus_one_files": [
+     "DialogueManager.cs",
+     "PlaybackSpeedButton.cs",
+     "WRMY/Legal/CreditsMenu.cs",
+     "WRMY/Lobby/ChoiceOverlay.cs",
+     "WRMY/Lobby/SecretCodeWindow.cs",
+     "WRMY/Opening/OpeningCuts.cs"
+    ],
+    "tam23_line_plus_one_files": 33,
+    "sha256_bytes_match_with_line_off_by_one": 32,
+    "sha256_and_bytes_mismatch_files": 7,
+    "explanation": "all 39 line mismatches are claimed = actual LF non-trailing-newline line count + 1 (trailing newline / CRLF line counting). The 6 tam20 files have identical sha256 and bytes. All 33 tam23 files have +1 line; 7 of them also have CRLF-normalized sha256+bytes (bytes delta == line count). Candidate payload uses actual LF blobs."
+   },
+   "assessment": "metadata-only; extracted branch blobs compile and match semantic scan"
+  }
+ ],
+ "verdict": "OWNER_DELIVERABLES_REPRODUCED_WITH_METADATA_CAVEATS: all 71 override errors/markers and per-tam totals independently reproduced; owner zero+0-marker claims for tam15/16/22 and baselines tam15/16/18/19/22/23 carry the +4 relative-path artifact; tam23 manifests use CRLF bytes/lines for all 33 overrides and CRLF sha256/bytes for 7; tam19 delivered no overrides"
+}

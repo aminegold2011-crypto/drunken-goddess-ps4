@@ -1,0 +1,460 @@
+{
+ "schema": "taming-wave3-evidence-manifest/1",
+ "generated_by": "taming/wave3/tools/build_evidence.py",
+ "candidate": {
+  "root": "taming/wave3/candidate",
+  "total_files": 546,
+  "total_bytes": 5220863,
+  "overlay_files_total": 543,
+  "payload_files": 540,
+  "payload_bytes": 5026495,
+  "overlay_manifest": {
+   "path": "taming-overrides/manifest.json",
+   "sha256": "8371bdb528da7ef8078668504b04c3c21459bed435b2e8566118d8eaa5bfc467",
+   "bytes": 136391,
+   "summary": {
+    "files": 540,
+    "bytes": 5026495,
+    "add": 95,
+    "replace": 445,
+    "deletions": 6,
+    "by_source": {
+     "parse-fixtures": 3,
+     "tam02": 231,
+     "tam04": 94,
+     "tam05": 91,
+     "tam05-scene": 1,
+     "tam09": 2,
+     "tam10": 10,
+     "tam11": 8,
+     "tam12-markers": 3,
+     "tam13": 26,
+     "tam15": 3,
+     "tam16": 1,
+     "tam17": 2,
+     "tam20": 6,
+     "tam21": 2,
+     "tam22": 24,
+     "tam23": 33
+    },
+    "wave3_overrides": 71
+   },
+   "file_entries": 540,
+   "deletions": [
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+   ]
+  },
+  "required_metadata_files": {
+   "README.md": {
+    "sha256": "c8cfb49840155248329466c54319fff7aa030b038b9d9bd18a04c0bf86823c45",
+    "bytes": 1026
+   },
+   ".github/workflows/taming-ios.yml": {
+    "sha256": "7f33e4f544974bd67d57527dc84655a59eacc45b3cb15b4fc9baecac7f99234c",
+    "bytes": 40821
+   },
+   "scripts/taming/apply_taming_overlay.py": {
+    "sha256": "8a82c17e327efec0ad0216e0e9a591d8bb0d280d62835f7cfef29deeb27c88a5",
+    "bytes": 12054
+   },
+   "taming-overrides/README.md": {
+    "sha256": "b5cb145cd3b3339d4521cb54b49b03a4dd7388ebcb3aac09503c9fa3d70b3bbd",
+    "bytes": 3672
+   },
+   "taming-overrides/manifest.json": {
+    "sha256": "8371bdb528da7ef8078668504b04c3c21459bed435b2e8566118d8eaa5bfc467",
+    "bytes": 136391
+   },
+   "taming-overrides/deletions.json": {
+    "sha256": "8fa5b9a5b0262f307e13b6edd22d98500062ad61ba15382dd0738425e06e33cd",
+    "bytes": 404
+   }
+  },
+  "workflow_change": "overlay_revision 3 -> 5 in two places vs local tam12 snapshot (rev 3)"
+ },
+ "wave3_overrides": {
+  "count": 71,
+  "total_bytes": 1075828,
+  "sha256_by_target": {
+   "tam15:DemoShowcase.cs": {
+    "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+    "bytes": 54429
+   },
+   "tam15:FacePartTransitions.cs": {
+    "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+    "bytes": 28396
+   },
+   "tam15:LockerMiniGame/ChangingRoomManager.cs": {
+    "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+    "bytes": 45617
+   },
+   "tam16:WRMY/Lobby/MeasureDetailPage.cs": {
+    "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+    "bytes": 45738
+   },
+   "tam17:WRMY/Lobby/OpeningStageScript.cs": {
+    "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+    "bytes": 76762
+   },
+   "tam17:WRMY/Opening/PlayerNameEntry.cs": {
+    "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+    "bytes": 21112
+   },
+   "tam20:DialogueManager.cs": {
+    "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+    "bytes": 14259
+   },
+   "tam20:PlaybackSpeedButton.cs": {
+    "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+    "bytes": 14364
+   },
+   "tam20:WRMY/Legal/CreditsMenu.cs": {
+    "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+    "bytes": 21898
+   },
+   "tam20:WRMY/Lobby/ChoiceOverlay.cs": {
+    "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+    "bytes": 10972
+   },
+   "tam20:WRMY/Lobby/SecretCodeWindow.cs": {
+    "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+    "bytes": 13175
+   },
+   "tam20:WRMY/Opening/OpeningCuts.cs": {
+    "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+    "bytes": 19507
+   },
+   "tam21:WRMY/Lobby/MeasureDatabasePage.cs": {
+    "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+    "bytes": 25015
+   },
+   "tam21:WRMY/Lobby/SensitivityPage.cs": {
+    "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+    "bytes": 18730
+   },
+   "tam22:ArinNextPanel.cs": {
+    "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+    "bytes": 16007
+   },
+   "tam22:LanguageManager.cs": {
+    "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+    "bytes": 8197
+   },
+   "tam22:Lobby/DateSkip/DateSkipController.cs": {
+    "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+    "bytes": 27528
+   },
+   "tam22:Lobby/DateSkip/DateSkipSidePanel.cs": {
+    "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+    "bytes": 19707
+   },
+   "tam22:LockerMiniGame/TimerGauge.cs": {
+    "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+    "bytes": 5849
+   },
+   "tam22:M1Massage.cs": {
+    "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "bytes": 17396
+   },
+   "tam22:MapManager.cs": {
+    "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+    "bytes": 23393
+   },
+   "tam22:MassageModeUI.cs": {
+    "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+    "bytes": 8349
+   },
+   "tam22:ModeRuleHint.cs": {
+    "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+    "bytes": 10306
+   },
+   "tam22:MRouteMassage.cs": {
+    "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+    "bytes": 18128
+   },
+   "tam22:OrderSlotDrag.cs": {
+    "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+    "bytes": 5730
+   },
+   "tam22:Reception/Controllers/PlayerController.cs": {
+    "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+    "bytes": 13654
+   },
+   "tam22:Reception/UI/ObedienceLevelHint.cs": {
+    "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+    "bytes": 9197
+   },
+   "tam22:StatusPageBuilder.cs": {
+    "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+    "bytes": 21278
+   },
+   "tam22:SubPoseTogglePill.cs": {
+    "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+    "bytes": 14410
+   },
+   "tam22:WRMY/Lobby/AnalPulse.cs": {
+    "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+    "bytes": 9245
+   },
+   "tam22:WRMY/Lobby/ChatTable.cs": {
+    "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+    "bytes": 6266
+   },
+   "tam22:WRMY/Lobby/DanaLaundryDay.cs": {
+    "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+    "bytes": 12208
+   },
+   "tam22:WRMY/Lobby/EroUnlocks.cs": {
+    "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+    "bytes": 10720
+   },
+   "tam22:WRMY/Lobby/FertilityIcon.cs": {
+    "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+    "bytes": 6094
+   },
+   "tam22:WRMY/Lobby/HStatus.cs": {
+    "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+    "bytes": 17213
+   },
+   "tam22:WRMY/Lobby/SpeakerFocus.cs": {
+    "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+    "bytes": 12506
+   },
+   "tam22:WRMY/Lobby/StandingFace.cs": {
+    "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+    "bytes": 9012
+   },
+   "tam22:WRMY/Lobby/StartButtonGlow.cs": {
+    "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+    "bytes": 8964
+   },
+   "tam23:ActionOrderManager.cs": {
+    "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+    "bytes": 52651
+   },
+   "tam23:BraPeekSlider.cs": {
+    "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+    "bytes": 14569
+   },
+   "tam23:BubbleLine.cs": {
+    "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+    "bytes": 5310
+   },
+   "tam23:ButtonHoverScale.cs": {
+    "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+    "bytes": 3656
+   },
+   "tam23:CharacterInteractionMenu.cs": {
+    "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+    "bytes": 13511
+   },
+   "tam23:CustomerManager.cs": {
+    "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+    "bytes": 5694
+   },
+   "tam23:FaceZoom.cs": {
+    "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+    "bytes": 7513
+   },
+   "tam23:FadeInOut.cs": {
+    "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+    "bytes": 6949
+   },
+   "tam23:Hstatus1Manager.cs": {
+    "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+    "bytes": 12377
+   },
+   "tam23:LockerMiniGame/ArinFaceScript.cs": {
+    "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+    "bytes": 7150
+   },
+   "tam23:LockerMiniGame/ArinStandingLook.cs": {
+    "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+    "bytes": 6398
+   },
+   "tam23:LockerMiniGame/LobbyLockerDoors.cs": {
+    "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+    "bytes": 8455
+   },
+   "tam23:LockerMiniGame/LockerEntryDoor.cs": {
+    "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+    "bytes": 5573
+   },
+   "tam23:LockerMiniGame/LockerLobbyReturn.cs": {
+    "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "bytes": 16020
+   },
+   "tam23:MassageGaugeUI.cs": {
+    "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+    "bytes": 19726
+   },
+   "tam23:MassageRejection.cs": {
+    "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+    "bytes": 5793
+   },
+   "tam23:PainFlash.cs": {
+    "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+    "bytes": 11410
+   },
+   "tam23:PoseChangeTalk.cs": {
+    "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+    "bytes": 10474
+   },
+   "tam23:Reception/Controllers/DanaAssShakeVisual.cs": {
+    "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+    "bytes": 5174
+   },
+   "tam23:Reception/Controllers/DanaExpressionRotator.cs": {
+    "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+    "bytes": 4885
+   },
+   "tam23:Reception/Controllers/GameStateManager.cs": {
+    "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+    "bytes": 21239
+   },
+   "tam23:Reception/Controllers/GuestRoutineController.cs": {
+    "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+    "bytes": 25092
+   },
+   "tam23:Reception/Controllers/TouchRefuseCoverRules.cs": {
+    "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+    "bytes": 5566
+   },
+   "tam23:Reception/Data/GameState.cs": {
+    "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+    "bytes": 11917
+   },
+   "tam23:SaveLoadPanel.cs": {
+    "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+    "bytes": 5011
+   },
+   "tam23:SaveSlot.cs": {
+    "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+    "bytes": 14682
+   },
+   "tam23:TipToast.cs": {
+    "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+    "bytes": 3588
+   },
+   "tam23:TMPro/Examples/Benchmark01_UGUI.cs": {
+    "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+    "bytes": 4440
+   },
+   "tam23:TMPro/Examples/TMP_TextSelector_A.cs": {
+    "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+    "bytes": 4067
+   },
+   "tam23:WRMY/Legal/LicenseMenu.cs": {
+    "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+    "bytes": 7077
+   },
+   "tam23:WRMY/Lobby/FertilityPulse.cs": {
+    "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+    "bytes": 6549
+   },
+   "tam23:WRMY/Lobby/LobbyEasterEggs.cs": {
+    "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+    "bytes": 17888
+   },
+   "tam23:WRMY/Lobby/MapClickGuard.cs": {
+    "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+    "bytes": 4093
+   }
+  }
+ },
+ "verification": {
+  "baseline": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "merged": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 6612,
+   "files_with_errors": 40,
+   "files_zero_error": 348,
+   "files_zero_error_zero_markers": 342,
+   "markers_total": 12607,
+   "hard_markers_total": 0
+  },
+  "delta_errors": -6237,
+  "delta_markers": -10889,
+  "overrides_total": 71,
+  "overrides_merged_clean": 71,
+  "overrides_standalone_clean": 69,
+  "overrides_standalone_pair_dependent": [
+   "Lobby/DateSkip/DateSkipController.cs",
+   "SaveLoadPanel.cs"
+  ],
+  "hard_markers_total": 0,
+  "active_markers_merged_total": 12607,
+  "non_target_regressions": 0,
+  "non_target_cascades": 7,
+  "cascade_error_delta": -55,
+  "cascade_marker_delta": 0
+ },
+ "evidence_files": {
+  "blockers.json": {
+   "sha256": "fff3fa9a817e76149f884f820b65270e0362a94fe9399b4fd1e0be840b6743ee",
+   "bytes": 48169
+  },
+  "compile_after.json": {
+   "sha256": "6a89d9a3107340bc7bf044e2be75f5f8aac578ddb51d67f76d00b2be62f0cfb4",
+   "bytes": 16021
+  },
+  "compile_before.json": {
+   "sha256": "3a85ac02eeea3a08718a07dd3bcc8bfefd520506bb6c8c96ae3725d131ce3c28",
+   "bytes": 18945
+  },
+  "deep_audit.json": {
+   "sha256": "bac34a72629ede01fc5d22ce7512b5863d74047dcda5e2661192a3534d29ee4a",
+   "bytes": 17005
+  },
+  "mdrg_push_list.json": {
+   "sha256": "4a7d7bac95fa1a2901bb33ccb2e0b274257ecf0e9e25d95633062ce114225795",
+   "bytes": 38702
+  },
+  "owner_claims_audit.json": {
+   "sha256": "f387f98cbaf57298232781d0b4bb33d72a2b7354e27c5fc4bc67265cc6cdc666",
+   "bytes": 114259
+  },
+  "ranking.json": {
+   "sha256": "972bc38f30533c00662fd2cedfcfa67056d06e04788c7ea47ab34b3b065b1125",
+   "bytes": 36863
+  },
+  "semantic_audit.md": {
+   "sha256": "d7453d51884607ae107681486b245a004066c4efae3e6d2c299e7eb0118af6db",
+   "bytes": 7245
+  },
+  "semantic_scan.json": {
+   "sha256": "783dfbadfca6dc0b55d8359da6d44a2fa817b985133c7fb419333fc616a20d27",
+   "bytes": 65135
+  },
+  "semantic_scan.txt": {
+   "sha256": "58f0052fe49f13b79c1f6b976c02e5e1e66dc9f54081ff5202fbc9219412541d",
+   "bytes": 8013
+  },
+  "validation.log": {
+   "sha256": "fc03d53fd889f3ad743685518fca8374784de88c4827ed87f87edc0277228575",
+   "bytes": 88083
+  },
+  "verification.json": {
+   "sha256": "1c55e7fd9e772fdf7a217dfa0001005401a1e3e2e10ebcc4bd73de0f273f32d8",
+   "bytes": 53143
+  }
+ },
+ "counts_note": "540 payload files / 5,026,495 bytes include 71 wave3 overrides, 4 parse fixtures (one, FacePartTransitions.cs, is superseded by the delivered tam15 override), 26 tam13 overrides and the tam12 base overlay payload. All payload hashes are listed in taming-overrides/manifest.json; all 71 wave3 target hashes also listed here."
+}
