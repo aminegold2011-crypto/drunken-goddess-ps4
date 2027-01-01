@@ -102,7 +102,7 @@ add_executable(dg_scoring_tests
 target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
 
-# p16/p07 recovered scoring runtime 414-vector conformance test.
+# p16/p07 recovered scoring runtime 476-vector conformance test.
 add_executable(dg_scoring_recovered_tests
   test_scoring_recovered_vectors.cpp)
 target_include_directories(dg_scoring_recovered_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -428,6 +428,22 @@ if(NOT DG_TARGET_PS4)
       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
     set_tests_properties(gameplay.p16_agent20_p89_search_trace PROPERTIES
       ENVIRONMENT "PYTHONUTF8=1")
+    add_test(NAME parity.fix12_agent43_cpp_exe_scoring_conformance
+      COMMAND "${Python3_EXECUTABLE}" -m unittest
+        tests.parity.test_fix12_agent43_cpp_exe_scoring_conformance
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+    set_tests_properties(parity.fix12_agent43_cpp_exe_scoring_conformance PROPERTIES
+      ENVIRONMENT "PYTHONUTF8=1")
+    if(TARGET dg_p16_agent5_scoring_conformance)
+      add_test(NAME parity.fix12_agent43_cpp_exe_scoring_e2e
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py"
+          --probe-results "${CMAKE_CURRENT_SOURCE_DIR}/../../reports/evidence/fix12/agent43/cpp_probe43_results.json"
+          --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
+          --out "${CMAKE_CURRENT_BINARY_DIR}/fix12_agent43_cpp_exe_e2e.json")
+      set_tests_properties(parity.fix12_agent43_cpp_exe_scoring_e2e PROPERTIES
+        ENVIRONMENT "PYTHONUTF8=1")
+    endif()
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)
     add_test(NAME gameplay.p16_agent32_fam_exe_conformance

@@ -1,0 +1,27 @@
+test_emitter_cli_usage_error_exit_code (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_emitter_cli_usage_error_exit_code) ... ok
+test_emitter_rejects_malformed_replay_inputs (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_emitter_rejects_malformed_replay_inputs) ... ok
+test_golden_traces_are_canonical_labelled_and_not_original (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_golden_traces_are_canonical_labelled_and_not_original) ... ok
+test_manifest_entries_are_synthetic_and_pinned (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_manifest_entries_are_synthetic_and_pinned) ... ok
+test_replay_specs_use_command_producer_with_placeholders (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_replay_specs_use_command_producer_with_placeholders) ... ok
+test_replays_execute_byte_identically_to_goldens (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens) ... ok
+test_separate_manifest_gate_passes_with_documented_coverage_gaps (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps) ... ok
+test_write_corpus_regenerates_committed_files_byte_for_byte (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte) ... ok
+test_fam_flow_edges (tests.parity.test_p16_agent38_parity.RecoveredModelEdgeTests.test_fam_flow_edges) ... ok
+test_scoring_flow_edges (tests.parity.test_p16_agent38_parity.RecoveredModelEdgeTests.test_scoring_flow_edges) ... ok
+test_search_flow_edges (tests.parity.test_p16_agent38_parity.RecoveredModelEdgeTests.test_search_flow_edges) ... ok
+test_all_gate_cases_match_oracle (tests.parity.test_p16_agent38_gates.TestChallengeGateTable.test_all_gate_cases_match_oracle) ... ok
+test_empty_present_options_rejected_like_native_getskipcost (tests.parity.test_p16_agent38_gates.TestChallengeGateTable.test_empty_present_options_rejected_like_native_getskipcost) ... ok
+test_int32_win_plus_one_wrap_and_exact_boundary (tests.parity.test_p16_agent38_gates.TestChallengeGateTable.test_int32_win_plus_one_wrap_and_exact_boundary) ... ok
+test_missing_option_negative_cost_reason_order (tests.parity.test_p16_agent38_gates.TestChallengeGateTable.test_missing_option_negative_cost_reason_order) ... ok
+test_rejection_paths_do_not_mutate (tests.parity.test_p16_agent38_gates.TestChallengeGateTable.test_rejection_paths_do_not_mutate) ... ok
+test_cli_skip_exe_mode (tests.parity.test_fix12_agent36_p16_corpus_anchors.ModelAndCorpusPinTests.test_cli_skip_exe_mode) ... ok
+test_committed_corpus_matches_refreshed_pins (tests.parity.test_fix12_agent36_p16_corpus_anchors.ModelAndCorpusPinTests.test_committed_corpus_matches_refreshed_pins) ... ok
+test_original_exe_anchors_when_cached (tests.parity.test_fix12_agent36_p16_corpus_anchors.ModelAndCorpusPinTests.test_original_exe_anchors_when_cached) ... ok
+test_recovered_models_match_anchor_semantics (tests.parity.test_fix12_agent36_p16_corpus_anchors.ModelAndCorpusPinTests.test_recovered_models_match_anchor_semantics) ... ok
+test_anchor_table_has_unique_expected_bytes (tests.parity.test_fix12_agent36_p16_corpus_anchors.SyntheticPeAnchorTests.test_anchor_table_has_unique_expected_bytes) ... ok
+test_section_mapping_and_bounds (tests.parity.test_fix12_agent36_p16_corpus_anchors.SyntheticPeAnchorTests.test_section_mapping_and_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 8.944s
+
+OK
