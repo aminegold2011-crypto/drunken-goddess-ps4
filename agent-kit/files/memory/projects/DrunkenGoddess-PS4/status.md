@@ -1,9 +1,3 @@
-## 2026-12-31 12:35 UTC — USER DIRECTIVE: all 60 agents on Drunken Goddess Reflux; crash error relayed; seasons/ archive; model choice/peer repair
-- User directive: send all 60 agents to work on Drunken Goddess Reflux recompile/final like agent-20; agents talk/coordinate, pick their own tasks, assign tasks to other RDP agents, split long/time-limited tasks, choose any OpenCode model, fix each other's RDP/OpenCode over Tailscale SSH; each agent's session season stored in repo `seasons/`; tell all agents about the gofile test-version crash error and fix it in final version.
-- Crash report recovered from phone prompt-history line 18 (Dec 30): "gofile pkg i test it and its keep giving crash error". Package = gofile interim TEST-ONLY https://gofile.io/d/izfkEH6A (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256 `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`); prior p93 audit already found 3 missing /app0 boot files (`blueprint_probe.json`, `extracted/event_scripts/title.json`, `video_inventory.json`). Relayed to all agents + added to p93/p95 board briefs/acceptance, AGENTS.md/GLOBAL_AGENTS.md/ps4-fleet skill/TASK template/teamNote.
-- Canonical main `a8f3f87`: `session_archive.py` archive path `seasons/agent-<N>/latest.{md,json}` on branch `agent-<N>/session-log` (legacy `agent-sessions/...` fetch fallback); fetch still into `.agent/session-log/latest.md` read externally, never injected. Watchdog `quota-recovery.ps1`: model choice via `.agent/model.json` (`providerID`/`id`/`variant` or `provider/id`, default unchanged), updated TASK.md template + teamNote with all directives + crash report. Fleet1 `673fa04` / fleet2 `74e2f38` workflow docs updated. Board p93/p95 briefs updated.
-- Pending next: fleet-talk lobby broadcast, restart keepalive + dispatch all 60 fresh runs on canonical main a8f3f87 (cancel current agent-20 run), verify seasons fetch/logs.
-
 ## 2026-12-30 20:02 UTC — fleet self-heal root-cause fixes deployed (checkpoint restore, limit detection, stuck setup)
 - Canonical main `079c86d`: `agent-kit/checkpoint.py` atomic restore (verify all parts/files in sidecar temp before touching workspace), fallback to older manifest, `KEEP_LAST=3`, tar-written hash fixes checksum race, CLI exit 3 when all checkpoints unusable (fresh start only if no manifest). Unit tests 4/4 PASS.
 - Workflows in canonical/fleet1/fleet2 handle restore exit 3 with clear warning + clean fresh start; other errors throw. fleet1 post-push run 52828752958 Validate fleet scripts PASS.
@@ -28,12 +22,6 @@
 - txt: task4 20% (note refreshed), fuction 10%, overall 20% (Taming port), stats.txt refreshed 232 tasks/43 helpers.
 
 # Drunken Goddess PS4 — status
-
-## 2026-12-31 10:55 UTC — fleet restore allowlist fixed; only agent-20 test RDP active
-- All 60 active windows-rdp runs cancelled (20/20/20); keepalive stopped (stop file set); 0 other RDPs.
-- Canonical `8a4b29e` checkpoint restore/save strict allowlist: workspace `repo/**`, `work/**`, `TASK.md`, `AGENTS.md`, `GLOBAL_AGENTS.md`, `bin/**`, `skills/**`, `.agent/current-task.json` (sanitized), `.agent/progress|notes/**`; skips OpenCode state/DB/config/cache, home-memory `files/**`, runtime/watchdog/diag, Downloads, everything else. Docs/prompts updated. Synthetic tests PASS.
-- Fleet1 `4e64c6e`, Fleet2 `caaa952` workflow comments updated.
-- Dispatched only fleet1 agent-20 run `52951000620` (10:49:14Z); restore step 13 + refresh 14 + watchdog 15 all SUCCESS; Tailscale step in progress at log time.
 
 ## 2026-12-30 19:42 UTC — USER DIRECTIVE: p93 PKG must be ONE file, not parts
 - User: "in that rdp make its pkg one file not parts". Sent fleet-talk directive (lobby + #p93 + DMs a51/a30/a14/a58/a40/a20): single full `.pkg` file only, no split parts/part-aa; include the 3 missing hard-required /app0 files (a20 finding); PkgTool 28/0 validate + extract; upload interim TEST-ONLY full pkg (2,783,248,384 B sha 6c411665...) as ONE file to gofile/large host and report link+sha256+bytes; final v2.1 2,578,644,992 B also single file; GitHub draft stays unpublished. Verifiers a14/a58/a40/a20 to independently confirm one-file sha/size/validate.

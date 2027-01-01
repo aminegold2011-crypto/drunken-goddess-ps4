@@ -6,9 +6,10 @@ description: Use when porting a PC/console/mobile game to unsigned iOS (TrollSto
 # iOS game port playbook
 
 Battle-tested lessons from every port/project so far. Project details live in
-`~/.local/share/opencode/files/memory/projects/<name>/` (on RDP agents read it
-externally from the repo at `repo\agent-kit\files\memory\projects\<name>\`); read
-those first.
+`repo\agent-kit\files\memory\projects\<name>/` and
+`%USERPROFILE%\.local\share\opencode\files\memory\projects\<name>/` (provisioned
+fresh from the repo share snapshot on each RDP; local changes are not restored);
+read those first.
 
 ## 1. Non-negotiable expectations
 

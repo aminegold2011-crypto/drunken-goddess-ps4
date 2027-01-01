@@ -11,7 +11,12 @@ param(
   [string]$Token = $env:GITHUB_TOKEN,
   [string]$ProjectRepo = $(if ($env:DG_PROJECT_REPO) { $env:DG_PROJECT_REPO } else { "aminegold2011-crypto/drunken-goddess-ps4" }),
   [string]$ProjectToken = $env:PROJECT_TOKEN,
-  [string]$WorkDir = "C:\dgps4-a1"
+  [string]$WorkDir = "C:\dgps4-a1",
+  [string]$ShareSourceDir = "",
+  [string]$SimpleTask = "",
+  [switch]$NoSkills,
+  [switch]$NoMcp,
+  [switch]$ReaSkillOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,6 +31,13 @@ if (-not $ProjectToken) {
 
 $programDataDir = "C:\ProgramData\opencode"
 $toolsDir = "C:\runner-tools"
+$resolvedShareSourceDir = $ShareSourceDir
+if (-not $resolvedShareSourceDir) {
+  try {
+    $candidateShareDir = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "agent-kit\files"
+    if (Test-Path -LiteralPath $candidateShareDir) { $resolvedShareSourceDir = $candidateShareDir }
+  } catch {}
+}
 $taskName = "OpenCodeAgentWatchdog"
 $configPath = Join-Path $programDataDir "runner-config.json"
 $startTaskName = "OpenCodeServiceStart"
@@ -61,15 +73,33 @@ function Copy-TreeMirror {
 }
 
 function Install-RdpProfileAssets {
-  param([string]$SourceWorkDir, [string]$ProfileCfgDir, [string]$ProfileShareDir)
-  $skillsSrc = Join-Path $SourceWorkDir "skills"
+  param([string]$SourceWorkDir, [string]$ProfileCfgDir, [string]$ProfileShareDir, [string]$SourceShareDir)
+  $skillsSrc = Join-Path $programDataDir "skills"
+  if (-not (Test-Path -LiteralPath $skillsSrc)) { $skillsSrc = Join-Path $SourceWorkDir "skills" }
   $skillsDst = Join-Path $ProfileCfgDir "skills"
-  if (Test-Path -LiteralPath $skillsSrc) {
+  if ($NoSkills) {
+    foreach ($skillsDir in @($skillsSrc, $skillsDst)) {
+      if (Test-Path -LiteralPath $skillsDir) {
+        Remove-Item -LiteralPath $skillsDir -Recurse -Force -ErrorAction SilentlyContinue
+      }
+    }
+    Write-Host "NoSkills mode: MCP config only; no skills deployed to $skillsDst"
+  } elseif ($ReaSkillOnly) {
+    if (-not (Test-Path -LiteralPath (Join-Path $skillsSrc "reverse-engineer-anything\SKILL.md"))) {
+      throw "REA skill reverse-engineer-anything not found at $skillsSrc"
+    }
+    Get-ChildItem -LiteralPath $skillsSrc -Force | Where-Object { $_.Name -ne "reverse-engineer-anything" } | ForEach-Object {
+      Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+    }
     Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
     try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
-    Write-Host "Installed shared skills into $skillsDst"
+    Write-Host "ReaSkillOnly mode: installed MCP + REA skill only into $skillsDst (from $skillsSrc)"
+  } elseif (Test-Path -LiteralPath $skillsSrc) {
+    Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
+    try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
+    Write-Host "Installed MCP + shared skills into $skillsDst (from $skillsSrc)"
   } else {
-    Write-Host "WARNING: no bundled skills directory at $skillsSrc"
+    Write-Host "WARNING: no skills directory at $skillsSrc"
   }
   New-Item -ItemType Directory -Force -Path $ProfileShareDir | Out-Null
   $filesLink = Join-Path $ProfileShareDir "files"
@@ -77,15 +107,24 @@ function Install-RdpProfileAssets {
   if ($existing -and (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
     cmd.exe /c rmdir "$filesLink" | Out-Null
     Write-Host "Removed legacy OpenCode profile files junction: $filesLink"
+    $existing = $null
   }
-  Write-Host "Share folder/notes/memory is read externally from repo\agent-kit\files (no profile files link/injection)"
+  if ($SourceShareDir -and (Test-Path -LiteralPath $SourceShareDir)) {
+    Copy-TreeMirror -Source $SourceShareDir -Destination $filesLink
+    try { & icacls.exe $filesLink /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
+    $shareCount = @(Get-ChildItem -LiteralPath $filesLink -Recurse -File -ErrorAction SilentlyContinue).Count
+    Write-Host "Provisioned OpenCode profile share folder from repo snapshot: $filesLink ($shareCount files; re-provisioned each RDP, never restored)"
+  } else {
+    New-Item -ItemType Directory -Force -Path $filesLink | Out-Null
+    Write-Host "WARNING: repo share snapshot not found at '$SourceShareDir'; created empty profile share folder: $filesLink"
+  }
 }
 
 # Remove any legacy VPN-era scheduled tasks/files.
 foreach ($oldTask in @("VPNGateAuto", "OpenCodeQuotaRecovery")) {
   try { Unregister-ScheduledTask -TaskName $oldTask -Confirm:$false -ErrorAction SilentlyContinue | Out-Null } catch {}
 }
-foreach ($stale in @("vpngate-pool.json", "vpngate.ovpn", "rdp-tunnel-ip.txt", "quota-recovery-state.json", "shutdown-request.json")) {
+foreach ($stale in @("proxy.env", "vpngate-pool.json", "vpngate.ovpn", "rdp-tunnel-ip.txt", "quota-recovery-state.json", "shutdown-request.json")) {
   try { Remove-Item -Force -LiteralPath (Join-Path $programDataDir $stale) -ErrorAction SilentlyContinue } catch {}
 }
 foreach ($staleProgramData in @("C:\ProgramData\vpngate.ovpn", "C:\ProgramData\vpngate-openvpn.log")) {
@@ -145,9 +184,10 @@ try { $rdpSid = (Get-LocalUser -Name $RdpUser -ErrorAction Stop).SID.Value } cat
 $cfgDir = Join-Path $userHome ".config\opencode"
 $stateDir = Join-Path $userHome ".local\state\opencode"
 $shareDir = Join-Path $userHome ".local\share\opencode"
+$shareFilesDir = Join-Path $shareDir "files"
 $downloadsDir = Join-Path $userHome "Downloads"
 $checkpointStateDir = Join-Path $programDataDir "checkpoint"
-New-Item -ItemType Directory -Force -Path $cfgDir, $stateDir, $shareDir, $downloadsDir, $checkpointStateDir | Out-Null
+New-Item -ItemType Directory -Force -Path $cfgDir, $stateDir, $shareDir, $shareFilesDir, $downloadsDir, $checkpointStateDir | Out-Null
 
 $config = [ordered]@{
   agent = $AgentNumber
@@ -168,6 +208,10 @@ $config = [ordered]@{
   opencodeDb = (Join-Path $shareDir "opencode.db")
   downloadsDir = [string]$downloadsDir
   model = "opencode/deepseek-v4.1-flash-free#max"
+  simpleTask = [string]$SimpleTask
+  noSkills = [bool]$NoSkills
+  noMcp = [bool]$NoMcp
+  reaSkillOnly = [bool]$ReaSkillOnly
 }
 $json = $config | ConvertTo-Json -Depth 5
 [IO.File]::WriteAllText($configPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
@@ -177,29 +221,6 @@ try {
   # PROJECT_TOKEN / DG_* into the service environment from this file.
   if ($rdpSid) { & icacls.exe $configPath /grant "*${rdpSid}:R" /Q | Out-Null }
 } catch {}
-
-# Egress proxy: the provider free-model quota is IP-based and Azure runner
-# egress IPs hit "Free usage limit reached". Route provider traffic through the
-# phone proxy over the Tailscale tailnet (joined by start-rdp.ps1); keep
-# GitHub/npm/PyPI/Tailscale traffic direct via NO_PROXY.
-$egressProxy = [string]$env:DG_EGRESS_PROXY
-if ([string]::IsNullOrWhiteSpace($egressProxy)) { $egressProxy = "http://100.115.60.107:18080" }
-$proxyEnvPath = Join-Path $programDataDir "proxy.env"
-$noProxyList = "127.0.0.1,localhost,github.com,api.github.com,raw.githubusercontent.com,objects.githubusercontent.com,codeload.github.com,npmjs.org,registry.npmjs.org,nodejs.org,pypi.org,files.pythonhosted.org,tailscale.com"
-$proxyLines = @(
-  "HTTPS_PROXY=$egressProxy",
-  "HTTP_PROXY=$egressProxy",
-  "https_proxy=$egressProxy",
-  "http_proxy=$egressProxy",
-  "NO_PROXY=$noProxyList",
-  "no_proxy=$noProxyList"
-)
-[IO.File]::WriteAllLines($proxyEnvPath, [string[]]$proxyLines, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
-try {
-  & icacls.exe $proxyEnvPath /inheritance:r /grant "*S-1-5-18:F" /grant "*S-1-5-32-544:F" /Q | Out-Null
-  if ($rdpSid) { & icacls.exe $proxyEnvPath /grant "*${rdpSid}:R" /Q | Out-Null }
-} catch {}
-Write-Host "Egress proxy configured (Tailscale phone proxy): $egressProxy"
 
 function Set-Prop {
   param($Object, [string]$Name, $Value)
@@ -225,9 +246,10 @@ function Set-FullOpenCodePermissions {
   if (-not $doc.PSObject.Properties['$schema']) {
     Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
   }
-  foreach ($extraName in @('mcp', 'instructions')) {
+  foreach ($extraName in @('instructions')) {
     if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
   }
+  if ($NoMcp -and $doc.PSObject.Properties['mcp']) { $doc.PSObject.Properties.Remove('mcp') }
   Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
   $rules = @(
     [pscustomobject]@{ action = "*"; resource = "*"; effect = "allow" },
@@ -290,51 +312,23 @@ $rdpCfg = Join-Path $cfgDir "opencode.json"
 if (-not (Test-Path -LiteralPath $rdpCfg)) {
   Copy-Item -LiteralPath $programDataCfg -Destination $rdpCfg -Force
 }
-foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
+foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-# Provision the assistant's shared skills only. The share folder/notes/memory is
-# read externally from repo\agent-kit\files and is never linked into the OpenCode
-# profile; OpenCode runtime/session/auth/cache state still starts fresh.
-Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir
+# Provision the assistant's MCP + shared skills, and copy the repo share snapshot
+# (agent-kit\files, synced from the coordinator phone) fresh into the profile at
+# %USERPROFILE%\.local\share\opencode\files (real local directory; not a junction
+# to the phone and never restored across replacement RDPs). OpenCode runtime/
+# session/auth/cache state also starts fresh.
+Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir -SourceShareDir $resolvedShareSourceDir
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
 }
 foreach ($cliCfg in @((Join-Path $programDataDir "cli.json"), (Join-Path $cfgDir "cli.json"))) {
   Set-AutoAcceptCliConfig -ConfigPath $cliCfg
 }
-
-# Diagnostic: tiny standalone free-model call as runneradmin on this exact runner
-# VM/IP, before the RDP service is started. Tells IP-level free-limit apart from
-# RDP-profile/service/session issues (timestamped in the workflow log).
-try {
-  $canaryExe = @(
-    "C:\npm\prefix\node_modules\@opencode\cli\bin\opencode.exe",
-    "C:\npm\prefix\opencode.exe"
-  ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-  if ($canaryExe) {
-    $canaryDir = Join-Path $programDataDir "canary"
-    New-Item -ItemType Directory -Force -Path $canaryDir | Out-Null
-    $cOut = Join-Path $canaryDir "setup-canary.out"
-    $cErr = Join-Path $canaryDir "setup-canary.err"
-    Remove-Item $cOut, $cErr -Force -ErrorAction SilentlyContinue
-    $sw = [Diagnostics.Stopwatch]::StartNew()
-    $cp = Start-Process -FilePath $canaryExe -ArgumentList @("run","--standalone","--model","opencode/deepseek-v4.1-flash-free#max","Reply with exactly: SETUP_CANARY_OK") -WorkingDirectory $canaryDir -NoNewWindow -PassThru -RedirectStandardOutput $cOut -RedirectStandardError $cErr
-    $cDone = $cp.WaitForExit(30000)
-    if (-not $cDone) { try { $cp.Kill($true) } catch {} }
-    $cSec = [math]::Round($sw.Elapsed.TotalSeconds, 1)
-    $cOutText = ""
-    if (Test-Path -LiteralPath $cOut) { $cOutText = (((Get-Content -Raw -LiteralPath $cOut -ErrorAction SilentlyContinue) -replace "\x1b\[[0-9;]*[A-Za-z]","") -replace "\s+"," ").Trim() }
-    $cErrText = ""
-    if (Test-Path -LiteralPath $cErr) { $cErrText = (((Get-Content -Raw -LiteralPath $cErr -ErrorAction SilentlyContinue) -replace "\x1b\[[0-9;]*[A-Za-z]","") -replace "\s+"," ").Trim() }
-    if ($cOutText.Length -gt 160) { $cOutText = $cOutText.Substring(0,160) }
-    if ($cErrText.Length -gt 220) { $cErrText = $cErrText.Substring(0,220) }
-    Write-Host "Setup standalone canary done=$cDone sec=$cSec OUT=$cOutText ERR=$cErrText"
-  } else {
-    Write-Host "Setup standalone canary: opencode.exe not found"
-  }
-} catch {
-  Write-Host "Setup standalone canary error: $($_.Exception.Message)"
+if ($NoMcp) {
+  Write-Host "NoMcp mode: removed/disabled MCP config in ProgramData and RDP profile opencode.json"
 }
 if ($rdpSid) {
   try { & icacls.exe $userHome /grant "*${rdpSid}:(OI)(CI)M" /T /Q | Out-Null } catch {}
@@ -355,22 +349,6 @@ function Write-SvcLog {
     Add-Content -LiteralPath $logPath -Value ("$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Message") -Encoding UTF8
   } catch {}
 }
-# Load egress proxy env into the OpenCode service process so provider calls
-# use the phone Tailscale proxy (NO_PROXY keeps GitHub/npm/PyPI direct). Every
-# agent shell spawned by the service inherits these variables.
-try {
-  $pxFile = "C:\ProgramData\opencode\proxy.env"
-  if (Test-Path -LiteralPath $pxFile) {
-    Get-Content -LiteralPath $pxFile | ForEach-Object {
-      if ($_ -match '^([A-Za-z_][A-Za-z0-9_]*)=(.*)$') {
-        [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
-      }
-    }
-    Write-SvcLog ("proxy env loaded: HTTPS_PROXY set=" + [bool]$env:HTTPS_PROXY)
-  } else {
-    Write-SvcLog "proxy.env not found; provider traffic will use direct egress"
-  }
-} catch { Write-SvcLog "proxy env load error: $($_.Exception.Message)" }
 Write-SvcLog "service start task begin user=$env:USERNAME profile=$env:USERPROFILE pid=$PID"
 $exe = $null
 foreach ($c in @(
@@ -410,34 +388,39 @@ try {
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
 # Refresh fresh minimal config from ProgramData (single source of truth) and
-# redeploy the bundled skills. The share folder/notes/memory is read externally
-# from repo\agent-kit\files, never linked into the OpenCode profile. Never restore
-# OpenCode DB/session/auth/cache state: every RDP installs OpenCode fresh.
+# redeploy the bundled skills. The profile share folder under
+# %USERPROFILE%\.local\share\opencode\files is a real local copy provisioned
+# from the repo agent-kit\files snapshot by install/setup (not restored). Never
+# restore OpenCode DB/session/auth/cache state: every RDP installs OpenCode fresh.
 try {
   $pd = "C:\ProgramData\opencode"
   $cfgDir = Join-Path $env:USERPROFILE ".config\opencode"
   $shareDir = Join-Path $env:USERPROFILE ".local\share\opencode"
+  $filesDir = Join-Path $shareDir "files"
   $stateDir = Join-Path $env:USERPROFILE ".local\state\opencode"
   New-Item -ItemType Directory -Force -Path $cfgDir, $shareDir, $stateDir, (Join-Path $env:USERPROFILE "Downloads") | Out-Null
   foreach ($name in @("opencode.json", "cli.json")) {
     $src = Join-Path $pd $name
     if (Test-Path -LiteralPath $src) { Copy-Item -Force -LiteralPath $src -Destination (Join-Path $cfgDir $name) }
   }
-  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $pd "AGENTS.md"), (Join-Path $pd "skills"))) {
+  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $pd "AGENTS.md"))) {
     if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
   }
-  $skillsSrc = Join-Path $workDir "skills"
+  $skillsSrc = Join-Path $pd "skills"
   $skillsDst = Join-Path $cfgDir "skills"
   if (Test-Path -LiteralPath $skillsSrc) {
     New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
     & robocopy.exe $skillsSrc $skillsDst /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
   }
-  $filesLink = Join-Path $shareDir "files"
-  $existingFiles = Get-Item -LiteralPath $filesLink -Force -ErrorAction SilentlyContinue
+  $existingFiles = Get-Item -LiteralPath $filesDir -Force -ErrorAction SilentlyContinue
   if ($existingFiles -and (($existingFiles.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
-    cmd.exe /c rmdir "$filesLink" | Out-Null
+    cmd.exe /c rmdir "$filesDir" | Out-Null
+    $existingFiles = $null
   }
-  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills; share folder read externally from repo\agent-kit\files (no profile files link); OpenCode runtime stays fresh"
+  if (-not (Test-Path -LiteralPath $filesDir)) {
+    New-Item -ItemType Directory -Force -Path $filesDir | Out-Null
+  }
+  Write-SvcLog "profile config refreshed from ProgramData (MCP) + skills from ProgramData\skills; profile share folder $filesDir (provisioned from repo agent-kit\files snapshot; re-provisioned each RDP, never restored); OpenCode runtime stays fresh"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {
@@ -619,7 +602,18 @@ for ($i = 0; $i -lt 45; $i++) {
 Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
-Write-Host "Legacy VPN automation removed; board watchdog installed and started (scheduled task $taskName; egress proxy over Tailscale)."
+if ($SimpleTask) {
+  if ($ReaSkillOnly) {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (REA MCP + REA skill only, no shared skills; no checkpoint restore/board/repo task setup)."
+  } elseif ($NoSkills -and $NoMcp) {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (OpenCode only: no skills, no MCP; no checkpoint restore/board/repo task setup)."
+  } elseif ($NoSkills) {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (MCP only, no skills; no checkpoint restore/board/repo task setup)."
+  } else {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (skills + MCP only; no checkpoint restore/board/repo task setup)."
+  }
+}
+Write-Host "Legacy VPN automation removed; watchdog installed and started (scheduled task $taskName)."
 Write-Host "Service start task: $startTaskName (registered=$registered, service.json=$svcReady)"
 Write-Host "Watchdog script: $watchdogDest"
 Write-Host "Checkpoint helper: $checkpointDest"

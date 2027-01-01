@@ -13,7 +13,8 @@ param([switch]$FunctionsOnly)
 #   the OpenCodeServiceRestart scheduled task, then creates the fresh session and
 #   sends the task prompt (or handles a completed assignment). Never prompts first.
 # - On free-limit: records diagnostics and ALWAYS checkpoints, dispatches a brand-new
-#   replacement RDP run for the same agent + runner image, and shuts this RDP down.
+#   replacement RDP run for the same agent + runner image, and requests shutdown of
+#   this RDP 2 minutes after the limit is detected (replacement dispatch stays immediate).
 #   No replacement cap and no parking/waiting on the limited RDP; if dispatch fails
 #   transiently it retries dispatch (never waits for provider quota on the old VM).
 #   (Never sends a synthetic "complete" prompt to a limited session: it only adds a
@@ -22,21 +23,31 @@ param([switch]$FunctionsOnly)
 #   progress (current-task sans session pointer, progress notes) + AGENTS.md/kit helpers.
 #   It NEVER restores OpenCode runtime state, the share folder, diagnostics or downloads:
 #   every RDP installs OpenCode fresh + fresh session.
-# - Session transcript (season) is saved externally to the canonical repo
-#   seasons/agent-<N>/latest.md + .json on branch agent-<N>/session-log before
-#   every replacement/restart, and fetched into .agent/session-log/latest.md on
-#   a new RDP. It is NEVER injected into the OpenCode DB/session; agents read it
-#   externally.
-# - Share folder/memory is read externally from the canonical repo checkout at
-#   repo\agent-kit\files; it is NEVER linked/injected into the OpenCode profile.
+# - Session transcripts (seasons) are saved externally to the canonical repo on
+#   branch agent-<N>/session-log before every replacement/restart: each season
+#   becomes seasons/agent-<N>/history/<season-id>.md + .json, the branch keeps
+#   all previous seasons (normal fast-forward commits, never orphan force-push),
+#   and latest.md + .json + history/index.json point at the newest. On a new RDP
+#   the watchdog fetches latest + all previous seasons into .agent/session-log/
+#   (latest.md/.json + history/). List/read with session_archive.py list|read.
+#   It is NEVER injected into the OpenCode DB/session; agents read it externally.
+# - Share folder snapshot is synced from the coordinator phone into the repo at
+#   agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into
+#   %USERPROFILE%\.local\share\opencode\files on every RDP (real local copy;
+#   never restored into a replacement RDP).
 # - On a new RDP after checkpoint restore: any legacy restored session that is already
 #   at the free limit is removed (API DELETE) and a fresh session is started on this RDP.
 # - A restored task whose old session does not exist starts a fresh session at once
 #   (stale wait windows from a previous RDP are discarded).
-# - Before the 350-minute workflow limit, checkpoints + dispatches replacement + shuts down.
+# - Before the 350-minute workflow limit, checkpoints + dispatches replacement + requests
+#   shutdown 2 minutes after the time limit is detected.
 # - When no work exists yet, waits on standby and polls the board so new tasks are picked up.
 # - When every board task is done, shuts down cleanly. Removes restored limited sessions
 #   on a new RDP and starts a fresh session there.
+# - Optional simple-task mode (runner-config simpleTask, e.g. "test"): provisions a
+#   fresh session with the configured skills/MCP, sends the simple prompt, and skips repo clone,
+#   session archive fetch, checkpoint save, and board/task logic. Free-limit replacement
+#   and the 2-minute shutdown grace still apply.
 
 $ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"
@@ -50,6 +61,7 @@ $script:PollSeconds = 8
 $script:ProbeWaitSeconds = 18
 $script:CheckpointIntervalSeconds = 120
 $script:BoardPollSeconds = 12
+$script:ShutdownGraceSeconds = 120
 $script:WorkDir = "C:\dgps4-a1"
 $script:RepoDir = "C:\dgps4-a1\repo"
 $script:BinDir = "C:\dgps4-a1\bin"
@@ -429,10 +441,12 @@ function Invoke-CheckpointSave {
 function Invoke-SessionArchive {
   param([string]$Reason = "restart", [switch]$Fetch, [string]$SessionId = "", [int]$Retries = 2)
   # Save the current OpenCode session transcript (season) to the canonical repo
-  # seasons/agent-<N>/latest.md (branch agent-<N>/session-log) before
-  # replacement/restart, or fetch that repo archive into
-  # .agent/session-log/latest.md on a fresh RDP. Never injects the session into
-  # OpenCode's DB: agents read the external markdown file instead.
+  # under seasons/agent-<N>/history/<season-id>.md + .json (plus latest.md/.json
+  # and history/index.json) on branch agent-<N>/session-log before
+  # replacement/restart, or fetch latest + all previous seasons from that repo
+  # archive into .agent/session-log/ on a fresh RDP. Never injects the session
+  # into OpenCode's DB: agents read the external files and can list/read any
+  # previous season with session_archive.py list|read.
   $python = [string]$script:Cfg.pythonExe
   $scriptPath = Join-Path $script:BinDir "session_archive.py"
   if (-not (Test-Path -LiteralPath $scriptPath)) {
@@ -555,16 +569,28 @@ function Request-ReplacementRun {
 }
 
 function Request-Shutdown {
-  param([string]$Reason)
+  param([string]$Reason, [int]$GraceSeconds = 0, [string]$GraceFrom = "")
+  $nowUtc = (Get-Date).ToUniversalTime()
+  $notBeforeUtc = $nowUtc
+  if ($GraceSeconds -gt 0) {
+    $baseUtc = $nowUtc
+    if ($GraceFrom) {
+      try { $baseUtc = [datetime]::Parse($GraceFrom).ToUniversalTime() } catch { $baseUtc = $nowUtc }
+    }
+    $candidate = $baseUtc.AddSeconds($GraceSeconds)
+    if ($candidate -gt $nowUtc) { $notBeforeUtc = $candidate }
+  }
   $doc = @{
     reason = $Reason
     agent = $script:AgentNumber
     agentName = $script:AgentName
     runId = [string]$script:Cfg.runId
-    at = (Get-Date).ToUniversalTime().ToString("o")
+    at = $nowUtc.ToString("o")
+    notBefore = $notBeforeUtc.ToString("o")
+    graceSeconds = $GraceSeconds
   }
   [void](Write-JsonFile -Path $script:ShutdownRequestPath -Object $doc)
-  Write-Log "Shutdown requested for agent-$($script:AgentNumber): $Reason"
+  Write-Log "Shutdown requested for agent-$($script:AgentNumber): $Reason (grace=$($GraceSeconds)s, notBefore=$($notBeforeUtc.ToString('o')))"
 }
 
 function Get-MessageList {
@@ -716,49 +742,6 @@ function Get-LimitRetryAfterMs {
   return $ms
 }
 
-function Get-EgressProxyEndpoint {
-  # Parse the configured egress proxy (proxy.env written by setup-agent-automation).
-  $px = Join-Path $script:ProgramDataDir "proxy.env"
-  if (-not (Test-Path -LiteralPath $px)) { return "" }
-  $val = ""
-  try {
-    foreach ($line in (Get-Content -LiteralPath $px -ErrorAction Stop)) {
-      if ($line -match '^\s*(?:HTTPS_PROXY|https_proxy|HTTP_PROXY|http_proxy)\s*=\s*(\S+)\s*$') { $val = $Matches[1]; break }
-    }
-  } catch {}
-  if (-not $val) { return "" }
-  try {
-    $u = [Uri]$val
-    if ($u.Host -and $u.Port -gt 0) { return ("{0}:{1}" -f $u.Host, $u.Port) }
-    return [string]$u.Host
-  } catch { return "" }
-}
-
-function Test-TcpEndpointQuick {
-  param([string]$Endpoint, [int]$TimeoutMs = 3000)
-  if (-not $Endpoint) { return $false }
-  $hostPart = $Endpoint
-  $port = 0
-  $idx = $Endpoint.LastIndexOf(":")
-  if ($idx -gt 0) {
-    $hostPart = $Endpoint.Substring(0, $idx)
-    [void][int]::TryParse($Endpoint.Substring($idx + 1), [ref]$port)
-  }
-  if (-not $port) { $port = 80 }
-  $client = $null
-  try {
-    $client = New-Object System.Net.Sockets.TcpClient
-    $iar = $client.BeginConnect($hostPart, $port, $null, $null)
-    if (-not $iar.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) { return $false }
-    $client.EndConnect($iar)
-    return $true
-  } catch {
-    return $false
-  } finally {
-    try { if ($client) { $client.Close() } } catch {}
-  }
-}
-
 function Invoke-FreeLimitReplaceOrWait {
   param($Svc, $State, $Entry, [string]$Fingerprint, [string]$SessionId, [long]$LimitRetryAfterMs)
   # User directive 2026-12-31: every provider free-limit hit gets a NEW RDP for
@@ -781,16 +764,20 @@ function Invoke-FreeLimitReplaceOrWait {
   if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($SessionId) }
   $State.shutdownRequested = $false
   Save-WatchdogState -State $State
-  Write-Log "Free-limit on session $SessionId; saving session transcript to repo, checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
-  [void](Invoke-SessionArchive -Reason "free_limit_replace" -SessionId $SessionId -Retries 2)
-  [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
+  if ($script:SimpleMode) {
+    Write-Log "Free-limit on session $SessionId; simple-task mode ($($script:SimpleDetail), no restore/checkpoint) - dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+  } else {
+    Write-Log "Free-limit on session $SessionId; saving session transcript to repo, checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+    [void](Invoke-SessionArchive -Reason "free_limit_replace" -SessionId $SessionId -Retries 2)
+    [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
+  }
   $dispatched = Request-ReplacementRun
   if ($dispatched) {
     $Entry.status = "replacement_requested"
     $State.handledErrors[$Fingerprint] = $Entry
     $State.shutdownRequested = $true
     Save-WatchdogState -State $State
-    Request-Shutdown -Reason "free_limit_replace"
+    Request-Shutdown -Reason "free_limit_replace" -GraceSeconds $script:ShutdownGraceSeconds -GraceFrom ([string]$Entry.at)
     $script:StopWatchdog = $true
     return $true
   }
@@ -1136,10 +1123,10 @@ function Write-TaskMarkdown {
 ## Shared skills, notes, memory and progress
 
 - Shared skills (auto-loaded): `%USERPROFILE%\.config\opencode\skills\` - read the relevant `SKILL.md` first (`ps4-fleet`, `faithful-reconstruction`, `session-continuity`, `task-progress`, `monitor-agents`, `ios-port-playbook`, `user-instructions-first`).
-- Share folder / notes-memory baseline is read externally from the repo checkout: `repo\agent-kit\files\` (`memory\ACTIVE_TASK.md`, `memory\projects\...\status.md`, `docs\`, `scripts\`). It is NOT linked/injected into OpenCode's profile and is NOT restored; treat it as a read-only baseline.
-- Previous-session transcript (your season) is saved externally in the canonical repo at `seasons/agent-<N>/latest.md` + `.json` (archive branch `agent-<N>/session-log`) before restart/replacement and fetched to `.agent\session-log\latest.md` + `.json` on a new RDP. Read it directly if present and relevant (NOT injected into OpenCode and NOT restored).
+- Share folder / notes-memory baseline is synced from the coordinator phone into the repo at `agent-kit/files`, checked out at `repo\agent-kit\files\`, and copied fresh into `%USERPROFILE%\.local\share\opencode\files\` on this RDP (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). Treat it as reference; keep durable progress in `repo\` and `.agent\progress\`.
+- Previous-session transcripts (all your seasons, plural) are saved externally in the canonical repo under `seasons/agent-<N>/history/<season-id>.md` + `.json` with `history/index.json` and `latest.md` + `.json` (archive branch `agent-<N>/session-log`, previous seasons preserved, secrets redacted) before every restart/replacement. On a new RDP all seasons are fetched to `.agent\session-log\latest.md` + `.json` and `.agent\session-log\history\`; read them directly, or run `python bin\session_archive.py list --agent <N>` and `python bin\session_archive.py read --agent <N> --season <id|latest>` (NOT injected into OpenCode and NOT restored).
 - You may choose whatever OpenCode model you want for a task: write `{"providerID":"...","id":"...","variant":"..."}` to `.agent\model.json` (or `"provider/id"`), or switch models in the OpenCode TUI. The next watchdog-created session uses your selection; no approval needed.
-- Progress must survive a replacement RDP: push branches, keep changes in `repo\`, and write progress notes under `.agent\progress\` (restore allowlist also keeps `work\`, `repo\`, `AGENTS.md`/kit helpers and sanitized `.agent\current-task.json`). OpenCode session DB/chat history, share-folder files and diagnostics are not restored.
+- Progress must survive a replacement RDP: push branches, keep changes in `repo\`, and write progress notes under `.agent\progress\` (restore allowlist also keeps `work\`, `repo\`, `AGENTS.md`/kit helpers and sanitized `.agent\current-task.json`). OpenCode session DB/chat history, the local share-folder copy and diagnostics are not restored (the share snapshot is re-provisioned from the repo).
 
 ## Brief
 
@@ -1164,9 +1151,11 @@ function Write-TaskMarkdown {
 
 ## Team rules
 
+- BIG TEAM SPLIT FOR p93/p95: read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main and execute your assigned agent-number subtask row (6 squads; every agent has a concrete debug/review/compare-against-original-game deliverable). Announce in #p93/#p95, push exact evidence on your help-<task> branch, and take another unfinished row when done.
+- HELPERS MUST DEBUG + REVIEW + COMPARE AGAINST ORIGINAL GAME: every DG helper (including p93/p95) must debug the real recompile, cross-review owner/peer changes, and compare behavior, rendering, UI/scoring, audio/video, level/data, save-load and crash fixes against the original game cache (C:\dgps4-cache\original: exe dumps/pseudocode/xrefs, cooked data, WARP/original runtime traces, original media, goldens, p20 playthrough parity). Reproduce claims with real commands and push concrete bugs, mismatch lists, reviewed fixes and exact evidence on your help branch; never rubber-stamp packaging/gate checks or accept placeholders. Packaging/gate helpers are not exempt from original-game comparison.
 - WAVE 5: this is the REAL faithful reverse-engineered PS4 port using the original game assets and recovered original logic. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. No clean-room guesses, placeholders, stub assets or invented formulas presented as complete.
 - You own your Windows RDP: full local admin control AND you may edit any repo files on your assigned branch and deliver with `python bin\ps4-git.py deliver`. Install and use any tool or app you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, emulators, winget/choco/scoop, downloads, etc.) without asking permission; report exact versions/commands. Only limits: no iOS port, no original binaries/raw media or secrets in git, no main/force-push, no new repos/PRs.
-- ALL 60 AGENTS WORK DRUNKEN GODDESS REFLUX recompile/final build (Wave 5); Taming work is paused. Pick your own tasks from the board, coordinate in chat, and assign/trade tasks or concrete subtasks with other RDP agents. If a task keeps hitting provider time limits or is long, split it into smaller subtasks across multiple agents (request-help/offer-help, board helper refs, chat/DMs) instead of looping on one RDP.
+- COMPLETE THE RECOMPILE NOW: ALL 60 AGENTS WORK DRUNKEN GODDESS REFLUX PS4 recompile/final build (Wave 5); finish every remaining DG board task/helper (including p93 single-file PKG and p95 final release gate), fix the user's PS4 crash in the final build, and do not stop until the final verified package is delivered. Taming work stays paused until DG final build is done. Pick your own tasks from the board, coordinate in chat, and assign/trade tasks or concrete subtasks with other RDP agents. If a task keeps hitting provider time limits or is long, split it into smaller subtasks across multiple agents (request-help/offer-help, board helper refs, chat/DMs) instead of looping on one RDP.
 - URGENT USER CRASH REPORT (relay to everyone): the user tested the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) on PS4 and it keeps giving a crash error. Diagnose the exact crash cause and make sure it is fixed and verified in the final version. Do not mark the final package done until this crash error is fixed/verified.
 - Self-organize: pick your role from the role catalog, introduce yourself in fleet chat (python bin\fleet-talk.py say "role/status" --thread roster), read chat and DMs at start and between milestones (read --to-me), talk to peers in task threads or by DM, request/offer help, propose/split tasks. Use `ssh agent-<M>` for live peer help and to inspect/fix/unblock a stuck or limited peer RDP or OpenCode (restart/replace service or session, clear limit state, restart watchdog, or arrange a replacement RDP).
 - Provider free limit: the watchdog automatically checkpoints durable progress (repo branches + repo/work + .agent progress/current-task) and dispatches a brand-new RDP for this agent; keep durable progress in git, repo\ and .agent\progress\ so the fresh session resumes immediately.
@@ -1225,11 +1214,11 @@ function Start-BoardTaskSession {
     return "retry"
   }
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
-  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is read externally from the repo at repo\agent-kit\files (memory\ACTIVE_TASK.md, projects\..., docs\, scripts\) - NOT linked/injected into OpenCode and NOT restored. Your session season is saved externally to the repo at seasons\agent-<N>\latest.md + .json (archive branch agent-<N>/session-log) before restarts and fetched to .agent\session-log\latest.md on a new RDP: read that file directly at startup if present and relevant (NOT injected into OpenCode's session DB); current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. ALL 60 agents work Drunken Goddess Reflux recompile/final build (Wave 5); Taming paused. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves the session transcript to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
+  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
   if ([bool]$Task.helper) {
-    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work." + $teamNote
+    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp." + $teamNote
   } else {
-    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)." + $teamNote
+    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Split concrete debug/review/compare-against-original-game subtasks to your helpers per docs/ps4/P93_P95_BIG_TEAM_SPLIT.md. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)." + $teamNote
   }
   # Visible freshness marker: the restored task prompt is otherwise identical on
   # every fresh RDP, which makes a new session look like the old transcript.
@@ -1345,6 +1334,35 @@ function Initialize-BoardSession {
   $newTask = New-BoardTaskRecord -TaskObj $n.Task -Action $n.Action
   Write-Log "Board assigned task $($newTask.taskId) to agent-$($script:AgentNumber) (action=$($n.Action), helper=$([bool]$newTask.helper), branch=$($newTask.branch))"
   return (Start-BoardTaskSession -Svc $Svc -State $State -Task $newTask)
+}
+
+function Initialize-SimpleSession {
+  param($Svc, $State)
+  # Minimal MCP-only (no skills) test mode: no board/task/repo/checkpoint state,
+  # just a fresh OpenCode session with the configured simple prompt.
+  $mode = "build"
+  $selectedModel = Get-OpenCodeModelSelection
+  $modelLabel = Get-OpenCodeModelLabel -Selection $selectedModel
+  $sid = ""
+  try {
+    $newSession = New-OpenCodeSession -Svc $Svc -AgentMode $mode
+    $sid = [string]$newSession.id
+    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), simpleTask=$($script:SimpleTask), mode=$mode, model=$modelLabel, $($script:SimpleDetail))"
+    [void](Write-JsonFile -Path $script:SessionPath -Object @{ sessionId = $sid; createdAt = (Get-Date).ToUniversalTime().ToString("o"); runId = [string]$script:Cfg.runId; model = $modelLabel; agent = $mode; taskId = "simple-test" })
+  } catch {
+    Write-Log "Session create failed: $($_.Exception.Message)"
+    return "retry"
+  }
+  Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
+  try {
+    $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text $script:SimpleTask
+    Write-Log "Sent simple task prompt to session $sid (prompt=$($script:SimpleTask), $($script:SimpleDetail); no restore)"
+  } catch {
+    Write-Log "Sending simple task prompt to session $sid failed: $($_.Exception.Message)"
+    return "retry"
+  }
+  $script:CurrentSessionId = $sid
+  return "started"
 }
 
 function Get-BoardAllDone {
@@ -1534,9 +1552,18 @@ $script:JobLimitMinutes = 350
 $script:JobLimitMarginMinutes = 12
 $script:RepoReady = $false
 $script:SessionArchiveFetched = $false
-$script:EgressProxyReady = $false
-$script:EgressProxyWaitDeadline = (Get-Date).AddSeconds(300)
-$script:EgressProxyWaitLog = [DateTime]::MinValue
+$script:SimpleTask = ""
+if ($script:Cfg.ContainsKey("simpleTask") -and $script:Cfg["simpleTask"]) {
+  $script:SimpleTask = ([string]$script:Cfg["simpleTask"]).Trim()
+}
+$script:SimpleMode = [bool]$script:SimpleTask
+$script:SimpleDisableParts = @()
+if ($script:Cfg.ContainsKey("noSkills") -and [bool]$script:Cfg["noSkills"]) { $script:SimpleDisableParts += "no skills" }
+elseif ($script:Cfg.ContainsKey("reaSkillOnly") -and [bool]$script:Cfg["reaSkillOnly"]) { $script:SimpleDisableParts += "REA skill only" }
+else { $script:SimpleDisableParts += "skills enabled" }
+if ($script:Cfg.ContainsKey("noMcp") -and [bool]$script:Cfg["noMcp"]) { $script:SimpleDisableParts += "no MCP" }
+else { $script:SimpleDisableParts += "MCP enabled" }
+$script:SimpleDetail = ($script:SimpleDisableParts -join ", ")
 
 if (-not (Test-Path -LiteralPath $script:AgentDir)) {
   New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null
@@ -1553,7 +1580,9 @@ if (Test-Path -LiteralPath $script:ShutdownRequestPath) {
 }
 $state = Load-WatchdogState
 $startupModelLabel = Get-OpenCodeModelLabel -Selection (Get-OpenCodeModelSelection)
-Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=$startupModelLabel, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo))."
+$modeLabel = "board"
+if ($script:SimpleMode) { $modeLabel = "simpleTask=" + $script:SimpleTask + " (" + $script:SimpleDetail + ", no restore)" }
+Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=$startupModelLabel, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo), mode=$modeLabel)."
 
 function Start-OpenCodeServiceTask {
   try {
@@ -1579,25 +1608,35 @@ while (-not $script:StopWatchdog) {
       continue
     }
     if (((Get-Date) - $script:StartedAt).TotalMinutes -ge ($script:JobLimitMinutes - $script:JobLimitMarginMinutes)) {
-      Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); saving session archive + checkpoint and dispatching replacement RDP for agent-$($script:AgentNumber)."
-      [void](Invoke-SessionArchive -Reason "job_time_limit" -Retries 2)
-      [void](Invoke-CheckpointSave -Reason "job_time_limit" -Retries 2)
+      if ($script:SimpleMode) {
+        Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); simple-task mode ($($script:SimpleDetail), no archive/checkpoint) - dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
+      } else {
+        Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); saving session archive + checkpoint and dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
+        [void](Invoke-SessionArchive -Reason "job_time_limit" -Retries 2)
+        [void](Invoke-CheckpointSave -Reason "job_time_limit" -Retries 2)
+      }
       [void](Request-ReplacementRun)
-      Request-Shutdown -Reason "job_time_limit"
+      Request-Shutdown -Reason "job_time_limit" -GraceSeconds $script:ShutdownGraceSeconds
       $script:StopWatchdog = $true
       break
     }
-    if (-not $script:RepoReady) {
-      $script:RepoReady = Initialize-BoardRepo
+    if (-not $script:SimpleMode) {
       if (-not $script:RepoReady) {
-        Start-Sleep -Seconds $script:PollSeconds
-        continue
+        $script:RepoReady = Initialize-BoardRepo
+        if (-not $script:RepoReady) {
+          Start-Sleep -Seconds $script:PollSeconds
+          continue
+        }
       }
-    }
-    if (-not $script:SessionArchiveFetched) {
-      # External session continuity: fetch the archived season from repo
-      # seasons/ into workspace .agent/session-log; never inject into OpenCode DB.
-      $script:SessionArchiveFetched = [bool](Invoke-SessionArchive -Reason "startup_fetch" -Fetch)
+      if (-not $script:SessionArchiveFetched) {
+        # External session continuity: fetch latest + all previous seasons from
+        # repo seasons/agent-<N>/history/ into workspace .agent/session-log/
+        # (latest.md/.json + history/); never inject into OpenCode DB.
+        $script:SessionArchiveFetched = [bool](Invoke-SessionArchive -Reason "startup_fetch" -Fetch)
+      }
+    } else {
+      $script:RepoReady = $true
+      $script:SessionArchiveFetched = $true
     }
     $svc = Get-OpenCodeService
     if (-not $svc) {
@@ -1606,11 +1645,13 @@ while (-not $script:StopWatchdog) {
         $serviceMissingSince = $now
         Write-Log "OpenCode service not found yet; waiting..."
       } elseif (($now - $serviceMissingSince).TotalSeconds -ge 240) {
-        Write-Log "OpenCode service missing for 240s; saving session archive + checkpoint and dispatching a replacement RDP."
+        Write-Log "OpenCode service missing for 240s; dispatching a replacement RDP."
         $State.shutdownRequested = $true
         Save-WatchdogState -State $State
-        [void](Invoke-SessionArchive -Reason "service_missing" -Retries 1)
-        [void](Invoke-CheckpointSave -Reason "service_missing" -Retries 1)
+        if (-not $script:SimpleMode) {
+          [void](Invoke-SessionArchive -Reason "service_missing" -Retries 1)
+          [void](Invoke-CheckpointSave -Reason "service_missing" -Retries 1)
+        }
         [void](Request-ReplacementRun)
         Request-Shutdown -Reason "service_missing"
         $script:StopWatchdog = $true
@@ -1634,30 +1675,6 @@ while (-not $script:StopWatchdog) {
       continue
     }
 
-    if (-not $script:EgressProxyReady) {
-      # The workflow starts this watchdog right before the start-rdp step joins
-      # the Tailscale tailnet. Wait for the phone egress proxy to become
-      # reachable before opening a session so the first provider call does not
-      # hit the Azure egress free-limit / proxy connection failure.
-      $pxEndpoint = Get-EgressProxyEndpoint
-      if (-not $pxEndpoint) {
-        $script:EgressProxyReady = $true
-      } elseif (Test-TcpEndpointQuick -Endpoint $pxEndpoint -TimeoutMs 3000) {
-        $script:EgressProxyReady = $true
-        Write-Log "Egress proxy $pxEndpoint is reachable over Tailscale; continuing with session/task setup."
-      } elseif ((Get-Date) -ge $script:EgressProxyWaitDeadline) {
-        $script:EgressProxyReady = $true
-        Write-Log "WARNING: egress proxy $pxEndpoint still unreachable after 300s; continuing (direct egress fallback)."
-      } else {
-        if (((Get-Date) - $script:EgressProxyWaitLog).TotalSeconds -ge 15) {
-          $script:EgressProxyWaitLog = Get-Date
-          Write-Log "Waiting for egress proxy $pxEndpoint over Tailscale before opening a session (Tailscale join runs in the next workflow step)."
-        }
-        Start-Sleep -Seconds $script:PollSeconds
-        continue
-      }
-    }
-
     if (-not $script:CleanedRestoredSessions) {
       $script:CleanedRestoredSessions = $true
       [void](Remove-LimitedRestoredSessions -Svc $svc -State $state)
@@ -1667,27 +1684,40 @@ while (-not $script:StopWatchdog) {
     Approve-PendingPermissions -Svc $svc -Sessions $sessions
 
     if (-not $script:Initialized) {
-      $res = Initialize-BoardSession -Svc $svc -State $state
-      if ($res -eq "wait") {
-        $script:Initialized = $true
-        $script:WaitingForWork = $true
-        $script:LastBoardPoll = Get-Date
-        Write-Log "Watchdog initialized on standby: no board work available yet."
-      } elseif ($res -eq "started") {
-        $script:Initialized = $true
-        $script:WaitingForWork = $false
-        $lastCheckpoint = Get-Date
-        Write-Log "Watchdog initialized with active task."
+      if ($script:SimpleMode) {
+        $res = Initialize-SimpleSession -Svc $svc -State $state
+        if ($res -eq "started") {
+          $script:Initialized = $true
+          $script:WaitingForWork = $false
+          $lastCheckpoint = Get-Date
+          Write-Log "Watchdog initialized with simple task prompt '$($script:SimpleTask)' ($($script:SimpleDetail); no restore)."
+        } else {
+          Start-Sleep -Seconds $script:PollSeconds
+          continue
+        }
       } else {
-        Start-Sleep -Seconds $script:PollSeconds
-        continue
+        $res = Initialize-BoardSession -Svc $svc -State $state
+        if ($res -eq "wait") {
+          $script:Initialized = $true
+          $script:WaitingForWork = $true
+          $script:LastBoardPoll = Get-Date
+          Write-Log "Watchdog initialized on standby: no board work available yet."
+        } elseif ($res -eq "started") {
+          $script:Initialized = $true
+          $script:WaitingForWork = $false
+          $lastCheckpoint = Get-Date
+          Write-Log "Watchdog initialized with active task."
+        } else {
+          Start-Sleep -Seconds $script:PollSeconds
+          continue
+        }
       }
     }
 
     # If a free-limit wait window elapsed during this run and the limited session
     # disappeared (failed sessions may not persist), start a fresh session on
     # this same RDP and resume the owned task instead of probing a 404 session.
-    if ($script:Initialized -and -not $script:WaitingForWork) {
+    if ($script:Initialized -and -not $script:WaitingForWork -and -not $script:SimpleMode) {
       $curSid = [string]$script:CurrentSessionId
       if ($curSid -and $State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($curSid)) {
         $waitEntry = $State.sessionWaits[$curSid]
@@ -1757,11 +1787,13 @@ while (-not $script:StopWatchdog) {
       }
     }
 
-    Invoke-TaskCompletionCheck -Svc $svc -State $state
+    if (-not $script:SimpleMode) {
+      Invoke-TaskCompletionCheck -Svc $svc -State $state
 
-    if (((Get-Date) - $lastCheckpoint).TotalSeconds -ge $script:CheckpointIntervalSeconds) {
-      [void](Invoke-CheckpointSave -Reason "periodic" -Retries 1)
-      $lastCheckpoint = Get-Date
+      if (((Get-Date) - $lastCheckpoint).TotalSeconds -ge $script:CheckpointIntervalSeconds) {
+        [void](Invoke-CheckpointSave -Reason "periodic" -Retries 1)
+        $lastCheckpoint = Get-Date
+      }
     }
 
     foreach ($dictName in @("handledErrors", "handledCompletions")) {

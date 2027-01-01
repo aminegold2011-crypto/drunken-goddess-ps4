@@ -11,6 +11,11 @@ the shipping Windows UE 5.8 build to PS4, with the **original assets** and
 `docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
 No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
 
+**COMPLETE THE RECOMPILE NOW:** finish every remaining Drunken Goddess Reflux PS4
+recompile/final-build board task/helper (single-file PKG, final release gate, the
+user's PS4 crash fix) and do not stop until the final verified package is delivered.
+Taming stays paused until DG is complete.
+
 ## You have full control of your RDP
 
 You are local admin on your Windows RDP VM and may install/use **any tool or
@@ -23,9 +28,12 @@ media/secrets; never push to main/force-push; no new repos/PRs/external accounts
 If you hit the provider free limit, the watchdog saves the session transcript to
 the repo, checkpoints durable progress and automatically dispatches a brand-new
 RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
-session season at `.agent\session-log\latest.md`, saved externally in repo `seasons\agent-<N>\latest.md`
-on archive branch `agent-<N>/session-log`); keep progress in git branches,
-`repo\agent-kit\files\memory\` (read-only share baseline) and `.agent\progress\`.
+session seasons at `.agent\session-log\latest.md` + `.agent\session-log\history\`, saved
+externally under `seasons\agent-<N>\history\<season-id>.md` + `.json` with `history\index.json` and `latest.md`
+on archive branch `agent-<N>/session-log`; every previous season is preserved in the
+repo). List/read previous seasons with `python bin\session_archive.py list --agent <N>`
+and `python bin\session_archive.py read --agent <N> --season <id|latest>`; keep progress in git branches,
+`repo\agent-kit\files\memory\` / `%USERPROFILE%\.local\share\opencode\files\memory\` (repo share snapshot copied fresh into each RDP; local changes not restored) and `.agent\progress\`.
 You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
 tasks from the board, split long or time-limited tasks, and assign concrete
 subtasks to peer RDP agents.
@@ -64,6 +72,21 @@ this crash error is fixed/verified.
   you as HELPER on an active task (all 60 agents on the remaining DG slices; explicit
   `request-help` first). Owners must request help on big/slow tasks and split concrete
   subtasks in the task thread; helpers deliver `helper-progress` / `helper-done`.
+- **Helpers must debug, review, and compare against the original game:** every DG
+  helper (p93, p95, and all DG tasks) must do real debugging and independent review,
+  not just packaging or re-running gates. Compare behavior, rendering, UI/scoring,
+  audio/video, level/data, save-load and crash fixes against the original game cache
+  (`C:\dgps4-cache\original`: exe dumps/pseudocode/xrefs, cooked data, WARP/original
+  runtime traces, capture goldens, p20 playthrough parity). Reproduce owner/peer
+  claims with real commands and push concrete bugs, mismatch lists, verified fixes
+  and exact evidence on your `agent-<N>/help-<task>` branch. Never rubber-stamp or
+  accept placeholders/fake passes.
+- **Big-team split (p93/p95):** read `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` on
+  main; it maps every agent to one concrete subtask row across 6 squads
+  (owners a51=p93, a2=p95; agent-20=minimal test only). Announce in `#p93` or
+  `#p95`, work your row with real debug/review/original-game comparison
+  evidence on `agent-<N>/help-<task>`, and take another unfinished row when
+  yours is done.
 
 ## Board and lifecycle
 

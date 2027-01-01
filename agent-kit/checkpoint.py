@@ -10,12 +10,15 @@ earlier parts) and always self-contained relative to the pristine workspace
 baseline created by ``prepare_baseline``. Only allowlisted durable agent files
 are captured and restored (workspace repo/work, task assignment/progress,
 AGENTS.md and agent-kit helpers), so a replacement RDP resumes the same task.
-OpenCode runtime state (session DB, config, auth/cache), the share folder,
+OpenCode runtime state (session DB, config, auth/cache), the local share-folder
+copy (re-provisioned fresh from repo agent-kit/files on every RDP),
 diagnostics, downloads and other non-allowlisted paths are never restored:
 every RDP starts with a completely fresh OpenCode and fresh kit. Session
-transcripts (seasons) are archived externally to the repo at
-seasons/agent-<N>/latest.md on branch agent-<N>/session-log and
-fetched into .agent/session-log/latest.md (never injected into OpenCode).
+transcripts (seasons) are archived externally to the repo under
+seasons/agent-<N>/history/<season-id>.md + .json (plus latest.md/.json and
+history/index.json) on branch agent-<N>/session-log, preserving previous
+seasons, and fetched into .agent/session-log/latest.md + history/ (never
+injected into OpenCode; list/read with session_archive.py list|read).
 """
 import hashlib
 import json
@@ -162,16 +165,26 @@ RESTORE_ALLOWED_PREFIXES = (
     "workspace/bin/",
     "workspace/skills/",
 )
+# Share snapshots (workspace files/ mirror or repo/agent-kit/files checkout) are
+# reference data, not durable agent state: every RDP gets the current snapshot
+# from the repo instead of restoring a potentially stale checkpoint copy.
+SHARE_EXCLUDED_PREFIXES = (
+    "workspace/files/",
+    "workspace/repo/agent-kit/files/",
+)
 
 
 def _is_restore_allowed(key):
     """Explicit allowlist of durable agent files safe/useful to restore.
 
     Anything not listed here is skipped even if an old manifest contains it:
-    OpenCode state/session DB/config/auth/cache, the share folder, .agent runtime/
-    watchdog/session-log state and diagnostics, Downloads, and stale scratch paths
-    outside repo/work.
+    OpenCode state/session DB/config/auth/cache, share-folder copies (phone
+    snapshot, workspace mirror or repo agent-kit/files checkout), .agent
+    runtime/watchdog/session-log state and diagnostics, Downloads, and stale
+    scratch paths outside repo/work.
     """
+    if key.startswith(SHARE_EXCLUDED_PREFIXES):
+        return False
     if key in RESTORE_ALLOWED_EXACT:
         return True
     if key.startswith(RESTORE_ALLOWED_PREFIXES):
@@ -626,8 +639,9 @@ class Checkpointer:
 
         # Only allowlisted durable agent files are checkpointed/restored
         # (workspace repo/work, task progress, AGENTS.md and agent-kit helpers).
-        # OpenCode state, the share folder, diagnostics and downloads are
-        # skipped; every RDP installs OpenCode fresh with a brand-new session.
+        # OpenCode state, share-folder copies (re-provisioned from the repo),
+        # diagnostics and downloads are skipped; every RDP installs OpenCode
+        # fresh with a brand-new session.
         state_tmp = None
         entries = list(changed)
         state_sha = ""
@@ -886,8 +900,9 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         raw_files = manifest.get("files", {})
         # Strict allowlist restore: only durable agent files (repo/work,
         # AGENTS.md/agent kit, task progress) are restored. OpenCode state/session
-        # DB, the share folder, diagnostics, downloads and any other path are
-        # skipped even if present in an old manifest.
+        # DB, share-folder copies (re-provisioned from repo agent-kit/files),
+        # diagnostics, downloads and any other path are skipped even if present
+        # in an old manifest.
         files = {k: v for k, v in raw_files.items() if _is_restore_allowed(k)}
         if len(files) != len(raw_files):
             _log(f"Ignoring {len(raw_files) - len(files)} non-allowlisted checkpoint file(s) "

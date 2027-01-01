@@ -24,20 +24,20 @@ import urllib.error
 import urllib.request
 
 PROJECT = "aminegold2011-crypto/drunken-goddess-ps4"
-TOKEN_FILE = pathlib.Path("/var/jb/var/mobile/deepseek/aminegold2011-crypto.token")
+TOKEN_FILE = pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token")
 REPO_DIR = pathlib.Path("/var/jb/tmp/opencode/ps4-real-port")
 LOG_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser.log")
 STOP_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser.stop")
 STATE_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-task-dispenser-state.json")
 FLEETS = [
     ("aminegold202-crypto/drunken-goddess-ps4-fleet1",
-     pathlib.Path("/var/jb/var/mobile/deepseek/aminegold202-crypto.token"), range(1, 21)),
+     pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold202-crypto.token"), range(1, 21)),
     ("aminegold1970-bot/drunken-goddess-ps4-fleet2",
-     pathlib.Path("/var/jb/var/mobile/deepseek/aminegold1970-bot.token"), range(21, 41)),
+     pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold1970-bot.token"), range(21, 41)),
     ("aminegold2011-crypto/drunken-goddess-ps4",
      TOKEN_FILE, range(41, 61)),
 ]
-MAX_AUTO_HELPERS = 6  # 2026-12-30 user directive: all 60 agents on remaining DG slices
+MAX_AUTO_HELPERS = 60  # 2026-12-31 user directive: all 60 agents on remaining DG slices (p93/p95)
 TAMING_MAX_AUTO_HELPERS = 0  # Taming paused per user directive; resumes after DG p95
 AUTOJOIN_GRACE_MINUTES = 20  # don't auto-join agents that just delivered a helper slice
 LOOP_SECONDS = 75
