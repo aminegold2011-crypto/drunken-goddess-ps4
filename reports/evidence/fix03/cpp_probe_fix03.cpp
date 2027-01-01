@@ -1,4 +1,4 @@
-// fix03 C++ crosscheck probe for the recovered scoring runtime (M1-M4).
+// fix03 C++ crosscheck probe for the recovered scoring runtime (M1-M6).
 // Built out-of-tree against libdg_scoring.a + libdg_gameplay_data.a and run
 // against the Unicorn-exe differential expectations (fix03_probe_results.json).
 #include <cmath>
@@ -260,6 +260,31 @@ int main() {
   std::printf("M3_xp50_flag1_f1ec0_base5: f1e8=%lld events=", b6.cached_alcohol);
   print_events(b6);
   std::printf("\n");
+
+  // ---- M5 (fix03 reopening): COIN_ZERO SaveStat value 1 ----
+  // 0x144e128c6 mov r8d,1 before AddSaveStat; wrapper 0x144e12810 mov r8b,1.
+  {
+    PlayerState c;
+    c.coin = 100;
+    c.broadcast_flag = 0;
+    const int ret = add_coin(c, -100, nullptr, true);
+    std::printf("M5_coin_zero: coin=%lld ret=%d events=", c.coin, ret);
+    print_events(c);
+    std::printf("\n");
+  }
+
+  // ---- M6 (fix03 reopening): is_special low byte only ----
+  // 0x144deceb6 cmp byte ptr [rsi+0x48], 0 -> only (is_special & 0xFF) counts.
+  for (long long raw : {255LL, 256LL, 257LL}) {
+    JsonValue comp = JsonValue::make_object({
+        {"alcohol", JsonValue::make_number(30)},
+        {"is_special", JsonValue::make_number(static_cast<double>(raw))},
+    });
+    JsonValue comps = JsonValue::make_array({comp});
+    const auto b = calc_drink_deck_bonus(comps, 1.0, 1.0);
+    std::printf("M6_deck_special_%lld: sum=%lld special=%lld same=%lld bonus=%lld\n",
+                raw, b.sum_alcohol, b.special_count, b.same_alcohol_count, b.bonus);
+  }
 
   return 0;
 }

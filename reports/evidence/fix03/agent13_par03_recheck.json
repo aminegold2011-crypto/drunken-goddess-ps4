@@ -1,0 +1,629 @@
+{
+  "agent": "agent-13",
+  "task": "fix03 (reopened helper)",
+  "branch": "agent-13/help-fix03",
+  "base_commit": "fa616d3c",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "adapted_agent43_197": {
+    "source": "agent-43/help-par03 reports/evidence/par03/agent-43/par03_probe43_fix03b.py adapted to local C:\\dgps4-a13\\work\\a43 (WORK/CAND paths + candidate label only)",
+    "baseline_fa616d3c": {
+      "summary": {
+        "MATCH": 186,
+        "MISMATCH": 11
+      },
+      "groups": {
+        "static": {
+          "MATCH": 4
+        },
+        "effective_total_xp": {
+          "MATCH": 16,
+          "MISMATCH": 3
+        },
+        "effective_total_xp_thunk_0x144e0ad70": {
+          "MATCH": 5
+        },
+        "get_difficulty": {
+          "MATCH": 8
+        },
+        "calc_level_for_xp": {
+          "MATCH": 26
+        },
+        "get_cumulative_xp_table": {
+          "MATCH": 6
+        },
+        "get_difficulty_preview": {
+          "MATCH": 5,
+          "MISMATCH": 1
+        },
+        "apply_level_row": {
+          "MATCH": 11
+        },
+        "add_battle_xp": {
+          "MATCH": 18,
+          "MISMATCH": 1
+        },
+        "apply_coin_gained_multiplier": {
+          "MATCH": 16
+        },
+        "get_excess_alcohol": {
+          "MATCH": 6
+        },
+        "is_fam_overkill": {
+          "MATCH": 9
+        },
+        "calc_victory_coin_reward": {
+          "MATCH": 18
+        },
+        "add_coin_helper": {
+          "MATCH": 16,
+          "MISMATCH": 3
+        },
+        "set_coin_wrapper": {
+          "MATCH": 2,
+          "MISMATCH": 2
+        },
+        "calc_drink_deck_bonus": {
+          "MATCH": 20,
+          "MISMATCH": 1
+        }
+      },
+      "non_match": [
+        {
+          "group": "effective_total_xp",
+          "name": "hard_posinf_37"
+        },
+        {
+          "group": "effective_total_xp",
+          "name": "hard_posinf_0"
+        },
+        {
+          "group": "effective_total_xp",
+          "name": "hard_posinf_neg5"
+        },
+        {
+          "group": "get_difficulty_preview",
+          "name": "posinf_mult"
+        },
+        {
+          "group": "add_battle_xp",
+          "name": "posinf_mult_hard_broadcast_sequence"
+        },
+        {
+          "group": "add_coin_helper",
+          "name": "old100_to_0_coin_zero"
+        },
+        {
+          "group": "add_coin_helper",
+          "name": "old100_neg10_to_0_coin_zero"
+        },
+        {
+          "group": "add_coin_helper",
+          "name": "old50_neg_cap_to_0_store"
+        },
+        {
+          "group": "set_coin_wrapper",
+          "name": "set_0_from_300_coin_zero"
+        },
+        {
+          "group": "set_coin_wrapper",
+          "name": "set_neg5_clamp0"
+        },
+        {
+          "group": "calc_drink_deck_bonus",
+          "name": "special_raw_256_byte0"
+        }
+      ],
+      "return_value_mismatches": [
+        "old0_neg5_noop",
+        "old0_to_neg10_noop_return",
+        "old0_to_intmin_noop_return",
+        "old0_cap100_to_neg5_noop_return",
+        "old0_neg_cap100_to_5_noop_return"
+      ]
+    },
+    "branch_agent13_help_fix03": {
+      "summary": {
+        "MATCH": 197
+      },
+      "groups": {
+        "static": {
+          "MATCH": 4
+        },
+        "effective_total_xp": {
+          "MATCH": 19
+        },
+        "effective_total_xp_thunk_0x144e0ad70": {
+          "MATCH": 5
+        },
+        "get_difficulty": {
+          "MATCH": 8
+        },
+        "calc_level_for_xp": {
+          "MATCH": 26
+        },
+        "get_cumulative_xp_table": {
+          "MATCH": 6
+        },
+        "get_difficulty_preview": {
+          "MATCH": 6
+        },
+        "apply_level_row": {
+          "MATCH": 11
+        },
+        "add_battle_xp": {
+          "MATCH": 19
+        },
+        "apply_coin_gained_multiplier": {
+          "MATCH": 16
+        },
+        "get_excess_alcohol": {
+          "MATCH": 6
+        },
+        "is_fam_overkill": {
+          "MATCH": 9
+        },
+        "calc_victory_coin_reward": {
+          "MATCH": 18
+        },
+        "add_coin_helper": {
+          "MATCH": 19
+        },
+        "set_coin_wrapper": {
+          "MATCH": 4
+        },
+        "calc_drink_deck_bonus": {
+          "MATCH": 21
+        }
+      },
+      "non_match": [],
+      "return_value_mismatches": [
+        "old0_neg5_noop",
+        "old0_to_neg10_noop_return",
+        "old0_to_intmin_noop_return",
+        "old0_cap100_to_neg5_noop_return",
+        "old0_neg_cap100_to_5_noop_return"
+      ],
+      "key_rows": [
+        {
+          "group": "effective_total_xp",
+          "name": "hard_posinf_37",
+          "status": "MATCH",
+          "exe_emulated": 37,
+          "port_model": 37
+        },
+        {
+          "group": "effective_total_xp",
+          "name": "hard_posinf_0",
+          "status": "MATCH",
+          "exe_emulated": 0,
+          "port_model": 0
+        },
+        {
+          "group": "effective_total_xp",
+          "name": "hard_posinf_neg5",
+          "status": "MATCH",
+          "exe_emulated": 0,
+          "port_model": 0
+        },
+        {
+          "group": "effective_total_xp",
+          "name": "hard_neginf_37",
+          "status": "MATCH",
+          "exe_emulated": 37,
+          "port_model": 37
+        },
+        {
+          "group": "effective_total_xp",
+          "name": "hard_nan_37",
+          "status": "MATCH",
+          "exe_emulated": 37,
+          "port_model": 37
+        },
+        {
+          "group": "get_difficulty_preview",
+          "name": "posinf_mult",
+          "status": "MATCH",
+          "exe_emulated": [
+            2,
+            20,
+            37,
+            50,
+            16,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1
+          ],
+          "port_model": [
+            2,
+            20,
+            37,
+            50,
+            16,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "group": "add_battle_xp",
+          "name": "posinf_mult_hard_broadcast_sequence",
+          "status": "MATCH",
+          "exe_emulated": {
+            "total_xp": 47,
+            "level": 2,
+            "lp": 0,
+            "max_lp": 0,
+            "alcohol_max": 16,
+            "trick_count": 0,
+            "hand_limit": 3,
+            "soul_capacity": 3,
+            "soul_variety": 7,
+            "run_alcohol_consumed": 0,
+            "broadcast_flag": 1,
+            "effective_xp": 47,
+            "cached_1e8": 0,
+            "broadcast_seq": [
+              "0x158",
+              "0xb0",
+              "0x148"
+            ],
+            "broadcasts": [
+              {
+                "off": "0x158",
+                "dwords": [
+                  47,
+                  0
+                ],
+                "byte0": 47
+              },
+              {
+                "off": "0xb0",
+                "dwords": [
+                  1,
+                  0
+                ],
+                "byte0": 1
+              },
+              {
+                "off": "0x148",
+                "dwords": [
+                  1,
+                  2
+                ],
+                "byte0": 1
+              }
+            ],
+            "param_diff_calls": 1
+          },
+          "port_model": {
+            "total_xp": 47,
+            "level": 2,
+            "lp": 0,
+            "max_lp": 0,
+            "alcohol_max": 16,
+            "trick_count": 0,
+            "hand_limit": 3,
+            "soul_capacity": 3,
+            "soul_variety": 7,
+            "run_alcohol_consumed": 0,
+            "broadcast_flag": 1,
+            "cached_1e8": 0,
+            "effective_xp": 47,
+            "leveled_up": true,
+            "level_up_params": [
+              {
+                "field": "AlcoholMax",
+                "row_offset": 16,
+                "parameter_name": "\u9154\u3044\u5ea6\u4e0a\u9650",
+                "parameter_name_va": 5495835200,
+                "display_key": "SYS_05BTN_MNU_020",
+                "display_key_va": 5495835216,
+                "display_fallback": "\u9154\u3044\u5ea6\u4e0a\u9650",
+                "old_value": 15,
+                "new_value": 16
+              },
+              {
+                "field": "HandLimit",
+                "row_offset": 24,
+                "parameter_name": "\u624b\u672d\u4e0a\u9650",
+                "parameter_name_va": 5495835320,
+                "display_key": "SYS_05BTN_MNU_023",
+                "display_key_va": 5495835336,
+                "display_fallback": "\u624b\u672d\u4e0a\u9650",
+                "old_value": 2,
+                "new_value": 3
+              }
+            ],
+            "broadcast_seq": [
+              "0x158",
+              "0xb0",
+              "0x148"
+            ]
+          }
+        },
+        {
+          "group": "apply_coin_gained_multiplier",
+          "name": "posinf_a",
+          "status": "MATCH",
+          "exe_emulated": 20,
+          "port_model": 20
+        },
+        {
+          "group": "apply_coin_gained_multiplier",
+          "name": "neginf_a",
+          "status": "MATCH",
+          "exe_emulated": 20,
+          "port_model": 20
+        },
+        {
+          "group": "calc_victory_coin_reward",
+          "name": "mult_posinf_fallback",
+          "status": "MATCH",
+          "exe_emulated": 60,
+          "port_model": 60
+        },
+        {
+          "group": "add_coin_helper",
+          "name": "old100_to_0_coin_zero",
+          "status": "MATCH",
+          "exe_emulated": {
+            "coin": 0,
+            "flag": 1,
+            "sequence": [
+              [
+                "broadcast",
+                "0x40",
+                [
+                  100,
+                  0
+                ]
+              ],
+              [
+                "stat",
+                "COIN_ZERO",
+                1
+              ],
+              [
+                "broadcast",
+                "0xb0",
+                1
+              ]
+            ],
+            "early_return": null
+          },
+          "port_model": {
+            "coin": 0,
+            "flag": 1,
+            "sequence": [
+              [
+                "broadcast",
+                "0x40",
+                [
+                  100,
+                  0
+                ]
+              ],
+              [
+                "stat",
+                "COIN_ZERO",
+                1
+              ],
+              [
+                "broadcast",
+                "0xb0",
+                1
+              ]
+            ],
+            "early_return": null
+          }
+        },
+        {
+          "group": "add_coin_helper",
+          "name": "old100_neg10_to_0_coin_zero",
+          "status": "MATCH",
+          "exe_emulated": {
+            "coin": 0,
+            "flag": 1,
+            "sequence": [
+              [
+                "broadcast",
+                "0x40",
+                [
+                  100,
+                  0
+                ]
+              ],
+              [
+                "stat",
+                "COIN_ZERO",
+                1
+              ],
+              [
+                "broadcast",
+                "0xb0",
+                1
+              ]
+            ],
+            "early_return": null
+          },
+          "port_model": {
+            "coin": 0,
+            "flag": 1,
+            "sequence": [
+              [
+                "broadcast",
+                "0x40",
+                [
+                  100,
+                  0
+                ]
+              ],
+              [
+                "stat",
+                "COIN_ZERO",
+                1
+              ],
+              [
+                "broadcast",
+                "0xb0",
+                1
+              ]
+            ],
+            "early_return": null
+          }
+        },
+        {
+          "group": "set_coin_wrapper",
+          "name": "set_0_from_300_coin_zero",
+          "status": "MATCH",
+          "exe_emulated": {
+            "coin": 0,
+            "flag": 1,
+            "sequence": [
+              [
+                "broadcast",
+                "0x40",
+                [
+                  300,
+                  0
+                ]
+              ],
+              [
+                "stat",
+                "COIN_ZERO",
+                1
+              ],
+              [
+                "broadcast",
+                "0xb0",
+                1
+              ]
+            ]
+          },
+          "port_model": {
+            "coin": 0,
+            "flag": 1,
+            "sequence": [
+              [
+                "broadcast",
+                "0x40",
+                [
+                  300,
+                  0
+                ]
+              ],
+              [
+                "stat",
+                "COIN_ZERO",
+                1
+              ],
+              [
+                "broadcast",
+                "0xb0",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "group": "calc_drink_deck_bonus",
+          "name": "mult_posinf_a_fallback",
+          "status": "MATCH",
+          "exe_emulated": [
+            20,
+            0,
+            2,
+            60
+          ],
+          "port_model": [
+            20,
+            0,
+            2,
+            60
+          ]
+        },
+        {
+          "group": "calc_drink_deck_bonus",
+          "name": "special_byte_255",
+          "status": "MATCH",
+          "exe_emulated": [
+            30,
+            1,
+            1,
+            35
+          ],
+          "port_model": [
+            30,
+            1,
+            1,
+            35
+          ]
+        },
+        {
+          "group": "calc_drink_deck_bonus",
+          "name": "special_raw_256_byte0",
+          "status": "MATCH",
+          "exe_emulated": [
+            30,
+            0,
+            1,
+            30
+          ],
+          "port_model": [
+            30,
+            0,
+            1,
+            30
+          ]
+        }
+      ]
+    }
+  },
+  "fix03_probe_201": {
+    "summary": {
+      "total": 201,
+      "match": 200,
+      "mismatch": 0,
+      "other": 1
+    },
+    "groups": {
+      "add_battle_xp": 39,
+      "apply_level_row": 39,
+      "calc_cached_alcohol": 10,
+      "calc_level_for_xp": 31,
+      "effective_total_xp": 27,
+      "get_cumulative_xp_table": 14,
+      "get_difficulty": 10,
+      "get_difficulty_preview": 16,
+      "get_level_row": 7,
+      "get_max_player_level": 8
+    },
+    "non_match": [
+      {
+        "status": "MODEL_ONLY_PARAM",
+        "group": "get_difficulty",
+        "name": "demo_build_model_only"
+      }
+    ],
+    "sha256": "3620e430fc388ff4f0654a5520ff471ff260bff84f74361f7d320adbec98b0d3"
+  },
+  "artifacts_sha256": {
+    "analysis/gameplay/scoring_vectors.json": "0a422ef5fb14ee281dbf45d0f3a69525e57c496b0a67b44ffe5c24d817bcdb43",
+    "reports/evidence/fix03/fix03_probe_results.json": "3620e430fc388ff4f0654a5520ff471ff260bff84f74361f7d320adbec98b0d3",
+    "reports/evidence/fix03/cpp_probe_fix03_output.txt": "fc06eb26deba24a2bf2988ade7df003afd22c8be7bc76ae083dc36f1602c4764",
+    "reports/evidence/fix03/p07_validate_exe_output.txt": "23f13281943ed13fe04daa305a44935842f5803412de2aa7ac1999541d11405b"
+  },
+  "vectors_count": 476
+}

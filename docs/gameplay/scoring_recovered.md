@@ -112,13 +112,17 @@ Vectors: `H2_U02_001..031` (31).
 * Difficulty is the uint8 low byte (`movzx ebx, dl` at `0x144e07f17`): Hard iff
   `(difficulty & 0xFF) == 1` and `rule != null`.
 * Normal: `max(0, int32(total_xp+0x250))`.
-* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). The guard is
-  `xorpd xmm0,xmm0; comiss xmm6,xmm0; jae` (`0x144e07f61`), i.e. every ordered
-  value `>= 0` is kept, including `+inf` and `-0.0`; only NaN, negative and `-inf`
-  fall back to `1.0f`.
+* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). At `0x144e07f57`
+  the bytes `ff15b3a9ae01` are `call qword ptr [rip+0x1aea9b3]` through IAT
+  slot `0x1468f2910` (`api-ms-win-crt-math-l1-1-0.dll!_finite`); non-finite
+  values (`+inf`, NaN, `-inf`) take `test eax,eax; je 0x144e07f69` to
+  `movss xmm6, 1.0f` (`0x146926338`). Finite values then pass
+  `xorps xmm0,xmm0; comiss xmm6,xmm0; jae` (`0x144e07f61`), which keeps `-0.0`
+  and rejects negative values to `1.0f`.
 * `floor(double(max(0,total_xp)) * double(m))` with `minsd(_, 2147483647.0)` then
-  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` (including `0 * +inf`) and values
-  above `INT_MAX` saturate to `INT_MAX` (fix03: exe `hard_posinf_37/0/-5` = 2147483647).
+  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` and values above `INT_MAX`
+  saturate to `INT_MAX`; with the `_finite` gate an `+inf` XPMultiplier falls
+  back to `1.0f`, so exe `hard_posinf_37/0/-5` = 37 / 0 / 0 (fix03 par03 correction).
 * Shipped `main_game_rule.json` omits `XPMultiplier`, so CDO default `1.0f` applies
   (`GetDefaultDifficultyModifiers` `0x144de61c0` → rodata `0x14874f600`: 3 empty TArrays
   + 7 float fields `1.0f`). Shipped Hard therefore grants the same XP as Normal.
@@ -265,10 +269,12 @@ Vectors: `H7_U08_001..021` (21).
 ### H8 — DrinkDeckBonus / "+28" resolution (resolved; U09)
 
 `CalcDrinkDeckBonus` `0x144decde0` iterates played drink components
-(`+0x4c` alcohol int32, `+0x48` isSpecial byte ≠ 0):
+(`+0x4c` alcohol int32, `+0x48` isSpecial byte ≠ 0; `0x144deceb6`
+`cmp byte ptr [rsi+0x48], 0` tests only the low byte, so e.g. 256 is non-special
+and 257 is special):
 
 ```text
-sum = Σ alcohol; special = count(isSpecial); same = max multiplicity of an alcohol value
+sum = Σ alcohol; special = count(isSpecial & 0xFF != 0); same = max multiplicity of an alcohol value
 base = sum + 5 * special
 base2 = trunc_i32(double(base) * 1.5) if same == 2
         int32(base * 2)               if same == 3
@@ -287,7 +293,7 @@ CDO placeholder `+28` is overwritten by `MakeSignedNumberText(OutBonusResult)`.
 Challenge bonus SE plays only when `OutSameAlcoholCount == 3`; open-panel SE always.
 Labels: `SYS_05BTN_ING_010..013`.
 
-Vectors: `H8_U09_001..013` (13) + shared H8 vectors (14 total).
+Vectors: `H8_U09_001..015` (15) + shared H8 vectors (16 total).
 
 ### H9 — Overkill predicate and `WB_OverkillBonus` (partial; blocker `B_OVERKILL_RUNTIME`)
 
@@ -342,9 +348,10 @@ SSE/double translation values).
 * `AddCoin` thunk `0x144d1b310` → wrapper `0x144e12810` → `AddCoinHelper` `0x144e12820`:
   `sum64 = signext(coin+delta)` clamped int32 `[INT_MIN,INT_MAX]`; helper clamps to
   `[0, rule+0xe4 MaxCoins or INT_MAX]`. Equal value → no-op. Else store `+0x238`,
-  broadcast `+0x40 {old,new}`; `old>0 && new==0` emits `FName COIN_ZERO`
-  (`0x14793cbd8`); gain-broadcast && `new>old` emits `COIN_EARNED` (`0x14793cbf0`) with
-  delta; one-shot `+0x41a`/`+0xb0` once.
+  broadcast `+0x40 {old,new}`; `old>0 && new==0` calls SaveStat `AddSaveStat`
+  (`0x144dd9de0`) with `FName COIN_ZERO` (`0x14793cbd8`) and value `1`
+  (`0x144e128c6 mov r8d, 1`); gain-broadcast && `new>old` emits `COIN_EARNED`
+  (`0x14793cbf0`) with delta; one-shot `+0x41a`/`+0xb0` once.
 * `SetCoin` thunk `0x144d28010` calls same helper with `r8b=1` and raw value as `edx`.
 * Scripts: `CS_Battle_Win` exec `[26,53,54,60]` = AddCoinBattleWin, HideCoinUI,
   HideOverkillBonus, ShowLevelUp. `CS_Battle_Draw` exec `[26,30]` = AddCoinBattleWin,

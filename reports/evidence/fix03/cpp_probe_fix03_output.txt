@@ -1,6 +1,6 @@
-M1_inf_37=2147483647
-M1_inf_0=2147483647
-M1_inf_neg5=2147483647
+M1_inf_37=37
+M1_inf_0=0
+M1_inf_neg5=0
 M1_nan_37=37
 M1_neginf_37=37
 M1_negzero_37=0
@@ -15,7 +15,7 @@ M4_calc_0x201_xp33=2
 M4_calc_0x1ff_xp30=2
 M4_cum_0x101_second=33_n=20
 M4_cum_0x100_second=30_n=20
-M4_preview_posinf_lvl_maxlvl_eff_coin_alc=20,20,2147483647,50,34
+M4_preview_posinf_lvl_maxlvl_eff_coin_alc=2,20,37,50,16
 M4_preview_0x101_lvl_alc_hand=1,20,2
 M4_get_difficulty_saved0x101=1
 M2_cached_base=15
@@ -35,6 +35,10 @@ M2_apply_negative_fields: alc=0 trick=0 hand=0 lp=-1 maxlp=-1 soulcap=-4 soulvar
 M3_xp50_flag0_f1ec0: total=50 level=2 lp=0 maxlp=0 alc=16 f1e8=16 eff=50 leveled=1 events=[["effective_xp_changed",50],["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,16]],["level_changed",[1,2]]]
 M3_xp150_flag0_f1ec0: total=150 level=5 lp=1 maxlp=1 alc=19 events=[["effective_xp_changed",150],["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,19]],["lp_changed",[0,1]],["level_changed",[1,5]]]
 M3_early_amount0_run8: run=0 flag=1 events=[["one_shot_flag_broadcast",true]]
-M3_posinf_hard: total=47 eff=2147483647 level=20 events=[["effective_xp_changed",2147483647],["one_shot_flag_broadcast",true],["lp_changed",[0,3]],["level_changed",[1,20]]]
+M3_posinf_hard: total=47 eff=47 level=2 events=[["effective_xp_changed",47],["one_shot_flag_broadcast",true],["level_changed",[1,2]]]
 M3_difficulty_0x101_xp30: total=30 level=1 events=[["effective_xp_changed",30],["one_shot_flag_broadcast",true]]
 M3_xp50_flag1_f1ec0_base5: f1e8=21 events=[["effective_xp_changed",50],["cached_alcohol_changed",[0,21]],["level_changed",[1,2]]]
+M5_coin_zero: coin=0 ret=0 events=[["coin_changed_0x40",[100,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}],["one_shot_flag_broadcast",true]]
+M6_deck_special_255: sum=30 special=1 same=1 bonus=35
+M6_deck_special_256: sum=30 special=0 same=1 bonus=30
+M6_deck_special_257: sum=30 special=1 same=1 bonus=35

@@ -1004,6 +1004,14 @@ CASES += [
        {"components": [{"alcohol": 3}, {"alcohol": 3}], "mult_a": -1.0, "mult_b": 2.0}),
     _v("H8_U09_013_deck_ignores_none_component", ["H8", "U09"], "calc_drink_deck_bonus",
        {"components": [None, {"alcohol": 4}, None]}),
+    # fix03 M6: 0x144deceb6 cmp byte ptr [rsi+0x48], 0 tests only the low byte
+    # of isSpecial (component +0x48), so 256/512 are not special while 257 is.
+    _v("H8_U09_014_deck_special_raw_256_low_byte_zero", ["H8", "U09"],
+       "calc_drink_deck_bonus",
+       {"components": [{"alcohol": 30, "is_special": 256}]}),
+    _v("H8_U09_015_deck_special_raw_257_low_byte_one", ["H8", "U09"],
+       "calc_drink_deck_bonus",
+       {"components": [{"alcohol": 30, "is_special": 257}]}),
     _v("H10_U14_014_coin_flow_win_and_draw_commands", ["H10", "U14"], "result_flow_snapshot",
        {"keys": ["event_scripts.CS_Battle_Win", "event_scripts.CS_Battle_Draw",
                  "event_scripts.CS_Battle_Lose", "add_coin_battle_win_bytecode",
@@ -1682,10 +1690,14 @@ CASES += [
 ]
 
 # ---- fix03 M1/M4: effective XP non-finite/uint8 difficulty regressions ----------
-# exe citations: 0x144e07f17 movzx ebx,dl (uint8 difficulty); 0x144e07f61
-# xorps/comiss/jae keeps +inf and -0.0 (only NaN/negative/-inf -> 1.0f);
+# exe citations: 0x144e07f17 movzx ebx,dl (uint8 difficulty); 0x144e07f57
+# ff15b3a9ae01 = call qword ptr [rip+0x1aea9b3] through IAT 0x1468f2910
+# (api-ms-win-crt-math-l1-1-0.dll!_finite): non-finite (+inf, NaN, -inf) jumps
+# to movss xmm6,1.0f (0x146926338); finite values then hit 0x144e07f61
+# xorps/comiss/jae which keeps -0.0 and replaces negatives with 1.0f.
 # 0x144e07f91 roundpd floor; minsd(_,2147483647.0) maps NaN/+inf/>INT_MAX to
-# INT_MAX; maxsd(_,0.0); cvttsd2si.  0*+inf = NaN -> INT_MAX.
+# INT_MAX; maxsd(_,0.0); cvttsd2si.  So +inf multiplier falls back to 1.0f:
+# total 37 -> 37, total 0 -> 0, total -5 -> 0.
 CASES += [
     _v("H3_U03_029_effective_xp_hard_posinf_total37", ["H3", "U03"], "effective_total_xp",
        {"total_xp": 37, "difficulty": 1, "rule": {"modifiers": {"XPMultiplier": "inf"}}}),
