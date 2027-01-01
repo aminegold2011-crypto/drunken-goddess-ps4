@@ -1,0 +1,557 @@
+Internal ctest changing into directory: C:/dgps4-a45/work/par04_a45/hostbuild
+UpdateCTestConfiguration  from :C:/dgps4-a45/work/par04_a45/hostbuild/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/dgps4-a45/work/par04_a45/hostbuild/DartConfiguration.tcl
+Test project C:/dgps4-a45/work/par04_a45/hostbuild
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 94
+    Start  94: dg_bar_rules_tests
+
+94: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_bar_rules_tests.exe
+94: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests
+94: Test timeout computed to be: 10000000
+94: Running 19 dg_bar_rules tests
+94: [ RUN  ] bar_rules_p04_vector_parity
+94: [  OK  ] bar_rules_p04_vector_parity
+94: [ RUN  ] bar_rules_catalog_typed_data
+94: [  OK  ] bar_rules_catalog_typed_data
+94: [ RUN  ] bar_rules_evidence_and_transitions
+94: [  OK  ] bar_rules_evidence_and_transitions
+94: [ RUN  ] bar_rules_proven_drinker_vectors
+94: [  OK  ] bar_rules_proven_drinker_vectors
+94: [ RUN  ] bar_rules_events_and_rng
+94: [  OK  ] bar_rules_events_and_rng
+94: [ RUN  ] bar_rules_fam_rule_description
+94: [  OK  ] bar_rules_fam_rule_description
+94: [ RUN  ] bar_rules_fam_eligibility_and_selection
+94: [  OK  ] bar_rules_fam_eligibility_and_selection
+94: [ RUN  ] bar_rules_fam_gauge_coins_activation
+94: [  OK  ] bar_rules_fam_gauge_coins_activation
+94: [ RUN  ] bar_rules_bottle_options
+94: [  OK  ] bar_rules_bottle_options
+94: [ RUN  ] bar_rules_transforms_and_deck
+94: [  OK  ] bar_rules_transforms_and_deck
+94: [ RUN  ] bar_rules_glass_intoxication
+94: [  OK  ] bar_rules_glass_intoxication
+94: [ RUN  ] bar_rules_intoxication_bust_and_femme_blessing
+94: [  OK  ] bar_rules_intoxication_bust_and_femme_blessing
+94: [ RUN  ] bar_rules_card_requirements_and_blockers
+94: [  OK  ] bar_rules_card_requirements_and_blockers
+94: [ RUN  ] bar_rules_rank_parameters
+94: [  OK  ] bar_rules_rank_parameters
+94: [ RUN  ] bar_rules_skill_use_resolution
+94: [  OK  ] bar_rules_skill_use_resolution
+94: [ RUN  ] bar_rules_skill_draw_buffs
+94: [  OK  ] bar_rules_skill_draw_buffs
+94: [ RUN  ] bar_rules_key_items_and_levels
+94: [  OK  ] bar_rules_key_items_and_levels
+94: [ RUN  ] bar_rules_p39_vectors_v001_v159
+94: [  OK  ] bar_rules_p39_vectors_v001_v159
+94: [ RUN  ] bar_rules_femme_state_machine
+94: [  OK  ] bar_rules_femme_state_machine
+94: Summary: 19/19 tests passed, 0 failed checks
+1/9 Test  #94: dg_bar_rules_tests .........................   Passed    0.02 sec
+test 95
+    Start  95: dg_bar_runtime_tests
+
+95: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_bar_runtime_tests.exe
+95: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests
+95: Test timeout computed to be: 10000000
+95: Running 7 dg_bar_runtime tests
+95: [ RUN  ] bar_runtime_load_dataset_and_catalog_bridge
+95: [  OK  ] bar_runtime_load_dataset_and_catalog_bridge
+95: [ RUN  ] bar_runtime_load_rejects_malformed_datasets
+95: [  OK  ] bar_runtime_load_rejects_malformed_datasets
+95: [ RUN  ] bar_runtime_catalog_comparison
+95: [  OK  ] bar_runtime_catalog_comparison
+95: [ RUN  ] bar_runtime_hooks_rng_and_event_log
+95: [  OK  ] bar_runtime_hooks_rng_and_event_log
+95: [ RUN  ] bar_runtime_bar_flow
+95: [  OK  ] bar_runtime_bar_flow
+95: [ RUN  ] bar_runtime_skills_cards_draw
+95: [  OK  ] bar_runtime_skills_cards_draw
+95: [ RUN  ] bar_runtime_progression_key_items
+95: [  OK  ] bar_runtime_progression_key_items
+95: Summary: 7/7 tests passed, 0 failed checks
+2/9 Test  #95: dg_bar_runtime_tests .......................   Passed    0.22 sec
+test 96
+    Start  96: dg_fam_runtime_tests
+
+96: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_fam_runtime_tests.exe
+96: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests
+96: Test timeout computed to be: 10000000
+96: [ RUN      ] fam.skill_runtime_p08_vectors_json_parity
+96: [ fam_skill_runtime ] p08 vectors total=136 passed=136 groups=14
+96: [       OK ] fam.skill_runtime_p08_vectors_json_parity
+96: [ RUN      ] fam.skill_runtime_recovered_catalog_and_rule_0010
+96: [       OK ] fam.skill_runtime_recovered_catalog_and_rule_0010
+96: [ RUN      ] fam.skill_runtime_manifest_and_cutin_integration
+96: [       OK ] fam.skill_runtime_manifest_and_cutin_integration
+96: [ RUN      ] fam_sequence.synthetic_ordering_events_and_callbacks
+96: [       OK ] fam_sequence.synthetic_ordering_events_and_callbacks
+96: [ RUN      ] fam_sequence.loops_extra_loops_and_loop_forever
+96: [       OK ] fam_sequence.loops_extra_loops_and_loop_forever
+96: [ RUN      ] fam_sequence.pause_resume_and_replacement
+96: [       OK ] fam_sequence.pause_resume_and_replacement
+96: [ RUN      ] fam_sequence.invalid_start_rejected_preserves_running
+96: [       OK ] fam_sequence.invalid_start_rejected_preserves_running
+96: [ RUN      ] fam_sequence.play_animation_character_wait_fail_stop
+96: [       OK ] fam_sequence.play_animation_character_wait_fail_stop
+96: [ RUN      ] fam_sequence.play_flipbook_cutin_and_fullscreen_movie
+96: [       OK ] fam_sequence.play_flipbook_cutin_and_fullscreen_movie
+96: [ RUN      ] fam_sequence.trick_cutin_builder_branches_and_errors
+96: [       OK ] fam_sequence.trick_cutin_builder_branches_and_errors
+96: [ RUN      ] fam_sequence.fixed_step_game_loop_integration
+96: [       OK ] fam_sequence.fixed_step_game_loop_integration
+96: [ RUN      ] fam_media.play_loop_complete_and_d04_upload
+96: [       OK ] fam_media.play_loop_complete_and_d04_upload
+96: [ RUN      ] fam_media.failures_keep_current_animation
+96: [       OK ] fam_media.failures_keep_current_animation
+96: [ RUN      ] fam_media.preload_host_resolver_and_open_media_player
+96: [       OK ] fam_media.preload_host_resolver_and_open_media_player
+96: [ RUN      ] fam_manifest.shipped_manifest_loads
+96: [       OK ] fam_manifest.shipped_manifest_loads
+96: [ RUN      ] fam_manifest.errors_and_validation
+96: [       OK ] fam_manifest.errors_and_validation
+96: [ RUN      ] fam_flipbook.timeline_expansion_and_timing
+96: [       OK ] fam_flipbook.timeline_expansion_and_timing
+96: [ RUN      ] fam_character.flipbook_playback_loop_complete_interrupt
+96: [       OK ] fam_character.flipbook_playback_loop_complete_interrupt
+96: [==========] 18 test(s) run, 0 failed
+3/9 Test  #96: dg_fam_runtime_tests .......................   Passed    0.05 sec
+test 97
+    Start  97: dg_fam_integration_tests
+
+97: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_fam_integration_tests.exe
+97: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests
+97: Test timeout computed to be: 10000000
+97: [ RUN      ] fam_integration.catalog_loads_and_joins_compiled_manifests
+97: [       OK ] fam_integration.catalog_loads_and_joins_compiled_manifests
+97: [ RUN      ] fam_integration.catalog_rejects_invalid_inputs
+97: [       OK ] fam_integration.catalog_rejects_invalid_inputs
+97: [ RUN      ] fam_integration.render_bridge_flipbook_mapping_and_cache
+97: [       OK ] fam_integration.render_bridge_flipbook_mapping_and_cache
+97: [ RUN      ] fam_integration.render_bridge_video_layers
+97: [       OK ] fam_integration.render_bridge_video_layers
+97: [ RUN      ] fam_integration.file_atlas_page_provider_validates_paths_and_bytes
+97: [       OK ] fam_integration.file_atlas_page_provider_validates_paths_and_bytes
+97: [ RUN      ] fam_integration.host_initialize_validate_and_lifecycle
+97: [       OK ] fam_integration.host_initialize_validate_and_lifecycle
+97: [ RUN      ] fam_integration.host_uninitialized_guards
+97: [       OK ] fam_integration.host_uninitialized_guards
+97: [ RUN      ] fam_integration.host_chooser_flipbook_branch
+97: [       OK ] fam_integration.host_chooser_flipbook_branch
+97: [ RUN      ] fam_integration.host_chooser_fallback_and_media_layer
+97: [       OK ] fam_integration.host_chooser_fallback_and_media_layer
+97: [ RUN      ] fam_integration.host_play_flipbook_completion_and_errors
+97: [       OK ] fam_integration.host_play_flipbook_completion_and_errors
+97: [ RUN      ] fam_integration.host_trick_cutin_non_movie_fixed_step
+97: [       OK ] fam_integration.host_trick_cutin_non_movie_fixed_step
+97: [ RUN      ] fam_integration.host_trick_cutin_completion_and_trailing_threshold
+97: [       OK ] fam_integration.host_trick_cutin_completion_and_trailing_threshold
+97: [ RUN      ] fam_integration.host_trick_movie_branch_and_resolution_methods
+97: [       OK ] fam_integration.host_trick_movie_branch_and_resolution_methods
+97: [ RUN      ] fam_integration.host_prepared_movie_character_media_loops
+97: [       OK ] fam_integration.host_prepared_movie_character_media_loops
+97: [ RUN      ] fam_integration.host_shutdown_mid_movie_and_reinitialize
+97: [       OK ] fam_integration.host_shutdown_mid_movie_and_reinitialize
+97: [ RUN      ] fam_integration.host_ui_listener_trace_format_and_determinism
+97: [       OK ] fam_integration.host_ui_listener_trace_format_and_determinism
+97: [==========] 16 test(s) run, 0 failed
+4/9 Test  #97: dg_fam_integration_tests ...................   Passed    0.48 sec
+test 98
+    Start  98: gameplay.p16_agent59_fam_conformance
+
+98: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_p16_agent59_fam_conformance.exe "C:/dgps4-a45/work/wt_par04_a45/analysis/gameplay/p16_agent59_fam_edge_vectors.json"
+98: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests
+98: Test timeout computed to be: 10000000
+98: {"id":"eligibility_inner.no_requirements_empty_drinks","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility_inner.one_special_no_drinks","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility_inner.one_special_disabled_drink","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility_inner.one_special_draw_only_transform","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility_inner.one_special_non_special_drink","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility_inner.duplicate_special_ids_count_once","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility_inner.two_distinct_special_drinks","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility_inner.required_id_present_even_disabled","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility_inner.required_id_missing","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility_inner.special_and_required_ids","kind":"eligibility_inner","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility.no_req_low_alcohol","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility.pct_50_exact_5_of_10","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility.pct_50_4_of_10","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility.pct_50_zero_max","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility.pct_50_negative_max","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility.ignore_alcohol_bypasses_pct","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility.ignore_does_not_bypass_inner","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"eligibility.pct_zero_always_passes_inner","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility.int64_product_edge_7_of_14","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"eligibility.int64_product_edge_3_of_14","kind":"eligibility","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"weight_scaling.mode0","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode256_masks_zero","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode1_half","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f000000"}}
+98: {"id":"weight_scaling.mode1_clamp_high","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode1_clamp_low","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x00000000"}}
+98: {"id":"weight_scaling.mode1_max_zero","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x00000000"}}
+98: {"id":"weight_scaling.mode1_max_negative","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x00000000"}}
+98: {"id":"weight_scaling.mode2_half_threshold","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x40000000"}}
+98: {"id":"weight_scaling.mode2_below_threshold","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode2_max_zero","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode3_default","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode_neg1_default","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3f800000"}}
+98: {"id":"weight_scaling.mode1_one_third_bits","kind":"weight_scaling","status":"PASS_NATIVE","actual":{"f32_bits":"0x3eaaaaab"}}
+98: {"id":"rng_next.state_0","kind":"rng_next","status":"PASS_NATIVE","actual":{"state":907633515,"unit_bits":"0x3e586588"}}
+98: {"id":"rng_next.state_1","kind":"rng_next","status":"PASS_NATIVE","actual":{"state":1103947680,"unit_bits":"0x3e8399cc"}}
+98: {"id":"rng_next.state_-1","kind":"rng_next","status":"PASS_NATIVE","actual":{"state":711319350,"unit_bits":"0x3e299778"}}
+98: {"id":"rng_next.state_2147483647","kind":"rng_next","status":"PASS_NATIVE","actual":{"state":-1436164298,"unit_bits":"0x3f2a65de"}}
+98: {"id":"rng_next.state_-2147483648","kind":"rng_next","status":"PASS_NATIVE","actual":{"state":-1239850133,"unit_bits":"0x3f361962"}}
+98: {"id":"rng_next.state_zero_literal","kind":"rng_next","status":"PASS_NATIVE","actual":{"state":907633515,"unit_bits":"0x3e586588"}}
+98: {"id":"weighted_pick.empty","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":false,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.zero_total","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":false,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.equal_weights_rand0_picks_first","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.boundary_rand16384_inclusive","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.boundary_rand16385_second","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.rand32767_last","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.rand_neg1_masks_32767","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.rand32768_masks_zero","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.scaled_mult_first","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.scaled_mult_zero_skips","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.scaled_all_zero_falls_back_raw","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.negative_raw_negative_mult_fallback_scaled","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.missing_mult_defaults_one","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.nan_raw_weight_no_pick","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":false,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.nan_mult_falls_back_raw","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":0}}
+98: {"id":"weighted_pick.zero_weight_first_skipped","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":1,"rng_state":0}}
+98: {"id":"weighted_pick.rng_state_advances","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":907633515}}
+98: {"id":"weighted_pick.rng_state_ignores_rand15","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":true,"index":0,"rng_state":1103947680}}
+98: {"id":"weighted_pick.rng_state_not_advanced_when_total_zero","kind":"weighted_pick","status":"PASS_NATIVE","actual":{"found":false,"index":0,"rng_state":123}}
+98: {"id":"combine_categories.empty","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.only_null","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.single_0","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.single_1","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"combine_categories.single_2","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":2}}
+98: {"id":"combine_categories.single_3","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":3}}
+98: {"id":"combine_categories.single_4_out_of_range","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.null_then_1","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"combine_categories.two_nulls_then_2","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":2}}
+98: {"id":"combine_categories.zero_and_one_mixed_is_null","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.null_zero_one_mixed_is_null","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.zero_then_nulls","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.bottle_rule","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":5}}
+98: {"id":"combine_categories.rule_bottle_sorted","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":5}}
+98: {"id":"combine_categories.bottle_bottle","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":4}}
+98: {"id":"combine_categories.bottle_card","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":6}}
+98: {"id":"combine_categories.rule_rule","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"combine_categories.rule_card","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":8}}
+98: {"id":"combine_categories.card_card","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":9}}
+98: {"id":"combine_categories.third_category_ignored","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":6}}
+98: {"id":"combine_categories.null_skipped_then_pair","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":5}}
+98: {"id":"combine_categories.null_zero_zero","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.uint8_wrap_256","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"combine_categories.uint8_wrap_257","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":4}}
+98: {"id":"combine_categories.negative_wraps_255","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":6}}
+98: {"id":"combine_categories.null_one_zero_mixed","kind":"combine_categories","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"compare_op.op0_5_5","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op0_5_6","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op1_5_6","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op1_5_5","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op2_-1_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op2_0_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op3_0_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op3_1_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op4_1_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op4_0_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op5_0_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op5_-1_0","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op6_1_1","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op7_1_1","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op255_1_1","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.op256_5_5","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op257_5_6","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.op-1_1_1","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"compare_op.int64_max_gt_min","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.int64_min_lt_max","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.int64_eq_large","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"compare_op.int64_ne_2pow32","kind":"compare_op","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"trick_cutin_eval.none_eq_none_fullscreen","kind":"trick_cutin_eval","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"trick_cutin_eval.bottle_ne_none","kind":"trick_cutin_eval","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"table_level_eval.level5_ge_5","kind":"table_level_eval","status":"PASS_NATIVE","actual":{"bool":true}}
+98: {"id":"table_level_eval.invalid_op_false","kind":"table_level_eval","status":"PASS_NATIVE","actual":{"bool":false}}
+98: {"id":"cutin_branch.category0","kind":"cutin_branch","status":"PASS_NATIVE","actual":{"branch":"fullscreen_movie"}}
+98: {"id":"cutin_branch.category1","kind":"cutin_branch","status":"PASS_NATIVE","actual":{"branch":"in_scene_cutin"}}
+98: {"id":"cutin_branch.category4","kind":"cutin_branch","status":"PASS_NATIVE","actual":{"branch":"in_scene_cutin"}}
+98: {"id":"gauge.set2","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":2,"overflow":0,"max":3,"is_full":false,"broadcasts":[[2,3]]}}
+98: {"id":"gauge.set_same_no_broadcast","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":2,"overflow":0,"max":3,"is_full":false,"broadcasts":[[2,3]]}}
+98: {"id":"gauge.set_high_clamps_full","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":3,"overflow":0,"max":3,"is_full":true,"broadcasts":[[3,3]]}}
+98: {"id":"gauge.max_field_zero_means_one","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":1,"overflow":0,"max":1,"is_full":true,"broadcasts":[[1,1]]}}
+98: {"id":"gauge.max_field_negative_means_one","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":1,"overflow":0,"max":1,"is_full":true,"broadcasts":[[1,1]]}}
+98: {"id":"gauge.set_negative_clamps_zero","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":0,"overflow":0,"max":3,"is_full":false,"broadcasts":[[0,3]]}}
+98: {"id":"gauge.add_zero_and_negative_ignored","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":1,"overflow":0,"max":3,"is_full":false,"broadcasts":[]}}
+98: {"id":"gauge.add1","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":1,"overflow":0,"max":3,"is_full":false,"broadcasts":[[1,3]]}}
+98: {"id":"gauge.add_chain_overflow","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":3,"overflow":3,"max":3,"is_full":true,"broadcasts":[[2,3],[3,3]]}}
+98: {"id":"gauge.reset_carries_partial_overflow","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":1,"overflow":0,"max":3,"is_full":false,"broadcasts":[[1,3]]}}
+98: {"id":"gauge.reset_full_no_overflow","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":0,"overflow":0,"max":3,"is_full":false,"broadcasts":[[0,3]]}}
+98: {"id":"gauge.reset_not_full_drops_overflow","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":0,"overflow":0,"max":3,"is_full":false,"broadcasts":[[0,3]]}}
+98: {"id":"gauge.negative_overflow_cleared_on_add","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":0,"overflow":0,"max":3,"is_full":false,"broadcasts":[[0,3]]}}
+98: {"id":"gauge.add_clamps_overflow_int32_max","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":3,"overflow":2147483647,"max":3,"is_full":true,"broadcasts":[]}}
+98: {"id":"gauge.reset_carry_from_huge_overflow","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":3,"overflow":2147483644,"max":3,"is_full":true,"broadcasts":[]}}
+98: {"id":"gauge.max5_add3_then_add3","kind":"gauge","status":"PASS_NATIVE","actual":{"gauge":5,"overflow":1,"max":5,"is_full":true,"broadcasts":[[3,5],[5,5]]}}
+98: {"id":"blessed_alcohol.missing_count","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":10}}
+98: {"id":"blessed_alcohol.count3_applied1_shift2","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":40}}
+98: {"id":"blessed_alcohol.count16_applied0_shift16","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":655360}}
+98: {"id":"blessed_alcohol.count20_capped16","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":655360}}
+98: {"id":"blessed_alcohol.count5_applied5_no_shift","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":10}}
+98: {"id":"blessed_alcohol.count5_applied7_negative_clamped0","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":10}}
+98: {"id":"blessed_alcohol.count2_applied_neg2_shift4","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":160}}
+98: {"id":"blessed_alcohol.count1_alcohol80_no_99_clamp","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":160}}
+98: {"id":"blessed_alcohol.wrap_i32_to_zero","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"blessed_alcohol.negative_alcohol","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":-10}}
+98: {"id":"blessed_alcohol.negative_count_clamps_shift0","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":10}}
+98: {"id":"blessed_alcohol.applied_neg20_clamps_shift16","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":655360}}
+98: {"id":"blessed_alcohol.count2_applied1_shift1","kind":"blessed_alcohol","status":"PASS_NATIVE","actual":{"value":20}}
+98: {"id":"bless_drink.first_blessing_doubles","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":1,"counts":[[10,1]],"drinks":[[10,20,1,7]]}}
+98: {"id":"bless_drink.count4_applied2_three_steps","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":5,"counts":[[10,5]],"drinks":[[10,80,5,7]]}}
+98: {"id":"bless_drink.positive_clamp_99","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":1,"counts":[[10,1]],"drinks":[[10,99,1,7]]}}
+98: {"id":"bless_drink.negative_clamp_neg99","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":1,"counts":[[10,1]],"drinks":[[10,-99,1,7]]}}
+98: {"id":"bless_drink.cap16_from15_clamps_to_99","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":16,"counts":[[10,16]],"drinks":[[10,99,16,7]]}}
+98: {"id":"bless_drink.already_cap16_noop","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":16,"counts":[[10,16]],"drinks":[[10,12,0,7]]}}
+98: {"id":"bless_drink.already_count20_noop","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":20,"counts":[[10,20]],"drinks":[[10,12,0,7]]}}
+98: {"id":"bless_drink.wrong_drink_id_skipped","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[11,12,0,7]]}}
+98: {"id":"bless_drink.wrong_owner_skipped","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[10,12,0,8]]}}
+98: {"id":"bless_drink.skip_flag_10200000","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[10,12,0,7]]}}
+98: {"id":"bless_drink.skip_flag_10000000","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[10,12,0,7]]}}
+98: {"id":"bless_drink.skip_flag_00200000","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[10,12,0,7]]}}
+98: {"id":"bless_drink.unrelated_flag_not_skipped","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":1,"counts":[[10,1]],"drinks":[[10,24,1,7]]}}
+98: {"id":"bless_drink.skip_applied_true","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[10,12,0,7]]}}
+98: {"id":"bless_drink.old_applied_at_cap_skipped","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":1,"counts":[[10,1]],"drinks":[[10,12,1,7]]}}
+98: {"id":"bless_drink.negative_applied_two_steps","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":1,"counts":[[10,1]],"drinks":[[10,40,1,7]]}}
+98: {"id":"bless_drink.multiple_one_skipped_updated1","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":1,"new_count":1,"counts":[[10,1]],"drinks":[[10,20,1,7],[20,10,0,7],[10,10,0,7]]}}
+98: {"id":"bless_drink.negative_old_count_edge","kind":"bless_drink","status":"PASS_NATIVE","actual":{"updated":0,"new_count":0,"counts":[[10,0]],"drinks":[[10,10,0,7]]}}
+98: {"id":"cost_scaler.100_1_0p5f","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":50}}
+98: {"id":"cost_scaler.100_1_0p9f_widened","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":89}}
+98: {"id":"cost_scaler.100_1_1","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.0_1_1","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"cost_scaler.1_0p5_0p5","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"cost_scaler.3_1p5_1","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":4}}
+98: {"id":"cost_scaler.7_0p3f_0p5","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"cost_scaler.negative_value_clamps_0","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"cost_scaler.nan_b_fallback_1","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.inf_b_fallback_1","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.negative_b_fallback_1","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.negative_zero_c","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"cost_scaler.c_0p9_double_width_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":89}}
+98: {"id":"cost_scaler.c_negative_fallback_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.c_nan_fallback_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.c_inf_fallback_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"cost_scaler.cap_1e9_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":1000000000}}
+98: {"id":"cost_scaler.cap_600000001_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":600000001}}
+98: {"id":"cost_scaler.cap_3e9_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":2147483647}}
+98: {"id":"cost_scaler.cap_1e12_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":2147483647}}
+98: {"id":"cost_scaler.b2_c0p9_double_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":179}}
+98: {"id":"cost_scaler.huge_double_becomes_f32_inf_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":1000000000}}
+98: {"id":"cost_scaler.precision_0p29_double_open","kind":"cost_scaler","status":"PASS_NATIVE","actual":{"value":28}}
+98: {"id":"alcohol_max.missing_round_default_12","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":12}}
+98: {"id":"alcohol_max.7_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":10}}
+98: {"id":"alcohol_max.9_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":13}}
+98: {"id":"alcohol_max.11_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":16}}
+98: {"id":"alcohol_max.13_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":19}}
+98: {"id":"alcohol_max.23_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":34}}
+98: {"id":"alcohol_max.25_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":37}}
+98: {"id":"alcohol_max.1_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"alcohol_max.5_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.3_x_1p5_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":4}}
+98: {"id":"alcohol_max.2_x_1p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":3}}
+98: {"id":"alcohol_max.6_x_1p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":9}}
+98: {"id":"alcohol_max.258_x_1p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":387}}
+98: {"id":"alcohol_max.258_x_1p1f_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":283}}
+98: {"id":"alcohol_max.10_x_1p1f_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":11}}
+98: {"id":"alcohol_max.15_x_1p1f_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":16}}
+98: {"id":"alcohol_max.14_x_0p75f_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":10}}
+98: {"id":"alcohol_max.5_x_0p75f_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":3}}
+98: {"id":"alcohol_max.2_x_0p75f_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"alcohol_max.7_x_0_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"alcohol_max.7_x_1_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.7_x_neg1_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.7_x_nan_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.7_x_posinf_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.7_x_neginf_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.0_x_1p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"alcohol_max.neg3_x_1p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"alcohol_max.intmax_x_1_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":2147483647}}
+98: {"id":"alcohol_max.2_x_0p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"alcohol_max.14_x_0p5_match","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":7}}
+98: {"id":"alcohol_max.19_x_0p1f_open","kind":"alcohol_max","status":"PASS_NATIVE","actual":{"value":1}}
+98: {"id":"change_cost.base100_count0","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"change_cost.base100_count2","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":300}}
+98: {"id":"change_cost.count_neg1_gives_zero_multiplier","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"change_cost.count_neg5_clamped_zero","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"change_cost.negative_base_clamped_zero","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"change_cost.combo_cached_wins","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":200}}
+98: {"id":"change_cost.combo_cached_minus1_uses_lookup","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":300}}
+98: {"id":"change_cost.combo_negative_lookup_clamped","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"change_cost.combo_without_level_combos_falls_back","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"change_cost.no_combo_ignores_combo_fields","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":100}}
+98: {"id":"change_cost.price_half_rounds_down","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":50}}
+98: {"id":"change_cost.combo_cached_zero","kind":"change_cost","status":"PASS_NATIVE","actual":{"value":0}}
+98: {"id":"reroll_cost.first_reroll_no_cache_cost0","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":0,"cached_max":0}}
+98: {"id":"reroll_cost.epoch_mismatch_resets_delta","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":2,"cached_max":4}}
+98: {"id":"reroll_cost.same_epoch_delta2","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":20,"cached_epoch":0,"cached_max":1}}
+98: {"id":"reroll_cost.same_epoch_below_cached_max","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":0,"cached_max":3}}
+98: {"id":"reroll_cost.same_epoch_equal_cached_max","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":0,"cached_max":3}}
+98: {"id":"reroll_cost.free_count_covers_delta","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":0,"cached_max":1}}
+98: {"id":"reroll_cost.free_count_partial","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":10,"cached_epoch":0,"cached_max":1}}
+98: {"id":"reroll_cost.negative_free_count_clamped0","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":20,"cached_epoch":0,"cached_max":1}}
+98: {"id":"reroll_cost.negative_base_clamped0","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":0,"cached_max":1}}
+98: {"id":"reroll_cost.cached_max_minus1_delta1","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":10,"cached_epoch":0,"cached_max":-1}}
+98: {"id":"reroll_cost.epoch_mismatch_negative_cached","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":2,"cached_max":0}}
+98: {"id":"reroll_cost.change_count_neg2_clamped0","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":10,"cached_epoch":0,"cached_max":-1}}
+98: {"id":"reroll_cost.change_equal_cached5","kind":"reroll_cost","status":"PASS_NATIVE","actual":{"cost":0,"cached_epoch":0,"cached_max":5}}
+98: {"id":"selector.force_explicit_pair","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":250}}
+98: {"id":"selector.force_partnerless_combo_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.partner_same_as_item_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.item_disabled_combo_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":2,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.partner_ineligible_combo_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.ignore_ids_allows_partner_combo","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":5}}
+98: {"id":"selector.combo_pick_boundary_first","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":10}}
+98: {"id":"selector.combo_pick_boundary_second","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":3,"partner_id":4,"is_combo":true,"combo_cost":20}}
+98: {"id":"selector.combo_multipliers_change_winner","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":10}}
+98: {"id":"selector.item_mult_not_partner_and_combo_mult","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":3,"partner_id":4,"is_combo":true,"combo_cost":20}}
+98: {"id":"selector.combo_rand_neg1_masks_to_32767","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":3,"partner_id":4,"is_combo":true,"combo_cost":20}}
+98: {"id":"selector.chance_equal_roll_strict_single","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.chance_just_above_roll_combo","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":5}}
+98: {"id":"selector.chance_ratio_zero_when_max0","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.chance_ratio_zero_when_alcohol_negative","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.chance_ratio_clamped_one_below","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":5}}
+98: {"id":"selector.chance_ratio_clamped_one_equal","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.chance_zero_no_combo","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.force_bypasses_zero_chance","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":9}}
+98: {"id":"selector.partnerless_combo_allowed_when_not_forced","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":true,"combo_cost":77}}
+98: {"id":"selector.random_pair_same_picks_falls_back_single","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.random_pair_different_picks_combo","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":-1}}
+98: {"id":"selector.random_pair_three_items_boundary","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":2,"is_combo":true,"combo_cost":-1}}
+98: {"id":"selector.random_pair_requires_two_singles","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.weight_scaling_mode2_doubles_to_win","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.weight_scaling_mode0_baseline","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":2,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.weight_scaling_mode1_zero_at_alcohol0_all_zero","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":null,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.negative_and_nan_weights_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":3,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.zero_and_nan_weights_return_null","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":null,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.disabled_and_ineligible_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":3,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.special_drink_requirement_missing","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":null,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.special_drink_requirement_satisfied","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.combo_scaling_mode1_alcohol0_skipped","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.combo_inner_nan_falls_back_single","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":1,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"selector.single_rand15_negative_masks_to_last","kind":"selector","status":"PASS_NATIVE","actual":{"item_id":2,"partner_id":null,"is_combo":false,"combo_cost":-1}}
+98: {"id":"catalog.cooked_catalog","kind":"catalog","status":"PASS_NATIVE","actual":{"skill_count":19,"drink_count":12,"cutin_count":9,"deck_slots":20,"deck_null_slots":20,"level_count":5,"level_round_counts":[3,3,3,3,99],"enabled_false_ids":[5,10,16],"not_in_main_rule_ids":[10],"not_in_suggest_ids":[10],"suggest_ids":[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19],"fam_skill_item_ids":[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19],"ignore_ids":[6],"combo_weight_multipliers":[[6,"0x40000000"]],"fam_alcohol_max_multiplier_bits":"0x3fc00000","initial_alcohol_max":14,"level2":{"name":"DA_GameLevel_02","level_index":2,"reroll_cost_base":20,"combo_chance_bits":"0x3fd999999999999a","items_count":7,"combos_count":6,"random_pair_combos":1,"random_pair_cost_percent":100},"missing_skill":true,"missing_drink":true,"missing_level":true,"drink_10_alcohol":1,"drink_120_draw_only":true}}
+98: {"id":"__summary__","vector_count":275,"pass_native":275,"known_open_divergence":0,"unexpected":0,"negative_controls":{"rejected":275,"total":275}}
+5/9 Test  #98: gameplay.p16_agent59_fam_conformance .......   Passed    0.01 sec
+test 136
+    Start 136: gameplay.p16_agent32_fam_exe_conformance
+
+136: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_p16_agent32_fam_conformance.exe
+136: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests/gameplay
+136: Test timeout computed to be: 10000000
+136:   alcohol_max 238/238
+136:   cost_scaler 234/234
+136:   weight_scaling 150/150
+136:   compare_op64 104/104
+136:   compare_op32 104/104
+136:   combine_categories 37/37
+136: p16_agent32_fam_conformance: total=867 passed=867 failed=0 groups=6
+6/9 Test #136: gameplay.p16_agent32_fam_exe_conformance ...   Passed    0.01 sec
+test 138
+    Start 138: gameplay.p16_agent12_fam_session
+
+138: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_p16_agent12_fam_session_test.exe
+138: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests/gameplay
+138: Test timeout computed to be: 10000000
+138: Running 12 dg_p16_agent12_fam_session tests
+138: [ RUN  ] p16_agent12_cooked_levels_integrity
+138: [  OK  ] p16_agent12_cooked_levels_integrity
+138: [ RUN  ] p16_agent12_deck_joins_recovered_catalog
+138: [  OK  ] p16_agent12_deck_joins_recovered_catalog
+138: [ RUN  ] p16_agent12_unlocked_drinks_bridge
+138: [  OK  ] p16_agent12_unlocked_drinks_bridge
+138: [ RUN  ] p16_agent12_selector_level1_deterministic
+138: [  OK  ] p16_agent12_selector_level1_deterministic
+138: [ RUN  ] p16_agent12_selector_combos_and_random_pair
+138: [  OK  ] p16_agent12_selector_combos_and_random_pair
+138: [ RUN  ] p16_agent12_hard_modifiers_and_rule0006
+138: [  OK  ] p16_agent12_hard_modifiers_and_rule0006
+138: [ RUN  ] p16_agent12_activation_rule0006_and_catalog
+138: [  OK  ] p16_agent12_activation_rule0006_and_catalog
+138: [ RUN  ] p16_agent12_coin_multiplier_recovered_effects
+138: [  OK  ] p16_agent12_coin_multiplier_recovered_effects
+138: [ RUN  ] p16_agent12_session_suggest_change_rules_uses_recovered_path
+138: [  OK  ] p16_agent12_session_suggest_change_rules_uses_recovered_path
+138: [ RUN  ] p16_agent12_session_suggest_change_rules_reject_and_no_rule
+138: [  OK  ] p16_agent12_session_suggest_change_rules_reject_and_no_rule
+138: [ RUN  ] p16_agent12_session_victory_coin_uses_recovered_coin_multiplier
+138: [  OK  ] p16_agent12_session_victory_coin_uses_recovered_coin_multiplier
+138: [ RUN  ] p16_agent12_full_round_scenario_activation_is_level1_recovered
+138: [  OK  ] p16_agent12_full_round_scenario_activation_is_level1_recovered
+138: Summary: 12/12 tests passed, 0 failed checks
+7/9 Test #138: gameplay.p16_agent12_fam_session ...........   Passed    0.01 sec
+test 139
+    Start 139: gameplay.p16_agent37_fam_session
+
+139: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_p16_agent37_fam_session_test.exe
+139: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests/gameplay
+139: Test timeout computed to be: 10000000
+139: Running 9 dg_p16_agent37_fam_session tests
+139: [ RUN  ] p16_agent37_rule_predicates
+139: [  OK  ] p16_agent37_rule_predicates
+139: [ RUN  ] p16_agent37_gauge_unit_vectors
+139: [  OK  ] p16_agent37_gauge_unit_vectors
+139: [ RUN  ] p16_agent37_gauge_hook_reference_and_override
+139: [  OK  ] p16_agent37_gauge_hook_reference_and_override
+139: [ RUN  ] p16_agent37_spend_cost_vectors
+139: [  OK  ] p16_agent37_spend_cost_vectors
+139: [ RUN  ] p16_agent37_femme_blessing_vectors
+139: [  OK  ] p16_agent37_femme_blessing_vectors
+139: [ RUN  ] p16_agent37_equivalence_with_legacy_bar_helpers
+139: [  OK  ] p16_agent37_equivalence_with_legacy_bar_helpers
+139: [ RUN  ] p16_agent37_session_gauge_live
+139: [  OK  ] p16_agent37_session_gauge_live
+139: [ RUN  ] p16_agent37_session_reroll_cost_live
+139: [  OK  ] p16_agent37_session_reroll_cost_live
+139: [ RUN  ] p16_agent37_session_femme_blessing_live
+139: [  OK  ] p16_agent37_session_femme_blessing_live
+139: Summary: 9/9 tests passed, 0 failed checks
+8/9 Test #139: gameplay.p16_agent37_fam_session ...........   Passed    0.01 sec
+test 140
+    Start 140: gameplay.p87_agent43_level_state_tests
+
+140: Test command: C:\dgps4-a45\work\par04_a45\hostbuild\bin\dg_p87_agent43_level_state_tests.exe "C:/dgps4-a45/work/wt_par04_a45/tests/gameplay/../../analysis/gameplay/p87_agent43_level_state_vectors.json"
+140: Working Directory: C:/dgps4-a45/work/par04_a45/hostbuild/tests/gameplay
+140: Test timeout computed to be: 10000000
+140: default_round: 1
+140: difficulty_selection: 15
+140: level_data: 32
+140: round_selection: 54
+140: single_lookup: 147
+140: combo_lookup: 99
+140: alcohol_max: 123
+140: table_level: 194
+140: reroll_sequences: 22 sequences / 55 calls
+140: rule_change_sequences: 27 sequences / 46 steps
+140: hud_snapshots: 6
+140: checks=4075 failures=0
+140: p87 agent-43 level-state test PASSED
+9/9 Test #140: gameplay.p87_agent43_level_state_tests .....   Passed    0.01 sec
+
+The following tests passed:
+	dg_bar_rules_tests
+	dg_bar_runtime_tests
+	dg_fam_runtime_tests
+	dg_fam_integration_tests
+	gameplay.p16_agent59_fam_conformance
+	gameplay.p16_agent32_fam_exe_conformance
+	gameplay.p16_agent12_fam_session
+	gameplay.p16_agent37_fam_session
+	gameplay.p87_agent43_level_state_tests
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   0.87 sec

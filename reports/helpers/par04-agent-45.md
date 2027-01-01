@@ -142,8 +142,8 @@ P04-B stale-pin finding from agent-56 is independently corroborated below.
    host build `work/par04_a45/hostbuild` (CMake/Ninja, MinGW g++ 14.2.0,
    C++20, Release). Built 9 targets in one ninja invocation (rc0), then:
    `ctest --test-dir hostbuild -R "<9 tests>"` → **9/9 passed, 0 failed, 1.00 s**
-   (`p04d/p04d_ctest_a520.log`, verbose per-test output in
-   `logs/a520_ctest_p04d_verbose_a520.log`; the same 9 passed on 2c594d42):
+   (`p04d/p04d_ctest_a520.log.txt`, verbose per-test output in
+   `logs/a520_ctest_p04d_verbose_a520.log.txt`; the same 9 passed on 2c594d42):
 
    | # | Target | Result on a520f1f1 |
    |---|---|---|
@@ -165,7 +165,7 @@ P04-B stale-pin finding from agent-56 is independently corroborated below.
    expectations derived from the recovered native semantics and original
    cooked values, not from the module code) plus `run_boundary.ps1` to rebuild
    and rerun. Result on a520f1f1: **`boundary_summary checks=226 failures=0`**,
-   `P04-D boundary harness PASSED` (`p04d/p04d_boundary_a520.log`), reproduced
+   `P04-D boundary harness PASSED` (`p04d/p04d_boundary_a520.log.txt`), reproduced
    via the script from the committed evidence copy (`compile_rc=0 run_rc=0`).
    Coverage (10 groups):
    - **level_data**: manager absent / count 0/3/10 vs cooked levels 1–5; index
@@ -269,7 +269,7 @@ or its host build, unless noted. Logs are in
 | a57 native | `python tools\rev\p87_agent57_level_cost_native.py --check` / `--cpp-check` | **rc1** stale `levels.json` pin |
 | a1 contract | `python tools\gameplay\p87_agent1_state_contract_verify.py --check` | **rc1** stale 5 wiring pins (evidence keys `failures`/`ok`/`wiring_audit`); passes on p87 head (`ok=true`, 5192 state rows) |
 | scratch pin refresh | scratch copy only: fam_conf/a43/a57 `--write` | rc0 each; same counts, JSON differs only source-hash leaf; sha `9107e40a…` / `543df830…` / `287511b7…` |
-| target build on a520 | ninja 9 targets (log `p04d/p04d_build_a520.log`) | rc0 |
+| target build on a520 | ninja 9 targets (log `p04d/p04d_build_a520.log.txt`) | rc0 |
 | targeted ctest on a520 | `ctest --test-dir hostbuild -V -R "<9 targets>"` | **9/9 passed, 0 failed** (1.00 s); counts in P04-D table |
 | boundary harness | `p04d_boundary_test.exe` and `run_boundary.ps1` from committed evidence | **226/226 checks, 0 failures**, 10 groups; rerun `compile_rc=0 run_rc=0` |
 

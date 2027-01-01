@@ -1,0 +1,35 @@
+compiler: C:\Program Files\LLVM\bin\clang++.EXE
+compiler_version: clang version 20.1.8
+harness_source_bytes: 82649
+
+native-vs-C++ parity summary:
+  cost_scaler: total=34 match=34 mismatch=0
+  alcohol_max: total=281 match=281 mismatch=0
+  reroll_cost: total=263 match=261 mismatch=2
+  reroll_cost_sequences: total=18 match=16 mismatch=2
+  rule_change_cost: total=236 match=210 mismatch=26
+  ALL: total=832 match=802 mismatch=30
+
+mismatch classification:
+  reroll_int32_delta_wrap: count=4
+    sample reroll_cost/reroll_cost/scenario/intmin_cached_intmax_count_delta_wrap: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
+    sample reroll_cost/reroll_cost/scenario/intmin_cached_count0_delta_wrap: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
+    sample reroll_cost_sequences/reroll_cost/sequence/cache_overflow_intmin#step0: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
+    sample reroll_cost_sequences/reroll_cost/sequence/cache_overflow_intmin#step1: native=0,1,-2147483648 cpp=2147483647,1,-2147483648
+  rule_combo_lookup_minus1_falls_back_generic: count=9
+    sample rule_change_cost/rule_change_cost/cooked/L02/R00/combo_lookup_minus1_fallback: native=60 cpp=0
+    sample rule_change_cost/rule_change_cost/cooked/L02/R02/combo_lookup_minus1_fallback: native=60 cpp=0
+    sample rule_change_cost/rule_change_cost/cooked/L03/R00/combo_lookup_minus1_fallback: native=90 cpp=0
+    sample rule_change_cost/rule_change_cost/cooked/L03/R02/combo_lookup_minus1_fallback: native=90 cpp=0
+    ... 5 more
+  rule_generic_change_count_int32_overflow: count=2
+    sample rule_change_cost/rule_change_cost/synth/generic/base17_count_intmax_wrap: native=0 cpp=2147483647
+    sample rule_change_cost/rule_change_cost/synth/generic/same_epoch_1_count_intmax_wrap: native=0 cpp=2147483647
+  rule_single_cost_lookup_missing_from_cpp_api: count=15
+    sample rule_change_cost/rule_change_cost/cooked/L01/R00/no_combos_flag_on_single_12: native=12 cpp=30
+    sample rule_change_cost/rule_change_cost/cooked/L01/R02/no_combos_flag_on_single_12: native=12 cpp=30
+    sample rule_change_cost/rule_change_cost/cooked/L05/R00/no_combos_flag_on_single_12: native=12 cpp=150
+    sample rule_change_cost/rule_change_cost/cooked/L05/R98/no_combos_flag_on_single_12: native=12 cpp=180
+    ... 11 more
+
+result: all mismatches are classified known native-vs-C++ divergences

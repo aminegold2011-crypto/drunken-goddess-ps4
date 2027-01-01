@@ -1,0 +1,74 @@
+[0/2] Re-checking globbed directories...
+[1/57] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/model.cpp.obj
+[2/57] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/json.cpp.obj
+[3/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[4/57] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_recovered.cpp.obj
+[5/57] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring.cpp.obj
+[6/57] Building CXX object src/CMakeFiles/dg_bar_rules.dir/gameplay/bar_rules.cpp.obj
+[7/57] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/loader.cpp.obj
+[8/57] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_vector_runner.cpp.obj
+[9/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[10/57] Linking CXX static library lib\libdg_gameplay_data.a
+[11/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[12/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[13/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[14/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[15/57] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[16/57] Linking CXX static library lib\libdg_bar_rules.a
+[17/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime.cpp.obj
+[18/57] Building CXX object CMakeFiles/dg_fam_integration.dir/src/gameplay/fam_render_bridge.cpp.obj
+[19/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_compare.cpp.obj
+[20/57] Building CXX object CMakeFiles/dg_fam_integration.dir/src/gameplay/fam_runtime_host.cpp.obj
+[21/57] Building CXX object CMakeFiles/dg_fam_integration.dir/src/gameplay/fam_asset_catalog.cpp.obj
+C:/dgps4-a45/work/cand_a520/src/gameplay/fam_asset_catalog.cpp: In function 'dg::gameplay::fam::integration::FamFlipbookDescriptor dg::gameplay::fam::integration::{anonymous}::parse_descriptor(const dg::text::JsonValue&, std::size_t)':
+C:/dgps4-a45/work/cand_a520/src/gameplay/fam_asset_catalog.cpp:334:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  334 |   const JsonValue& pages = need_field(atlas, "pages", ctx + ".atlas");
+      |                    ^~~~~
+C:/dgps4-a45/work/cand_a520/src/gameplay/fam_asset_catalog.cpp:334:38: note: the temporary was destroyed at the end of the full expression 'dg::gameplay::fam::integration::{anonymous}::need_field((* & atlas), ((const char*)"pages"), std::operator+(const __cxx11::basic_string<_CharT, _Traits, _Allocator>&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>](((const char*)".atlas")))'
+  334 |   const JsonValue& pages = need_field(atlas, "pages", ctx + ".atlas");
+      |                            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/dgps4-a45/work/cand_a520/src/gameplay/fam_asset_catalog.cpp: In function 'std::vector<dg::gameplay::fam::integration::FamAudioCue> dg::gameplay::fam::integration::{anonymous}::parse_audio_metadata(const std::string&, const std::string&)':
+C:/dgps4-a45/work/cand_a520/src/gameplay/fam_asset_catalog.cpp:524:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  524 |   const JsonValue& cues = need_field(data, "cues", ctx + ".data");
+      |                    ^~~~
+C:/dgps4-a45/work/cand_a520/src/gameplay/fam_asset_catalog.cpp:524:37: note: the temporary was destroyed at the end of the full expression 'dg::gameplay::fam::integration::{anonymous}::need_field((* & data), ((const char*)"cues"), std::operator+(const __cxx11::basic_string<_CharT, _Traits, _Allocator>&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>](((const char*)".data")))'
+  524 |   const JsonValue& cues = need_field(data, "cues", ctx + ".data");
+      |                           ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[22/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse.cpp.obj
+[23/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_loader.cpp.obj
+[24/57] Linking CXX static library lib\libdg_scoring.a
+[25/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse2.cpp.obj
+[26/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse_util.cpp.obj
+[27/57] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse3.cpp.obj
+[28/57] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent37_fam_session.cpp.obj
+[29/57] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent12_fam_session.cpp.obj
+[30/57] Linking CXX static library lib\libdg_video_runtime.a
+[31/57] Linking CXX static library lib\libdg_bar_runtime.a
+[32/57] Linking CXX static library lib\libdg_fam_integration.a
+[33/57] Building CXX object tests/CMakeFiles/dg_bar_rules_tests.dir/test_bar_rule_vectors.cpp.obj
+[34/57] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[35/57] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_runtime.cpp.obj
+[36/57] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_media.cpp.obj
+[37/57] Linking CXX static library lib\libdg_gameplay_session.a
+[38/57] Building CXX object tests/CMakeFiles/dg_bar_runtime_tests.dir/test_bar_runtime.cpp.obj
+[39/57] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_framework.cpp.obj
+[40/57] Building CXX object tests/CMakeFiles/dg_fam_integration_tests.dir/test_framework.cpp.obj
+[41/57] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_sequence.cpp.obj
+[42/57] Building CXX object tests/CMakeFiles/dg_p16_agent59_fam_conformance.dir/gameplay/p16_agent59/p16_agent59_fam_conformance.cpp.obj
+[43/57] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_skill_runtime.cpp.obj
+[44/57] Linking CXX executable bin\dg_bar_runtime_tests.exe
+[45/57] Building CXX object tests/gameplay/CMakeFiles/dg_p87_agent43_level_state_tests.dir/p87_agent43_fam_level_state_test.cpp.obj
+C:/dgps4-a45/work/cand_a520/tests/gameplay/p87_agent43_fam_level_state_test.cpp:19:1: warning: multi-line comment [-Wcomment]
+   19 | //   clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -I. -Isrc \
+      | ^
+[46/57] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent12_fam_session_test.dir/p16_agent12_fam_session_test.cpp.obj
+[47/57] Linking CXX executable bin\dg_fam_runtime_tests.exe
+[48/57] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent37_fam_session_test.dir/p16_agent37_fam_session_test.cpp.obj
+[49/57] Linking CXX executable bin\dg_p16_agent59_fam_conformance.exe
+[50/57] Linking CXX executable bin\dg_p16_agent12_fam_session_test.exe
+[51/57] Linking CXX executable bin\dg_p87_agent43_level_state_tests.exe
+[52/57] Linking CXX executable bin\dg_p16_agent37_fam_session_test.exe
+[53/57] Building CXX object tests/CMakeFiles/dg_fam_integration_tests.dir/test_fam_integration.cpp.obj
+[54/57] Linking CXX executable bin\dg_fam_integration_tests.exe
+[55/57] Building CXX object tests/CMakeFiles/dg_bar_rules_tests.dir/test_bar_rules.cpp.obj
+[56/57] Linking CXX executable bin\dg_bar_rules_tests.exe

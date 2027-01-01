@@ -1,0 +1,81 @@
+{
+ "catalog_checks": 998,
+ "catalog_mismatch_details": [],
+ "catalog_mismatches": 0,
+ "dossier_checks": 837,
+ "dossier_mismatches": 0,
+ "evidence_check": "match",
+ "evidence_sha256": "64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289",
+ "failures": [],
+ "invariant_checks": 3800,
+ "invariant_mismatches": 0,
+ "localization_ok": true,
+ "model_mismatch_details": [],
+ "model_parity_checks": 4948,
+ "model_parity_mismatches": 0,
+ "negative_controls": {
+  "blessing_oracle_cap_mutation_detected": true,
+  "cpp_dump_rule_mutation_detected": true,
+  "cpp_dump_skill_mutation_detected": true,
+  "gauge_oracle_carry_mutation_detected": true,
+  "malformed_catalog_dump_rejected": true,
+  "model_parity_mutation_detected": true,
+  "pin_mismatch_dossier_fails_closed": true,
+  "pin_mismatch_raw_fails_closed": true,
+  "pin_missing_file_fails_closed": true,
+  "raw_oracle_default_field_mutation_detected": true,
+  "raw_oracle_round_mutation_detected": true,
+  "raw_oracle_skill_mutation_detected": true,
+  "selector_hard_modifier_ignored_detected": true,
+  "stale_d1_oracle_detected": true,
+  "state_blessing_mutation_detected": true,
+  "state_gauge_overflow_mutation_detected": true,
+  "state_selector_rule_mutation_detected": true
+ },
+ "ok": true,
+ "provenance_ok": true,
+ "raw_pins_ok": true,
+ "source_drift": [],
+ "source_pins_ok": true,
+ "state_mismatch_details": [],
+ "state_mismatches": 0,
+ "state_phases": {
+  "activation_contract": {
+   "mismatches": 0,
+   "rows": 264
+  },
+  "alcohol_max": {
+   "mismatches": 0,
+   "rows": 1257
+  },
+  "blessing_sequences": {
+   "mismatches": 0,
+   "rows": 55
+  },
+  "cost_scaler": {
+   "mismatches": 0,
+   "rows": 156
+  },
+  "gauge_sequences": {
+   "mismatches": 0,
+   "rows": 376
+  },
+  "reroll_sequences": {
+   "mismatches": 0,
+   "rows": 152
+  },
+  "rule_change_cost": {
+   "mismatches": 0,
+   "rows": 2048
+  },
+  "selector_contract": {
+   "mismatches": 0,
+   "rows": 884
+  }
+ },
+ "state_rows": 5192,
+ "wiring_checks": 14,
+ "wiring_checks_failed": 0,
+ "wiring_failures": [],
+ "wiring_ok": true
+}

@@ -1,0 +1,24 @@
+PASS exe_pin: bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+PASS dossier_pin: bytes=137106 sha256=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
+PASS dossier_schema: schema=dgps4.fam-runtime-recovered.v1
+PASS dossier_source_files: files=11 missing=[] hash_or_size_mismatch=[]
+PASS dossier_source_exe_meta: meta_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+PASS raw_counts: {"cutins": 9, "deck_null_slots": 20, "deck_slots": 20, "drinks": 12, "levels": 5, "rounds": 111, "skills": 19}
+PASS raw_vs_dossier_skills: ok
+PASS raw_vs_dossier_drinks: ok
+PASS raw_vs_dossier_cutins: ok
+PASS raw_vs_dossier_deck: ok
+PASS raw_vs_dossier_main_rule: ok
+PASS raw_vs_dossier_levels: ok
+PASS raw_vs_include_skills: ok
+PASS raw_vs_include_drinks: ok
+PASS raw_vs_include_cutins: ok
+PASS raw_vs_include_deck: ok
+PASS raw_vs_include_main_rule: ok
+PASS raw_vs_include_levels: ok
+PASS main_rule_ids_vs_rule_evidence: main_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+PASS rule_0010_excluded: suggest_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+PASS include_main_rule_flags: true_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+PASS include_suggest_flags: true_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+alcohol_max: distinct=105 min=6 max=258 mult=1.5 tie_diff_values=49 tie_diff_rounds=49
+data audit: checks=22 failures=0

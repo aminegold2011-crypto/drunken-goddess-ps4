@@ -38,15 +38,15 @@ a520f1f1).
 
 ## P04-D — exhaustive harness / boundaries
 
-- `p04d/p04d_build_a520.log` — ninja build of 9 targets on a520f1f1 (rc 0).
-- `p04d/p04d_ctest_a520.log` — ctest 9/9 passed (100%, 0 failed, 1.00 s).
-- `logs/a520_ctest_p04d_verbose_a520.log` — verbose ctest output with per-test
+- `p04d/p04d_build_a520.log.txt` — ninja build of 9 targets on a520f1f1 (rc 0).
+- `p04d/p04d_ctest_a520.log.txt` — ctest 9/9 passed (100%, 0 failed, 1.00 s).
+- `logs/a520_ctest_p04d_verbose_a520.log.txt` — verbose ctest output with per-test
   counts (19/19, 7/7, 18 tests, 16 tests, 275/275 vectors, 867/867, 12/12,
   9/9, 4075 checks/0 failures).
 - `p04d/p04d_boundary_test.cpp` — independent 226-check boundary harness for
   `src/gameplay/p87_agent43_fam_level_state.{h,cpp}` (expected values taken
   from native semantics/cooked data, not from the module code).
-- `p04d/p04d_boundary_a520.log` — `boundary_summary checks=226 failures=0`.
+- `p04d/p04d_boundary_a520.log.txt` — `boundary_summary checks=226 failures=0`.
 - `p04d/run_boundary.ps1` — rebuild + rerun the harness against a configured
   candidate host build (`-Candidate`, `-HostBuild`, `-OutDir`).
 
