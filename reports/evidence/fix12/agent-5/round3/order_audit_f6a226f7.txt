@@ -1,0 +1,20 @@
+decoded CS_Battle_Draw: AddCoinBattleWin@exec26 -> HideCoinUI@exec30 -> RestartMainGame@exec45
+decoded CS_Battle_Win: ShowOverkillBonus@exec25[exec[25].then[1]]? -> AddCoinBattleWin@exec26 -> HideCoinUI@exec53 -> HideOverkillBonus@exec54 -> ShowLevelUp@exec60 -> StartSearchMode@exec66 -> StartSearchMode@exec79 -> StartSearchMode@exec92
+decoded CS_Battle_Lose: StartSearchMode@exec18
+decoded CS_Battle_GameOver: AchieveEnding@exec5 -> ShowEnding@exec7 -> HideEnding@exec18
+decoded CS_EVENT_010_00: ShowOverkillBonus@exec7[exec[7].then[1]]? -> AddCoinBattleWin@exec8 -> HideCoinUI@exec20 -> HideOverkillBonus@exec21 -> HideCoinUI@exec41 -> ShowLevelUp@exec44 -> StartSearchMode@exec46
+trace C:\dgps4-a5\work\trace_a5_f6.txt: format=r15_plain rows=598 blocks=1 sha256=ddcb2a0793dbd40fa968bc49497b86cceb58215e9d44d0618be978d17db7a5e8
+  block seq=364..372 state=BustBartender script=CS_EVENT_010_00 ordering=completion_before_commands status=MISMATCH
+    expected: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode
+    observed: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideCoinUI -> HideOverkillBonus -> ShowLevelUp -> StartSearchMode
+    MISMATCH {"actual": "HideCoinUI", "expected": "HideOverkillBonus", "kind": "order_mismatch", "position": 3}
+    MISMATCH {"actual": "HideOverkillBonus", "expected": "HideCoinUI", "kind": "order_mismatch", "position": 4}
+  uncovered_targets (no script_command rows): CS_Battle_Draw, CS_Battle_GameOver, CS_Battle_Lose, CS_Battle_Win
+trace C:\dgps4-a5\work\a5_round3\p20_cli\trace.jsonl: format=p20_jsonl rows=596 blocks=1 sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2
+  block seq=364..372 state=BustBartender script=CS_EVENT_010_00 ordering=completion_before_commands status=MISMATCH
+    expected: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode
+    observed: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideCoinUI -> HideOverkillBonus -> ShowLevelUp -> StartSearchMode
+    MISMATCH {"actual": "HideCoinUI", "expected": "HideOverkillBonus", "kind": "order_mismatch", "position": 3}
+    MISMATCH {"actual": "HideOverkillBonus", "expected": "HideCoinUI", "kind": "order_mismatch", "position": 4}
+  uncovered_targets (no script_command rows): CS_Battle_Draw, CS_Battle_GameOver, CS_Battle_Lose, CS_Battle_Win
+verdict=FAIL mismatches=4 scripts_seen={'CS_EVENT_010_00': 2}

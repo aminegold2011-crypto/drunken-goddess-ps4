@@ -1,0 +1,12 @@
+parity unittest files run on f6a226f7 (python -m unittest tests.parity.<name>):
+test_fix12_pin_consistency_audit rc=0 OK
+test_fix12_agent40_retry_writers_probe rc=0 OK
+test_fix12_script_command_spec rc=0 OK
+test_fix12_agent57_event_ids rc=0 OK
+test_fix12_agent54_bust_player_cfg rc=0 OK
+test_fix12_condition_default_probe rc=0 OK
+test_fix12_agent36_p16_corpus_anchors rc=0 OK
+test_p20_trace_tool rc=0 OK
+test_p20_agent47_scoring_flow_audit rc=0 OK
+test_p20_agent31_acceptance rc=0 OK (skipped=1)
+test_fix12_result_command_order_audit rc=0 OK (7 tests)
