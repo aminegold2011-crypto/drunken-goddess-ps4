@@ -1,0 +1,33 @@
+agent-21 P93-31 independent PkgTool.Core.exe runs against the a44 p95+p87
+canonical candidate, executed on a30 from a temp cwd (read-only against the
+output PKG).  Env: DOTNET_ROLL_FORWARD=Major, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1.
+Tool: C:\dgps4-a30\work\p93\openorbis\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe
+Target: C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+        (2,784,952,320 B sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755)
+
+$ PkgTool.Core.exe pkg_validate <pkg>
+exit=0 ok=28 fail=0
+(counts by ok_types in builder package-report.json: Hash 25, Limit 1, Signature 2)
+
+$ PkgTool.Core.exe pkg_listentries <pkg>
+exit=0; 15 output lines = 1 header + 14 entries:
+Offset      Size      Flags      Index Enc? Name
+0x2C40      0x1C0     40000000   0          DIGESTS
+0x2000      0x800     60000000   1          ENTRY_KEYS
+0x2800      0x100     E0000000   2     3    IMAGE_KEY
+0x2900      0x180     60000000   3          GENERAL_DIGESTS
+0x2A80      0x1C0     60000000   4          METAS
+0x2E00      0x4B      40000000   5          ENTRY_NAMES
+0x2C970     0x400     80000000   6     3    LICENSE_DAT
+0x2CD70     0x200     80000000   7     2    LICENSE_INFO
+0x2D3B0     0x2000    00000000   8          PSRESERVED_DAT
+0x2CF70     0x434     00000000   9          PARAM_SFO
+0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT
+0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA
+0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML
+0x2F3B0     0x954D    00000000   13         ICON0_PNG
+
+Fresh pkg_extract was NOT rerun by agent-21 on a44 (a30 free space was
+5.81 GB at 00:27Z and 11.6 GB at 00:31Z; the builder's extract tree of 422
+uroot files was audited byte-for-byte instead, and independent fresh-extract
+runs on the same candidate family are being performed by agents 12/42/48/49).
