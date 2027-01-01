@@ -1,0 +1,278 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_Guide_Button",
+  "file": "Bacchus/Art/UI/Common/WB_Guide_Button.uasset",
+  "asset_name": "WB_Guide_Button",
+  "counts": {
+    "exports": 8,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 3,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Guide_Button_C",
+    "BCS_HelpOpenButton",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Guide_Button_C",
+    "class_export_index": 6,
+    "parent_class": "BCS_HelpOpenButton",
+    "class_hierarchy": [
+      "WB_Guide_Button_C",
+      "BCS_HelpOpenButton",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 7,
+    "root_widget_export": "Overlay_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_Guide_Button_C",
+    "default_class_object_export_index": 5,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Overlay_0",
+  "widgets": [
+    {
+      "path": "Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 1,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/SizeBox_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_0/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 3,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 2,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 128.0,
+        "HeightOverride": 128.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Overlay_0/SizeBox_0/OpenButton"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_0/SizeBox_0/OpenButton",
+      "name": "OpenButton",
+      "export_index": 0,
+      "class": "Button",
+      "class_hierarchy": [
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/SizeBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 4,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0,
+                "hex": "FFFFFF"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 500.0,
+              "y": 500.0
+            },
+            "ResourceObject": {
+              "name": "HELP_ICON",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Common/Texture/HELP_ICON.HELP_ICON",
+              "kind": "import"
+            }
+          },
+          "Hovered": {
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 500.0,
+              "y": 500.0
+            },
+            "ResourceObject": {
+              "name": "HELP_ICON",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Common/Texture/HELP_ICON.HELP_ICON",
+              "kind": "import"
+            }
+          },
+          "Pressed": {
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 500.0,
+              "y": 500.0
+            },
+            "ResourceObject": {
+              "name": "HELP_ICON",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Common/Texture/HELP_ICON.HELP_ICON",
+              "kind": "import"
+            }
+          },
+          "ClickedSlateSound": {
+            "ResourceObject": {
+              "name": "ClickButton",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+              "kind": "import"
+            }
+          },
+          "HoveredSlateSound": {
+            "ResourceObject": {
+              "name": "FocusButton",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+              "kind": "import"
+            }
+          }
+        },
+        "ClickMethod": "EButtonClickMethod::MouseDown",
+        "IsFocusable": false
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "HELP_ICON",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Texture/HELP_ICON.HELP_ICON",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.Normal.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.Pressed.ResourceObject"
+      ]
+    },
+    {
+      "name": "ClickButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.ClickedSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "FocusButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.HoveredSlateSound.ResourceObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
