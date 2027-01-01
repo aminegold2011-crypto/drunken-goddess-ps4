@@ -23,6 +23,7 @@
 #include "platform/paths.h"
 #include "platform/platform.h"
 #include "platform/timer.h"
+#include "ps4_app/boot_logo_video_backend.h"
 #include "ps4_app/device_markers.h"
 #include "ps4_app/replay_runtime_input.hpp"
 #include "render/ps4/ps4_video_presenter.h"
@@ -1009,6 +1010,30 @@ bool Ps4RuntimePorts::tickBootVideo(double deltaSeconds, std::string* error) {
     }
     return false;
   }
+  return true;
+}
+
+bool Ps4RuntimePorts::pollBootSkipRequest() {
+  if (!impl_->input || impl_->input_is_replay) {
+    // Replay input is frame-indexed for the pumped main loop: polling it here
+    // would consume recorded title/menu frames during the boot logo and shift
+    // the replay timeline. Live pad input is sampled once per boot tick.
+    return false;
+  }
+  const bool fresh = impl_->input->poll();
+  ++impl_->input_polls;
+  if (fresh) {
+    ++impl_->input_fresh_frames;
+  }
+  if (!bootLogoSkipRequested(impl_->input->state())) {
+    return false;
+  }
+  const dg::input::FrameState& state = impl_->input->state();
+  const bool confirm =
+      state.action(dg::input::LogicalAction::Confirm).just_pressed;
+  dg::core::log_info(
+      "boot", std::string("boot logo skip requested by pad action=") +
+                  (confirm ? "confirm" : "cancel"));
   return true;
 }
 

@@ -2,9 +2,19 @@
 
 #include <utility>
 
+#include "input/input_manager.hpp"
 #include "runtime/video_service.h"
 
 namespace dg::ps4app {
+
+bool bootLogoSkipRequested(const dg::input::FrameState& state) {
+  const dg::input::ActionState& confirm =
+      state.action(dg::input::LogicalAction::Confirm);
+  const dg::input::ActionState& cancel =
+      state.action(dg::input::LogicalAction::Cancel);
+  return confirm.just_pressed || cancel.just_pressed;
+}
+
 namespace {
 
 void setError(std::string* error, const std::string& message) {

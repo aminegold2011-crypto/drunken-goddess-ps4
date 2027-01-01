@@ -526,6 +526,15 @@ int main(int argc, char** argv) {
                                                std::string* error) {
     return ports.tickBootVideo(deltaSeconds, error);
   };
+  // fix05 boot OP skip parity: the original WB_Boot shows Root/SkipButton
+  // (BCS_SkipButton) while the localized logo movie plays and skips the OP on
+  // click (p49 capture: click at 61.857s -> title 63.886s). The synchronous
+  // boot slice polls the live DualShock 4 once per logo tick through
+  // pollBootSkipRequest(); a fresh Confirm/Cancel edge queues the recovered
+  // LogoState skip input (min-input gate, media->stop(), route "skipped").
+  engine.config().boot_logo_skip_requested = [&ports]() {
+    return ports.pollBootSkipRequest();
+  };
 
   // Bind/initialize the recovered runtime modules. Fail-fast: a missing
   // bundle/font/data input leaves engine.initialized() false and stops here.

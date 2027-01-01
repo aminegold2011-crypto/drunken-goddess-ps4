@@ -144,6 +144,36 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_boot_logo_present_tests COMMAND dg_ps4_boot_logo_present_tests)
 endif()
 
+# fix05 helper review (agent-35): original-vs-port boot OP skip parity through
+# the recovered BootFlow LogoState seam (min_input gate, ignored_inputs,
+# logo_skips, media->stop(), complete_route("skipped")) wired from
+# RuntimeEngineConfig::boot_logo_skip_requested / ps4_entry pollBootSkipRequest
+# (host fake PS4 decode hook + env-gated real original logo via OpenH264).
+add_executable(dg_ps4_boot_logo_skip_tests test_boot_logo_skip_review.cpp)
+target_link_libraries(dg_ps4_boot_logo_skip_tests PRIVATE
+  dg_ps4_app
+  dg_ui
+  dg_render
+  dg_video_runtime
+  dg_warnings
+)
+target_include_directories(dg_ps4_boot_logo_skip_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+)
+target_compile_features(dg_ps4_boot_logo_skip_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_boot_logo_skip_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_boot_logo_skip_tests PRIVATE
+  DG_BOOT_LOGO_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_boot_logo_skip_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_boot_logo_skip_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_boot_logo_skip_tests COMMAND dg_ps4_boot_logo_skip_tests)
+endif()
+
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
 # per presented frame, 9/9 states) with the observer bound to a real

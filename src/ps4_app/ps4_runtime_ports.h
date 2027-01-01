@@ -186,6 +186,15 @@ class Ps4RuntimePorts final : public RuntimePorts {
   // engine.tick()/input flow there is invalid). Returns false + *error when
   // presentation fails.
   bool tickBootVideo(double deltaSeconds, std::string* error = nullptr);
+  // Live boot OP skip probe (fix05), wired to
+  // RuntimeEngineConfig::boot_logo_skip_requested. Polls the live DualShock 4
+  // input once (the boot slice's single shared service already presents one
+  // frame per tick, so this is the matching input sample) and returns true
+  // when the mapped frame has a fresh Confirm/Cancel edge
+  // (bootLogoSkipRequested). Replay input (--replay) is never consumed here so
+  // recorded runs keep their original frame alignment; input-disabled runs
+  // return false without polling.
+  bool pollBootSkipRequest();
   // Plays the localized boot logo via the shared service: variant "EN", "JP"
   // or "SC" maps to the catalog movie T_PRERENDER_OP_<VARIANT>.mp4.
   bool playBootLogo(std::string_view variant, std::string* error = nullptr);

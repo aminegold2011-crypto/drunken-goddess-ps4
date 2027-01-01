@@ -74,6 +74,13 @@ struct RuntimeEngineStatus {
   std::string boot_error;
   int boot_ticks = 0;
   std::string boot_logo_uri;
+  // Recovered BootFlow input counters of the last boot slice run (fix05 boot
+  // OP skip parity): logo_skips > 0 means the live skip request was consumed
+  // by LogoState; ignored_inputs counts presses rejected before the
+  // configured min_input_seconds gate.
+  std::uint64_t boot_logo_skips = 0;
+  std::uint64_t boot_notice_skips = 0;
+  std::uint64_t boot_ignored_inputs = 0;
 
   // UI flow (WidgetCatalog + p18 flow bindings).
   bool ui_loaded = false;
@@ -169,6 +176,13 @@ struct RuntimeEngineConfig {
   // presented while the synchronous boot slice runs. Returns false + *error
   // on failure.
   std::function<bool(double, std::string*)> shared_video_tick;
+  // Optional live boot-logo skip probe (fix05 boot OP skip parity). Polled
+  // once per boot tick while BootFlow is in LogoState; returning true queues
+  // the recovered LogoState skip input (min-input gate, media->stop(),
+  // complete_and_route("skipped")). On PS4 this is
+  // Ps4RuntimePorts::pollBootSkipRequest() (fresh pad Confirm/Cancel edge).
+  // Empty keeps the deterministic boot slice unchanged.
+  std::function<bool()> boot_logo_skip_requested;
 
   // Logical viewport used for UI flow layout/render; PS4 ports may override
   // this to the 1920x1080 design surface.

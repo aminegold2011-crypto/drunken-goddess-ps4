@@ -20,6 +20,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 #include <utility>
@@ -230,6 +231,15 @@ struct BootSliceOptions {
     // Optional real decode backend for the boot logo (fix05). Empty keeps the
     // metadata-timer player used by the headless host slice without payloads.
     std::shared_ptr<BootLogoVideoBackend> logo_backend;
+    // Optional live boot-logo skip probe (fix05 boot OP skip parity). Polled
+    // once per tick while BootFlow is in LogoState; returning true queues the
+    // recovered logo-skip input (kConfirm) so LogoState::handle_event runs its
+    // real skip path: min-input gate, media->stop(), logo_skips++ and
+    // complete_and_route("skipped"). Both the original WB_Boot SkipButton
+    // (BCS_SkipButton::RequestSkip -> OnLogoMovieFinished(bSkipped=true)) and
+    // the port's LogoState skip branch consume Confirm/Cancel. Empty keeps the
+    // deterministic headless replay unchanged.
+    std::function<bool()> logo_skip_requested;
     int max_ticks = kBootSliceDefaultMaxTicks;
 };
 
@@ -284,6 +294,12 @@ struct BootSliceResult {
     bool logo_played = false;
     bool logo_finished = false;
     double logo_duration_seconds = 0.0;
+    // Recovered BootFlow input counters (BootContext::notice_skips,
+    // logo_skips and ignored_inputs). Baseline runs without a live skip probe
+    // keep all three at zero and leave the boot golden entries unchanged.
+    std::uint64_t notice_skips = 0;
+    std::uint64_t logo_skips = 0;
+    std::uint64_t ignored_inputs = 0;
 
     bool notice_shown = false;
     std::string notice_heading_key;

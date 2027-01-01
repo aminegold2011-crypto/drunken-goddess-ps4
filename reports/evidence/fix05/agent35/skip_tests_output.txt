@@ -1,0 +1,10 @@
+[test] bootLogoSkipRequested maps fresh Confirm/Cancel edges
+[test] headless BootFlow logo skip seam (min-input gate, trace, early title)
+skip-parity: baseline ticks=2482 false_probe_polls=2433 trace_hash=f476557f2ade1144
+skip-parity: early skip polls=31 ignored=30 logo_skips=1 ticks=80 play_tick=48 skip_tick=79 trace_hash=e89e498733ee0623
+skip-parity: skip@poll60 polls=60 ticks=109 logo_skips=1 trace_hash=0100f582fc46138f
+[test] RuntimeEngine boot_logo_skip_requested over shared VideoService (fake PS4 decode hook)
+skip-parity: engine baseline_ticks=109 skipped_ticks=89 probes=40 frames_presented=7 last_frame=6 ends=0 logo_skips=1
+[test] real original boot logo skip through OpenH264 VideoService + RuntimeEngine
+real-logo-skip: backend=ps4-openh264-software-decode probes=90 boot_ticks=139 presented=36 last_frame=35 ends=0 logo_skips=1
+dg_ps4_boot_logo_skip_tests: PASS checks=152

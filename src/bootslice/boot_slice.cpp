@@ -2259,6 +2259,20 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
                     machine.events().push(boot::boot_events::kNavigateUp);
                 }
             }
+            // fix05 boot OP skip parity: the original WB_Boot shows
+            // Root/SkipButton (BCS_SkipButton) while the localized logo movie
+            // plays and skips the OP on click (BCS_SkipButton::RequestSkip ->
+            // OnLogoMovieFinished(bSkipped=true)). Poll the injected live
+            // probe once per LogoState tick and queue the recovered skip input
+            // (kConfirm) on the same tick; LogoState::handle_event then applies
+            // its min-input gate, stops the media backend and routes with
+            // reason "skipped". Never polled in any other boot state.
+            if (options.logo_skip_requested &&
+                machine.top_name() == boot::states::kLogo &&
+                ctx.phase == boot::BootPhase::Logo &&
+                options.logo_skip_requested()) {
+                machine.events().push(boot::boot_events::kConfirm);
+            }
             machine.step(kBootSliceFixedDt);
             if (ctx.phase == boot::BootPhase::Title && ctx.title_reached) break;
             if (ctx.phase == boot::BootPhase::Error) break;
@@ -2274,6 +2288,9 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
         result.trace = ctx.trace;
         result.save_recovered = ctx.save_recovered;
         result.save_writes = ctx.save_writes;
+        result.notice_skips = ctx.notice_skips;
+        result.logo_skips = ctx.logo_skips;
+        result.ignored_inputs = ctx.ignored_inputs;
 
         // Materialise the default settings store (if the boot flow did not
         // create it through a language mirror write) and reconcile the system

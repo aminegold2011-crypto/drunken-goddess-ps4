@@ -21,7 +21,19 @@ namespace dg::runtime {
 class VideoService;
 }
 
+namespace dg::input {
+struct FrameState;
+}
+
 namespace dg::ps4app {
+
+// True when a mapped runtime input frame requests skipping the boot logo
+// (fix05 boot OP skip parity). The original WB_Boot Root/SkipButton
+// (BCS_SkipButton) calls RequestSkip on a click and finishes the logo with
+// bSkipped=true; the port's recovered BootFlow LogoState consumes kConfirm /
+// kCancel, so a fresh (just_pressed) Confirm or Cancel edge on the live pad is
+// the skip request. Held buttons and all other actions return false.
+bool bootLogoSkipRequested(const dg::input::FrameState& state);
 
 class VideoServiceBootLogoBackend final : public dg::bootslice::BootLogoVideoBackend {
  public:

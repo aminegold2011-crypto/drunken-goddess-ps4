@@ -695,6 +695,9 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
               *config.shared_video_service, config.shared_video_preload,
               config.shared_video_tick);
     }
+    // fix05 boot OP skip parity: forward the live pad skip probe so the
+    // synchronous boot slice can be skipped during the real logo playback.
+    options.logo_skip_requested = config.boot_logo_skip_requested;
     boot_result = dg::bootslice::run_boot_slice(options);
 
     status.boot_slice_ok = boot_result.ok;
@@ -704,6 +707,9 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     status.boot_error = boot_failure_detail(boot_result);
     status.boot_ticks = boot_result.ticks;
     status.boot_logo_uri = boot_result.logo_uri;
+    status.boot_logo_skips = boot_result.logo_skips;
+    status.boot_notice_skips = boot_result.notice_skips;
+    status.boot_ignored_inputs = boot_result.ignored_inputs;
 
     if (!boot_result.ok) {
       return fail(error, "boot slice failed: " + status.boot_error);
