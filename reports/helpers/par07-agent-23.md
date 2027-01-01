@@ -234,15 +234,32 @@ evidence only, no product code modified):
   `libdg_save.a`/`libdg_persistence.a`; sha256
   `d2e686d21cdf56f4b5d3a6dc88e14de5d07a2c7ec339aa8ed4d771f52027e8ed`.
 - `reports/evidence/par07/agent23/p07d_probe_results.json` — full evidence
-  (103,218 B, sha256
-  `1a3de89e89813b52b751f37b7ff8a279489d9e8164b07867a0b545768b341202`).
+  (100,372 B, sha256
+  `ae8e8458b7f221b171bb34dcb8caba0c03f84d18cd2534c96e8a88abc0fa1f12`).
 - `reports/evidence/par07/agent23/p07d_probe_stdout.txt` — digest
-  (sha256 `c956cd13589737206a8b4a73488cd27a54bbc04be75e960a8fd9084816c4dd80`).
+  (7,076 B, sha256 `00bdb28cc642dd4c44d003cb9c038d91b43913cbd26205c332e40512c33de6b1`).
 - `reports/evidence/par07/agent23/candidate_tests.txt` — reproduced baseline
-  test log (sha256 `53c8942358ed5d77a24ad47b7561c049f6806d1f3cccfae7947c8a388c0a501f`).
+  test log (3,387 B, sha256 `9d2fbd23a0588c9b17bbeeb6213a2edb9a9c2440b8e0a56a8f62eb99ac4f56d9`).
+- `reports/evidence/par07/agent23/.gitattributes` — `* -text`, pins evidence
+  bytes against CRLF/EOL normalization.
+- `reports/evidence/par07/agent23/rerun_20270101/` — fresh-RDP re-run evidence:
+  `p07d_probe_results.json` (98,267 B, sha256
+  `9b714c5a312ea4774d352861c16e090fff9dbb40448ac2cb784bd87721d3c9b0`),
+  `stdout.txt` (7,046 B, sha256
+  `4c647f2c43a9f0de060bf2cb386634c25595f6b0b4428b281c2d30f5d4814c28`),
+  `compare.py` (1,177 B, sha256
+  `ee8e5b9671849b0a584a1294f9eabf4f96c0831be146b18de798d84a848720bc`).
 - `reports/evidence/par07/agent23/README.md` — reproduction instructions and
   provenance labels.
 - `reports/helpers/par07-agent-23.md` — this report.
+
+Correction note: the first helper commit (`0c24f5cb`) quoted the pre-commit
+CRLF working-copy sizes/hashes for the three evidence files (`103,218` /
+`1a3de89e…`, `7,125` / `c956cd13…`, `3,458` / `53c89423…`); the repo's
+`* text=auto eol=lf` rule normalized those blobs to LF on commit, so those
+numbers did not match the committed bytes. The values above are the exact
+committed-blob SHA-256 values and `.gitattributes` (`* -text`) now prevents
+any future EOL rewrite of this evidence directory.
 
 ## Verification
 
@@ -285,6 +302,49 @@ C++ generic + typed + Python strict/tolerant; 3 crafted System fixtures; 8
 per-variant machine-readable expected-original/basis/evidence fields are in the
 JSON (`variants[].expected_original`, `.basis`, `.evidence`).
 
+### Fresh-RDP resume verification (2027-01-01, after free-limit replacement)
+
+The first session delivered `0c24f5cb` and then hit the provider free limit
+before `fleet-board.py validate/helper-done`. On the replacement RDP the
+checkpoint restored `work\par07_a23\cand` (build artifacts intact, worktree
+`.git` link dangling) and the committed evidence. Resume checks actually run:
+
+- Original exe re-hashed on this RDP: 151,393,064 B sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
+  (matches the pinned original).
+- Clean detached worktree `work\par07_a23\cand_fresh` created at
+  `a520f1f10b4615923f5560f90e2937974afea171` from `origin/agent-2/p95`.
+- Preserved build artifacts used for the re-run, hashed:
+  `dg_runtime.exe` 4,442,516 B
+  `0a19393ec774974a032323021886d67131f7282098f7c041a55e461fbb7ae887`;
+  `libdg_save.a` 1,366,348 B
+  `dd832cc9864647106550c3ceb4644d362cdffb6681423bf9b381edacebcdc3d0`;
+  `libdg_persistence.a` 411,558 B
+  `3e41bb3b6e99ae3b49dfdcb2ab4ed119d2599c3946a83dd476de7061a728ae0d`;
+  `libdg_platform.a` 223,384 B
+  `10f592d41eb5c987a0597ab1adc93088e8ba4644a5f17a5046c0497e1f92b7ff`;
+  `libdg_core.a` 290,564 B
+  `5fd7bb6116c2d1aa7e5a5545e433f97fc7e87de4ab71cd5594e27778b6144b23`.
+- Re-ran the probe (`--candidate work\par07_a23\cand_fresh --build-dir
+  work\par07_a23\cand\build-par07 --runtime-exe ...\dg_runtime.exe --out
+  work\par07_a23\rerun\p07d_probe_results.json --work
+  work\par07_a23\rerun\run`): rc=0, same runtime case digests (`rt_legacy`
+  `not_found_defaults`, `rt_control_active` `ok`, `rt_corrupt`/`rt_corrupt_badmagic`
+  recovered, `rt_newer_system`/`rt_fv4_system` `refusing` + `refused_newer=1` +
+  `system_version=0`, `rt_malformed_ini` `settings_recovered=1`), 73 Python
+  tests OK. Committed evidence vs fresh re-run JSON:
+  **115 raw diffs, 0 semantic diffs** — every diff is an absolute scratch path
+  (`cand` vs `cand_fresh`, temp vs work dir, relative vs absolute exe arg) or
+  the unittest elapsed-time line (`work\par07_a23\rerun\cmp2.py`). Normalized
+  re-run evidence is committed under `rerun_20270101/`.
+- Re-ran the five host test executables from the restored build:
+  `dg_save_bcs_tests.exe` 693 checks/0 failures; `dg_save_tests.exe` 31
+  tests/1186 checks/0 failed; `dg_persistence_tests.exe` 25/25;
+  `dg_runtime_app_tests.exe` 26/26; `dg_ps4_runtime_engine_tests.exe` PASS.
+- Fixed the evidence-hash normalization defect described under Changes
+  (`.gitattributes` `* -text`, corrected sizes/hashes in this report and
+  `README.md`).
+
 Limits / blocked items (honest scope):
 
 - The original Windows game was not executed on this RDP. All
@@ -301,6 +361,16 @@ Limits / blocked items (honest scope):
 
 ## Handoff / Next steps
 
+- Timing note for owner/integrator: `fleet-board.py show par07` records the
+  owner report `done` at 2027-01-01T03:15:17Z (`agent-34/par07`), while this
+  P07-D helper report was first pushed at 03:39:14Z (free-limit interrupt before
+  `helper-done`; finalised on the resumed RDP). The owner report's P07-D section
+  is therefore owner-covered only and does not yet contain these helper
+  refinements (D1–D12, legacy-scan end-to-end proof, `FileVersion=4` SystemData
+  boot stall, `CustomVersionFormat` low-byte dispatch, trailing-byte tolerance).
+  Integrator/next par07 round should fold this helper report or open a P07-D
+  fix task; no board fix task is correctly scoped for it at report time
+  (`fix10` is movie/audio only).
 - Owner agent-34 (`par07`): fold the P07-D refinements into the task report —
   legacy scan absence is now proven end-to-end (`rt_legacy` vs
   `rt_control_active`); `d_ver2`/`g_badmagic` rejections in probe31 are indirect

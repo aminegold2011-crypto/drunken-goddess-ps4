@@ -1,0 +1,49 @@
+candidate commit: a520f1f10b4615923f5560f90e2937974afea171
+original exe: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+variant                          cpp generic                  python strict                python tolerant             
+fx_savegame_default              OK(BCS_SaveGame,fv=3)        OK                           OK                          
+fx_system_default                OK(BCS_SystemSaveGame,fv=3)  OK                           OK                          
+fx_file_version4                 ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      OK                          
+fx_future_data_version           OK(BCS_SaveGame,fv=3)        OK                           OK                          
+fx_p12_file_version2             ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+fx_system_culture                OK(BCS_SystemSaveGame,fv=3)  OK                           OK                          
+dv_fv4_patched                   ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      OK                          
+dv_fv5_patched                   ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      OK                          
+dv_fv2_v3layout                  ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_fv2_legacy_crafted            ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_fv4_low_ue                    ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      OK                          
+dv_cvf_lowbyte3_0x103            ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_cvf_highbit_low3              ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_cvf_1                         ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_cvf_2                         ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_cvf_0                         ERR:UnsupportedVersion       ERR:UNSUPPORTED_VERSION      ERR:UNSUPPORTED_VERSION     
+dv_badmagic                      ERR:InvalidEnvelope          ERR:INVALID_ENVELOPE         ERR:INVALID_ENVELOPE        
+dv_badmagic_class_at4            ERR:InvalidEnvelope          ERR:INVALID_ENVELOPE         ERR:INVALID_ENVELOPE        
+dv_trailing_4                    ERR:ParseError               ERR:PARSE_ERROR              ERR:PARSE_ERROR             
+dv_trailing_1                    ERR:ParseError               ERR:PARSE_ERROR              ERR:PARSE_ERROR             
+dv_truncated_100                 ERR:ParseError               ERR:PARSE_ERROR              ERR:PARSE_ERROR             
+dv_empty                         ERR:InvalidEnvelope          ERR:INVALID_ENVELOPE         ERR:INVALID_ENVELOPE        
+dv_class_empty                   ERR:ParseError               OK                           OK                          
+dv_system_via_savegame_loader    OK(BCS_SystemSaveGame,fv=3)  OK                           OK                          
+dv_savegame_via_system_loader    OK(BCS_SaveGame,fv=3)        OK                           OK                          
+dv_future_via_system_loader      OK(BCS_SaveGame,fv=3)        OK                           OK                          
+
+runtime rt_missing             exit=0 save={"culture": "en", "kind": "disk", "last_detail": "bcs:SystemData.sav", "loads": "1", "refused_newer": "0", "saves": "2", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "3", "version": "3"}
+   boot: boot 2|1|load_system_data|boot_checks|not_found_defaults
+runtime rt_legacy              exit=0 save={"culture": "en", "kind": "disk", "last_detail": "bcs:SystemData.sav", "loads": "1", "refused_newer": "0", "saves": "2", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "3", "version": "3"}
+   boot: boot 2|1|load_system_data|boot_checks|not_found_defaults
+runtime rt_control_active      exit=0 save={"kind": "disk", "last_detail": "-", "loads": "1", "refused_newer": "0", "saves": "0", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "3"}
+   boot: boot 2|1|load_system_data|boot_checks|ok
+runtime rt_corrupt             exit=0 save={"culture": "en", "kind": "disk", "last_detail": "bcs:SystemData.sav", "loads": "1", "refused_newer": "0", "saves": "2", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "3", "version": "3"}
+   boot: boot 2|1|load_system_data|boot_checks|recovered_corrupt:ParseError: invalid custom version count
+runtime rt_corrupt_badmagic    exit=0 save={"culture": "en", "kind": "disk", "last_detail": "bcs:SystemData.sav", "loads": "1", "refused_newer": "0", "saves": "2", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "3", "version": "3"}
+   boot: boot 2|1|load_system_data|boot_checks|recovered_corrupt:InvalidEnvelope: bad GVAS magic (expected 47 56 41 53)
+runtime rt_newer_system        exit=0 save={"kind": "disk", "last_detail": "refusing", "loads": "2", "refused_newer": "1", "saves": "1", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "0"}
+   boot: boot 2|1|load_system_data|boot_checks|recovered_corrupt:unsupported newer BCS_SystemSaveGame: UnsupportedVersion: BCS_SystemSaveGame.SaveDataVersion 4 is newer than supported version 3 | boot 37|81|load_system_data|boot_
+runtime rt_fv4_system          exit=0 save={"kind": "disk", "last_detail": "refusing", "loads": "2", "refused_newer": "1", "saves": "1", "settings_found": "0", "settings_parse_ok": "0", "settings_recovered": "0", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "0"}
+   boot: boot 2|1|load_system_data|boot_checks|recovered_corrupt:unsupported newer BCS_SystemSaveGame: UnsupportedVersion: unsupported GVAS FileVersion 4 (host loader accepts only 3) | boot 37|81|load_system_data|boot_checks|reco
+runtime rt_malformed_ini       exit=0 save={"culture": "en", "kind": "disk", "last_detail": "bcs:SystemData.sav", "loads": "1", "refused_newer": "0", "saves": "2", "settings_found": "1", "settings_parse_ok": "0", "settings_recovered": "1", "settings_unknown": "0", "settings_written": "1", "system_present": "1", "system_version": "3", "version": "3"}
+   boot: boot 2|1|load_system_data|boot_checks|not_found_defaults
+
+wrote work\par07_a23\rerun\p07d_probe_results.json
