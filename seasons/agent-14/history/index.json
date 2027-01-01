@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-14",
   "branch": "agent-14/session-log",
-  "latest": "20270101T082441Z-sesd2fd9",
-  "updated_at": "2027-01-01T08:24:43Z",
+  "latest": "20270101T090028Z-sesd2fa3",
+  "updated_at": "2027-01-01T09:00:31Z",
   "seasons": [
     {
       "id": "20261231T134152Z-sesd33aa",
@@ -172,6 +172,20 @@
       "json": "history/20270101T082441Z-sesd2fd9.json",
       "md_bytes": 961568,
       "json_bytes": 1013275
+    },
+    {
+      "id": "20270101T090028Z-sesd2fa3",
+      "archived_at": "2027-01-01T09:00:28Z",
+      "session_id": "ses_d2fa3c3b0ffeaKHP69z308IiJU",
+      "title": "Fix12 par03 mismatches and PS4 crash",
+      "reason": "free_limit_replace",
+      "run_id": "53105667773",
+      "session_updated": "2027-01-01T09:00:24Z",
+      "message_count": 155,
+      "md": "history/20270101T090028Z-sesd2fa3.md",
+      "json": "history/20270101T090028Z-sesd2fa3.json",
+      "md_bytes": 603040,
+      "json_bytes": 650658
     }
   ]
 }
