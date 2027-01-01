@@ -556,6 +556,96 @@ DG_TEST(fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed) {
     }
 }
 
+DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+    // Original GA_MainGameState_GameOver K2_ActivateAbility @108
+    // RunScriptAsync(CS_Battle_GameOver): OnCompleted @256/279, OnAborted
+    // @320/343 and OnFailed @384/407 all enter the shared completion block
+    // @508 (Create WB_GameOver_C -> @561 SetupChallengeGameOver -> @603
+    // bPlayFadeIn=false -> @636 AddToPlayerScreen(0)). OnFailed_8AC13 @384
+    // starts handler entry @489 and falls through to @508. A missing/faulted
+    // script must route to the distinct OnFailed continuation (script_failed)
+    // and still run the shared completion block exactly once.
+    auto empty_library = std::make_shared<const story::ScriptLibrary>();
+    auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+    SessionRig rig(runner);
+    rig.progress->set_lp(0);
+    rig.progress->set_run_alcohol_consumed(10);
+    rig.progress->set_total_xp_and_level(0, 1);
+    rig.session.enter_state(rig.machine, StateIndex::GameOver);
+    rig.step();
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK(trace_has(ctx, "script", "GameOver", "CS_Battle_GameOver async"));
+    DG_CHECK(trace_has(ctx, "script_failed", "GameOver", "CS_Battle_GameOver"));
+    DG_CHECK(!trace_has(ctx, "script_completed", "GameOver", "CS_Battle_GameOver"));
+    DG_CHECK(!trace_has(ctx, "script_aborted", "GameOver", "CS_Battle_GameOver"));
+    DG_CHECK_EQ(ctx.running_scripts, 0);
+    DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                       "K@508 Create WB_GameOver_C SetupChallengeGameOver@561 "
+                       "changed=false"));
+    DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                       "bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636"));
+    DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+    DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+    DG_CHECK_EQ(rig.progress->save_count(), 1);
+    DG_CHECK_EQ(rig.progress->total_xp(), 10);
+    DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+    DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver", "xp=10 total_xp=10 level=1"));
+    DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver", "left=SYS_05BTN_END_000"));
+    // One-shot shared completion: pumping again cannot replay @508.
+    rig.session.pump(rig.machine);
+    rig.step();
+    DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+    DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+    DG_CHECK_EQ(rig.progress->save_count(), 1);
+}
+
+DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+    // Original GA_MainGameState_GameOver K2_ActivateAbility @108
+    // RunScriptAsync(CS_Battle_GameOver): OnCompleted @256/279, OnAborted
+    // @320/343 and OnFailed @384/407 all enter the shared completion block
+    // @508 (Create WB_GameOver_C -> @561 SetupChallengeGameOver -> @603
+    // bPlayFadeIn=false -> @636 AddToPlayerScreen(0)). OnFailed_8AC13 @384
+    // starts handler entry @489 and falls through to @508. A missing/faulted
+    // script must route to the distinct OnFailed continuation (script_failed)
+    // and still run the shared completion block exactly once.
+    auto empty_library = std::make_shared<const story::ScriptLibrary>();
+    auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+    SessionRig rig(runner);
+    rig.progress->set_lp(0);
+    rig.progress->set_run_alcohol_consumed(10);
+    rig.progress->set_total_xp_and_level(0, 1);
+    rig.session.enter_state(rig.machine, StateIndex::GameOver);
+    rig.step();
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK(trace_has(ctx, "script", "GameOver", "CS_Battle_GameOver async"));
+    DG_CHECK(trace_has(ctx, "script_failed", "GameOver", "CS_Battle_GameOver"));
+    DG_CHECK(!trace_has(ctx, "script_completed", "GameOver", "CS_Battle_GameOver"));
+    DG_CHECK(!trace_has(ctx, "script_aborted", "GameOver", "CS_Battle_GameOver"));
+    DG_CHECK_EQ(ctx.running_scripts, 0);
+    DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                       "K@508 Create WB_GameOver_C SetupChallengeGameOver@561 "
+                       "changed=false"));
+    DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                       "bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636"));
+    DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+    DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+    DG_CHECK_EQ(rig.progress->save_count(), 1);
+    DG_CHECK_EQ(rig.progress->total_xp(), 10);
+    DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+    DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver", "xp=10 total_xp=10 level=1"));
+    DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver", "left=SYS_05BTN_END_000"));
+    // One-shot shared completion: pumping again cannot replay @508.
+    rig.session.pump(rig.machine);
+    rig.step();
+    DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+    DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+    DG_CHECK_EQ(rig.progress->save_count(), 1);
+}
+
 DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);
@@ -635,9 +725,16 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
-    DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("3a80607ffc002bcb"));
+    // fix12b (F3/F4/F5) pins regenerated on the owner c73d1677 tree:
+    // a13 async BustPlayer coin flip (Start CoinFlip @3275 -> kCoinFlipPressed
+    // -> OnPressed/Result RandomBool + WaitDelay 2.0 -> OnFinish @4114) adds
+    // 121 ticks (32 -> 153) and the a18/a44/a21 F5 GameOver lifecycle adds 13
+    // rows (a13 r2 576 -> 597 entries), hash d4693f732f73531a. Script totals
+    // stay 56 dispatches / 974 decoded commands (F2 corrected MarkFamWon
+    // polarity: single CS_EVENT_010_00, no CS_Battle_Win).
+    DG_CHECK_EQ(with_runner.ticks, 153ULL);
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("d4693f732f73531a"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2

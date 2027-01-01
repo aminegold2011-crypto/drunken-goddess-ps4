@@ -148,7 +148,7 @@ TEST_CASE("playthrough.compose_full_flow") {
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
                                  974.0);
                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
-                        CHECK_EQ(counters->get_number("session_entries", 0), 576.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 597.0);
                     }
                 }
             } else if (type == "save") {
