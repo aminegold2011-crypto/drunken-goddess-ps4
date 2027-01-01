@@ -1,0 +1,163 @@
+{
+  "task": "tam10",
+  "helper": "agent-27",
+  "owner": "agent-9",
+  "role": "helper",
+  "round": 3,
+  "branch": "agent-27/help-tam10",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "prior_round2_commit": "b0b57f5d",
+  "scope": "Independent IL cross-review of ActionOrderManager.cs methods SelectAction, Reload, Confirm, GetPlayableKeys, GetInfos, MassageIndices, RefreshRejectChance (owner-shape candidate lines 1153-1447) + independent verification of agent-29 fixes (ConfirmRoutine parameter assignment; GetOrderLabel throw) on a 388-source integration tree.",
+  "reviewed_candidates": {
+    "owner_shape": {
+      "sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810",
+      "bytes": 52617,
+      "lines": 2070,
+      "source": "agent-16 388-source tree C:\\\\taming\\\\pull\\\\int_a16 (matches agent-29 pre-fix copy)"
+    },
+    "agent29_fixed": {
+      "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+      "bytes": 53313,
+      "lines": 2078,
+      "source": "origin/agent-29/help-tam10 @ f5370204, verified independently by my compile"
+    }
+  },
+  "il_source": "C:\\\\taming\\\\il\\\\ActionOrderManager.il.txt (13395 lines)",
+  "verdicts": {
+    "SelectAction": {
+      "owner_lines": "1153-1196",
+      "il_lines": "6923-7174",
+      "rva": "0x34050",
+      "verdict": "PASS",
+      "note": "lost @180502610 = ActionListPanel.Instance getter before Hide()"
+    },
+    "Reload": {
+      "owner_lines": "1198-1210",
+      "il_lines": "7177-7234",
+      "rva": "0x342e8",
+      "verdict": "PASS",
+      "note": "ShowCurrentTargets(0f) exact: IL_005d ldc.r4 0.0 + ShowCurrentTargets(float32)"
+    },
+    "Confirm": {
+      "owner_lines": "1212-1316",
+      "il_lines": "7237-7976",
+      "rva": "0x34374",
+      "verdict": "PASS",
+      "note": "rejection predicate IL computes percent > roll (ILSpy inverted); SleepCutController.Refresh(true) matches default arg; raw reference null checks match (object) casts"
+    },
+    "GetPlayableKeys": {
+      "owner_lines": "1318-1331",
+      "il_lines": "7979-8098",
+      "rva": "0x34c28",
+      "verdict": "PASS"
+    },
+    "GetInfos": {
+      "owner_lines": "1333-1349",
+      "il_lines": "8101-8217",
+      "rva": "0x34d68",
+      "verdict": "PASS",
+      "note": "foreach enumerator lost @18101C140"
+    },
+    "MassageIndices": {
+      "owner_lines": "1351-1367",
+      "il_lines": "8220-8324",
+      "rva": "0x34e84",
+      "verdict": "PASS",
+      "note": "info==null break matches ILSpy CFG; Cpp2IL renders branch target as mis-rendered NRE block"
+    },
+    "RefreshRejectChance": {
+      "owner_lines": "1369-1446",
+      "il_lines": "8327-8629",
+      "rva": "",
+      "verdict": "PASS_WITH_HYPOTHESES",
+      "note": "HYPOTHESIS Mathf.RoundToInt(percent) for lost @1803EDE40; HYPOTHESIS Color branch values; ctor thresholds 40/70 verified at IL 13284-13288"
+    }
+  },
+  "agent29_fixes_verified": [
+    "ConfirmRoutine factory assigns rageContext/caughtIndex parameters (IL 7858-7865 stores real values; IL 8664-8677 stub uses unassigned locals 5/6)",
+    "GetOrderLabel throw new NullReferenceException() (IL 12724-12843 mis-rendered newobj/stloc/ldloc/ret; matches throw pattern of Reset() IL 1380-1390)",
+    "ctor Color HYPOTHESIS comment; thresholds/other consts verified against ctor IL"
+  ],
+  "compile_verification": {
+    "harness": "python C:\\\\taming\\\\tools\\\\compile_real.py --src <tree> --log <log> --json <json> (Roslyn, 167 refs from C:\\\\taming\\\\unityrefs\\\\refs2, 388 sources)",
+    "owner_tree": {
+      "command": "--src C:\\\\taming\\\\pull\\\\int_a16",
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "total_markers": 26122,
+      "ActionOrderManager_errors": 0,
+      "ActionOrderManager_markers": 0,
+      "targets_12_all_0_0": true
+    },
+    "a29fix_tree": {
+      "command": "--src C:\\\\taming\\\\pull\\\\a27_fixed_check (same tree with agent-29 fixed AOM)",
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "total_markers": 26122,
+      "ActionOrderManager_errors": 0,
+      "ActionOrderManager_markers": 0,
+      "targets_12_all_0_0": true,
+      "per_code_identical": true,
+      "per_file_errors_identical_normalized": true,
+      "per_file_markers_identical": true,
+      "regression_delta": 0
+    },
+    "targets_12": [
+      "ActionOrderManager.cs",
+      "Reception/Data/CommandDefinition.cs",
+      "MTimingBar.cs",
+      "Reception/Controllers/CommandRegistry.cs",
+      "LockerMiniGame/WomenRoomGate.cs",
+      "Reception/Controllers/DanaController.cs",
+      "CharacterInteractionMenu.cs",
+      "ArinIdleTalk.cs",
+      "ConfirmWindowManager.cs",
+      "Reception/Utils/DanaVoiceManager.cs",
+      "Reception/Controllers/OrderMenuBuilder.cs",
+      "Reception/UI/CommandBox.cs"
+    ]
+  },
+  "peers": {
+    "agent-16_verify": "origin/agent-16/help-tam10 @ a6b9e2bf",
+    "agent-29_fix": "origin/agent-29/help-tam10 @ f5370204",
+    "agent-9_owner": "origin/agent-9/tam10 @ 7a5a3db5 (AOM not yet pushed as of 07:0xZ)"
+  },
+  "residual_hypotheses": [
+    "@1803EDE40: Mathf.RoundToInt(percent) in RefreshRejectChance label",
+    "Color mapping safe/warning/red in RefreshRejectChance",
+    "boxed log operands for Rejected/Caught log messages (percent, leftoverActionCount) lost at il2cpp_value_box note",
+    "@180502610 ActionListPanel.Instance getter mapping"
+  ],
+  "files": {
+    "REVIEW.md": {
+      "bytes": 13996,
+      "sha256": "5dd63aad2b810982a5fde10e721aa090159ca9ef8d248db83627ec7099d78ba9"
+    },
+    "a29_fixed_aom_cb1c89c8_copy.cs": {
+      "bytes": 53313,
+      "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927"
+    },
+    "compile_a29fix_388_tree.json": {
+      "bytes": 22625,
+      "sha256": "f06a74281cef51cd97f4cfe47610622cb5516476a6e826db793e2a41c66cd777"
+    },
+    "compile_owner_388_tree.json": {
+      "bytes": 21601,
+      "sha256": "a75d8aef3185bd6ea2b88e6a05c462b912eae9eec2279b625aea8b199defe7bf"
+    },
+    "owner_aom_2ddca348_copy.cs": {
+      "bytes": 52617,
+      "sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810"
+    }
+  }
+}

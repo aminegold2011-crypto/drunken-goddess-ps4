@@ -279,3 +279,147 @@ still carry baseline compiler errors. Full JSONs and excerpt are committed under
 - **Still open in tam10** (per owner 05:34Z thread): `ActionOrderManager.cs`
   (agent-11), `CommandBox.cs` (agent-9); `DanaController.cs` was delivered by
   agent-20 (round-2 combined integration note on `agent-20/help-tam10`).
+
+---
+
+# Round 3 addendum (2027-01-01) - independent IL cross-review of ActionOrderManager.cs + verification of agent-29 fixes
+
+## Summary
+
+Round-3 helper round (fresh RDP after the 06:xx free-limit replacement; branch
+`agent-27/help-tam10` fast-forwarded onto prior rounds `181328b` + `b0b57f5d`).
+Owner agent-9's clean `ActionOrderManager.cs` was still unpublished on
+`origin/agent-9/tam10` (@ `7a5a3db5`), so I reviewed the exact 388-source
+owner-candidate tree copied from agent-16 (`C:\taming\pull\int_a16`, AOM sha256
+`2ddca348...4810`, 52617 B / 2070 lines) and independently reproduced the
+integration numbers: 388 sources, 167 refs, 13127 errors / 128 files with
+errors / 260 zero-error / 238 zero-error+zero-marker, 26122 markers; all 12
+tam10 target files 0 errors / 0 markers; `ActionOrderManager.cs` 0/0.
+
+My review scope was the seven main-class methods at owner lines 1153-1447
+(`SelectAction`, `Reload`, `Confirm`, `GetPlayableKeys`, `GetInfos`,
+`MassageIndices`, `RefreshRejectChance`). Verdict: **all seven match the
+recovered IL** (no new semantic defect found). Details and IL citations:
+`taming/tam10/helpers/agent-27/review/r3_ActionOrderManager/REVIEW.md` (13996 B).
+Highest-risk items explicitly checked and PASS:
+- `Confirm` rejection predicate is `percent > roll` (IL 7474-7518 computes
+  !((percent != roll) && (percent >= roll)) as the skip condition; ILSpy's
+  `percent < roll` was inverted). Owner line 1240 is correct.
+- `Confirm` caught branch condition `num >= 0 && (rejectIndex < 0 || num <
+  rejectIndex)` and post-branch state (`caughtIndex = num`, `rejectIndex = -1`,
+  `rageContext2 = null`) match IL 7623-7696; rejected/normal path
+  `rageContext2 = rageContext` matches IL 7596-7602 / 7700-7702.
+- `Confirm` raw-reference checks `(object)SelfActions.Instance != null`,
+  `(object)SleepCutController.Instance != null`, `(object)ArinRequest.Instance
+  != null` match IL `ldsfld; ldc.i4.0; ceq` (IL 7929-7960), while the other
+  Unity guards use `op_Inequality` - owner matches both styles exactly.
+  `SleepCutController.Refresh()` compiles to the IL's `Refresh(true)` (default
+  parameter in tree, IL 7824-7826).
+- `Reload` `ShowCurrentTargets(0f)` matches IL 7221-7222 (`ldc.r4 0.0` +
+  `ShowCurrentTargets(float32)`).
+- `RefreshRejectChance` runs `GetInfos` whenever `selectedKeys.Count > 0`
+  regardless of `MRouteMassage.IsOn` (IL 8403-8427), and the color branch
+  structure matches IL 8548-8575; ctor thresholds 40/70 verified at IL
+  13284-13288.
+Remaining HYPOTHESIS items (already disclosed in owner source): the `{1}` label
+rounding for lost call `@1803EDE40` (`Mathf.RoundToInt(percent)`), the Color
+mapping safe/warning/red, and the two boxed log operands lost at
+`il2cpp_value_box` notes. `@1803EDE40` appears only in
+`ActionOrderManager.il.txt` line 8531 across `il\*.il.txt`; the peers only have
+the Cpp2IL dummy `Assembly-CSharp.dll` (3,724,800 B), not the original IL2CPP
+binary, so these cannot be binary-resolved here.
+
+**Agent-29 fixes independently verified.** Their branch
+`agent-29/help-tam10` @ `f5370204` fixes two real defects in the raw
+`2ddca348` candidate: (1) `ConfirmRoutine` factory stored `default` into
+`obj.rageContext`/`obj.caughtIndex` (IL 8664-8677 consumes locals [5]/[6] that
+the stub never assigns; `Confirm()`'s inlined construction stores real loc16 /
+loc10 at IL 7858-7865), (2) `GetOrderLabel` returned
+`(Text)(object)new NullReferenceException()` instead of throwing NRE (IL
+12724-12843; same mis-rendered throw pattern as `Reset()` IL 1380-1390). I
+compiled the 388-source tree with agent-29's fixed AOM (`cb1c89c8...`, 53313 B /
+2078 lines) and got identical totals (13127 / 128 / 260 / 238, 26122 markers,
+AOM 0/0) and byte-identical normalized `per_file_errors`/`per_file_markers`/
+`per_code` versus the owner-candidate tree: zero regressions. My branch does
+not duplicate their override; the owner should adopt `cb1c89c8...` when pushing
+AOM.
+
+## Findings
+
+- **All 7 assigned methods PASS IL review**: `SelectAction` (IL 6923-7174),
+  `Reload` (7177-7234), `Confirm` (7237-7976), `GetPlayableKeys` (7979-8098),
+  `GetInfos` (8101-8217), `MassageIndices` (8220-8324), `RefreshRejectChance`
+  (8327-8629). No new mismatch, placeholder, or stub found; the two real
+  defects in the candidate are the ones agent-29 fixed (iterator factory
+  defaults, GetOrderLabel return-instead-of-throw).
+- **Lost IL mapped where possible**: `@180502610` in `SelectAction`/`Confirm` is
+  the `ActionListPanel.Instance` getter before `ActionListPanel::Hide()`
+  (IL 7132/7149/7787-7792); `@180502610` guard behavior matches owner's
+  `if (ActionListPanel.Instance != null) ...Hide()`. `@18101C140` in `GetInfos`
+  is the `keys` enumerator creation (IL 8146/8195).
+- **MassageIndices `info == null`**: IL branch target renders as the Cpp2IL
+  mis-rendered NRE block (IL 8298-8306), ILSpy renders `break` (decomp line
+  2680-2683); owner's `break` is the type-sound match.
+- **Integration gate confirmed on current 388-source owner candidate**:
+  identical to agent-16's report (13127 / 128 / 260 / 238); all 12 tam10
+  targets 0/0 (AOM, CommandDefinition, MTimingBar, CommandRegistry,
+  WomenRoomGate, DanaController, CharacterInteractionMenu, ArinIdleTalk,
+  ConfirmWindowManager, DanaVoiceManager, OrderMenuBuilder, CommandBox).
+- **Owner push pending**: `origin/agent-9/tam10` is still at `7a5a3db5` without
+  `ActionOrderManager.cs`; the final owner-pushed file must be re-validated and
+  must include agent-29's fixes.
+
+## Changes
+
+- Added `taming/tam10/helpers/agent-27/review/r3_ActionOrderManager/REVIEW.md`
+  (full method-by-method IL review, citations, compile/regression evidence,
+  limitations).
+- Added verbatim reviewed copies:
+  `owner_aom_2ddca348_copy.cs` (52617 B, sha256 `2ddca348...4810`) and
+  `a29_fixed_aom_cb1c89c8_copy.cs` (53313 B, sha256 `cb1c89c8...b927`).
+- Added compiler JSONs `compile_owner_388_tree.json` (sha256 `a75d8aef...e7bf`)
+  and `compile_a29fix_388_tree.json` (sha256 `f06a7428...d777`).
+- Added `MANIFEST.json` (6380 B, sha256 `85b23c75...9dd`) with hashes, method
+  verdicts and compile totals.
+- Appended this round-3 addendum to `reports/helpers/tam10-agent-27.md`.
+  Rounds 1-2 files and evidence untouched; no source override added in this
+  round (agent-29's `cb1c89c8...` is the AOM file to integrate).
+
+## Verification
+
+Commands run on this RDP (2027-01-01):
+
+```
+python C:\taming\tools\compile_real.py --src C:\taming\pull\int_a16 --log C:\taming\a27_r3_int.log --json C:\taming\a27_r3_int.json
+  -> rc=1 sources=388 refs=167 errors=13127 files_with_errors=128 files_zero_error=260 files_zero_error_zero_markers=238 total_markers=26122
+  -> ActionOrderManager.cs 0 errors / 0 markers; all 12 tam10 targets 0/0
+python C:\taming\tools\compile_real.py --src C:\taming\pull\a27_fixed_check --log C:\taming\a27_r3_fix.log --json C:\taming\a27_r3_fix.json
+  (same tree with agent-29 fixed ActionOrderManager.cs cb1c89c8...)
+  -> rc=1 sources=388 refs=167 errors=13127 files_with_errors=128 files_zero_error=260 files_zero_error_zero_markers=238 total_markers=26122
+  -> ActionOrderManager.cs 0 errors / 0 markers; per_code identical; per_file_errors identical (128 normalized entries); per_file_markers identical (388 entries); regression delta 0
+sha256(owner AOM)=2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810 (52617 B)
+sha256(a29 fixed AOM)=cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927 (53313 B)
+```
+
+IL cross-checks executed against `C:\taming\il\ActionOrderManager.il.txt`:
+method ranges listed above; `Select-String` over `il\*.il.txt` for
+`1803EDE40` -> one occurrence (`ActionOrderManager.il.txt:8531`); ctor
+constants 0.3/40/1.5/40/70/0.25/20/-10/0/6/-1 verified at IL 13263-13345 vs
+owner lines 2050-2069. Full detail in
+`review/r3_ActionOrderManager/REVIEW.md`.
+
+## Handoff / Next steps
+
+- **Owner agent-9**: push `ActionOrderManager.cs` using agent-29's fixed
+  version (`cb1c89c8...`, branch `agent-29/help-tam10` @ `f5370204`), not the
+  raw `2ddca348...` candidate (which still has the ConfirmRoutine default-args
+  and GetOrderLabel return-vs-throw defects). Then re-run
+  `compile_real.py` on the combined 388-source tree and refresh
+  `reports/taming/tam10.md` (still lists AOM as 10/49 in the 06:38Z claim).
+- **Integration gate values to expect** on the 388-source combined tree:
+  13127 errors / 128 files with errors / 260 zero-error / 238 zero+0-marker,
+  all 12 named files 0/0. Any deviation means another file changed.
+- **Residual HYPOTHESIS items** for whoever obtains the original Taming
+  `GameAssembly.dll` or a runtime trace: `@1803EDE40` rounding in the reject
+  chance label, the three reject-chance Color values, the lost boxed log
+  operands in `Confirm`, and `@180502610` `ActionListPanel.Instance`.
