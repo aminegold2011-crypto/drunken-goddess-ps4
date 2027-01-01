@@ -143,6 +143,82 @@ Full commands/outputs/hashes: `reports/evidence/fix12/agent35/verification_summa
   capture available on this RDP); localized Ending_01 text/effects belong to
   agent-60's branch; F1/F2/F5 probe failures belong to their slices.
 
+## Cross-review: agent-60 F7 branch (`agent-60/help-fix12` @ `1f013c9d`)
+
+Independently rebuilt and exercised `1f013c9d` (detached worktree
+`work\a60-verify`, build `work\build-a60v`, CMake+Ninja Release, g++ 14.2.0;
+base `bf31797d` includes owner `e2019bb3`). Evidence:
+`reports/evidence/fix12/agent35/agent60_lifecycle_probe_results.json`,
+`agent60_ctest.log`, `agent60_crossreview_addon_probe.txt`.
+
+Confirmed (matches agent-60's report):
+- `dg_gameplay_session_tests.exe` -> `Summary: 41/41 tests passed, 0 failed
+  checks`; `r15_ending_family_flows` and
+  `fix12_f7_ending_flow_decoded_script_effects_applied_once` PASS.
+- `ctest --test-dir work\build-a60v -j 4` -> 100% tests passed, 0 failed of
+  201 (30.91 s).
+- Agent-23 probe unmodified on `1f013c9d` -> 36 checks / 18 passed / 18
+  failed; `f7_ending_01` 6/6 PASS with the same actuals as my branch;
+  F5 6/8, F1 2/6, F2 2/8 + 2/8.
+- `full_round` trace -> 568 entries, hash `aa251774ca587d40`; playthrough ->
+  `ok=1 records=741 body_records=739 final_tick=2674 final_screen=load`
+  sha256 `c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a`
+  (differs from `e2019bb3` base due to the included a20/a49 R2-3 bridge).
+- Localized Ending_01 message: `p15_agent34_ending_closure.json`
+  `message_text_key` = `D7C4F3C04187C6B2839848BE2A35306E`,
+  `message_source_string` matches the `WB_Ending_Kari.json` layout
+  `FC3AE0394E9E2485770CACB7705C3FAB` `localized_string` byte-for-byte
+  (UTF-8 hex `e382a2...efbc81`, U+3000 spaces, CRLF `0d0a`), and equals the
+  C++ literal in `run_ending_family`. Ending_01 with `StoryScriptRunner`:
+  top stays `Ending_01`, `achieved=[1]`, one sync `CS_Battle_GameOver`
+  call, `WB_Ending_Kari` shown once / hidden once, `WB_Ending`
+  show+Heading `END_HEADING_BAD`+Name `END_000`+audio `END_000_VOICE`+
+  `camera_fade 0.50`+hide, `WB_GameOver` shown once, no `transition` row.
+
+Concrete gaps found in the extra scope (not covered by agent-60's tests;
+F7 probe acceptance still passes):
+1. **Ending_02 is runner-dependent.** With `MemoryScriptRunner`
+   (`r15_ending_family_flows`) entering Ending_02 yields
+   `achieved=[2]`, message `"Ending ID 2"`, no `WB_Ending`; with the real
+   decoded `StoryScriptRunner` the shared `CS_Battle_GameOver` execution
+   emits `achieve_ending(1)` + `show_ending(T_ENDING_000/END_HEADING_BAD/
+   END_000_VOICE)`, so the same state yields `achieved=[1,2]` and plays the
+   defeat-ending overlay/voice under `Ending_02`. Agent-60's new
+   `StoryScriptRunner` test only covers Ending_01; Ending_02 has no original
+   functions (CDO-only, Q2 hypothesis), so this may be acceptable as a
+   documented seam, but it is currently untested and inconsistent between
+   runners.
+2. **Timed ending effects are flattened.** `apply_script_execution_effects()`
+   consumes `ScriptExecution.events` in one pass; `Wait`/`WaitNext` events
+   are discarded. For `CS_Battle_GameOver` (and the real event-script
+   endings, e.g. `cs_event_100_00`: AchieveEnding(2) -> ShowEnding ->
+   FadeIn(0.5) -> SetBGMVolume -> Wait(2.0) -> WaitNext -> HideEnding ->
+   ShowGrowthScreen), `show_widget WB_Ending` and `hide_widget WB_Ending`
+   occur in the same tick (observed in addon probe for Ending_01, Ending_02
+   and GameOver state), so the ending overlay is never presented across
+   time; `fade_in`/`fade_out` and `set_bgm_volume` (not handled) are
+   likewise instantaneous/dropped. Agent-60's own test asserts both show and
+   hide in one tick.
+3. **Broad blast radius of `fade_in`/`fade_out`.** The hook is global to all
+   `StoryScriptRunner` executions; ~40 scripts contain FadeIn/FadeOut
+   commands, so every such script now emits `presentation->start_camera_fade`
+   in the session path (trace unchanged, ctest green, but wider than F7).
+4. **Branch base:** `bf31797d` predates the corrected F2 MarkFamWon polarity
+   (its `BustBartenderState::on_enter` still calls
+   `ctx.progress->mark_fam_won()` unconditionally) and a18's F5 async
+   GameOver fix (probe F5 still 6/8). Owner should cherry-pick
+   `1f013c9d` (or the F7 hunks) onto the integrated candidate rather than
+   merge `agent-60/help-fix12` wholesale if F2/F5 fixes are already in.
+5. **Ordering note (minor):** `run_ending_family()` records
+   `ending_message` before running the script and sets
+   `WB_Ending_Kari.Message` before the script, while Kismet @244 runs the
+   script before TextBlock SetText @654/@699; `TextBlock_EndingID` is set
+   after the script as in Kismet. Only the GA K2_ActivateAbility Message
+   property is set before Construct, so this is defensible; no probe impact.
+
+My branch (`agent-35/help-fix12`) stays the minimal F7-only fallback with
+none of the extra hook/Ending_02/timing surface.
+
 ## Handoff / Next steps
 
 - Owner agent-31: cherry-pick the single commit on `agent-35/help-fix12`

@@ -1,0 +1,96 @@
+=== Ending_01 with StoryScriptRunner ===
+top=Ending_01 depth=1 active=Ending_01
+ending_message_key=D7C4F3C04187C6B2839848BE2A35306E ending_message_len=104 ending_id_text=Ending ID 1
+achieved=[1]
+script_calls=[CS_Battle_GameOver:sync]
+presentation:
+  show_widget | WB_Ending_Kari
+  set_text | WB_Ending_Kari.EndingID=1
+  set_text | WB_Ending_Kari.Message=πéóπâÅπâÅπâÅπâÅ∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üRNπü╛πüúπüƒπüÅπééπüúπüªπÇüµ¡╗πü»µòæπüäπüáπü¡πüê∩╝ü
+  show_widget | WB_Ending
+  set_text | WB_Ending.Heading=END_HEADING_BAD
+  set_text | WB_Ending.Name=END_000
+  audio | END_000_VOICE
+  camera_fade | 0.50
+  hide_widget | WB_Ending
+  set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 1
+  show_widget | WB_GameOver
+  hide_widget | WB_Ending_Kari
+trace actions:
+  enter | Ending_01 | 
+  ending_message | Ending_01 | πéóπâÅπâÅπâÅπâÅ∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üπÇÇµ¡╗πü»µòæπüä∩╝ü\r\nπü╛πüúπüƒπüÅπééπüúπüªπÇüµ¡╗πü»µòæπüäπüáπü¡πüê∩╝ü
+  ending_presentation | Ending_01 | ending_id=1 growth_screen=false growth_left_only=false growth_retry_key= command_none=true
+  script | Ending_01 | CS_Battle_GameOver sync
+  script_completed | Ending_01 | CS_Battle_GameOver
+  ending_id_text | Ending_01 | Ending ID 1
+  delay | Ending_01 | WB_Ending_Kari Delay(5.0) before AchieveEnding
+  achieve_ending | Ending_01 | ending_id=1
+  ending_gameover_widget | Ending_01 | WB_GameOver direct create (@45/@98; no GameOver state) no state transition; direct WB_GameOver widget
+  ending_remove_from_parent | Ending_01 | WB_Ending_Kari RemoveFromParent @15
+=== Ending_02 with StoryScriptRunner ===
+top=Ending_02 depth=1 active=Ending_02
+ending_message_key= ending_message_len=11 ending_id_text=Ending ID 2
+achieved=[1,2]
+script_calls=[CS_Battle_GameOver:sync]
+presentation:
+  show_widget | WB_Ending_Kari
+  set_text | WB_Ending_Kari.EndingID=2
+  set_text | WB_Ending_Kari.Message=Ending ID 2
+  show_widget | WB_Ending
+  set_text | WB_Ending.Heading=END_HEADING_BAD
+  set_text | WB_Ending.Name=END_000
+  audio | END_000_VOICE
+  camera_fade | 0.50
+  hide_widget | WB_Ending
+  set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 2
+  show_widget | WB_GameOver
+  hide_widget | WB_Ending_Kari
+trace actions:
+  enter | Ending_02 | 
+  ending_message | Ending_02 | Ending ID 2
+  ending_presentation | Ending_02 | ending_id=2 growth_screen=true growth_left_only=false growth_retry_key=SYS_05BTN_END_020 command_none=false
+  script | Ending_02 | CS_Battle_GameOver sync
+  script_completed | Ending_02 | CS_Battle_GameOver
+  ending_id_text | Ending_02 | Ending ID 2
+  delay | Ending_02 | WB_Ending_Kari Delay(5.0) before AchieveEnding
+  achieve_ending | Ending_02 | ending_id=2
+  ending_gameover_widget | Ending_02 | WB_GameOver direct create (@45/@98; no GameOver state) inherited ending family hypothesis (Q2; no state transition)
+  ending_remove_from_parent | Ending_02 | WB_Ending_Kari RemoveFromParent @15
+=== GameOver state with StoryScriptRunner (tick 1) ===
+top=GameOver depth=1 active=GameOver
+ending_message_key= ending_message_len=0 ending_id_text=
+achieved=[1]
+script_calls=[CS_Battle_GameOver:async]
+presentation:
+  show_widget | WB_Ending
+  set_text | WB_Ending.Heading=END_HEADING_BAD
+  set_text | WB_Ending.Name=END_000
+  audio | END_000_VOICE
+  camera_fade | 0.50
+  hide_widget | WB_Ending
+  show_widget | WB_GameOver
+  choice_dialog | left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+trace actions:
+  enter | GameOver | 
+  script | GameOver | CS_Battle_GameOver async
+  script_completed | GameOver | CS_Battle_GameOver
+=== GameOver state with StoryScriptRunner (after pump + step) ===
+top=GameOver depth=1 active=GameOver
+ending_message_key= ending_message_len=0 ending_id_text=
+achieved=[1]
+script_calls=[CS_Battle_GameOver:async]
+presentation:
+  show_widget | WB_Ending
+  set_text | WB_Ending.Heading=END_HEADING_BAD
+  set_text | WB_Ending.Name=END_000
+  audio | END_000_VOICE
+  camera_fade | 0.50
+  hide_widget | WB_Ending
+  show_widget | WB_GameOver
+  choice_dialog | left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+trace actions:
+  enter | GameOver | 
+  script | GameOver | CS_Battle_GameOver async
+  script_completed | GameOver | CS_Battle_GameOver
+probe_exe=C:\dgps4-a35\work\a60-addon-probe\tmp\fix12_lifecycle_probe.exe
+probe_json=C:\dgps4-a35\work\a60-addon-probe\out.json
