@@ -491,6 +491,13 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
 #endif
       video_config.renderer = &impl_->renderer;
     }
+    // fix05 agent-1: every PS4 movie preload verifies the staged payload
+    // against the manifest record (bytes, SHA-256, ISO-BMFF dimensions, frame
+    // count, fps, duration, H.264 profile/level, sync samples and AAC audio
+    // format) and fails closed on a mismatched package (e.g. uniform720
+    // payloads paired with the action-policy manifest).
+    video_config.verifyPayload = true;
+    video_config.verifyPayloadRequireIsoBmff = true;
     impl_->video =
         std::make_unique<dg::runtime::VideoService>(video_config);
     impl_->video_created = true;
@@ -689,22 +696,35 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
             : impl_->video->lastMovie();
     VideoMarkerObservation video_obs;
     bool have_marker = false;
+    // Report the dimensions actually decoded by the player (truthful marker);
+    // fall back to the manifest record only when the player has already closed
+    // its stream (for example the synchronous boot logo that ended before the
+    // first pumped frame). With payload verification enabled a successful
+    // preload guarantees the manifest dimensions match the payload anyway.
+    const auto assign_marker_dimensions = [&](VideoMarkerObservation& obs) {
+      const dg::video::VideoInfo& decoded = impl_->video->videoInfo();
+      if (decoded.width != 0 && decoded.height != 0) {
+        obs.width = decoded.width;
+        obs.height = decoded.height;
+        return;
+      }
+      if (movie != nullptr) {
+        obs.width = movie->output.width != 0 ? movie->output.width
+                                             : movie->input.width;
+        obs.height = movie->output.height != 0 ? movie->output.height
+                                               : movie->input.height;
+      }
+    };
     if (state == dg::runtime::VideoServiceState::Error) {
       video_obs.fail_reason =
           stats.preloadFailures > 0 ? "preload-failed" : "video-error";
-      if (movie != nullptr) {
-        video_obs.width = movie->output.width;
-        video_obs.height = movie->output.height;
-      }
+      assign_marker_dimensions(video_obs);
       video_obs.uploads = stats.framesPresented;
       video_obs.uploaded_frames = stats.framesPresented;
       video_obs.upload_failures = stats.uploadFailures;
       have_marker = true;
     } else if (movie != nullptr && stats.playCalls > 0) {
-      video_obs.width = movie->output.width != 0 ? movie->output.width
-                                                 : movie->input.width;
-      video_obs.height = movie->output.height != 0 ? movie->output.height
-                                                   : movie->input.height;
+      assign_marker_dimensions(video_obs);
       video_obs.uploads = stats.framesPresented;
       video_obs.uploaded_frames = stats.framesPresented;
       video_obs.upload_failures = stats.uploadFailures;

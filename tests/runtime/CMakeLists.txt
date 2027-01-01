@@ -104,6 +104,29 @@ endif()
 add_test(NAME dg_ps4_video_presentation_tests
   COMMAND dg_ps4_video_presentation_tests)
 
+# Task fix05 (agent-1): fail-closed manifest-vs-payload verification
+# (bytes/SHA-256 + real ISO-BMFF parse: dims/frames/fps/duration/H.264
+# profile+level/sync samples/AAC audio). Deterministic DGFV/malformed tests
+# always run; real-media manifest verification is env-gated
+# (DG_VIDEO_VERIFY_TEST_MANIFEST / DG_VIDEO_VERIFY_TEST_MOVIES) and the same
+# binary acts as a manifest verifier CLI (--manifest ... --movies-root ...).
+add_executable(dg_video_payload_verify_tests
+  video_payload_verify_tests.cpp
+)
+target_link_libraries(dg_video_payload_verify_tests PRIVATE
+  dg_video_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
+  ${_dg_runtime_core_target})
+if(MSVC)
+  target_compile_options(dg_video_payload_verify_tests PRIVATE
+    /W4 /permissive- /utf-8 /Zc:__cplusplus)
+else()
+  target_compile_options(dg_video_payload_verify_tests PRIVATE
+    -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME dg_video_payload_verify_tests
+  COMMAND dg_video_payload_verify_tests)
+
 # Task fix05 (agent-43): production movie audio playback chain
 # (Mp4MovieAudioPcmSource -> MovieAudioGrainFeeder -> MovieAudioPlayback ->
 # mixMovieAudio -> VideoService lifecycle). Separate executable so the pinned

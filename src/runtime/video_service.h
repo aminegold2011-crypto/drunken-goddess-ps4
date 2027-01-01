@@ -468,6 +468,21 @@ struct VideoServiceConfig {
   dg::video::PlaybackOptions defaultPlayback{};
   // Fade-in used by play() when fadeInSeconds == -1.
   double defaultFadeInSeconds = 0.0;
+
+  // fix05 agent-1: fail-closed verification of the resolved payload against
+  // the manifest output record before it is opened (byte size, SHA-256, real
+  // ISO-BMFF parse: dimensions, frame count, fps, duration, H.264 profile/level,
+  // sync samples, audio presence/format/duration). Default false keeps
+  // synthetic DGFV host fixtures unchanged; the PS4 runtime enables it.
+  // Appended at the end of the struct so existing aggregate/positional
+  // initialisation remains source-compatible.
+  bool verifyPayload = false;
+  bool verifyPayloadSha256 = true;
+  // Reject non-ISO-BMFF payloads (synthetic DGFV) instead of accepting them
+  // after the byte-level checks. The PS4 runtime ships MP4 manifests only.
+  bool verifyPayloadRequireIsoBmff = false;
+  double verifyPayloadFpsTolerance = 0.01;
+  double verifyPayloadDurationToleranceSeconds = 0.01;
 };
 
 class VideoService {

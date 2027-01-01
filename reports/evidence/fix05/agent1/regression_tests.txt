@@ -1,0 +1,36 @@
+commands run from C:\dgps4-a1\work\fix05_a1\build_base (Ninja Release, OpenH264+FDK-AAC ON, FFmpeg OFF)
+
+=== dg_runtime_tests rc=0 ===
+checks=6694
+prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d
+ALL TESTS PASSED
+
+=== dg_movie_audio_playback_tests rc=0 ===
+playback_originals: skipped (DG_VIDEO_ORIGINAL_DIR not set)
+service_movie_audio: skipped (DG_VIDEO_ORIGINAL_DIR not set)
+checks=21 failures=0
+
+=== dg_ps4_video_presentation_tests rc=0 ===
+
+Summary: 683 checks, 0 failures
+[PASS] dg_ps4_video_presentation_tests
+
+=== dg_ps4_boot_logo_present_tests rc=0 ===
+[test] real original boot logo presents through the unified presenter during RuntimeEngine::start() (OpenH264)
+real-logo: skipped (set DG_FIX05_LOGO_MP4 or DG_VIDEO_ORIGINAL_DIR to run)
+dg_ps4_boot_logo_present_tests: PASS checks=66
+
+=== dg_ps4_movie_command_routing_tests rc=0 ===
+[test] real original movie decode through recovered scripts (OpenH264 + VideoService + RuntimeEngine)
+real-movies: skipped (set DG_VIDEO_ORIGINAL_DIR or stage the original movie extraction)
+dg_ps4_movie_command_routing_tests: PASS checks=205
+
+=== dg_ps4_runtime_engine_tests rc=0 ===
+dg_ps4_runtime_engine_tests: PASS
+
+=== dg_video_payload_verify_tests rc=0 ===
+[test] malformedIsoBmff
+[test] videoServiceFailClosedPreload
+[video_payload_verify] checks=98 failures=0
+

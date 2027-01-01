@@ -7,6 +7,7 @@ add_library(dg_video_runtime STATIC
   movie_audio_playback.cpp
   video_catalog.cpp
   video_manifest.cpp
+  video_payload_verify.cpp
   video_service.cpp
   ps4_video_presentation.cpp
   av_runtime.cpp

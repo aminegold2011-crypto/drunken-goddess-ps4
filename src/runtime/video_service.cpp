@@ -11,6 +11,8 @@
 #include <sstream>
 #include <utility>
 
+#include "runtime/video_payload_verify.h"
+
 namespace dg::runtime {
 namespace {
 
@@ -464,6 +466,27 @@ bool VideoService::preloadImpl(std::string_view movieKey,
   if (!resolved.ok) {
     return fail("video preload failed: " + resolved.error + " ['" + key +
                 "']");
+  }
+
+  // fix05 agent-1: fail closed before any source/audio/player state is
+  // created when the staged payload disagrees with its manifest record (for
+  // example uniform720 payloads paired with the action-policy manifest, a
+  // truncated file or a tampered SHA-256). Catches the metadata the runtime
+  // otherwise trusts (dimensions, frames, fps, duration, audio, profile/level).
+  if (config_.verifyPayload) {
+    PayloadVerifyOptions verifyOptions;
+    verifyOptions.verifySha256 = config_.verifyPayloadSha256;
+    verifyOptions.requireIsoBmff = config_.verifyPayloadRequireIsoBmff;
+    verifyOptions.fpsTolerance = config_.verifyPayloadFpsTolerance;
+    verifyOptions.durationToleranceSeconds =
+        config_.verifyPayloadDurationToleranceSeconds;
+    const PayloadVerifyResult verification = verifyPreparedMoviePayload(
+        *movie, resolved.filesystemPath, verifyOptions);
+    if (!verification.ok) {
+      return fail("video preload failed: payload verification failed for '" +
+                  movie->filename + "' [" + movie->outputRelpath + ", key '" +
+                  key + "']: " + verification.describe());
+    }
   }
 
   std::string sourceError;
