@@ -116,6 +116,14 @@ void setCrashCheckpoint(const char* checkpoint) noexcept;
 HeapDiagnostics heapDiagnostics() noexcept;
 DirectMmapDiagnostics directMmapDiagnostics() noexcept;
 
+namespace detail {
+// Tracking allocator primitives. On PS4 the global operator new/delete
+// overrides call these; host tests call them directly (host builds keep the
+// platform's global allocator so DLL/shared-library boundaries stay safe).
+void* tracked_heap_allocate(std::size_t size, std::size_t alignment) noexcept;
+void tracked_heap_free(void* pointer) noexcept;
+}  // namespace detail
+
 struct CrashReportPaths {
   std::string directory;
   std::string report_file;

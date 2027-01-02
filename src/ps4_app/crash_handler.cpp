@@ -131,6 +131,30 @@ void tracked_deallocate(void* pointer) noexcept {
 
 }  // namespace
 
+namespace dg::ps4app {
+namespace detail {
+
+void* tracked_heap_allocate(std::size_t size, std::size_t alignment) noexcept {
+  return tracked_allocate(size, alignment);
+}
+
+void tracked_heap_free(void* pointer) noexcept {
+  tracked_deallocate(pointer);
+}
+
+}  // namespace detail
+}  // namespace dg::ps4app
+
+// The global operator new/delete overrides are PS4-only. On that target the
+// C++ runtime is a static archive with weak allocator symbols, so a strong
+// definition in this object interposes cleanly. Host builds deliberately keep
+// the platform allocator: on Windows/MinGW libstdc++ is a DLL with its own
+// operator new/delete, and overriding only the executable's copy would make
+// objects allocated on one side of the DLL boundary get freed on the other
+// (status 0xC0000374, heap corruption). Host tests drive the same tracking
+// code through detail::tracked_heap_allocate/free instead.
+#if defined(__ORBIS__)
+
 void* operator new(std::size_t size) {
   void* p = tracked_allocate(size, 16);
   if (p == nullptr) {
@@ -220,6 +244,8 @@ void operator delete[](void* pointer, std::align_val_t,
   tracked_deallocate(pointer);
 }
 #endif  // __cpp_aligned_new
+
+#endif  // defined(__ORBIS__)
 
 namespace dg::ps4app {
 namespace {

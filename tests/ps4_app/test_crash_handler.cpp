@@ -18,6 +18,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <new>
 #include <sstream>
 #include <stdexcept>
@@ -228,7 +229,7 @@ int child_main(int argc, char** argv) {
     // sanitized to a space, plus a tracked allocation that is live when the
     // uncaught exception terminates the process.
     dg::ps4app::setCrashCheckpoint("engine.initialize.assets\npack");
-    void* tracked = ::operator new(4096);
+    void* tracked = dg::ps4app::detail::tracked_heap_allocate(4096, 16);
     (void)tracked;  // intentionally leaked so heap_live_bytes stays non-zero
     throw std::runtime_error("fix04 diag");
   }
@@ -540,19 +541,38 @@ void test_fix04_diagnostics(const std::filesystem::path& tmp_root) {
   std::printf("[test] fix04_diagnostics\n");
 
   // Heap tracking: one explicit allocation/free pair must move the global
-  // counters by exactly the requested size.
+  // counters by exactly the requested size. The helpers are the same ones the
+  // PS4 operator new/delete overrides call.
   const dg::ps4app::HeapDiagnostics baseline = dg::ps4app::heapDiagnostics();
-  void* block = ::operator new(1024 * 1024);
+  void* block = dg::ps4app::detail::tracked_heap_allocate(1024 * 1024, 16);
+  CHECK(block != nullptr);
   const dg::ps4app::HeapDiagnostics during = dg::ps4app::heapDiagnostics();
   CHECK(during.live_bytes == baseline.live_bytes + 1024 * 1024);
   CHECK(during.peak_bytes >= during.live_bytes);
   CHECK(during.alloc_count == baseline.alloc_count + 1);
   CHECK(during.free_count == baseline.free_count);
-  ::operator delete(block);
+  dg::ps4app::detail::tracked_heap_free(block);
   const dg::ps4app::HeapDiagnostics after = dg::ps4app::heapDiagnostics();
   CHECK(after.live_bytes == baseline.live_bytes);
   CHECK(after.free_count == baseline.free_count + 1);
   CHECK(after.failed_count == baseline.failed_count);
+
+  // An impossible request is refused and recorded as the failed request size.
+  void* failed = dg::ps4app::detail::tracked_heap_allocate(
+      std::numeric_limits<std::size_t>::max(), 16);
+  CHECK(failed == nullptr);
+  const dg::ps4app::HeapDiagnostics rejected =
+      dg::ps4app::heapDiagnostics();
+  CHECK(rejected.failed_count == baseline.failed_count + 1);
+  CHECK(rejected.failed_bytes == std::numeric_limits<std::size_t>::max());
+  CHECK(rejected.live_bytes == baseline.live_bytes);
+
+  // Over-aligned requests keep the returned pointer aligned and free cleanly.
+  void* aligned = dg::ps4app::detail::tracked_heap_allocate(256, 64);
+  CHECK(aligned != nullptr);
+  CHECK((reinterpret_cast<std::uintptr_t>(aligned) & 63) == 0);
+  dg::ps4app::detail::tracked_heap_free(aligned);
+  CHECK(dg::ps4app::heapDiagnostics().live_bytes == baseline.live_bytes);
 
   // Direct-memory interposer is PS4-only; host builds report inactive zeroes.
   const dg::ps4app::DirectMmapDiagnostics mmap =
