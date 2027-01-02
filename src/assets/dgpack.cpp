@@ -6,6 +6,8 @@
 #include <cstring>
 #include <fstream>
 #include <limits>
+#include <memory>
+#include <mutex>
 #include <utility>
 
 #include "inflate.h"
@@ -57,6 +59,310 @@ bool IsForbiddenPathChar(unsigned char c) noexcept {
 }
 
 }  // namespace
+
+namespace {
+
+// Upper bound for an index section held in memory. Real bundles have indexes
+// in the kilobyte-to-low-megabyte range; a corrupt header must not trigger a
+// multi-gigabyte allocation before structural validation can reject it.
+constexpr uint64_t kMaxIndexReadBytes = 512ull << 20;
+
+Status ParseHeader(const uint8_t* data, uint64_t actual_size, PackHeader& header) {
+  if (actual_size < kHeaderSize) {
+    return Status::Error(ErrorCode::Truncated,
+                         "pack is smaller than the 64-byte dgpack header (" +
+                             std::to_string(actual_size) + " bytes)");
+  }
+  if (std::memcmp(data, kPackMagic, sizeof(kPackMagic)) != 0) {
+    return Status::Error(ErrorCode::BadMagic, "bad dgpack magic");
+  }
+  const uint16_t major = ReadU16(data + 8);
+  const uint16_t minor = ReadU16(data + 10);
+  if (major != kVersionMajor || minor != kVersionMinor) {
+    return Status::Error(ErrorCode::UnsupportedVersion,
+                         "unsupported dgpack version " + std::to_string(major) + "." +
+                             std::to_string(minor) + " (reader supports " +
+                             std::to_string(kVersionMajor) + "." +
+                             std::to_string(kVersionMinor) + ")");
+  }
+  const uint32_t header_size = ReadU32(data + 12);
+  if (header_size != kHeaderSize) {
+    return Status::Error(ErrorCode::BadHeader,
+                         "header_size is " + std::to_string(header_size) + ", expected 64");
+  }
+  const uint32_t stored_header_crc = ReadU32(data + 60);
+  const uint32_t actual_header_crc = crc32_ieee(data, 60);
+  if (stored_header_crc != actual_header_crc) {
+    return Status::Error(ErrorCode::BadHeaderChecksum, "header CRC-32 mismatch");
+  }
+
+  const uint32_t flags = ReadU32(data + 16);
+  const uint32_t entry_count = ReadU32(data + 20);
+  const uint64_t index_offset = ReadU64(data + 24);
+  const uint64_t index_size = ReadU64(data + 32);
+  const uint64_t total_size = ReadU64(data + 40);
+  const uint32_t index_crc = ReadU32(data + 48);
+  const uint32_t alignment = ReadU32(data + 52);
+  const uint32_t reserved = ReadU32(data + 56);
+
+  if (reserved != 0) {
+    return Status::Error(ErrorCode::BadHeader, "reserved header field must be 0");
+  }
+  if ((flags & ~kKnownHeaderFlags) != 0) {
+    return Status::Error(ErrorCode::BadHeader,
+                         "unknown header flags 0x" + std::to_string(flags));
+  }
+  if (alignment == 0 || alignment > kMaxAlignment ||
+      (alignment & (alignment - 1)) != 0) {
+    return Status::Error(ErrorCode::BadHeader,
+                         "data_alignment must be a power of two in [1, 65536]");
+  }
+  if (total_size > kMaxPackSize) {
+    return Status::Error(ErrorCode::EntryTooLarge,
+                         "pack total_size exceeds 8 GiB reader limit");
+  }
+  if (actual_size < total_size) {
+    return Status::Error(ErrorCode::Truncated,
+                         "pack truncated: total_size=" + std::to_string(total_size) +
+                             " but pack has " + std::to_string(actual_size) + " bytes");
+  }
+  if (actual_size > total_size) {
+    return Status::Error(ErrorCode::BadHeader,
+                         "trailing bytes after declared total_size (" +
+                             std::to_string(actual_size - total_size) +
+                             " extra bytes)");
+  }
+  if (index_offset < kHeaderSize || (index_offset % 8) != 0) {
+    return Status::Error(ErrorCode::BadHeader,
+                         "index_offset must be >= 64 and 8-byte aligned");
+  }
+  if (index_size < kIndexHeaderSize) {
+    return Status::Error(ErrorCode::BadHeader, "index_size is smaller than 16-byte index header");
+  }
+  if (index_offset > total_size || index_size > total_size - index_offset) {
+    return Status::Error(ErrorCode::BadHeader, "index section extends beyond total_size");
+  }
+
+  header.version_major = major;
+  header.version_minor = minor;
+  header.flags = flags;
+  header.entry_count = entry_count;
+  header.index_offset = index_offset;
+  header.index_size = index_size;
+  header.total_size = total_size;
+  header.index_crc32 = index_crc;
+  header.alignment = alignment;
+  return Status::Ok();
+}
+
+Status ParseIndex(const PackHeader& header, const uint8_t* index,
+                  std::vector<AssetInfo>& entries,
+                  std::vector<std::pair<std::string, uint32_t>>& lookup) {
+  entries.clear();
+  lookup.clear();
+
+  const uint32_t entry_count = header.entry_count;
+  const uint64_t index_size = header.index_size;
+  const uint64_t index_offset = header.index_offset;
+  const uint64_t total_size = header.total_size;
+  const uint32_t flags = header.flags;
+  const uint32_t alignment = header.alignment;
+
+  const uint32_t actual_index_crc =
+      crc32_ieee(index, static_cast<size_t>(index_size));
+  if (actual_index_crc != header.index_crc32) {
+    return Status::Error(ErrorCode::BadIndexChecksum, "index CRC-32 mismatch");
+  }
+
+  const uint32_t index_count = ReadU32(index);
+  const uint32_t path_blob_size = ReadU32(index + 4);
+  const uint32_t entry_record_size = ReadU32(index + 8);
+  const uint32_t index_reserved = ReadU32(index + 12);
+  if (index_reserved != 0) {
+    return Status::Error(ErrorCode::BadIndex, "index reserved field must be 0");
+  }
+  if (entry_record_size != kEntryRecordSize) {
+    return Status::Error(ErrorCode::BadIndex,
+                         "index entry_size is " + std::to_string(entry_record_size) +
+                             ", expected 48");
+  }
+  if (index_count != entry_count) {
+    return Status::Error(ErrorCode::BadIndex,
+                         "index entry count " + std::to_string(index_count) +
+                             " differs from header entry_count " +
+                             std::to_string(entry_count));
+  }
+  const uint64_t records_bytes =
+      static_cast<uint64_t>(entry_count) * kEntryRecordSize;
+  if (records_bytes > index_size - kIndexHeaderSize) {
+    return Status::Error(ErrorCode::BadIndex, "entry table exceeds index_size");
+  }
+  const uint64_t path_blob_offset = kIndexHeaderSize + records_bytes;
+  if (static_cast<uint64_t>(path_blob_size) != index_size - path_blob_offset) {
+    return Status::Error(ErrorCode::BadIndex, "path_blob_size does not match index_size");
+  }
+
+  const uint64_t index_end = index_offset + index_size;
+  const uint64_t data_start = (index_end + alignment - 1) / alignment * alignment;
+
+  struct PayloadRange {
+    uint64_t begin;
+    uint64_t end;
+  };
+  std::vector<PayloadRange> ranges;
+  entries.reserve(entry_count);
+  lookup.reserve(entry_count);
+  ranges.reserve(entry_count);
+
+  const bool sorted_flag = (flags & kHeaderFlagSorted) != 0;
+  for (uint32_t i = 0; i < entry_count; ++i) {
+    const uint8_t* rec = index + kIndexHeaderSize + static_cast<size_t>(i) * kEntryRecordSize;
+    const uint32_t path_offset = ReadU32(rec);
+    const uint32_t path_length = ReadU32(rec + 4);
+    const uint16_t type_raw = ReadU16(rec + 8);
+    const uint16_t compression_raw = ReadU16(rec + 10);
+    const uint32_t entry_flags = ReadU32(rec + 12);
+    const uint64_t offset = ReadU64(rec + 16);
+    const uint64_t stored_size = ReadU64(rec + 24);
+    const uint64_t raw_size = ReadU64(rec + 32);
+    const uint32_t entry_crc = ReadU32(rec + 40);
+    const uint32_t entry_reserved = ReadU32(rec + 44);
+
+    if (entry_flags != 0 || entry_reserved != 0) {
+      return Status::Error(ErrorCode::BadIndex,
+                           "entry " + std::to_string(i) + " has non-zero flags/reserved");
+    }
+    if (path_offset < path_blob_offset || path_offset > index_size ||
+        path_length > index_size - path_offset) {
+      return Status::Error(ErrorCode::BadIndex,
+                           "entry " + std::to_string(i) + " path range is outside path blob");
+    }
+    if (path_length == 0 || path_length > kMaxPathLength) {
+      return Status::Error(ErrorCode::BadPath,
+                           "entry " + std::to_string(i) + " path length is invalid");
+    }
+    std::string path(reinterpret_cast<const char*>(index + path_offset), path_length);
+    if (!is_canonical_path(path)) {
+      return Status::Error(ErrorCode::BadPath,
+                           "entry " + std::to_string(i) + " path is not canonical: '" +
+                               path + "'");
+    }
+    if (sorted_flag && i > 0) {
+      const int cmp = path.compare(entries.back().path);
+      if (cmp == 0) {
+        return Status::Error(ErrorCode::DuplicatePath, "duplicate path: " + path);
+      }
+      if (cmp < 0) {
+        return Status::Error(ErrorCode::BadIndex,
+                             "entries are not sorted but sorted flag is set (entry " +
+                                 std::to_string(i) + ")");
+      }
+    }
+    if (type_raw > kMaxAssetType) {
+      return Status::Error(ErrorCode::BadIndex,
+                           "entry " + std::to_string(i) + " has invalid asset type " +
+                               std::to_string(type_raw));
+    }
+    if (compression_raw != static_cast<uint16_t>(Compression::Stored) &&
+        compression_raw != static_cast<uint16_t>(Compression::Zlib)) {
+      return Status::Error(ErrorCode::UnsupportedCompression,
+                           "entry " + std::to_string(i) + " uses unsupported compression " +
+                               std::to_string(compression_raw));
+    }
+    const Compression compression = static_cast<Compression>(compression_raw);
+    if (raw_size > kMaxEntryRawSize) {
+      return Status::Error(ErrorCode::EntryTooLarge,
+                           "entry " + std::to_string(i) + " raw_size exceeds 1 GiB limit");
+    }
+    if (compression == Compression::Stored && stored_size != raw_size) {
+      return Status::Error(ErrorCode::BadIndex,
+                           "entry " + std::to_string(i) +
+                               " is stored but stored_size != raw_size");
+    }
+    if ((offset % alignment) != 0) {
+      return Status::Error(ErrorCode::BadIndex,
+                           "entry " + std::to_string(i) +
+                               " payload offset is not aligned to data_alignment");
+    }
+    if (offset < data_start) {
+      return Status::Error(ErrorCode::BadIndex,
+                           "entry " + std::to_string(i) +
+                               " payload overlaps header/index");
+    }
+    if (offset > total_size || stored_size > total_size - offset) {
+      return Status::Error(ErrorCode::OutOfBounds,
+                           "entry " + std::to_string(i) + " payload extends beyond pack");
+    }
+    if (stored_size != 0) {
+      ranges.push_back(PayloadRange{offset, offset + stored_size});
+    }
+    AssetInfo info;
+    info.path = std::move(path);
+    info.type = static_cast<AssetType>(type_raw);
+    info.compression = compression;
+    info.flags = entry_flags;
+    info.offset = offset;
+    info.stored_size = stored_size;
+    info.raw_size = raw_size;
+    info.crc32 = entry_crc;
+    entries.push_back(std::move(info));
+  }
+
+  for (uint32_t i = 0; i < entries.size(); ++i) {
+    lookup.emplace_back(entries[i].path, i);
+  }
+  std::sort(lookup.begin(), lookup.end(),
+            [](const std::pair<std::string, uint32_t>& a,
+               const std::pair<std::string, uint32_t>& b) {
+              return a.first < b.first;
+            });
+  for (size_t i = 1; i < lookup.size(); ++i) {
+    if (lookup[i - 1].first == lookup[i].first) {
+      return Status::Error(ErrorCode::DuplicatePath, "duplicate path: " + lookup[i].first);
+    }
+  }
+
+  std::sort(ranges.begin(), ranges.end(),
+            [](const PayloadRange& a, const PayloadRange& b) {
+              return a.begin < b.begin || (a.begin == b.begin && a.end < b.end);
+            });
+  for (size_t i = 1; i < ranges.size(); ++i) {
+    if (ranges[i].begin < ranges[i - 1].end) {
+      return Status::Error(ErrorCode::BadIndex, "entry payload ranges overlap");
+    }
+  }
+  return Status::Ok();
+}
+
+}  // namespace
+
+struct AssetPack::FileBacking {
+  std::string path;
+  mutable std::ifstream stream;
+  mutable std::mutex mutex;
+
+  Status Read(uint64_t offset, uint64_t size, void* dst) const {
+    if (size == 0) return Status::Ok();
+    if (dst == nullptr) {
+      return Status::Error(ErrorCode::InvalidArgument, "null pack read buffer");
+    }
+    if (offset > static_cast<uint64_t>(std::numeric_limits<std::streamoff>::max()) ||
+        size > static_cast<uint64_t>(std::numeric_limits<std::streamsize>::max())) {
+      return Status::Error(ErrorCode::IoError, "pack read out of range: " + path);
+    }
+    std::lock_guard<std::mutex> lock(mutex);
+    stream.clear();
+    stream.seekg(static_cast<std::streamoff>(offset), std::ios::beg);
+    if (!stream) {
+      return Status::Error(ErrorCode::IoError, "cannot seek in pack file: " + path);
+    }
+    stream.read(reinterpret_cast<char*>(dst), static_cast<std::streamsize>(size));
+    if (static_cast<uint64_t>(stream.gcount()) != size) {
+      return Status::Error(ErrorCode::IoError, "short read from pack file: " + path);
+    }
+    return Status::Ok();
+  }
+};
 
 // ---------------------------------------------------------------------------
 // Names and parsing helpers
@@ -187,11 +493,17 @@ bool is_canonical_path(std::string_view path) noexcept {
 // ---------------------------------------------------------------------------
 
 Status AssetPack::open_file(const std::string& path, AssetPack& out) {
-  std::ifstream file(path, std::ios::binary | std::ios::ate);
-  if (!file) {
+  auto backing = std::make_shared<FileBacking>();
+  backing->path = path;
+  backing->stream.open(path, std::ios::binary);
+  if (!backing->stream) {
     return Status::Error(ErrorCode::IoError, "cannot open pack file: " + path);
   }
-  const std::streamoff end = file.tellg();
+  backing->stream.seekg(0, std::ios::end);
+  if (!backing->stream) {
+    return Status::Error(ErrorCode::IoError, "cannot determine size of pack file: " + path);
+  }
+  const std::streamoff end = backing->stream.tellg();
   if (end < 0) {
     return Status::Error(ErrorCode::IoError, "cannot determine size of pack file: " + path);
   }
@@ -200,16 +512,35 @@ Status AssetPack::open_file(const std::string& path, AssetPack& out) {
     return Status::Error(ErrorCode::EntryTooLarge,
                          "pack file exceeds reader limit (8 GiB): " + path);
   }
-  std::vector<uint8_t> bytes(static_cast<size_t>(size));
-  file.seekg(0, std::ios::beg);
-  if (size != 0) {
-    file.read(reinterpret_cast<char*>(bytes.data()),
-              static_cast<std::streamsize>(size));
-    if (!file || static_cast<uint64_t>(file.gcount()) != size) {
-      return Status::Error(ErrorCode::IoError, "short read while loading pack file: " + path);
-    }
+  if (size < kHeaderSize) {
+    return Status::Error(ErrorCode::Truncated,
+                         "pack file is smaller than the 64-byte dgpack header (" +
+                             std::to_string(size) + " bytes): " + path);
   }
-  return open_memory(std::move(bytes), out);
+  uint8_t header_bytes[kHeaderSize];
+  Status st = backing->Read(0, kHeaderSize, header_bytes);
+  if (!st.ok()) return st;
+
+  PackHeader header;
+  st = ParseHeader(header_bytes, size, header);
+  if (!st.ok()) return st;
+  if (header.index_size > kMaxIndexReadBytes) {
+    return Status::Error(ErrorCode::EntryTooLarge,
+                         "pack index exceeds reader limit: " + path);
+  }
+
+  std::vector<uint8_t> index(static_cast<size_t>(header.index_size));
+  st = backing->Read(header.index_offset, header.index_size, index.data());
+  if (!st.ok()) return st;
+
+  AssetPack tmp;
+  st = ParseIndex(header, index.data(), tmp.entries_, tmp.lookup_);
+  if (!st.ok()) return st;
+  tmp.header_ = header;
+  tmp.file_ = std::move(backing);
+  tmp.open_ = true;
+  out = std::move(tmp);
+  return Status::Ok();
 }
 
 Status AssetPack::open_memory(std::vector<uint8_t> bytes, AssetPack& out) {
@@ -225,257 +556,47 @@ Status AssetPack::parse() {
   entries_.clear();
   lookup_.clear();
   open_ = false;
+  file_.reset();
 
-  const uint8_t* data = bytes_.data();
-  const size_t size = bytes_.size();
-  if (size < kHeaderSize) {
+  if (bytes_.size() < kHeaderSize) {
     return Status::Error(ErrorCode::Truncated,
                          "buffer is smaller than the 64-byte dgpack header (" +
-                             std::to_string(size) + " bytes)");
+                             std::to_string(bytes_.size()) + " bytes)");
   }
-  if (std::memcmp(data, kPackMagic, sizeof(kPackMagic)) != 0) {
-    return Status::Error(ErrorCode::BadMagic, "bad dgpack magic");
+  PackHeader header;
+  Status st = ParseHeader(bytes_.data(), static_cast<uint64_t>(bytes_.size()),
+                          header);
+  if (!st.ok()) return st;
+  if (header.index_size > kMaxIndexReadBytes) {
+    return Status::Error(ErrorCode::EntryTooLarge, "pack index exceeds reader limit");
   }
-  const uint16_t major = ReadU16(data + 8);
-  const uint16_t minor = ReadU16(data + 10);
-  if (major != kVersionMajor || minor != kVersionMinor) {
-    return Status::Error(ErrorCode::UnsupportedVersion,
-                         "unsupported dgpack version " + std::to_string(major) + "." +
-                             std::to_string(minor) + " (reader supports " +
-                             std::to_string(kVersionMajor) + "." +
-                             std::to_string(kVersionMinor) + ")");
-  }
-  const uint32_t header_size = ReadU32(data + 12);
-  if (header_size != kHeaderSize) {
-    return Status::Error(ErrorCode::BadHeader,
-                         "header_size is " + std::to_string(header_size) + ", expected 64");
-  }
-  const uint32_t stored_header_crc = ReadU32(data + 60);
-  const uint32_t actual_header_crc = crc32_ieee(data, 60);
-  if (stored_header_crc != actual_header_crc) {
-    return Status::Error(ErrorCode::BadHeaderChecksum, "header CRC-32 mismatch");
-  }
-
-  const uint32_t flags = ReadU32(data + 16);
-  const uint32_t entry_count = ReadU32(data + 20);
-  const uint64_t index_offset = ReadU64(data + 24);
-  const uint64_t index_size = ReadU64(data + 32);
-  const uint64_t total_size = ReadU64(data + 40);
-  const uint32_t index_crc = ReadU32(data + 48);
-  const uint32_t alignment = ReadU32(data + 52);
-  const uint32_t reserved = ReadU32(data + 56);
-
-  if (reserved != 0) {
-    return Status::Error(ErrorCode::BadHeader, "reserved header field must be 0");
-  }
-  if ((flags & ~kKnownHeaderFlags) != 0) {
-    return Status::Error(ErrorCode::BadHeader,
-                         "unknown header flags 0x" + std::to_string(flags));
-  }
-  if (alignment == 0 || alignment > kMaxAlignment ||
-      (alignment & (alignment - 1)) != 0) {
-    return Status::Error(ErrorCode::BadHeader,
-                         "data_alignment must be a power of two in [1, 65536]");
-  }
-  if (total_size > kMaxPackSize) {
-    return Status::Error(ErrorCode::EntryTooLarge,
-                         "pack total_size exceeds 8 GiB reader limit");
-  }
-  if (static_cast<uint64_t>(size) < total_size) {
-    return Status::Error(ErrorCode::Truncated,
-                         "pack truncated: total_size=" + std::to_string(total_size) +
-                             " but buffer has " + std::to_string(size) + " bytes");
-  }
-  if (static_cast<uint64_t>(size) > total_size) {
-    return Status::Error(ErrorCode::BadHeader,
-                         "trailing bytes after declared total_size (" +
-                             std::to_string(size - total_size) + " extra bytes)");
-  }
-  if (index_offset < kHeaderSize || (index_offset % 8) != 0) {
-    return Status::Error(ErrorCode::BadHeader,
-                         "index_offset must be >= 64 and 8-byte aligned");
-  }
-  if (index_size < kIndexHeaderSize) {
-    return Status::Error(ErrorCode::BadHeader, "index_size is smaller than 16-byte index header");
-  }
-  if (index_offset > total_size || index_size > total_size - index_offset) {
-    return Status::Error(ErrorCode::BadHeader, "index section extends beyond total_size");
-  }
-  const uint32_t actual_index_crc =
-      crc32_ieee(data + index_offset, static_cast<size_t>(index_size));
-  if (actual_index_crc != index_crc) {
-    return Status::Error(ErrorCode::BadIndexChecksum, "index CRC-32 mismatch");
-  }
-
-  const uint8_t* index = data + index_offset;
-  const uint32_t index_count = ReadU32(index);
-  const uint32_t path_blob_size = ReadU32(index + 4);
-  const uint32_t entry_record_size = ReadU32(index + 8);
-  const uint32_t index_reserved = ReadU32(index + 12);
-  if (index_reserved != 0) {
-    return Status::Error(ErrorCode::BadIndex, "index reserved field must be 0");
-  }
-  if (entry_record_size != kEntryRecordSize) {
-    return Status::Error(ErrorCode::BadIndex,
-                         "index entry_size is " + std::to_string(entry_record_size) +
-                             ", expected 48");
-  }
-  if (index_count != entry_count) {
-    return Status::Error(ErrorCode::BadIndex,
-                         "index entry count " + std::to_string(index_count) +
-                             " differs from header entry_count " +
-                             std::to_string(entry_count));
-  }
-  const uint64_t records_bytes = static_cast<uint64_t>(entry_count) * kEntryRecordSize;
-  if (records_bytes > index_size - kIndexHeaderSize) {
-    return Status::Error(ErrorCode::BadIndex, "entry table exceeds index_size");
-  }
-  const uint64_t path_blob_offset = kIndexHeaderSize + records_bytes;
-  if (static_cast<uint64_t>(path_blob_size) != index_size - path_blob_offset) {
-    return Status::Error(ErrorCode::BadIndex, "path_blob_size does not match index_size");
-  }
-
-  const uint64_t index_end = index_offset + index_size;
-  const uint64_t data_start = (index_end + alignment - 1) / alignment * alignment;
-
-  struct PayloadRange {
-    uint64_t begin;
-    uint64_t end;
-  };
-  std::vector<PayloadRange> ranges;
-  entries_.reserve(entry_count);
-  lookup_.reserve(entry_count);
-  ranges.reserve(entry_count);
-
-  const bool sorted_flag = (flags & kHeaderFlagSorted) != 0;
-  for (uint32_t i = 0; i < entry_count; ++i) {
-    const uint8_t* rec = index + kIndexHeaderSize + static_cast<size_t>(i) * kEntryRecordSize;
-    const uint32_t path_offset = ReadU32(rec);
-    const uint32_t path_length = ReadU32(rec + 4);
-    const uint16_t type_raw = ReadU16(rec + 8);
-    const uint16_t compression_raw = ReadU16(rec + 10);
-    const uint32_t entry_flags = ReadU32(rec + 12);
-    const uint64_t offset = ReadU64(rec + 16);
-    const uint64_t stored_size = ReadU64(rec + 24);
-    const uint64_t raw_size = ReadU64(rec + 32);
-    const uint32_t entry_crc = ReadU32(rec + 40);
-    const uint32_t entry_reserved = ReadU32(rec + 44);
-
-    if (entry_flags != 0 || entry_reserved != 0) {
-      return Status::Error(ErrorCode::BadIndex,
-                           "entry " + std::to_string(i) + " has non-zero flags/reserved");
-    }
-    if (path_offset < path_blob_offset || path_offset > index_size ||
-        path_length > index_size - path_offset) {
-      return Status::Error(ErrorCode::BadIndex,
-                           "entry " + std::to_string(i) + " path range is outside path blob");
-    }
-    if (path_length == 0 || path_length > kMaxPathLength) {
-      return Status::Error(ErrorCode::BadPath,
-                           "entry " + std::to_string(i) + " path length is invalid");
-    }
-    std::string path(reinterpret_cast<const char*>(index + path_offset), path_length);
-    if (!is_canonical_path(path)) {
-      return Status::Error(ErrorCode::BadPath,
-                           "entry " + std::to_string(i) + " path is not canonical: '" +
-                               path + "'");
-    }
-    if (sorted_flag && i > 0) {
-      const int cmp = path.compare(entries_.back().path);
-      if (cmp == 0) {
-        return Status::Error(ErrorCode::DuplicatePath, "duplicate path: " + path);
-      }
-      if (cmp < 0) {
-        return Status::Error(ErrorCode::BadIndex,
-                             "entries are not sorted but sorted flag is set (entry " +
-                                 std::to_string(i) + ")");
-      }
-    }
-    if (type_raw > kMaxAssetType) {
-      return Status::Error(ErrorCode::BadIndex,
-                           "entry " + std::to_string(i) + " has invalid asset type " +
-                               std::to_string(type_raw));
-    }
-    if (compression_raw != static_cast<uint16_t>(Compression::Stored) &&
-        compression_raw != static_cast<uint16_t>(Compression::Zlib)) {
-      return Status::Error(ErrorCode::UnsupportedCompression,
-                           "entry " + std::to_string(i) + " uses unsupported compression " +
-                               std::to_string(compression_raw));
-    }
-    const Compression compression = static_cast<Compression>(compression_raw);
-    if (raw_size > kMaxEntryRawSize) {
-      return Status::Error(ErrorCode::EntryTooLarge,
-                           "entry " + std::to_string(i) + " raw_size exceeds 1 GiB limit");
-    }
-    if (compression == Compression::Stored && stored_size != raw_size) {
-      return Status::Error(ErrorCode::BadIndex,
-                           "entry " + std::to_string(i) +
-                               " is stored but stored_size != raw_size");
-    }
-    if ((offset % alignment) != 0) {
-      return Status::Error(ErrorCode::BadIndex,
-                           "entry " + std::to_string(i) +
-                               " payload offset is not aligned to data_alignment");
-    }
-    if (offset < data_start) {
-      return Status::Error(ErrorCode::BadIndex,
-                           "entry " + std::to_string(i) +
-                               " payload overlaps header/index");
-    }
-    if (offset > total_size || stored_size > total_size - offset) {
-      return Status::Error(ErrorCode::OutOfBounds,
-                           "entry " + std::to_string(i) + " payload extends beyond pack");
-    }
-    if (stored_size != 0) {
-      ranges.push_back(PayloadRange{offset, offset + stored_size});
-    }
-    AssetInfo info;
-    info.path = std::move(path);
-    info.type = static_cast<AssetType>(type_raw);
-    info.compression = compression;
-    info.flags = entry_flags;
-    info.offset = offset;
-    info.stored_size = stored_size;
-    info.raw_size = raw_size;
-    info.crc32 = entry_crc;
-    entries_.push_back(std::move(info));
-  }
-
-  for (uint32_t i = 0; i < entries_.size(); ++i) {
-    lookup_.emplace_back(entries_[i].path, i);
-  }
-  std::sort(lookup_.begin(), lookup_.end(),
-            [](const std::pair<std::string, uint32_t>& a,
-               const std::pair<std::string, uint32_t>& b) {
-              return a.first < b.first;
-            });
-  for (size_t i = 1; i < lookup_.size(); ++i) {
-    if (lookup_[i - 1].first == lookup_[i].first) {
-      return Status::Error(ErrorCode::DuplicatePath, "duplicate path: " + lookup_[i].first);
-    }
-  }
-
-  std::sort(ranges.begin(), ranges.end(),
-            [](const PayloadRange& a, const PayloadRange& b) {
-              return a.begin < b.begin || (a.begin == b.begin && a.end < b.end);
-            });
-  for (size_t i = 1; i < ranges.size(); ++i) {
-    if (ranges[i].begin < ranges[i - 1].end) {
-      return Status::Error(ErrorCode::BadIndex, "entry payload ranges overlap");
-    }
-  }
-
-  header_.version_major = major;
-  header_.version_minor = minor;
-  header_.flags = flags;
-  header_.entry_count = entry_count;
-  header_.index_offset = index_offset;
-  header_.index_size = index_size;
-  header_.total_size = total_size;
-  header_.index_crc32 = index_crc;
-  header_.alignment = alignment;
+  st = ParseIndex(header, bytes_.data() + static_cast<size_t>(header.index_offset),
+                  entries_, lookup_);
+  if (!st.ok()) return st;
+  header_ = header;
   open_ = true;
   return Status::Ok();
+}
+
+uint64_t AssetPack::pack_size() const noexcept {
+  if (file_ != nullptr) return header_.total_size;
+  return static_cast<uint64_t>(bytes_.size());
+}
+
+const std::vector<uint8_t>& AssetPack::bytes() const noexcept {
+  if (file_ != nullptr && open_ && bytes_.empty()) {
+    try {
+      if (header_.total_size <=
+          static_cast<uint64_t>(std::numeric_limits<size_t>::max())) {
+        std::vector<uint8_t> full(static_cast<size_t>(header_.total_size));
+        Status st = file_->Read(0, header_.total_size, full.data());
+        if (st.ok()) bytes_ = std::move(full);
+      }
+    } catch (...) {
+      // Full-buffer access is best effort; normal readers use read()/read_raw().
+    }
+  }
+  return bytes_;
 }
 
 // ---------------------------------------------------------------------------
@@ -546,6 +667,26 @@ bool AssetPack::owns(const AssetInfo& info) const noexcept {
   return ((addr - base) % sizeof(AssetInfo)) == 0;
 }
 
+Status AssetPack::read_raw(uint64_t offset, uint64_t size, uint8_t* dst) const {
+  if (!open_) {
+    return Status::Error(ErrorCode::InvalidArgument, "pack is not open");
+  }
+  const uint64_t total_size = pack_size();
+  if (offset > total_size || size > total_size - offset) {
+    return Status::Error(ErrorCode::OutOfBounds, "read range outside pack bounds");
+  }
+  if (size == 0) return Status::Ok();
+  if (dst == nullptr) {
+    return Status::Error(ErrorCode::InvalidArgument, "null read buffer");
+  }
+  if (file_ != nullptr) {
+    return file_->Read(offset, size, dst);
+  }
+  std::memcpy(dst, bytes_.data() + static_cast<size_t>(offset),
+              static_cast<size_t>(size));
+  return Status::Ok();
+}
+
 Status AssetPack::read(const AssetInfo& info, std::vector<uint8_t>& out) const {
   if (!open_) {
     return Status::Error(ErrorCode::InvalidArgument, "pack is not open");
@@ -554,22 +695,42 @@ Status AssetPack::read(const AssetInfo& info, std::vector<uint8_t>& out) const {
     return Status::Error(ErrorCode::InvalidArgument,
                          "AssetInfo does not belong to this pack");
   }
-  const size_t pack_size = bytes_.size();
-  if (info.offset > pack_size ||
-      info.stored_size > static_cast<uint64_t>(pack_size) - info.offset) {
+  const uint64_t total_size = pack_size();
+  if (info.offset > total_size ||
+      info.stored_size > total_size - info.offset) {
     return Status::Error(ErrorCode::OutOfBounds, "entry payload outside pack bounds");
   }
-  const uint8_t* src = bytes_.data() + static_cast<size_t>(info.offset);
   std::vector<uint8_t> decoded;
   if (info.compression == Compression::Stored) {
     if (info.stored_size != info.raw_size) {
       return Status::Error(ErrorCode::SizeMismatch,
                            "stored entry stored_size != raw_size");
     }
-    decoded.assign(src, src + static_cast<size_t>(info.stored_size));
+    const size_t payload_size = static_cast<size_t>(info.stored_size);
+    decoded.resize(payload_size);
+    if (payload_size > 0) {
+      if (file_ != nullptr) {
+        Status read_status = read_raw(info.offset, info.stored_size, decoded.data());
+        if (!read_status.ok()) return read_status;
+      } else {
+        std::memcpy(decoded.data(), bytes_.data() + static_cast<size_t>(info.offset),
+                    payload_size);
+      }
+    }
   } else if (info.compression == Compression::Zlib) {
     if (info.raw_size > kMaxEntryRawSize) {
       return Status::Error(ErrorCode::EntryTooLarge, "entry raw_size exceeds 1 GiB limit");
+    }
+    std::vector<uint8_t> compressed;
+    const uint8_t* src = nullptr;
+    if (file_ != nullptr) {
+      compressed.resize(static_cast<size_t>(info.stored_size));
+      Status read_status = read_raw(info.offset, info.stored_size,
+                                    compressed.empty() ? nullptr : compressed.data());
+      if (!read_status.ok()) return read_status;
+      src = compressed.data();
+    } else {
+      src = bytes_.data() + static_cast<size_t>(info.offset);
     }
     const detail::InflateResult result =
         detail::zlib_decompress(src, static_cast<size_t>(info.stored_size),

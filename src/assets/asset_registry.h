@@ -329,6 +329,9 @@ class AssetRegistry {
     bool degrade_on_pack_failure = false;
     // Raw-payload cache budget in bytes; 0 means unlimited.
     size_t cache_budget_bytes = 64ull * 1024ull * 1024ull;
+    // fix04 diagnostics: optional progress observer called with short static
+    // labels during mount (e.g. "assets.manifest.parse"). Must not throw.
+    void (*stage_observer)(const char* stage) = nullptr;
   };
 
   AssetRegistry();

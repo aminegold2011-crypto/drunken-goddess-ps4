@@ -15,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -173,6 +174,8 @@ class AssetPack {
   AssetPack& operator=(const AssetPack&) = delete;
 
   // Open a pack from a file on disk. On failure `out` is left unchanged.
+  // Only the header and index are read into memory; entry payloads are read
+  // from the file on demand by read() and read_raw().
   static Status open_file(const std::string& path, AssetPack& out);
 
   // Open a pack from an owned memory buffer (also used by PS4 mmap/IO
@@ -180,9 +183,13 @@ class AssetPack {
   static Status open_memory(std::vector<uint8_t> bytes, AssetPack& out);
 
   bool is_open() const noexcept { return open_; }
+  bool is_file_backed() const noexcept { return file_ != nullptr; }
   const PackHeader& header() const noexcept { return header_; }
   const std::vector<AssetInfo>& entries() const noexcept { return entries_; }
-  const std::vector<uint8_t>& bytes() const noexcept { return bytes_; }
+  // Full pack bytes. File-backed packs load the file into memory on first
+  // call; normal readers should use read()/read_path()/read_raw() instead so
+  // pack payloads are never resident in memory all at once.
+  const std::vector<uint8_t>& bytes() const noexcept;
 
   // Exact lookup. The query is normalized with normalize_path(); returns
   // nullptr when the path is invalid or not present.
@@ -208,19 +215,28 @@ class AssetPack {
   Status read_path(std::string_view path, std::vector<uint8_t>& out,
                    const AssetInfo** info_out = nullptr) const;
 
+  // Read `size` raw bytes at absolute pack offset `offset` without decoding.
+  // Used by streaming reads (stored stream entries) on both memory-backed and
+  // file-backed packs. Bounds are validated against the pack size.
+  Status read_raw(uint64_t offset, uint64_t size, uint8_t* dst) const;
+
   // True when this build delegates zlib decoding to a system zlib library
   // instead of the bundled clean-room inflate implementation.
   static bool built_with_system_zlib() noexcept;
 
  private:
+  struct FileBacking;
+
   Status parse();
+  uint64_t pack_size() const noexcept;
   bool owns(const AssetInfo& info) const noexcept;
   const AssetInfo* find_normalized(const std::string& canonical) const noexcept;
 
   bool open_ = false;
   PackHeader header_{};
   std::vector<AssetInfo> entries_;
-  std::vector<uint8_t> bytes_;
+  mutable std::vector<uint8_t> bytes_;
+  std::shared_ptr<FileBacking> file_;
   // Sorted (canonical path -> index into entries_) pairs for O(log n) lookup.
   // Keys are owned copies so moving the pack never invalidates them.
   std::vector<std::pair<std::string, uint32_t>> lookup_;

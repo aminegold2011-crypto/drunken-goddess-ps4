@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
@@ -93,6 +94,46 @@ Status ReadFileBytes(const std::string& path, std::vector<uint8_t>& out) {
     }
   }
   out = std::move(data);
+  return Status::Ok();
+}
+
+Status GetFileSize(const std::string& path, uint64_t& size_out) {
+  std::ifstream in(path, std::ios::binary | std::ios::ate);
+  if (!in) {
+    return Status::Error(ErrorCode::IoError, "cannot open '" + path + "'");
+  }
+  const std::streampos end_pos = in.tellg();
+  if (end_pos < 0) {
+    return Status::Error(ErrorCode::IoError,
+                         "cannot determine size of '" + path + "'");
+  }
+  size_out = static_cast<uint64_t>(end_pos);
+  return Status::Ok();
+}
+
+// Stream a file through SHA-256 so large asset packs are verified without
+// holding their contents in memory. Returns ChecksumMismatch on digest
+// mismatch and IoError on read failures.
+Status VerifyFileSha256(const std::string& path, const std::string& expected) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) {
+    return Status::Error(ErrorCode::IoError, "cannot open '" + path + "'");
+  }
+  detail::Sha256 hasher;
+  char buffer[16384];
+  for (;;) {
+    in.read(buffer, static_cast<std::streamsize>(sizeof(buffer)));
+    const std::streamsize got = in.gcount();
+    if (got > 0) hasher.update(buffer, static_cast<size_t>(got));
+    if (in.eof()) break;
+    if (!in) {
+      return Status::Error(ErrorCode::IoError,
+                           "read error while hashing '" + path + "'");
+    }
+  }
+  if (hasher.finish_hex() != expected) {
+    return Status::Error(ErrorCode::ChecksumMismatch, "SHA-256 mismatch");
+  }
   return Status::Ok();
 }
 
@@ -557,13 +598,18 @@ struct AssetRegistry::Impl {
     return static_cast<uint32_t>(std::min<uint64_t>(count, cap));
   }
 
-  // Shared validation/location for stream reads. On success `data` points at
-  // `length` raw bytes inside the in-memory pack (valid while the registry is
-  // mounted) and the stream statistics are updated exactly once.
+  struct StreamRange {
+    size_t pack_index = 0;
+    uint64_t file_offset = 0;
+    uint64_t length = 0;
+  };
+
+  // Shared validation/location for stream reads. On success `range` describes
+  // a raw byte range inside the (file-backed or memory-backed) pack. Stream
+  // statistics are updated only after the chunk bytes are successfully read.
   Status LocateStreamChunk(std::string_view id, uint32_t chunk_index,
-                           const uint8_t*& data, size_t& length) {
-    data = nullptr;
-    length = 0;
+                           StreamRange& range) {
+    range = StreamRange{};
     uint32_t idx = 0;
     const AssetEntry* e = FindEntry(id, &idx);
     if (e == nullptr) {
@@ -601,50 +647,69 @@ struct AssetRegistry::Impl {
               std::to_string(StreamChunkCount(id)) + ")");
     }
     const uint64_t len = std::min<uint64_t>(chunk, e->raw_size - start);
-    const uint64_t file_offset = e->offset + start;
-    const std::vector<uint8_t>& pack_bytes = open_packs[pidx].bytes();
-    if (file_offset > pack_bytes.size() ||
-        len > static_cast<uint64_t>(pack_bytes.size()) - file_offset) {
+    if (start > std::numeric_limits<uint64_t>::max() - e->offset) {
       return Status::Error(
           ErrorCode::PackCatalogMismatch,
           "asset '" + e->path + "': stream range exceeds pack '" + pe.id +
               "' size");
     }
-    data = pack_bytes.data() + static_cast<size_t>(file_offset);
-    length = static_cast<size_t>(len);
-    stats.stream_reads += 1;
-    stats.stream_bytes += len;
+    const uint64_t file_offset = e->offset + start;
+    const uint64_t pack_size = open_packs[pidx].header().total_size;
+    if (file_offset > pack_size ||
+        len > pack_size - file_offset) {
+      return Status::Error(
+          ErrorCode::PackCatalogMismatch,
+          "asset '" + e->path + "': stream range exceeds pack '" + pe.id +
+              "' size");
+    }
+    range.pack_index = pidx;
+    range.file_offset = file_offset;
+    range.length = len;
     return Status::Ok();
+  }
+
+  void RecordStreamRead(uint64_t length) {
+    stats.stream_reads += 1;
+    stats.stream_bytes += length;
   }
 
   Status StreamChunk(std::string_view id, uint32_t chunk_index,
                      std::vector<uint8_t>& out) {
-    const uint8_t* data = nullptr;
-    size_t length = 0;
-    Status st = LocateStreamChunk(id, chunk_index, data, length);
+    StreamRange range;
+    Status st = LocateStreamChunk(id, chunk_index, range);
     if (!st.ok()) return st;
-    out.assign(data, data + length);
+    std::vector<uint8_t> buffer(static_cast<size_t>(range.length));
+    st = open_packs[range.pack_index].read_raw(
+        range.file_offset, range.length,
+        buffer.empty() ? nullptr : buffer.data());
+    if (!st.ok()) return st;
+    RecordStreamRead(range.length);
+    out = std::move(buffer);
     return Status::Ok();
   }
 
   Status StreamChunkInto(std::string_view id, uint32_t chunk_index,
                          uint8_t* dst, size_t capacity, size_t* out_size) {
     if (out_size != nullptr) *out_size = 0;
-    const uint8_t* data = nullptr;
-    size_t length = 0;
-    Status st = LocateStreamChunk(id, chunk_index, data, length);
+    StreamRange range;
+    Status st = LocateStreamChunk(id, chunk_index, range);
     if (!st.ok()) return st;
-    if (length > capacity || (length > 0 && dst == nullptr)) {
+    if (range.length > capacity ||
+        (range.length > 0 && dst == nullptr)) {
       return Status::Error(
           ErrorCode::InvalidArgument,
           "asset stream chunk buffer too small for '" + std::string(id) +
-              "' chunk " + std::to_string(chunk_index) + " (" + std::to_string(length) +
-              " bytes needed, " + std::to_string(capacity) + " available)");
+              "' chunk " + std::to_string(chunk_index) + " (" +
+              std::to_string(range.length) + " bytes needed, " +
+              std::to_string(capacity) + " available)");
     }
-    if (length > 0) {
-      std::memcpy(dst, data, length);
+    if (range.length > 0) {
+      st = open_packs[range.pack_index].read_raw(range.file_offset,
+                                                 range.length, dst);
+      if (!st.ok()) return st;
     }
-    if (out_size != nullptr) *out_size = length;
+    RecordStreamRead(range.length);
+    if (out_size != nullptr) *out_size = static_cast<size_t>(range.length);
     return Status::Ok();
   }
 };
@@ -715,10 +780,23 @@ Status AssetRegistry::Impl::Prepare(std::string_view manifest_json,
                                     const MountOptions& options,
                                     const std::string& root,
                                     std::unique_ptr<Impl>& impl_out) {
+  auto notify_stage = [&options](const char* stage) {
+    if (options.stage_observer != nullptr && stage != nullptr) {
+      options.stage_observer(stage);
+    }
+  };
+  auto notify_pack = [&notify_stage](const char* step, const PackEntry& pe) {
+    char label[128];
+    std::snprintf(label, sizeof(label), "assets.pack[%s].%s",
+                  pe.id.c_str(), step);
+    notify_stage(label);
+  };
+  notify_stage("assets.manifest.parse");
   auto impl = std::make_unique<Impl>();
   Status st = detail::parse_manifest_document(
       manifest_json, impl->info, impl->packs, impl->entries);
   if (!st.ok()) return st;
+  notify_stage("assets.manifest.parsed");
 
   impl->options = options;
   impl->root = root;
@@ -733,36 +811,48 @@ Status AssetRegistry::Impl::Prepare(std::string_view manifest_json,
     pe.error.clear();
   }
 
-  // Mount and validate every declared pack.
+  // Mount and validate every declared pack. Packs stay file-backed: only their
+  // headers and indexes are read into memory, and SHA-256 verification streams
+  // the file in fixed-size chunks.
+  notify_stage("assets.packs.validate");
   for (size_t i = 0; i < impl->packs.size(); ++i) {
     PackEntry& pe = impl->packs[i];
-    std::vector<uint8_t> file_bytes;
-    Status pack_status = ReadFileBytes(pe.resource_path, file_bytes);
+    notify_pack("size", pe);
+    uint64_t file_size = 0;
+    Status pack_status = GetFileSize(pe.resource_path, file_size);
     if (!pack_status.ok()) {
       pack_status = Status::Error(
           ErrorCode::PackUnavailable,
           "pack '" + pe.id + "' (" + pe.path +
               ") unavailable: " + pack_status.message);
     }
-    if (pack_status.ok() && file_bytes.size() != pe.bytes) {
+    if (pack_status.ok() && file_size != pe.bytes) {
       pack_status = Status::Error(
           ErrorCode::PackCatalogMismatch,
           "pack '" + pe.id + "' (" + pe.path + "): file is " +
-              std::to_string(file_bytes.size()) + " bytes, manifest declares " +
+              std::to_string(file_size) + " bytes, manifest declares " +
               std::to_string(pe.bytes));
     }
     if (pack_status.ok() && options.verify_pack_sha256) {
-      const std::string actual =
-          detail::sha256_hex(file_bytes.data(), file_bytes.size());
-      if (actual != pe.sha256) {
-        pack_status = Status::Error(
-            ErrorCode::ChecksumMismatch,
-            "pack '" + pe.id + "' (" + pe.path + "): SHA-256 mismatch");
+      notify_pack("sha256", pe);
+      Status sha_status = VerifyFileSha256(pe.resource_path, pe.sha256);
+      if (!sha_status.ok()) {
+        if (sha_status.code == ErrorCode::ChecksumMismatch) {
+          pack_status = Status::Error(
+              ErrorCode::ChecksumMismatch,
+              "pack '" + pe.id + "' (" + pe.path + "): SHA-256 mismatch");
+        } else {
+          pack_status = Status::Error(
+              ErrorCode::PackUnavailable,
+              "pack '" + pe.id + "' (" + pe.path +
+                  ") unavailable: " + sha_status.message);
+        }
       }
     }
     if (pack_status.ok()) {
-      Status open_status = AssetPack::open_memory(std::move(file_bytes),
-                                                  impl->open_packs[i]);
+      notify_pack("open", pe);
+      Status open_status =
+          AssetPack::open_file(pe.resource_path, impl->open_packs[i]);
       if (!open_status.ok()) {
         pack_status = Status::Error(
             open_status.code, "pack '" + pe.id + "' (" + pe.path +
@@ -770,6 +860,7 @@ Status AssetRegistry::Impl::Prepare(std::string_view manifest_json,
       }
     }
     if (pack_status.ok()) {
+      notify_pack("validate", pe);
       pack_status = ValidatePackCatalog(i, impl->open_packs[i], impl->packs,
                                         impl->entries);
     }
@@ -784,6 +875,7 @@ Status AssetRegistry::Impl::Prepare(std::string_view manifest_json,
   // Validate loose files at mount when requested (strict mode fails mount;
   // degrade mode defers failures to load time).
   if (options.validate_loose_on_mount) {
+    notify_stage("assets.loose.validate");
     for (const AssetEntry& e : impl->entries) {
       if (e.storage != AssetStorage::Loose) continue;
       Status loose_status = impl->CheckLooseFile(e, options.verify_loose_sha256);
@@ -796,6 +888,7 @@ Status AssetRegistry::Impl::Prepare(std::string_view manifest_json,
 
   // Load pinned resident entries eagerly.
   if (options.load_resident) {
+    notify_stage("assets.resident.load");
     for (const AssetEntry& e : impl->entries) {
       if (e.residency != AssetResidency::Resident) continue;
       if (e.storage == AssetStorage::Pack && e.pack_index >= 0 &&
@@ -811,11 +904,13 @@ Status AssetRegistry::Impl::Prepare(std::string_view manifest_json,
   }
 
   if (options.preload_on_mount) {
+    notify_stage("assets.preload");
     Status preload_status =
         impl->PreloadAll(options.degrade_on_pack_failure);
     if (!preload_status.ok()) return preload_status;
   }
 
+  notify_stage("assets.mount.complete");
   impl->mounted = true;
   impl_out = std::move(impl);
   return Status::Ok();
@@ -836,6 +931,9 @@ Status AssetRegistry::mount(const MountOptions& options, AssetRegistry& out) {
       options.manifest_name.empty() ? std::string(kManifestFileName)
                                     : options.manifest_name;
   const std::string manifest_path = JoinPath(root, manifest_name);
+  if (options.stage_observer != nullptr) {
+    options.stage_observer("assets.manifest.read");
+  }
   std::vector<uint8_t> manifest_bytes;
   Status st = ReadFileBytes(manifest_path, manifest_bytes);
   if (!st.ok()) {
