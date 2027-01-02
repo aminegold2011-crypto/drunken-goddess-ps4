@@ -28,11 +28,17 @@ add_executable(drunken_goddess)
 if(DG_TARGET_PS4)
   # s12: PS4 entry point driving the runtime facade + concrete PS4 ports.
   # Host builds keep the original main.cpp CLI executable.
-  target_sources(drunken_goddess PRIVATE ps4_app/ps4_entry.cpp)
+  # fix04: direct_mmap.cpp is compiled into the executable object list so its
+  # strong __mmap/__munmap/__madvise symbols precede -lc on the ld.lld command
+  # line; otherwise libc.a is scanned first and pulls its own mmap.lo.o.
+  target_sources(drunken_goddess PRIVATE ps4_app/ps4_entry.cpp ps4_app/direct_mmap.cpp)
   target_link_libraries(drunken_goddess PRIVATE dg_ps4_app dg_core)
 else()
   target_sources(drunken_goddess PRIVATE main.cpp)
-  target_link_libraries(drunken_goddess PRIVATE dg_core)
+  # dg_ps4_app provides the shared device marker helpers (p29) used by the
+  # host --console-commands-check / --simulate-fatal paths; dg_runtime_app
+  # drives the real recovered host runtime session in the default run action.
+  target_link_libraries(drunken_goddess PRIVATE dg_core dg_ps4_app dg_runtime_app)
 endif()
 
 if(DG_TARGET_PS4)

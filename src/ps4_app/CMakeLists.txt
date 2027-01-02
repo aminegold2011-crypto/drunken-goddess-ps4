@@ -6,18 +6,25 @@ cmake_minimum_required(VERSION 3.16)
 # observer and replay input are always built; ps4_runtime_ports.cpp is compiled
 # only for DG_TARGET_PS4 and pulls the OpenOrbis-backed platform/audio/input/
 # video/render/runtime/persistence/asset services together behind RuntimePorts.
-add_library(dg_ps4_app STATIC
+set(_dg_ps4_app_sources
   runtime_engine.cpp
   runtime_facade.cpp
   runtime_entry_flow.cpp
   runtime_startup.cpp
   shared_assets.cpp
   crash_handler.cpp
-  direct_mmap.cpp
   device_markers.cpp
   replay_runtime_input.cpp
   runtime_state_telemetry.cpp
 )
+# fix04: on PS4 the direct-memory mmap interposer must be an object of the
+# final executable so its strong __mmap/__munmap/__madvise definitions are
+# seen before OpenOrbis's libc archive (which otherwise pulls its own
+# mmap.lo.o/__mmap and fails with duplicate symbols).
+if(NOT DG_TARGET_PS4)
+  list(APPEND _dg_ps4_app_sources direct_mmap.cpp)
+endif()
+add_library(dg_ps4_app STATIC ${_dg_ps4_app_sources})
 add_library(dg::ps4_app ALIAS dg_ps4_app)
 target_include_directories(dg_ps4_app PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_compile_features(dg_ps4_app PUBLIC cxx_std_17)
