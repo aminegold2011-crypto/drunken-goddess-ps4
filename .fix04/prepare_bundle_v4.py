@@ -39,7 +39,7 @@ def sha256_file(path: Path):
 aux_dir = base / "bundle_meta"
 if not aux_dir.is_dir():
     aux_dir = Path(r"C:\\dgps4-a56\\work\\fix02_v4\\elf\\src\\analysis\\bundle_v2")
-for name in ("bundle_lock.json", "sha256_index.json", "SHA256SUMS"):
+for name in ("manifest.json", "bundle_lock.json", "sha256_index.json", "SHA256SUMS"):
     link(aux_dir / name, bundle / name)
 for p in m["packs"]:
     src = assets / p["path"]
