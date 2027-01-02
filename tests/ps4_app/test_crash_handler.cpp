@@ -229,6 +229,8 @@ int child_main(int argc, char** argv) {
     // sanitized to a space, plus a tracked allocation that is live when the
     // uncaught exception terminates the process.
     dg::ps4app::setCrashCheckpoint("engine.initialize.assets\npack");
+    void* released = dg::ps4app::detail::tracked_heap_allocate(128, 16);
+    dg::ps4app::detail::tracked_heap_free(released);
     void* tracked = dg::ps4app::detail::tracked_heap_allocate(4096, 16);
     (void)tracked;  // intentionally leaked so heap_live_bytes stays non-zero
     throw std::runtime_error("fix04 diag");
