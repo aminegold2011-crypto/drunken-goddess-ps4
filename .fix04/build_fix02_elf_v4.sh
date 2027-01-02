@@ -51,7 +51,7 @@ cmake --build "$WIN_BUILD" --target drunken_goddess --parallel 8 2>&1 | tee "$OU
 cp "$BUILD/bin/drunken_goddess" "$OUT/drunken_goddess.elf"
 sha256sum "$OUT/drunken_goddess.elf" | tee "$OUT/elf-sha256.txt"
 wc -c "$OUT/drunken_goddess.elf" | tee "$OUT/elf-size.txt"
-python - "$OUT/drunken_goddess.elf" <<'PY'
+python - "$(cygpath -m "$OUT/drunken_goddess.elf")" <<'PY'
 import sys
 b=open(sys.argv[1],'rb').read()
 bad=b.find(b'C:/Program Files/Git')
